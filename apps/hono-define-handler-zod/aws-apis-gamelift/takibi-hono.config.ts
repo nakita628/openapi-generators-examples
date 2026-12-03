@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Amazon GameLift 2015-10-01, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/amazonaws.com/gamelift/2015-10-01/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/gamelift/2015-10-01/openapi.yaml', schema: 'zod', defineHandler: { output: 'src/routes.ts', template: true } })

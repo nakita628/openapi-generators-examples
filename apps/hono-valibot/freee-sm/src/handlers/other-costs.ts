@@ -1,0 +1,319 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as v from 'valibot'
+import { WithCompanyIdSchema } from '../components'
+
+export const otherCostsHandler = new Hono()
+  .get(
+    '/other_costs',
+    sValidator(
+      'query',
+      v.object({
+        company_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(9223372036854775808n),
+          ),
+          v.metadata({ examples: [1] }),
+        ),
+        start_amount_excluding_tax: v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(-999999999999n),
+            v.maxValue(999999999999n),
+          ),
+        ),
+        end_amount_excluding_tax: v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(-999999999999n),
+            v.maxValue(999999999999n),
+          ),
+        ),
+        'business_ids[]': v.optional(
+          v.pipe(
+            v.unknown(),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(
+              v.pipe(
+                v.pipe(v.string(), v.codePoints(26)),
+                v.metadata({ examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'] }),
+              ),
+            ),
+          ),
+        ),
+        other_cost_no: v.optional(v.pipe(v.string(), v.metadata({ examples: ['OC-2024-0001'] }))),
+        canceled: v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          'false',
+        ),
+        start_last_updated_date: v.optional(
+          v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ),
+            v.metadata({ examples: ['2025-01-01'] }),
+          ),
+        ),
+        end_last_updated_date: v.optional(
+          v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ),
+            v.metadata({ examples: ['2025-05-01'] }),
+          ),
+        ),
+        start_incurred_date: v.optional(
+          v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ),
+            v.metadata({ examples: ['2025-01-01'] }),
+          ),
+        ),
+        end_incurred_date: v.optional(
+          v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ),
+            v.metadata({ examples: ['2025-12-31'] }),
+          ),
+        ),
+        limit: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+              v.minValue(1),
+              v.maxValue(100),
+            ),
+            '20',
+          ),
+          v.metadata({ default: 20 }),
+        ),
+        offset: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+              v.minValue(0),
+              v.maxValue(2147483647),
+            ),
+            '0',
+          ),
+          v.metadata({ default: 0 }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/other_costs',
+    sValidator(
+      'json',
+      v.intersect([
+        WithCompanyIdSchema,
+        v.strictObject({
+          business_id: v.optional(
+            v.pipe(
+              v.nullable(v.pipe(v.string(), v.codePoints(26))),
+              v.description('案件ID'),
+              v.metadata({ examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'] }),
+            ),
+          ),
+          amount_excluding_tax: v.pipe(
+            v.pipe(
+              v.union([
+                v.bigint(),
+                v.pipe(v.number(), v.integer()),
+                v.pipe(v.string(), v.regex(/^-?\d+$/)),
+              ]),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(-999999999999n),
+              v.maxValue(999999999999n),
+            ),
+            v.description('税抜金額'),
+            v.metadata({ examples: [10000] }),
+          ),
+          incurred_date: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ),
+            v.description('発生日'),
+            v.metadata({ examples: ['2025-04-01'] }),
+          ),
+          memo: v.optional(
+            v.pipe(
+              v.nullable(v.string()),
+              v.description('メモ'),
+              v.metadata({ examples: ['その他原価メモ'] }),
+            ),
+          ),
+        }),
+      ]),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/other_costs/:id',
+    sValidator(
+      'param',
+      v.object({
+        id: v.pipe(
+          v.pipe(v.string(), v.codePoints(26)),
+          v.metadata({ examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'] }),
+        ),
+      }),
+    ),
+    sValidator(
+      'query',
+      v.object({
+        company_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(9223372036854775808n),
+          ),
+          v.metadata({ examples: [1] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/other_costs/:id',
+    sValidator(
+      'param',
+      v.object({
+        id: v.pipe(
+          v.pipe(v.string(), v.codePoints(26)),
+          v.metadata({ examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'] }),
+        ),
+      }),
+    ),
+    sValidator(
+      'json',
+      v.intersect([
+        WithCompanyIdSchema,
+        v.partial(
+          v.strictObject({
+            business_id: v.pipe(
+              v.nullable(v.pipe(v.string(), v.codePoints(26))),
+              v.description('案件ID'),
+              v.metadata({ examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'] }),
+            ),
+            amount_excluding_tax: v.pipe(
+              v.pipe(
+                v.union([
+                  v.bigint(),
+                  v.pipe(v.number(), v.integer()),
+                  v.pipe(v.string(), v.regex(/^-?\d+$/)),
+                ]),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(-999999999999n),
+                v.maxValue(999999999999n),
+              ),
+              v.description('税抜金額'),
+              v.metadata({ examples: [10000] }),
+            ),
+            incurred_date: v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(
+                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                ),
+              ),
+              v.description('発生日'),
+              v.metadata({ examples: ['2025-04-01'] }),
+            ),
+            memo: v.pipe(
+              v.nullable(v.string()),
+              v.description('メモ'),
+              v.metadata({ examples: ['その他原価メモ'] }),
+            ),
+          }),
+        ),
+      ]),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/other_costs/:id/restoration',
+    sValidator(
+      'param',
+      v.object({
+        id: v.pipe(
+          v.pipe(v.string(), v.codePoints(26)),
+          v.metadata({ examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'] }),
+        ),
+      }),
+    ),
+    sValidator('json', WithCompanyIdSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/other_costs/:id/cancellation',
+    sValidator(
+      'param',
+      v.object({
+        id: v.pipe(
+          v.pipe(v.string(), v.codePoints(26)),
+          v.metadata({ examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'] }),
+        ),
+      }),
+    ),
+    sValidator('json', WithCompanyIdSchema),
+    (c) => { throw new Error('Not implemented') },
+  )

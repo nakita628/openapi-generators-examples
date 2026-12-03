@@ -11,7 +11,13 @@ export const userHandler = new Hono()
       'form',
       Type.Object({
         id: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
@@ -22,7 +28,13 @@ export const userHandler = new Hono()
         password: Type.Optional(Type.String({ examples: ['12345'] })),
         phone: Type.Optional(Type.String({ examples: ['12345'] })),
         userStatus: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
@@ -52,7 +64,13 @@ export const userHandler = new Hono()
       'form',
       Type.Object({
         id: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
@@ -63,7 +81,13 @@ export const userHandler = new Hono()
         password: Type.Optional(Type.String({ examples: ['12345'] })),
         phone: Type.Optional(Type.String({ examples: ['12345'] })),
         userStatus: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),

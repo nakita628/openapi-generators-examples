@@ -1,0 +1,56 @@
+import { injectQuery, queryOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getAnythingKey() {
+  return ['anything'] as const
+}
+
+export function getAnythingNumbersQueryKey() {
+  return ['anything', '/anything/numbers'] as const
+}
+
+export function getAnythingNumbersQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.anything.numbers.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.anything.numbers.get>>['error'], null>,
+>(options?: Parameters<typeof client.anything.numbers.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.anything.numbers.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getAnythingNumbersQueryKey>
+  >({
+    queryKey: getAnythingNumbersQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.anything.numbers.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectAnythingNumbers<
+  TData = Extract<Awaited<ReturnType<typeof client.anything.numbers.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.anything.numbers.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.anything.numbers.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getAnythingNumbersQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.anything.numbers.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getAnythingNumbersQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}

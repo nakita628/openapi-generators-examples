@@ -1,0 +1,77 @@
+import { Elysia } from 'elysia'
+import {
+  ActionNameSchema,
+  ExecutionTriggerSchema,
+  InvalidNextTokenExceptionSchema,
+  ListPipelineExecutionsInputSchema,
+  ListPipelineExecutionsOutputSchema,
+  MaxResultsSchema,
+  NextTokenSchema,
+  PipelineExecutionIdSchema,
+  PipelineExecutionStatusSchema,
+  PipelineExecutionSummarySchema,
+  PipelineExecutionSummaryListSchema,
+  PipelineNameSchema,
+  PipelineNotFoundExceptionSchema,
+  RevisionSchema,
+  RevisionSummarySchema,
+  SourceRevisionSchema,
+  SourceRevisionListSchema,
+  StopExecutionTriggerSchema,
+  StopPipelineExecutionReasonSchema,
+  TimestampSchema,
+  TriggerDetailSchema,
+  TriggerTypeSchema,
+  UrlSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetCodepipeline20150709ListpipelineexecutionsModel } from './model'
+
+export const xAmzTargetCodepipeline20150709Listpipelineexecutions = new Elysia()
+  .model({
+    ActionName: ActionNameSchema,
+    ExecutionTrigger: ExecutionTriggerSchema,
+    InvalidNextTokenException: InvalidNextTokenExceptionSchema,
+    ListPipelineExecutionsInput: ListPipelineExecutionsInputSchema,
+    ListPipelineExecutionsOutput: ListPipelineExecutionsOutputSchema,
+    MaxResults: MaxResultsSchema,
+    NextToken: NextTokenSchema,
+    PipelineExecutionId: PipelineExecutionIdSchema,
+    PipelineExecutionStatus: PipelineExecutionStatusSchema,
+    PipelineExecutionSummary: PipelineExecutionSummarySchema,
+    PipelineExecutionSummaryList: PipelineExecutionSummaryListSchema,
+    PipelineName: PipelineNameSchema,
+    PipelineNotFoundException: PipelineNotFoundExceptionSchema,
+    Revision: RevisionSchema,
+    RevisionSummary: RevisionSummarySchema,
+    SourceRevision: SourceRevisionSchema,
+    SourceRevisionList: SourceRevisionListSchema,
+    StopExecutionTrigger: StopExecutionTriggerSchema,
+    StopPipelineExecutionReason: StopPipelineExecutionReasonSchema,
+    Timestamp: TimestampSchema,
+    TriggerDetail: TriggerDetailSchema,
+    TriggerType: TriggerTypeSchema,
+    Url: UrlSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post(
+    '/#X-Amz-Target=CodePipeline_20150709.ListPipelineExecutions',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query: XAmzTargetCodepipeline20150709ListpipelineexecutionsModel.ListPipelineExecutionsQuery,
+      headers:
+        XAmzTargetCodepipeline20150709ListpipelineexecutionsModel.ListPipelineExecutionsHeaders,
+      body: 'ListPipelineExecutionsInput',
+      response: {
+        200: 'ListPipelineExecutionsOutput',
+        480: 'ValidationException',
+        481: 'PipelineNotFoundException',
+        482: 'InvalidNextTokenException',
+      },
+      detail: {
+        tags: [],
+        description: 'Gets a summary of the most recent executions for a pipeline.',
+        operationId: 'ListPipelineExecutions',
+      },
+    },
+  )

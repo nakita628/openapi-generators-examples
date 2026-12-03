@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// MISP Automation API 2.5, official OpenAPI spec:
+// https://github.com/MISP/MISP/blob/d66fb5ce29e7f8209db70380555d80ef93141801/app/webroot/doc/openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/MISP/MISP/2.5/app/webroot/doc/openapi.yaml', schema: 'arktype' })

@@ -1,0 +1,135 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+
+export const formatHandler = new Hono()
+  .get(
+    '/:format/AreAnyGamesInProgress',
+    sValidator('param', type({ format: "'XML' | 'JSON'" })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/BoxScore/:gameid',
+    sValidator('param', type({ format: "'XML' | 'JSON'", gameid: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/BoxScores/:date',
+    sValidator('param', type({ format: "'XML' | 'JSON'", date: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/BoxScoresDelta/:date/:minutes',
+    sValidator('param', type({ format: "'XML' | 'JSON'", date: 'string', minutes: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/:format/CurrentSeason', sValidator('param', type({ format: "'XML' | 'JSON'" })), (c) => { throw new Error('Not implemented') })
+  .get(
+    '/:format/Games/:season',
+    sValidator('param', type({ format: "'XML' | 'JSON'", season: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/GamesByDate/:date',
+    sValidator('param', type({ format: "'XML' | 'JSON'", date: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/InjuredPlayers',
+    sValidator('param', type({ format: "'XML' | 'JSON'" })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/LeagueHierarchy',
+    sValidator('param', type({ format: "'XML' | 'JSON'" })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Player/:playerid',
+    sValidator('param', type({ format: "'XML' | 'JSON'", playerid: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameProjectionStatsByDate/:date',
+    sValidator('param', type({ format: "'XML' | 'JSON'", date: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameProjectionStatsByPlayer/:date/:playerid',
+    sValidator('param', type({ format: "'XML' | 'JSON'", date: 'string', playerid: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameStatsByDate/:date',
+    sValidator('param', type({ format: "'XML' | 'JSON'", date: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameStatsByPlayer/:date/:playerid',
+    sValidator('param', type({ format: "'XML' | 'JSON'", date: 'string', playerid: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameStatsBySeason/:season/:playerid/:numberofgames',
+    sValidator(
+      'param',
+      type({
+        format: "'XML' | 'JSON'",
+        season: 'string',
+        playerid: 'string',
+        numberofgames: 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerSeasonStats/:season',
+    sValidator('param', type({ format: "'XML' | 'JSON'", season: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerSeasonStatsByPlayer/:season/:playerid',
+    sValidator('param', type({ format: "'XML' | 'JSON'", season: 'string', playerid: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerSeasonStatsByTeam/:season/:team',
+    sValidator('param', type({ format: "'XML' | 'JSON'", season: 'string', team: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/:format/Players', sValidator('param', type({ format: "'XML' | 'JSON'" })), (c) => { throw new Error('Not implemented') })
+  .get(
+    '/:format/Players/:team',
+    sValidator('param', type({ format: "'XML' | 'JSON'", team: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/:format/Stadiums', sValidator('param', type({ format: "'XML' | 'JSON'" })), (c) => { throw new Error('Not implemented') })
+  .get(
+    '/:format/TeamGameStatsByDate/:date',
+    sValidator('param', type({ format: "'XML' | 'JSON'", date: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/TeamGameStatsBySeason/:season/:teamid/:numberofgames',
+    sValidator(
+      'param',
+      type({
+        format: "'XML' | 'JSON'",
+        season: 'string',
+        teamid: 'string',
+        numberofgames: 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/TeamSeasonStats/:season',
+    sValidator('param', type({ format: "'XML' | 'JSON'", season: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Tournament/:season',
+    sValidator('param', type({ format: "'XML' | 'JSON'", season: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/:format/teams', sValidator('param', type({ format: "'XML' | 'JSON'" })), (c) => { throw new Error('Not implemented') })

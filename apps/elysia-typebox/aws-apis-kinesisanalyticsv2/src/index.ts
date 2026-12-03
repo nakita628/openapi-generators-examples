@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetKinesisanalytics20180523Addapplicationcloudwatchloggingoption } from './modules/xAmzTargetKinesisanalytics20180523Addapplicationcloudwatchloggingoption'
+import { xAmzTargetKinesisanalytics20180523Addapplicationinput } from './modules/xAmzTargetKinesisanalytics20180523Addapplicationinput'
+import { xAmzTargetKinesisanalytics20180523Addapplicationinputprocessingconfiguration } from './modules/xAmzTargetKinesisanalytics20180523Addapplicationinputprocessingconfiguration'
+import { xAmzTargetKinesisanalytics20180523Addapplicationoutput } from './modules/xAmzTargetKinesisanalytics20180523Addapplicationoutput'
+import { xAmzTargetKinesisanalytics20180523Addapplicationreferencedatasource } from './modules/xAmzTargetKinesisanalytics20180523Addapplicationreferencedatasource'
+import { xAmzTargetKinesisanalytics20180523Addapplicationvpcconfiguration } from './modules/xAmzTargetKinesisanalytics20180523Addapplicationvpcconfiguration'
+import { xAmzTargetKinesisanalytics20180523Createapplication } from './modules/xAmzTargetKinesisanalytics20180523Createapplication'
+import { xAmzTargetKinesisanalytics20180523Createapplicationpresignedurl } from './modules/xAmzTargetKinesisanalytics20180523Createapplicationpresignedurl'
+import { xAmzTargetKinesisanalytics20180523Createapplicationsnapshot } from './modules/xAmzTargetKinesisanalytics20180523Createapplicationsnapshot'
+import { xAmzTargetKinesisanalytics20180523Deleteapplication } from './modules/xAmzTargetKinesisanalytics20180523Deleteapplication'
+import { xAmzTargetKinesisanalytics20180523Deleteapplicationcloudwatchloggingoption } from './modules/xAmzTargetKinesisanalytics20180523Deleteapplicationcloudwatchloggingoption'
+import { xAmzTargetKinesisanalytics20180523Deleteapplicationinputprocessingconfiguration } from './modules/xAmzTargetKinesisanalytics20180523Deleteapplicationinputprocessingconfiguration'
+import { xAmzTargetKinesisanalytics20180523Deleteapplicationoutput } from './modules/xAmzTargetKinesisanalytics20180523Deleteapplicationoutput'
+import { xAmzTargetKinesisanalytics20180523Deleteapplicationreferencedatasource } from './modules/xAmzTargetKinesisanalytics20180523Deleteapplicationreferencedatasource'
+import { xAmzTargetKinesisanalytics20180523Deleteapplicationsnapshot } from './modules/xAmzTargetKinesisanalytics20180523Deleteapplicationsnapshot'
+import { xAmzTargetKinesisanalytics20180523Deleteapplicationvpcconfiguration } from './modules/xAmzTargetKinesisanalytics20180523Deleteapplicationvpcconfiguration'
+import { xAmzTargetKinesisanalytics20180523Describeapplication } from './modules/xAmzTargetKinesisanalytics20180523Describeapplication'
+import { xAmzTargetKinesisanalytics20180523Describeapplicationsnapshot } from './modules/xAmzTargetKinesisanalytics20180523Describeapplicationsnapshot'
+import { xAmzTargetKinesisanalytics20180523Describeapplicationversion } from './modules/xAmzTargetKinesisanalytics20180523Describeapplicationversion'
+import { xAmzTargetKinesisanalytics20180523Discoverinputschema } from './modules/xAmzTargetKinesisanalytics20180523Discoverinputschema'
+import { xAmzTargetKinesisanalytics20180523Listapplicationsnapshots } from './modules/xAmzTargetKinesisanalytics20180523Listapplicationsnapshots'
+import { xAmzTargetKinesisanalytics20180523Listapplicationversions } from './modules/xAmzTargetKinesisanalytics20180523Listapplicationversions'
+import { xAmzTargetKinesisanalytics20180523Listapplications } from './modules/xAmzTargetKinesisanalytics20180523Listapplications'
+import { xAmzTargetKinesisanalytics20180523Listtagsforresource } from './modules/xAmzTargetKinesisanalytics20180523Listtagsforresource'
+import { xAmzTargetKinesisanalytics20180523Rollbackapplication } from './modules/xAmzTargetKinesisanalytics20180523Rollbackapplication'
+import { xAmzTargetKinesisanalytics20180523Startapplication } from './modules/xAmzTargetKinesisanalytics20180523Startapplication'
+import { xAmzTargetKinesisanalytics20180523Stopapplication } from './modules/xAmzTargetKinesisanalytics20180523Stopapplication'
+import { xAmzTargetKinesisanalytics20180523Tagresource } from './modules/xAmzTargetKinesisanalytics20180523Tagresource'
+import { xAmzTargetKinesisanalytics20180523Untagresource } from './modules/xAmzTargetKinesisanalytics20180523Untagresource'
+import { xAmzTargetKinesisanalytics20180523Updateapplication } from './modules/xAmzTargetKinesisanalytics20180523Updateapplication'
+import { xAmzTargetKinesisanalytics20180523Updateapplicationmaintenanceconfiguration } from './modules/xAmzTargetKinesisanalytics20180523Updateapplicationmaintenanceconfiguration'
+
+export const app = new Elysia()
+  .use(xAmzTargetKinesisanalytics20180523Addapplicationcloudwatchloggingoption)
+  .use(xAmzTargetKinesisanalytics20180523Addapplicationinput)
+  .use(xAmzTargetKinesisanalytics20180523Addapplicationinputprocessingconfiguration)
+  .use(xAmzTargetKinesisanalytics20180523Addapplicationoutput)
+  .use(xAmzTargetKinesisanalytics20180523Addapplicationreferencedatasource)
+  .use(xAmzTargetKinesisanalytics20180523Addapplicationvpcconfiguration)
+  .use(xAmzTargetKinesisanalytics20180523Createapplication)
+  .use(xAmzTargetKinesisanalytics20180523Createapplicationpresignedurl)
+  .use(xAmzTargetKinesisanalytics20180523Createapplicationsnapshot)
+  .use(xAmzTargetKinesisanalytics20180523Deleteapplication)
+  .use(xAmzTargetKinesisanalytics20180523Deleteapplicationcloudwatchloggingoption)
+  .use(xAmzTargetKinesisanalytics20180523Deleteapplicationinputprocessingconfiguration)
+  .use(xAmzTargetKinesisanalytics20180523Deleteapplicationoutput)
+  .use(xAmzTargetKinesisanalytics20180523Deleteapplicationreferencedatasource)
+  .use(xAmzTargetKinesisanalytics20180523Deleteapplicationsnapshot)
+  .use(xAmzTargetKinesisanalytics20180523Deleteapplicationvpcconfiguration)
+  .use(xAmzTargetKinesisanalytics20180523Describeapplication)
+  .use(xAmzTargetKinesisanalytics20180523Describeapplicationsnapshot)
+  .use(xAmzTargetKinesisanalytics20180523Describeapplicationversion)
+  .use(xAmzTargetKinesisanalytics20180523Discoverinputschema)
+  .use(xAmzTargetKinesisanalytics20180523Listapplicationsnapshots)
+  .use(xAmzTargetKinesisanalytics20180523Listapplicationversions)
+  .use(xAmzTargetKinesisanalytics20180523Listapplications)
+  .use(xAmzTargetKinesisanalytics20180523Listtagsforresource)
+  .use(xAmzTargetKinesisanalytics20180523Rollbackapplication)
+  .use(xAmzTargetKinesisanalytics20180523Startapplication)
+  .use(xAmzTargetKinesisanalytics20180523Stopapplication)
+  .use(xAmzTargetKinesisanalytics20180523Tagresource)
+  .use(xAmzTargetKinesisanalytics20180523Untagresource)
+  .use(xAmzTargetKinesisanalytics20180523Updateapplication)
+  .use(xAmzTargetKinesisanalytics20180523Updateapplicationmaintenanceconfiguration)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

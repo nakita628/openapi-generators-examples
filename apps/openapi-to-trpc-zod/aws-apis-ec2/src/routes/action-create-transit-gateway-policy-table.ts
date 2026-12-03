@@ -1,0 +1,31 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import { TagSpecificationSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const ActionCreateTransitGatewayPolicyTableRouter = t.router({
+  getActionCreateTransitGatewayPolicyTable: t.procedure
+    .input(
+      z.object({
+        TransitGatewayId: z.string(),
+        TagSpecifications: z.array(z.intersection(TagSpecificationSchema, z.any())).exactOptional(),
+        DryRun: z.boolean().exactOptional(),
+        Action: z.literal('CreateTransitGatewayPolicyTable'),
+        Version: z.literal('2016-11-15'),
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postActionCreateTransitGatewayPolicyTable: t.procedure
+    .input(
+      z.object({
+        Action: z.literal('CreateTransitGatewayPolicyTable'),
+        Version: z.literal('2016-11-15'),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

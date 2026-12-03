@@ -1,0 +1,2120 @@
+import { defineHandler } from 'hono/factory'
+import { Schema, SchemaTransformation } from 'effect'
+
+export const AddressSchema = Schema.StructWithRest(
+  Schema.Struct({
+    city: Schema.String.check(
+      Schema.makeFilter((input) => [...input].length <= 3000, {
+        expected: 'a string of at most 3000 characters',
+      }),
+    ).annotate({ description: 'The name of the city. Maximum length: 3000 characters.' }),
+    country: Schema.String.annotate({
+      description:
+        "The two-character ISO-3166-1 alpha-2 country code. For example, **US**.\n> If you don't know the country or are not collecting the country from the shopper, provide `country` as `ZZ`.",
+    }),
+    houseNumberOrName: Schema.String.check(
+      Schema.makeFilter((input) => [...input].length <= 3000, {
+        expected: 'a string of at most 3000 characters',
+      }),
+    ).annotate({
+      description: 'The number or name of the house. Maximum length: 3000 characters.',
+    }),
+    postalCode: Schema.String.annotate({
+      description:
+        'A maximum of five digits for an address in the US, or a maximum of ten characters for an address in all other countries.',
+    }),
+    stateOrProvince: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The two-character ISO 3166-2 state or province code. For example, **CA** in the US or **ON** in Canada.\n> Required for the US and Canada.',
+      }),
+    ),
+    street: Schema.String.check(
+      Schema.makeFilter((input) => [...input].length <= 3000, {
+        expected: 'a string of at most 3000 characters',
+      }),
+    ).annotate({
+      description:
+        'The name of the street. Maximum length: 3000 characters.\n> The house number should not be included in this field; it should be separately provided via `houseNumberOrName`.',
+    }),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      ['city', 'country', 'houseNumberOrName', 'postalCode', 'stateOrProvince', 'street'].includes(
+        key,
+      ),
+    ),
+  ),
+)
+
+export type Address = Schema.Schema.Type<typeof AddressSchema>
+
+export const AmountSchema = Schema.StructWithRest(
+  Schema.Struct({
+    currency: Schema.String.check(
+      Schema.makeFilter((input) => [...input].length === 3, {
+        expected: 'a string of 3 characters',
+      }),
+    ).annotate({
+      description:
+        'The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes) of the amount.',
+    }),
+    value: Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'The numeric value of the amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).',
+      }),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) => ['currency', 'value'].includes(key)),
+  ),
+)
+
+export type Amount = Schema.Schema.Type<typeof AmountSchema>
+
+export const BankAccountSchema = Schema.StructWithRest(
+  Schema.Struct({
+    bankAccountNumber: Schema.optionalKey(
+      Schema.String.annotate({ description: 'The bank account number (without separators).' }),
+    ),
+    bankCity: Schema.optionalKey(Schema.String.annotate({ description: 'The bank city.' })),
+    bankLocationId: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The location id of the bank. The field value is `nil` in most cases.',
+      }),
+    ),
+    bankName: Schema.optionalKey(Schema.String.annotate({ description: 'The name of the bank.' })),
+    bic: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The [Business Identifier Code](https://en.wikipedia.org/wiki/ISO_9362) (BIC) is the SWIFT address assigned to a bank. The field value is `nil` in most cases.',
+      }),
+    ),
+    countryCode: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Country code where the bank is located.\n\nA valid value is an ISO two-character country code (e.g. 'NL').",
+      }),
+    ),
+    iban: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The [International Bank Account Number](https://en.wikipedia.org/wiki/International_Bank_Account_Number) (IBAN).',
+      }),
+    ),
+    ownerName: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The name of the bank account holder.\nIf you submit a name with non-Latin characters, we automatically replace some of them with corresponding Latin characters to meet the FATF recommendations. For example:\n* χ12 is converted to ch12.\n* üA is converted to euA.\n* Peter Møller is converted to Peter Mller, because banks don't accept 'ø'.\nAfter replacement, the ownerName must have at least three alphanumeric characters (A-Z, a-z, 0-9), and at least one of them must be a valid Latin character (A-Z, a-z). For example:\n* John17 - allowed.\n* J17 - allowed.\n* 171 - not allowed.\n* John-7 - allowed.\n> If provided details don't match the required format, the response returns the error message: 203 'Invalid bank account holder name'.",
+      }),
+    ),
+    taxId: Schema.optionalKey(
+      Schema.String.annotate({ description: "The bank account holder's tax ID." }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'bankAccountNumber',
+        'bankCity',
+        'bankLocationId',
+        'bankName',
+        'bic',
+        'countryCode',
+        'iban',
+        'ownerName',
+        'taxId',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type BankAccount = Schema.Schema.Type<typeof BankAccountSchema>
+
+export const CardSchema = Schema.StructWithRest(
+  Schema.Struct({
+    cvc: Schema.optionalKey(
+      Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 1, {
+          expected: 'a string of at least 1 character',
+        }),
+        Schema.makeFilter((input) => [...input].length <= 20, {
+          expected: 'a string of at most 20 characters',
+        }),
+      ).annotate({
+        description:
+          'The [card verification code](https://docs.adyen.com/payments-fundamentals/payment-glossary#card-security-code-cvc-cvv-cid) (1-20 characters). Depending on the card brand, it is known also as:\n* CVV2/CVC2 – length: 3 digits\n* CID – length: 4 digits\n> If you are using [Client-Side Encryption](https://docs.adyen.com/classic-integration/cse-integration-ecommerce), the CVC code is present in the encrypted data. You must never post the card details to the server.\n> This field must be always present in a [one-click payment request](https://docs.adyen.com/classic-integration/recurring-payments).\n> When this value is returned in a response, it is always empty because it is not stored.',
+      }),
+    ),
+    expiryMonth: Schema.optionalKey(
+      Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 1, {
+          expected: 'a string of at least 1 character',
+        }),
+        Schema.makeFilter((input) => [...input].length <= 2, {
+          expected: 'a string of at most 2 characters',
+        }),
+      ).annotate({
+        description:
+          'The card expiry month.\nFormat: 2 digits, zero-padded for single digits. For example:\n* 03 = March\n* 11 = November',
+      }),
+    ),
+    expiryYear: Schema.optionalKey(
+      Schema.String.check(
+        Schema.makeFilter((input) => [...input].length === 4, {
+          expected: 'a string of 4 characters',
+        }),
+      ).annotate({ description: 'The card expiry year.\nFormat: 4 digits. For example: 2020' }),
+    ),
+    holderName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 1, {
+          expected: 'a string of at least 1 character',
+        }),
+        Schema.makeFilter((input) => [...input].length <= 50, {
+          expected: 'a string of at most 50 characters',
+        }),
+      ).annotate({ description: 'The name of the cardholder, as printed on the card.' }),
+    ),
+    issueNumber: Schema.optionalKey(
+      Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 1, {
+          expected: 'a string of at least 1 character',
+        }),
+        Schema.makeFilter((input) => [...input].length <= 2, {
+          expected: 'a string of at most 2 characters',
+        }),
+      ).annotate({ description: 'The issue number of the card (for some UK debit cards only).' }),
+    ),
+    number: Schema.optionalKey(
+      Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 4, {
+          expected: 'a string of at least 4 characters',
+        }),
+        Schema.makeFilter((input) => [...input].length <= 19, {
+          expected: 'a string of at most 19 characters',
+        }),
+      ).annotate({
+        description:
+          'The card number (4-19 characters). Do not use any separators.\nWhen this value is returned in a response, only the last 4 digits of the card number are returned.',
+      }),
+    ),
+    startMonth: Schema.optionalKey(
+      Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 1, {
+          expected: 'a string of at least 1 character',
+        }),
+        Schema.makeFilter((input) => [...input].length <= 2, {
+          expected: 'a string of at most 2 characters',
+        }),
+      ).annotate({
+        description: 'The month component of the start date (for some UK debit cards only).',
+      }),
+    ),
+    startYear: Schema.optionalKey(
+      Schema.String.check(
+        Schema.makeFilter((input) => [...input].length === 4, {
+          expected: 'a string of 4 characters',
+        }),
+      ).annotate({
+        description: 'The year component of the start date (for some UK debit cards only).',
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'cvc',
+        'expiryMonth',
+        'expiryYear',
+        'holderName',
+        'issueNumber',
+        'number',
+        'startMonth',
+        'startYear',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type Card = Schema.Schema.Type<typeof CardSchema>
+
+export const FraudCheckResultSchema = Schema.StructWithRest(
+  Schema.Struct({
+    accountScore: Schema.Number.check(Schema.isInt32()).annotate({
+      description: 'The fraud score generated by the risk check.',
+    }),
+    checkId: Schema.Number.check(Schema.isInt32()).annotate({
+      description: 'The ID of the risk check.',
+    }),
+    name: Schema.String.annotate({ description: 'The name of the risk check.' }),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) => ['accountScore', 'checkId', 'name'].includes(key)),
+  ),
+)
+
+export type FraudCheckResult = Schema.Schema.Type<typeof FraudCheckResultSchema>
+
+export const FraudCheckResultWrapperSchema = Schema.Struct({
+  FraudCheckResult: Schema.optionalKey(FraudCheckResultSchema),
+})
+
+export type FraudCheckResultWrapper = Schema.Schema.Type<typeof FraudCheckResultWrapperSchema>
+
+export const FraudResultSchema = Schema.StructWithRest(
+  Schema.Struct({
+    accountScore: Schema.Number.check(Schema.isInt32()).annotate({
+      description: 'The total fraud score generated by the risk checks.',
+    }),
+    results: Schema.optionalKey(
+      Schema.Array(FraudCheckResultWrapperSchema).annotate({
+        description: 'The result of the individual risk checks.',
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) => ['accountScore', 'results'].includes(key)),
+  ),
+)
+
+export type FraudResult = Schema.Schema.Type<typeof FraudResultSchema>
+
+export const NameSchema = Schema.StructWithRest(
+  Schema.Struct({
+    firstName: Schema.String.check(
+      Schema.makeFilter((input) => [...input].length <= 80, {
+        expected: 'a string of at most 80 characters',
+      }),
+    ).annotate({ description: 'The first name.' }),
+    lastName: Schema.String.check(
+      Schema.makeFilter((input) => [...input].length <= 80, {
+        expected: 'a string of at most 80 characters',
+      }),
+    ).annotate({ description: 'The last name.' }),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) => ['firstName', 'lastName'].includes(key)),
+  ),
+)
+
+export type Name = Schema.Schema.Type<typeof NameSchema>
+
+export const FundSourceSchema = Schema.StructWithRest(
+  Schema.Struct({
+    additionalData: Schema.optionalKey(
+      Schema.Record(Schema.String, Schema.String).annotate({
+        description: 'A map of name-value pairs for passing additional or industry-specific data.',
+      }),
+    ),
+    billingAddress: Schema.optionalKey(
+      AddressSchema.annotate({ description: 'The address where to send the invoice.' }),
+    ),
+    card: Schema.optionalKey(
+      CardSchema.annotate({
+        description:
+          'Credit card data.\n\nOptional if `shopperReference` and `selectedRecurringDetailReference` are provided.',
+      }),
+    ),
+    shopperEmail: Schema.optionalKey(
+      Schema.String.annotate({ description: 'Email address of the person.' }),
+    ),
+    shopperName: Schema.optionalKey(NameSchema.annotate({ description: 'Name of the person.' })),
+    telephoneNumber: Schema.optionalKey(
+      Schema.String.annotate({ description: 'Phone number of the person' }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'additionalData',
+        'billingAddress',
+        'card',
+        'shopperEmail',
+        'shopperName',
+        'telephoneNumber',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type FundSource = Schema.Schema.Type<typeof FundSourceSchema>
+
+export const ModifyRequestSchema = Schema.StructWithRest(
+  Schema.Struct({
+    additionalData: Schema.optionalKey(
+      Schema.Record(Schema.String, Schema.String).annotate({
+        description:
+          'This field contains additional data, which may be required for a particular payout request.',
+      }),
+    ),
+    merchantAccount: Schema.String.annotate({
+      description:
+        'The merchant account identifier, with which you want to process the transaction.',
+    }),
+    originalReference: Schema.String.annotate({
+      description: 'The PSP reference received in the `/submitThirdParty` response.',
+    }),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      ['additionalData', 'merchantAccount', 'originalReference'].includes(key),
+    ),
+  ),
+)
+
+export type ModifyRequest = Schema.Schema.Type<typeof ModifyRequestSchema>
+
+export const ModifyResponseSchema = Schema.StructWithRest(
+  Schema.Struct({
+    additionalData: Schema.optionalKey(
+      Schema.Record(Schema.String, Schema.String).annotate({
+        description:
+          'This field contains additional data, which may be returned in a particular response.',
+      }),
+    ),
+    pspReference: Schema.String.annotate({
+      description:
+        "Adyen's 16-character string reference associated with the transaction. This value is globally unique; quote it when communicating with us about this response.",
+    }),
+    response: Schema.String.annotate({
+      description:
+        'The response:\n* In case of success, it is either `payout-confirm-received` or `payout-decline-received`.\n* In case of an error, an informational message is returned.',
+    }),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) => ['additionalData', 'pspReference', 'response'].includes(key)),
+  ),
+)
+
+export type ModifyResponse = Schema.Schema.Type<typeof ModifyResponseSchema>
+
+export const RecurringSchema = Schema.StructWithRest(
+  Schema.Struct({
+    contract: Schema.optionalKey(
+      Schema.Literals([
+        'ONECLICK',
+        'ONECLICK,RECURRING',
+        'RECURRING',
+        'PAYOUT',
+        'EXTERNAL',
+      ]).annotate({
+        description:
+          'The type of recurring contract to be used.\nPossible values:\n* `ONECLICK` – Payment details can be used to initiate a one-click payment, where the shopper enters the [card security code (CVC/CVV)](https://docs.adyen.com/payments-fundamentals/payment-glossary#card-security-code-cvc-cvv-cid).\n* `RECURRING` – Payment details can be used without the card security code to initiate [card-not-present transactions](https://docs.adyen.com/payments-fundamentals/payment-glossary#card-not-present-cnp).\n* `ONECLICK,RECURRING` – Payment details can be used regardless of whether the shopper is on your site or not.\n* `PAYOUT` – Payment details can be used to [make a payout](https://docs.adyen.com/online-payments/online-payouts).\n* `EXTERNAL` - Use this when you store payment details and send the raw card number or network token directly in your API request.\n',
+      }),
+    ),
+    recurringDetailName: Schema.optionalKey(
+      Schema.String.annotate({ description: 'A descriptive name for this detail.' }),
+    ),
+    recurringExpiry: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isPattern(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ).annotate({
+        description:
+          'Date after which no further authorisations shall be performed. Only for 3D Secure 2.',
+      }),
+    ),
+    recurringFrequency: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'Minimum number of days between authorisations. Only for 3D Secure 2.',
+      }),
+    ),
+    tokenService: Schema.optionalKey(
+      Schema.Literals([
+        'VISATOKENSERVICE',
+        'MCTOKENSERVICE',
+        'AMEXTOKENSERVICE',
+        'TOKEN_SHARING',
+      ]).annotate({ description: 'The name of the token service.' }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'contract',
+        'recurringDetailName',
+        'recurringExpiry',
+        'recurringFrequency',
+        'tokenService',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type Recurring = Schema.Schema.Type<typeof RecurringSchema>
+
+export const PayoutRequestSchema = Schema.StructWithRest(
+  Schema.Struct({
+    amount: AmountSchema.annotate({
+      description:
+        'The amount information for the transaction (in [minor units](https://docs.adyen.com/development-resources/currency-codes)). For [BIN or card verification](https://docs.adyen.com/payment-methods/cards/bin-data-and-card-verification) requests, set amount to 0 (zero).',
+    }),
+    billingAddress: Schema.optionalKey(
+      AddressSchema.annotate({
+        description:
+          'The address where to send the invoice.\n> The `billingAddress` object is required in the following scenarios. Include all of the fields within this object.\n>* For 3D Secure 2 transactions in all browser-based and mobile implementations.\n>* For cross-border payouts to and from Canada.',
+      }),
+    ),
+    card: Schema.optionalKey(
+      CardSchema.annotate({
+        description:
+          'A container for card data.\n> Either `bankAccount` or `card` field must be provided in a payment request.',
+      }),
+    ),
+    fraudOffset: Schema.optionalKey(
+      Schema.Number.check(Schema.isInt32()).annotate({
+        description:
+          'An integer value that is added to the normal fraud score. The value can be either positive or negative.',
+      }),
+    ),
+    fundSource: Schema.optionalKey(
+      FundSourceSchema.annotate({ description: 'The person or entity funding the money.' }),
+    ),
+    merchantAccount: Schema.String.annotate({
+      description:
+        'The merchant account identifier, with which you want to process the transaction.',
+    }),
+    recurring: Schema.optionalKey(
+      RecurringSchema.annotate({
+        description:
+          'The recurring settings for the payment. Use this property when you want to enable [recurring payments](https://docs.adyen.com/classic-integration/recurring-payments).',
+      }),
+    ),
+    reference: Schema.String.annotate({
+      description:
+        'The reference to uniquely identify a payment. This reference is used in all communication with you about the payment status. We recommend using a unique value per payment; however, it is not a requirement.\nIf you need to provide multiple references for a transaction, separate them with hyphens ("-").\nMaximum length: 80 characters.',
+    }),
+    selectedRecurringDetailReference: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The `recurringDetailReference` you want to use for this payment. The value `LATEST` can be used to select the most recently stored recurring detail.',
+      }),
+    ),
+    shopperEmail: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The shopper's email address. We recommend that you provide this data, as it is used in velocity fraud checks. > Required for Visa and JCB transactions that require 3D Secure 2 authentication if you did not include the `telephoneNumber`.",
+      }),
+    ),
+    shopperInteraction: Schema.optionalKey(
+      Schema.Literals(['Ecommerce', 'ContAuth', 'Moto', 'POS']).annotate({
+        description:
+          'Specifies the sales channel, through which the shopper gives their card details, and whether the shopper is a returning customer.\nFor the web service API, Adyen assumes Ecommerce shopper interaction by default.\n\nThis field has the following possible values:\n* `Ecommerce` - Online transactions where the cardholder is present (online). For better authorisation rates, we recommend sending the card security code (CSC) along with the request.\n* `ContAuth` - Card on file and/or subscription transactions, where the cardholder is known to the merchant (returning customer). If the shopper is present (online), you can supply also the CSC to improve authorisation (one-click payment).\n* `Moto` - Mail-order and telephone-order transactions where the shopper is in contact with the merchant via email or telephone.\n* `POS` - Point-of-sale transactions where the shopper is physically present to make a payment using a secure payment terminal.',
+      }),
+    ),
+    shopperName: Schema.optionalKey(
+      NameSchema.annotate({ description: "The shopper's full name." }),
+    ),
+    shopperReference: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Required for recurring payments. \nYour reference to uniquely identify this shopper, for example user ID or account ID. The value is case-sensitive and must be at least three characters.\n> Your reference must not include personally identifiable information (PII) such as name or email address.',
+      }),
+    ),
+    telephoneNumber: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The shopper's telephone number.\n The phone number must include a plus sign (+) and a country code (1-3 digits), followed by the number (4-15 digits). If the value you provide does not follow the guidelines, we do not submit it for authentication.\n> Required for Visa and JCB transactions that require 3D Secure 2 authentication, if you did not include the `shopperEmail`.",
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'amount',
+        'billingAddress',
+        'card',
+        'fraudOffset',
+        'fundSource',
+        'merchantAccount',
+        'recurring',
+        'reference',
+        'selectedRecurringDetailReference',
+        'shopperEmail',
+        'shopperInteraction',
+        'shopperName',
+        'shopperReference',
+        'telephoneNumber',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type PayoutRequest = Schema.Schema.Type<typeof PayoutRequestSchema>
+
+export const ResponseAdditionalData3DSecureSchema = Schema.StructWithRest(
+  Schema.Struct({
+    cardHolderInfo: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Information provided by the issuer to the cardholder. If this field is present, you need to display this information to the cardholder. ',
+      }),
+    ),
+    cavv: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The Cardholder Authentication Verification Value (CAVV) for the 3D Secure authentication session, as a Base64-encoded 20-byte array.',
+      }),
+    ),
+    cavvAlgorithm: Schema.optionalKey(
+      Schema.String.annotate({ description: 'The CAVV algorithm used.' }),
+    ),
+    scaExemptionRequested: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Shows the [exemption type](https://docs.adyen.com/payments-fundamentals/psd2-sca-compliance-and-implementation-guide#specifypreferenceinyourapirequest) that Adyen requested for the payment.\n\n Possible values:\n* **lowValue** \n* **secureCorporate** \n* **trustedBeneficiary** \n* **transactionRiskAnalysis** ',
+      }),
+    ),
+    'threeds2.cardEnrolled': Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description: 'Indicates whether a card is enrolled for 3D Secure 2.',
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'cardHolderInfo',
+        'cavv',
+        'cavvAlgorithm',
+        'scaExemptionRequested',
+        'threeds2.cardEnrolled',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type ResponseAdditionalData3DSecure = Schema.Schema.Type<
+  typeof ResponseAdditionalData3DSecureSchema
+>
+
+export const ResponseAdditionalDataBillingAddressSchema = Schema.StructWithRest(
+  Schema.Struct({
+    'billingAddress.city': Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The billing address city passed in the payment request.',
+      }),
+    ),
+    'billingAddress.country': Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The billing address country passed in the payment request.\n\nExample: NL',
+      }),
+    ),
+    'billingAddress.houseNumberOrName': Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The billing address house number or name passed in the payment request.',
+      }),
+    ),
+    'billingAddress.postalCode': Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The billing address postal code passed in the payment request.\n\nExample: 1011 DJ',
+      }),
+    ),
+    'billingAddress.stateOrProvince': Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The billing address state or province passed in the payment request.\n\nExample: NH',
+      }),
+    ),
+    'billingAddress.street': Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The billing address street passed in the payment request.',
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'billingAddress.city',
+        'billingAddress.country',
+        'billingAddress.houseNumberOrName',
+        'billingAddress.postalCode',
+        'billingAddress.stateOrProvince',
+        'billingAddress.street',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type ResponseAdditionalDataBillingAddress = Schema.Schema.Type<
+  typeof ResponseAdditionalDataBillingAddressSchema
+>
+
+export const ResponseAdditionalDataCardSchema = Schema.StructWithRest(
+  Schema.Struct({
+    cardAltID: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'This is an ALT ID (alternate ID) mapped to the Card PAN.\n\n> Returned only in case of Ecommerce Card Payment in India',
+      }),
+    ),
+    cardBin: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The first six digits of the card number.\n\nThis is the [Bank Identification Number (BIN)](https://docs.adyen.com/get-started-with-adyen/payment-glossary#bank-identification-number-bin) for card numbers with a six-digit BIN.\n\nExample: 521234',
+      }),
+    ),
+    cardHolderName: Schema.optionalKey(
+      Schema.String.annotate({ description: 'The cardholder name passed in the payment request.' }),
+    ),
+    cardIssuingBank: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The bank or the financial institution granting lines of credit through card association branded payment cards. This information can be included when available.',
+      }),
+    ),
+    cardIssuingCountry: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The country where the card was issued.\n\nExample: US',
+      }),
+    ),
+    cardIssuingCurrency: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The currency in which the card is issued, if this information is available. Provided as the currency code or currency number from the ISO-4217 standard. \n\nExample: USD',
+      }),
+    ),
+    cardPaymentMethod: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The card payment method used for the transaction.\n\nExample: amex',
+      }),
+    ),
+    cardProductId: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The Card Product ID represents the type of card following card scheme product definitions and can be returned for Adyen Acquiring service level payments.\n\nExample values Visa:\n* **A** - Visa Traditional\n* **B** - Visa Traditional Rewards\n* **C** - Visa Signature\n* **D** - Visa Signature Preferred\n* **F** - Visa Classic\n\nExample values Mastercard:\n* **MCC** - Mastercard Card\n* **MCE** - Mastercard Electronic Card\n* **MCF** - Mastercard Corporate Fleet Card\n* **MCG** - Gold Mastercard Card\n* **MCH** - Mastercard Premium Charge\n* **MCI** - Mastercard Select Debit\n',
+      }),
+    ),
+    cardSummary: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The last four digits of a card number.\n\n> Returned only in case of a card payment.',
+      }),
+    ),
+    issuerBin: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The first eight digits of the card number. Only returned if the card number is 16 digits or more.\n\nThis is the [Bank Identification Number (BIN)](https://docs.adyen.com/get-started-with-adyen/payment-glossary#bank-identification-number-bin) for card numbers with an eight-digit BIN.\n\nExample: 52123423',
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'cardAltID',
+        'cardBin',
+        'cardHolderName',
+        'cardIssuingBank',
+        'cardIssuingCountry',
+        'cardIssuingCurrency',
+        'cardPaymentMethod',
+        'cardProductId',
+        'cardSummary',
+        'issuerBin',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type ResponseAdditionalDataCard = Schema.Schema.Type<typeof ResponseAdditionalDataCardSchema>
+
+export const ResponseAdditionalDataCommonSchema = Schema.StructWithRest(
+  Schema.Struct({
+    acquirerAccountCode: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The name of the Adyen acquirer account.\n\nExample: PayPalSandbox_TestAcquirer\n\n> Only relevant for PayPal transactions.',
+      }),
+    ),
+    acquirerCode: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The name of the acquirer processing the payment request.\n\nExample: TestPmmAcquirer',
+      }),
+    ),
+    acquirerReference: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The reference number that can be used for reconciliation in case a non-Adyen acquirer is used for settlement.\n\nExample: 7C9N3FNBKT9',
+      }),
+    ),
+    alias: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The Adyen alias of the card.\n\nExample: H167852639363479',
+      }),
+    ),
+    aliasType: Schema.optionalKey(
+      Schema.String.annotate({ description: 'The type of the card alias.\n\nExample: Default' }),
+    ),
+    authCode: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Authorisation code:\n* When the payment is authorised successfully, this field holds the authorisation code for the payment.\n* When the payment is not authorised, this field is empty.\n\nExample: 58747',
+      }),
+    ),
+    authorisationMid: Schema.optionalKey(
+      Schema.String.annotate({ description: 'Merchant ID known by the acquirer.' }),
+    ),
+    authorisedAmountCurrency: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The currency of the authorised amount, as a three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes).',
+      }),
+    ),
+    authorisedAmountValue: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Value of the amount authorised.\n\nThis amount is represented in minor units according to the [following table](https://docs.adyen.com/development-resources/currency-codes).',
+      }),
+    ),
+    avsResult: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The AVS result code of the payment, which provides information about the outcome of the AVS check.\n\nFor possible values, see [AVS](https://docs.adyen.com/risk-management/configure-standard-risk-rules/consistency-rules#billing-address-does-not-match-cardholder-address-avs).',
+      }),
+    ),
+    avsResultRaw: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'Raw AVS result received from the acquirer, where available.\n\nExample: D',
+      }),
+    ),
+    bic: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'BIC of a bank account.\n\nExample: TESTNL01\n\n> Only relevant for SEPA Direct Debit transactions.',
+      }),
+    ),
+    coBrandedWith: Schema.optionalKey(
+      Schema.String.annotate({ description: 'Includes the co-branded card information.' }),
+    ),
+    cvcResult: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The result of CVC verification.',
+        jsonSchemaExamples: ['1 Matches'],
+      }),
+    ),
+    cvcResultRaw: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The raw result of CVC verification.',
+        jsonSchemaExamples: ['M'],
+      }),
+    ),
+    dsTransID: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Supported for 3D Secure 2. The unique transaction identifier assigned by the DS to identify a single transaction.',
+      }),
+    ),
+    eci: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The Electronic Commerce Indicator returned from the schemes for the 3DS payment session.\n\nExample: 02',
+      }),
+    ),
+    expiryDate: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The expiry date on the card.\n\nExample: 6/2016\n\n> Returned only in case of a card payment.',
+      }),
+    ),
+    extraCostsCurrency: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The currency of the extra amount charged due to additional amounts set in the skin used in the HPP payment request.\n\nExample: EUR',
+      }),
+    ),
+    extraCostsValue: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The value of the extra amount charged due to additional amounts set in the skin used in the HPP payment request. The amount is in minor units.',
+      }),
+    ),
+    'fraudCheck-[itemNr]-[FraudCheckname]': Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The fraud score due to a particular fraud check. The fraud check name is found in the key of the key-value pair.',
+      }),
+    ),
+    fraudManualReview: Schema.optionalKey(
+      Schema.String.annotate({ description: 'Indicates if the payment is sent to manual review.' }),
+    ),
+    fraudResultType: Schema.optionalKey(
+      Schema.Literals(['AMBER', 'GREEN', 'RED']).annotate({
+        description:
+          'The fraud result properties of the payment. Possible values:\n* AMBER\n* GREEN\n* RED\n\n',
+      }),
+    ),
+    fraudRiskLevel: Schema.optionalKey(
+      Schema.Literals(['veryLow', 'low', 'medium', 'high', 'veryHigh']).annotate({
+        description:
+          'The risk level of the transaction as classified by the [machine learning](https://docs.adyen.com/risk-management/configure-your-risk-profile/machine-learning-rules/) fraud risk rule. The risk level indicates the likelihood that a transaction will result in a fraudulent dispute. Possible values:\n* veryLow\n* low\n* medium\n* high\n* veryHigh\n\n',
+      }),
+    ),
+    fundingSource: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Information regarding the funding type of the card. The possible return values are:\n* CHARGE\n* CREDIT\n* DEBIT\n* PREPAID\n* PREPAID_RELOADABLE\n\n* PREPAID_NONRELOADABLE\n* DEFFERED_DEBIT\n\n> This functionality requires additional configuration on Adyen's end. To enable it, contact the Support Team.\n\nFor receiving this field in the notification, enable **Include Funding Source** in **Notifications** > **Additional settings**.",
+      }),
+    ),
+    fundsAvailability: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Indicates availability of funds.\n\nVisa:\n* "I" (fast funds are supported)\n* "N" (otherwise)\n\nMastercard:\n* "I" (product type is Prepaid or Debit, or issuing country is in CEE/HGEM list)\n* "N" (otherwise)\n\n> Returned when you verify a card BIN or estimate costs, and only if payoutEligible is "Y" or "D".',
+      }),
+    ),
+    inferredRefusalReason: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Provides the more granular indication of why a transaction was refused. When a transaction fails with either "Refused", "Restricted Card", "Transaction Not Permitted", "Not supported" or "DeclinedNon Generic" refusalReason from the issuer, Adyen cross references its PSP-wide data for extra insight into the refusal reason. If an inferred refusal reason is available, the `inferredRefusalReason`, field is populated and the `refusalReason`, is set to "Not Supported".\n\nPossible values:\n\n* 3D Secure Mandated\n* Closed Account\n* ContAuth Not Supported\n* CVC Mandated\n* Ecommerce Not Allowed\n* Crossborder Not Supported\n* Card Updated\n\n* Low Authrate Bin\n* Non-reloadable prepaid card',
+      }),
+    ),
+    isCardCommercial: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'Indicates if the card is used for business purposes only.',
+      }),
+    ),
+    issuerCountry: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The issuing country of the card based on the BIN list that Adyen maintains.\n\nExample: JP',
+      }),
+    ),
+    liabilityShift: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'A Boolean value indicating whether a liability shift was offered for this payment.',
+      }),
+    ),
+    mcBankNetReferenceNumber: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The `mcBankNetReferenceNumber`, is a minimum of six characters and a maximum of nine characters long.\n\n> Contact Support Team to enable this field.',
+      }),
+    ),
+    merchantAdviceCode: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The Merchant Advice Code (MAC) can be returned by Mastercard issuers for refused payments. If present, the MAC contains information about why the payment failed, and whether it can be retried.\n\nFor more information see [Mastercard Merchant Advice Codes](https://docs.adyen.com/development-resources/raw-acquirer-responses#mastercard-merchant-advice-codes).',
+      }),
+    ),
+    merchantReference: Schema.optionalKey(
+      Schema.String.annotate({ description: 'The reference provided for the transaction.' }),
+    ),
+    networkProcessingMode: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Indicates the processing flow.\n\nPossible values:\n* **sale**: You do not need to separately capture the funds, because capture happens automatically as part of the transaction. \n* **auth**: If you have not [configured automatic capture for the transaction](https://docs.adyen.com/online-payments/capture#types-of-capture), you must manually capture the funds.',
+      }),
+    ),
+    networkTxReference: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Returned in the response if you are not tokenizing with Adyen and are using the Merchant-initiated transactions (MIT) framework from Mastercard or Visa.\n\nThis contains either the Mastercard Trace ID or the Visa Transaction ID.',
+      }),
+    ),
+    ownerName: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The owner name of a bank account.\n\nOnly relevant for SEPA Direct Debit transactions.',
+      }),
+    ),
+    paymentAccountReference: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The Payment Account Reference (PAR) value links a network token with the underlying primary account number (PAN). The PAR value consists of 29 uppercase alphanumeric characters.',
+      }),
+    ),
+    paymentMethod: Schema.optionalKey(
+      Schema.String.annotate({ description: 'The payment method used in the transaction.' }),
+    ),
+    paymentMethodVariant: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The Adyen sub-variant of the payment method used for the payment request.\n\nFor more information, refer to [PaymentMethodVariant](https://docs.adyen.com/development-resources/paymentmethodvariant).\n\nExample: mcpro',
+      }),
+    ),
+    payoutEligible: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Indicates whether a payout is eligible or not for this card.\n\nVisa:\n* "Y"\n* "N"\n\nMastercard:\n* "Y" (domestic and cross-border)\n\n* "D" (only domestic)\n* "N" (no MoneySend)\n* "U" (unknown)',
+      }),
+    ),
+    realtimeAccountUpdaterStatus: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The response code from the Real Time Account Updater service.\n\nPossible return values are:\n* CardChanged\n* CardExpiryChanged\n* CloseAccount\n\n* ContactCardAccountHolder',
+      }),
+    ),
+    receiptFreeText: Schema.optionalKey(
+      Schema.String.annotate({ description: 'Message to be displayed on the terminal.' }),
+    ),
+    'recurring.contractTypes': Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The recurring contract types applicable to the transaction.',
+      }),
+    ),
+    'recurring.firstPspReference': Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The `pspReference`, of the first recurring payment that created the recurring detail.\n\nThis functionality requires additional configuration on Adyen's end. To enable it, contact the Support Team.",
+      }),
+    ),
+    'recurring.recurringDetailReference': Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The reference that uniquely identifies the recurring transaction.',
+        jsonSchemaDeprecated: true,
+      }),
+    ),
+    'recurring.shopperReference': Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The provided reference of the shopper for a recurring transaction.',
+        jsonSchemaDeprecated: true,
+      }),
+    ),
+    recurringProcessingModel: Schema.optionalKey(
+      Schema.Literals(['CardOnFile', 'Subscription', 'UnscheduledCardOnFile']).annotate({
+        description: 'The processing model used for the recurring transaction.',
+      }),
+    ),
+    referred: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'If the payment is referred, this field is set to true.\n\nThis field is unavailable if the payment is referred and is usually not returned with ecommerce transactions.\n\nExample: true',
+      }),
+    ),
+    refusalReasonRaw: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Raw refusal reason received from the acquirer, where available.\n\nExample: AUTHORISED',
+      }),
+    ),
+    requestAmount: Schema.optionalKey(
+      Schema.String.annotate({ description: 'The amount of the payment request.' }),
+    ),
+    requestCurrencyCode: Schema.optionalKey(
+      Schema.String.annotate({ description: 'The currency of the payment request.' }),
+    ),
+    shopperInteraction: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The shopper interaction type of the payment request.\n\nExample: Ecommerce',
+      }),
+    ),
+    shopperReference: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The shopperReference passed in the payment request.\n\nExample: AdyenTestShopperXX',
+      }),
+    ),
+    terminalId: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The terminal ID used in a point-of-sale payment.\n\nExample: 06022622',
+      }),
+    ),
+    threeDAuthenticated: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'A Boolean value indicating whether 3DS authentication was completed on this payment.\n\nExample: true',
+      }),
+    ),
+    threeDAuthenticatedResponse: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The raw 3DS authentication result from the card issuer.\n\nExample: N',
+      }),
+    ),
+    threeDOffered: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'A Boolean value indicating whether 3DS was offered for this payment.\n\nExample: true',
+      }),
+    ),
+    threeDOfferedResponse: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The raw enrollment result from the 3DS directory services of the card schemes.\n\nExample: Y',
+      }),
+    ),
+    threeDSVersion: Schema.optionalKey(
+      Schema.String.annotate({ description: 'The 3D Secure 2 version.' }),
+    ),
+    'tokenization.shopperReference': Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The reference for the shopper that you sent when tokenizing the payment details.',
+      }),
+    ),
+    'tokenization.store.operationType': Schema.optionalKey(
+      Schema.Literals(['created', 'updated', 'alreadyExisting']).annotate({
+        description:
+          'The operation performed on the token. Possible values:\n\n* **created**: the token has been created.\n* **updated**: the existing token has been updated.\n* **alreadyExisting**: the details have already been stored.\n',
+      }),
+    ),
+    'tokenization.storedPaymentMethodId': Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The reference that uniquely identifies tokenized payment details.',
+      }),
+    ),
+    transactionLinkId: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Returned in the response for Mastercard payments.\n\nThis contains the Mastercard Transaction Link Identifier (TLID).',
+      }),
+    ),
+    visaTransactionId: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The `visaTransactionId`, has a fixed length of 15 numeric characters.\n\n> Contact Support Team to enable this field.',
+      }),
+    ),
+    xid: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The 3DS transaction ID of the 3DS session sent in notifications. The value is Base64-encoded and is returned for transactions with directoryResponse 'N' or 'Y'. \n\nExample: ODgxNDc2MDg2MDExODk5MAAAAAA=",
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'acquirerAccountCode',
+        'acquirerCode',
+        'acquirerReference',
+        'alias',
+        'aliasType',
+        'authCode',
+        'authorisationMid',
+        'authorisedAmountCurrency',
+        'authorisedAmountValue',
+        'avsResult',
+        'avsResultRaw',
+        'bic',
+        'coBrandedWith',
+        'cvcResult',
+        'cvcResultRaw',
+        'dsTransID',
+        'eci',
+        'expiryDate',
+        'extraCostsCurrency',
+        'extraCostsValue',
+        'fraudCheck-[itemNr]-[FraudCheckname]',
+        'fraudManualReview',
+        'fraudResultType',
+        'fraudRiskLevel',
+        'fundingSource',
+        'fundsAvailability',
+        'inferredRefusalReason',
+        'isCardCommercial',
+        'issuerCountry',
+        'liabilityShift',
+        'mcBankNetReferenceNumber',
+        'merchantAdviceCode',
+        'merchantReference',
+        'networkProcessingMode',
+        'networkTxReference',
+        'ownerName',
+        'paymentAccountReference',
+        'paymentMethod',
+        'paymentMethodVariant',
+        'payoutEligible',
+        'realtimeAccountUpdaterStatus',
+        'receiptFreeText',
+        'recurring.contractTypes',
+        'recurring.firstPspReference',
+        'recurring.recurringDetailReference',
+        'recurring.shopperReference',
+        'recurringProcessingModel',
+        'referred',
+        'refusalReasonRaw',
+        'requestAmount',
+        'requestCurrencyCode',
+        'shopperInteraction',
+        'shopperReference',
+        'terminalId',
+        'threeDAuthenticated',
+        'threeDAuthenticatedResponse',
+        'threeDOffered',
+        'threeDOfferedResponse',
+        'threeDSVersion',
+        'tokenization.shopperReference',
+        'tokenization.store.operationType',
+        'tokenization.storedPaymentMethodId',
+        'transactionLinkId',
+        'visaTransactionId',
+        'xid',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type ResponseAdditionalDataCommon = Schema.Schema.Type<
+  typeof ResponseAdditionalDataCommonSchema
+>
+
+export const ResponseAdditionalDataDomesticErrorSchema = Schema.StructWithRest(
+  Schema.Struct({
+    domesticRefusalReasonRaw: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The reason the transaction was declined, given by the local issuer. \nCurrently available for merchants in Japan.',
+      }),
+    ),
+    domesticShopperAdvice: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The action the shopper should take, in a local language. \nCurrently available in Japanese, for merchants in Japan.',
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      ['domesticRefusalReasonRaw', 'domesticShopperAdvice'].includes(key),
+    ),
+  ),
+)
+
+export type ResponseAdditionalDataDomesticError = Schema.Schema.Type<
+  typeof ResponseAdditionalDataDomesticErrorSchema
+>
+
+export const ResponseAdditionalDataInstallmentsSchema = Schema.StructWithRest(
+  Schema.Struct({
+    'installmentPaymentData.installmentType': Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Type of installment. The value of `installmentType` should be **IssuerFinanced**.',
+      }),
+    ),
+    'installmentPaymentData.option[itemNr].annualPercentageRate': Schema.optionalKey(
+      Schema.String.annotate({ description: 'Annual interest rate.' }),
+    ),
+    'installmentPaymentData.option[itemNr].firstInstallmentAmount': Schema.optionalKey(
+      Schema.String.annotate({ description: 'First Installment Amount in minor units.' }),
+    ),
+    'installmentPaymentData.option[itemNr].installmentFee': Schema.optionalKey(
+      Schema.String.annotate({ description: 'Installment fee amount in minor units.' }),
+    ),
+    'installmentPaymentData.option[itemNr].interestRate': Schema.optionalKey(
+      Schema.String.annotate({ description: 'Interest rate for the installment period.' }),
+    ),
+    'installmentPaymentData.option[itemNr].maximumNumberOfInstallments': Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'Maximum number of installments possible for this payment.',
+      }),
+    ),
+    'installmentPaymentData.option[itemNr].minimumNumberOfInstallments': Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'Minimum number of installments possible for this payment.',
+      }),
+    ),
+    'installmentPaymentData.option[itemNr].numberOfInstallments': Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'Total number of installments possible for this payment.',
+      }),
+    ),
+    'installmentPaymentData.option[itemNr].subsequentInstallmentAmount': Schema.optionalKey(
+      Schema.String.annotate({ description: 'Subsequent Installment Amount in minor units.' }),
+    ),
+    'installmentPaymentData.option[itemNr].totalAmountDue': Schema.optionalKey(
+      Schema.String.annotate({ description: 'Total amount in minor units.' }),
+    ),
+    'installmentPaymentData.paymentOptions': Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Possible values:\n* PayInInstallmentsOnly\n* PayInFullOnly\n* PayInFullOrInstallments',
+      }),
+    ),
+    'installments.value': Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The number of installments that the payment amount should be charged with.\n\nExample: 5\n> Only relevant for card payments in countries that support installments.',
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'installmentPaymentData.installmentType',
+        'installmentPaymentData.option[itemNr].annualPercentageRate',
+        'installmentPaymentData.option[itemNr].firstInstallmentAmount',
+        'installmentPaymentData.option[itemNr].installmentFee',
+        'installmentPaymentData.option[itemNr].interestRate',
+        'installmentPaymentData.option[itemNr].maximumNumberOfInstallments',
+        'installmentPaymentData.option[itemNr].minimumNumberOfInstallments',
+        'installmentPaymentData.option[itemNr].numberOfInstallments',
+        'installmentPaymentData.option[itemNr].subsequentInstallmentAmount',
+        'installmentPaymentData.option[itemNr].totalAmountDue',
+        'installmentPaymentData.paymentOptions',
+        'installments.value',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type ResponseAdditionalDataInstallments = Schema.Schema.Type<
+  typeof ResponseAdditionalDataInstallmentsSchema
+>
+
+export const ResponseAdditionalDataNetworkTokensSchema = Schema.StructWithRest(
+  Schema.Struct({
+    'networkToken.available': Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'Indicates whether a network token is available for the specified card.',
+      }),
+    ),
+    'networkToken.bin': Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The Bank Identification Number of a tokenized card, which is the first six digits of a card number.',
+      }),
+    ),
+    'networkToken.tokenSummary': Schema.optionalKey(
+      Schema.String.annotate({ description: 'The last four digits of a network token.' }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      ['networkToken.available', 'networkToken.bin', 'networkToken.tokenSummary'].includes(key),
+    ),
+  ),
+)
+
+export type ResponseAdditionalDataNetworkTokens = Schema.Schema.Type<
+  typeof ResponseAdditionalDataNetworkTokensSchema
+>
+
+export const ResponseAdditionalDataOpiSchema = Schema.StructWithRest(
+  Schema.Struct({
+    'opi.transToken': Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Returned in the response if you included `opi.includeTransToken: true` in an ecommerce payment request. This contains an Oracle Payment Interface token that you can store in your Oracle Opera database to identify tokenized ecommerce transactions. For more information and required settings, see [Oracle Opera](https://docs.adyen.com/plugins/oracle-opera#opi-token-ecommerce).',
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) => Object.keys(input).every((key) => ['opi.transToken'].includes(key))),
+)
+
+export type ResponseAdditionalDataOpi = Schema.Schema.Type<typeof ResponseAdditionalDataOpiSchema>
+
+export const ResponseAdditionalDataSepaSchema = Schema.StructWithRest(
+  Schema.Struct({
+    'sepadirectdebit.dateOfSignature': Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'The transaction signature date.\n\nFormat: yyyy-MM-dd',
+      }),
+    ),
+    'sepadirectdebit.mandateId': Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'Its value corresponds to the pspReference value of the transaction.',
+      }),
+    ),
+    'sepadirectdebit.sepadirectdebit.dueDate': Schema.optionalKey(
+      Schema.String.annotate({
+        description: "The date that the the shopper's bank account is charged.",
+      }),
+    ),
+    'sepadirectdebit.sequenceType': Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'This field can take one of the following values:\n* OneOff: (OOFF) Direct debit instruction to initiate exactly one direct debit transaction.\n\n* First: (FRST) Initial/first collection in a series of direct debit instructions.\n* Recurring: (RCUR) Direct debit instruction to carry out regular direct debit transactions initiated by the creditor.\n* Final: (FNAL) Last/final collection in a series of direct debit instructions.\n\nExample: OOFF',
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'sepadirectdebit.dateOfSignature',
+        'sepadirectdebit.mandateId',
+        'sepadirectdebit.sepadirectdebit.dueDate',
+        'sepadirectdebit.sequenceType',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type ResponseAdditionalDataSepa = Schema.Schema.Type<typeof ResponseAdditionalDataSepaSchema>
+
+export const ResponseAdditionalDataSwishSchema = Schema.StructWithRest(
+  Schema.Struct({
+    'swish.payerAlias': Schema.optionalKey(
+      Schema.String.annotate({ description: "A Swish shopper's telephone number." }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) => ['swish.payerAlias'].includes(key)),
+  ),
+)
+
+export type ResponseAdditionalDataSwish = Schema.Schema.Type<
+  typeof ResponseAdditionalDataSwishSchema
+>
+
+export const PayoutResponseSchema = Schema.StructWithRest(
+  Schema.Struct({
+    additionalData: Schema.optionalKey(
+      Schema.Record(Schema.String, Schema.String).annotate({
+        description:
+          'Contains additional information about the payment. Some data fields are included only if you select them first: Go to **Customer Area** > **Developers** > **Additional data**.',
+      }),
+    ),
+    authCode: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Authorisation code:\n* When the payment is authorised successfully, this field holds the authorisation code for the payment.\n* When the payment is not authorised, this field is empty.',
+      }),
+    ),
+    dccAmount: Schema.optionalKey(
+      AmountSchema.annotate({
+        description:
+          'Includes the currency of the conversion and the value of the transaction.\n> This value only applies if you have implemented Dynamic Currency Conversion. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new).',
+      }),
+    ),
+    dccSignature: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'Cryptographic signature used to verify `dccQuote`.\n> This value only applies if you have implemented Dynamic Currency Conversion. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new).',
+      }),
+    ),
+    fraudResult: Schema.optionalKey(
+      FraudResultSchema.annotate({ description: 'The fraud result properties of the payment.' }),
+    ),
+    issuerUrl: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The URL to direct the shopper to.\n> In case of SecurePlus, do not redirect a shopper to this URL.',
+      }),
+    ),
+    md: Schema.optionalKey(
+      Schema.String.check(
+        Schema.makeFilter((input) => [...input].length <= 20000, {
+          expected: 'a string of at most 20000 characters',
+        }),
+      ).annotate({ description: 'The payment session.' }),
+    ),
+    paRequest: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The 3D request data for the issuer.\n\nIf the value is **CUPSecurePlus-CollectSMSVerificationCode**, collect an SMS code from the shopper and pass it in the `/authorise3D` request. For more information, see [3D Secure](https://docs.adyen.com/classic-integration/3d-secure).',
+      }),
+    ),
+    pspReference: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Adyen's 16-character reference associated with the transaction/request. This value is globally unique; quote it when communicating with us about this request.",
+      }),
+    ),
+    refusalReason: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "If the payment's authorisation is refused or an error occurs during authorisation, this field holds Adyen's mapped reason for the refusal or a description of the error. When a transaction fails, the authorisation response includes `resultCode` and `refusalReason` values.\n\nFor more information, see [Refusal reasons](https://docs.adyen.com/development-resources/refusal-reasons).",
+      }),
+    ),
+    resultCode: Schema.optionalKey(
+      Schema.Literals([
+        'AuthenticationFinished',
+        'AuthenticationNotRequired',
+        'Authorised',
+        'Cancelled',
+        'ChallengeShopper',
+        'Error',
+        'IdentifyShopper',
+        'PartiallyAuthorised',
+        'Pending',
+        'PresentToShopper',
+        'Received',
+        'RedirectShopper',
+        'Refused',
+        'Success',
+      ]).annotate({
+        description:
+          "The result of the payment. For more information, see [Result codes](https://docs.adyen.com/online-payments/payment-result-codes).\n\nPossible values:\n\n* **AuthenticationFinished** – The payment has been successfully authenticated with 3D Secure 2. Returned for 3D Secure 2 authentication-only transactions.\n* **AuthenticationNotRequired** – The transaction does not require 3D Secure authentication. Returned for [standalone authentication-only integrations](https://docs.adyen.com/online-payments/3d-secure/other-3ds-flows/authentication-only).\n* **Authorised** – The payment was successfully authorised. This state serves as an indicator to proceed with the delivery of goods and services. This is a final state.\n* **Cancelled** – Indicates the payment has been cancelled (either by the shopper or the merchant) before processing was completed. This is a final state.\n* **ChallengeShopper** – The issuer requires further shopper interaction before the payment can be authenticated. Returned for 3D Secure 2 transactions.\n* **Error** – There was an error when the payment was being processed. The reason is given in the `refusalReason` field. This is a final state.\n* **IdentifyShopper** – The issuer requires the shopper's device fingerprint before the payment can be authenticated. Returned for 3D Secure 2 transactions.\n* **PartiallyAuthorised** – The payment has been authorised for a partial amount.\nThis happens for card payments when the merchant supports Partial Authorisations and the cardholder has insufficient funds.\n* **Pending** – Indicates that it is not possible to obtain the final status of the payment. This can happen if the systems providing final status information for the payment are unavailable, or if the shopper needs to take further action to complete the payment.\n* **PresentToShopper** – Indicates that the response contains additional information that you need to present to a shopper, so that they can use it to complete a payment.\n* **Received** – Indicates the payment has successfully been received by Adyen, and will be processed. This is the initial state for all payments.\n* **RedirectShopper** – Indicates the shopper should be redirected to an external web page or app to complete the authorisation.\n* **Refused** – Indicates the payment was refused. The reason is given in the `refusalReason` field. This is a final state.",
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'additionalData',
+        'authCode',
+        'dccAmount',
+        'dccSignature',
+        'fraudResult',
+        'issuerUrl',
+        'md',
+        'paRequest',
+        'pspReference',
+        'refusalReason',
+        'resultCode',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type PayoutResponse = Schema.Schema.Type<typeof PayoutResponseSchema>
+
+export const ServiceErrorSchema = Schema.StructWithRest(
+  Schema.Struct({
+    additionalData: Schema.optionalKey(
+      Schema.Record(Schema.String, Schema.String).annotate({
+        description:
+          'Contains additional information about the payment. Some data fields are included only if you select them first. Go to **Customer Area** > **Developers** > **Additional data**.',
+      }),
+    ),
+    errorCode: Schema.optionalKey(
+      Schema.String.annotate({ description: 'The error code mapped to the error message.' }),
+    ),
+    errorType: Schema.optionalKey(
+      Schema.String.annotate({ description: 'The category of the error.' }),
+    ),
+    message: Schema.optionalKey(
+      Schema.String.annotate({ description: 'A short explanation of the issue.' }),
+    ),
+    pspReference: Schema.optionalKey(
+      Schema.String.annotate({ description: 'The PSP reference of the payment.' }),
+    ),
+    status: Schema.optionalKey(
+      Schema.Number.check(Schema.isInt32()).annotate({ description: 'The HTTP response status.' }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      ['additionalData', 'errorCode', 'errorType', 'message', 'pspReference', 'status'].includes(
+        key,
+      ),
+    ),
+  ),
+)
+
+export type ServiceError = Schema.Schema.Type<typeof ServiceErrorSchema>
+
+export const StoreDetailAndSubmitRequestSchema = Schema.StructWithRest(
+  Schema.Struct({
+    additionalData: Schema.optionalKey(
+      Schema.Record(Schema.String, Schema.String).annotate({
+        description:
+          'This field contains additional data, which may be required for a particular request.',
+      }),
+    ),
+    amount: AmountSchema.annotate({
+      description: 'A container object for the payable amount information of the transaction.',
+    }),
+    bank: Schema.optionalKey(
+      BankAccountSchema.annotate({
+        description:
+          'A container for bank account data.\n> This field is mandatory if `card` is not provided.',
+      }),
+    ),
+    billingAddress: Schema.optionalKey(
+      AddressSchema.annotate({
+        description:
+          'The billing address.\n\n> The `billingAddress` object is required for cross-border payouts to and from Canada. Include all of the fields within this object.',
+      }),
+    ),
+    card: Schema.optionalKey(
+      CardSchema.annotate({
+        description:
+          'A container for card data.\n> This field is mandatory if `bank` is not provided.',
+      }),
+    ),
+    dateOfBirth: Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({
+      description:
+        'The date of birth.\nFormat: [ISO-8601](https://www.w3.org/TR/NOTE-datetime); example: YYYY-MM-DD\nFor Paysafecard it must be the same as used when registering the Paysafecard account.\n> This field is mandatory for natural persons.',
+    }),
+    entityType: Schema.Literals(['NaturalPerson', 'Company']).annotate({
+      description: 'The type of the entity the payout is processed for.',
+    }),
+    fraudOffset: Schema.optionalKey(
+      Schema.Number.check(Schema.isInt32()).annotate({
+        description:
+          'An integer value that is added to the normal fraud score. The value can be either positive or negative.',
+      }),
+    ),
+    merchantAccount: Schema.String.annotate({
+      description:
+        'The merchant account identifier, with which you want to process the transaction.',
+    }),
+    nationality: Schema.String.check(
+      Schema.makeFilter((input) => [...input].length <= 2, {
+        expected: 'a string of at most 2 characters',
+      }),
+    ).annotate({
+      description:
+        "The shopper's nationality.\n\nA valid value is an ISO 2-character country code (e.g. 'NL').",
+    }),
+    recurring: RecurringSchema.annotate({
+      description:
+        'A container for the type of recurring contract to be retrieved.\n\nThe recurring.contract must be set to `PAYOUT`',
+    }),
+    reference: Schema.String.annotate({
+      description:
+        'The merchant reference for this payment. This reference will be used in all communication to the merchant about the status of the payout. Although it is a good idea to make sure it is unique, this is not a requirement.',
+    }),
+    selectedBrand: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The name of the brand to make a payout to.\n\nFor Paysafecard it must be set to `paysafecard`.',
+      }),
+    ),
+    shopperEmail: Schema.String.annotate({ description: "The shopper's email address." }),
+    shopperName: Schema.optionalKey(
+      NameSchema.annotate({
+        description:
+          "The shopper's name.\n\nWhen the `entityType` is `Company`, the `shopperName.lastName` must contain the company name.",
+      }),
+    ),
+    shopperReference: Schema.String.annotate({
+      description: "The shopper's reference for the payment transaction.",
+    }),
+    shopperStatement: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The description of this payout. This description is shown on the bank statement of the shopper (if this is supported by the chosen payment method).',
+      }),
+    ),
+    socialSecurityNumber: Schema.optionalKey(
+      Schema.String.annotate({ description: "The shopper's social security number." }),
+    ),
+    telephoneNumber: Schema.optionalKey(
+      Schema.String.annotate({ description: "The shopper's phone number." }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'additionalData',
+        'amount',
+        'bank',
+        'billingAddress',
+        'card',
+        'dateOfBirth',
+        'entityType',
+        'fraudOffset',
+        'merchantAccount',
+        'nationality',
+        'recurring',
+        'reference',
+        'selectedBrand',
+        'shopperEmail',
+        'shopperName',
+        'shopperReference',
+        'shopperStatement',
+        'socialSecurityNumber',
+        'telephoneNumber',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type StoreDetailAndSubmitRequest = Schema.Schema.Type<
+  typeof StoreDetailAndSubmitRequestSchema
+>
+
+export const StoreDetailAndSubmitResponseSchema = Schema.StructWithRest(
+  Schema.Struct({
+    additionalData: Schema.optionalKey(
+      Schema.Record(Schema.String, Schema.String).annotate({
+        description:
+          'This field contains additional data, which may be returned in a particular response.',
+      }),
+    ),
+    pspReference: Schema.String.annotate({
+      description: 'A new reference to uniquely identify this request.',
+    }),
+    refusalReason: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'In case of refusal, an informational message for the reason.',
+      }),
+    ),
+    resultCode: Schema.String.annotate({
+      description:
+        'The response:\n\n* In case of success is payout-submit-received.\n* In case of an error, an informational message is returned.',
+    }),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      ['additionalData', 'pspReference', 'refusalReason', 'resultCode'].includes(key),
+    ),
+  ),
+)
+
+export type StoreDetailAndSubmitResponse = Schema.Schema.Type<
+  typeof StoreDetailAndSubmitResponseSchema
+>
+
+export const StoreDetailRequestSchema = Schema.StructWithRest(
+  Schema.Struct({
+    additionalData: Schema.optionalKey(
+      Schema.Record(Schema.String, Schema.String).annotate({
+        description:
+          'This field contains additional data, which may be required for a particular request.',
+      }),
+    ),
+    bank: Schema.optionalKey(
+      BankAccountSchema.annotate({
+        description:
+          'A container for bank account data.\n> This field is mandatory if `card` is not provided.',
+      }),
+    ),
+    billingAddress: Schema.optionalKey(
+      AddressSchema.annotate({
+        description:
+          'The billing address.\n\n> The `billingAddress` object is required for cross-border payouts to and from Canada. Include all of the fields within this object.',
+      }),
+    ),
+    card: Schema.optionalKey(
+      CardSchema.annotate({
+        description:
+          'A container for card data.\n> This field is mandatory if `bank` is not provided.',
+      }),
+    ),
+    dateOfBirth: Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({
+      description:
+        'The date of birth.\nFormat: [ISO-8601](https://www.w3.org/TR/NOTE-datetime); example: YYYY-MM-DD\nFor Paysafecard it must be the same as used when registering the Paysafecard account.\n> This field is mandatory for natural persons.',
+    }),
+    entityType: Schema.Literals(['NaturalPerson', 'Company']).annotate({
+      description: 'The type of the entity the payout is processed for.',
+    }),
+    fraudOffset: Schema.optionalKey(
+      Schema.Number.check(Schema.isInt32()).annotate({
+        description:
+          'An integer value that is added to the normal fraud score. The value can be either positive or negative.',
+      }),
+    ),
+    merchantAccount: Schema.String.annotate({
+      description:
+        'The merchant account identifier, with which you want to process the transaction.',
+    }),
+    nationality: Schema.String.check(
+      Schema.makeFilter((input) => [...input].length <= 2, {
+        expected: 'a string of at most 2 characters',
+      }),
+    ).annotate({
+      description:
+        "The shopper's nationality.\n\nA valid value is an ISO 2-character country code (e.g. 'NL').",
+    }),
+    recurring: RecurringSchema.annotate({
+      description:
+        'A container for the type of recurring contract to be retrieved.\n\nThe recurring.contract must be set to `PAYOUT`',
+    }),
+    selectedBrand: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The name of the brand to make a payout to.\n\nFor Paysafecard it must be set to `paysafecard`.',
+      }),
+    ),
+    shopperEmail: Schema.String.annotate({ description: "The shopper's email address." }),
+    shopperName: Schema.optionalKey(
+      NameSchema.annotate({
+        description:
+          "The shopper's name.\n\nWhen the `entityType` is `Company`, the `shopperName.lastName` must contain the company name.",
+      }),
+    ),
+    shopperReference: Schema.String.annotate({
+      description: "The shopper's reference for the payment transaction.",
+    }),
+    socialSecurityNumber: Schema.optionalKey(
+      Schema.String.annotate({ description: "The shopper's social security number." }),
+    ),
+    telephoneNumber: Schema.optionalKey(
+      Schema.String.annotate({ description: "The shopper's phone number." }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'additionalData',
+        'bank',
+        'billingAddress',
+        'card',
+        'dateOfBirth',
+        'entityType',
+        'fraudOffset',
+        'merchantAccount',
+        'nationality',
+        'recurring',
+        'selectedBrand',
+        'shopperEmail',
+        'shopperName',
+        'shopperReference',
+        'socialSecurityNumber',
+        'telephoneNumber',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type StoreDetailRequest = Schema.Schema.Type<typeof StoreDetailRequestSchema>
+
+export const StoreDetailResponseSchema = Schema.StructWithRest(
+  Schema.Struct({
+    additionalData: Schema.optionalKey(
+      Schema.Record(Schema.String, Schema.String).annotate({
+        description:
+          'This field contains additional data, which may be returned in a particular response.',
+      }),
+    ),
+    pspReference: Schema.String.annotate({
+      description: 'A new reference to uniquely identify this request.',
+    }),
+    recurringDetailReference: Schema.String.annotate({
+      description: 'The token which you can use later on for submitting the payout.',
+    }),
+    resultCode: Schema.String.annotate({
+      description:
+        'The result code of the transaction. `Success` indicates that the details were stored successfully.',
+    }),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      ['additionalData', 'pspReference', 'recurringDetailReference', 'resultCode'].includes(key),
+    ),
+  ),
+)
+
+export type StoreDetailResponse = Schema.Schema.Type<typeof StoreDetailResponseSchema>
+
+export const SubmitRequestSchema = Schema.StructWithRest(
+  Schema.Struct({
+    additionalData: Schema.optionalKey(
+      Schema.Record(Schema.String, Schema.String).annotate({
+        description:
+          'This field contains additional data, which may be required for a particular request.',
+      }),
+    ),
+    amount: AmountSchema.annotate({
+      description: 'A container object for the payable amount information of the transaction.',
+    }),
+    dateOfBirth: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isPattern(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ).annotate({
+        description:
+          'The date of birth.\nFormat: ISO-8601; example: YYYY-MM-DD\n\nFor Paysafecard it must be the same as used when registering the Paysafecard account.\n\n> This field is mandatory for natural persons. \n> This field is required to update the existing `dateOfBirth` that is associated with this recurring contract.',
+      }),
+    ),
+    entityType: Schema.optionalKey(
+      Schema.Literals(['NaturalPerson', 'Company']).annotate({
+        description:
+          'The type of the entity the payout is processed for.\n\nAllowed values:\n* NaturalPerson\n* Company\n> This field is required to update the existing `entityType` that is associated with this recurring contract.',
+      }),
+    ),
+    fraudOffset: Schema.optionalKey(
+      Schema.Number.check(Schema.isInt32()).annotate({
+        description:
+          'An integer value that is added to the normal fraud score. The value can be either positive or negative.',
+      }),
+    ),
+    merchantAccount: Schema.String.annotate({
+      description:
+        'The merchant account identifier you want to process the transaction request with.',
+    }),
+    nationality: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The shopper's nationality.\n\nA valid value is an ISO 2-character country code (e.g. 'NL').\n\n> This field is required to update the existing nationality that is associated with this recurring contract.",
+      }),
+    ),
+    recurring: RecurringSchema.annotate({
+      description:
+        'A container for the type of recurring contract to be retrieved.\n\nThe `recurring.contract` must be set to "PAYOUT".',
+    }),
+    reference: Schema.String.annotate({
+      description:
+        'The merchant reference for this payout. This reference will be used in all communication to the merchant about the status of the payout. Although it is a good idea to make sure it is unique, this is not a requirement.',
+    }),
+    selectedRecurringDetailReference: Schema.String.annotate({
+      description:
+        'This is the `recurringDetailReference` you want to use for this payout.\n\nYou can use the value LATEST to select the most recently used recurring detail.',
+    }),
+    shopperEmail: Schema.String.annotate({ description: "The shopper's email address." }),
+    shopperName: Schema.optionalKey(
+      NameSchema.annotate({
+        description:
+          "The shopper's name.\n\nIn case the `entityType` is `Company`, the `shopperName.lastName` must contain the company name.\n\n> This field is required to update the existing `shopperName` associated with a recurring contract.",
+      }),
+    ),
+    shopperReference: Schema.String.annotate({
+      description: "The shopper's reference for the payout transaction.",
+    }),
+    shopperStatement: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The description of this payout. This description is shown on the bank statement of the shopper (if this is supported by the chosen payment method).',
+      }),
+    ),
+    socialSecurityNumber: Schema.optionalKey(
+      Schema.String.annotate({ description: "The shopper's social security number." }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      [
+        'additionalData',
+        'amount',
+        'dateOfBirth',
+        'entityType',
+        'fraudOffset',
+        'merchantAccount',
+        'nationality',
+        'recurring',
+        'reference',
+        'selectedRecurringDetailReference',
+        'shopperEmail',
+        'shopperName',
+        'shopperReference',
+        'shopperStatement',
+        'socialSecurityNumber',
+      ].includes(key),
+    ),
+  ),
+)
+
+export type SubmitRequest = Schema.Schema.Type<typeof SubmitRequestSchema>
+
+export const SubmitResponseSchema = Schema.StructWithRest(
+  Schema.Struct({
+    additionalData: Schema.optionalKey(
+      Schema.Record(Schema.String, Schema.String).annotate({
+        description:
+          'This field contains additional data, which may be returned in a particular response.',
+      }),
+    ),
+    pspReference: Schema.String.annotate({
+      description: 'A new reference to uniquely identify this request.',
+    }),
+    refusalReason: Schema.optionalKey(
+      Schema.String.annotate({
+        description: 'In case of refusal, an informational message for the reason.',
+      }),
+    ),
+    resultCode: Schema.String.annotate({
+      description:
+        'The response:\n* In case of success, it is `payout-submit-received`.\n* In case of an error, an informational message is returned.',
+    }),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(
+  Schema.makeFilter((input) =>
+    Object.keys(input).every((key) =>
+      ['additionalData', 'pspReference', 'refusalReason', 'resultCode'].includes(key),
+    ),
+  ),
+)
+
+export type SubmitResponse = Schema.Schema.Type<typeof SubmitResponseSchema>
+
+export const ApiKeyAuthSecurityScheme = { type: 'apiKey', name: 'X-API-Key', in: 'header' }
+export const BasicAuthSecurityScheme = { type: 'http', scheme: 'basic' }
+
+export const Generic400Example = {
+  summary: 'Response code 400. Bad Request.',
+  value: { status: 400, errorCode: '702', message: 'Unexpected input: I', errorType: 'validation' },
+}
+export const PostConfirmThirdPartyConfirmThirdPartyExample = {
+  summary: 'Confirm a payout',
+  description: 'Confirm a previously submitted payout',
+  value: { merchantAccount: 'YOUR_MERCHANT_ACCOUNT', originalReference: '9913140798220028' },
+}
+export const PostConfirmThirdPartyConfirmThirdParty200Example = {
+  summary: "Example response for request 'confirmThirdParty'",
+  value: { pspReference: '991617894325358C', response: '[payout-confirm-received]' },
+}
+export const PostDeclineThirdPartyDeclineThirdPartyExample = {
+  summary: 'Cancel a payout',
+  description: 'Cancel a previously submitted payout',
+  value: { merchantAccount: 'YOUR_MERCHANT_ACCOUNT', originalReference: '9913140798220028' },
+}
+export const PostDeclineThirdPartyDeclineThirdParty200Example = {
+  summary: "Example response for request 'declineThirdParty'",
+  value: { pspReference: '991617894325360J', response: '[payout-decline-received]' },
+}
+export const PostPayoutPayoutB2cExample = {
+  summary: 'Instant card payout (B2C)',
+  description: 'Pay out to your sellers, customers, freelancers, etc',
+  value: {
+    amount: { value: 2500, currency: 'USD' },
+    card: {
+      number: '4111111111111111',
+      expiryMonth: '03',
+      expiryYear: '2030',
+      holderName: 'John Smith',
+    },
+    billingAddress: {
+      houseNumberOrName: '121',
+      street: 'Brannan Street',
+      city: 'Beverly Hills',
+      postalCode: '90210',
+      stateOrProvince: 'CA',
+      country: 'US',
+    },
+    merchantAccount: 'YOUR_MERCHANT_ACCOUNT',
+    reference: 'P9999999999999999',
+    shopperName: { firstName: 'John', lastName: 'Smith' },
+  },
+}
+export const PostPayoutPayoutP2pExample = {
+  summary: 'Instant card payout (P2P)',
+  description: 'Facilitate the transfer of money between two individuals',
+  value: {
+    amount: { value: 2500, currency: 'USD' },
+    card: {
+      number: '4111111111111111',
+      expiryMonth: '03',
+      expiryYear: '2030',
+      holderName: 'John Smith',
+    },
+    billingAddress: {
+      houseNumberOrName: '121',
+      street: 'Brannan Street',
+      city: 'Beverly Hills',
+      postalCode: '90210',
+      stateOrProvince: 'CA',
+      country: 'US',
+    },
+    fundSource: {
+      additionalData: { fundingSource: 'DEBIT' },
+      billingAddress: {
+        houseNumberOrName: '121',
+        street: 'Brannan Street',
+        city: 'Beverly Hills',
+        postalCode: '90210',
+        stateOrProvince: 'CA',
+        country: 'US',
+      },
+      card: {
+        expiryMonth: '03',
+        expiryYear: '2030',
+        holderName: 'Payer Name',
+        number: '4400000000000008',
+      },
+      shopperName: { firstName: 'Payer', lastName: 'Name' },
+    },
+    merchantAccount: 'YOUR_MERCHANT_ACCOUNT',
+    reference: 'P9999999999999999',
+    shopperName: { firstName: 'John', lastName: 'Smith' },
+  },
+}
+export const PostStoreDetailStoreDetail200Example = {
+  summary: "Example response for request 'storeDetail'",
+  value: {
+    pspReference: '991617894326362D',
+    recurringDetailReference: '9916178936754752',
+    resultCode: 'Success',
+  },
+}
+
+export const postConfirmThirdPartyHandler = defineHandler({
+  json: Schema.toStandardSchemaV1(ModifyRequestSchema),
+  response: Schema.toStandardSchemaV1(ModifyResponseSchema),
+})
+
+export const postDeclineThirdPartyHandler = defineHandler({
+  json: Schema.toStandardSchemaV1(ModifyRequestSchema),
+  response: Schema.toStandardSchemaV1(ModifyResponseSchema),
+})
+
+export const postPayoutHandler = defineHandler({
+  json: Schema.toStandardSchemaV1(PayoutRequestSchema),
+  response: Schema.toStandardSchemaV1(PayoutResponseSchema),
+})
+
+export const postStoreDetailHandler = defineHandler({
+  json: Schema.toStandardSchemaV1(StoreDetailRequestSchema),
+  response: Schema.toStandardSchemaV1(StoreDetailResponseSchema),
+})
+
+export const postStoreDetailAndSubmitThirdPartyHandler = defineHandler({
+  json: Schema.toStandardSchemaV1(StoreDetailAndSubmitRequestSchema),
+  response: Schema.toStandardSchemaV1(StoreDetailAndSubmitResponseSchema),
+})
+
+export const postSubmitThirdPartyHandler = defineHandler({
+  json: Schema.toStandardSchemaV1(SubmitRequestSchema),
+  response: Schema.toStandardSchemaV1(SubmitResponseSchema),
+})

@@ -1,0 +1,173 @@
+import { Elysia, t } from 'elysia'
+import {
+  BusinessMerchantCategorySchema,
+  CardInvitationAccountsSchema,
+  CardInvitationCardIdSchema,
+  CardInvitationCategoriesSchema,
+  CardInvitationCountriesSchema,
+  CardInvitationCreatedAtSchema,
+  CardInvitationCreatedHolderIdSchema,
+  CardInvitationCreatedResponseSchema,
+  CardInvitationExpiryDateSchema,
+  CardInvitationHolderIdSchema,
+  CardInvitationIdSchema,
+  CardInvitationLabelSchema,
+  CardInvitationResponseSchema,
+  CardInvitationSpendingPeriodSchema,
+  CardInvitationStateSchema,
+  CardInvitationUpdatedAtSchema,
+  CardInvitationUpdatedResponseSchema,
+  CardInvitationVirtualSchema,
+  CardInvitationsResponseSchema,
+  ErrorSchema,
+  ErrorUnauthorizedSchema,
+  ErrorUnprocessableEntitySchema,
+  ErrorWithStatusSchema,
+  MccControlTypeSchema,
+  MccControlsSchemaSchema,
+  MccsSchema,
+  MerchantControlsSchemaSchema,
+  SpendProgramSchema,
+  SpendingLimitPeriodicSchema,
+  SpendingLimitSingleTransactionSchema,
+  SpendingLimitsSchemaSchema,
+  SpendingPeriodSchemaSchema,
+  TransactionLimitCurrencySchema,
+} from '../../components/schemas'
+import { CardInvitationsModel } from './model'
+
+export const cardInvitations = new Elysia()
+  .model({
+    BusinessMerchantCategory: BusinessMerchantCategorySchema,
+    CardInvitationAccounts: CardInvitationAccountsSchema,
+    CardInvitationCardId: CardInvitationCardIdSchema,
+    CardInvitationCategories: CardInvitationCategoriesSchema,
+    CardInvitationCountries: CardInvitationCountriesSchema,
+    CardInvitationCreatedAt: CardInvitationCreatedAtSchema,
+    CardInvitationCreatedHolderId: CardInvitationCreatedHolderIdSchema,
+    CardInvitationCreatedResponse: CardInvitationCreatedResponseSchema,
+    CardInvitationExpiryDate: CardInvitationExpiryDateSchema,
+    CardInvitationHolderId: CardInvitationHolderIdSchema,
+    CardInvitationId: CardInvitationIdSchema,
+    CardInvitationLabel: CardInvitationLabelSchema,
+    CardInvitationResponse: CardInvitationResponseSchema,
+    CardInvitationSpendingPeriod: CardInvitationSpendingPeriodSchema,
+    CardInvitationState: CardInvitationStateSchema,
+    CardInvitationUpdatedAt: CardInvitationUpdatedAtSchema,
+    CardInvitationUpdatedResponse: CardInvitationUpdatedResponseSchema,
+    CardInvitationVirtual: CardInvitationVirtualSchema,
+    CardInvitationsResponse: CardInvitationsResponseSchema,
+    Error: ErrorSchema,
+    ErrorUnauthorized: ErrorUnauthorizedSchema,
+    ErrorUnprocessableEntity: ErrorUnprocessableEntitySchema,
+    ErrorWithStatus: ErrorWithStatusSchema,
+    MccControlType: MccControlTypeSchema,
+    MccControlsSchema: MccControlsSchemaSchema,
+    Mccs: MccsSchema,
+    MerchantControlsSchema: MerchantControlsSchemaSchema,
+    SpendProgram: SpendProgramSchema,
+    SpendingLimitPeriodic: SpendingLimitPeriodicSchema,
+    SpendingLimitSingleTransaction: SpendingLimitSingleTransactionSchema,
+    SpendingLimitsSchema: SpendingLimitsSchemaSchema,
+    SpendingPeriodSchema: SpendingPeriodSchemaSchema,
+    TransactionLimitCurrency: TransactionLimitCurrencySchema,
+  })
+  .get('/card-invitations', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: CardInvitationsModel.getCardInvitationsQuery,
+    headers: CardInvitationsModel.getCardInvitationsHeaders,
+    response: {
+      200: CardInvitationsModel.getCardInvitationsResponse200,
+      400: 'Error',
+      401: 'ErrorUnauthorized',
+      default: 'Error',
+    },
+    detail: {
+      tags: ['Card invitations'],
+      summary: 'Retrieve a list of card invitations',
+      description:
+        "Get the list of all card invitations in your organisation.\n\nThe results are paginated and sorted by the `created_at` date in reverse chronological order.\n\n:::note\nTo increase your account's card limits, please contact [Revolut API Support](mailto:api-requests@revolut.com).\n:::\n\nFor more information, see the guides: [Manage card invitations](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-card-invitations).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Cards** | Card invitations | Read | `card-invitations:read` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+      operationId: 'getCardInvitations',
+      security: [{ ApiKey: [] }, { AccessToken: ['READ'] }],
+    },
+  })
+  .post('/card-invitations', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: CardInvitationsModel.createCardInvitationHeaders,
+    body: CardInvitationsModel.createCardInvitationBody,
+    response: {
+      200: 'CardInvitationCreatedResponse',
+      400: 'Error',
+      401: 'ErrorUnauthorized',
+      404: 'Error',
+      422: 'ErrorUnprocessableEntity',
+      429: 'Error',
+      default: 'Error',
+    },
+    detail: {
+      tags: ['Card invitations'],
+      summary: 'Create a card invitation',
+      description:
+        "Create an invitation for a virtual [team member card](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards) for a new, not-yet-onboarded team member.\nWhen the team member completes onboarding before the invitation's expiry date, the invitation will automatically be claimed, and the card will then be issued for the team member immediately.\n\n:::note\nTo increase your account's card limits, please contact [Revolut API Support](mailto:api-requests@revolut.com).\n:::\n\nFor more information, see the guides: [Manage card invitations](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-card-invitations).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Cards** | Card invitations | Write | `card-invitations:write` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+      operationId: 'createCardInvitation',
+      security: [{ ApiKey: [] }, { AccessToken: ['WRITE'] }],
+    },
+  })
+  .get('/card-invitations/:card_invitation_id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: CardInvitationsModel.getCardInvitationParams,
+    headers: CardInvitationsModel.getCardInvitationHeaders,
+    response: {
+      200: 'CardInvitationResponse',
+      400: 'Error',
+      401: 'ErrorUnauthorized',
+      404: 'Error',
+      default: 'Error',
+    },
+    detail: {
+      tags: ['Card invitations'],
+      summary: 'Retrieve card invitation details',
+      description:
+        "Get the details of a specific card invitation, based on its ID.\n\n:::note\nTo increase your account's card limits, please contact [Revolut API Support](mailto:api-requests@revolut.com).\n:::\n\nFor more information, see the guides: [Manage card invitations](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-card-invitations).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Cards** | Card invitations | Read | `card-invitations:read` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+      operationId: 'getCardInvitation',
+      security: [{ ApiKey: [] }, { AccessToken: ['READ'] }],
+    },
+  })
+  .patch('/card-invitations/:card_invitation_id', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: CardInvitationsModel.updateCardInvitationParams,
+    headers: CardInvitationsModel.updateCardInvitationHeaders,
+    body: CardInvitationsModel.updateCardInvitationBody,
+    response: {
+      200: 'CardInvitationUpdatedResponse',
+      400: 'Error',
+      401: 'ErrorUnauthorized',
+      404: 'Error',
+      422: 'ErrorUnprocessableEntity',
+      default: 'Error',
+    },
+    detail: {
+      tags: ['Card invitations'],
+      summary: 'Update card invitation settings',
+      description:
+        "Update settings for a specific card invitation, based on its ID.\nYou can update successfully created invitations that have not been claimed yet (`state=created`).\n\n:::note\nTo increase your account's card limits, please contact [Revolut API Support](mailto:api-requests@revolut.com).\n:::\n\nFor more information, see the guides: [Manage card invitations](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-card-invitations).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Cards** | Card invitations | Write | `card-invitations:write` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+      operationId: 'updateCardInvitation',
+      security: [{ ApiKey: [] }, { AccessToken: ['WRITE'] }],
+    },
+  })
+  .post('/card-invitations/:card_invitation_id/cancel', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: CardInvitationsModel.cancelCardInvitationParams,
+    headers: CardInvitationsModel.cancelCardInvitationHeaders,
+    response: {
+      204: t.Void(),
+      400: 'Error',
+      401: 'ErrorUnauthorized',
+      404: 'Error',
+      422: 'ErrorUnprocessableEntity',
+      default: 'Error',
+    },
+    detail: {
+      tags: ['Card invitations'],
+      summary: 'Cancel a card invitation',
+      description:
+        "Cancel a specific card invitation, based on its ID.\n\n:::note\nTo increase your account's card limits, please contact [Revolut API Support](mailto:api-requests@revolut.com).\n:::\n\nYou can cancel successfully created invitations that have not been claimed yet (`state=created`).\n\nOnce the card invitation is cancelled, it cannot be claimed or reactivated.\n\nA successful response does not get any content in return.\n\nFor more information, see the guides: [Manage card invitations](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-card-invitations).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Cards** | Card invitations | Write | `card-invitations:write` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).",
+      operationId: 'cancelCardInvitation',
+      security: [{ ApiKey: [] }, { AccessToken: ['WRITE'] }],
+    },
+  })

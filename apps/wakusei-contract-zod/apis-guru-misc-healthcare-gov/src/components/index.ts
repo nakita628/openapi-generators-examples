@@ -1,0 +1,253 @@
+import * as z from 'zod'
+
+export const ArticlesListSchema = z.object({
+  articles: z
+    .array(
+      z.object({
+        bite: z.string().exactOptional(),
+        categories: z.array(z.array(z.string())).exactOptional(),
+        content: z.string().exactOptional(),
+        date: z.string().exactOptional(),
+        excerpt: z.string().exactOptional(),
+        featured: z.boolean().exactOptional(),
+        id: z.string().exactOptional(),
+        lang: z.string().exactOptional(),
+        layout: z.string().exactOptional(),
+        'meta-description': z.string().exactOptional(),
+        'meta-title': z.string().exactOptional(),
+        path: z.string().exactOptional(),
+        published: z.boolean().exactOptional(),
+        related: z.array(z.array(z.string())).exactOptional(),
+        'seo-keywords': z.string().exactOptional(),
+        sort: z.number().exactOptional(),
+        tags: z.array(z.array(z.any())).exactOptional(),
+        title: z.string().exactOptional(),
+        'title-short': z.string().exactOptional(),
+        topics: z.array(z.array(z.string())).exactOptional(),
+        url: z.string().exactOptional(),
+      }),
+    )
+    .exactOptional(),
+})
+
+export type ArticlesListSchema = z.infer<typeof ArticlesListSchema>
+
+export const BlogListSchema = z.object({
+  blog: z
+    .array(
+      z.array(
+        z.object({
+          categories: z.array(z.array(z.string())).exactOptional(),
+          content: z.string().exactOptional(),
+          date: z.string().exactOptional(),
+          lang: z.string().exactOptional(),
+          layout: z.string().exactOptional(),
+          'meta-description': z.string().exactOptional(),
+          'meta-title': z.string().exactOptional(),
+          published: z.boolean().exactOptional(),
+          'seo-keywords': z.string().exactOptional(),
+          sort: z.number().exactOptional(),
+          tags: z.array(z.array(z.any())).exactOptional(),
+          title: z.string().exactOptional(),
+          topics: z.array(z.array(z.string())).exactOptional(),
+          url: z.string().exactOptional(),
+        }),
+      ),
+    )
+    .exactOptional(),
+})
+
+export type BlogListSchema = z.infer<typeof BlogListSchema>
+
+export const BlogPageSchema = z.object({
+  categories: z.array(z.array(z.string())).exactOptional(),
+  content: z.string().exactOptional(),
+  date: z.string().exactOptional(),
+  excerpt: z.string().exactOptional(),
+  id: z.string().exactOptional(),
+  lang: z.string().exactOptional(),
+  layout: z.string().exactOptional(),
+  'meta-description': z.string().exactOptional(),
+  'meta-title': z.string().exactOptional(),
+  path: z.string().exactOptional(),
+  published: z.boolean().exactOptional(),
+  'seo-keywords': z.string().exactOptional(),
+  sort: z.number().exactOptional(),
+  tags: z.array(z.array(z.any())).exactOptional(),
+  title: z.string().exactOptional(),
+  topics: z.array(z.array(z.string())).exactOptional(),
+  url: z.string().exactOptional(),
+})
+
+export type BlogPageSchema = z.infer<typeof BlogPageSchema>
+
+export const GlossaryListSchema = z.object({
+  glossary: z
+    .array(
+      z.object({
+        categories: z.array(z.string()).exactOptional(),
+        content: z.string().exactOptional(),
+        date: z.string().exactOptional(),
+        excerpt: z.string().exactOptional(),
+        id: z.string().exactOptional(),
+        lang: z.string().exactOptional(),
+        layout: z.string().exactOptional(),
+        path: z.string().exactOptional(),
+        published: z.boolean().exactOptional(),
+        sort: z.number().exactOptional(),
+        tags: z.array(z.string()).exactOptional(),
+        title: z.string().exactOptional(),
+        url: z.string().exactOptional(),
+      }),
+    )
+    .exactOptional(),
+})
+
+export type GlossaryListSchema = z.infer<typeof GlossaryListSchema>
+
+export const GlossaryPageSchema = z.object({
+  categories: z.array(z.string()).exactOptional(),
+  content: z.string().exactOptional(),
+  date: z.string().exactOptional(),
+  excerpt: z.string().exactOptional(),
+  id: z.string().exactOptional(),
+  lang: z.string().exactOptional(),
+  layout: z.string().exactOptional(),
+  path: z.string().exactOptional(),
+  published: z.boolean().exactOptional(),
+  sort: z.number().exactOptional(),
+  tags: z.array(z.string()).exactOptional(),
+  title: z.string().exactOptional(),
+  url: z.string().exactOptional(),
+})
+
+export type GlossaryPageSchema = z.infer<typeof GlossaryPageSchema>
+
+export const PageSchema = z.object({
+  categories: z.array(z.array(z.any())).exactOptional(),
+  content: z.string().exactOptional(),
+  date: z.string().exactOptional(),
+  excerpt: z.string().exactOptional(),
+  experience: z.string().exactOptional(),
+  id: z.string().exactOptional(),
+  lang: z.string().exactOptional(),
+  layout: z.string().exactOptional(),
+  path: z.string().exactOptional(),
+  published: z.boolean().exactOptional(),
+  sort: z.number().exactOptional(),
+  tags: z.array(z.array(z.any())).exactOptional(),
+  title: z.string().exactOptional(),
+  url: z.string().exactOptional(),
+})
+
+export type PageSchema = z.infer<typeof PageSchema>
+
+export const QuestionPageSchema = z.object({
+  categories: z.array(z.string()).exactOptional(),
+  content: z.string().exactOptional(),
+  date: z.string().exactOptional(),
+  excerpt: z.string().exactOptional(),
+  id: z.string().exactOptional(),
+  lang: z.string().exactOptional(),
+  path: z.string().exactOptional(),
+  published: z.boolean().exactOptional(),
+  sort: z.number().exactOptional(),
+  tags: z.array(z.string()).exactOptional(),
+  title: z.string().exactOptional(),
+  url: z.string().exactOptional(),
+})
+
+export type QuestionPageSchema = z.infer<typeof QuestionPageSchema>
+
+export const QuestionsListSchema = z.object({
+  questions: z
+    .array(
+      z.object({
+        categories: z.array(z.string()).exactOptional(),
+        content: z.string().exactOptional(),
+        date: z.string().exactOptional(),
+        excerpt: z.string().exactOptional(),
+        id: z.string().exactOptional(),
+        lang: z.string().exactOptional(),
+        path: z.string().exactOptional(),
+        published: z.boolean().exactOptional(),
+        sort: z.number().exactOptional(),
+        tags: z.array(z.string()).exactOptional(),
+        title: z.string().exactOptional(),
+        url: z.string().exactOptional(),
+      }),
+    )
+    .exactOptional(),
+})
+
+export type QuestionsListSchema = z.infer<typeof QuestionsListSchema>
+
+export const StatePageSchema = z.object({
+  categories: z.array(z.array(z.any())).exactOptional(),
+  content: z.string().exactOptional(),
+  date: z.string().exactOptional(),
+  excerpt: z.string().exactOptional(),
+  id: z.string().exactOptional(),
+  lang: z.string().exactOptional(),
+  path: z.string().exactOptional(),
+  sort: z.number().exactOptional(),
+  stateurl: z.string().exactOptional(),
+  tags: z.array(z.array(z.string())).exactOptional(),
+  title: z.string().exactOptional(),
+  url: z.string().exactOptional(),
+})
+
+export type StatePageSchema = z.infer<typeof StatePageSchema>
+
+export const StatesListSchema = z.object({
+  states: z
+    .array(
+      z.array(
+        z.object({
+          categories: z.array(z.array(z.any())).exactOptional(),
+          content: z.string().exactOptional(),
+          date: z.string().exactOptional(),
+          excerpt: z.string().exactOptional(),
+          id: z.string().exactOptional(),
+          lang: z.string().exactOptional(),
+          path: z.string().exactOptional(),
+          sort: z.number().exactOptional(),
+          stateurl: z.string().exactOptional(),
+          tags: z.array(z.array(z.string())).exactOptional(),
+          title: z.string().exactOptional(),
+          url: z.string().exactOptional(),
+        }),
+      ),
+    )
+    .exactOptional(),
+})
+
+export type StatesListSchema = z.infer<typeof StatesListSchema>
+
+export const TopicsListSchema = z.object({
+  topics: z
+    .array(
+      z.object({
+        articleorder: z.array(z.array(z.string())).exactOptional(),
+        categories: z.array(z.array(z.any())).exactOptional(),
+        content: z.string().exactOptional(),
+        date: z.string().exactOptional(),
+        excerpt: z.string().exactOptional(),
+        id: z.string().exactOptional(),
+        lang: z.string().exactOptional(),
+        layout: z.string().exactOptional(),
+        'meta-description': z.string().exactOptional(),
+        'meta-title': z.string().exactOptional(),
+        order: z.number().exactOptional(),
+        path: z.string().exactOptional(),
+        published: z.boolean().exactOptional(),
+        sort: z.number().exactOptional(),
+        tags: z.array(z.array(z.string())).exactOptional(),
+        title: z.string().exactOptional(),
+        url: z.string().exactOptional(),
+      }),
+    )
+    .exactOptional(),
+})
+
+export type TopicsListSchema = z.infer<typeof TopicsListSchema>

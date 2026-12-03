@@ -1,0 +1,73 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  DeploymentStatusSchema,
+  InternalServerExceptionSchema,
+  ListServiceInstancesFilterSchema,
+  ListServiceInstancesFilterBySchema,
+  ListServiceInstancesFilterListSchema,
+  ListServiceInstancesFilterValueSchema,
+  ListServiceInstancesInputSchema,
+  ListServiceInstancesOutputSchema,
+  ListServiceInstancesSortBySchema,
+  MaxPageResultsSchema,
+  NextTokenSchema,
+  ResourceNameSchema,
+  ResourceNotFoundExceptionSchema,
+  ServiceInstanceArnSchema,
+  ServiceInstanceSummarySchema,
+  ServiceInstanceSummaryListSchema,
+  SortOrderSchema,
+  StatusMessageSchema,
+  TemplateVersionPartSchema,
+  ThrottlingExceptionSchema,
+  TimestampSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsproton20200720ListserviceinstancesModel } from './model'
+
+export const xAmzTargetAwsproton20200720Listserviceinstances = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    DeploymentStatus: DeploymentStatusSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ListServiceInstancesFilter: ListServiceInstancesFilterSchema,
+    ListServiceInstancesFilterBy: ListServiceInstancesFilterBySchema,
+    ListServiceInstancesFilterList: ListServiceInstancesFilterListSchema,
+    ListServiceInstancesFilterValue: ListServiceInstancesFilterValueSchema,
+    ListServiceInstancesInput: ListServiceInstancesInputSchema,
+    ListServiceInstancesOutput: ListServiceInstancesOutputSchema,
+    ListServiceInstancesSortBy: ListServiceInstancesSortBySchema,
+    MaxPageResults: MaxPageResultsSchema,
+    NextToken: NextTokenSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ServiceInstanceArn: ServiceInstanceArnSchema,
+    ServiceInstanceSummary: ServiceInstanceSummarySchema,
+    ServiceInstanceSummaryList: ServiceInstanceSummaryListSchema,
+    SortOrder: SortOrderSchema,
+    StatusMessage: StatusMessageSchema,
+    TemplateVersionPart: TemplateVersionPartSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Timestamp: TimestampSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AwsProton20200720.ListServiceInstances', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetAwsproton20200720ListserviceinstancesModel.ListServiceInstancesQuery,
+    headers: XAmzTargetAwsproton20200720ListserviceinstancesModel.ListServiceInstancesHeaders,
+    body: 'ListServiceInstancesInput',
+    response: {
+      200: 'ListServiceInstancesOutput',
+      480: 'ValidationException',
+      481: 'AccessDeniedException',
+      482: 'ThrottlingException',
+      483: 'ResourceNotFoundException',
+      484: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'List service instances with summary data. This action lists service instances of all services in the Amazon Web Services account.',
+      operationId: 'ListServiceInstances',
+    },
+  })

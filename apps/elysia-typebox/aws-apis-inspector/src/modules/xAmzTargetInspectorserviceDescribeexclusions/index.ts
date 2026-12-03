@@ -1,0 +1,66 @@
+import { Elysia } from 'elysia'
+import {
+  ArnSchema,
+  AttributeSchema,
+  AttributeKeySchema,
+  AttributeListSchema,
+  AttributeValueSchema,
+  BatchDescribeExclusionsArnListSchema,
+  BoolSchema,
+  DescribeExclusionsRequestSchema,
+  DescribeExclusionsResponseSchema,
+  ExclusionSchema,
+  ExclusionMapSchema,
+  FailedItemDetailsSchema,
+  FailedItemErrorCodeSchema,
+  FailedItemsSchema,
+  InternalExceptionSchema,
+  InvalidInputExceptionSchema,
+  LocaleSchema,
+  ScopeSchema,
+  ScopeListSchema,
+  ScopeTypeSchema,
+  ScopeValueSchema,
+  TextSchema,
+} from '../../components/schemas'
+import { XAmzTargetInspectorserviceDescribeexclusionsModel } from './model'
+
+export const xAmzTargetInspectorserviceDescribeexclusions = new Elysia()
+  .model({
+    Arn: ArnSchema,
+    Attribute: AttributeSchema,
+    AttributeKey: AttributeKeySchema,
+    AttributeList: AttributeListSchema,
+    AttributeValue: AttributeValueSchema,
+    BatchDescribeExclusionsArnList: BatchDescribeExclusionsArnListSchema,
+    Bool: BoolSchema,
+    DescribeExclusionsRequest: DescribeExclusionsRequestSchema,
+    DescribeExclusionsResponse: DescribeExclusionsResponseSchema,
+    Exclusion: ExclusionSchema,
+    ExclusionMap: ExclusionMapSchema,
+    FailedItemDetails: FailedItemDetailsSchema,
+    FailedItemErrorCode: FailedItemErrorCodeSchema,
+    FailedItems: FailedItemsSchema,
+    InternalException: InternalExceptionSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    Locale: LocaleSchema,
+    Scope: ScopeSchema,
+    ScopeList: ScopeListSchema,
+    ScopeType: ScopeTypeSchema,
+    ScopeValue: ScopeValueSchema,
+    Text: TextSchema,
+  })
+  .post('/#X-Amz-Target=InspectorService.DescribeExclusions', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetInspectorserviceDescribeexclusionsModel.DescribeExclusionsHeaders,
+    body: 'DescribeExclusionsRequest',
+    response: {
+      200: 'DescribeExclusionsResponse',
+      480: 'InternalException',
+      481: 'InvalidInputException',
+    },
+    detail: {
+      tags: [],
+      description: "Describes the exclusions that are specified by the exclusions' ARNs.",
+      operationId: 'DescribeExclusions',
+    },
+  })

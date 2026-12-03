@@ -1,0 +1,68 @@
+import { Elysia } from 'elysia'
+import {
+  ClassificationSchema,
+  ClassifierSchema,
+  CsvClassifierSchema,
+  CsvColumnDelimiterSchema,
+  CsvHeaderSchema,
+  CsvHeaderOptionSchema,
+  CsvQuoteSymbolSchema,
+  CustomDatatypesSchema,
+  CustomPatternsSchema,
+  EntityNotFoundExceptionSchema,
+  GetClassifierRequestSchema,
+  GetClassifierResponseSchema,
+  GrokClassifierSchema,
+  GrokPatternSchema,
+  JsonClassifierSchema,
+  JsonPathSchema,
+  NameStringSchema,
+  NullableBooleanSchema,
+  OperationTimeoutExceptionSchema,
+  RowTagSchema,
+  TimestampSchema,
+  VersionIdSchema,
+  XMLClassifierSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsglueGetclassifierModel } from './model'
+
+export const xAmzTargetAwsglueGetclassifier = new Elysia()
+  .model({
+    Classification: ClassificationSchema,
+    Classifier: ClassifierSchema,
+    CsvClassifier: CsvClassifierSchema,
+    CsvColumnDelimiter: CsvColumnDelimiterSchema,
+    CsvHeader: CsvHeaderSchema,
+    CsvHeaderOption: CsvHeaderOptionSchema,
+    CsvQuoteSymbol: CsvQuoteSymbolSchema,
+    CustomDatatypes: CustomDatatypesSchema,
+    CustomPatterns: CustomPatternsSchema,
+    EntityNotFoundException: EntityNotFoundExceptionSchema,
+    GetClassifierRequest: GetClassifierRequestSchema,
+    GetClassifierResponse: GetClassifierResponseSchema,
+    GrokClassifier: GrokClassifierSchema,
+    GrokPattern: GrokPatternSchema,
+    JsonClassifier: JsonClassifierSchema,
+    JsonPath: JsonPathSchema,
+    NameString: NameStringSchema,
+    NullableBoolean: NullableBooleanSchema,
+    OperationTimeoutException: OperationTimeoutExceptionSchema,
+    RowTag: RowTagSchema,
+    Timestamp: TimestampSchema,
+    VersionId: VersionIdSchema,
+    XMLClassifier: XMLClassifierSchema,
+  })
+  .post('/#X-Amz-Target=AWSGlue.GetClassifier', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsglueGetclassifierModel.GetClassifierHeaders,
+    body: 'GetClassifierRequest',
+    response: {
+      200: 'GetClassifierResponse',
+      480: 'EntityNotFoundException',
+      481: 'OperationTimeoutException',
+    },
+    detail: {
+      tags: [],
+      description: 'Retrieve a classifier by name.',
+      operationId: 'GetClassifier',
+    },
+  })

@@ -1,0 +1,7499 @@
+import { Elysia } from 'elysia'
+import {
+  AnalyticsDataLinkInterfaceSchema,
+  AsynchronousOperationsDataBulkOperationsStatusInterfaceSchema,
+  AsynchronousOperationsDataBulkSummaryExtensionInterfaceSchema,
+  AsynchronousOperationsDataDetailedBulkOperationsStatusInterfaceSchema,
+  AsynchronousOperationsDataDetailedOperationStatusInterfaceSchema,
+  AsynchronousOperationsDataOperationExtensionInterfaceSchema,
+  AsynchronousOperationsDataSummaryOperationStatusInterfaceSchema,
+  BundleDataBundleOptionExtensionInterfaceSchema,
+  BundleDataBundleOptionInterfaceSchema,
+  BundleDataLinkExtensionInterfaceSchema,
+  BundleDataLinkInterfaceSchema,
+  BundleDataOptionExtensionInterfaceSchema,
+  BundleDataOptionInterfaceSchema,
+  BundleDataOptionTypeExtensionInterfaceSchema,
+  BundleDataOptionTypeInterfaceSchema,
+  CatalogDataBasePriceExtensionInterfaceSchema,
+  CatalogDataBasePriceInterfaceSchema,
+  CatalogDataCategoryAttributeInterfaceSchema,
+  CatalogDataCategoryAttributeSearchResultsInterfaceSchema,
+  CatalogDataCategoryExtensionInterfaceSchema,
+  CatalogDataCategoryInterfaceSchema,
+  CatalogDataCategoryLinkExtensionInterfaceSchema,
+  CatalogDataCategoryLinkInterfaceSchema,
+  CatalogDataCategoryProductLinkExtensionInterfaceSchema,
+  CatalogDataCategoryProductLinkInterfaceSchema,
+  CatalogDataCategorySearchResultsInterfaceSchema,
+  CatalogDataCategoryTreeInterfaceSchema,
+  CatalogDataCostExtensionInterfaceSchema,
+  CatalogDataCostInterfaceSchema,
+  CatalogDataCustomOptionExtensionInterfaceSchema,
+  CatalogDataCustomOptionInterfaceSchema,
+  CatalogDataEavAttributeExtensionInterfaceSchema,
+  CatalogDataPriceUpdateResultExtensionInterfaceSchema,
+  CatalogDataPriceUpdateResultInterfaceSchema,
+  CatalogDataProductAttributeInterfaceSchema,
+  CatalogDataProductAttributeMediaGalleryEntryExtensionInterfaceSchema,
+  CatalogDataProductAttributeMediaGalleryEntryInterfaceSchema,
+  CatalogDataProductAttributeSearchResultsInterfaceSchema,
+  CatalogDataProductAttributeTypeExtensionInterfaceSchema,
+  CatalogDataProductAttributeTypeInterfaceSchema,
+  CatalogDataProductCustomOptionExtensionInterfaceSchema,
+  CatalogDataProductCustomOptionInterfaceSchema,
+  CatalogDataProductCustomOptionTypeExtensionInterfaceSchema,
+  CatalogDataProductCustomOptionTypeInterfaceSchema,
+  CatalogDataProductCustomOptionValuesInterfaceSchema,
+  CatalogDataProductExtensionInterfaceSchema,
+  CatalogDataProductInterfaceSchema,
+  CatalogDataProductLinkAttributeExtensionInterfaceSchema,
+  CatalogDataProductLinkAttributeInterfaceSchema,
+  CatalogDataProductLinkExtensionInterfaceSchema,
+  CatalogDataProductLinkInterfaceSchema,
+  CatalogDataProductLinkTypeExtensionInterfaceSchema,
+  CatalogDataProductLinkTypeInterfaceSchema,
+  CatalogDataProductOptionExtensionInterfaceSchema,
+  CatalogDataProductOptionInterfaceSchema,
+  CatalogDataProductRenderButtonExtensionInterfaceSchema,
+  CatalogDataProductRenderButtonInterfaceSchema,
+  CatalogDataProductRenderExtensionInterfaceSchema,
+  CatalogDataProductRenderFormattedPriceInfoExtensionInterfaceSchema,
+  CatalogDataProductRenderFormattedPriceInfoInterfaceSchema,
+  CatalogDataProductRenderImageExtensionInterfaceSchema,
+  CatalogDataProductRenderImageInterfaceSchema,
+  CatalogDataProductRenderInterfaceSchema,
+  CatalogDataProductRenderPriceInfoExtensionInterfaceSchema,
+  CatalogDataProductRenderPriceInfoInterfaceSchema,
+  CatalogDataProductRenderSearchResultsInterfaceSchema,
+  CatalogDataProductSearchResultsInterfaceSchema,
+  CatalogDataProductTierPriceExtensionInterfaceSchema,
+  CatalogDataProductTierPriceInterfaceSchema,
+  CatalogDataProductTypeExtensionInterfaceSchema,
+  CatalogDataProductTypeInterfaceSchema,
+  CatalogDataProductWebsiteLinkInterfaceSchema,
+  CatalogDataSpecialPriceExtensionInterfaceSchema,
+  CatalogDataSpecialPriceInterfaceSchema,
+  CatalogDataTierPriceExtensionInterfaceSchema,
+  CatalogDataTierPriceInterfaceSchema,
+  CatalogInventoryDataStockItemCollectionInterfaceSchema,
+  CatalogInventoryDataStockItemExtensionInterfaceSchema,
+  CatalogInventoryDataStockItemInterfaceSchema,
+  CatalogInventoryDataStockStatusExtensionInterfaceSchema,
+  CatalogInventoryDataStockStatusInterfaceSchema,
+  CatalogInventoryStockItemCriteriaInterfaceSchema,
+  CheckoutAgreementsDataAgreementExtensionInterfaceSchema,
+  CheckoutAgreementsDataAgreementInterfaceSchema,
+  CheckoutDataPaymentDetailsExtensionInterfaceSchema,
+  CheckoutDataPaymentDetailsInterfaceSchema,
+  CheckoutDataShippingInformationExtensionInterfaceSchema,
+  CheckoutDataShippingInformationInterfaceSchema,
+  CheckoutDataTotalsInformationExtensionInterfaceSchema,
+  CheckoutDataTotalsInformationInterfaceSchema,
+  CmsDataBlockInterfaceSchema,
+  CmsDataBlockSearchResultsInterfaceSchema,
+  CmsDataPageInterfaceSchema,
+  CmsDataPageSearchResultsInterfaceSchema,
+  CompanyCreditDataCreditBalanceOptionsInterfaceSchema,
+  CompanyCreditDataCreditDataInterfaceSchema,
+  CompanyCreditDataCreditLimitExtensionInterfaceSchema,
+  CompanyCreditDataCreditLimitInterfaceSchema,
+  CompanyCreditDataCreditLimitSearchResultsInterfaceSchema,
+  CompanyCreditDataHistoryDataInterfaceSchema,
+  CompanyCreditDataHistorySearchResultsInterfaceSchema,
+  CompanyDataCompanyCustomerExtensionInterfaceSchema,
+  CompanyDataCompanyCustomerInterfaceSchema,
+  CompanyDataCompanyExtensionInterfaceSchema,
+  CompanyDataCompanyInterfaceSchema,
+  CompanyDataCompanyOrderExtensionInterfaceSchema,
+  CompanyDataCompanyOrderInterfaceSchema,
+  CompanyDataCompanySearchResultsInterfaceSchema,
+  CompanyDataHierarchyExtensionInterfaceSchema,
+  CompanyDataHierarchyInterfaceSchema,
+  CompanyDataPermissionInterfaceSchema,
+  CompanyDataRoleExtensionInterfaceSchema,
+  CompanyDataRoleInterfaceSchema,
+  CompanyDataRoleSearchResultsInterfaceSchema,
+  CompanyDataTeamExtensionInterfaceSchema,
+  CompanyDataTeamInterfaceSchema,
+  CompanyDataTeamSearchResultsInterfaceSchema,
+  ConfigurableProductDataConfigurableItemOptionValueExtensionInterfaceSchema,
+  ConfigurableProductDataConfigurableItemOptionValueInterfaceSchema,
+  ConfigurableProductDataOptionExtensionInterfaceSchema,
+  ConfigurableProductDataOptionInterfaceSchema,
+  ConfigurableProductDataOptionValueExtensionInterfaceSchema,
+  ConfigurableProductDataOptionValueInterfaceSchema,
+  CustomerDataAddressExtensionInterfaceSchema,
+  CustomerDataAddressInterfaceSchema,
+  CustomerDataAttributeMetadataInterfaceSchema,
+  CustomerDataCustomerExtensionInterfaceSchema,
+  CustomerDataCustomerInterfaceSchema,
+  CustomerDataCustomerSearchResultsInterfaceSchema,
+  CustomerDataGroupExtensionInterfaceSchema,
+  CustomerDataGroupInterfaceSchema,
+  CustomerDataGroupSearchResultsInterfaceSchema,
+  CustomerDataOptionInterfaceSchema,
+  CustomerDataRegionExtensionInterfaceSchema,
+  CustomerDataRegionInterfaceSchema,
+  CustomerDataValidationResultsInterfaceSchema,
+  CustomerDataValidationRuleInterfaceSchema,
+  DirectoryDataCountryInformationExtensionInterfaceSchema,
+  DirectoryDataCountryInformationInterfaceSchema,
+  DirectoryDataCurrencyInformationExtensionInterfaceSchema,
+  DirectoryDataCurrencyInformationInterfaceSchema,
+  DirectoryDataExchangeRateExtensionInterfaceSchema,
+  DirectoryDataExchangeRateInterfaceSchema,
+  DirectoryDataRegionInformationExtensionInterfaceSchema,
+  DirectoryDataRegionInformationInterfaceSchema,
+  DownloadableDataDownloadableOptionInterfaceSchema,
+  DownloadableDataFileContentExtensionInterfaceSchema,
+  DownloadableDataFileContentInterfaceSchema,
+  DownloadableDataLinkExtensionInterfaceSchema,
+  DownloadableDataLinkInterfaceSchema,
+  DownloadableDataSampleExtensionInterfaceSchema,
+  DownloadableDataSampleInterfaceSchema,
+  EavDataAttributeFrontendLabelInterfaceSchema,
+  EavDataAttributeGroupExtensionInterfaceSchema,
+  EavDataAttributeGroupInterfaceSchema,
+  EavDataAttributeGroupSearchResultsInterfaceSchema,
+  EavDataAttributeOptionInterfaceSchema,
+  EavDataAttributeOptionLabelInterfaceSchema,
+  EavDataAttributeSetExtensionInterfaceSchema,
+  EavDataAttributeSetInterfaceSchema,
+  EavDataAttributeSetSearchResultsInterfaceSchema,
+  EavDataAttributeValidationRuleInterfaceSchema,
+  ErrorErrorsSchema,
+  ErrorErrorsItemSchema,
+  ErrorParametersSchema,
+  ErrorParametersItemSchema,
+  ErrorResponseSchema,
+  FrameworkAttributeInterfaceSchema,
+  FrameworkCriteriaInterfaceSchema,
+  FrameworkDataImageContentInterfaceSchema,
+  FrameworkDataVideoContentInterfaceSchema,
+  FrameworkFilterSchema,
+  FrameworkMetadataObjectInterfaceSchema,
+  FrameworkSearchAggregationInterfaceSchema,
+  FrameworkSearchAggregationValueInterfaceSchema,
+  FrameworkSearchBucketInterfaceSchema,
+  FrameworkSearchCriteriaInterfaceSchema,
+  FrameworkSearchDocumentInterfaceSchema,
+  FrameworkSearchFilterGroupSchema,
+  FrameworkSearchSearchCriteriaInterfaceSchema,
+  FrameworkSearchSearchResultInterfaceSchema,
+  FrameworkSortOrderSchema,
+  GiftCardAccountDataGiftCardAccountExtensionInterfaceSchema,
+  GiftCardAccountDataGiftCardAccountInterfaceSchema,
+  GiftCardAccountDataGiftCardInterfaceSchema,
+  GiftCardDataGiftCardOptionExtensionInterfaceSchema,
+  GiftCardDataGiftCardOptionInterfaceSchema,
+  GiftCardDataGiftcardAmountExtensionInterfaceSchema,
+  GiftCardDataGiftcardAmountInterfaceSchema,
+  GiftMessageDataMessageExtensionInterfaceSchema,
+  GiftMessageDataMessageInterfaceSchema,
+  GiftWrappingDataWrappingExtensionInterfaceSchema,
+  GiftWrappingDataWrappingInterfaceSchema,
+  GiftWrappingDataWrappingSearchResultsInterfaceSchema,
+  MsrpDataProductRenderMsrpPriceInfoExtensionInterfaceSchema,
+  MsrpDataProductRenderMsrpPriceInfoInterfaceSchema,
+  NegotiableQuoteDataAttachmentContentExtensionInterfaceSchema,
+  NegotiableQuoteDataAttachmentContentInterfaceSchema,
+  NegotiableQuoteDataCommentAttachmentExtensionInterfaceSchema,
+  NegotiableQuoteDataCommentAttachmentInterfaceSchema,
+  NegotiableQuoteDataCommentExtensionInterfaceSchema,
+  NegotiableQuoteDataCommentInterfaceSchema,
+  NegotiableQuoteDataCompanyQuoteConfigExtensionInterfaceSchema,
+  NegotiableQuoteDataCompanyQuoteConfigInterfaceSchema,
+  NegotiableQuoteDataNegotiableQuoteExtensionInterfaceSchema,
+  NegotiableQuoteDataNegotiableQuoteInterfaceSchema,
+  NegotiableQuoteDataNegotiableQuoteItemExtensionInterfaceSchema,
+  NegotiableQuoteDataNegotiableQuoteItemInterfaceSchema,
+  NegotiableQuoteDataNegotiableQuoteItemTotalsExtensionInterfaceSchema,
+  NegotiableQuoteDataNegotiableQuoteItemTotalsInterfaceSchema,
+  NegotiableQuoteDataNegotiableQuoteTotalsInterfaceSchema,
+  PaymentDataPaymentAdditionalInfoInterfaceSchema,
+  QuoteDataAddressExtensionInterfaceSchema,
+  QuoteDataAddressInterfaceSchema,
+  QuoteDataCartExtensionInterfaceSchema,
+  QuoteDataCartInterfaceSchema,
+  QuoteDataCartItemExtensionInterfaceSchema,
+  QuoteDataCartItemInterfaceSchema,
+  QuoteDataCartSearchResultsInterfaceSchema,
+  QuoteDataCurrencyExtensionInterfaceSchema,
+  QuoteDataCurrencyInterfaceSchema,
+  QuoteDataPaymentExtensionInterfaceSchema,
+  QuoteDataPaymentInterfaceSchema,
+  QuoteDataPaymentMethodInterfaceSchema,
+  QuoteDataProductOptionExtensionInterfaceSchema,
+  QuoteDataProductOptionInterfaceSchema,
+  QuoteDataShippingAssignmentExtensionInterfaceSchema,
+  QuoteDataShippingAssignmentInterfaceSchema,
+  QuoteDataShippingExtensionInterfaceSchema,
+  QuoteDataShippingInterfaceSchema,
+  QuoteDataShippingMethodExtensionInterfaceSchema,
+  QuoteDataShippingMethodInterfaceSchema,
+  QuoteDataTotalSegmentExtensionInterfaceSchema,
+  QuoteDataTotalSegmentInterfaceSchema,
+  QuoteDataTotalsAdditionalDataExtensionInterfaceSchema,
+  QuoteDataTotalsAdditionalDataInterfaceSchema,
+  QuoteDataTotalsExtensionInterfaceSchema,
+  QuoteDataTotalsInterfaceSchema,
+  QuoteDataTotalsItemExtensionInterfaceSchema,
+  QuoteDataTotalsItemInterfaceSchema,
+  RequisitionListDataRequisitionListExtensionInterfaceSchema,
+  RequisitionListDataRequisitionListInterfaceSchema,
+  RequisitionListDataRequisitionListItemExtensionInterfaceSchema,
+  RequisitionListDataRequisitionListItemInterfaceSchema,
+  RmaDataCommentExtensionInterfaceSchema,
+  RmaDataCommentInterfaceSchema,
+  RmaDataCommentSearchResultInterfaceSchema,
+  RmaDataItemExtensionInterfaceSchema,
+  RmaDataItemInterfaceSchema,
+  RmaDataRmaExtensionInterfaceSchema,
+  RmaDataRmaInterfaceSchema,
+  RmaDataRmaSearchResultInterfaceSchema,
+  RmaDataTrackExtensionInterfaceSchema,
+  RmaDataTrackInterfaceSchema,
+  RmaDataTrackSearchResultInterfaceSchema,
+  SalesDataCreditmemoCommentCreationExtensionInterfaceSchema,
+  SalesDataCreditmemoCommentCreationInterfaceSchema,
+  SalesDataCreditmemoCommentExtensionInterfaceSchema,
+  SalesDataCreditmemoCommentInterfaceSchema,
+  SalesDataCreditmemoCommentSearchResultInterfaceSchema,
+  SalesDataCreditmemoCreationArgumentsExtensionInterfaceSchema,
+  SalesDataCreditmemoCreationArgumentsInterfaceSchema,
+  SalesDataCreditmemoExtensionInterfaceSchema,
+  SalesDataCreditmemoInterfaceSchema,
+  SalesDataCreditmemoItemCreationExtensionInterfaceSchema,
+  SalesDataCreditmemoItemCreationInterfaceSchema,
+  SalesDataCreditmemoItemExtensionInterfaceSchema,
+  SalesDataCreditmemoItemInterfaceSchema,
+  SalesDataCreditmemoSearchResultInterfaceSchema,
+  SalesDataInvoiceCommentCreationExtensionInterfaceSchema,
+  SalesDataInvoiceCommentCreationInterfaceSchema,
+  SalesDataInvoiceCommentExtensionInterfaceSchema,
+  SalesDataInvoiceCommentInterfaceSchema,
+  SalesDataInvoiceCommentSearchResultInterfaceSchema,
+  SalesDataInvoiceCreationArgumentsExtensionInterfaceSchema,
+  SalesDataInvoiceCreationArgumentsInterfaceSchema,
+  SalesDataInvoiceExtensionInterfaceSchema,
+  SalesDataInvoiceInterfaceSchema,
+  SalesDataInvoiceItemCreationExtensionInterfaceSchema,
+  SalesDataInvoiceItemCreationInterfaceSchema,
+  SalesDataInvoiceItemExtensionInterfaceSchema,
+  SalesDataInvoiceItemInterfaceSchema,
+  SalesDataInvoiceSearchResultInterfaceSchema,
+  SalesDataOrderAddressExtensionInterfaceSchema,
+  SalesDataOrderAddressInterfaceSchema,
+  SalesDataOrderExtensionInterfaceSchema,
+  SalesDataOrderInterfaceSchema,
+  SalesDataOrderItemExtensionInterfaceSchema,
+  SalesDataOrderItemInterfaceSchema,
+  SalesDataOrderItemSearchResultInterfaceSchema,
+  SalesDataOrderPaymentExtensionInterfaceSchema,
+  SalesDataOrderPaymentInterfaceSchema,
+  SalesDataOrderSearchResultInterfaceSchema,
+  SalesDataOrderStatusHistoryExtensionInterfaceSchema,
+  SalesDataOrderStatusHistoryInterfaceSchema,
+  SalesDataOrderStatusHistorySearchResultInterfaceSchema,
+  SalesDataShipmentCommentCreationExtensionInterfaceSchema,
+  SalesDataShipmentCommentCreationInterfaceSchema,
+  SalesDataShipmentCommentExtensionInterfaceSchema,
+  SalesDataShipmentCommentInterfaceSchema,
+  SalesDataShipmentCommentSearchResultInterfaceSchema,
+  SalesDataShipmentCreationArgumentsExtensionInterfaceSchema,
+  SalesDataShipmentCreationArgumentsInterfaceSchema,
+  SalesDataShipmentExtensionInterfaceSchema,
+  SalesDataShipmentInterfaceSchema,
+  SalesDataShipmentItemCreationExtensionInterfaceSchema,
+  SalesDataShipmentItemCreationInterfaceSchema,
+  SalesDataShipmentItemExtensionInterfaceSchema,
+  SalesDataShipmentItemInterfaceSchema,
+  SalesDataShipmentPackageCreationExtensionInterfaceSchema,
+  SalesDataShipmentPackageCreationInterfaceSchema,
+  SalesDataShipmentPackageExtensionInterfaceSchema,
+  SalesDataShipmentPackageInterfaceSchema,
+  SalesDataShipmentSearchResultInterfaceSchema,
+  SalesDataShipmentTrackCreationExtensionInterfaceSchema,
+  SalesDataShipmentTrackCreationInterfaceSchema,
+  SalesDataShipmentTrackExtensionInterfaceSchema,
+  SalesDataShipmentTrackInterfaceSchema,
+  SalesDataShippingAssignmentExtensionInterfaceSchema,
+  SalesDataShippingAssignmentInterfaceSchema,
+  SalesDataShippingExtensionInterfaceSchema,
+  SalesDataShippingInterfaceSchema,
+  SalesDataTotalExtensionInterfaceSchema,
+  SalesDataTotalInterfaceSchema,
+  SalesDataTransactionExtensionInterfaceSchema,
+  SalesDataTransactionInterfaceSchema,
+  SalesDataTransactionSearchResultInterfaceSchema,
+  SalesRuleDataConditionExtensionInterfaceSchema,
+  SalesRuleDataConditionInterfaceSchema,
+  SalesRuleDataCouponExtensionInterfaceSchema,
+  SalesRuleDataCouponGenerationSpecExtensionInterfaceSchema,
+  SalesRuleDataCouponGenerationSpecInterfaceSchema,
+  SalesRuleDataCouponInterfaceSchema,
+  SalesRuleDataCouponMassDeleteResultInterfaceSchema,
+  SalesRuleDataCouponSearchResultInterfaceSchema,
+  SalesRuleDataRuleExtensionInterfaceSchema,
+  SalesRuleDataRuleInterfaceSchema,
+  SalesRuleDataRuleLabelExtensionInterfaceSchema,
+  SalesRuleDataRuleLabelInterfaceSchema,
+  SalesRuleDataRuleSearchResultInterfaceSchema,
+  SharedCatalogDataSearchResultsInterfaceSchema,
+  SharedCatalogDataSharedCatalogInterfaceSchema,
+  StoreDataGroupExtensionInterfaceSchema,
+  StoreDataGroupInterfaceSchema,
+  StoreDataStoreConfigExtensionInterfaceSchema,
+  StoreDataStoreConfigInterfaceSchema,
+  StoreDataStoreExtensionInterfaceSchema,
+  StoreDataStoreInterfaceSchema,
+  StoreDataWebsiteExtensionInterfaceSchema,
+  StoreDataWebsiteInterfaceSchema,
+  TaxDataAppliedTaxRateExtensionInterfaceSchema,
+  TaxDataAppliedTaxRateInterfaceSchema,
+  TaxDataGrandTotalDetailsInterfaceSchema,
+  TaxDataGrandTotalRatesInterfaceSchema,
+  TaxDataOrderTaxDetailsAppliedTaxExtensionInterfaceSchema,
+  TaxDataOrderTaxDetailsAppliedTaxInterfaceSchema,
+  TaxDataOrderTaxDetailsItemExtensionInterfaceSchema,
+  TaxDataOrderTaxDetailsItemInterfaceSchema,
+  TaxDataTaxClassExtensionInterfaceSchema,
+  TaxDataTaxClassInterfaceSchema,
+  TaxDataTaxClassSearchResultsInterfaceSchema,
+  TaxDataTaxRateExtensionInterfaceSchema,
+  TaxDataTaxRateInterfaceSchema,
+  TaxDataTaxRateSearchResultsInterfaceSchema,
+  TaxDataTaxRateTitleExtensionInterfaceSchema,
+  TaxDataTaxRateTitleInterfaceSchema,
+  TaxDataTaxRuleExtensionInterfaceSchema,
+  TaxDataTaxRuleInterfaceSchema,
+  TaxDataTaxRuleSearchResultsInterfaceSchema,
+  TemandoShippingDataCollectionPointOrderCollectionPointInterfaceSchema,
+  TemandoShippingDataCollectionPointQuoteCollectionPointInterfaceSchema,
+  TemandoShippingDataCollectionPointSearchRequestInterfaceSchema,
+  TemandoShippingDataOrderShippingExperienceInterfaceSchema,
+  VaultDataPaymentTokenInterfaceSchema,
+  WeeeDataProductRenderWeeeAdjustmentAttributeExtensionInterfaceSchema,
+  WeeeDataProductRenderWeeeAdjustmentAttributeInterfaceSchema,
+} from '../../components/schemas'
+import { V1Model } from './model'
+
+export const v1 = new Elysia()
+  .model({
+    AnalyticsDataLinkInterface: AnalyticsDataLinkInterfaceSchema,
+    AsynchronousOperationsDataBulkOperationsStatusInterface:
+      AsynchronousOperationsDataBulkOperationsStatusInterfaceSchema,
+    AsynchronousOperationsDataBulkSummaryExtensionInterface:
+      AsynchronousOperationsDataBulkSummaryExtensionInterfaceSchema,
+    AsynchronousOperationsDataDetailedBulkOperationsStatusInterface:
+      AsynchronousOperationsDataDetailedBulkOperationsStatusInterfaceSchema,
+    AsynchronousOperationsDataDetailedOperationStatusInterface:
+      AsynchronousOperationsDataDetailedOperationStatusInterfaceSchema,
+    AsynchronousOperationsDataOperationExtensionInterface:
+      AsynchronousOperationsDataOperationExtensionInterfaceSchema,
+    AsynchronousOperationsDataSummaryOperationStatusInterface:
+      AsynchronousOperationsDataSummaryOperationStatusInterfaceSchema,
+    BundleDataBundleOptionExtensionInterface: BundleDataBundleOptionExtensionInterfaceSchema,
+    BundleDataBundleOptionInterface: BundleDataBundleOptionInterfaceSchema,
+    BundleDataLinkExtensionInterface: BundleDataLinkExtensionInterfaceSchema,
+    BundleDataLinkInterface: BundleDataLinkInterfaceSchema,
+    BundleDataOptionExtensionInterface: BundleDataOptionExtensionInterfaceSchema,
+    BundleDataOptionInterface: BundleDataOptionInterfaceSchema,
+    BundleDataOptionTypeExtensionInterface: BundleDataOptionTypeExtensionInterfaceSchema,
+    BundleDataOptionTypeInterface: BundleDataOptionTypeInterfaceSchema,
+    CatalogDataBasePriceExtensionInterface: CatalogDataBasePriceExtensionInterfaceSchema,
+    CatalogDataBasePriceInterface: CatalogDataBasePriceInterfaceSchema,
+    CatalogDataCategoryAttributeInterface: CatalogDataCategoryAttributeInterfaceSchema,
+    CatalogDataCategoryAttributeSearchResultsInterface:
+      CatalogDataCategoryAttributeSearchResultsInterfaceSchema,
+    CatalogDataCategoryExtensionInterface: CatalogDataCategoryExtensionInterfaceSchema,
+    CatalogDataCategoryInterface: CatalogDataCategoryInterfaceSchema,
+    CatalogDataCategoryLinkExtensionInterface: CatalogDataCategoryLinkExtensionInterfaceSchema,
+    CatalogDataCategoryLinkInterface: CatalogDataCategoryLinkInterfaceSchema,
+    CatalogDataCategoryProductLinkExtensionInterface:
+      CatalogDataCategoryProductLinkExtensionInterfaceSchema,
+    CatalogDataCategoryProductLinkInterface: CatalogDataCategoryProductLinkInterfaceSchema,
+    CatalogDataCategorySearchResultsInterface: CatalogDataCategorySearchResultsInterfaceSchema,
+    CatalogDataCategoryTreeInterface: CatalogDataCategoryTreeInterfaceSchema,
+    CatalogDataCostExtensionInterface: CatalogDataCostExtensionInterfaceSchema,
+    CatalogDataCostInterface: CatalogDataCostInterfaceSchema,
+    CatalogDataCustomOptionExtensionInterface: CatalogDataCustomOptionExtensionInterfaceSchema,
+    CatalogDataCustomOptionInterface: CatalogDataCustomOptionInterfaceSchema,
+    CatalogDataEavAttributeExtensionInterface: CatalogDataEavAttributeExtensionInterfaceSchema,
+    CatalogDataPriceUpdateResultExtensionInterface:
+      CatalogDataPriceUpdateResultExtensionInterfaceSchema,
+    CatalogDataPriceUpdateResultInterface: CatalogDataPriceUpdateResultInterfaceSchema,
+    CatalogDataProductAttributeInterface: CatalogDataProductAttributeInterfaceSchema,
+    CatalogDataProductAttributeMediaGalleryEntryExtensionInterface:
+      CatalogDataProductAttributeMediaGalleryEntryExtensionInterfaceSchema,
+    CatalogDataProductAttributeMediaGalleryEntryInterface:
+      CatalogDataProductAttributeMediaGalleryEntryInterfaceSchema,
+    CatalogDataProductAttributeSearchResultsInterface:
+      CatalogDataProductAttributeSearchResultsInterfaceSchema,
+    CatalogDataProductAttributeTypeExtensionInterface:
+      CatalogDataProductAttributeTypeExtensionInterfaceSchema,
+    CatalogDataProductAttributeTypeInterface: CatalogDataProductAttributeTypeInterfaceSchema,
+    CatalogDataProductCustomOptionExtensionInterface:
+      CatalogDataProductCustomOptionExtensionInterfaceSchema,
+    CatalogDataProductCustomOptionInterface: CatalogDataProductCustomOptionInterfaceSchema,
+    CatalogDataProductCustomOptionTypeExtensionInterface:
+      CatalogDataProductCustomOptionTypeExtensionInterfaceSchema,
+    CatalogDataProductCustomOptionTypeInterface: CatalogDataProductCustomOptionTypeInterfaceSchema,
+    CatalogDataProductCustomOptionValuesInterface:
+      CatalogDataProductCustomOptionValuesInterfaceSchema,
+    CatalogDataProductExtensionInterface: CatalogDataProductExtensionInterfaceSchema,
+    CatalogDataProductInterface: CatalogDataProductInterfaceSchema,
+    CatalogDataProductLinkAttributeExtensionInterface:
+      CatalogDataProductLinkAttributeExtensionInterfaceSchema,
+    CatalogDataProductLinkAttributeInterface: CatalogDataProductLinkAttributeInterfaceSchema,
+    CatalogDataProductLinkExtensionInterface: CatalogDataProductLinkExtensionInterfaceSchema,
+    CatalogDataProductLinkInterface: CatalogDataProductLinkInterfaceSchema,
+    CatalogDataProductLinkTypeExtensionInterface:
+      CatalogDataProductLinkTypeExtensionInterfaceSchema,
+    CatalogDataProductLinkTypeInterface: CatalogDataProductLinkTypeInterfaceSchema,
+    CatalogDataProductOptionExtensionInterface: CatalogDataProductOptionExtensionInterfaceSchema,
+    CatalogDataProductOptionInterface: CatalogDataProductOptionInterfaceSchema,
+    CatalogDataProductRenderButtonExtensionInterface:
+      CatalogDataProductRenderButtonExtensionInterfaceSchema,
+    CatalogDataProductRenderButtonInterface: CatalogDataProductRenderButtonInterfaceSchema,
+    CatalogDataProductRenderExtensionInterface: CatalogDataProductRenderExtensionInterfaceSchema,
+    CatalogDataProductRenderFormattedPriceInfoExtensionInterface:
+      CatalogDataProductRenderFormattedPriceInfoExtensionInterfaceSchema,
+    CatalogDataProductRenderFormattedPriceInfoInterface:
+      CatalogDataProductRenderFormattedPriceInfoInterfaceSchema,
+    CatalogDataProductRenderImageExtensionInterface:
+      CatalogDataProductRenderImageExtensionInterfaceSchema,
+    CatalogDataProductRenderImageInterface: CatalogDataProductRenderImageInterfaceSchema,
+    CatalogDataProductRenderInterface: CatalogDataProductRenderInterfaceSchema,
+    CatalogDataProductRenderPriceInfoExtensionInterface:
+      CatalogDataProductRenderPriceInfoExtensionInterfaceSchema,
+    CatalogDataProductRenderPriceInfoInterface: CatalogDataProductRenderPriceInfoInterfaceSchema,
+    CatalogDataProductRenderSearchResultsInterface:
+      CatalogDataProductRenderSearchResultsInterfaceSchema,
+    CatalogDataProductSearchResultsInterface: CatalogDataProductSearchResultsInterfaceSchema,
+    CatalogDataProductTierPriceExtensionInterface:
+      CatalogDataProductTierPriceExtensionInterfaceSchema,
+    CatalogDataProductTierPriceInterface: CatalogDataProductTierPriceInterfaceSchema,
+    CatalogDataProductTypeExtensionInterface: CatalogDataProductTypeExtensionInterfaceSchema,
+    CatalogDataProductTypeInterface: CatalogDataProductTypeInterfaceSchema,
+    CatalogDataProductWebsiteLinkInterface: CatalogDataProductWebsiteLinkInterfaceSchema,
+    CatalogDataSpecialPriceExtensionInterface: CatalogDataSpecialPriceExtensionInterfaceSchema,
+    CatalogDataSpecialPriceInterface: CatalogDataSpecialPriceInterfaceSchema,
+    CatalogDataTierPriceExtensionInterface: CatalogDataTierPriceExtensionInterfaceSchema,
+    CatalogDataTierPriceInterface: CatalogDataTierPriceInterfaceSchema,
+    CatalogInventoryDataStockItemCollectionInterface:
+      CatalogInventoryDataStockItemCollectionInterfaceSchema,
+    CatalogInventoryDataStockItemExtensionInterface:
+      CatalogInventoryDataStockItemExtensionInterfaceSchema,
+    CatalogInventoryDataStockItemInterface: CatalogInventoryDataStockItemInterfaceSchema,
+    CatalogInventoryDataStockStatusExtensionInterface:
+      CatalogInventoryDataStockStatusExtensionInterfaceSchema,
+    CatalogInventoryDataStockStatusInterface: CatalogInventoryDataStockStatusInterfaceSchema,
+    CatalogInventoryStockItemCriteriaInterface: CatalogInventoryStockItemCriteriaInterfaceSchema,
+    CheckoutAgreementsDataAgreementExtensionInterface:
+      CheckoutAgreementsDataAgreementExtensionInterfaceSchema,
+    CheckoutAgreementsDataAgreementInterface: CheckoutAgreementsDataAgreementInterfaceSchema,
+    CheckoutDataPaymentDetailsExtensionInterface:
+      CheckoutDataPaymentDetailsExtensionInterfaceSchema,
+    CheckoutDataPaymentDetailsInterface: CheckoutDataPaymentDetailsInterfaceSchema,
+    CheckoutDataShippingInformationExtensionInterface:
+      CheckoutDataShippingInformationExtensionInterfaceSchema,
+    CheckoutDataShippingInformationInterface: CheckoutDataShippingInformationInterfaceSchema,
+    CheckoutDataTotalsInformationExtensionInterface:
+      CheckoutDataTotalsInformationExtensionInterfaceSchema,
+    CheckoutDataTotalsInformationInterface: CheckoutDataTotalsInformationInterfaceSchema,
+    CmsDataBlockInterface: CmsDataBlockInterfaceSchema,
+    CmsDataBlockSearchResultsInterface: CmsDataBlockSearchResultsInterfaceSchema,
+    CmsDataPageInterface: CmsDataPageInterfaceSchema,
+    CmsDataPageSearchResultsInterface: CmsDataPageSearchResultsInterfaceSchema,
+    CompanyCreditDataCreditBalanceOptionsInterface:
+      CompanyCreditDataCreditBalanceOptionsInterfaceSchema,
+    CompanyCreditDataCreditDataInterface: CompanyCreditDataCreditDataInterfaceSchema,
+    CompanyCreditDataCreditLimitExtensionInterface:
+      CompanyCreditDataCreditLimitExtensionInterfaceSchema,
+    CompanyCreditDataCreditLimitInterface: CompanyCreditDataCreditLimitInterfaceSchema,
+    CompanyCreditDataCreditLimitSearchResultsInterface:
+      CompanyCreditDataCreditLimitSearchResultsInterfaceSchema,
+    CompanyCreditDataHistoryDataInterface: CompanyCreditDataHistoryDataInterfaceSchema,
+    CompanyCreditDataHistorySearchResultsInterface:
+      CompanyCreditDataHistorySearchResultsInterfaceSchema,
+    CompanyDataCompanyCustomerExtensionInterface:
+      CompanyDataCompanyCustomerExtensionInterfaceSchema,
+    CompanyDataCompanyCustomerInterface: CompanyDataCompanyCustomerInterfaceSchema,
+    CompanyDataCompanyExtensionInterface: CompanyDataCompanyExtensionInterfaceSchema,
+    CompanyDataCompanyInterface: CompanyDataCompanyInterfaceSchema,
+    CompanyDataCompanyOrderExtensionInterface: CompanyDataCompanyOrderExtensionInterfaceSchema,
+    CompanyDataCompanyOrderInterface: CompanyDataCompanyOrderInterfaceSchema,
+    CompanyDataCompanySearchResultsInterface: CompanyDataCompanySearchResultsInterfaceSchema,
+    CompanyDataHierarchyExtensionInterface: CompanyDataHierarchyExtensionInterfaceSchema,
+    CompanyDataHierarchyInterface: CompanyDataHierarchyInterfaceSchema,
+    CompanyDataPermissionInterface: CompanyDataPermissionInterfaceSchema,
+    CompanyDataRoleExtensionInterface: CompanyDataRoleExtensionInterfaceSchema,
+    CompanyDataRoleInterface: CompanyDataRoleInterfaceSchema,
+    CompanyDataRoleSearchResultsInterface: CompanyDataRoleSearchResultsInterfaceSchema,
+    CompanyDataTeamExtensionInterface: CompanyDataTeamExtensionInterfaceSchema,
+    CompanyDataTeamInterface: CompanyDataTeamInterfaceSchema,
+    CompanyDataTeamSearchResultsInterface: CompanyDataTeamSearchResultsInterfaceSchema,
+    ConfigurableProductDataConfigurableItemOptionValueExtensionInterface:
+      ConfigurableProductDataConfigurableItemOptionValueExtensionInterfaceSchema,
+    ConfigurableProductDataConfigurableItemOptionValueInterface:
+      ConfigurableProductDataConfigurableItemOptionValueInterfaceSchema,
+    ConfigurableProductDataOptionExtensionInterface:
+      ConfigurableProductDataOptionExtensionInterfaceSchema,
+    ConfigurableProductDataOptionInterface: ConfigurableProductDataOptionInterfaceSchema,
+    ConfigurableProductDataOptionValueExtensionInterface:
+      ConfigurableProductDataOptionValueExtensionInterfaceSchema,
+    ConfigurableProductDataOptionValueInterface: ConfigurableProductDataOptionValueInterfaceSchema,
+    CustomerDataAddressExtensionInterface: CustomerDataAddressExtensionInterfaceSchema,
+    CustomerDataAddressInterface: CustomerDataAddressInterfaceSchema,
+    CustomerDataAttributeMetadataInterface: CustomerDataAttributeMetadataInterfaceSchema,
+    CustomerDataCustomerExtensionInterface: CustomerDataCustomerExtensionInterfaceSchema,
+    CustomerDataCustomerInterface: CustomerDataCustomerInterfaceSchema,
+    CustomerDataCustomerSearchResultsInterface: CustomerDataCustomerSearchResultsInterfaceSchema,
+    CustomerDataGroupExtensionInterface: CustomerDataGroupExtensionInterfaceSchema,
+    CustomerDataGroupInterface: CustomerDataGroupInterfaceSchema,
+    CustomerDataGroupSearchResultsInterface: CustomerDataGroupSearchResultsInterfaceSchema,
+    CustomerDataOptionInterface: CustomerDataOptionInterfaceSchema,
+    CustomerDataRegionExtensionInterface: CustomerDataRegionExtensionInterfaceSchema,
+    CustomerDataRegionInterface: CustomerDataRegionInterfaceSchema,
+    CustomerDataValidationResultsInterface: CustomerDataValidationResultsInterfaceSchema,
+    CustomerDataValidationRuleInterface: CustomerDataValidationRuleInterfaceSchema,
+    DirectoryDataCountryInformationExtensionInterface:
+      DirectoryDataCountryInformationExtensionInterfaceSchema,
+    DirectoryDataCountryInformationInterface: DirectoryDataCountryInformationInterfaceSchema,
+    DirectoryDataCurrencyInformationExtensionInterface:
+      DirectoryDataCurrencyInformationExtensionInterfaceSchema,
+    DirectoryDataCurrencyInformationInterface: DirectoryDataCurrencyInformationInterfaceSchema,
+    DirectoryDataExchangeRateExtensionInterface: DirectoryDataExchangeRateExtensionInterfaceSchema,
+    DirectoryDataExchangeRateInterface: DirectoryDataExchangeRateInterfaceSchema,
+    DirectoryDataRegionInformationExtensionInterface:
+      DirectoryDataRegionInformationExtensionInterfaceSchema,
+    DirectoryDataRegionInformationInterface: DirectoryDataRegionInformationInterfaceSchema,
+    DownloadableDataDownloadableOptionInterface: DownloadableDataDownloadableOptionInterfaceSchema,
+    DownloadableDataFileContentExtensionInterface:
+      DownloadableDataFileContentExtensionInterfaceSchema,
+    DownloadableDataFileContentInterface: DownloadableDataFileContentInterfaceSchema,
+    DownloadableDataLinkExtensionInterface: DownloadableDataLinkExtensionInterfaceSchema,
+    DownloadableDataLinkInterface: DownloadableDataLinkInterfaceSchema,
+    DownloadableDataSampleExtensionInterface: DownloadableDataSampleExtensionInterfaceSchema,
+    DownloadableDataSampleInterface: DownloadableDataSampleInterfaceSchema,
+    EavDataAttributeFrontendLabelInterface: EavDataAttributeFrontendLabelInterfaceSchema,
+    EavDataAttributeGroupExtensionInterface: EavDataAttributeGroupExtensionInterfaceSchema,
+    EavDataAttributeGroupInterface: EavDataAttributeGroupInterfaceSchema,
+    EavDataAttributeGroupSearchResultsInterface: EavDataAttributeGroupSearchResultsInterfaceSchema,
+    EavDataAttributeOptionInterface: EavDataAttributeOptionInterfaceSchema,
+    EavDataAttributeOptionLabelInterface: EavDataAttributeOptionLabelInterfaceSchema,
+    EavDataAttributeSetExtensionInterface: EavDataAttributeSetExtensionInterfaceSchema,
+    EavDataAttributeSetInterface: EavDataAttributeSetInterfaceSchema,
+    EavDataAttributeSetSearchResultsInterface: EavDataAttributeSetSearchResultsInterfaceSchema,
+    EavDataAttributeValidationRuleInterface: EavDataAttributeValidationRuleInterfaceSchema,
+    ErrorErrors: ErrorErrorsSchema,
+    ErrorErrorsItem: ErrorErrorsItemSchema,
+    ErrorParameters: ErrorParametersSchema,
+    ErrorParametersItem: ErrorParametersItemSchema,
+    ErrorResponse: ErrorResponseSchema,
+    FrameworkAttributeInterface: FrameworkAttributeInterfaceSchema,
+    FrameworkCriteriaInterface: FrameworkCriteriaInterfaceSchema,
+    FrameworkDataImageContentInterface: FrameworkDataImageContentInterfaceSchema,
+    FrameworkDataVideoContentInterface: FrameworkDataVideoContentInterfaceSchema,
+    FrameworkFilter: FrameworkFilterSchema,
+    FrameworkMetadataObjectInterface: FrameworkMetadataObjectInterfaceSchema,
+    FrameworkSearchAggregationInterface: FrameworkSearchAggregationInterfaceSchema,
+    FrameworkSearchAggregationValueInterface: FrameworkSearchAggregationValueInterfaceSchema,
+    FrameworkSearchBucketInterface: FrameworkSearchBucketInterfaceSchema,
+    FrameworkSearchCriteriaInterface: FrameworkSearchCriteriaInterfaceSchema,
+    FrameworkSearchDocumentInterface: FrameworkSearchDocumentInterfaceSchema,
+    FrameworkSearchFilterGroup: FrameworkSearchFilterGroupSchema,
+    FrameworkSearchSearchCriteriaInterface: FrameworkSearchSearchCriteriaInterfaceSchema,
+    FrameworkSearchSearchResultInterface: FrameworkSearchSearchResultInterfaceSchema,
+    FrameworkSortOrder: FrameworkSortOrderSchema,
+    GiftCardAccountDataGiftCardAccountExtensionInterface:
+      GiftCardAccountDataGiftCardAccountExtensionInterfaceSchema,
+    GiftCardAccountDataGiftCardAccountInterface: GiftCardAccountDataGiftCardAccountInterfaceSchema,
+    GiftCardAccountDataGiftCardInterface: GiftCardAccountDataGiftCardInterfaceSchema,
+    GiftCardDataGiftCardOptionExtensionInterface:
+      GiftCardDataGiftCardOptionExtensionInterfaceSchema,
+    GiftCardDataGiftCardOptionInterface: GiftCardDataGiftCardOptionInterfaceSchema,
+    GiftCardDataGiftcardAmountExtensionInterface:
+      GiftCardDataGiftcardAmountExtensionInterfaceSchema,
+    GiftCardDataGiftcardAmountInterface: GiftCardDataGiftcardAmountInterfaceSchema,
+    GiftMessageDataMessageExtensionInterface: GiftMessageDataMessageExtensionInterfaceSchema,
+    GiftMessageDataMessageInterface: GiftMessageDataMessageInterfaceSchema,
+    GiftWrappingDataWrappingExtensionInterface: GiftWrappingDataWrappingExtensionInterfaceSchema,
+    GiftWrappingDataWrappingInterface: GiftWrappingDataWrappingInterfaceSchema,
+    GiftWrappingDataWrappingSearchResultsInterface:
+      GiftWrappingDataWrappingSearchResultsInterfaceSchema,
+    MsrpDataProductRenderMsrpPriceInfoExtensionInterface:
+      MsrpDataProductRenderMsrpPriceInfoExtensionInterfaceSchema,
+    MsrpDataProductRenderMsrpPriceInfoInterface: MsrpDataProductRenderMsrpPriceInfoInterfaceSchema,
+    NegotiableQuoteDataAttachmentContentExtensionInterface:
+      NegotiableQuoteDataAttachmentContentExtensionInterfaceSchema,
+    NegotiableQuoteDataAttachmentContentInterface:
+      NegotiableQuoteDataAttachmentContentInterfaceSchema,
+    NegotiableQuoteDataCommentAttachmentExtensionInterface:
+      NegotiableQuoteDataCommentAttachmentExtensionInterfaceSchema,
+    NegotiableQuoteDataCommentAttachmentInterface:
+      NegotiableQuoteDataCommentAttachmentInterfaceSchema,
+    NegotiableQuoteDataCommentExtensionInterface:
+      NegotiableQuoteDataCommentExtensionInterfaceSchema,
+    NegotiableQuoteDataCommentInterface: NegotiableQuoteDataCommentInterfaceSchema,
+    NegotiableQuoteDataCompanyQuoteConfigExtensionInterface:
+      NegotiableQuoteDataCompanyQuoteConfigExtensionInterfaceSchema,
+    NegotiableQuoteDataCompanyQuoteConfigInterface:
+      NegotiableQuoteDataCompanyQuoteConfigInterfaceSchema,
+    NegotiableQuoteDataNegotiableQuoteExtensionInterface:
+      NegotiableQuoteDataNegotiableQuoteExtensionInterfaceSchema,
+    NegotiableQuoteDataNegotiableQuoteInterface: NegotiableQuoteDataNegotiableQuoteInterfaceSchema,
+    NegotiableQuoteDataNegotiableQuoteItemExtensionInterface:
+      NegotiableQuoteDataNegotiableQuoteItemExtensionInterfaceSchema,
+    NegotiableQuoteDataNegotiableQuoteItemInterface:
+      NegotiableQuoteDataNegotiableQuoteItemInterfaceSchema,
+    NegotiableQuoteDataNegotiableQuoteItemTotalsExtensionInterface:
+      NegotiableQuoteDataNegotiableQuoteItemTotalsExtensionInterfaceSchema,
+    NegotiableQuoteDataNegotiableQuoteItemTotalsInterface:
+      NegotiableQuoteDataNegotiableQuoteItemTotalsInterfaceSchema,
+    NegotiableQuoteDataNegotiableQuoteTotalsInterface:
+      NegotiableQuoteDataNegotiableQuoteTotalsInterfaceSchema,
+    PaymentDataPaymentAdditionalInfoInterface: PaymentDataPaymentAdditionalInfoInterfaceSchema,
+    QuoteDataAddressExtensionInterface: QuoteDataAddressExtensionInterfaceSchema,
+    QuoteDataAddressInterface: QuoteDataAddressInterfaceSchema,
+    QuoteDataCartExtensionInterface: QuoteDataCartExtensionInterfaceSchema,
+    QuoteDataCartInterface: QuoteDataCartInterfaceSchema,
+    QuoteDataCartItemExtensionInterface: QuoteDataCartItemExtensionInterfaceSchema,
+    QuoteDataCartItemInterface: QuoteDataCartItemInterfaceSchema,
+    QuoteDataCartSearchResultsInterface: QuoteDataCartSearchResultsInterfaceSchema,
+    QuoteDataCurrencyExtensionInterface: QuoteDataCurrencyExtensionInterfaceSchema,
+    QuoteDataCurrencyInterface: QuoteDataCurrencyInterfaceSchema,
+    QuoteDataPaymentExtensionInterface: QuoteDataPaymentExtensionInterfaceSchema,
+    QuoteDataPaymentInterface: QuoteDataPaymentInterfaceSchema,
+    QuoteDataPaymentMethodInterface: QuoteDataPaymentMethodInterfaceSchema,
+    QuoteDataProductOptionExtensionInterface: QuoteDataProductOptionExtensionInterfaceSchema,
+    QuoteDataProductOptionInterface: QuoteDataProductOptionInterfaceSchema,
+    QuoteDataShippingAssignmentExtensionInterface:
+      QuoteDataShippingAssignmentExtensionInterfaceSchema,
+    QuoteDataShippingAssignmentInterface: QuoteDataShippingAssignmentInterfaceSchema,
+    QuoteDataShippingExtensionInterface: QuoteDataShippingExtensionInterfaceSchema,
+    QuoteDataShippingInterface: QuoteDataShippingInterfaceSchema,
+    QuoteDataShippingMethodExtensionInterface: QuoteDataShippingMethodExtensionInterfaceSchema,
+    QuoteDataShippingMethodInterface: QuoteDataShippingMethodInterfaceSchema,
+    QuoteDataTotalSegmentExtensionInterface: QuoteDataTotalSegmentExtensionInterfaceSchema,
+    QuoteDataTotalSegmentInterface: QuoteDataTotalSegmentInterfaceSchema,
+    QuoteDataTotalsAdditionalDataExtensionInterface:
+      QuoteDataTotalsAdditionalDataExtensionInterfaceSchema,
+    QuoteDataTotalsAdditionalDataInterface: QuoteDataTotalsAdditionalDataInterfaceSchema,
+    QuoteDataTotalsExtensionInterface: QuoteDataTotalsExtensionInterfaceSchema,
+    QuoteDataTotalsInterface: QuoteDataTotalsInterfaceSchema,
+    QuoteDataTotalsItemExtensionInterface: QuoteDataTotalsItemExtensionInterfaceSchema,
+    QuoteDataTotalsItemInterface: QuoteDataTotalsItemInterfaceSchema,
+    RequisitionListDataRequisitionListExtensionInterface:
+      RequisitionListDataRequisitionListExtensionInterfaceSchema,
+    RequisitionListDataRequisitionListInterface: RequisitionListDataRequisitionListInterfaceSchema,
+    RequisitionListDataRequisitionListItemExtensionInterface:
+      RequisitionListDataRequisitionListItemExtensionInterfaceSchema,
+    RequisitionListDataRequisitionListItemInterface:
+      RequisitionListDataRequisitionListItemInterfaceSchema,
+    RmaDataCommentExtensionInterface: RmaDataCommentExtensionInterfaceSchema,
+    RmaDataCommentInterface: RmaDataCommentInterfaceSchema,
+    RmaDataCommentSearchResultInterface: RmaDataCommentSearchResultInterfaceSchema,
+    RmaDataItemExtensionInterface: RmaDataItemExtensionInterfaceSchema,
+    RmaDataItemInterface: RmaDataItemInterfaceSchema,
+    RmaDataRmaExtensionInterface: RmaDataRmaExtensionInterfaceSchema,
+    RmaDataRmaInterface: RmaDataRmaInterfaceSchema,
+    RmaDataRmaSearchResultInterface: RmaDataRmaSearchResultInterfaceSchema,
+    RmaDataTrackExtensionInterface: RmaDataTrackExtensionInterfaceSchema,
+    RmaDataTrackInterface: RmaDataTrackInterfaceSchema,
+    RmaDataTrackSearchResultInterface: RmaDataTrackSearchResultInterfaceSchema,
+    SalesDataCreditmemoCommentCreationExtensionInterface:
+      SalesDataCreditmemoCommentCreationExtensionInterfaceSchema,
+    SalesDataCreditmemoCommentCreationInterface: SalesDataCreditmemoCommentCreationInterfaceSchema,
+    SalesDataCreditmemoCommentExtensionInterface:
+      SalesDataCreditmemoCommentExtensionInterfaceSchema,
+    SalesDataCreditmemoCommentInterface: SalesDataCreditmemoCommentInterfaceSchema,
+    SalesDataCreditmemoCommentSearchResultInterface:
+      SalesDataCreditmemoCommentSearchResultInterfaceSchema,
+    SalesDataCreditmemoCreationArgumentsExtensionInterface:
+      SalesDataCreditmemoCreationArgumentsExtensionInterfaceSchema,
+    SalesDataCreditmemoCreationArgumentsInterface:
+      SalesDataCreditmemoCreationArgumentsInterfaceSchema,
+    SalesDataCreditmemoExtensionInterface: SalesDataCreditmemoExtensionInterfaceSchema,
+    SalesDataCreditmemoInterface: SalesDataCreditmemoInterfaceSchema,
+    SalesDataCreditmemoItemCreationExtensionInterface:
+      SalesDataCreditmemoItemCreationExtensionInterfaceSchema,
+    SalesDataCreditmemoItemCreationInterface: SalesDataCreditmemoItemCreationInterfaceSchema,
+    SalesDataCreditmemoItemExtensionInterface: SalesDataCreditmemoItemExtensionInterfaceSchema,
+    SalesDataCreditmemoItemInterface: SalesDataCreditmemoItemInterfaceSchema,
+    SalesDataCreditmemoSearchResultInterface: SalesDataCreditmemoSearchResultInterfaceSchema,
+    SalesDataInvoiceCommentCreationExtensionInterface:
+      SalesDataInvoiceCommentCreationExtensionInterfaceSchema,
+    SalesDataInvoiceCommentCreationInterface: SalesDataInvoiceCommentCreationInterfaceSchema,
+    SalesDataInvoiceCommentExtensionInterface: SalesDataInvoiceCommentExtensionInterfaceSchema,
+    SalesDataInvoiceCommentInterface: SalesDataInvoiceCommentInterfaceSchema,
+    SalesDataInvoiceCommentSearchResultInterface:
+      SalesDataInvoiceCommentSearchResultInterfaceSchema,
+    SalesDataInvoiceCreationArgumentsExtensionInterface:
+      SalesDataInvoiceCreationArgumentsExtensionInterfaceSchema,
+    SalesDataInvoiceCreationArgumentsInterface: SalesDataInvoiceCreationArgumentsInterfaceSchema,
+    SalesDataInvoiceExtensionInterface: SalesDataInvoiceExtensionInterfaceSchema,
+    SalesDataInvoiceInterface: SalesDataInvoiceInterfaceSchema,
+    SalesDataInvoiceItemCreationExtensionInterface:
+      SalesDataInvoiceItemCreationExtensionInterfaceSchema,
+    SalesDataInvoiceItemCreationInterface: SalesDataInvoiceItemCreationInterfaceSchema,
+    SalesDataInvoiceItemExtensionInterface: SalesDataInvoiceItemExtensionInterfaceSchema,
+    SalesDataInvoiceItemInterface: SalesDataInvoiceItemInterfaceSchema,
+    SalesDataInvoiceSearchResultInterface: SalesDataInvoiceSearchResultInterfaceSchema,
+    SalesDataOrderAddressExtensionInterface: SalesDataOrderAddressExtensionInterfaceSchema,
+    SalesDataOrderAddressInterface: SalesDataOrderAddressInterfaceSchema,
+    SalesDataOrderExtensionInterface: SalesDataOrderExtensionInterfaceSchema,
+    SalesDataOrderInterface: SalesDataOrderInterfaceSchema,
+    SalesDataOrderItemExtensionInterface: SalesDataOrderItemExtensionInterfaceSchema,
+    SalesDataOrderItemInterface: SalesDataOrderItemInterfaceSchema,
+    SalesDataOrderItemSearchResultInterface: SalesDataOrderItemSearchResultInterfaceSchema,
+    SalesDataOrderPaymentExtensionInterface: SalesDataOrderPaymentExtensionInterfaceSchema,
+    SalesDataOrderPaymentInterface: SalesDataOrderPaymentInterfaceSchema,
+    SalesDataOrderSearchResultInterface: SalesDataOrderSearchResultInterfaceSchema,
+    SalesDataOrderStatusHistoryExtensionInterface:
+      SalesDataOrderStatusHistoryExtensionInterfaceSchema,
+    SalesDataOrderStatusHistoryInterface: SalesDataOrderStatusHistoryInterfaceSchema,
+    SalesDataOrderStatusHistorySearchResultInterface:
+      SalesDataOrderStatusHistorySearchResultInterfaceSchema,
+    SalesDataShipmentCommentCreationExtensionInterface:
+      SalesDataShipmentCommentCreationExtensionInterfaceSchema,
+    SalesDataShipmentCommentCreationInterface: SalesDataShipmentCommentCreationInterfaceSchema,
+    SalesDataShipmentCommentExtensionInterface: SalesDataShipmentCommentExtensionInterfaceSchema,
+    SalesDataShipmentCommentInterface: SalesDataShipmentCommentInterfaceSchema,
+    SalesDataShipmentCommentSearchResultInterface:
+      SalesDataShipmentCommentSearchResultInterfaceSchema,
+    SalesDataShipmentCreationArgumentsExtensionInterface:
+      SalesDataShipmentCreationArgumentsExtensionInterfaceSchema,
+    SalesDataShipmentCreationArgumentsInterface: SalesDataShipmentCreationArgumentsInterfaceSchema,
+    SalesDataShipmentExtensionInterface: SalesDataShipmentExtensionInterfaceSchema,
+    SalesDataShipmentInterface: SalesDataShipmentInterfaceSchema,
+    SalesDataShipmentItemCreationExtensionInterface:
+      SalesDataShipmentItemCreationExtensionInterfaceSchema,
+    SalesDataShipmentItemCreationInterface: SalesDataShipmentItemCreationInterfaceSchema,
+    SalesDataShipmentItemExtensionInterface: SalesDataShipmentItemExtensionInterfaceSchema,
+    SalesDataShipmentItemInterface: SalesDataShipmentItemInterfaceSchema,
+    SalesDataShipmentPackageCreationExtensionInterface:
+      SalesDataShipmentPackageCreationExtensionInterfaceSchema,
+    SalesDataShipmentPackageCreationInterface: SalesDataShipmentPackageCreationInterfaceSchema,
+    SalesDataShipmentPackageExtensionInterface: SalesDataShipmentPackageExtensionInterfaceSchema,
+    SalesDataShipmentPackageInterface: SalesDataShipmentPackageInterfaceSchema,
+    SalesDataShipmentSearchResultInterface: SalesDataShipmentSearchResultInterfaceSchema,
+    SalesDataShipmentTrackCreationExtensionInterface:
+      SalesDataShipmentTrackCreationExtensionInterfaceSchema,
+    SalesDataShipmentTrackCreationInterface: SalesDataShipmentTrackCreationInterfaceSchema,
+    SalesDataShipmentTrackExtensionInterface: SalesDataShipmentTrackExtensionInterfaceSchema,
+    SalesDataShipmentTrackInterface: SalesDataShipmentTrackInterfaceSchema,
+    SalesDataShippingAssignmentExtensionInterface:
+      SalesDataShippingAssignmentExtensionInterfaceSchema,
+    SalesDataShippingAssignmentInterface: SalesDataShippingAssignmentInterfaceSchema,
+    SalesDataShippingExtensionInterface: SalesDataShippingExtensionInterfaceSchema,
+    SalesDataShippingInterface: SalesDataShippingInterfaceSchema,
+    SalesDataTotalExtensionInterface: SalesDataTotalExtensionInterfaceSchema,
+    SalesDataTotalInterface: SalesDataTotalInterfaceSchema,
+    SalesDataTransactionExtensionInterface: SalesDataTransactionExtensionInterfaceSchema,
+    SalesDataTransactionInterface: SalesDataTransactionInterfaceSchema,
+    SalesDataTransactionSearchResultInterface: SalesDataTransactionSearchResultInterfaceSchema,
+    SalesRuleDataConditionExtensionInterface: SalesRuleDataConditionExtensionInterfaceSchema,
+    SalesRuleDataConditionInterface: SalesRuleDataConditionInterfaceSchema,
+    SalesRuleDataCouponExtensionInterface: SalesRuleDataCouponExtensionInterfaceSchema,
+    SalesRuleDataCouponGenerationSpecExtensionInterface:
+      SalesRuleDataCouponGenerationSpecExtensionInterfaceSchema,
+    SalesRuleDataCouponGenerationSpecInterface: SalesRuleDataCouponGenerationSpecInterfaceSchema,
+    SalesRuleDataCouponInterface: SalesRuleDataCouponInterfaceSchema,
+    SalesRuleDataCouponMassDeleteResultInterface:
+      SalesRuleDataCouponMassDeleteResultInterfaceSchema,
+    SalesRuleDataCouponSearchResultInterface: SalesRuleDataCouponSearchResultInterfaceSchema,
+    SalesRuleDataRuleExtensionInterface: SalesRuleDataRuleExtensionInterfaceSchema,
+    SalesRuleDataRuleInterface: SalesRuleDataRuleInterfaceSchema,
+    SalesRuleDataRuleLabelExtensionInterface: SalesRuleDataRuleLabelExtensionInterfaceSchema,
+    SalesRuleDataRuleLabelInterface: SalesRuleDataRuleLabelInterfaceSchema,
+    SalesRuleDataRuleSearchResultInterface: SalesRuleDataRuleSearchResultInterfaceSchema,
+    SharedCatalogDataSearchResultsInterface: SharedCatalogDataSearchResultsInterfaceSchema,
+    SharedCatalogDataSharedCatalogInterface: SharedCatalogDataSharedCatalogInterfaceSchema,
+    StoreDataGroupExtensionInterface: StoreDataGroupExtensionInterfaceSchema,
+    StoreDataGroupInterface: StoreDataGroupInterfaceSchema,
+    StoreDataStoreConfigExtensionInterface: StoreDataStoreConfigExtensionInterfaceSchema,
+    StoreDataStoreConfigInterface: StoreDataStoreConfigInterfaceSchema,
+    StoreDataStoreExtensionInterface: StoreDataStoreExtensionInterfaceSchema,
+    StoreDataStoreInterface: StoreDataStoreInterfaceSchema,
+    StoreDataWebsiteExtensionInterface: StoreDataWebsiteExtensionInterfaceSchema,
+    StoreDataWebsiteInterface: StoreDataWebsiteInterfaceSchema,
+    TaxDataAppliedTaxRateExtensionInterface: TaxDataAppliedTaxRateExtensionInterfaceSchema,
+    TaxDataAppliedTaxRateInterface: TaxDataAppliedTaxRateInterfaceSchema,
+    TaxDataGrandTotalDetailsInterface: TaxDataGrandTotalDetailsInterfaceSchema,
+    TaxDataGrandTotalRatesInterface: TaxDataGrandTotalRatesInterfaceSchema,
+    TaxDataOrderTaxDetailsAppliedTaxExtensionInterface:
+      TaxDataOrderTaxDetailsAppliedTaxExtensionInterfaceSchema,
+    TaxDataOrderTaxDetailsAppliedTaxInterface: TaxDataOrderTaxDetailsAppliedTaxInterfaceSchema,
+    TaxDataOrderTaxDetailsItemExtensionInterface:
+      TaxDataOrderTaxDetailsItemExtensionInterfaceSchema,
+    TaxDataOrderTaxDetailsItemInterface: TaxDataOrderTaxDetailsItemInterfaceSchema,
+    TaxDataTaxClassExtensionInterface: TaxDataTaxClassExtensionInterfaceSchema,
+    TaxDataTaxClassInterface: TaxDataTaxClassInterfaceSchema,
+    TaxDataTaxClassSearchResultsInterface: TaxDataTaxClassSearchResultsInterfaceSchema,
+    TaxDataTaxRateExtensionInterface: TaxDataTaxRateExtensionInterfaceSchema,
+    TaxDataTaxRateInterface: TaxDataTaxRateInterfaceSchema,
+    TaxDataTaxRateSearchResultsInterface: TaxDataTaxRateSearchResultsInterfaceSchema,
+    TaxDataTaxRateTitleExtensionInterface: TaxDataTaxRateTitleExtensionInterfaceSchema,
+    TaxDataTaxRateTitleInterface: TaxDataTaxRateTitleInterfaceSchema,
+    TaxDataTaxRuleExtensionInterface: TaxDataTaxRuleExtensionInterfaceSchema,
+    TaxDataTaxRuleInterface: TaxDataTaxRuleInterfaceSchema,
+    TaxDataTaxRuleSearchResultsInterface: TaxDataTaxRuleSearchResultsInterfaceSchema,
+    TemandoShippingDataCollectionPointOrderCollectionPointInterface:
+      TemandoShippingDataCollectionPointOrderCollectionPointInterfaceSchema,
+    TemandoShippingDataCollectionPointQuoteCollectionPointInterface:
+      TemandoShippingDataCollectionPointQuoteCollectionPointInterfaceSchema,
+    TemandoShippingDataCollectionPointSearchRequestInterface:
+      TemandoShippingDataCollectionPointSearchRequestInterfaceSchema,
+    TemandoShippingDataOrderShippingExperienceInterface:
+      TemandoShippingDataOrderShippingExperienceInterfaceSchema,
+    VaultDataPaymentTokenInterface: VaultDataPaymentTokenInterfaceSchema,
+    WeeeDataProductRenderWeeeAdjustmentAttributeExtensionInterface:
+      WeeeDataProductRenderWeeeAdjustmentAttributeExtensionInterfaceSchema,
+    WeeeDataProductRenderWeeeAdjustmentAttributeInterface:
+      WeeeDataProductRenderWeeeAdjustmentAttributeInterfaceSchema,
+  })
+  .delete('/V1/addresses/:addressId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customerAddressRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.customerAddressRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['addresses/{addressId}'],
+      summary: 'addresses/{addressId}',
+      description: 'Delete customer address by ID.',
+      operationId: 'customerAddressRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .put('/V1/amazon-billing-address/:amazonOrderReferenceId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.amazonPaymentAddressManagementV1GetBillingAddressPutParams,
+    body: V1Model.amazonPaymentAddressManagementV1GetBillingAddressPutBody,
+    response: {
+      200: V1Model.amazonPaymentAddressManagementV1GetBillingAddressPutResponse200,
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['amazon-billing-address/{amazonOrderReferenceId}'],
+      summary: 'amazon-billing-address/{amazonOrderReferenceId}',
+      operationId: 'amazonPaymentAddressManagementV1GetBillingAddressPut',
+    },
+  })
+  .put('/V1/amazon-shipping-address/:amazonOrderReferenceId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.amazonPaymentAddressManagementV1GetShippingAddressPutParams,
+    body: V1Model.amazonPaymentAddressManagementV1GetShippingAddressPutBody,
+    response: {
+      200: V1Model.amazonPaymentAddressManagementV1GetShippingAddressPutResponse200,
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['amazon-shipping-address/{amazonOrderReferenceId}'],
+      summary: 'amazon-shipping-address/{amazonOrderReferenceId}',
+      operationId: 'amazonPaymentAddressManagementV1GetShippingAddressPut',
+    },
+  })
+  .delete('/V1/amazon/order-ref', () => { throw new Error('Not implemented') }, {
+    response: { default: 'ErrorResponse' },
+    detail: {
+      tags: ['amazon/order-ref'],
+      summary: 'amazon/order-ref',
+      operationId: 'amazonPaymentOrderInformationManagementV1RemoveOrderReferenceDelete',
+    },
+  })
+  .get('/V1/analytics/link', () => { throw new Error('Not implemented') }, {
+    response: { 200: 'AnalyticsDataLinkInterface', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['analytics/link'],
+      summary: 'analytics/link',
+      operationId: 'analyticsLinkProviderV1GetGet',
+    },
+  })
+  .get('/V1/attributeMetadata/customer', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.customerCustomerMetadataV1GetAllAttributesMetadataGetResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['attributeMetadata/customer'],
+      summary: 'attributeMetadata/customer',
+      description: 'Get all attribute metadata.',
+      operationId: 'customerCustomerMetadataV1GetAllAttributesMetadataGet',
+    },
+  })
+  .get('/V1/attributeMetadata/customer/attribute/:attributeCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customerCustomerMetadataV1GetAttributeMetadataGetParams,
+    response: {
+      200: 'CustomerDataAttributeMetadataInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['attributeMetadata/customer/attribute/{attributeCode}'],
+      summary: 'attributeMetadata/customer/attribute/{attributeCode}',
+      description: 'Retrieve attribute metadata.',
+      operationId: 'customerCustomerMetadataV1GetAttributeMetadataGet',
+    },
+  })
+  .get('/V1/attributeMetadata/customer/custom', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.customerCustomerMetadataV1GetCustomAttributesMetadataGetQuery,
+    response: {
+      200: V1Model.customerCustomerMetadataV1GetCustomAttributesMetadataGetResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['attributeMetadata/customer/custom'],
+      summary: 'attributeMetadata/customer/custom',
+      description: 'Get custom attributes metadata for the given data interface.',
+      operationId: 'customerCustomerMetadataV1GetCustomAttributesMetadataGet',
+    },
+  })
+  .get('/V1/attributeMetadata/customer/form/:formCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customerCustomerMetadataV1GetAttributesGetParams,
+    response: {
+      200: V1Model.customerCustomerMetadataV1GetAttributesGetResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['attributeMetadata/customer/form/{formCode}'],
+      summary: 'attributeMetadata/customer/form/{formCode}',
+      description: 'Retrieve all attributes filtered by form code',
+      operationId: 'customerCustomerMetadataV1GetAttributesGet',
+    },
+  })
+  .get('/V1/attributeMetadata/customerAddress', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.customerAddressMetadataV1GetAllAttributesMetadataGetResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['attributeMetadata/customerAddress'],
+      summary: 'attributeMetadata/customerAddress',
+      description: 'Get all attribute metadata.',
+      operationId: 'customerAddressMetadataV1GetAllAttributesMetadataGet',
+    },
+  })
+  .get('/V1/attributeMetadata/customerAddress/attribute/:attributeCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customerAddressMetadataV1GetAttributeMetadataGetParams,
+    response: {
+      200: 'CustomerDataAttributeMetadataInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['attributeMetadata/customerAddress/attribute/{attributeCode}'],
+      summary: 'attributeMetadata/customerAddress/attribute/{attributeCode}',
+      description: 'Retrieve attribute metadata.',
+      operationId: 'customerAddressMetadataV1GetAttributeMetadataGet',
+    },
+  })
+  .get('/V1/attributeMetadata/customerAddress/custom', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.customerAddressMetadataV1GetCustomAttributesMetadataGetQuery,
+    response: {
+      200: V1Model.customerAddressMetadataV1GetCustomAttributesMetadataGetResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['attributeMetadata/customerAddress/custom'],
+      summary: 'attributeMetadata/customerAddress/custom',
+      description: 'Get custom attributes metadata for the given data interface.',
+      operationId: 'customerAddressMetadataV1GetCustomAttributesMetadataGet',
+    },
+  })
+  .get('/V1/attributeMetadata/customerAddress/form/:formCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customerAddressMetadataV1GetAttributesGetParams,
+    response: {
+      200: V1Model.customerAddressMetadataV1GetAttributesGetResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['attributeMetadata/customerAddress/form/{formCode}'],
+      summary: 'attributeMetadata/customerAddress/form/{formCode}',
+      description: 'Retrieve all attributes filtered by form code',
+      operationId: 'customerAddressMetadataV1GetAttributesGet',
+    },
+  })
+  .get('/V1/bulk/:bulkUuid/detailed-status', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.asynchronousOperationsBulkStatusV1GetBulkDetailedStatusGetParams,
+    response: {
+      200: 'AsynchronousOperationsDataDetailedBulkOperationsStatusInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['bulk/{bulkUuid}/detailed-status'],
+      summary: 'bulk/{bulkUuid}/detailed-status',
+      description: 'Get Bulk summary data with list of operations items full data.',
+      operationId: 'asynchronousOperationsBulkStatusV1GetBulkDetailedStatusGet',
+    },
+  })
+  .get('/V1/bulk/:bulkUuid/operation-status/:status', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.asynchronousOperationsBulkStatusV1GetOperationsCountByBulkIdAndStatusGetParams,
+    response: {
+      200: V1Model.asynchronousOperationsBulkStatusV1GetOperationsCountByBulkIdAndStatusGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['bulk/{bulkUuid}/operation-status/{status}'],
+      summary: 'bulk/{bulkUuid}/operation-status/{status}',
+      description: 'Get operations count by bulk uuid and status.',
+      operationId: 'asynchronousOperationsBulkStatusV1GetOperationsCountByBulkIdAndStatusGet',
+    },
+  })
+  .get('/V1/bulk/:bulkUuid/status', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.asynchronousOperationsBulkStatusV1GetBulkShortStatusGetParams,
+    response: {
+      200: 'AsynchronousOperationsDataBulkOperationsStatusInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['bulk/{bulkUuid}/status'],
+      summary: 'bulk/{bulkUuid}/status',
+      description: 'Get Bulk summary data with list of operations items short data.',
+      operationId: 'asynchronousOperationsBulkStatusV1GetBulkShortStatusGet',
+    },
+  })
+  .post('/V1/bundle-products/options/add', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.bundleProductOptionManagementV1SavePostBody,
+    response: {
+      200: V1Model.bundleProductOptionManagementV1SavePostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['bundle-products/options/add'],
+      summary: 'bundle-products/options/add',
+      description: 'Add new option for bundle product',
+      operationId: 'bundleProductOptionManagementV1SavePost',
+    },
+  })
+  .get('/V1/bundle-products/options/types', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.bundleProductOptionTypeListV1GetItemsGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['bundle-products/options/types'],
+      summary: 'bundle-products/options/types',
+      description: 'Get all types for options for bundle products',
+      operationId: 'bundleProductOptionTypeListV1GetItemsGet',
+    },
+  })
+  .put('/V1/bundle-products/options/:optionId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.bundleProductOptionManagementV1SavePutParams,
+    body: V1Model.bundleProductOptionManagementV1SavePutBody,
+    response: {
+      200: V1Model.bundleProductOptionManagementV1SavePutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['bundle-products/options/{optionId}'],
+      summary: 'bundle-products/options/{optionId}',
+      description: 'Add new option for bundle product',
+      operationId: 'bundleProductOptionManagementV1SavePut',
+    },
+  })
+  .get('/V1/bundle-products/:productSku/children', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V1Model.bundleProductLinkManagementV1GetChildrenGetParams,
+    query: V1Model.bundleProductLinkManagementV1GetChildrenGetQuery,
+    response: {
+      200: V1Model.bundleProductLinkManagementV1GetChildrenGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['bundle-products/{productSku}/children'],
+      summary: 'bundle-products/{productSku}/children',
+      description: 'Get all children for Bundle product',
+      operationId: 'bundleProductLinkManagementV1GetChildrenGet',
+    },
+  })
+  .put('/V1/bundle-products/:productSku/links/:optionId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.bundleProductLinkManagementV1SaveChildPutParams,
+    body: V1Model.bundleProductLinkManagementV1SaveChildPutBody,
+    response: {
+      200: V1Model.bundleProductLinkManagementV1SaveChildPutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['bundle-products/{sku}/links/{id}'],
+      summary: 'bundle-products/{sku}/links/{id}',
+      operationId: 'bundleProductLinkManagementV1SaveChildPut',
+    },
+  })
+  .post('/V1/bundle-products/:productSku/links/:optionId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.bundleProductLinkManagementV1AddChildByProductSkuPostParams,
+    body: V1Model.bundleProductLinkManagementV1AddChildByProductSkuPostBody,
+    response: {
+      200: V1Model.bundleProductLinkManagementV1AddChildByProductSkuPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['bundle-products/{sku}/links/{optionId}'],
+      summary: 'bundle-products/{sku}/links/{optionId}',
+      description: 'Add child product to specified Bundle option by product sku',
+      operationId: 'bundleProductLinkManagementV1AddChildByProductSkuPost',
+    },
+  })
+  .get('/V1/bundle-products/:productSku/options/all', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.bundleProductOptionRepositoryV1GetListGetParams,
+    response: {
+      200: V1Model.bundleProductOptionRepositoryV1GetListGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['bundle-products/{sku}/options/all'],
+      summary: 'bundle-products/{sku}/options/all',
+      description: 'Get all options for bundle product',
+      operationId: 'bundleProductOptionRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/bundle-products/:productSku/options/:optionId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.bundleProductOptionRepositoryV1GetGetParams,
+    response: {
+      200: 'BundleDataOptionInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['bundle-products/{sku}/options/{optionId}'],
+      summary: 'bundle-products/{sku}/options/{optionId}',
+      description: 'Get option for bundle product',
+      operationId: 'bundleProductOptionRepositoryV1GetGet',
+    },
+  })
+  .delete('/V1/bundle-products/:productSku/options/:optionId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.bundleProductOptionRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.bundleProductOptionRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['bundle-products/{sku}/options/{optionId}'],
+      summary: 'bundle-products/{sku}/options/{optionId}',
+      description: 'Remove bundle option',
+      operationId: 'bundleProductOptionRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .delete(
+    '/V1/bundle-products/:productSku/options/:optionId/children/:childSku',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: V1Model.bundleProductLinkManagementV1RemoveChildDeleteParams,
+      response: {
+        200: V1Model.bundleProductLinkManagementV1RemoveChildDeleteResponse200,
+        400: 'ErrorResponse',
+        401: 'ErrorResponse',
+        default: 'ErrorResponse',
+      },
+      detail: {
+        tags: ['bundle-products/{sku}/options/{optionId}/children/{childSku}'],
+        summary: 'bundle-products/{sku}/options/{optionId}/children/{childSku}',
+        description: 'Remove product from Bundle product option',
+        operationId: 'bundleProductLinkManagementV1RemoveChildDelete',
+      },
+    },
+  )
+  .post('/V1/carts', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.quoteCartManagementV1CreateEmptyCartPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/'],
+      summary: 'carts/',
+      description: 'Creates an empty cart and quote for a guest.',
+      operationId: 'quoteCartManagementV1CreateEmptyCartPost',
+    },
+  })
+  .get('/V1/carts/guest-carts/:cartId/checkGiftCard/:giftCardCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftCardAccountGuestGiftCardAccountManagementV1CheckGiftCardGetParams,
+    response: {
+      200: V1Model.giftCardAccountGuestGiftCardAccountManagementV1CheckGiftCardGetResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/guest-carts/{cartId}/checkGiftCard/{giftCardCode}'],
+      summary: 'carts/guest-carts/{cartId}/checkGiftCard/{giftCardCode}',
+      operationId: 'giftCardAccountGuestGiftCardAccountManagementV1CheckGiftCardGet',
+    },
+  })
+  .post('/V1/carts/guest-carts/:cartId/giftCards', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftCardAccountGuestGiftCardAccountManagementV1AddGiftCardPostParams,
+    body: V1Model.giftCardAccountGuestGiftCardAccountManagementV1AddGiftCardPostBody,
+    response: {
+      200: V1Model.giftCardAccountGuestGiftCardAccountManagementV1AddGiftCardPostResponse200,
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/guest-carts/{cartId}/giftCards'],
+      summary: 'carts/guest-carts/{cartId}/giftCards',
+      operationId: 'giftCardAccountGuestGiftCardAccountManagementV1AddGiftCardPost',
+    },
+  })
+  .delete('/V1/carts/guest-carts/:cartId/giftCards/:giftCardCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftCardAccountGuestGiftCardAccountManagementV1DeleteByQuoteIdDeleteParams,
+    response: {
+      200: V1Model.giftCardAccountGuestGiftCardAccountManagementV1DeleteByQuoteIdDeleteResponse200,
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/guest-carts/{cartId}/giftCards/{giftCardCode}'],
+      summary: 'carts/guest-carts/{cartId}/giftCards/{giftCardCode}',
+      description: 'Remove GiftCard Account entity',
+      operationId: 'giftCardAccountGuestGiftCardAccountManagementV1DeleteByQuoteIdDelete',
+    },
+  })
+  .get('/V1/carts/licence', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.checkoutAgreementsCheckoutAgreementsRepositoryV1GetListGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/licence'],
+      summary: 'carts/licence',
+      description: 'Lists active checkout agreements.',
+      operationId: 'checkoutAgreementsCheckoutAgreementsRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/carts/mine', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: 'QuoteDataCartInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine'],
+      summary: 'carts/mine',
+      description: 'Returns information for the cart for a specified customer.',
+      operationId: 'quoteCartManagementV1GetCartForCustomerGet',
+    },
+  })
+  .put('/V1/carts/mine', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.quoteCartRepositoryV1SavePutBody,
+    response: { 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['carts/mine'],
+      summary: 'carts/mine',
+      description: 'Save quote',
+      operationId: 'quoteCartRepositoryV1SavePut',
+    },
+  })
+  .post('/V1/carts/mine', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.quoteCartManagementV1CreateEmptyCartForCustomerPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine'],
+      summary: 'carts/mine',
+      description:
+        'Creates an empty cart and quote for a specified customer if customer does not have a cart yet.',
+      operationId: 'quoteCartManagementV1CreateEmptyCartForCustomerPost',
+    },
+  })
+  .post('/V1/carts/mine/balance/apply', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.customerBalanceBalanceManagementFromQuoteV1ApplyPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/balance/apply'],
+      summary: 'carts/mine/balance/apply',
+      description: 'Apply store credit.',
+      operationId: 'customerBalanceBalanceManagementFromQuoteV1ApplyPost',
+    },
+  })
+  .post('/V1/carts/mine/balance/unapply', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.customerBalanceBalanceManagementFromQuoteV1UnapplyPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/balance/unapply'],
+      summary: 'carts/mine/balance/unapply',
+      description: 'Unapply store credit.',
+      operationId: 'customerBalanceBalanceManagementFromQuoteV1UnapplyPost',
+    },
+  })
+  .get('/V1/carts/mine/billing-address', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: 'QuoteDataAddressInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/billing-address'],
+      summary: 'carts/mine/billing-address',
+      description: 'Returns the billing address for a specified quote.',
+      operationId: 'quoteBillingAddressManagementV1GetGet',
+    },
+  })
+  .post('/V1/carts/mine/billing-address', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.quoteBillingAddressManagementV1AssignPostBody,
+    response: {
+      200: V1Model.quoteBillingAddressManagementV1AssignPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/billing-address'],
+      summary: 'carts/mine/billing-address',
+      description: 'Assigns a specified billing address to a specified cart.',
+      operationId: 'quoteBillingAddressManagementV1AssignPost',
+    },
+  })
+  .get('/V1/carts/mine/checkGiftCard/:giftCardCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftCardAccountGiftCardAccountManagementV1CheckGiftCardGetParams,
+    response: {
+      200: V1Model.giftCardAccountGiftCardAccountManagementV1CheckGiftCardGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/checkGiftCard/{giftCardCode}'],
+      summary: 'carts/mine/checkGiftCard/{giftCardCode}',
+      operationId: 'giftCardAccountGiftCardAccountManagementV1CheckGiftCardGet',
+    },
+  })
+  .post('/V1/carts/mine/checkout-fields', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.temandoShippingQuoteCartCheckoutFieldManagementV1SaveCheckoutFieldsPostBody,
+    response: { 400: 'ErrorResponse', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['carts/mine/checkout-fields'],
+      summary: 'carts/mine/checkout-fields',
+      operationId: 'temandoShippingQuoteCartCheckoutFieldManagementV1SaveCheckoutFieldsPost',
+    },
+  })
+  .put('/V1/carts/mine/collect-totals', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.quoteCartTotalManagementV1CollectTotalsPutBody,
+    response: { 200: 'QuoteDataTotalsInterface', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['carts/mine/collect-totals'],
+      summary: 'carts/mine/collect-totals',
+      description: 'Set shipping/billing methods and additional data for cart and collect totals.',
+      operationId: 'quoteCartTotalManagementV1CollectTotalsPut',
+    },
+  })
+  .put('/V1/carts/mine/collection-point/search-request', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.temandoShippingCollectionPointCartCollectionPointManagementV1SaveSearchRequestPutBody,
+    response: {
+      200: 'TemandoShippingDataCollectionPointSearchRequestInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/collection-point/search-request'],
+      summary: 'carts/mine/collection-point/search-request',
+      operationId:
+        'temandoShippingCollectionPointCartCollectionPointManagementV1SaveSearchRequestPut',
+    },
+  })
+  .delete('/V1/carts/mine/collection-point/search-request', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.temandoShippingCollectionPointCartCollectionPointManagementV1DeleteSearchRequestDeleteResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/collection-point/search-request'],
+      summary: 'carts/mine/collection-point/search-request',
+      operationId:
+        'temandoShippingCollectionPointCartCollectionPointManagementV1DeleteSearchRequestDelete',
+    },
+  })
+  .get('/V1/carts/mine/collection-point/search-result', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.temandoShippingCollectionPointCartCollectionPointManagementV1GetCollectionPointsGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/collection-point/search-result'],
+      summary: 'carts/mine/collection-point/search-result',
+      operationId:
+        'temandoShippingCollectionPointCartCollectionPointManagementV1GetCollectionPointsGet',
+    },
+  })
+  .post('/V1/carts/mine/collection-point/select', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.temandoShippingCollectionPointCartCollectionPointManagementV1SelectCollectionPointPostBody,
+    response: {
+      200: V1Model.temandoShippingCollectionPointCartCollectionPointManagementV1SelectCollectionPointPostResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/collection-point/select'],
+      summary: 'carts/mine/collection-point/select',
+      operationId:
+        'temandoShippingCollectionPointCartCollectionPointManagementV1SelectCollectionPointPost',
+    },
+  })
+  .get('/V1/carts/mine/coupons', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.quoteCouponManagementV1GetGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/coupons'],
+      summary: 'carts/mine/coupons',
+      description: 'Returns information for a coupon in a specified cart.',
+      operationId: 'quoteCouponManagementV1GetGet',
+    },
+  })
+  .delete('/V1/carts/mine/coupons', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.quoteCouponManagementV1RemoveDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/coupons'],
+      summary: 'carts/mine/coupons',
+      description: 'Deletes a coupon from a specified cart.',
+      operationId: 'quoteCouponManagementV1RemoveDelete',
+    },
+  })
+  .put('/V1/carts/mine/coupons/:couponCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteCouponManagementV1SetPutParams,
+    response: {
+      200: V1Model.quoteCouponManagementV1SetPutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/coupons/{couponCode}'],
+      summary: 'carts/mine/coupons/{couponCode}',
+      description: 'Adds a coupon by code to a specified cart.',
+      operationId: 'quoteCouponManagementV1SetPut',
+    },
+  })
+  .post('/V1/carts/mine/delivery-option', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.temandoShippingQuoteCartDeliveryOptionManagementV1SavePostBody,
+    response: { 401: 'ErrorResponse', 500: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['carts/mine/delivery-option'],
+      summary: 'carts/mine/delivery-option',
+      description: 'Handle selected delivery option.',
+      operationId: 'temandoShippingQuoteCartDeliveryOptionManagementV1SavePost',
+    },
+  })
+  .post('/V1/carts/mine/estimate-shipping-methods', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.quoteShipmentEstimationV1EstimateByExtendedAddressPostBody,
+    response: {
+      200: V1Model.quoteShipmentEstimationV1EstimateByExtendedAddressPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/estimate-shipping-methods'],
+      summary: 'carts/mine/estimate-shipping-methods',
+      description: 'Estimate shipping by address and return list of available shipping methods',
+      operationId: 'quoteShipmentEstimationV1EstimateByExtendedAddressPost',
+    },
+  })
+  .post('/V1/carts/mine/estimate-shipping-methods-by-address-id', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.quoteShippingMethodManagementV1EstimateByAddressIdPostBody,
+    response: {
+      200: V1Model.quoteShippingMethodManagementV1EstimateByAddressIdPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/estimate-shipping-methods-by-address-id'],
+      summary: 'carts/mine/estimate-shipping-methods-by-address-id',
+      description: 'Estimate shipping',
+      operationId: 'quoteShippingMethodManagementV1EstimateByAddressIdPost',
+    },
+  })
+  .get('/V1/carts/mine/gift-message', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: 'GiftMessageDataMessageInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/gift-message'],
+      summary: 'carts/mine/gift-message',
+      description: 'Return the gift message for a specified order.',
+      operationId: 'giftMessageCartRepositoryV1GetGet',
+    },
+  })
+  .post('/V1/carts/mine/gift-message', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.giftMessageCartRepositoryV1SavePostBody,
+    response: {
+      200: V1Model.giftMessageCartRepositoryV1SavePostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/gift-message'],
+      summary: 'carts/mine/gift-message',
+      description: 'Set the gift message for an entire order.',
+      operationId: 'giftMessageCartRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/carts/mine/gift-message/:itemId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftMessageItemRepositoryV1GetGetParams,
+    response: {
+      200: 'GiftMessageDataMessageInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/gift-message/{itemId}'],
+      summary: 'carts/mine/gift-message/{itemId}',
+      description: 'Return the gift message for a specified item in a specified shopping cart.',
+      operationId: 'giftMessageItemRepositoryV1GetGet',
+    },
+  })
+  .post('/V1/carts/mine/gift-message/:itemId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftMessageItemRepositoryV1SavePostParams,
+    body: V1Model.giftMessageItemRepositoryV1SavePostBody,
+    response: {
+      200: V1Model.giftMessageItemRepositoryV1SavePostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/gift-message/{itemId}'],
+      summary: 'carts/mine/gift-message/{itemId}',
+      description: 'Set the gift message for a specified item in a specified shopping cart.',
+      operationId: 'giftMessageItemRepositoryV1SavePost',
+    },
+  })
+  .post('/V1/carts/mine/giftCards', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.giftCardAccountGiftCardAccountManagementV1SaveByQuoteIdPostBody,
+    response: {
+      200: V1Model.giftCardAccountGiftCardAccountManagementV1SaveByQuoteIdPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/giftCards'],
+      summary: 'carts/mine/giftCards',
+      operationId: 'giftCardAccountGiftCardAccountManagementV1SaveByQuoteIdPost',
+    },
+  })
+  .delete('/V1/carts/mine/giftCards/:giftCardCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftCardAccountGiftCardAccountManagementV1DeleteByQuoteIdDeleteParams,
+    response: {
+      200: V1Model.giftCardAccountGiftCardAccountManagementV1DeleteByQuoteIdDeleteResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/giftCards/{giftCardCode}'],
+      summary: 'carts/mine/giftCards/{giftCardCode}',
+      description: 'Remove GiftCard Account entity',
+      operationId: 'giftCardAccountGiftCardAccountManagementV1DeleteByQuoteIdDelete',
+    },
+  })
+  .get('/V1/carts/mine/items', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.quoteCartItemRepositoryV1GetListGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/items'],
+      summary: 'carts/mine/items',
+      description: 'Lists items that are assigned to a specified cart.',
+      operationId: 'quoteCartItemRepositoryV1GetListGet',
+    },
+  })
+  .post('/V1/carts/mine/items', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.quoteCartItemRepositoryV1SavePostBody,
+    response: {
+      200: 'QuoteDataCartItemInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/items'],
+      summary: 'carts/mine/items',
+      description: 'Add/update the specified cart item.',
+      operationId: 'quoteCartItemRepositoryV1SavePost',
+    },
+  })
+  .put('/V1/carts/mine/items/:itemId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteCartItemRepositoryV1SavePutParams,
+    body: V1Model.quoteCartItemRepositoryV1SavePutBody,
+    response: {
+      200: 'QuoteDataCartItemInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/items/{itemId}'],
+      summary: 'carts/mine/items/{itemId}',
+      description: 'Add/update the specified cart item.',
+      operationId: 'quoteCartItemRepositoryV1SavePut',
+    },
+  })
+  .delete('/V1/carts/mine/items/:itemId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteCartItemRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.quoteCartItemRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/items/{itemId}'],
+      summary: 'carts/mine/items/{itemId}',
+      description: 'Removes the specified item from the specified cart.',
+      operationId: 'quoteCartItemRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .put('/V1/carts/mine/order', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.quoteCartManagementV1PlaceOrderPutBody,
+    response: {
+      200: V1Model.quoteCartManagementV1PlaceOrderPutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/order'],
+      summary: 'carts/mine/order',
+      description: 'Places an order for a specified cart.',
+      operationId: 'quoteCartManagementV1PlaceOrderPut',
+    },
+  })
+  .get('/V1/carts/mine/payment-information', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: 'CheckoutDataPaymentDetailsInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/payment-information'],
+      summary: 'carts/mine/payment-information',
+      description: 'Get payment information',
+      operationId: 'checkoutPaymentInformationManagementV1GetPaymentInformationGet',
+    },
+  })
+  .post('/V1/carts/mine/payment-information', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.checkoutPaymentInformationManagementV1SavePaymentInformationAndPlaceOrderPostBody,
+    response: {
+      200: V1Model.checkoutPaymentInformationManagementV1SavePaymentInformationAndPlaceOrderPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/payment-information'],
+      summary: 'carts/mine/payment-information',
+      description: 'Set payment information and place order for a specified cart.',
+      operationId: 'checkoutPaymentInformationManagementV1SavePaymentInformationAndPlaceOrderPost',
+    },
+  })
+  .get('/V1/carts/mine/payment-methods', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.quotePaymentMethodManagementV1GetListGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/payment-methods'],
+      summary: 'carts/mine/payment-methods',
+      description:
+        'Lists available payment methods for a specified shopping cart. This call returns an array of objects, but detailed information about each object’s attributes might not be included.  See https://devdocs.magento.com/codelinks/attributes.html#PaymentMethodManagementInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'quotePaymentMethodManagementV1GetListGet',
+    },
+  })
+  .get('/V1/carts/mine/selected-payment-method', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: 'QuoteDataPaymentInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/selected-payment-method'],
+      summary: 'carts/mine/selected-payment-method',
+      description: 'Returns the payment method for a specified shopping cart.',
+      operationId: 'quotePaymentMethodManagementV1GetGet',
+    },
+  })
+  .put('/V1/carts/mine/selected-payment-method', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.quotePaymentMethodManagementV1SetPutBody,
+    response: {
+      200: V1Model.quotePaymentMethodManagementV1SetPutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/selected-payment-method'],
+      summary: 'carts/mine/selected-payment-method',
+      description: 'Adds a specified payment method to a specified shopping cart.',
+      operationId: 'quotePaymentMethodManagementV1SetPut',
+    },
+  })
+  .post('/V1/carts/mine/set-payment-information', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.checkoutPaymentInformationManagementV1SavePaymentInformationPostBody,
+    response: {
+      200: V1Model.checkoutPaymentInformationManagementV1SavePaymentInformationPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/set-payment-information'],
+      summary: 'carts/mine/set-payment-information',
+      description: 'Set payment information for a specified cart.',
+      operationId: 'checkoutPaymentInformationManagementV1SavePaymentInformationPost',
+    },
+  })
+  .post('/V1/carts/mine/shipping-information', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.checkoutShippingInformationManagementV1SaveAddressInformationPostBody,
+    response: {
+      200: 'CheckoutDataPaymentDetailsInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/shipping-information'],
+      summary: 'carts/mine/shipping-information',
+      operationId: 'checkoutShippingInformationManagementV1SaveAddressInformationPost',
+    },
+  })
+  .get('/V1/carts/mine/shipping-methods', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.quoteShippingMethodManagementV1GetListGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/shipping-methods'],
+      summary: 'carts/mine/shipping-methods',
+      description: 'Lists applicable shipping methods for a specified quote.',
+      operationId: 'quoteShippingMethodManagementV1GetListGet',
+    },
+  })
+  .get('/V1/carts/mine/totals', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: 'QuoteDataTotalsInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/mine/totals'],
+      summary: 'carts/mine/totals',
+      description: 'Returns quote totals data for a specified cart.',
+      operationId: 'quoteCartTotalRepositoryV1GetGet',
+    },
+  })
+  .post('/V1/carts/mine/totals-information', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.checkoutTotalsInformationManagementV1CalculatePostBody,
+    response: { 200: 'QuoteDataTotalsInterface', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['carts/mine/totals-information'],
+      summary: 'carts/mine/totals-information',
+      description: 'Calculate quote totals based on address and shipping method.',
+      operationId: 'checkoutTotalsInformationManagementV1CalculatePost',
+    },
+  })
+  .get('/V1/carts/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.quoteCartRepositoryV1GetListGetQuery,
+    response: {
+      200: 'QuoteDataCartSearchResultsInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/search'],
+      summary: 'carts/search',
+      description:
+        'Enables administrative users to list carts that match specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included.  See https://devdocs.magento.com/codelinks/attributes.html#CartRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'quoteCartRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/carts/:quoteId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteCartRepositoryV1GetGetParams,
+    response: {
+      200: 'QuoteDataCartInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}'],
+      summary: 'carts/{cartId}',
+      description: 'Enables an administrative user to return information for a specified cart.',
+      operationId: 'quoteCartRepositoryV1GetGet',
+    },
+  })
+  .put('/V1/carts/:quoteId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteCartManagementV1AssignCustomerPutParams,
+    body: V1Model.quoteCartManagementV1AssignCustomerPutBody,
+    response: {
+      200: V1Model.quoteCartManagementV1AssignCustomerPutResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}'],
+      summary: 'carts/{cartId}',
+      description: 'Assigns a specified customer to a specified shopping cart.',
+      operationId: 'quoteCartManagementV1AssignCustomerPut',
+    },
+  })
+  .get('/V1/carts/:quoteId/billing-address', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.getV1CartsByQuoteIdBillingAddressParams,
+    response: {
+      200: 'QuoteDataAddressInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/billing-address'],
+      summary: 'carts/{cartId}/billing-address',
+      description: 'Returns the billing address for a specified quote.',
+      operationId: 'getV1CartsByQuoteIdBillingAddress',
+    },
+  })
+  .post('/V1/carts/:quoteId/billing-address', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.postV1CartsByQuoteIdBillingAddressParams,
+    body: V1Model.postV1CartsByQuoteIdBillingAddressBody,
+    response: {
+      200: V1Model.postV1CartsByQuoteIdBillingAddressResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/billing-address'],
+      summary: 'carts/{cartId}/billing-address',
+      description: 'Assigns a specified billing address to a specified cart.',
+      operationId: 'postV1CartsByQuoteIdBillingAddress',
+    },
+  })
+  .get('/V1/carts/:quoteId/coupons', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.getV1CartsByQuoteIdCouponsParams,
+    response: {
+      200: V1Model.getV1CartsByQuoteIdCouponsResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/coupons'],
+      summary: 'carts/{cartId}/coupons',
+      description: 'Returns information for a coupon in a specified cart.',
+      operationId: 'getV1CartsByQuoteIdCoupons',
+    },
+  })
+  .delete('/V1/carts/:quoteId/coupons', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.deleteV1CartsByQuoteIdCouponsParams,
+    response: {
+      200: V1Model.deleteV1CartsByQuoteIdCouponsResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/coupons'],
+      summary: 'carts/{cartId}/coupons',
+      description: 'Deletes a coupon from a specified cart.',
+      operationId: 'deleteV1CartsByQuoteIdCoupons',
+    },
+  })
+  .put('/V1/carts/:quoteId/coupons/:couponCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.putV1CartsByQuoteIdCouponsByCouponCodeParams,
+    response: {
+      200: V1Model.putV1CartsByQuoteIdCouponsByCouponCodeResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/coupons/{couponCode}'],
+      summary: 'carts/{cartId}/coupons/{couponCode}',
+      description: 'Adds a coupon by code to a specified cart.',
+      operationId: 'putV1CartsByQuoteIdCouponsByCouponCode',
+    },
+  })
+  .post('/V1/carts/:quoteId/estimate-shipping-methods', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.postV1CartsByQuoteIdEstimateShippingMethodsParams,
+    body: V1Model.postV1CartsByQuoteIdEstimateShippingMethodsBody,
+    response: {
+      200: V1Model.postV1CartsByQuoteIdEstimateShippingMethodsResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/estimate-shipping-methods'],
+      summary: 'carts/{cartId}/estimate-shipping-methods',
+      description: 'Estimate shipping by address and return list of available shipping methods',
+      operationId: 'postV1CartsByQuoteIdEstimateShippingMethods',
+    },
+  })
+  .post('/V1/carts/:quoteId/estimate-shipping-methods-by-address-id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.postV1CartsByQuoteIdEstimateShippingMethodsByAddressIdParams,
+    body: V1Model.postV1CartsByQuoteIdEstimateShippingMethodsByAddressIdBody,
+    response: {
+      200: V1Model.postV1CartsByQuoteIdEstimateShippingMethodsByAddressIdResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/estimate-shipping-methods-by-address-id'],
+      summary: 'carts/{cartId}/estimate-shipping-methods-by-address-id',
+      description: 'Estimate shipping',
+      operationId: 'postV1CartsByQuoteIdEstimateShippingMethodsByAddressId',
+    },
+  })
+  .get('/V1/carts/:quoteId/gift-message', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.getV1CartsByQuoteIdGiftMessageParams,
+    response: {
+      200: 'GiftMessageDataMessageInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/gift-message'],
+      summary: 'carts/{cartId}/gift-message',
+      description: 'Return the gift message for a specified order.',
+      operationId: 'getV1CartsByQuoteIdGiftMessage',
+    },
+  })
+  .post('/V1/carts/:quoteId/gift-message', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.postV1CartsByQuoteIdGiftMessageParams,
+    body: V1Model.postV1CartsByQuoteIdGiftMessageBody,
+    response: {
+      200: V1Model.postV1CartsByQuoteIdGiftMessageResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/gift-message'],
+      summary: 'carts/{cartId}/gift-message',
+      description: 'Set the gift message for an entire order.',
+      operationId: 'postV1CartsByQuoteIdGiftMessage',
+    },
+  })
+  .get('/V1/carts/:quoteId/gift-message/:itemId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.getV1CartsByQuoteIdGiftMessageByItemIdParams,
+    response: {
+      200: 'GiftMessageDataMessageInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/gift-message/{itemId}'],
+      summary: 'carts/{cartId}/gift-message/{itemId}',
+      description: 'Return the gift message for a specified item in a specified shopping cart.',
+      operationId: 'getV1CartsByQuoteIdGiftMessageByItemId',
+    },
+  })
+  .post('/V1/carts/:quoteId/gift-message/:itemId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.postV1CartsByQuoteIdGiftMessageByItemIdParams,
+    body: V1Model.postV1CartsByQuoteIdGiftMessageByItemIdBody,
+    response: {
+      200: V1Model.postV1CartsByQuoteIdGiftMessageByItemIdResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/gift-message/{itemId}'],
+      summary: 'carts/{cartId}/gift-message/{itemId}',
+      description: 'Set the gift message for a specified item in a specified shopping cart.',
+      operationId: 'postV1CartsByQuoteIdGiftMessageByItemId',
+    },
+  })
+  .put('/V1/carts/:quoteId/giftCards', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftCardAccountGiftCardAccountManagementV1SaveByQuoteIdPutParams,
+    body: V1Model.giftCardAccountGiftCardAccountManagementV1SaveByQuoteIdPutBody,
+    response: {
+      200: V1Model.giftCardAccountGiftCardAccountManagementV1SaveByQuoteIdPutResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/giftCards'],
+      summary: 'carts/{cartId}/giftCards',
+      operationId: 'giftCardAccountGiftCardAccountManagementV1SaveByQuoteIdPut',
+    },
+  })
+  .delete('/V1/carts/:quoteId/giftCards/:giftCardCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.deleteV1CartsByQuoteIdGiftCardsByGiftCardCodeParams,
+    response: {
+      200: V1Model.deleteV1CartsByQuoteIdGiftCardsByGiftCardCodeResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/giftCards/{giftCardCode}'],
+      summary: 'carts/{cartId}/giftCards/{giftCardCode}',
+      description: 'Remove GiftCard Account entity',
+      operationId: 'deleteV1CartsByQuoteIdGiftCardsByGiftCardCode',
+    },
+  })
+  .get('/V1/carts/:quoteId/items', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.getV1CartsByQuoteIdItemsParams,
+    response: {
+      200: V1Model.getV1CartsByQuoteIdItemsResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/items'],
+      summary: 'carts/{cartId}/items',
+      description: 'Lists items that are assigned to a specified cart.',
+      operationId: 'getV1CartsByQuoteIdItems',
+    },
+  })
+  .put('/V1/carts/:quoteId/items/:itemId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.putV1CartsByQuoteIdItemsByItemIdParams,
+    body: V1Model.putV1CartsByQuoteIdItemsByItemIdBody,
+    response: {
+      200: 'QuoteDataCartItemInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/items/{itemId}'],
+      summary: 'carts/{cartId}/items/{itemId}',
+      description: 'Add/update the specified cart item.',
+      operationId: 'putV1CartsByQuoteIdItemsByItemId',
+    },
+  })
+  .delete('/V1/carts/:quoteId/items/:itemId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.deleteV1CartsByQuoteIdItemsByItemIdParams,
+    response: {
+      200: V1Model.deleteV1CartsByQuoteIdItemsByItemIdResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/items/{itemId}'],
+      summary: 'carts/{cartId}/items/{itemId}',
+      description: 'Removes the specified item from the specified cart.',
+      operationId: 'deleteV1CartsByQuoteIdItemsByItemId',
+    },
+  })
+  .put('/V1/carts/:quoteId/order', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.putV1CartsByQuoteIdOrderParams,
+    body: V1Model.putV1CartsByQuoteIdOrderBody,
+    response: {
+      200: V1Model.putV1CartsByQuoteIdOrderResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/order'],
+      summary: 'carts/{cartId}/order',
+      description: 'Places an order for a specified cart.',
+      operationId: 'putV1CartsByQuoteIdOrder',
+    },
+  })
+  .get('/V1/carts/:quoteId/payment-methods', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.getV1CartsByQuoteIdPaymentMethodsParams,
+    response: {
+      200: V1Model.getV1CartsByQuoteIdPaymentMethodsResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/payment-methods'],
+      summary: 'carts/{cartId}/payment-methods',
+      description:
+        'Lists available payment methods for a specified shopping cart. This call returns an array of objects, but detailed information about each object’s attributes might not be included.  See https://devdocs.magento.com/codelinks/attributes.html#PaymentMethodManagementInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'getV1CartsByQuoteIdPaymentMethods',
+    },
+  })
+  .get('/V1/carts/:quoteId/selected-payment-method', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.getV1CartsByQuoteIdSelectedPaymentMethodParams,
+    response: {
+      200: 'QuoteDataPaymentInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/selected-payment-method'],
+      summary: 'carts/{cartId}/selected-payment-method',
+      description: 'Returns the payment method for a specified shopping cart.',
+      operationId: 'getV1CartsByQuoteIdSelectedPaymentMethod',
+    },
+  })
+  .put('/V1/carts/:quoteId/selected-payment-method', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.putV1CartsByQuoteIdSelectedPaymentMethodParams,
+    body: V1Model.putV1CartsByQuoteIdSelectedPaymentMethodBody,
+    response: {
+      200: V1Model.putV1CartsByQuoteIdSelectedPaymentMethodResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/selected-payment-method'],
+      summary: 'carts/{cartId}/selected-payment-method',
+      description: 'Adds a specified payment method to a specified shopping cart.',
+      operationId: 'putV1CartsByQuoteIdSelectedPaymentMethod',
+    },
+  })
+  .post('/V1/carts/:quoteId/shipping-information', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.postV1CartsByQuoteIdShippingInformationParams,
+    body: V1Model.postV1CartsByQuoteIdShippingInformationBody,
+    response: {
+      200: 'CheckoutDataPaymentDetailsInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/shipping-information'],
+      summary: 'carts/{cartId}/shipping-information',
+      operationId: 'postV1CartsByQuoteIdShippingInformation',
+    },
+  })
+  .get('/V1/carts/:quoteId/shipping-methods', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.getV1CartsByQuoteIdShippingMethodsParams,
+    response: {
+      200: V1Model.getV1CartsByQuoteIdShippingMethodsResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/shipping-methods'],
+      summary: 'carts/{cartId}/shipping-methods',
+      description: 'Lists applicable shipping methods for a specified quote.',
+      operationId: 'getV1CartsByQuoteIdShippingMethods',
+    },
+  })
+  .get('/V1/carts/:quoteId/totals', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.getV1CartsByQuoteIdTotalsParams,
+    response: {
+      200: 'QuoteDataTotalsInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{cartId}/totals'],
+      summary: 'carts/{cartId}/totals',
+      description: 'Returns quote totals data for a specified cart.',
+      operationId: 'getV1CartsByQuoteIdTotals',
+    },
+  })
+  .post('/V1/carts/:quoteId/totals-information', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.postV1CartsByQuoteIdTotalsInformationParams,
+    body: V1Model.postV1CartsByQuoteIdTotalsInformationBody,
+    response: { 200: 'QuoteDataTotalsInterface', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['carts/{cartId}/totals-information'],
+      summary: 'carts/{cartId}/totals-information',
+      description: 'Calculate quote totals based on address and shipping method.',
+      operationId: 'postV1CartsByQuoteIdTotalsInformation',
+    },
+  })
+  .get('/V1/carts/:quoteId/giftCards', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftCardAccountGiftCardAccountManagementV1GetListByQuoteIdGetParams,
+    response: {
+      200: 'GiftCardAccountDataGiftCardAccountInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{quoteId}/giftCards'],
+      summary: 'carts/{quoteId}/giftCards',
+      description: 'Return GiftCard Account cards',
+      operationId: 'giftCardAccountGiftCardAccountManagementV1GetListByQuoteIdGet',
+    },
+  })
+  .post('/V1/carts/:quoteId/items', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.postV1CartsByQuoteIdItemsParams,
+    body: V1Model.postV1CartsByQuoteIdItemsBody,
+    response: {
+      200: 'QuoteDataCartItemInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['carts/{quoteId}/items'],
+      summary: 'carts/{quoteId}/items',
+      description: 'Add/update the specified cart item.',
+      operationId: 'postV1CartsByQuoteIdItems',
+    },
+  })
+  .get('/V1/categories', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.catalogCategoryManagementV1GetTreeGetQuery,
+    response: {
+      200: 'CatalogDataCategoryTreeInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['categories'],
+      summary: 'categories',
+      description: 'Retrieve list of categories',
+      operationId: 'catalogCategoryManagementV1GetTreeGet',
+    },
+  })
+  .post('/V1/categories', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogCategoryRepositoryV1SavePostBody,
+    response: {
+      200: 'CatalogDataCategoryInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['categories'],
+      summary: 'categories',
+      description: 'Create category service',
+      operationId: 'catalogCategoryRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/categories/attributes', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.catalogCategoryAttributeRepositoryV1GetListGetQuery,
+    response: {
+      200: 'CatalogDataCategoryAttributeSearchResultsInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['categories/attributes'],
+      summary: 'categories/attributes',
+      description: 'Retrieve all attributes for entity type',
+      operationId: 'catalogCategoryAttributeRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/categories/attributes/:attributeCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogCategoryAttributeRepositoryV1GetGetParams,
+    response: {
+      200: 'CatalogDataCategoryAttributeInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['categories/attributes/{attributeCode}'],
+      summary: 'categories/attributes/{attributeCode}',
+      description: 'Retrieve specific attribute',
+      operationId: 'catalogCategoryAttributeRepositoryV1GetGet',
+    },
+  })
+  .get('/V1/categories/attributes/:attributeCode/options', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogCategoryAttributeOptionManagementV1GetItemsGetParams,
+    response: {
+      200: V1Model.catalogCategoryAttributeOptionManagementV1GetItemsGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['categories/attributes/{attributeCode}/options'],
+      summary: 'categories/attributes/{attributeCode}/options',
+      description: 'Retrieve list of attribute options',
+      operationId: 'catalogCategoryAttributeOptionManagementV1GetItemsGet',
+    },
+  })
+  .get('/V1/categories/list', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.catalogCategoryListV1GetListGetQuery,
+    response: {
+      200: 'CatalogDataCategorySearchResultsInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['categories/list'],
+      summary: 'categories/list',
+      description: 'Get category list',
+      operationId: 'catalogCategoryListV1GetListGet',
+    },
+  })
+  .get('/V1/categories/:categoryId', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogCategoryRepositoryV1GetGetParams,
+    query: V1Model.catalogCategoryRepositoryV1GetGetQuery,
+    response: {
+      200: 'CatalogDataCategoryInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['categories/{categoryId}'],
+      summary: 'categories/{categoryId}',
+      description: 'Get info about category by category id',
+      operationId: 'catalogCategoryRepositoryV1GetGet',
+    },
+  })
+  .delete('/V1/categories/:categoryId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogCategoryRepositoryV1DeleteByIdentifierDeleteParams,
+    response: {
+      200: V1Model.catalogCategoryRepositoryV1DeleteByIdentifierDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['categories/{categoryId}'],
+      summary: 'categories/{categoryId}',
+      description: 'Delete category by identifier',
+      operationId: 'catalogCategoryRepositoryV1DeleteByIdentifierDelete',
+    },
+  })
+  .put('/V1/categories/:categoryId/move', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogCategoryManagementV1MovePutParams,
+    body: V1Model.catalogCategoryManagementV1MovePutBody,
+    response: {
+      200: V1Model.catalogCategoryManagementV1MovePutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['categories/{categoryId}/move'],
+      summary: 'categories/{categoryId}/move',
+      description: 'Move category',
+      operationId: 'catalogCategoryManagementV1MovePut',
+    },
+  })
+  .get('/V1/categories/:categoryId/products', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogCategoryLinkManagementV1GetAssignedProductsGetParams,
+    response: {
+      200: V1Model.catalogCategoryLinkManagementV1GetAssignedProductsGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['categories/{categoryId}/products'],
+      summary: 'categories/{categoryId}/products',
+      description: 'Get products assigned to category',
+      operationId: 'catalogCategoryLinkManagementV1GetAssignedProductsGet',
+    },
+  })
+  .put('/V1/categories/:categoryId/products', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogCategoryLinkRepositoryV1SavePutParams,
+    body: V1Model.catalogCategoryLinkRepositoryV1SavePutBody,
+    response: {
+      200: V1Model.catalogCategoryLinkRepositoryV1SavePutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['categories/{categoryId}/products'],
+      summary: 'categories/{categoryId}/products',
+      description: 'Assign a product to the required category',
+      operationId: 'catalogCategoryLinkRepositoryV1SavePut',
+    },
+  })
+  .post('/V1/categories/:categoryId/products', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogCategoryLinkRepositoryV1SavePostParams,
+    body: V1Model.catalogCategoryLinkRepositoryV1SavePostBody,
+    response: {
+      200: V1Model.catalogCategoryLinkRepositoryV1SavePostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['categories/{categoryId}/products'],
+      summary: 'categories/{categoryId}/products',
+      description: 'Assign a product to the required category',
+      operationId: 'catalogCategoryLinkRepositoryV1SavePost',
+    },
+  })
+  .delete('/V1/categories/:categoryId/products/:sku', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogCategoryLinkRepositoryV1DeleteByIdsDeleteParams,
+    response: {
+      200: V1Model.catalogCategoryLinkRepositoryV1DeleteByIdsDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['categories/{categoryId}/products/{sku}'],
+      summary: 'categories/{categoryId}/products/{sku}',
+      description: 'Remove the product assignment from the category by category id and sku',
+      operationId: 'catalogCategoryLinkRepositoryV1DeleteByIdsDelete',
+    },
+  })
+  .put('/V1/categories/:categoryId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogCategoryRepositoryV1SavePutParams,
+    body: V1Model.catalogCategoryRepositoryV1SavePutBody,
+    response: {
+      200: 'CatalogDataCategoryInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['categories/{id}'],
+      summary: 'categories/{id}',
+      description: 'Create category service',
+      operationId: 'catalogCategoryRepositoryV1SavePut',
+    },
+  })
+  .post('/V1/cmsBlock', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.cmsBlockRepositoryV1SavePostBody,
+    response: {
+      200: 'CmsDataBlockInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['cmsBlock'],
+      summary: 'cmsBlock',
+      description: 'Save block.',
+      operationId: 'cmsBlockRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/cmsBlock/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.cmsBlockRepositoryV1GetListGetQuery,
+    response: {
+      200: 'CmsDataBlockSearchResultsInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['cmsBlock/search'],
+      summary: 'cmsBlock/search',
+      description: 'Retrieve blocks matching the specified criteria.',
+      operationId: 'cmsBlockRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/cmsBlock/:blockId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.cmsBlockRepositoryV1GetByIdGetParams,
+    response: {
+      200: 'CmsDataBlockInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['cmsBlock/{blockId}'],
+      summary: 'cmsBlock/{blockId}',
+      description: 'Retrieve block.',
+      operationId: 'cmsBlockRepositoryV1GetByIdGet',
+    },
+  })
+  .delete('/V1/cmsBlock/:blockId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.cmsBlockRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.cmsBlockRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['cmsBlock/{blockId}'],
+      summary: 'cmsBlock/{blockId}',
+      description: 'Delete block by ID.',
+      operationId: 'cmsBlockRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .put('/V1/cmsBlock/:blockId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.cmsBlockRepositoryV1SavePutParams,
+    body: V1Model.cmsBlockRepositoryV1SavePutBody,
+    response: {
+      200: 'CmsDataBlockInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['cmsBlock/{id}'],
+      summary: 'cmsBlock/{id}',
+      description: 'Save block.',
+      operationId: 'cmsBlockRepositoryV1SavePut',
+    },
+  })
+  .post('/V1/cmsPage', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.cmsPageRepositoryV1SavePostBody,
+    response: {
+      200: 'CmsDataPageInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['cmsPage'],
+      summary: 'cmsPage',
+      description: 'Save page.',
+      operationId: 'cmsPageRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/cmsPage/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.cmsPageRepositoryV1GetListGetQuery,
+    response: {
+      200: 'CmsDataPageSearchResultsInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['cmsPage/search'],
+      summary: 'cmsPage/search',
+      description: 'Retrieve pages matching the specified criteria.',
+      operationId: 'cmsPageRepositoryV1GetListGet',
+    },
+  })
+  .put('/V1/cmsPage/:pageId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.cmsPageRepositoryV1SavePutParams,
+    body: V1Model.cmsPageRepositoryV1SavePutBody,
+    response: {
+      200: 'CmsDataPageInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['cmsPage/{id}'],
+      summary: 'cmsPage/{id}',
+      description: 'Save page.',
+      operationId: 'cmsPageRepositoryV1SavePut',
+    },
+  })
+  .get('/V1/cmsPage/:pageId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.cmsPageRepositoryV1GetByIdGetParams,
+    response: {
+      200: 'CmsDataPageInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['cmsPage/{pageId}'],
+      summary: 'cmsPage/{pageId}',
+      description: 'Retrieve page.',
+      operationId: 'cmsPageRepositoryV1GetByIdGet',
+    },
+  })
+  .delete('/V1/cmsPage/:pageId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.cmsPageRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.cmsPageRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['cmsPage/{pageId}'],
+      summary: 'cmsPage/{pageId}',
+      description: 'Delete page by ID.',
+      operationId: 'cmsPageRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .get('/V1/company', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.companyCompanyRepositoryV1GetListGetQuery,
+    response: {
+      200: 'CompanyDataCompanySearchResultsInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['company/'],
+      summary: 'company/',
+      description:
+        'Returns the list of companies. The list is an array of objects, and detailed information about item attributes might not be included.',
+      operationId: 'companyCompanyRepositoryV1GetListGet',
+    },
+  })
+  .post('/V1/company', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.companyCompanyRepositoryV1SavePostBody,
+    response: {
+      200: 'CompanyDataCompanyInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['company/'],
+      summary: 'company/',
+      description: 'Create or update a company account.',
+      operationId: 'companyCompanyRepositoryV1SavePost',
+    },
+  })
+  .put('/V1/company/assignRoles', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.companyAclV1AssignRolesPutBody,
+    response: {
+      200: V1Model.companyAclV1AssignRolesPutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['company/assignRoles'],
+      summary: 'company/assignRoles',
+      description: 'Change a role for a company user.',
+      operationId: 'companyAclV1AssignRolesPut',
+    },
+  })
+  .get('/V1/company/role', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.companyRoleRepositoryV1GetListGetQuery,
+    response: {
+      200: 'CompanyDataRoleSearchResultsInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['company/role/'],
+      summary: 'company/role/',
+      description: 'Returns the list of roles and permissions for a specified company.',
+      operationId: 'companyRoleRepositoryV1GetListGet',
+    },
+  })
+  .post('/V1/company/role', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.companyRoleRepositoryV1SavePostBody,
+    response: {
+      200: 'CompanyDataRoleInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['company/role/'],
+      summary: 'company/role/',
+      description: 'Create or update a role for a selected company.',
+      operationId: 'companyRoleRepositoryV1SavePost',
+    },
+  })
+  .put('/V1/company/role/:roleId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyRoleRepositoryV1SavePutParams,
+    body: V1Model.companyRoleRepositoryV1SavePutBody,
+    response: {
+      200: 'CompanyDataRoleInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['company/role/{id}'],
+      summary: 'company/role/{id}',
+      description: 'Create or update a role for a selected company.',
+      operationId: 'companyRoleRepositoryV1SavePut',
+    },
+  })
+  .get('/V1/company/role/:roleId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyRoleRepositoryV1GetGetParams,
+    response: {
+      200: 'CompanyDataRoleInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['company/role/{roleId}'],
+      summary: 'company/role/{roleId}',
+      description: 'Returns the list of permissions for a specified role.',
+      operationId: 'companyRoleRepositoryV1GetGet',
+    },
+  })
+  .delete('/V1/company/role/:roleId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyRoleRepositoryV1DeleteDeleteParams,
+    response: {
+      200: V1Model.companyRoleRepositoryV1DeleteDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['company/role/{roleId}'],
+      summary: 'company/role/{roleId}',
+      description: 'Delete a role.',
+      operationId: 'companyRoleRepositoryV1DeleteDelete',
+    },
+  })
+  .get('/V1/company/role/:roleId/users', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyAclV1GetUsersByRoleIdGetParams,
+    response: {
+      200: V1Model.companyAclV1GetUsersByRoleIdGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['company/role/{roleId}/users'],
+      summary: 'company/role/{roleId}/users',
+      description: 'View the list of company users assigned to a specified role.',
+      operationId: 'companyAclV1GetUsersByRoleIdGet',
+    },
+  })
+  .get('/V1/company/:companyId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyCompanyRepositoryV1GetGetParams,
+    response: {
+      200: 'CompanyDataCompanyInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['company/{companyId}'],
+      summary: 'company/{companyId}',
+      description: 'Returns company details.',
+      operationId: 'companyCompanyRepositoryV1GetGet',
+    },
+  })
+  .put('/V1/company/:companyId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyCompanyRepositoryV1SavePutParams,
+    body: V1Model.companyCompanyRepositoryV1SavePutBody,
+    response: {
+      200: 'CompanyDataCompanyInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['company/{companyId}'],
+      summary: 'company/{companyId}',
+      description: 'Create or update a company account.',
+      operationId: 'companyCompanyRepositoryV1SavePut',
+    },
+  })
+  .delete('/V1/company/:companyId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyCompanyRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.companyCompanyRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['company/{companyId}'],
+      summary: 'company/{companyId}',
+      description:
+        'Delete a company. Customers belonging to a company are not deleted with this request.',
+      operationId: 'companyCompanyRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .get('/V1/companyCredits', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.companyCreditCreditLimitRepositoryV1GetListGetQuery,
+    response: {
+      200: 'CompanyCreditDataCreditLimitSearchResultsInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['companyCredits/'],
+      summary: 'companyCredits/',
+      description: 'Returns the list of credits for specified companies.',
+      operationId: 'companyCreditCreditLimitRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/companyCredits/company/:companyId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyCreditCreditLimitManagementV1GetCreditByCompanyIdGetParams,
+    response: {
+      200: 'CompanyCreditDataCreditLimitInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['companyCredits/company/{companyId}'],
+      summary: 'companyCredits/company/{companyId}',
+      description: 'Returns data on the credit limit for a specified company.',
+      operationId: 'companyCreditCreditLimitManagementV1GetCreditByCompanyIdGet',
+    },
+  })
+  .get('/V1/companyCredits/history', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.companyCreditCreditHistoryManagementV1GetListGetQuery,
+    response: {
+      200: 'CompanyCreditDataHistorySearchResultsInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['companyCredits/history'],
+      summary: 'companyCredits/history',
+      description: 'Returns the credit history for one or more companies.',
+      operationId: 'companyCreditCreditHistoryManagementV1GetListGet',
+    },
+  })
+  .put('/V1/companyCredits/history/:historyId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyCreditCreditHistoryManagementV1UpdatePutParams,
+    body: V1Model.companyCreditCreditHistoryManagementV1UpdatePutBody,
+    response: {
+      200: V1Model.companyCreditCreditHistoryManagementV1UpdatePutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['companyCredits/history/{historyId}'],
+      summary: 'companyCredits/history/{historyId}',
+      description: 'Update the PO Number and/or comment for a Reimburse transaction.',
+      operationId: 'companyCreditCreditHistoryManagementV1UpdatePut',
+    },
+  })
+  .get('/V1/companyCredits/:creditId', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyCreditCreditLimitRepositoryV1GetGetParams,
+    query: V1Model.companyCreditCreditLimitRepositoryV1GetGetQuery,
+    response: {
+      200: 'CompanyCreditDataCreditLimitInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['companyCredits/{creditId}'],
+      summary: 'companyCredits/{creditId}',
+      description: 'Returns data on the credit limit for a specified credit limit ID.',
+      operationId: 'companyCreditCreditLimitRepositoryV1GetGet',
+    },
+  })
+  .post('/V1/companyCredits/:creditId/decreaseBalance', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyCreditCreditBalanceManagementV1DecreasePostParams,
+    body: V1Model.companyCreditCreditBalanceManagementV1DecreasePostBody,
+    response: {
+      200: V1Model.companyCreditCreditBalanceManagementV1DecreasePostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['companyCredits/{creditId}/decreaseBalance'],
+      summary: 'companyCredits/{creditId}/decreaseBalance',
+      description:
+        "Decreases the company credit with an Update, Reimburse, or Purchase transaction. This transaction increases company's outstanding balance and decreases company's available credit.",
+      operationId: 'companyCreditCreditBalanceManagementV1DecreasePost',
+    },
+  })
+  .post('/V1/companyCredits/:creditId/increaseBalance', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyCreditCreditBalanceManagementV1IncreasePostParams,
+    body: V1Model.companyCreditCreditBalanceManagementV1IncreasePostBody,
+    response: {
+      200: V1Model.companyCreditCreditBalanceManagementV1IncreasePostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['companyCredits/{creditId}/increaseBalance'],
+      summary: 'companyCredits/{creditId}/increaseBalance',
+      description:
+        "Increases the company credit with an Allocate, Update, Refund, Revert, or Reimburse transaction. This transaction decreases company's outstanding balance and increases company's available credit.",
+      operationId: 'companyCreditCreditBalanceManagementV1IncreasePost',
+    },
+  })
+  .put('/V1/companyCredits/:creditId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyCreditCreditLimitRepositoryV1SavePutParams,
+    body: V1Model.companyCreditCreditLimitRepositoryV1SavePutBody,
+    response: {
+      200: 'CompanyCreditDataCreditLimitInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['companyCredits/{id}'],
+      summary: 'companyCredits/{id}',
+      description:
+        'Update the following company credit attributes: credit currency, credit limit and setting to exceed credit.',
+      operationId: 'companyCreditCreditLimitRepositoryV1SavePut',
+    },
+  })
+  .put('/V1/configurable-products/variation', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.configurableProductConfigurableProductManagementV1GenerateVariationPutBody,
+    response: {
+      200: V1Model.configurableProductConfigurableProductManagementV1GenerateVariationPutResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['configurable-products/variation'],
+      summary: 'configurable-products/variation',
+      description: 'Generate variation based on same product',
+      operationId: 'configurableProductConfigurableProductManagementV1GenerateVariationPut',
+    },
+  })
+  .post('/V1/configurable-products/:sku/child', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.configurableProductLinkManagementV1AddChildPostParams,
+    body: V1Model.configurableProductLinkManagementV1AddChildPostBody,
+    response: {
+      200: V1Model.configurableProductLinkManagementV1AddChildPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['configurable-products/{sku}/child'],
+      summary: 'configurable-products/{sku}/child',
+      operationId: 'configurableProductLinkManagementV1AddChildPost',
+    },
+  })
+  .get('/V1/configurable-products/:sku/children', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.configurableProductLinkManagementV1GetChildrenGetParams,
+    response: {
+      200: V1Model.configurableProductLinkManagementV1GetChildrenGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['configurable-products/{sku}/children'],
+      summary: 'configurable-products/{sku}/children',
+      description: 'Get all children for Configurable product',
+      operationId: 'configurableProductLinkManagementV1GetChildrenGet',
+    },
+  })
+  .delete('/V1/configurable-products/:sku/children/:childSku', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.configurableProductLinkManagementV1RemoveChildDeleteParams,
+    response: {
+      200: V1Model.configurableProductLinkManagementV1RemoveChildDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['configurable-products/{sku}/children/{childSku}'],
+      summary: 'configurable-products/{sku}/children/{childSku}',
+      description: 'Remove configurable product option',
+      operationId: 'configurableProductLinkManagementV1RemoveChildDelete',
+    },
+  })
+  .post('/V1/configurable-products/:sku/options', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.configurableProductOptionRepositoryV1SavePostParams,
+    body: V1Model.configurableProductOptionRepositoryV1SavePostBody,
+    response: {
+      200: V1Model.configurableProductOptionRepositoryV1SavePostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['configurable-products/{sku}/options'],
+      summary: 'configurable-products/{sku}/options',
+      description: 'Save option',
+      operationId: 'configurableProductOptionRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/configurable-products/:sku/options/all', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.configurableProductOptionRepositoryV1GetListGetParams,
+    response: {
+      200: V1Model.configurableProductOptionRepositoryV1GetListGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['configurable-products/{sku}/options/all'],
+      summary: 'configurable-products/{sku}/options/all',
+      description: 'Get all options for configurable product',
+      operationId: 'configurableProductOptionRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/configurable-products/:sku/options/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.configurableProductOptionRepositoryV1GetGetParams,
+    response: {
+      200: 'ConfigurableProductDataOptionInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['configurable-products/{sku}/options/{id}'],
+      summary: 'configurable-products/{sku}/options/{id}',
+      description: 'Get option for configurable product',
+      operationId: 'configurableProductOptionRepositoryV1GetGet',
+    },
+  })
+  .put('/V1/configurable-products/:sku/options/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.configurableProductOptionRepositoryV1SavePutParams,
+    body: V1Model.configurableProductOptionRepositoryV1SavePutBody,
+    response: {
+      200: V1Model.configurableProductOptionRepositoryV1SavePutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['configurable-products/{sku}/options/{id}'],
+      summary: 'configurable-products/{sku}/options/{id}',
+      description: 'Save option',
+      operationId: 'configurableProductOptionRepositoryV1SavePut',
+    },
+  })
+  .delete('/V1/configurable-products/:sku/options/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.configurableProductOptionRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.configurableProductOptionRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['configurable-products/{sku}/options/{id}'],
+      summary: 'configurable-products/{sku}/options/{id}',
+      description: 'Remove option from configurable product',
+      operationId: 'configurableProductOptionRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .post('/V1/coupons', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.salesRuleCouponRepositoryV1SavePostBody,
+    response: {
+      200: 'SalesRuleDataCouponInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['coupons'],
+      summary: 'coupons',
+      description: 'Save a coupon.',
+      operationId: 'salesRuleCouponRepositoryV1SavePost',
+    },
+  })
+  .post('/V1/coupons/deleteByCodes', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.salesRuleCouponManagementV1DeleteByCodesPostBody,
+    response: {
+      200: 'SalesRuleDataCouponMassDeleteResultInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['coupons/deleteByCodes'],
+      summary: 'coupons/deleteByCodes',
+      description: 'Delete coupon by coupon codes.',
+      operationId: 'salesRuleCouponManagementV1DeleteByCodesPost',
+    },
+  })
+  .post('/V1/coupons/deleteByIds', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.salesRuleCouponManagementV1DeleteByIdsPostBody,
+    response: {
+      200: 'SalesRuleDataCouponMassDeleteResultInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['coupons/deleteByIds'],
+      summary: 'coupons/deleteByIds',
+      description: 'Delete coupon by coupon ids.',
+      operationId: 'salesRuleCouponManagementV1DeleteByIdsPost',
+    },
+  })
+  .post('/V1/coupons/generate', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.salesRuleCouponManagementV1GeneratePostBody,
+    response: {
+      200: V1Model.salesRuleCouponManagementV1GeneratePostResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['coupons/generate'],
+      summary: 'coupons/generate',
+      description: 'Generate coupon for a rule',
+      operationId: 'salesRuleCouponManagementV1GeneratePost',
+    },
+  })
+  .get('/V1/coupons/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.salesRuleCouponRepositoryV1GetListGetQuery,
+    response: {
+      200: 'SalesRuleDataCouponSearchResultInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['coupons/search'],
+      summary: 'coupons/search',
+      description:
+        'Retrieve a coupon using the specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://devdocs.magento.com/codelinks/attributes.html#CouponRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'salesRuleCouponRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/coupons/:couponId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesRuleCouponRepositoryV1GetByIdGetParams,
+    response: {
+      200: 'SalesRuleDataCouponInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['coupons/{couponId}'],
+      summary: 'coupons/{couponId}',
+      description: 'Get coupon by coupon id.',
+      operationId: 'salesRuleCouponRepositoryV1GetByIdGet',
+    },
+  })
+  .put('/V1/coupons/:couponId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesRuleCouponRepositoryV1SavePutParams,
+    body: V1Model.salesRuleCouponRepositoryV1SavePutBody,
+    response: {
+      200: 'SalesRuleDataCouponInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['coupons/{couponId}'],
+      summary: 'coupons/{couponId}',
+      description: 'Save a coupon.',
+      operationId: 'salesRuleCouponRepositoryV1SavePut',
+    },
+  })
+  .delete('/V1/coupons/:couponId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesRuleCouponRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.salesRuleCouponRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['coupons/{couponId}'],
+      summary: 'coupons/{couponId}',
+      description: 'Delete coupon by coupon id.',
+      operationId: 'salesRuleCouponRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .post('/V1/creditmemo', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.salesCreditmemoRepositoryV1SavePostBody,
+    response: {
+      200: 'SalesDataCreditmemoInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['creditmemo'],
+      summary: 'creditmemo',
+      description: 'Performs persist operations for a specified credit memo.',
+      operationId: 'salesCreditmemoRepositoryV1SavePost',
+    },
+  })
+  .post('/V1/creditmemo/refund', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.salesCreditmemoManagementV1RefundPostBody,
+    response: {
+      200: 'SalesDataCreditmemoInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['creditmemo/refund'],
+      summary: 'creditmemo/refund',
+      description: 'Prepare creditmemo to refund and save it.',
+      operationId: 'salesCreditmemoManagementV1RefundPost',
+    },
+  })
+  .get('/V1/creditmemo/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesCreditmemoRepositoryV1GetGetParams,
+    response: {
+      200: 'SalesDataCreditmemoInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['creditmemo/{id}'],
+      summary: 'creditmemo/{id}',
+      description: 'Loads a specified credit memo.',
+      operationId: 'salesCreditmemoRepositoryV1GetGet',
+    },
+  })
+  .put('/V1/creditmemo/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesCreditmemoManagementV1CancelPutParams,
+    response: {
+      200: V1Model.salesCreditmemoManagementV1CancelPutResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['creditmemo/{id}'],
+      summary: 'creditmemo/{id}',
+      description: 'Cancels a specified credit memo.',
+      operationId: 'salesCreditmemoManagementV1CancelPut',
+    },
+  })
+  .get('/V1/creditmemo/:id/comments', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesCreditmemoManagementV1GetCommentsListGetParams,
+    response: {
+      200: 'SalesDataCreditmemoCommentSearchResultInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['creditmemo/{id}/comments'],
+      summary: 'creditmemo/{id}/comments',
+      description: 'Lists comments for a specified credit memo.',
+      operationId: 'salesCreditmemoManagementV1GetCommentsListGet',
+    },
+  })
+  .post('/V1/creditmemo/:id/comments', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesCreditmemoCommentRepositoryV1SavePostParams,
+    body: V1Model.salesCreditmemoCommentRepositoryV1SavePostBody,
+    response: {
+      200: 'SalesDataCreditmemoCommentInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['creditmemo/{id}/comments'],
+      summary: 'creditmemo/{id}/comments',
+      description: 'Performs persist operations for a specified entity.',
+      operationId: 'salesCreditmemoCommentRepositoryV1SavePost',
+    },
+  })
+  .post('/V1/creditmemo/:id/emails', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesCreditmemoManagementV1NotifyPostParams,
+    response: {
+      200: V1Model.salesCreditmemoManagementV1NotifyPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['creditmemo/{id}/emails'],
+      summary: 'creditmemo/{id}/emails',
+      description: 'Emails a user a specified credit memo.',
+      operationId: 'salesCreditmemoManagementV1NotifyPost',
+    },
+  })
+  .get('/V1/creditmemos', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.salesCreditmemoRepositoryV1GetListGetQuery,
+    response: {
+      200: 'SalesDataCreditmemoSearchResultInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['creditmemos'],
+      summary: 'creditmemos',
+      description:
+        'Lists credit memos that match specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://devdocs.magento.com/codelinks/attributes.html#CreditmemoRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'salesCreditmemoRepositoryV1GetListGet',
+    },
+  })
+  .post('/V1/customerGroups', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.customerGroupRepositoryV1SavePostBody,
+    response: {
+      200: 'CustomerDataGroupInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customerGroups'],
+      summary: 'customerGroups',
+      description: 'Save customer group.',
+      operationId: 'customerGroupRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/customerGroups/default', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.customerGroupManagementV1GetDefaultGroupGetQuery,
+    response: {
+      200: 'CustomerDataGroupInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customerGroups/default'],
+      summary: 'customerGroups/default',
+      description: 'Get default customer group.',
+      operationId: 'customerGroupManagementV1GetDefaultGroupGet',
+    },
+  })
+  .put('/V1/customerGroups/default/:storeId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customerCustomerGroupConfigV1SetDefaultCustomerGroupPutParams,
+    response: {
+      200: V1Model.customerCustomerGroupConfigV1SetDefaultCustomerGroupPutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customerGroups/default/{id}'],
+      summary: 'customerGroups/default/{id}',
+      description: 'Set system default customer group.',
+      operationId: 'customerCustomerGroupConfigV1SetDefaultCustomerGroupPut',
+    },
+  })
+  .get('/V1/customerGroups/default/:storeId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.getV1CustomerGroupsDefaultByStoreIdParams,
+    response: {
+      200: 'CustomerDataGroupInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customerGroups/default/{storeId}'],
+      summary: 'customerGroups/default/{storeId}',
+      description: 'Get default customer group.',
+      operationId: 'getV1CustomerGroupsDefaultByStoreId',
+    },
+  })
+  .get('/V1/customerGroups/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.customerGroupRepositoryV1GetListGetQuery,
+    response: {
+      200: 'CustomerDataGroupSearchResultsInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customerGroups/search'],
+      summary: 'customerGroups/search',
+      description:
+        'Retrieve customer groups. The list of groups can be filtered to exclude the NOT_LOGGED_IN group using the first parameter and/or it can be filtered by tax class. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://devdocs.magento.com/codelinks/attributes.html#GroupRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'customerGroupRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/customerGroups/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customerGroupRepositoryV1GetByIdGetParams,
+    response: {
+      200: 'CustomerDataGroupInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customerGroups/{id}'],
+      summary: 'customerGroups/{id}',
+      description: 'Get customer group by group ID.',
+      operationId: 'customerGroupRepositoryV1GetByIdGet',
+    },
+  })
+  .put('/V1/customerGroups/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customerGroupRepositoryV1SavePutParams,
+    body: V1Model.customerGroupRepositoryV1SavePutBody,
+    response: {
+      200: 'CustomerDataGroupInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customerGroups/{id}'],
+      summary: 'customerGroups/{id}',
+      description: 'Save customer group.',
+      operationId: 'customerGroupRepositoryV1SavePut',
+    },
+  })
+  .delete('/V1/customerGroups/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customerGroupRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.customerGroupRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customerGroups/{id}'],
+      summary: 'customerGroups/{id}',
+      description: 'Delete customer group by ID.',
+      operationId: 'customerGroupRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .get('/V1/customerGroups/:id/permissions', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customerGroupManagementV1IsReadonlyGetParams,
+    response: {
+      200: V1Model.customerGroupManagementV1IsReadonlyGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customerGroups/{id}/permissions'],
+      summary: 'customerGroups/{id}/permissions',
+      description: 'Check if customer group can be deleted.',
+      operationId: 'customerGroupManagementV1IsReadonlyGet',
+    },
+  })
+  .post('/V1/customers', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.customerAccountManagementV1CreateAccountPostBody,
+    response: {
+      200: 'CustomerDataCustomerInterface',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers'],
+      summary: 'customers',
+      description:
+        'Create customer account. Perform necessary business operations like sending email.',
+      operationId: 'customerAccountManagementV1CreateAccountPost',
+    },
+  })
+  .get('/V1/customers/addresses/:addressId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customerAddressRepositoryV1GetByIdGetParams,
+    response: {
+      200: 'CustomerDataAddressInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/addresses/{addressId}'],
+      summary: 'customers/addresses/{addressId}',
+      description: 'Retrieve customer address.',
+      operationId: 'customerAddressRepositoryV1GetByIdGet',
+    },
+  })
+  .post('/V1/customers/confirm', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.customerAccountManagementV1ResendConfirmationPostBody,
+    response: {
+      200: V1Model.customerAccountManagementV1ResendConfirmationPostResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/confirm'],
+      summary: 'customers/confirm',
+      description: 'Resend confirmation email.',
+      operationId: 'customerAccountManagementV1ResendConfirmationPost',
+    },
+  })
+  .post('/V1/customers/isEmailAvailable', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.customerAccountManagementV1IsEmailAvailablePostBody,
+    response: {
+      200: V1Model.customerAccountManagementV1IsEmailAvailablePostResponse200,
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/isEmailAvailable'],
+      summary: 'customers/isEmailAvailable',
+      description: 'Check if given email is associated with a customer account in given website.',
+      operationId: 'customerAccountManagementV1IsEmailAvailablePost',
+    },
+  })
+  .get('/V1/customers/me', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: 'CustomerDataCustomerInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/me'],
+      summary: 'customers/me',
+      description: 'Get customer by Customer ID.',
+      operationId: 'customerCustomerRepositoryV1GetByIdGet',
+    },
+  })
+  .put('/V1/customers/me', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.customerCustomerRepositoryV1SavePutBody,
+    response: {
+      200: 'CustomerDataCustomerInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/me'],
+      summary: 'customers/me',
+      description: 'Create or update a customer.',
+      operationId: 'customerCustomerRepositoryV1SavePut',
+    },
+  })
+  .put('/V1/customers/me/activate', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.customerAccountManagementV1ActivateByIdPutBody,
+    response: {
+      200: 'CustomerDataCustomerInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/me/activate'],
+      summary: 'customers/me/activate',
+      description: 'Activate a customer account using a key that was sent in a confirmation email.',
+      operationId: 'customerAccountManagementV1ActivateByIdPut',
+    },
+  })
+  .get('/V1/customers/me/billingAddress', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: 'CustomerDataAddressInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/me/billingAddress'],
+      summary: 'customers/me/billingAddress',
+      description: 'Retrieve default billing address for the given customerId.',
+      operationId: 'customerAccountManagementV1GetDefaultBillingAddressGet',
+    },
+  })
+  .put('/V1/customers/me/password', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.customerAccountManagementV1ChangePasswordByIdPutBody,
+    response: {
+      200: V1Model.customerAccountManagementV1ChangePasswordByIdPutResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/me/password'],
+      summary: 'customers/me/password',
+      description: 'Change customer password.',
+      operationId: 'customerAccountManagementV1ChangePasswordByIdPut',
+    },
+  })
+  .get('/V1/customers/me/shippingAddress', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: 'CustomerDataAddressInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/me/shippingAddress'],
+      summary: 'customers/me/shippingAddress',
+      description: 'Retrieve default shipping address for the given customerId.',
+      operationId: 'customerAccountManagementV1GetDefaultShippingAddressGet',
+    },
+  })
+  .put('/V1/customers/password', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.customerAccountManagementV1InitiatePasswordResetPutBody,
+    response: {
+      200: V1Model.customerAccountManagementV1InitiatePasswordResetPutResponse200,
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/password'],
+      summary: 'customers/password',
+      description: 'Send an email to the customer with a password reset link.',
+      operationId: 'customerAccountManagementV1InitiatePasswordResetPut',
+    },
+  })
+  .post('/V1/customers/resetPassword', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.customerAccountManagementV1ResetPasswordPostBody,
+    response: {
+      200: V1Model.customerAccountManagementV1ResetPasswordPostResponse200,
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/resetPassword'],
+      summary: 'customers/resetPassword',
+      description: 'Reset customer password.',
+      operationId: 'customerAccountManagementV1ResetPasswordPost',
+    },
+  })
+  .get('/V1/customers/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.customerCustomerRepositoryV1GetListGetQuery,
+    response: {
+      200: 'CustomerDataCustomerSearchResultsInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/search'],
+      summary: 'customers/search',
+      description:
+        'Retrieve customers which match a specified criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://devdocs.magento.com/codelinks/attributes.html#CustomerRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'customerCustomerRepositoryV1GetListGet',
+    },
+  })
+  .put('/V1/customers/validate', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.customerAccountManagementV1ValidatePutBody,
+    response: {
+      200: 'CustomerDataValidationResultsInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/validate'],
+      summary: 'customers/validate',
+      description: 'Validate customer data.',
+      operationId: 'customerAccountManagementV1ValidatePut',
+    },
+  })
+  .get('/V1/customers/:customerId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.getV1CustomersByCustomerIdParams,
+    response: {
+      200: 'CustomerDataCustomerInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/{customerId}'],
+      summary: 'customers/{customerId}',
+      description: 'Get customer by Customer ID.',
+      operationId: 'getV1CustomersByCustomerId',
+    },
+  })
+  .put('/V1/customers/:customerId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.putV1CustomersByCustomerIdParams,
+    body: V1Model.putV1CustomersByCustomerIdBody,
+    response: {
+      200: 'CustomerDataCustomerInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/{customerId}'],
+      summary: 'customers/{customerId}',
+      description: 'Create or update a customer.',
+      operationId: 'putV1CustomersByCustomerId',
+    },
+  })
+  .delete('/V1/customers/:customerId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customerCustomerRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.customerCustomerRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/{customerId}'],
+      summary: 'customers/{customerId}',
+      description: 'Delete customer by Customer ID.',
+      operationId: 'customerCustomerRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .get('/V1/customers/:customerId/billingAddress', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.getV1CustomersByCustomerIdBillingAddressParams,
+    response: {
+      200: 'CustomerDataAddressInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/{customerId}/billingAddress'],
+      summary: 'customers/{customerId}/billingAddress',
+      description: 'Retrieve default billing address for the given customerId.',
+      operationId: 'getV1CustomersByCustomerIdBillingAddress',
+    },
+  })
+  .post('/V1/customers/:customerId/carts', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.postV1CustomersByCustomerIdCartsParams,
+    response: {
+      200: V1Model.postV1CustomersByCustomerIdCartsResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/{customerId}/carts'],
+      summary: 'customers/{customerId}/carts',
+      description:
+        'Creates an empty cart and quote for a specified customer if customer does not have a cart yet.',
+      operationId: 'postV1CustomersByCustomerIdCarts',
+    },
+  })
+  .get('/V1/customers/:customerId/confirm', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customerAccountManagementV1GetConfirmationStatusGetParams,
+    response: {
+      200: V1Model.customerAccountManagementV1GetConfirmationStatusGetResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/{customerId}/confirm'],
+      summary: 'customers/{customerId}/confirm',
+      description: 'Gets the account confirmation status.',
+      operationId: 'customerAccountManagementV1GetConfirmationStatusGet',
+    },
+  })
+  .get(
+    '/V1/customers/:customerId/password/resetLinkToken/:resetPasswordLinkToken',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: V1Model.customerAccountManagementV1ValidateResetPasswordLinkTokenGetParams,
+      response: {
+        200: V1Model.customerAccountManagementV1ValidateResetPasswordLinkTokenGetResponse200,
+        400: 'ErrorResponse',
+        500: 'ErrorResponse',
+        default: 'ErrorResponse',
+      },
+      detail: {
+        tags: ['customers/{customerId}/password/resetLinkToken/{resetPasswordLinkToken}'],
+        summary: 'customers/{customerId}/password/resetLinkToken/{resetPasswordLinkToken}',
+        description: 'Check if password reset token is valid.',
+        operationId: 'customerAccountManagementV1ValidateResetPasswordLinkTokenGet',
+      },
+    },
+  )
+  .get('/V1/customers/:customerId/permissions/readonly', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customerAccountManagementV1IsReadonlyGetParams,
+    response: {
+      200: V1Model.customerAccountManagementV1IsReadonlyGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/{customerId}/permissions/readonly'],
+      summary: 'customers/{customerId}/permissions/readonly',
+      description: 'Check if customer can be deleted.',
+      operationId: 'customerAccountManagementV1IsReadonlyGet',
+    },
+  })
+  .get('/V1/customers/:customerId/shippingAddress', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.getV1CustomersByCustomerIdShippingAddressParams,
+    response: {
+      200: 'CustomerDataAddressInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/{customerId}/shippingAddress'],
+      summary: 'customers/{customerId}/shippingAddress',
+      description: 'Retrieve default shipping address for the given customerId.',
+      operationId: 'getV1CustomersByCustomerIdShippingAddress',
+    },
+  })
+  .put('/V1/customers/:customerId/activate', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.customerAccountManagementV1ActivatePutParams,
+    body: V1Model.customerAccountManagementV1ActivatePutBody,
+    response: {
+      200: 'CustomerDataCustomerInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['customers/{email}/activate'],
+      summary: 'customers/{email}/activate',
+      description: 'Activate a customer account using a key that was sent in a confirmation email.',
+      operationId: 'customerAccountManagementV1ActivatePut',
+    },
+  })
+  .get('/V1/directory/countries', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.directoryCountryInformationAcquirerV1GetCountriesInfoGetResponse200,
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['directory/countries'],
+      summary: 'directory/countries',
+      description: 'Get all countries and regions information for the store.',
+      operationId: 'directoryCountryInformationAcquirerV1GetCountriesInfoGet',
+    },
+  })
+  .get('/V1/directory/countries/:countryId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.directoryCountryInformationAcquirerV1GetCountryInfoGetParams,
+    response: {
+      200: 'DirectoryDataCountryInformationInterface',
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['directory/countries/{countryId}'],
+      summary: 'directory/countries/{countryId}',
+      description: 'Get country and region information for the store.',
+      operationId: 'directoryCountryInformationAcquirerV1GetCountryInfoGet',
+    },
+  })
+  .get('/V1/directory/currency', () => { throw new Error('Not implemented') }, {
+    response: { 200: 'DirectoryDataCurrencyInformationInterface', default: 'ErrorResponse' },
+    detail: {
+      tags: ['directory/currency'],
+      summary: 'directory/currency',
+      description: 'Get currency information for the store.',
+      operationId: 'directoryCurrencyInformationAcquirerV1GetCurrencyInfoGet',
+    },
+  })
+  .post('/V1/eav/attribute-sets', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.eavAttributeSetManagementV1CreatePostBody,
+    response: {
+      200: 'EavDataAttributeSetInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['eav/attribute-sets'],
+      summary: 'eav/attribute-sets',
+      description: 'Create attribute set from data',
+      operationId: 'eavAttributeSetManagementV1CreatePost',
+    },
+  })
+  .get('/V1/eav/attribute-sets/list', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.eavAttributeSetRepositoryV1GetListGetQuery,
+    response: {
+      200: 'EavDataAttributeSetSearchResultsInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['eav/attribute-sets/list'],
+      summary: 'eav/attribute-sets/list',
+      description:
+        'Retrieve list of Attribute Sets This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://devdocs.magento.com/codelinks/attributes.html#AttributeSetRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'eavAttributeSetRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/eav/attribute-sets/:attributeSetId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.eavAttributeSetRepositoryV1GetGetParams,
+    response: {
+      200: 'EavDataAttributeSetInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['eav/attribute-sets/{attributeSetId}'],
+      summary: 'eav/attribute-sets/{attributeSetId}',
+      description: 'Retrieve attribute set information based on given ID',
+      operationId: 'eavAttributeSetRepositoryV1GetGet',
+    },
+  })
+  .put('/V1/eav/attribute-sets/:attributeSetId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.eavAttributeSetRepositoryV1SavePutParams,
+    body: V1Model.eavAttributeSetRepositoryV1SavePutBody,
+    response: {
+      200: 'EavDataAttributeSetInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['eav/attribute-sets/{attributeSetId}'],
+      summary: 'eav/attribute-sets/{attributeSetId}',
+      description: 'Save attribute set data',
+      operationId: 'eavAttributeSetRepositoryV1SavePut',
+    },
+  })
+  .delete('/V1/eav/attribute-sets/:attributeSetId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.eavAttributeSetRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.eavAttributeSetRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['eav/attribute-sets/{attributeSetId}'],
+      summary: 'eav/attribute-sets/{attributeSetId}',
+      description: 'Remove attribute set by given ID',
+      operationId: 'eavAttributeSetRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .get('/V1/gift-wrappings', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.giftWrappingWrappingRepositoryV1GetListGetQuery,
+    response: {
+      200: 'GiftWrappingDataWrappingSearchResultsInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['gift-wrappings'],
+      summary: 'gift-wrappings',
+      description: 'Return list of gift wrapping data objects based on search criteria',
+      operationId: 'giftWrappingWrappingRepositoryV1GetListGet',
+    },
+  })
+  .post('/V1/gift-wrappings', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.giftWrappingWrappingRepositoryV1SavePostBody,
+    response: {
+      200: 'GiftWrappingDataWrappingInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['gift-wrappings'],
+      summary: 'gift-wrappings',
+      description: 'Create/Update new gift wrapping with data object values',
+      operationId: 'giftWrappingWrappingRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/gift-wrappings/:wrappingId', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftWrappingWrappingRepositoryV1GetGetParams,
+    query: V1Model.giftWrappingWrappingRepositoryV1GetGetQuery,
+    response: {
+      200: 'GiftWrappingDataWrappingInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['gift-wrappings/{id}'],
+      summary: 'gift-wrappings/{id}',
+      description: 'Return data object for specified wrapping ID and store.',
+      operationId: 'giftWrappingWrappingRepositoryV1GetGet',
+    },
+  })
+  .delete('/V1/gift-wrappings/:wrappingId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftWrappingWrappingRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.giftWrappingWrappingRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['gift-wrappings/{id}'],
+      summary: 'gift-wrappings/{id}',
+      description: 'Delete gift wrapping',
+      operationId: 'giftWrappingWrappingRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .put('/V1/gift-wrappings/:wrappingId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftWrappingWrappingRepositoryV1SavePutParams,
+    body: V1Model.giftWrappingWrappingRepositoryV1SavePutBody,
+    response: {
+      200: 'GiftWrappingDataWrappingInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['gift-wrappings/{wrappingId}'],
+      summary: 'gift-wrappings/{wrappingId}',
+      description: 'Create/Update new gift wrapping with data object values',
+      operationId: 'giftWrappingWrappingRepositoryV1SavePut',
+    },
+  })
+  .post('/V1/giftregistry/mine/estimate-shipping-methods', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.giftRegistryShippingMethodManagementV1EstimateByRegistryIdPostBody,
+    response: {
+      200: V1Model.giftRegistryShippingMethodManagementV1EstimateByRegistryIdPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['giftregistry/mine/estimate-shipping-methods'],
+      summary: 'giftregistry/mine/estimate-shipping-methods',
+      description: 'Estimate shipping',
+      operationId: 'giftRegistryShippingMethodManagementV1EstimateByRegistryIdPost',
+    },
+  })
+  .post('/V1/guest-carts', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.quoteGuestCartManagementV1CreateEmptyCartPostResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts'],
+      summary: 'guest-carts',
+      description:
+        'Enable an customer or guest user to create an empty cart and quote for an anonymous customer.',
+      operationId: 'quoteGuestCartManagementV1CreateEmptyCartPost',
+    },
+  })
+  .get('/V1/guest-carts/:cartId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestCartRepositoryV1GetGetParams,
+    response: { 200: 'QuoteDataCartInterface', 400: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['guest-carts/{cartId}'],
+      summary: 'guest-carts/{cartId}',
+      description: 'Enable a guest user to return information for a specified cart.',
+      operationId: 'quoteGuestCartRepositoryV1GetGet',
+    },
+  })
+  .put('/V1/guest-carts/:cartId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestCartManagementV1AssignCustomerPutParams,
+    body: V1Model.quoteGuestCartManagementV1AssignCustomerPutBody,
+    response: {
+      200: V1Model.quoteGuestCartManagementV1AssignCustomerPutResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}'],
+      summary: 'guest-carts/{cartId}',
+      description: 'Assign a specified customer to a specified shopping cart.',
+      operationId: 'quoteGuestCartManagementV1AssignCustomerPut',
+    },
+  })
+  .get('/V1/guest-carts/:cartId/billing-address', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestBillingAddressManagementV1GetGetParams,
+    response: { 200: 'QuoteDataAddressInterface', 400: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['guest-carts/{cartId}/billing-address'],
+      summary: 'guest-carts/{cartId}/billing-address',
+      description: 'Return the billing address for a specified quote.',
+      operationId: 'quoteGuestBillingAddressManagementV1GetGet',
+    },
+  })
+  .post('/V1/guest-carts/:cartId/billing-address', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestBillingAddressManagementV1AssignPostParams,
+    body: V1Model.quoteGuestBillingAddressManagementV1AssignPostBody,
+    response: {
+      200: V1Model.quoteGuestBillingAddressManagementV1AssignPostResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/billing-address'],
+      summary: 'guest-carts/{cartId}/billing-address',
+      description: 'Assign a specified billing address to a specified cart.',
+      operationId: 'quoteGuestBillingAddressManagementV1AssignPost',
+    },
+  })
+  .post('/V1/guest-carts/:cartId/checkout-fields', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params:
+      V1Model.temandoShippingQuoteGuestCartCheckoutFieldManagementV1SaveCheckoutFieldsPostParams,
+    body: V1Model.temandoShippingQuoteGuestCartCheckoutFieldManagementV1SaveCheckoutFieldsPostBody,
+    response: { 400: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['guest-carts/{cartId}/checkout-fields'],
+      summary: 'guest-carts/{cartId}/checkout-fields',
+      operationId: 'temandoShippingQuoteGuestCartCheckoutFieldManagementV1SaveCheckoutFieldsPost',
+    },
+  })
+  .put('/V1/guest-carts/:cartId/collect-totals', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestCartTotalManagementV1CollectTotalsPutParams,
+    body: V1Model.quoteGuestCartTotalManagementV1CollectTotalsPutBody,
+    response: { 200: 'QuoteDataTotalsInterface', default: 'ErrorResponse' },
+    detail: {
+      tags: ['guest-carts/{cartId}/collect-totals'],
+      summary: 'guest-carts/{cartId}/collect-totals',
+      description:
+        'Set shipping/billing methods and additional data for cart and collect totals for guest.',
+      operationId: 'quoteGuestCartTotalManagementV1CollectTotalsPut',
+    },
+  })
+  .put('/V1/guest-carts/:cartId/collection-point/search-request', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params:
+      V1Model.temandoShippingCollectionPointGuestCartCollectionPointManagementV1SaveSearchRequestPutParams,
+    body: V1Model.temandoShippingCollectionPointGuestCartCollectionPointManagementV1SaveSearchRequestPutBody,
+    response: {
+      200: 'TemandoShippingDataCollectionPointSearchRequestInterface',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/collection-point/search-request'],
+      summary: 'guest-carts/{cartId}/collection-point/search-request',
+      operationId:
+        'temandoShippingCollectionPointGuestCartCollectionPointManagementV1SaveSearchRequestPut',
+    },
+  })
+  .delete('/V1/guest-carts/:cartId/collection-point/search-request', ({ params }) => { throw new Error('Not implemented') }, {
+    params:
+      V1Model.temandoShippingCollectionPointGuestCartCollectionPointManagementV1DeleteSearchRequestDeleteParams,
+    response: {
+      200: V1Model.temandoShippingCollectionPointGuestCartCollectionPointManagementV1DeleteSearchRequestDeleteResponse200,
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/collection-point/search-request'],
+      summary: 'guest-carts/{cartId}/collection-point/search-request',
+      operationId:
+        'temandoShippingCollectionPointGuestCartCollectionPointManagementV1DeleteSearchRequestDelete',
+    },
+  })
+  .get('/V1/guest-carts/:cartId/collection-point/search-result', ({ params }) => { throw new Error('Not implemented') }, {
+    params:
+      V1Model.temandoShippingCollectionPointGuestCartCollectionPointManagementV1GetCollectionPointsGetParams,
+    response: {
+      200: V1Model.temandoShippingCollectionPointGuestCartCollectionPointManagementV1GetCollectionPointsGetResponse200,
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/collection-point/search-result'],
+      summary: 'guest-carts/{cartId}/collection-point/search-result',
+      operationId:
+        'temandoShippingCollectionPointGuestCartCollectionPointManagementV1GetCollectionPointsGet',
+    },
+  })
+  .post('/V1/guest-carts/:cartId/collection-point/select', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params:
+      V1Model.temandoShippingCollectionPointGuestCartCollectionPointManagementV1SelectCollectionPointPostParams,
+    body: V1Model.temandoShippingCollectionPointGuestCartCollectionPointManagementV1SelectCollectionPointPostBody,
+    response: {
+      200: V1Model.temandoShippingCollectionPointGuestCartCollectionPointManagementV1SelectCollectionPointPostResponse200,
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/collection-point/select'],
+      summary: 'guest-carts/{cartId}/collection-point/select',
+      operationId:
+        'temandoShippingCollectionPointGuestCartCollectionPointManagementV1SelectCollectionPointPost',
+    },
+  })
+  .get('/V1/guest-carts/:cartId/coupons', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestCouponManagementV1GetGetParams,
+    response: {
+      200: V1Model.quoteGuestCouponManagementV1GetGetResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/coupons'],
+      summary: 'guest-carts/{cartId}/coupons',
+      description: 'Return information for a coupon in a specified cart.',
+      operationId: 'quoteGuestCouponManagementV1GetGet',
+    },
+  })
+  .delete('/V1/guest-carts/:cartId/coupons', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestCouponManagementV1RemoveDeleteParams,
+    response: {
+      200: V1Model.quoteGuestCouponManagementV1RemoveDeleteResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/coupons'],
+      summary: 'guest-carts/{cartId}/coupons',
+      description: 'Delete a coupon from a specified cart.',
+      operationId: 'quoteGuestCouponManagementV1RemoveDelete',
+    },
+  })
+  .put('/V1/guest-carts/:cartId/coupons/:couponCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestCouponManagementV1SetPutParams,
+    response: {
+      200: V1Model.quoteGuestCouponManagementV1SetPutResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/coupons/{couponCode}'],
+      summary: 'guest-carts/{cartId}/coupons/{couponCode}',
+      description: 'Add a coupon by code to a specified cart.',
+      operationId: 'quoteGuestCouponManagementV1SetPut',
+    },
+  })
+  .post('/V1/guest-carts/:cartId/delivery-option', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.temandoShippingQuoteGuestCartDeliveryOptionManagementV1SavePostParams,
+    body: V1Model.temandoShippingQuoteGuestCartDeliveryOptionManagementV1SavePostBody,
+    response: { 500: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['guest-carts/{cartId}/delivery-option'],
+      summary: 'guest-carts/{cartId}/delivery-option',
+      description: 'Handle selected delivery option.',
+      operationId: 'temandoShippingQuoteGuestCartDeliveryOptionManagementV1SavePost',
+    },
+  })
+  .post('/V1/guest-carts/:cartId/estimate-shipping-methods', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestShipmentEstimationV1EstimateByExtendedAddressPostParams,
+    body: V1Model.quoteGuestShipmentEstimationV1EstimateByExtendedAddressPostBody,
+    response: {
+      200: V1Model.quoteGuestShipmentEstimationV1EstimateByExtendedAddressPostResponse200,
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/estimate-shipping-methods'],
+      summary: 'guest-carts/{cartId}/estimate-shipping-methods',
+      description: 'Estimate shipping by address and return list of available shipping methods',
+      operationId: 'quoteGuestShipmentEstimationV1EstimateByExtendedAddressPost',
+    },
+  })
+  .get('/V1/guest-carts/:cartId/gift-message', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftMessageGuestCartRepositoryV1GetGetParams,
+    response: { 200: 'GiftMessageDataMessageInterface', default: 'ErrorResponse' },
+    detail: {
+      tags: ['guest-carts/{cartId}/gift-message'],
+      summary: 'guest-carts/{cartId}/gift-message',
+      description: 'Return the gift message for a specified order.',
+      operationId: 'giftMessageGuestCartRepositoryV1GetGet',
+    },
+  })
+  .post('/V1/guest-carts/:cartId/gift-message', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftMessageGuestCartRepositoryV1SavePostParams,
+    body: V1Model.giftMessageGuestCartRepositoryV1SavePostBody,
+    response: {
+      200: V1Model.giftMessageGuestCartRepositoryV1SavePostResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/gift-message'],
+      summary: 'guest-carts/{cartId}/gift-message',
+      description: 'Set the gift message for an entire order.',
+      operationId: 'giftMessageGuestCartRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/guest-carts/:cartId/gift-message/:itemId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftMessageGuestItemRepositoryV1GetGetParams,
+    response: {
+      200: 'GiftMessageDataMessageInterface',
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/gift-message/{itemId}'],
+      summary: 'guest-carts/{cartId}/gift-message/{itemId}',
+      description: 'Return the gift message for a specified item in a specified shopping cart.',
+      operationId: 'giftMessageGuestItemRepositoryV1GetGet',
+    },
+  })
+  .post('/V1/guest-carts/:cartId/gift-message/:itemId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftMessageGuestItemRepositoryV1SavePostParams,
+    body: V1Model.giftMessageGuestItemRepositoryV1SavePostBody,
+    response: {
+      200: V1Model.giftMessageGuestItemRepositoryV1SavePostResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/gift-message/{itemId}'],
+      summary: 'guest-carts/{cartId}/gift-message/{itemId}',
+      description: 'Set the gift message for a specified item in a specified shopping cart.',
+      operationId: 'giftMessageGuestItemRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/guest-carts/:cartId/items', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestCartItemRepositoryV1GetListGetParams,
+    response: {
+      200: V1Model.quoteGuestCartItemRepositoryV1GetListGetResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/items'],
+      summary: 'guest-carts/{cartId}/items',
+      description: 'List items that are assigned to a specified cart.',
+      operationId: 'quoteGuestCartItemRepositoryV1GetListGet',
+    },
+  })
+  .post('/V1/guest-carts/:cartId/items', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestCartItemRepositoryV1SavePostParams,
+    body: V1Model.quoteGuestCartItemRepositoryV1SavePostBody,
+    response: { 200: 'QuoteDataCartItemInterface', 400: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['guest-carts/{cartId}/items'],
+      summary: 'guest-carts/{cartId}/items',
+      description: 'Add/update the specified cart item.',
+      operationId: 'quoteGuestCartItemRepositoryV1SavePost',
+    },
+  })
+  .put('/V1/guest-carts/:cartId/items/:itemId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestCartItemRepositoryV1SavePutParams,
+    body: V1Model.quoteGuestCartItemRepositoryV1SavePutBody,
+    response: { 200: 'QuoteDataCartItemInterface', 400: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['guest-carts/{cartId}/items/{itemId}'],
+      summary: 'guest-carts/{cartId}/items/{itemId}',
+      description: 'Add/update the specified cart item.',
+      operationId: 'quoteGuestCartItemRepositoryV1SavePut',
+    },
+  })
+  .delete('/V1/guest-carts/:cartId/items/:itemId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestCartItemRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.quoteGuestCartItemRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/items/{itemId}'],
+      summary: 'guest-carts/{cartId}/items/{itemId}',
+      description: 'Remove the specified item from the specified cart.',
+      operationId: 'quoteGuestCartItemRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .put('/V1/guest-carts/:cartId/order', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestCartManagementV1PlaceOrderPutParams,
+    body: V1Model.quoteGuestCartManagementV1PlaceOrderPutBody,
+    response: {
+      200: V1Model.quoteGuestCartManagementV1PlaceOrderPutResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/order'],
+      summary: 'guest-carts/{cartId}/order',
+      description: 'Place an order for a specified cart.',
+      operationId: 'quoteGuestCartManagementV1PlaceOrderPut',
+    },
+  })
+  .get('/V1/guest-carts/:cartId/payment-information', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.checkoutGuestPaymentInformationManagementV1GetPaymentInformationGetParams,
+    response: { 200: 'CheckoutDataPaymentDetailsInterface', default: 'ErrorResponse' },
+    detail: {
+      tags: ['guest-carts/{cartId}/payment-information'],
+      summary: 'guest-carts/{cartId}/payment-information',
+      description: 'Get payment information',
+      operationId: 'checkoutGuestPaymentInformationManagementV1GetPaymentInformationGet',
+    },
+  })
+  .post('/V1/guest-carts/:cartId/payment-information', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params:
+      V1Model.checkoutGuestPaymentInformationManagementV1SavePaymentInformationAndPlaceOrderPostParams,
+    body: V1Model.checkoutGuestPaymentInformationManagementV1SavePaymentInformationAndPlaceOrderPostBody,
+    response: {
+      200: V1Model.checkoutGuestPaymentInformationManagementV1SavePaymentInformationAndPlaceOrderPostResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/payment-information'],
+      summary: 'guest-carts/{cartId}/payment-information',
+      description: 'Set payment information and place order for a specified cart.',
+      operationId:
+        'checkoutGuestPaymentInformationManagementV1SavePaymentInformationAndPlaceOrderPost',
+    },
+  })
+  .get('/V1/guest-carts/:cartId/payment-methods', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestPaymentMethodManagementV1GetListGetParams,
+    response: {
+      200: V1Model.quoteGuestPaymentMethodManagementV1GetListGetResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/payment-methods'],
+      summary: 'guest-carts/{cartId}/payment-methods',
+      description:
+        'List available payment methods for a specified shopping cart. This call returns an array of objects, but detailed information about each object’s attributes might not be included.  See https://devdocs.magento.com/codelinks/attributes.html#GuestPaymentMethodManagementInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'quoteGuestPaymentMethodManagementV1GetListGet',
+    },
+  })
+  .get('/V1/guest-carts/:cartId/selected-payment-method', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestPaymentMethodManagementV1GetGetParams,
+    response: { 200: 'QuoteDataPaymentInterface', 400: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['guest-carts/{cartId}/selected-payment-method'],
+      summary: 'guest-carts/{cartId}/selected-payment-method',
+      description: 'Return the payment method for a specified shopping cart.',
+      operationId: 'quoteGuestPaymentMethodManagementV1GetGet',
+    },
+  })
+  .put('/V1/guest-carts/:cartId/selected-payment-method', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestPaymentMethodManagementV1SetPutParams,
+    body: V1Model.quoteGuestPaymentMethodManagementV1SetPutBody,
+    response: {
+      200: V1Model.quoteGuestPaymentMethodManagementV1SetPutResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/selected-payment-method'],
+      summary: 'guest-carts/{cartId}/selected-payment-method',
+      description: 'Add a specified payment method to a specified shopping cart.',
+      operationId: 'quoteGuestPaymentMethodManagementV1SetPut',
+    },
+  })
+  .post('/V1/guest-carts/:cartId/set-payment-information', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.checkoutGuestPaymentInformationManagementV1SavePaymentInformationPostParams,
+    body: V1Model.checkoutGuestPaymentInformationManagementV1SavePaymentInformationPostBody,
+    response: {
+      200: V1Model.checkoutGuestPaymentInformationManagementV1SavePaymentInformationPostResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/set-payment-information'],
+      summary: 'guest-carts/{cartId}/set-payment-information',
+      description: 'Set payment information for a specified cart.',
+      operationId: 'checkoutGuestPaymentInformationManagementV1SavePaymentInformationPost',
+    },
+  })
+  .post('/V1/guest-carts/:cartId/shipping-information', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.checkoutGuestShippingInformationManagementV1SaveAddressInformationPostParams,
+    body: V1Model.checkoutGuestShippingInformationManagementV1SaveAddressInformationPostBody,
+    response: { 200: 'CheckoutDataPaymentDetailsInterface', default: 'ErrorResponse' },
+    detail: {
+      tags: ['guest-carts/{cartId}/shipping-information'],
+      summary: 'guest-carts/{cartId}/shipping-information',
+      operationId: 'checkoutGuestShippingInformationManagementV1SaveAddressInformationPost',
+    },
+  })
+  .get('/V1/guest-carts/:cartId/shipping-methods', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestShippingMethodManagementV1GetListGetParams,
+    response: {
+      200: V1Model.quoteGuestShippingMethodManagementV1GetListGetResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-carts/{cartId}/shipping-methods'],
+      summary: 'guest-carts/{cartId}/shipping-methods',
+      description: 'List applicable shipping methods for a specified quote.',
+      operationId: 'quoteGuestShippingMethodManagementV1GetListGet',
+    },
+  })
+  .get('/V1/guest-carts/:cartId/totals', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.quoteGuestCartTotalRepositoryV1GetGetParams,
+    response: { 200: 'QuoteDataTotalsInterface', 400: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['guest-carts/{cartId}/totals'],
+      summary: 'guest-carts/{cartId}/totals',
+      description: 'Return quote totals data for a specified cart.',
+      operationId: 'quoteGuestCartTotalRepositoryV1GetGet',
+    },
+  })
+  .post('/V1/guest-carts/:cartId/totals-information', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.checkoutGuestTotalsInformationManagementV1CalculatePostParams,
+    body: V1Model.checkoutGuestTotalsInformationManagementV1CalculatePostBody,
+    response: { 200: 'QuoteDataTotalsInterface', default: 'ErrorResponse' },
+    detail: {
+      tags: ['guest-carts/{cartId}/totals-information'],
+      summary: 'guest-carts/{cartId}/totals-information',
+      description: 'Calculate quote totals based on address and shipping method.',
+      operationId: 'checkoutGuestTotalsInformationManagementV1CalculatePost',
+    },
+  })
+  .post('/V1/guest-giftregistry/:cartId/estimate-shipping-methods', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.giftRegistryGuestCartShippingMethodManagementV1EstimateByRegistryIdPostParams,
+    body: V1Model.giftRegistryGuestCartShippingMethodManagementV1EstimateByRegistryIdPostBody,
+    response: {
+      200: V1Model.giftRegistryGuestCartShippingMethodManagementV1EstimateByRegistryIdPostResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['guest-giftregistry/{cartId}/estimate-shipping-methods'],
+      summary: 'guest-giftregistry/{cartId}/estimate-shipping-methods',
+      description: 'Estimate shipping',
+      operationId: 'giftRegistryGuestCartShippingMethodManagementV1EstimateByRegistryIdPost',
+    },
+  })
+  .put('/V1/hierarchy/move/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyCompanyHierarchyV1MoveNodePutParams,
+    body: V1Model.companyCompanyHierarchyV1MoveNodePutBody,
+    response: { 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['hierarchy/move/{id}'],
+      summary: 'hierarchy/move/{id}',
+      description: 'Moves teams and users within the company structure.',
+      operationId: 'companyCompanyHierarchyV1MoveNodePut',
+    },
+  })
+  .get('/V1/hierarchy/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyCompanyHierarchyV1GetCompanyHierarchyGetParams,
+    response: {
+      200: V1Model.companyCompanyHierarchyV1GetCompanyHierarchyGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['hierarchy/{id}'],
+      summary: 'hierarchy/{id}',
+      description: 'Returns the list of teams and company users in the company structure.',
+      operationId: 'companyCompanyHierarchyV1GetCompanyHierarchyGet',
+    },
+  })
+  .post('/V1/integration/admin/token', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.integrationAdminTokenServiceV1CreateAdminAccessTokenPostBody,
+    response: {
+      200: V1Model.integrationAdminTokenServiceV1CreateAdminAccessTokenPostResponse200,
+      400: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['integration/admin/token'],
+      summary: 'integration/admin/token',
+      description: 'Create access token for admin given the admin credentials.',
+      operationId: 'integrationAdminTokenServiceV1CreateAdminAccessTokenPost',
+    },
+  })
+  .post('/V1/integration/customer/token', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.integrationCustomerTokenServiceV1CreateCustomerAccessTokenPostBody,
+    response: {
+      200: V1Model.integrationCustomerTokenServiceV1CreateCustomerAccessTokenPostResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['integration/customer/token'],
+      summary: 'integration/customer/token',
+      description: 'Create access token for admin given the customer credentials.',
+      operationId: 'integrationCustomerTokenServiceV1CreateCustomerAccessTokenPost',
+    },
+  })
+  .post('/V1/invoice/:invoiceId/refund', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesRefundInvoiceV1ExecutePostParams,
+    body: V1Model.salesRefundInvoiceV1ExecutePostBody,
+    response: {
+      200: V1Model.salesRefundInvoiceV1ExecutePostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['invoice/{invoiceId}/refund'],
+      summary: 'invoice/{invoiceId}/refund',
+      description: 'Create refund for invoice',
+      operationId: 'salesRefundInvoiceV1ExecutePost',
+    },
+  })
+  .get('/V1/invoices', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.salesInvoiceRepositoryV1GetListGetQuery,
+    response: {
+      200: 'SalesDataInvoiceSearchResultInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['invoices'],
+      summary: 'invoices',
+      description:
+        'Lists invoices that match specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://devdocs.magento.com/codelinks/attributes.html#InvoiceRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'salesInvoiceRepositoryV1GetListGet',
+    },
+  })
+  .post('/V1/invoices', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.salesInvoiceRepositoryV1SavePostBody,
+    response: { 200: 'SalesDataInvoiceInterface', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['invoices/'],
+      summary: 'invoices/',
+      description: 'Performs persist operations for a specified invoice.',
+      operationId: 'salesInvoiceRepositoryV1SavePost',
+    },
+  })
+  .post('/V1/invoices/comments', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.salesInvoiceCommentRepositoryV1SavePostBody,
+    response: {
+      200: 'SalesDataInvoiceCommentInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['invoices/comments'],
+      summary: 'invoices/comments',
+      description: 'Performs persist operations for a specified invoice comment.',
+      operationId: 'salesInvoiceCommentRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/invoices/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesInvoiceRepositoryV1GetGetParams,
+    response: { 200: 'SalesDataInvoiceInterface', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['invoices/{id}'],
+      summary: 'invoices/{id}',
+      description: 'Loads a specified invoice.',
+      operationId: 'salesInvoiceRepositoryV1GetGet',
+    },
+  })
+  .post('/V1/invoices/:id/capture', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesInvoiceManagementV1SetCapturePostParams,
+    response: {
+      200: V1Model.salesInvoiceManagementV1SetCapturePostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['invoices/{id}/capture'],
+      summary: 'invoices/{id}/capture',
+      description: 'Sets invoice capture.',
+      operationId: 'salesInvoiceManagementV1SetCapturePost',
+    },
+  })
+  .get('/V1/invoices/:id/comments', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesInvoiceManagementV1GetCommentsListGetParams,
+    response: {
+      200: 'SalesDataInvoiceCommentSearchResultInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['invoices/{id}/comments'],
+      summary: 'invoices/{id}/comments',
+      description: 'Lists comments for a specified invoice.',
+      operationId: 'salesInvoiceManagementV1GetCommentsListGet',
+    },
+  })
+  .post('/V1/invoices/:id/emails', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesInvoiceManagementV1NotifyPostParams,
+    response: {
+      200: V1Model.salesInvoiceManagementV1NotifyPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['invoices/{id}/emails'],
+      summary: 'invoices/{id}/emails',
+      description: 'Emails a user a specified invoice.',
+      operationId: 'salesInvoiceManagementV1NotifyPost',
+    },
+  })
+  .post('/V1/invoices/:id/void', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesInvoiceManagementV1SetVoidPostParams,
+    response: {
+      200: V1Model.salesInvoiceManagementV1SetVoidPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['invoices/{id}/void'],
+      summary: 'invoices/{id}/void',
+      description: 'Voids a specified invoice.',
+      operationId: 'salesInvoiceManagementV1SetVoidPost',
+    },
+  })
+  .get('/V1/modules', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.backendModuleServiceV1GetModulesGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['modules'],
+      summary: 'modules',
+      description: 'Returns an array of enabled modules',
+      operationId: 'backendModuleServiceV1GetModulesGet',
+    },
+  })
+  .get('/V1/negotiable-carts/:cartId/billing-address', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.negotiableQuoteBillingAddressManagementV1GetGetParams,
+    response: {
+      200: 'QuoteDataAddressInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiable-carts/{cartId}/billing-address'],
+      summary: 'negotiable-carts/{cartId}/billing-address',
+      description: 'Returns the billing address for a specified quote.',
+      operationId: 'negotiableQuoteBillingAddressManagementV1GetGet',
+    },
+  })
+  .post('/V1/negotiable-carts/:cartId/billing-address', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.negotiableQuoteBillingAddressManagementV1AssignPostParams,
+    body: V1Model.negotiableQuoteBillingAddressManagementV1AssignPostBody,
+    response: {
+      200: V1Model.negotiableQuoteBillingAddressManagementV1AssignPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiable-carts/{cartId}/billing-address'],
+      summary: 'negotiable-carts/{cartId}/billing-address',
+      description: 'Assigns a specified billing address to a specified cart.',
+      operationId: 'negotiableQuoteBillingAddressManagementV1AssignPost',
+    },
+  })
+  .delete('/V1/negotiable-carts/:cartId/coupons', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.negotiableQuoteCouponManagementV1RemoveDeleteParams,
+    response: {
+      200: V1Model.negotiableQuoteCouponManagementV1RemoveDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiable-carts/{cartId}/coupons'],
+      summary: 'negotiable-carts/{cartId}/coupons',
+      description: 'Deletes a coupon from a specified cart.',
+      operationId: 'negotiableQuoteCouponManagementV1RemoveDelete',
+    },
+  })
+  .put('/V1/negotiable-carts/:cartId/coupons/:couponCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.negotiableQuoteCouponManagementV1SetPutParams,
+    response: {
+      200: V1Model.negotiableQuoteCouponManagementV1SetPutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiable-carts/{cartId}/coupons/{couponCode}'],
+      summary: 'negotiable-carts/{cartId}/coupons/{couponCode}',
+      description: 'Adds a coupon by code to a specified cart.',
+      operationId: 'negotiableQuoteCouponManagementV1SetPut',
+    },
+  })
+  .post('/V1/negotiable-carts/:cartId/estimate-shipping-methods', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.negotiableQuoteShipmentEstimationV1EstimateByExtendedAddressPostParams,
+    body: V1Model.negotiableQuoteShipmentEstimationV1EstimateByExtendedAddressPostBody,
+    response: {
+      200: V1Model.negotiableQuoteShipmentEstimationV1EstimateByExtendedAddressPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiable-carts/{cartId}/estimate-shipping-methods'],
+      summary: 'negotiable-carts/{cartId}/estimate-shipping-methods',
+      description: 'Estimate shipping by address and return list of available shipping methods',
+      operationId: 'negotiableQuoteShipmentEstimationV1EstimateByExtendedAddressPost',
+    },
+  })
+  .post(
+    '/V1/negotiable-carts/:cartId/estimate-shipping-methods-by-address-id',
+    ({ params, body }) => { throw new Error('Not implemented') },
+    {
+      params: V1Model.negotiableQuoteShippingMethodManagementV1EstimateByAddressIdPostParams,
+      body: V1Model.negotiableQuoteShippingMethodManagementV1EstimateByAddressIdPostBody,
+      response: {
+        200: V1Model.negotiableQuoteShippingMethodManagementV1EstimateByAddressIdPostResponse200,
+        401: 'ErrorResponse',
+        default: 'ErrorResponse',
+      },
+      detail: {
+        tags: ['negotiable-carts/{cartId}/estimate-shipping-methods-by-address-id'],
+        summary: 'negotiable-carts/{cartId}/estimate-shipping-methods-by-address-id',
+        description: 'Estimate shipping',
+        operationId: 'negotiableQuoteShippingMethodManagementV1EstimateByAddressIdPost',
+      },
+    },
+  )
+  .post('/V1/negotiable-carts/:cartId/giftCards', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.negotiableQuoteGiftCardAccountManagementV1SaveByQuoteIdPostParams,
+    body: V1Model.negotiableQuoteGiftCardAccountManagementV1SaveByQuoteIdPostBody,
+    response: {
+      200: V1Model.negotiableQuoteGiftCardAccountManagementV1SaveByQuoteIdPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiable-carts/{cartId}/giftCards'],
+      summary: 'negotiable-carts/{cartId}/giftCards',
+      operationId: 'negotiableQuoteGiftCardAccountManagementV1SaveByQuoteIdPost',
+    },
+  })
+  .delete('/V1/negotiable-carts/:cartId/giftCards/:giftCardCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.negotiableQuoteGiftCardAccountManagementV1DeleteByQuoteIdDeleteParams,
+    response: {
+      200: V1Model.negotiableQuoteGiftCardAccountManagementV1DeleteByQuoteIdDeleteResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiable-carts/{cartId}/giftCards/{giftCardCode}'],
+      summary: 'negotiable-carts/{cartId}/giftCards/{giftCardCode}',
+      description: 'Remove GiftCard Account entity',
+      operationId: 'negotiableQuoteGiftCardAccountManagementV1DeleteByQuoteIdDelete',
+    },
+  })
+  .get('/V1/negotiable-carts/:cartId/payment-information', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.negotiableQuotePaymentInformationManagementV1GetPaymentInformationGetParams,
+    response: {
+      200: 'CheckoutDataPaymentDetailsInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiable-carts/{cartId}/payment-information'],
+      summary: 'negotiable-carts/{cartId}/payment-information',
+      description: 'Get payment information',
+      operationId: 'negotiableQuotePaymentInformationManagementV1GetPaymentInformationGet',
+    },
+  })
+  .post('/V1/negotiable-carts/:cartId/payment-information', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params:
+      V1Model.negotiableQuotePaymentInformationManagementV1SavePaymentInformationAndPlaceOrderPostParams,
+    body: V1Model.negotiableQuotePaymentInformationManagementV1SavePaymentInformationAndPlaceOrderPostBody,
+    response: {
+      200: V1Model.negotiableQuotePaymentInformationManagementV1SavePaymentInformationAndPlaceOrderPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiable-carts/{cartId}/payment-information'],
+      summary: 'negotiable-carts/{cartId}/payment-information',
+      description: 'Set payment information and place order for a specified cart.',
+      operationId:
+        'negotiableQuotePaymentInformationManagementV1SavePaymentInformationAndPlaceOrderPost',
+    },
+  })
+  .post('/V1/negotiable-carts/:cartId/set-payment-information', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.negotiableQuotePaymentInformationManagementV1SavePaymentInformationPostParams,
+    body: V1Model.negotiableQuotePaymentInformationManagementV1SavePaymentInformationPostBody,
+    response: {
+      200: V1Model.negotiableQuotePaymentInformationManagementV1SavePaymentInformationPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiable-carts/{cartId}/set-payment-information'],
+      summary: 'negotiable-carts/{cartId}/set-payment-information',
+      description: 'Set payment information for a specified cart.',
+      operationId: 'negotiableQuotePaymentInformationManagementV1SavePaymentInformationPost',
+    },
+  })
+  .post('/V1/negotiable-carts/:cartId/shipping-information', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.negotiableQuoteShippingInformationManagementV1SaveAddressInformationPostParams,
+    body: V1Model.negotiableQuoteShippingInformationManagementV1SaveAddressInformationPostBody,
+    response: {
+      200: 'CheckoutDataPaymentDetailsInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiable-carts/{cartId}/shipping-information'],
+      summary: 'negotiable-carts/{cartId}/shipping-information',
+      operationId: 'negotiableQuoteShippingInformationManagementV1SaveAddressInformationPost',
+    },
+  })
+  .get('/V1/negotiable-carts/:cartId/totals', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.negotiableQuoteCartTotalRepositoryV1GetGetParams,
+    response: {
+      200: 'QuoteDataTotalsInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiable-carts/{cartId}/totals'],
+      summary: 'negotiable-carts/{cartId}/totals',
+      description: 'Returns quote totals data for a specified cart.',
+      operationId: 'negotiableQuoteCartTotalRepositoryV1GetGet',
+    },
+  })
+  .get('/V1/negotiableQuote/attachmentContent', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.negotiableQuoteAttachmentContentManagementV1GetGetQuery,
+    response: {
+      200: V1Model.negotiableQuoteAttachmentContentManagementV1GetGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiableQuote/attachmentContent'],
+      summary: 'negotiableQuote/attachmentContent',
+      description: 'Returns content for one or more files attached on the quote comment.',
+      operationId: 'negotiableQuoteAttachmentContentManagementV1GetGet',
+    },
+  })
+  .post('/V1/negotiableQuote/decline', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.negotiableQuoteNegotiableQuoteManagementV1DeclinePostBody,
+    response: {
+      200: V1Model.negotiableQuoteNegotiableQuoteManagementV1DeclinePostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiableQuote/decline'],
+      summary: 'negotiableQuote/decline',
+      description:
+        'Decline the B2B quote. All custom pricing will be removed from this quote. The buyer will be able to place an order using their standard catalog prices and discounts.',
+      operationId: 'negotiableQuoteNegotiableQuoteManagementV1DeclinePost',
+    },
+  })
+  .post('/V1/negotiableQuote/pricesUpdated', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.negotiableQuoteNegotiableQuotePriceManagementV1PricesUpdatedPostBody,
+    response: {
+      200: V1Model.negotiableQuoteNegotiableQuotePriceManagementV1PricesUpdatedPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiableQuote/pricesUpdated'],
+      summary: 'negotiableQuote/pricesUpdated',
+      description:
+        "Refreshes item prices, taxes, discounts, cart rules in the negotiable quote as per the latest changes in the catalog / shared catalog and in the price rules. Depending on the negotiable quote state and totals, all or just some of quote numbers will be recalculated. 'Update Prices' parameter forces refresh on any quote that is not locked for admin user, including the quotes with a negotiated price. The request can be applied to one or more quotes at the same time.",
+      operationId: 'negotiableQuoteNegotiableQuotePriceManagementV1PricesUpdatedPost',
+    },
+  })
+  .post('/V1/negotiableQuote/request', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.negotiableQuoteNegotiableQuoteManagementV1CreatePostBody,
+    response: {
+      200: V1Model.negotiableQuoteNegotiableQuoteManagementV1CreatePostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiableQuote/request'],
+      summary: 'negotiableQuote/request',
+      description:
+        'Create a B2B quote based on a regular Magento quote. If the B2B quote requires a shipping address (for negotiation or tax calculations), add it to the regular quote before you create a B2B quote.',
+      operationId: 'negotiableQuoteNegotiableQuoteManagementV1CreatePost',
+    },
+  })
+  .post('/V1/negotiableQuote/submitToCustomer', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.negotiableQuoteNegotiableQuoteManagementV1AdminSendPostBody,
+    response: {
+      200: V1Model.negotiableQuoteNegotiableQuoteManagementV1AdminSendPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiableQuote/submitToCustomer'],
+      summary: 'negotiableQuote/submitToCustomer',
+      description:
+        "Submit the B2B quote to the customer. The quote status for the customer will be changed to 'Updated', and the customer can work with the quote.",
+      operationId: 'negotiableQuoteNegotiableQuoteManagementV1AdminSendPost',
+    },
+  })
+  .put('/V1/negotiableQuote/:quoteId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.negotiableQuoteNegotiableCartRepositoryV1SavePutParams,
+    body: V1Model.negotiableQuoteNegotiableCartRepositoryV1SavePutBody,
+    response: { 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['negotiableQuote/{quoteId}'],
+      summary: 'negotiableQuote/{quoteId}',
+      description: 'Save quote',
+      operationId: 'negotiableQuoteNegotiableCartRepositoryV1SavePut',
+    },
+  })
+  .get('/V1/negotiableQuote/:quoteId/comments', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.negotiableQuoteCommentLocatorV1GetListForQuoteGetParams,
+    response: {
+      200: V1Model.negotiableQuoteCommentLocatorV1GetListForQuoteGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiableQuote/{quoteId}/comments'],
+      summary: 'negotiableQuote/{quoteId}/comments',
+      description: 'Returns comments for a specified negotiable quote.',
+      operationId: 'negotiableQuoteCommentLocatorV1GetListForQuoteGet',
+    },
+  })
+  .put('/V1/negotiableQuote/:quoteId/shippingMethod', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.negotiableQuoteNegotiableQuoteShippingManagementV1SetShippingMethodPutParams,
+    body: V1Model.negotiableQuoteNegotiableQuoteShippingManagementV1SetShippingMethodPutBody,
+    response: {
+      200: V1Model.negotiableQuoteNegotiableQuoteShippingManagementV1SetShippingMethodPutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['negotiableQuote/{quoteId}/shippingMethod'],
+      summary: 'negotiableQuote/{quoteId}/shippingMethod',
+      description: 'Updates the shipping method on a negotiable quote.',
+      operationId: 'negotiableQuoteNegotiableQuoteShippingManagementV1SetShippingMethodPut',
+    },
+  })
+  .post('/V1/order/:orderId/invoice', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesInvoiceOrderV1ExecutePostParams,
+    body: V1Model.salesInvoiceOrderV1ExecutePostBody,
+    response: {
+      200: V1Model.salesInvoiceOrderV1ExecutePostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['order/{orderId}/invoice'],
+      summary: 'order/{orderId}/invoice',
+      operationId: 'salesInvoiceOrderV1ExecutePost',
+    },
+  })
+  .post('/V1/order/:orderId/refund', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesRefundOrderV1ExecutePostParams,
+    body: V1Model.salesRefundOrderV1ExecutePostBody,
+    response: {
+      200: V1Model.salesRefundOrderV1ExecutePostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['order/{orderId}/refund'],
+      summary: 'order/{orderId}/refund',
+      description: 'Create offline refund for order',
+      operationId: 'salesRefundOrderV1ExecutePost',
+    },
+  })
+  .post('/V1/order/:orderId/ship', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesShipOrderV1ExecutePostParams,
+    body: V1Model.salesShipOrderV1ExecutePostBody,
+    response: {
+      200: V1Model.salesShipOrderV1ExecutePostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['order/{orderId}/ship'],
+      summary: 'order/{orderId}/ship',
+      description: 'Creates new Shipment for given Order.',
+      operationId: 'salesShipOrderV1ExecutePost',
+    },
+  })
+  .get('/V1/orders', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.salesOrderRepositoryV1GetListGetQuery,
+    response: {
+      200: 'SalesDataOrderSearchResultInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['orders'],
+      summary: 'orders',
+      description:
+        'Lists orders that match specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://devdocs.magento.com/codelinks/attributes.html#OrderRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'salesOrderRepositoryV1GetListGet',
+    },
+  })
+  .post('/V1/orders', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.salesOrderRepositoryV1SavePostBody,
+    response: { 200: 'SalesDataOrderInterface', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['orders/'],
+      summary: 'orders/',
+      description: 'Performs persist operations for a specified order.',
+      operationId: 'salesOrderRepositoryV1SavePost',
+    },
+  })
+  .put('/V1/orders/create', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.salesOrderRepositoryV1SavePutBody,
+    response: { 200: 'SalesDataOrderInterface', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['orders/create'],
+      summary: 'orders/create',
+      description: 'Performs persist operations for a specified order.',
+      operationId: 'salesOrderRepositoryV1SavePut',
+    },
+  })
+  .get('/V1/orders/items', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.salesOrderItemRepositoryV1GetListGetQuery,
+    response: {
+      200: 'SalesDataOrderItemSearchResultInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['orders/items'],
+      summary: 'orders/items',
+      description:
+        'Lists order items that match specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://devdocs.magento.com/codelinks/attributes.html#OrderItemRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'salesOrderItemRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/orders/items/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesOrderItemRepositoryV1GetGetParams,
+    response: {
+      200: 'SalesDataOrderItemInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['orders/items/{id}'],
+      summary: 'orders/items/{id}',
+      description: 'Loads a specified order item.',
+      operationId: 'salesOrderItemRepositoryV1GetGet',
+    },
+  })
+  .get('/V1/orders/:parent_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesOrderRepositoryV1GetGetParams,
+    response: { 200: 'SalesDataOrderInterface', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['orders/{id}'],
+      summary: 'orders/{id}',
+      description: 'Loads a specified order.',
+      operationId: 'salesOrderRepositoryV1GetGet',
+    },
+  })
+  .post('/V1/orders/:parent_id/cancel', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesOrderManagementV1CancelPostParams,
+    response: {
+      200: V1Model.salesOrderManagementV1CancelPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['orders/{id}/cancel'],
+      summary: 'orders/{id}/cancel',
+      description: 'Cancels a specified order.',
+      operationId: 'salesOrderManagementV1CancelPost',
+    },
+  })
+  .get('/V1/orders/:parent_id/comments', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesOrderManagementV1GetCommentsListGetParams,
+    response: {
+      200: 'SalesDataOrderStatusHistorySearchResultInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['orders/{id}/comments'],
+      summary: 'orders/{id}/comments',
+      description: 'Lists comments for a specified order.',
+      operationId: 'salesOrderManagementV1GetCommentsListGet',
+    },
+  })
+  .post('/V1/orders/:parent_id/comments', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesOrderManagementV1AddCommentPostParams,
+    body: V1Model.salesOrderManagementV1AddCommentPostBody,
+    response: {
+      200: V1Model.salesOrderManagementV1AddCommentPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['orders/{id}/comments'],
+      summary: 'orders/{id}/comments',
+      description: 'Adds a comment to a specified order.',
+      operationId: 'salesOrderManagementV1AddCommentPost',
+    },
+  })
+  .post('/V1/orders/:parent_id/emails', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesOrderManagementV1NotifyPostParams,
+    response: {
+      200: V1Model.salesOrderManagementV1NotifyPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['orders/{id}/emails'],
+      summary: 'orders/{id}/emails',
+      description: 'Emails a user a specified order.',
+      operationId: 'salesOrderManagementV1NotifyPost',
+    },
+  })
+  .post('/V1/orders/:parent_id/hold', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesOrderManagementV1HoldPostParams,
+    response: {
+      200: V1Model.salesOrderManagementV1HoldPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['orders/{id}/hold'],
+      summary: 'orders/{id}/hold',
+      description: 'Holds a specified order.',
+      operationId: 'salesOrderManagementV1HoldPost',
+    },
+  })
+  .get('/V1/orders/:parent_id/statuses', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesOrderManagementV1GetStatusGetParams,
+    response: {
+      200: V1Model.salesOrderManagementV1GetStatusGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['orders/{id}/statuses'],
+      summary: 'orders/{id}/statuses',
+      description: 'Gets the status for a specified order.',
+      operationId: 'salesOrderManagementV1GetStatusGet',
+    },
+  })
+  .post('/V1/orders/:parent_id/unhold', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesOrderManagementV1UnHoldPostParams,
+    response: {
+      200: V1Model.salesOrderManagementV1UnHoldPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['orders/{id}/unhold'],
+      summary: 'orders/{id}/unhold',
+      description: 'Releases a specified order from hold status.',
+      operationId: 'salesOrderManagementV1UnHoldPost',
+    },
+  })
+  .put('/V1/orders/:parent_id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesOrderAddressRepositoryV1SavePutParams,
+    body: V1Model.salesOrderAddressRepositoryV1SavePutBody,
+    response: {
+      200: 'SalesDataOrderAddressInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['orders/{parent_id}'],
+      summary: 'orders/{parent_id}',
+      description: 'Performs persist operations for a specified order address.',
+      operationId: 'salesOrderAddressRepositoryV1SavePut',
+    },
+  })
+  .get('/V1/products', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.catalogProductRepositoryV1GetListGetQuery,
+    response: {
+      200: 'CatalogDataProductSearchResultsInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products'],
+      summary: 'products',
+      description: 'Get product list',
+      operationId: 'catalogProductRepositoryV1GetListGet',
+    },
+  })
+  .post('/V1/products', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogProductRepositoryV1SavePostBody,
+    response: {
+      200: 'CatalogDataProductInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products'],
+      summary: 'products',
+      description: 'Create product',
+      operationId: 'catalogProductRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/products-render-info', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.catalogProductRenderListV1GetListGetQuery,
+    response: { 200: 'CatalogDataProductRenderSearchResultsInterface', default: 'ErrorResponse' },
+    detail: {
+      tags: ['products-render-info'],
+      summary: 'products-render-info',
+      description:
+        'Collect and retrieve the list of product render info This info contains raw prices and formated prices, product name, stock status, store_id, etc',
+      operationId: 'catalogProductRenderListV1GetListGet',
+    },
+  })
+  .post('/V1/products/attribute-sets', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogAttributeSetManagementV1CreatePostBody,
+    response: {
+      200: 'EavDataAttributeSetInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attribute-sets'],
+      summary: 'products/attribute-sets',
+      description: 'Create attribute set from data',
+      operationId: 'catalogAttributeSetManagementV1CreatePost',
+    },
+  })
+  .post('/V1/products/attribute-sets/attributes', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogProductAttributeManagementV1AssignPostBody,
+    response: {
+      200: V1Model.catalogProductAttributeManagementV1AssignPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attribute-sets/attributes'],
+      summary: 'products/attribute-sets/attributes',
+      description: 'Assign attribute to attribute set',
+      operationId: 'catalogProductAttributeManagementV1AssignPost',
+    },
+  })
+  .post('/V1/products/attribute-sets/groups', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogProductAttributeGroupRepositoryV1SavePostBody,
+    response: {
+      200: 'EavDataAttributeGroupInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attribute-sets/groups'],
+      summary: 'products/attribute-sets/groups',
+      description: 'Save attribute group',
+      operationId: 'catalogProductAttributeGroupRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/products/attribute-sets/groups/list', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.catalogProductAttributeGroupRepositoryV1GetListGetQuery,
+    response: {
+      200: 'EavDataAttributeGroupSearchResultsInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attribute-sets/groups/list'],
+      summary: 'products/attribute-sets/groups/list',
+      description: 'Retrieve list of attribute groups',
+      operationId: 'catalogProductAttributeGroupRepositoryV1GetListGet',
+    },
+  })
+  .delete('/V1/products/attribute-sets/groups/:groupId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductAttributeGroupRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.catalogProductAttributeGroupRepositoryV1DeleteByIdDeleteResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attribute-sets/groups/{groupId}'],
+      summary: 'products/attribute-sets/groups/{groupId}',
+      description: 'Remove attribute group by id',
+      operationId: 'catalogProductAttributeGroupRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .get('/V1/products/attribute-sets/sets/list', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.catalogAttributeSetRepositoryV1GetListGetQuery,
+    response: {
+      200: 'EavDataAttributeSetSearchResultsInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attribute-sets/sets/list'],
+      summary: 'products/attribute-sets/sets/list',
+      description: 'Retrieve list of Attribute Sets',
+      operationId: 'catalogAttributeSetRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/products/attribute-sets/:attributeSetId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogAttributeSetRepositoryV1GetGetParams,
+    response: {
+      200: 'EavDataAttributeSetInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attribute-sets/{attributeSetId}'],
+      summary: 'products/attribute-sets/{attributeSetId}',
+      description: 'Retrieve attribute set information based on given ID',
+      operationId: 'catalogAttributeSetRepositoryV1GetGet',
+    },
+  })
+  .put('/V1/products/attribute-sets/:attributeSetId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogAttributeSetRepositoryV1SavePutParams,
+    body: V1Model.catalogAttributeSetRepositoryV1SavePutBody,
+    response: {
+      200: 'EavDataAttributeSetInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attribute-sets/{attributeSetId}'],
+      summary: 'products/attribute-sets/{attributeSetId}',
+      description: 'Save attribute set data',
+      operationId: 'catalogAttributeSetRepositoryV1SavePut',
+    },
+  })
+  .delete('/V1/products/attribute-sets/:attributeSetId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogAttributeSetRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.catalogAttributeSetRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attribute-sets/{attributeSetId}'],
+      summary: 'products/attribute-sets/{attributeSetId}',
+      description: 'Remove attribute set by given ID',
+      operationId: 'catalogAttributeSetRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .get('/V1/products/attribute-sets/:attributeSetId/attributes', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductAttributeManagementV1GetAttributesGetParams,
+    response: {
+      200: V1Model.catalogProductAttributeManagementV1GetAttributesGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attribute-sets/{attributeSetId}/attributes'],
+      summary: 'products/attribute-sets/{attributeSetId}/attributes',
+      description: 'Retrieve related attributes based on given attribute set ID',
+      operationId: 'catalogProductAttributeManagementV1GetAttributesGet',
+    },
+  })
+  .delete(
+    '/V1/products/attribute-sets/:attributeSetId/attributes/:attributeCode',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: V1Model.catalogProductAttributeManagementV1UnassignDeleteParams,
+      response: {
+        200: V1Model.catalogProductAttributeManagementV1UnassignDeleteResponse200,
+        400: 'ErrorResponse',
+        401: 'ErrorResponse',
+        default: 'ErrorResponse',
+      },
+      detail: {
+        tags: ['products/attribute-sets/{attributeSetId}/attributes/{attributeCode}'],
+        summary: 'products/attribute-sets/{attributeSetId}/attributes/{attributeCode}',
+        description: 'Remove attribute from attribute set',
+        operationId: 'catalogProductAttributeManagementV1UnassignDelete',
+      },
+    },
+  )
+  .put('/V1/products/attribute-sets/:attributeSetId/groups', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductAttributeGroupRepositoryV1SavePutParams,
+    body: V1Model.catalogProductAttributeGroupRepositoryV1SavePutBody,
+    response: {
+      200: 'EavDataAttributeGroupInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attribute-sets/{attributeSetId}/groups'],
+      summary: 'products/attribute-sets/{attributeSetId}/groups',
+      description: 'Save attribute group',
+      operationId: 'catalogProductAttributeGroupRepositoryV1SavePut',
+    },
+  })
+  .get('/V1/products/attributes', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.catalogProductAttributeRepositoryV1GetListGetQuery,
+    response: {
+      200: 'CatalogDataProductAttributeSearchResultsInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attributes'],
+      summary: 'products/attributes',
+      description: 'Retrieve all attributes for entity type',
+      operationId: 'catalogProductAttributeRepositoryV1GetListGet',
+    },
+  })
+  .post('/V1/products/attributes', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogProductAttributeRepositoryV1SavePostBody,
+    response: {
+      200: 'CatalogDataProductAttributeInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attributes'],
+      summary: 'products/attributes',
+      description: 'Save attribute data',
+      operationId: 'catalogProductAttributeRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/products/attributes/types', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.catalogProductAttributeTypesListV1GetItemsGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attributes/types'],
+      summary: 'products/attributes/types',
+      description: 'Retrieve list of product attribute types',
+      operationId: 'catalogProductAttributeTypesListV1GetItemsGet',
+    },
+  })
+  .get('/V1/products/attributes/:attributeCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductAttributeRepositoryV1GetGetParams,
+    response: {
+      200: 'CatalogDataProductAttributeInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attributes/{attributeCode}'],
+      summary: 'products/attributes/{attributeCode}',
+      description: 'Retrieve specific attribute',
+      operationId: 'catalogProductAttributeRepositoryV1GetGet',
+    },
+  })
+  .put('/V1/products/attributes/:attributeCode', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductAttributeRepositoryV1SavePutParams,
+    body: V1Model.catalogProductAttributeRepositoryV1SavePutBody,
+    response: {
+      200: 'CatalogDataProductAttributeInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attributes/{attributeCode}'],
+      summary: 'products/attributes/{attributeCode}',
+      description: 'Save attribute data',
+      operationId: 'catalogProductAttributeRepositoryV1SavePut',
+    },
+  })
+  .delete('/V1/products/attributes/:attributeCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductAttributeRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.catalogProductAttributeRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attributes/{attributeCode}'],
+      summary: 'products/attributes/{attributeCode}',
+      description: 'Delete Attribute by id',
+      operationId: 'catalogProductAttributeRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .get('/V1/products/attributes/:attributeCode/options', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductAttributeOptionManagementV1GetItemsGetParams,
+    response: {
+      200: V1Model.catalogProductAttributeOptionManagementV1GetItemsGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attributes/{attributeCode}/options'],
+      summary: 'products/attributes/{attributeCode}/options',
+      description: 'Retrieve list of attribute options',
+      operationId: 'catalogProductAttributeOptionManagementV1GetItemsGet',
+    },
+  })
+  .post('/V1/products/attributes/:attributeCode/options', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductAttributeOptionManagementV1AddPostParams,
+    body: V1Model.catalogProductAttributeOptionManagementV1AddPostBody,
+    response: {
+      200: V1Model.catalogProductAttributeOptionManagementV1AddPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attributes/{attributeCode}/options'],
+      summary: 'products/attributes/{attributeCode}/options',
+      description: 'Add option to attribute',
+      operationId: 'catalogProductAttributeOptionManagementV1AddPost',
+    },
+  })
+  .delete('/V1/products/attributes/:attributeCode/options/:optionId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductAttributeOptionManagementV1DeleteDeleteParams,
+    response: {
+      200: V1Model.catalogProductAttributeOptionManagementV1DeleteDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/attributes/{attributeCode}/options/{optionId}'],
+      summary: 'products/attributes/{attributeCode}/options/{optionId}',
+      description: 'Delete option from attribute',
+      operationId: 'catalogProductAttributeOptionManagementV1DeleteDelete',
+    },
+  })
+  .post('/V1/products/base-prices', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogBasePriceStorageV1UpdatePostBody,
+    response: {
+      200: V1Model.catalogBasePriceStorageV1UpdatePostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/base-prices'],
+      summary: 'products/base-prices',
+      description:
+        'Add or update product prices. Input item should correspond \\Magento\\Catalog\\Api\\Data\\CostInterface. If any items will have invalid price, store id or sku, they will be marked as failed and excluded from update list and \\Magento\\Catalog\\Api\\Data\\PriceUpdateResultInterface[] with problem description will be returned. If there were no failed items during update empty array will be returned. If error occurred during the update exception will be thrown.',
+      operationId: 'catalogBasePriceStorageV1UpdatePost',
+    },
+  })
+  .post('/V1/products/base-prices-information', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogBasePriceStorageV1GetPostBody,
+    response: {
+      200: V1Model.catalogBasePriceStorageV1GetPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/base-prices-information'],
+      summary: 'products/base-prices-information',
+      description:
+        'Return product prices. In case of at least one of skus is not found exception will be thrown.',
+      operationId: 'catalogBasePriceStorageV1GetPost',
+    },
+  })
+  .post('/V1/products/cost', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogCostStorageV1UpdatePostBody,
+    response: {
+      200: V1Model.catalogCostStorageV1UpdatePostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/cost'],
+      summary: 'products/cost',
+      description:
+        'Add or update product cost. Input item should correspond to \\Magento\\Catalog\\Api\\Data\\CostInterface. If any items will have invalid cost, store id or sku, they will be marked as failed and excluded from update list and \\Magento\\Catalog\\Api\\Data\\PriceUpdateResultInterface[] with problem description will be returned. If there were no failed items during update empty array will be returned. If error occurred during the update exception will be thrown.',
+      operationId: 'catalogCostStorageV1UpdatePost',
+    },
+  })
+  .post('/V1/products/cost-delete', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogCostStorageV1DeletePostBody,
+    response: {
+      200: V1Model.catalogCostStorageV1DeletePostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/cost-delete'],
+      summary: 'products/cost-delete',
+      description:
+        'Delete product cost. In case of at least one of skus is not found exception will be thrown. If error occurred during the delete exception will be thrown.',
+      operationId: 'catalogCostStorageV1DeletePost',
+    },
+  })
+  .post('/V1/products/cost-information', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogCostStorageV1GetPostBody,
+    response: {
+      200: V1Model.catalogCostStorageV1GetPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/cost-information'],
+      summary: 'products/cost-information',
+      description:
+        'Return product prices. In case of at least one of skus is not found exception will be thrown.',
+      operationId: 'catalogCostStorageV1GetPost',
+    },
+  })
+  .delete('/V1/products/downloadable-links/samples/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.downloadableSampleRepositoryV1DeleteDeleteParams,
+    response: {
+      200: V1Model.downloadableSampleRepositoryV1DeleteDeleteResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/downloadable-links/samples/{id}'],
+      summary: 'products/downloadable-links/samples/{id}',
+      description: 'Delete downloadable sample',
+      operationId: 'downloadableSampleRepositoryV1DeleteDelete',
+    },
+  })
+  .delete('/V1/products/downloadable-links/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.downloadableLinkRepositoryV1DeleteDeleteParams,
+    response: {
+      200: V1Model.downloadableLinkRepositoryV1DeleteDeleteResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/downloadable-links/{id}'],
+      summary: 'products/downloadable-links/{id}',
+      description: 'Delete downloadable link',
+      operationId: 'downloadableLinkRepositoryV1DeleteDelete',
+    },
+  })
+  .get('/V1/products/links/types', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.catalogProductLinkTypeListV1GetItemsGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/links/types'],
+      summary: 'products/links/types',
+      description: 'Retrieve information about available product link types',
+      operationId: 'catalogProductLinkTypeListV1GetItemsGet',
+    },
+  })
+  .get('/V1/products/links/:type/attributes', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductLinkTypeListV1GetItemAttributesGetParams,
+    response: {
+      200: V1Model.catalogProductLinkTypeListV1GetItemAttributesGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/links/{type}/attributes'],
+      summary: 'products/links/{type}/attributes',
+      description: 'Provide a list of the product link type attributes',
+      operationId: 'catalogProductLinkTypeListV1GetItemAttributesGet',
+    },
+  })
+  .get('/V1/products/media/types/:attributeSetName', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductMediaAttributeManagementV1GetListGetParams,
+    response: {
+      200: V1Model.catalogProductMediaAttributeManagementV1GetListGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/media/types/{attributeSetName}'],
+      summary: 'products/media/types/{attributeSetName}',
+      description:
+        'Retrieve the list of media attributes (fronted input type is media_image) assigned to the given attribute set.',
+      operationId: 'catalogProductMediaAttributeManagementV1GetListGet',
+    },
+  })
+  .post('/V1/products/options', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogProductCustomOptionRepositoryV1SavePostBody,
+    response: {
+      200: 'CatalogDataProductCustomOptionInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/options'],
+      summary: 'products/options',
+      description: 'Save Custom Option',
+      operationId: 'catalogProductCustomOptionRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/products/options/types', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.catalogProductCustomOptionTypeListV1GetItemsGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/options/types'],
+      summary: 'products/options/types',
+      description: 'Get custom option types',
+      operationId: 'catalogProductCustomOptionTypeListV1GetItemsGet',
+    },
+  })
+  .put('/V1/products/options/:optionId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductCustomOptionRepositoryV1SavePutParams,
+    body: V1Model.catalogProductCustomOptionRepositoryV1SavePutBody,
+    response: {
+      200: 'CatalogDataProductCustomOptionInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/options/{optionId}'],
+      summary: 'products/options/{optionId}',
+      description: 'Save Custom Option',
+      operationId: 'catalogProductCustomOptionRepositoryV1SavePut',
+    },
+  })
+  .post('/V1/products/special-price', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogSpecialPriceStorageV1UpdatePostBody,
+    response: {
+      200: V1Model.catalogSpecialPriceStorageV1UpdatePostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/special-price'],
+      summary: 'products/special-price',
+      description:
+        "Add or update product's special price. If any items will have invalid price, store id, sku or dates, they will be marked as failed and excluded from update list and \\Magento\\Catalog\\Api\\Data\\PriceUpdateResultInterface[] with problem description will be returned. If there were no failed items during update empty array will be returned. If error occurred during the update exception will be thrown.",
+      operationId: 'catalogSpecialPriceStorageV1UpdatePost',
+    },
+  })
+  .post('/V1/products/special-price-delete', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogSpecialPriceStorageV1DeletePostBody,
+    response: {
+      200: V1Model.catalogSpecialPriceStorageV1DeletePostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/special-price-delete'],
+      summary: 'products/special-price-delete',
+      description:
+        "Delete product's special price. If any items will have invalid price, store id, sku or dates, they will be marked as failed and excluded from delete list and \\Magento\\Catalog\\Api\\Data\\PriceUpdateResultInterface[] with problem description will be returned. If there were no failed items during update empty array will be returned. If error occurred during the delete exception will be thrown.",
+      operationId: 'catalogSpecialPriceStorageV1DeletePost',
+    },
+  })
+  .post('/V1/products/special-price-information', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogSpecialPriceStorageV1GetPostBody,
+    response: {
+      200: V1Model.catalogSpecialPriceStorageV1GetPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/special-price-information'],
+      summary: 'products/special-price-information',
+      description:
+        "Return product's special price. In case of at least one of skus is not found exception will be thrown.",
+      operationId: 'catalogSpecialPriceStorageV1GetPost',
+    },
+  })
+  .put('/V1/products/tier-prices', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogTierPriceStorageV1ReplacePutBody,
+    response: {
+      200: V1Model.catalogTierPriceStorageV1ReplacePutResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/tier-prices'],
+      summary: 'products/tier-prices',
+      description:
+        'Remove existing tier prices and replace them with the new ones. If any items will have invalid price, price type, website id, sku, customer group or quantity, they will be marked as failed and excluded from replace list and \\Magento\\Catalog\\Api\\Data\\PriceUpdateResultInterface[] with problem description will be returned. If there were no failed items during update empty array will be returned. If error occurred during the update exception will be thrown.',
+      operationId: 'catalogTierPriceStorageV1ReplacePut',
+    },
+  })
+  .post('/V1/products/tier-prices', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogTierPriceStorageV1UpdatePostBody,
+    response: {
+      200: V1Model.catalogTierPriceStorageV1UpdatePostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/tier-prices'],
+      summary: 'products/tier-prices',
+      description:
+        'Add or update product prices. If any items will have invalid price, price type, website id, sku, customer group or quantity, they will be marked as failed and excluded from update list and \\Magento\\Catalog\\Api\\Data\\PriceUpdateResultInterface[] with problem description will be returned. If there were no failed items during update empty array will be returned. If error occurred during the update exception will be thrown.',
+      operationId: 'catalogTierPriceStorageV1UpdatePost',
+    },
+  })
+  .post('/V1/products/tier-prices-delete', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogTierPriceStorageV1DeletePostBody,
+    response: {
+      200: V1Model.catalogTierPriceStorageV1DeletePostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/tier-prices-delete'],
+      summary: 'products/tier-prices-delete',
+      description:
+        'Delete product tier prices. If any items will have invalid price, price type, website id, sku, customer group or quantity, they will be marked as failed and excluded from delete list and \\Magento\\Catalog\\Api\\Data\\PriceUpdateResultInterface[] with problem description will be returned. If there were no failed items during update empty array will be returned. If error occurred during the update exception will be thrown.',
+      operationId: 'catalogTierPriceStorageV1DeletePost',
+    },
+  })
+  .post('/V1/products/tier-prices-information', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.catalogTierPriceStorageV1GetPostBody,
+    response: {
+      200: V1Model.catalogTierPriceStorageV1GetPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/tier-prices-information'],
+      summary: 'products/tier-prices-information',
+      description:
+        'Return product prices. In case of at least one of skus is not found exception will be thrown.',
+      operationId: 'catalogTierPriceStorageV1GetPost',
+    },
+  })
+  .get('/V1/products/types', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.catalogProductTypeListV1GetProductTypesGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/types'],
+      summary: 'products/types',
+      description: 'Retrieve available product types',
+      operationId: 'catalogProductTypeListV1GetProductTypesGet',
+    },
+  })
+  .put('/V1/products/:productSku/stockItems/:itemId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogInventoryStockRegistryV1UpdateStockItemBySkuPutParams,
+    body: V1Model.catalogInventoryStockRegistryV1UpdateStockItemBySkuPutBody,
+    response: {
+      200: V1Model.catalogInventoryStockRegistryV1UpdateStockItemBySkuPutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{productSku}/stockItems/{itemId}'],
+      summary: 'products/{productSku}/stockItems/{itemId}',
+      operationId: 'catalogInventoryStockRegistryV1UpdateStockItemBySkuPut',
+    },
+  })
+  .get('/V1/products/:productSku', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductRepositoryV1GetGetParams,
+    query: V1Model.catalogProductRepositoryV1GetGetQuery,
+    response: {
+      200: 'CatalogDataProductInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}'],
+      summary: 'products/{sku}',
+      description: 'Get info about product by product SKU',
+      operationId: 'catalogProductRepositoryV1GetGet',
+    },
+  })
+  .put('/V1/products/:productSku', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductRepositoryV1SavePutParams,
+    body: V1Model.catalogProductRepositoryV1SavePutBody,
+    response: {
+      200: 'CatalogDataProductInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}'],
+      summary: 'products/{sku}',
+      description: 'Create product',
+      operationId: 'catalogProductRepositoryV1SavePut',
+    },
+  })
+  .delete('/V1/products/:productSku', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.catalogProductRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}'],
+      summary: 'products/{sku}',
+      operationId: 'catalogProductRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .get('/V1/products/:productSku/downloadable-links', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.downloadableLinkRepositoryV1GetListGetParams,
+    response: {
+      200: V1Model.downloadableLinkRepositoryV1GetListGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/downloadable-links'],
+      summary: 'products/{sku}/downloadable-links',
+      description: 'List of links with associated samples',
+      operationId: 'downloadableLinkRepositoryV1GetListGet',
+    },
+  })
+  .post('/V1/products/:productSku/downloadable-links', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.downloadableLinkRepositoryV1SavePostParams,
+    body: V1Model.downloadableLinkRepositoryV1SavePostBody,
+    response: {
+      200: V1Model.downloadableLinkRepositoryV1SavePostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/downloadable-links'],
+      summary: 'products/{sku}/downloadable-links',
+      description:
+        'Update downloadable link of the given product (link type and its resources cannot be changed)',
+      operationId: 'downloadableLinkRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/products/:productSku/downloadable-links/samples', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.downloadableSampleRepositoryV1GetListGetParams,
+    response: {
+      200: V1Model.downloadableSampleRepositoryV1GetListGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/downloadable-links/samples'],
+      summary: 'products/{sku}/downloadable-links/samples',
+      description: 'List of samples for downloadable product',
+      operationId: 'downloadableSampleRepositoryV1GetListGet',
+    },
+  })
+  .post('/V1/products/:productSku/downloadable-links/samples', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.downloadableSampleRepositoryV1SavePostParams,
+    body: V1Model.downloadableSampleRepositoryV1SavePostBody,
+    response: {
+      200: V1Model.downloadableSampleRepositoryV1SavePostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/downloadable-links/samples'],
+      summary: 'products/{sku}/downloadable-links/samples',
+      description: 'Update downloadable sample of the given product',
+      operationId: 'downloadableSampleRepositoryV1SavePost',
+    },
+  })
+  .put('/V1/products/:productSku/downloadable-links/samples/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.downloadableSampleRepositoryV1SavePutParams,
+    body: V1Model.downloadableSampleRepositoryV1SavePutBody,
+    response: {
+      200: V1Model.downloadableSampleRepositoryV1SavePutResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/downloadable-links/samples/{id}'],
+      summary: 'products/{sku}/downloadable-links/samples/{id}',
+      description: 'Update downloadable sample of the given product',
+      operationId: 'downloadableSampleRepositoryV1SavePut',
+    },
+  })
+  .put('/V1/products/:productSku/downloadable-links/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.downloadableLinkRepositoryV1SavePutParams,
+    body: V1Model.downloadableLinkRepositoryV1SavePutBody,
+    response: {
+      200: V1Model.downloadableLinkRepositoryV1SavePutResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/downloadable-links/{id}'],
+      summary: 'products/{sku}/downloadable-links/{id}',
+      description:
+        'Update downloadable link of the given product (link type and its resources cannot be changed)',
+      operationId: 'downloadableLinkRepositoryV1SavePut',
+    },
+  })
+  .get('/V1/products/:productSku/group-prices/:customerGroupId/tiers', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductTierPriceManagementV1GetListGetParams,
+    response: {
+      200: V1Model.catalogProductTierPriceManagementV1GetListGetResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/group-prices/{customerGroupId}/tiers'],
+      summary: 'products/{sku}/group-prices/{customerGroupId}/tiers',
+      description: 'Get tier price of product',
+      operationId: 'catalogProductTierPriceManagementV1GetListGet',
+    },
+  })
+  .delete('/V1/products/:productSku/group-prices/:customerGroupId/tiers/:qty', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductTierPriceManagementV1RemoveDeleteParams,
+    response: {
+      200: V1Model.catalogProductTierPriceManagementV1RemoveDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/group-prices/{customerGroupId}/tiers/{qty}'],
+      summary: 'products/{sku}/group-prices/{customerGroupId}/tiers/{qty}',
+      description: 'Remove tier price from product',
+      operationId: 'catalogProductTierPriceManagementV1RemoveDelete',
+    },
+  })
+  .post(
+    '/V1/products/:productSku/group-prices/:customerGroupId/tiers/:qty/price/:price',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: V1Model.catalogProductTierPriceManagementV1AddPostParams,
+      response: {
+        200: V1Model.catalogProductTierPriceManagementV1AddPostResponse200,
+        400: 'ErrorResponse',
+        401: 'ErrorResponse',
+        default: 'ErrorResponse',
+      },
+      detail: {
+        tags: ['products/{sku}/group-prices/{customerGroupId}/tiers/{qty}/price/{price}'],
+        summary: 'products/{sku}/group-prices/{customerGroupId}/tiers/{qty}/price/{price}',
+        description: 'Create tier price for product',
+        operationId: 'catalogProductTierPriceManagementV1AddPost',
+      },
+    },
+  )
+  .put('/V1/products/:productSku/links', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductLinkRepositoryV1SavePutParams,
+    body: V1Model.catalogProductLinkRepositoryV1SavePutBody,
+    response: {
+      200: V1Model.catalogProductLinkRepositoryV1SavePutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/links'],
+      summary: 'products/{sku}/links',
+      description: 'Save product link',
+      operationId: 'catalogProductLinkRepositoryV1SavePut',
+    },
+  })
+  .post('/V1/products/:productSku/links', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductLinkManagementV1SetProductLinksPostParams,
+    body: V1Model.catalogProductLinkManagementV1SetProductLinksPostBody,
+    response: {
+      200: V1Model.catalogProductLinkManagementV1SetProductLinksPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/links'],
+      summary: 'products/{sku}/links',
+      description: 'Assign a product link to another product',
+      operationId: 'catalogProductLinkManagementV1SetProductLinksPost',
+    },
+  })
+  .get('/V1/products/:productSku/links/:type', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductLinkManagementV1GetLinkedItemsByTypeGetParams,
+    response: {
+      200: V1Model.catalogProductLinkManagementV1GetLinkedItemsByTypeGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/links/{type}'],
+      summary: 'products/{sku}/links/{type}',
+      description: 'Provide the list of links for a specific product',
+      operationId: 'catalogProductLinkManagementV1GetLinkedItemsByTypeGet',
+    },
+  })
+  .delete('/V1/products/:productSku/links/:type/:linkedProductSku', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductLinkRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.catalogProductLinkRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/links/{type}/{linkedProductSku}'],
+      summary: 'products/{sku}/links/{type}/{linkedProductSku}',
+      operationId: 'catalogProductLinkRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .get('/V1/products/:productSku/media', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductAttributeMediaGalleryManagementV1GetListGetParams,
+    response: {
+      200: V1Model.catalogProductAttributeMediaGalleryManagementV1GetListGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/media'],
+      summary: 'products/{sku}/media',
+      description: 'Retrieve the list of gallery entries associated with given product',
+      operationId: 'catalogProductAttributeMediaGalleryManagementV1GetListGet',
+    },
+  })
+  .post('/V1/products/:productSku/media', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductAttributeMediaGalleryManagementV1CreatePostParams,
+    body: V1Model.catalogProductAttributeMediaGalleryManagementV1CreatePostBody,
+    response: {
+      200: V1Model.catalogProductAttributeMediaGalleryManagementV1CreatePostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/media'],
+      summary: 'products/{sku}/media',
+      description: 'Create new gallery entry',
+      operationId: 'catalogProductAttributeMediaGalleryManagementV1CreatePost',
+    },
+  })
+  .get('/V1/products/:productSku/media/:entryId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductAttributeMediaGalleryManagementV1GetGetParams,
+    response: {
+      200: 'CatalogDataProductAttributeMediaGalleryEntryInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/media/{entryId}'],
+      summary: 'products/{sku}/media/{entryId}',
+      description: 'Return information about gallery entry',
+      operationId: 'catalogProductAttributeMediaGalleryManagementV1GetGet',
+    },
+  })
+  .put('/V1/products/:productSku/media/:entryId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductAttributeMediaGalleryManagementV1UpdatePutParams,
+    body: V1Model.catalogProductAttributeMediaGalleryManagementV1UpdatePutBody,
+    response: {
+      200: V1Model.catalogProductAttributeMediaGalleryManagementV1UpdatePutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/media/{entryId}'],
+      summary: 'products/{sku}/media/{entryId}',
+      description: 'Update gallery entry',
+      operationId: 'catalogProductAttributeMediaGalleryManagementV1UpdatePut',
+    },
+  })
+  .delete('/V1/products/:productSku/media/:entryId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductAttributeMediaGalleryManagementV1RemoveDeleteParams,
+    response: {
+      200: V1Model.catalogProductAttributeMediaGalleryManagementV1RemoveDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/media/{entryId}'],
+      summary: 'products/{sku}/media/{entryId}',
+      description: 'Remove gallery entry',
+      operationId: 'catalogProductAttributeMediaGalleryManagementV1RemoveDelete',
+    },
+  })
+  .get('/V1/products/:productSku/options', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductCustomOptionRepositoryV1GetListGetParams,
+    response: {
+      200: V1Model.catalogProductCustomOptionRepositoryV1GetListGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/options'],
+      summary: 'products/{sku}/options',
+      description: 'Get the list of custom options for a specific product',
+      operationId: 'catalogProductCustomOptionRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/products/:productSku/options/:optionId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductCustomOptionRepositoryV1GetGetParams,
+    response: {
+      200: 'CatalogDataProductCustomOptionInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/options/{optionId}'],
+      summary: 'products/{sku}/options/{optionId}',
+      description: 'Get custom option for a specific product',
+      operationId: 'catalogProductCustomOptionRepositoryV1GetGet',
+    },
+  })
+  .delete('/V1/products/:productSku/options/:optionId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductCustomOptionRepositoryV1DeleteByIdentifierDeleteParams,
+    response: {
+      200: V1Model.catalogProductCustomOptionRepositoryV1DeleteByIdentifierDeleteResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/options/{optionId}'],
+      summary: 'products/{sku}/options/{optionId}',
+      operationId: 'catalogProductCustomOptionRepositoryV1DeleteByIdentifierDelete',
+    },
+  })
+  .put('/V1/products/:productSku/websites', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductWebsiteLinkRepositoryV1SavePutParams,
+    body: V1Model.catalogProductWebsiteLinkRepositoryV1SavePutBody,
+    response: {
+      200: V1Model.catalogProductWebsiteLinkRepositoryV1SavePutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/websites'],
+      summary: 'products/{sku}/websites',
+      description: 'Assign a product to the website',
+      operationId: 'catalogProductWebsiteLinkRepositoryV1SavePut',
+    },
+  })
+  .post('/V1/products/:productSku/websites', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductWebsiteLinkRepositoryV1SavePostParams,
+    body: V1Model.catalogProductWebsiteLinkRepositoryV1SavePostBody,
+    response: {
+      200: V1Model.catalogProductWebsiteLinkRepositoryV1SavePostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/websites'],
+      summary: 'products/{sku}/websites',
+      description: 'Assign a product to the website',
+      operationId: 'catalogProductWebsiteLinkRepositoryV1SavePost',
+    },
+  })
+  .delete('/V1/products/:productSku/websites/:websiteId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogProductWebsiteLinkRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.catalogProductWebsiteLinkRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['products/{sku}/websites/{websiteId}'],
+      summary: 'products/{sku}/websites/{websiteId}',
+      description: 'Remove the website assignment from the product by product sku',
+      operationId: 'catalogProductWebsiteLinkRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .post('/V1/requisition_lists', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.requisitionListRequisitionListRepositoryV1SavePostBody,
+    response: {
+      200: 'RequisitionListDataRequisitionListInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['requisition_lists'],
+      summary: 'requisition_lists',
+      description: 'Save Requisition List',
+      operationId: 'requisitionListRequisitionListRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/returns', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.rmaRmaManagementV1SearchGetQuery,
+    response: {
+      200: 'RmaDataRmaSearchResultInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['returns'],
+      summary: 'returns',
+      description: 'Return list of rma data objects based on search criteria',
+      operationId: 'rmaRmaManagementV1SearchGet',
+    },
+  })
+  .post('/V1/returns', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.rmaRmaManagementV1SaveRmaPostBody,
+    response: { 200: 'RmaDataRmaInterface', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['returns'],
+      summary: 'returns',
+      description: 'Save RMA',
+      operationId: 'rmaRmaManagementV1SaveRmaPost',
+    },
+  })
+  .get('/V1/returns/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.rmaRmaRepositoryV1GetGetParams,
+    response: { 200: 'RmaDataRmaInterface', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['returns/{id}'],
+      summary: 'returns/{id}',
+      description: 'Return data object for specified RMA id',
+      operationId: 'rmaRmaRepositoryV1GetGet',
+    },
+  })
+  .put('/V1/returns/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.rmaRmaManagementV1SaveRmaPutParams,
+    body: V1Model.rmaRmaManagementV1SaveRmaPutBody,
+    response: { 200: 'RmaDataRmaInterface', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['returns/{id}'],
+      summary: 'returns/{id}',
+      description: 'Save RMA',
+      operationId: 'rmaRmaManagementV1SaveRmaPut',
+    },
+  })
+  .delete('/V1/returns/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.rmaRmaRepositoryV1DeleteDeleteParams,
+    body: V1Model.rmaRmaRepositoryV1DeleteDeleteBody,
+    response: {
+      200: V1Model.rmaRmaRepositoryV1DeleteDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['returns/{id}'],
+      summary: 'returns/{id}',
+      description: 'Delete RMA',
+      operationId: 'rmaRmaRepositoryV1DeleteDelete',
+    },
+  })
+  .get('/V1/returns/:id/comments', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.rmaCommentManagementV1CommentsListGetParams,
+    response: {
+      200: 'RmaDataCommentSearchResultInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['returns/{id}/comments'],
+      summary: 'returns/{id}/comments',
+      description: 'Comments list',
+      operationId: 'rmaCommentManagementV1CommentsListGet',
+    },
+  })
+  .post('/V1/returns/:id/comments', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.rmaCommentManagementV1AddCommentPostParams,
+    body: V1Model.rmaCommentManagementV1AddCommentPostBody,
+    response: {
+      200: V1Model.rmaCommentManagementV1AddCommentPostResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['returns/{id}/comments'],
+      summary: 'returns/{id}/comments',
+      description: 'Add comment',
+      operationId: 'rmaCommentManagementV1AddCommentPost',
+    },
+  })
+  .get('/V1/returns/:id/labels', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.rmaTrackManagementV1GetShippingLabelPdfGetParams,
+    response: {
+      200: V1Model.rmaTrackManagementV1GetShippingLabelPdfGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['returns/{id}/labels'],
+      summary: 'returns/{id}/labels',
+      description: 'Get shipping label int the PDF format',
+      operationId: 'rmaTrackManagementV1GetShippingLabelPdfGet',
+    },
+  })
+  .get('/V1/returns/:id/tracking-numbers', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.rmaTrackManagementV1GetTracksGetParams,
+    response: {
+      200: 'RmaDataTrackSearchResultInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['returns/{id}/tracking-numbers'],
+      summary: 'returns/{id}/tracking-numbers',
+      description: 'Get track list',
+      operationId: 'rmaTrackManagementV1GetTracksGet',
+    },
+  })
+  .post('/V1/returns/:id/tracking-numbers', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.rmaTrackManagementV1AddTrackPostParams,
+    body: V1Model.rmaTrackManagementV1AddTrackPostBody,
+    response: {
+      200: V1Model.rmaTrackManagementV1AddTrackPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['returns/{id}/tracking-numbers'],
+      summary: 'returns/{id}/tracking-numbers',
+      description: 'Add track',
+      operationId: 'rmaTrackManagementV1AddTrackPost',
+    },
+  })
+  .delete('/V1/returns/:id/tracking-numbers/:trackId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.rmaTrackManagementV1RemoveTrackByIdDeleteParams,
+    response: {
+      200: V1Model.rmaTrackManagementV1RemoveTrackByIdDeleteResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['returns/{id}/tracking-numbers/{trackId}'],
+      summary: 'returns/{id}/tracking-numbers/{trackId}',
+      description: 'Remove track by id',
+      operationId: 'rmaTrackManagementV1RemoveTrackByIdDelete',
+    },
+  })
+  .get('/V1/returnsAttributeMetadata', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.rmaRmaAttributesManagementV1GetAllAttributesMetadataGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['returnsAttributeMetadata'],
+      summary: 'returnsAttributeMetadata',
+      description: 'Get all attribute metadata.',
+      operationId: 'rmaRmaAttributesManagementV1GetAllAttributesMetadataGet',
+    },
+  })
+  .get('/V1/returnsAttributeMetadata/custom', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.rmaRmaAttributesManagementV1GetCustomAttributesMetadataGetQuery,
+    response: {
+      200: V1Model.rmaRmaAttributesManagementV1GetCustomAttributesMetadataGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['returnsAttributeMetadata/custom'],
+      summary: 'returnsAttributeMetadata/custom',
+      description: "Get custom attribute metadata for the given Data object's attribute set",
+      operationId: 'rmaRmaAttributesManagementV1GetCustomAttributesMetadataGet',
+    },
+  })
+  .get('/V1/returnsAttributeMetadata/form/:formCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.rmaRmaAttributesManagementV1GetAttributesGetParams,
+    response: {
+      200: V1Model.rmaRmaAttributesManagementV1GetAttributesGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['returnsAttributeMetadata/form/{formCode}'],
+      summary: 'returnsAttributeMetadata/form/{formCode}',
+      description: 'Retrieve all attributes filtered by form code',
+      operationId: 'rmaRmaAttributesManagementV1GetAttributesGet',
+    },
+  })
+  .get('/V1/returnsAttributeMetadata/:attributeCode', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.rmaRmaAttributesManagementV1GetAttributeMetadataGetParams,
+    response: {
+      200: 'CustomerDataAttributeMetadataInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['returnsAttributeMetadata/{attributeCode}'],
+      summary: 'returnsAttributeMetadata/{attributeCode}',
+      description: 'Retrieve attribute metadata.',
+      operationId: 'rmaRmaAttributesManagementV1GetAttributeMetadataGet',
+    },
+  })
+  .post('/V1/reward/mine/use-reward', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.rewardRewardManagementV1SetPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['reward/mine/use-reward'],
+      summary: 'reward/mine/use-reward',
+      description: 'Set reward points to quote',
+      operationId: 'rewardRewardManagementV1SetPost',
+    },
+  })
+  .post('/V1/salesRules', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.salesRuleRuleRepositoryV1SavePostBody,
+    response: {
+      200: 'SalesRuleDataRuleInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['salesRules'],
+      summary: 'salesRules',
+      description: 'Save sales rule.',
+      operationId: 'salesRuleRuleRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/salesRules/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.salesRuleRuleRepositoryV1GetListGetQuery,
+    response: {
+      200: 'SalesRuleDataRuleSearchResultInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['salesRules/search'],
+      summary: 'salesRules/search',
+      description:
+        'Retrieve sales rules that match te specified criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://devdocs.magento.com/codelinks/attributes.html#RuleRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'salesRuleRuleRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/salesRules/:ruleId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesRuleRuleRepositoryV1GetByIdGetParams,
+    response: {
+      200: 'SalesRuleDataRuleInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['salesRules/{ruleId}'],
+      summary: 'salesRules/{ruleId}',
+      description: 'Get rule by ID.',
+      operationId: 'salesRuleRuleRepositoryV1GetByIdGet',
+    },
+  })
+  .put('/V1/salesRules/:ruleId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesRuleRuleRepositoryV1SavePutParams,
+    body: V1Model.salesRuleRuleRepositoryV1SavePutBody,
+    response: {
+      200: 'SalesRuleDataRuleInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['salesRules/{ruleId}'],
+      summary: 'salesRules/{ruleId}',
+      description: 'Save sales rule.',
+      operationId: 'salesRuleRuleRepositoryV1SavePut',
+    },
+  })
+  .delete('/V1/salesRules/:ruleId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesRuleRuleRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.salesRuleRuleRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['salesRules/{ruleId}'],
+      summary: 'salesRules/{ruleId}',
+      description: 'Delete rule by ID.',
+      operationId: 'salesRuleRuleRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .get('/V1/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.searchV1SearchGetQuery,
+    response: { 200: 'FrameworkSearchSearchResultInterface', default: 'ErrorResponse' },
+    detail: {
+      tags: ['search'],
+      summary: 'search',
+      description: 'Make Full Text Search and return found Documents',
+      operationId: 'searchV1SearchGet',
+    },
+  })
+  .post('/V1/sharedCatalog', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.sharedCatalogSharedCatalogRepositoryV1SavePostBody,
+    response: {
+      200: V1Model.sharedCatalogSharedCatalogRepositoryV1SavePostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['sharedCatalog'],
+      summary: 'sharedCatalog',
+      description: 'Create or update Shared Catalog service.',
+      operationId: 'sharedCatalogSharedCatalogRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/sharedCatalog', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.sharedCatalogSharedCatalogRepositoryV1GetListGetQuery,
+    response: {
+      200: 'SharedCatalogDataSearchResultsInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['sharedCatalog/'],
+      summary: 'sharedCatalog/',
+      description: 'Return the list of shared catalogs and basic properties for each catalog.',
+      operationId: 'sharedCatalogSharedCatalogRepositoryV1GetListGet',
+    },
+  })
+  .put('/V1/sharedCatalog/:sharedCatalogId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.sharedCatalogSharedCatalogRepositoryV1SavePutParams,
+    body: V1Model.sharedCatalogSharedCatalogRepositoryV1SavePutBody,
+    response: {
+      200: V1Model.sharedCatalogSharedCatalogRepositoryV1SavePutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['sharedCatalog/{id}'],
+      summary: 'sharedCatalog/{id}',
+      description: 'Create or update Shared Catalog service.',
+      operationId: 'sharedCatalogSharedCatalogRepositoryV1SavePut',
+    },
+  })
+  .post('/V1/sharedCatalog/:sharedCatalogId/assignCategories', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.sharedCatalogCategoryManagementV1AssignCategoriesPostParams,
+    body: V1Model.sharedCatalogCategoryManagementV1AssignCategoriesPostBody,
+    response: {
+      200: V1Model.sharedCatalogCategoryManagementV1AssignCategoriesPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['sharedCatalog/{id}/assignCategories'],
+      summary: 'sharedCatalog/{id}/assignCategories',
+      description: 'Add categories into the shared catalog.',
+      operationId: 'sharedCatalogCategoryManagementV1AssignCategoriesPost',
+    },
+  })
+  .post('/V1/sharedCatalog/:sharedCatalogId/assignProducts', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.sharedCatalogProductManagementV1AssignProductsPostParams,
+    body: V1Model.sharedCatalogProductManagementV1AssignProductsPostBody,
+    response: {
+      200: V1Model.sharedCatalogProductManagementV1AssignProductsPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['sharedCatalog/{id}/assignProducts'],
+      summary: 'sharedCatalog/{id}/assignProducts',
+      description: 'Add products into the shared catalog.',
+      operationId: 'sharedCatalogProductManagementV1AssignProductsPost',
+    },
+  })
+  .get('/V1/sharedCatalog/:sharedCatalogId/categories', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.sharedCatalogCategoryManagementV1GetCategoriesGetParams,
+    response: {
+      200: V1Model.sharedCatalogCategoryManagementV1GetCategoriesGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['sharedCatalog/{id}/categories'],
+      summary: 'sharedCatalog/{id}/categories',
+      description: 'Return the list of categories in the selected shared catalog.',
+      operationId: 'sharedCatalogCategoryManagementV1GetCategoriesGet',
+    },
+  })
+  .get('/V1/sharedCatalog/:sharedCatalogId/products', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.sharedCatalogProductManagementV1GetProductsGetParams,
+    response: {
+      200: V1Model.sharedCatalogProductManagementV1GetProductsGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['sharedCatalog/{id}/products'],
+      summary: 'sharedCatalog/{id}/products',
+      description: 'Return the list of product SKUs in the selected shared catalog.',
+      operationId: 'sharedCatalogProductManagementV1GetProductsGet',
+    },
+  })
+  .post('/V1/sharedCatalog/:sharedCatalogId/unassignCategories', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.sharedCatalogCategoryManagementV1UnassignCategoriesPostParams,
+    body: V1Model.sharedCatalogCategoryManagementV1UnassignCategoriesPostBody,
+    response: {
+      200: V1Model.sharedCatalogCategoryManagementV1UnassignCategoriesPostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['sharedCatalog/{id}/unassignCategories'],
+      summary: 'sharedCatalog/{id}/unassignCategories',
+      description: 'Remove the specified categories from the shared catalog.',
+      operationId: 'sharedCatalogCategoryManagementV1UnassignCategoriesPost',
+    },
+  })
+  .post('/V1/sharedCatalog/:sharedCatalogId/unassignProducts', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.sharedCatalogProductManagementV1UnassignProductsPostParams,
+    body: V1Model.sharedCatalogProductManagementV1UnassignProductsPostBody,
+    response: {
+      200: V1Model.sharedCatalogProductManagementV1UnassignProductsPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['sharedCatalog/{id}/unassignProducts'],
+      summary: 'sharedCatalog/{id}/unassignProducts',
+      description: 'Remove the specified products from the shared catalog.',
+      operationId: 'sharedCatalogProductManagementV1UnassignProductsPost',
+    },
+  })
+  .get('/V1/sharedCatalog/:sharedCatalogId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.sharedCatalogSharedCatalogRepositoryV1GetGetParams,
+    response: {
+      200: 'SharedCatalogDataSharedCatalogInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['sharedCatalog/{sharedCatalogId}'],
+      summary: 'sharedCatalog/{sharedCatalogId}',
+      description:
+        'Return the following properties for the selected shared catalog: ID, Store Group ID, Name, Type, Description, Customer Group, Tax Class.',
+      operationId: 'sharedCatalogSharedCatalogRepositoryV1GetGet',
+    },
+  })
+  .delete('/V1/sharedCatalog/:sharedCatalogId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.sharedCatalogSharedCatalogRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.sharedCatalogSharedCatalogRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['sharedCatalog/{sharedCatalogId}'],
+      summary: 'sharedCatalog/{sharedCatalogId}',
+      description: 'Delete a shared catalog by ID.',
+      operationId: 'sharedCatalogSharedCatalogRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .post('/V1/sharedCatalog/:sharedCatalogId/assignCompanies', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.sharedCatalogCompanyManagementV1AssignCompaniesPostParams,
+    body: V1Model.sharedCatalogCompanyManagementV1AssignCompaniesPostBody,
+    response: {
+      200: V1Model.sharedCatalogCompanyManagementV1AssignCompaniesPostResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['sharedCatalog/{sharedCatalogId}/assignCompanies'],
+      summary: 'sharedCatalog/{sharedCatalogId}/assignCompanies',
+      description: 'Assign companies to a shared catalog.',
+      operationId: 'sharedCatalogCompanyManagementV1AssignCompaniesPost',
+    },
+  })
+  .get('/V1/sharedCatalog/:sharedCatalogId/companies', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.sharedCatalogCompanyManagementV1GetCompaniesGetParams,
+    response: {
+      200: V1Model.sharedCatalogCompanyManagementV1GetCompaniesGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['sharedCatalog/{sharedCatalogId}/companies'],
+      summary: 'sharedCatalog/{sharedCatalogId}/companies',
+      description:
+        'Return the list of company IDs for the companies assigned to the selected catalog.',
+      operationId: 'sharedCatalogCompanyManagementV1GetCompaniesGet',
+    },
+  })
+  .post('/V1/sharedCatalog/:sharedCatalogId/unassignCompanies', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.sharedCatalogCompanyManagementV1UnassignCompaniesPostParams,
+    body: V1Model.sharedCatalogCompanyManagementV1UnassignCompaniesPostBody,
+    response: {
+      200: V1Model.sharedCatalogCompanyManagementV1UnassignCompaniesPostResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['sharedCatalog/{sharedCatalogId}/unassignCompanies'],
+      summary: 'sharedCatalog/{sharedCatalogId}/unassignCompanies',
+      description: 'Unassign companies from a shared catalog.',
+      operationId: 'sharedCatalogCompanyManagementV1UnassignCompaniesPost',
+    },
+  })
+  .post('/V1/shipment', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.salesShipmentRepositoryV1SavePostBody,
+    response: { 200: 'SalesDataShipmentInterface', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['shipment/'],
+      summary: 'shipment/',
+      description: 'Performs persist operations for a specified shipment.',
+      operationId: 'salesShipmentRepositoryV1SavePost',
+    },
+  })
+  .post('/V1/shipment/track', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.salesShipmentTrackRepositoryV1SavePostBody,
+    response: {
+      200: 'SalesDataShipmentTrackInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['shipment/track'],
+      summary: 'shipment/track',
+      description: 'Performs persist operations for a specified shipment track.',
+      operationId: 'salesShipmentTrackRepositoryV1SavePost',
+    },
+  })
+  .delete('/V1/shipment/track/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesShipmentTrackRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.salesShipmentTrackRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['shipment/track/{id}'],
+      summary: 'shipment/track/{id}',
+      description: 'Deletes a specified shipment track by ID.',
+      operationId: 'salesShipmentTrackRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .get('/V1/shipment/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesShipmentRepositoryV1GetGetParams,
+    response: { 200: 'SalesDataShipmentInterface', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['shipment/{id}'],
+      summary: 'shipment/{id}',
+      description: 'Loads a specified shipment.',
+      operationId: 'salesShipmentRepositoryV1GetGet',
+    },
+  })
+  .get('/V1/shipment/:id/comments', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesShipmentManagementV1GetCommentsListGetParams,
+    response: {
+      200: 'SalesDataShipmentCommentSearchResultInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['shipment/{id}/comments'],
+      summary: 'shipment/{id}/comments',
+      description: 'Lists comments for a specified shipment.',
+      operationId: 'salesShipmentManagementV1GetCommentsListGet',
+    },
+  })
+  .post('/V1/shipment/:id/comments', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesShipmentCommentRepositoryV1SavePostParams,
+    body: V1Model.salesShipmentCommentRepositoryV1SavePostBody,
+    response: {
+      200: 'SalesDataShipmentCommentInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['shipment/{id}/comments'],
+      summary: 'shipment/{id}/comments',
+      description: 'Performs persist operations for a specified shipment comment.',
+      operationId: 'salesShipmentCommentRepositoryV1SavePost',
+    },
+  })
+  .post('/V1/shipment/:id/emails', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesShipmentManagementV1NotifyPostParams,
+    response: {
+      200: V1Model.salesShipmentManagementV1NotifyPostResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['shipment/{id}/emails'],
+      summary: 'shipment/{id}/emails',
+      description: 'Emails user a specified shipment.',
+      operationId: 'salesShipmentManagementV1NotifyPost',
+    },
+  })
+  .get('/V1/shipment/:id/label', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesShipmentManagementV1GetLabelGetParams,
+    response: {
+      200: V1Model.salesShipmentManagementV1GetLabelGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['shipment/{id}/label'],
+      summary: 'shipment/{id}/label',
+      description: 'Gets a specified shipment label.',
+      operationId: 'salesShipmentManagementV1GetLabelGet',
+    },
+  })
+  .get('/V1/shipments', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.salesShipmentRepositoryV1GetListGetQuery,
+    response: {
+      200: 'SalesDataShipmentSearchResultInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['shipments'],
+      summary: 'shipments',
+      description:
+        'Lists shipments that match specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://devdocs.magento.com/codelinks/attributes.html#ShipmentRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'salesShipmentRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/stockItems/lowStock', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.catalogInventoryStockRegistryV1GetLowStockItemsGetQuery,
+    response: {
+      200: 'CatalogInventoryDataStockItemCollectionInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['stockItems/lowStock/'],
+      summary: 'stockItems/lowStock/',
+      description: "Retrieves a list of SKU's with low inventory qty",
+      operationId: 'catalogInventoryStockRegistryV1GetLowStockItemsGet',
+    },
+  })
+  .get('/V1/stockItems/:productSku', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogInventoryStockRegistryV1GetStockItemBySkuGetParams,
+    query: V1Model.catalogInventoryStockRegistryV1GetStockItemBySkuGetQuery,
+    response: {
+      200: 'CatalogInventoryDataStockItemInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['stockItems/{productSku}'],
+      summary: 'stockItems/{productSku}',
+      operationId: 'catalogInventoryStockRegistryV1GetStockItemBySkuGet',
+    },
+  })
+  .get('/V1/stockStatuses/:productSku', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: V1Model.catalogInventoryStockRegistryV1GetStockStatusBySkuGetParams,
+    query: V1Model.catalogInventoryStockRegistryV1GetStockStatusBySkuGetQuery,
+    response: {
+      200: 'CatalogInventoryDataStockStatusInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['stockStatuses/{productSku}'],
+      summary: 'stockStatuses/{productSku}',
+      operationId: 'catalogInventoryStockRegistryV1GetStockStatusBySkuGet',
+    },
+  })
+  .get('/V1/store/storeConfigs', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.storeStoreConfigManagerV1GetStoreConfigsGetQuery,
+    response: {
+      200: V1Model.storeStoreConfigManagerV1GetStoreConfigsGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['store/storeConfigs'],
+      summary: 'store/storeConfigs',
+      operationId: 'storeStoreConfigManagerV1GetStoreConfigsGet',
+    },
+  })
+  .get('/V1/store/storeGroups', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.storeGroupRepositoryV1GetListGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['store/storeGroups'],
+      summary: 'store/storeGroups',
+      description: 'Retrieve list of all groups',
+      operationId: 'storeGroupRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/store/storeViews', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.storeStoreRepositoryV1GetListGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['store/storeViews'],
+      summary: 'store/storeViews',
+      description: 'Retrieve list of all stores',
+      operationId: 'storeStoreRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/store/websites', () => { throw new Error('Not implemented') }, {
+    response: {
+      200: V1Model.storeWebsiteRepositoryV1GetListGetResponse200,
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['store/websites'],
+      summary: 'store/websites',
+      description: 'Retrieve list of all websites',
+      operationId: 'storeWebsiteRepositoryV1GetListGet',
+    },
+  })
+  .post('/V1/taxClasses', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.taxTaxClassRepositoryV1SavePostBody,
+    response: {
+      200: V1Model.taxTaxClassRepositoryV1SavePostResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['taxClasses'],
+      summary: 'taxClasses',
+      description: 'Create a Tax Class',
+      operationId: 'taxTaxClassRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/taxClasses/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.taxTaxClassRepositoryV1GetListGetQuery,
+    response: {
+      200: 'TaxDataTaxClassSearchResultsInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['taxClasses/search'],
+      summary: 'taxClasses/search',
+      description:
+        'Retrieve tax classes which match a specific criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://devdocs.magento.com/codelinks/attributes.html#TaxClassRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'taxTaxClassRepositoryV1GetListGet',
+    },
+  })
+  .put('/V1/taxClasses/:taxClassId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.taxTaxClassRepositoryV1SavePutParams,
+    body: V1Model.taxTaxClassRepositoryV1SavePutBody,
+    response: {
+      200: V1Model.taxTaxClassRepositoryV1SavePutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['taxClasses/{classId}'],
+      summary: 'taxClasses/{classId}',
+      description: 'Create a Tax Class',
+      operationId: 'taxTaxClassRepositoryV1SavePut',
+    },
+  })
+  .get('/V1/taxClasses/:taxClassId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.taxTaxClassRepositoryV1GetGetParams,
+    response: {
+      200: 'TaxDataTaxClassInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['taxClasses/{taxClassId}'],
+      summary: 'taxClasses/{taxClassId}',
+      description: 'Get a tax class with the given tax class id.',
+      operationId: 'taxTaxClassRepositoryV1GetGet',
+    },
+  })
+  .delete('/V1/taxClasses/:taxClassId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.taxTaxClassRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.taxTaxClassRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['taxClasses/{taxClassId}'],
+      summary: 'taxClasses/{taxClassId}',
+      description: 'Delete a tax class with the given tax class id.',
+      operationId: 'taxTaxClassRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .put('/V1/taxRates', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.taxTaxRateRepositoryV1SavePutBody,
+    response: {
+      200: 'TaxDataTaxRateInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['taxRates'],
+      summary: 'taxRates',
+      description: 'Create or update tax rate',
+      operationId: 'taxTaxRateRepositoryV1SavePut',
+    },
+  })
+  .post('/V1/taxRates', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.taxTaxRateRepositoryV1SavePostBody,
+    response: {
+      200: 'TaxDataTaxRateInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['taxRates'],
+      summary: 'taxRates',
+      description: 'Create or update tax rate',
+      operationId: 'taxTaxRateRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/taxRates/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.taxTaxRateRepositoryV1GetListGetQuery,
+    response: {
+      200: 'TaxDataTaxRateSearchResultsInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['taxRates/search'],
+      summary: 'taxRates/search',
+      description:
+        'Search TaxRates This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://devdocs.magento.com/codelinks/attributes.html#TaxRateRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'taxTaxRateRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/taxRates/:rateId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.taxTaxRateRepositoryV1GetGetParams,
+    response: {
+      200: 'TaxDataTaxRateInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['taxRates/{rateId}'],
+      summary: 'taxRates/{rateId}',
+      description: 'Get tax rate',
+      operationId: 'taxTaxRateRepositoryV1GetGet',
+    },
+  })
+  .delete('/V1/taxRates/:rateId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.taxTaxRateRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.taxTaxRateRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['taxRates/{rateId}'],
+      summary: 'taxRates/{rateId}',
+      description: 'Delete tax rate',
+      operationId: 'taxTaxRateRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .put('/V1/taxRules', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.taxTaxRuleRepositoryV1SavePutBody,
+    response: {
+      200: 'TaxDataTaxRuleInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['taxRules'],
+      summary: 'taxRules',
+      description: 'Save TaxRule',
+      operationId: 'taxTaxRuleRepositoryV1SavePut',
+    },
+  })
+  .post('/V1/taxRules', ({ body }) => { throw new Error('Not implemented') }, {
+    body: V1Model.taxTaxRuleRepositoryV1SavePostBody,
+    response: {
+      200: 'TaxDataTaxRuleInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['taxRules'],
+      summary: 'taxRules',
+      description: 'Save TaxRule',
+      operationId: 'taxTaxRuleRepositoryV1SavePost',
+    },
+  })
+  .get('/V1/taxRules/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.taxTaxRuleRepositoryV1GetListGetQuery,
+    response: {
+      200: 'TaxDataTaxRuleSearchResultsInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['taxRules/search'],
+      summary: 'taxRules/search',
+      description:
+        'Search TaxRules This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://devdocs.magento.com/codelinks/attributes.html#TaxRuleRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'taxTaxRuleRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/taxRules/:ruleId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.taxTaxRuleRepositoryV1GetGetParams,
+    response: { 200: 'TaxDataTaxRuleInterface', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['taxRules/{ruleId}'],
+      summary: 'taxRules/{ruleId}',
+      description: 'Get TaxRule',
+      operationId: 'taxTaxRuleRepositoryV1GetGet',
+    },
+  })
+  .delete('/V1/taxRules/:ruleId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.taxTaxRuleRepositoryV1DeleteByIdDeleteParams,
+    response: {
+      200: V1Model.taxTaxRuleRepositoryV1DeleteByIdDeleteResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['taxRules/{ruleId}'],
+      summary: 'taxRules/{ruleId}',
+      description: 'Delete TaxRule',
+      operationId: 'taxTaxRuleRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .get('/V1/team', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.companyTeamRepositoryV1GetListGetQuery,
+    response: {
+      200: 'CompanyDataTeamSearchResultsInterface',
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['team/'],
+      summary: 'team/',
+      description:
+        'Returns the list of teams for the specified search criteria (team name or description).',
+      operationId: 'companyTeamRepositoryV1GetListGet',
+    },
+  })
+  .post('/V1/team/:companyId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyTeamRepositoryV1CreatePostParams,
+    body: V1Model.companyTeamRepositoryV1CreatePostBody,
+    response: { 400: 'ErrorResponse', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['team/{companyId}'],
+      summary: 'team/{companyId}',
+      description: 'Create a team in the company structure.',
+      operationId: 'companyTeamRepositoryV1CreatePost',
+    },
+  })
+  .get('/V1/team/:companyId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyTeamRepositoryV1GetGetParams,
+    response: {
+      200: 'CompanyDataTeamInterface',
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['team/{teamId}'],
+      summary: 'team/{teamId}',
+      description: 'Returns data for a team in the company, by entity id.',
+      operationId: 'companyTeamRepositoryV1GetGet',
+    },
+  })
+  .put('/V1/team/:companyId', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyTeamRepositoryV1SavePutParams,
+    body: V1Model.companyTeamRepositoryV1SavePutBody,
+    response: {
+      200: V1Model.companyTeamRepositoryV1SavePutResponse200,
+      400: 'ErrorResponse',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['team/{teamId}'],
+      summary: 'team/{teamId}',
+      description: 'Update a team in the company structure.',
+      operationId: 'companyTeamRepositoryV1SavePut',
+    },
+  })
+  .delete('/V1/team/:companyId', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.companyTeamRepositoryV1DeleteByIdDeleteParams,
+    response: { 400: 'ErrorResponse', 401: 'ErrorResponse', default: 'ErrorResponse' },
+    detail: {
+      tags: ['team/{teamId}'],
+      summary: 'team/{teamId}',
+      description: 'Delete a team from the company structure.',
+      operationId: 'companyTeamRepositoryV1DeleteByIdDelete',
+    },
+  })
+  .put('/V1/temando/rma/:rmaId/shipments', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: V1Model.temandoShippingRmaRmaShipmentManagementV1AssignShipmentIdsPutParams,
+    body: V1Model.temandoShippingRmaRmaShipmentManagementV1AssignShipmentIdsPutBody,
+    response: {
+      200: V1Model.temandoShippingRmaRmaShipmentManagementV1AssignShipmentIdsPutResponse200,
+      401: 'ErrorResponse',
+      500: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['temando/rma/{rmaId}/shipments'],
+      summary: 'temando/rma/{rmaId}/shipments',
+      description: 'Assign platform shipment IDs to a core RMA entity.',
+      operationId: 'temandoShippingRmaRmaShipmentManagementV1AssignShipmentIdsPut',
+    },
+  })
+  .get('/V1/transactions', ({ query }) => { throw new Error('Not implemented') }, {
+    query: V1Model.salesTransactionRepositoryV1GetListGetQuery,
+    response: {
+      200: 'SalesDataTransactionSearchResultInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['transactions'],
+      summary: 'transactions',
+      description:
+        'Lists transactions that match specified search criteria. This call returns an array of objects, but detailed information about each object’s attributes might not be included. See https://devdocs.magento.com/codelinks/attributes.html#TransactionRepositoryInterface to determine which call to use to get detailed information about all attributes for an object.',
+      operationId: 'salesTransactionRepositoryV1GetListGet',
+    },
+  })
+  .get('/V1/transactions/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: V1Model.salesTransactionRepositoryV1GetGetParams,
+    response: {
+      200: 'SalesDataTransactionInterface',
+      401: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['transactions/{id}'],
+      summary: 'transactions/{id}',
+      description: 'Loads a specified transaction.',
+      operationId: 'salesTransactionRepositoryV1GetGet',
+    },
+  })
+  .post('/V1/worldpay-guest-carts/:cartId/payment-information', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params:
+      V1Model.worldpayGuestPaymentInformationManagementProxyV1SavePaymentInformationAndPlaceOrderPostParams,
+    body: V1Model.worldpayGuestPaymentInformationManagementProxyV1SavePaymentInformationAndPlaceOrderPostBody,
+    response: {
+      200: V1Model.worldpayGuestPaymentInformationManagementProxyV1SavePaymentInformationAndPlaceOrderPostResponse200,
+      400: 'ErrorResponse',
+      default: 'ErrorResponse',
+    },
+    detail: {
+      tags: ['worldpay-guest-carts/{cartId}/payment-information'],
+      summary: 'worldpay-guest-carts/{cartId}/payment-information',
+      description: 'Proxy handler for guest place order',
+      operationId:
+        'worldpayGuestPaymentInformationManagementProxyV1SavePaymentInformationAndPlaceOrderPost',
+    },
+  })

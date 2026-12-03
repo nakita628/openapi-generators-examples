@@ -1,0 +1,32 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import {
+  ListResourceDelegatesResponseSchema,
+  OrganizationIdSchema,
+  WorkMailIdentifierSchema,
+} from '../components'
+
+export const postXAmzTargetWorkMailServiceListResourceDelegates = os
+  .route({
+    method: 'POST',
+    path: '/#X-Amz-Target=WorkMailService.ListResourceDelegates',
+    description:
+      'Lists the delegates associated with a resource. Users and groups can be resource delegates and answer requests on behalf of the resource.',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      'MaxResults?': type('string'),
+      'NextToken?': type('string'),
+      OrganizationId: type(OrganizationIdSchema).and(
+        type('unknown').describe(
+          'The identifier for the organization that contains the resource for which delegates are listed.',
+        ),
+      ),
+      ResourceId: type(WorkMailIdentifierSchema).and(
+        type('unknown').describe('The identifier for the resource whose delegates are listed.'),
+      ),
+    }),
+  )
+  .output(ListResourceDelegatesResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

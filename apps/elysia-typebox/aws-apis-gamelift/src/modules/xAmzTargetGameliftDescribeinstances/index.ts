@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  DescribeInstancesInputSchema,
+  DescribeInstancesOutputSchema,
+  DnsNameSchema,
+  EC2InstanceTypeSchema,
+  FleetArnSchema,
+  FleetIdSchema,
+  FleetIdOrArnSchema,
+  InstanceSchema,
+  InstanceIdSchema,
+  InstanceListSchema,
+  InstanceStatusSchema,
+  InternalServiceExceptionSchema,
+  InvalidRequestExceptionSchema,
+  IpAddressSchema,
+  LocationStringModelSchema,
+  NonZeroAndMaxStringSchema,
+  NotFoundExceptionSchema,
+  OperatingSystemSchema,
+  PositiveIntegerSchema,
+  TimestampSchema,
+  UnauthorizedExceptionSchema,
+  UnsupportedRegionExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetGameliftDescribeinstancesModel } from './model'
+
+export const xAmzTargetGameliftDescribeinstances = new Elysia()
+  .model({
+    DescribeInstancesInput: DescribeInstancesInputSchema,
+    DescribeInstancesOutput: DescribeInstancesOutputSchema,
+    DnsName: DnsNameSchema,
+    EC2InstanceType: EC2InstanceTypeSchema,
+    FleetArn: FleetArnSchema,
+    FleetId: FleetIdSchema,
+    FleetIdOrArn: FleetIdOrArnSchema,
+    Instance: InstanceSchema,
+    InstanceId: InstanceIdSchema,
+    InstanceList: InstanceListSchema,
+    InstanceStatus: InstanceStatusSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    IpAddress: IpAddressSchema,
+    LocationStringModel: LocationStringModelSchema,
+    NonZeroAndMaxString: NonZeroAndMaxStringSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    OperatingSystem: OperatingSystemSchema,
+    PositiveInteger: PositiveIntegerSchema,
+    Timestamp: TimestampSchema,
+    UnauthorizedException: UnauthorizedExceptionSchema,
+    UnsupportedRegionException: UnsupportedRegionExceptionSchema,
+  })
+  .post('/#X-Amz-Target=GameLift.DescribeInstances', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetGameliftDescribeinstancesModel.DescribeInstancesQuery,
+    headers: XAmzTargetGameliftDescribeinstancesModel.DescribeInstancesHeaders,
+    body: 'DescribeInstancesInput',
+    response: {
+      200: 'DescribeInstancesOutput',
+      480: 'UnauthorizedException',
+      481: 'InvalidRequestException',
+      482: 'NotFoundException',
+      483: 'InternalServiceException',
+      484: 'UnsupportedRegionException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Retrieves information about a fleet\'s instances, including instance IDs, connection data, and status. </p> <p>This operation can be used in the following ways:</p> <ul> <li> <p>To get information on all instances that are deployed to a fleet\'s home Region, provide the fleet ID.</p> </li> <li> <p>To get information on all instances that are deployed to a fleet\'s remote location, provide the fleet ID and location name.</p> </li> <li> <p>To get information on a specific instance in a fleet, provide the fleet ID and instance ID.</p> </li> </ul> <p>Use the pagination parameters to retrieve results as a set of sequential pages. </p> <p>If successful, an <code>Instance</code> object is returned for each requested instance. Instances are not returned in any particular order. </p> <p> <b>Learn more</b> </p> <p> <a href="https://docs.aws.amazon.com/gamelift/latest/developerguide/fleets-remote-access.html">Remotely Access Fleet Instances</a> </p> <p> <a href="https://docs.aws.amazon.com/gamelift/latest/developerguide/fleets-creating-debug.html">Debug Fleet Issues</a> </p> <p> <b>Related actions</b> </p> <p> <a href="https://docs.aws.amazon.com/gamelift/latest/developerguide/reference-awssdk.html#reference-awssdk-resources-fleets">All APIs by task</a> </p>',
+      operationId: 'DescribeInstances',
+    },
+  })

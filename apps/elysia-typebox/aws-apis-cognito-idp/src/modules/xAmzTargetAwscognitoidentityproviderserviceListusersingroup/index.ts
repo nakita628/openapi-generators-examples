@@ -1,0 +1,80 @@
+import { Elysia } from 'elysia'
+import {
+  AttributeListTypeSchema,
+  AttributeNameTypeSchema,
+  AttributeTypeSchema,
+  AttributeValueTypeSchema,
+  BooleanTypeSchema,
+  DateTypeSchema,
+  DeliveryMediumTypeSchema,
+  GroupNameTypeSchema,
+  InternalErrorExceptionSchema,
+  InvalidParameterExceptionSchema,
+  ListUsersInGroupRequestSchema,
+  ListUsersInGroupResponseSchema,
+  MFAOptionListTypeSchema,
+  MFAOptionTypeSchema,
+  NotAuthorizedExceptionSchema,
+  PaginationKeySchema,
+  QueryLimitTypeSchema,
+  ResourceNotFoundExceptionSchema,
+  TooManyRequestsExceptionSchema,
+  UserPoolIdTypeSchema,
+  UserStatusTypeSchema,
+  UserTypeSchema,
+  UsernameTypeSchema,
+  UsersListTypeSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwscognitoidentityproviderserviceListusersingroupModel } from './model'
+
+export const xAmzTargetAwscognitoidentityproviderserviceListusersingroup = new Elysia()
+  .model({
+    AttributeListType: AttributeListTypeSchema,
+    AttributeNameType: AttributeNameTypeSchema,
+    AttributeType: AttributeTypeSchema,
+    AttributeValueType: AttributeValueTypeSchema,
+    BooleanType: BooleanTypeSchema,
+    DateType: DateTypeSchema,
+    DeliveryMediumType: DeliveryMediumTypeSchema,
+    GroupNameType: GroupNameTypeSchema,
+    InternalErrorException: InternalErrorExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    ListUsersInGroupRequest: ListUsersInGroupRequestSchema,
+    ListUsersInGroupResponse: ListUsersInGroupResponseSchema,
+    MFAOptionListType: MFAOptionListTypeSchema,
+    MFAOptionType: MFAOptionTypeSchema,
+    NotAuthorizedException: NotAuthorizedExceptionSchema,
+    PaginationKey: PaginationKeySchema,
+    QueryLimitType: QueryLimitTypeSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    UserPoolIdType: UserPoolIdTypeSchema,
+    UserStatusType: UserStatusTypeSchema,
+    UserType: UserTypeSchema,
+    UsernameType: UsernameTypeSchema,
+    UsersListType: UsersListTypeSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AWSCognitoIdentityProviderService.ListUsersInGroup',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query: XAmzTargetAwscognitoidentityproviderserviceListusersingroupModel.ListUsersInGroupQuery,
+      headers:
+        XAmzTargetAwscognitoidentityproviderserviceListusersingroupModel.ListUsersInGroupHeaders,
+      body: 'ListUsersInGroupRequest',
+      response: {
+        200: 'ListUsersInGroupResponse',
+        480: 'InvalidParameterException',
+        481: 'ResourceNotFoundException',
+        482: 'TooManyRequestsException',
+        483: 'NotAuthorizedException',
+        484: 'InternalErrorException',
+      },
+      detail: {
+        tags: [],
+        description:
+          '<p>Lists the users in the specified group.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>',
+        operationId: 'ListUsersInGroup',
+      },
+    },
+  )

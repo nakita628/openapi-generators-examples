@@ -1,0 +1,68 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+
+export const magneticFieldHandler = new Hono().get(
+  '/magnetic_field',
+  describeRoute({
+    description: 'at specified conditions.\n',
+    operationId: 'app.api_wmm.endpoints.WMM.magnetic_field',
+    responses: {
+      '200': {
+        content: {
+          'application/json': {
+            schema: resolver(
+              type({
+                'declination?': type({ 'units?': 'string', 'value?': 'number' }).describe(
+                  'The angle in the horizontal plane between magnetic north and true north. Declination is positive when magnetic north is east of true north.\n',
+                ),
+                'grid_variation?': type({ 'units?': 'string', 'value?': 'number' }).describe(
+                  'Referenced to grid north, referenced to 0 deg meridian of a polar stereographic projection.  Only defined for latitudes greater than 55 degrees and less than -55 degrees (arctic and antarctic).\n',
+                ),
+                'inclination?': type({ 'units?': 'string', 'value?': 'number' }).describe(
+                  "Also known as 'dip', is the angle made between the horizontal plane and the magnetic field vector at some position. Positive inclination corresponds to a downward pointing. \n",
+                ),
+                'total_intensity?': type({ 'units?': 'string', 'value?': 'number' }).describe(
+                  'Total magnetic field intensity in nano Teslas.\n',
+                ),
+              }),
+            ),
+          },
+        },
+        description: 'Successful magnetic field intensity calculation',
+      },
+    },
+    summary:
+      'Calculate magnetic declination, inclination, total field intensity, and grid variation\n',
+  }),
+  validator(
+    'query',
+    type({
+      altitude: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+          ? Number(data)
+          : Number.NaN
+        return Number.isFinite(value) ? value : ctx.error('a number')
+      }),
+      latitude: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+          ? Number(data)
+          : Number.NaN
+        return Number.isFinite(value) ? value : ctx.error('a number')
+      }),
+      longitude: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+          ? Number(data)
+          : Number.NaN
+        return Number.isFinite(value) ? value : ctx.error('a number')
+      }),
+      year: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+          ? Number(data)
+          : Number.NaN
+        return Number.isFinite(value) ? value : ctx.error('a number')
+      }),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

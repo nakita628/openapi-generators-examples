@@ -80172,7 +80172,7 @@ export const getApiV4DatabasesDatabaseNameDictionaryTables = os
   })
   .input(
     v.object({
-      database_name: v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+      database_name: v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
       table_size: v.optional(v.nullable(v.picklist(['small', 'medium', 'large', 'over_limit']))),
     }),
   )
@@ -94228,7 +94228,7 @@ export const getApiV4AdminMigrationsPending = os
     v.object({
       database: v.optional(
         v.optional(
-          v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+          v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
           'main',
         ),
       ),
@@ -94260,7 +94260,7 @@ export const postApiV4AdminMigrationsTimestampMark = os
       database: v.optional(
         v.pipe(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
           v.description('Database name for which the migration is skipped.'),
@@ -94852,7 +94852,7 @@ export const getApiV4AdminBatchedBackgroundOperations = os
     v.object({
       database: v.optional(
         v.optional(
-          v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+          v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
           'main',
         ),
       ),
@@ -94882,7 +94882,7 @@ export const getApiV4AdminBatchedBackgroundOperationsId = os
       ),
       database: v.optional(
         v.optional(
-          v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+          v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
           'main',
         ),
       ),
@@ -94912,7 +94912,7 @@ export const putApiV4AdminBatchedBackgroundOperationsIdStop = os
       database: v.optional(
         v.pipe(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
           v.description('Name of the database.'),
@@ -94944,7 +94944,7 @@ export const putApiV4AdminBatchedBackgroundOperationsIdRestart = os
       database: v.optional(
         v.pipe(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
           v.description('Name of the database.'),
@@ -94976,7 +94976,7 @@ export const getApiV4AdminBatchedBackgroundMigrationsId = os
       ),
       database: v.optional(
         v.optional(
-          v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+          v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
           'main',
         ),
       ),
@@ -94998,7 +94998,7 @@ export const getApiV4AdminBatchedBackgroundMigrations = os
     v.object({
       database: v.optional(
         v.optional(
-          v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+          v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
           'main',
         ),
       ),
@@ -95029,7 +95029,7 @@ export const putApiV4AdminBatchedBackgroundMigrationsIdResume = os
       database: v.optional(
         v.pipe(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
           v.description('Name of the database.'),
@@ -95061,7 +95061,7 @@ export const putApiV4AdminBatchedBackgroundMigrationsIdPause = os
       database: v.optional(
         v.pipe(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
           v.description('Name of the database.'),

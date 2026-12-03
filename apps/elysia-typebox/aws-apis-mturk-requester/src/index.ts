@@ -1,0 +1,86 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetMturkrequesterservicev20170117Acceptqualificationrequest } from './modules/xAmzTargetMturkrequesterservicev20170117Acceptqualificationrequest'
+import { xAmzTargetMturkrequesterservicev20170117Approveassignment } from './modules/xAmzTargetMturkrequesterservicev20170117Approveassignment'
+import { xAmzTargetMturkrequesterservicev20170117Associatequalificationwithworker } from './modules/xAmzTargetMturkrequesterservicev20170117Associatequalificationwithworker'
+import { xAmzTargetMturkrequesterservicev20170117Createadditionalassignmentsforhit } from './modules/xAmzTargetMturkrequesterservicev20170117Createadditionalassignmentsforhit'
+import { xAmzTargetMturkrequesterservicev20170117Createhit } from './modules/xAmzTargetMturkrequesterservicev20170117Createhit'
+import { xAmzTargetMturkrequesterservicev20170117Createhittype } from './modules/xAmzTargetMturkrequesterservicev20170117Createhittype'
+import { xAmzTargetMturkrequesterservicev20170117Createhitwithhittype } from './modules/xAmzTargetMturkrequesterservicev20170117Createhitwithhittype'
+import { xAmzTargetMturkrequesterservicev20170117Createqualificationtype } from './modules/xAmzTargetMturkrequesterservicev20170117Createqualificationtype'
+import { xAmzTargetMturkrequesterservicev20170117Createworkerblock } from './modules/xAmzTargetMturkrequesterservicev20170117Createworkerblock'
+import { xAmzTargetMturkrequesterservicev20170117Deletehit } from './modules/xAmzTargetMturkrequesterservicev20170117Deletehit'
+import { xAmzTargetMturkrequesterservicev20170117Deletequalificationtype } from './modules/xAmzTargetMturkrequesterservicev20170117Deletequalificationtype'
+import { xAmzTargetMturkrequesterservicev20170117Deleteworkerblock } from './modules/xAmzTargetMturkrequesterservicev20170117Deleteworkerblock'
+import { xAmzTargetMturkrequesterservicev20170117Disassociatequalificationfromworker } from './modules/xAmzTargetMturkrequesterservicev20170117Disassociatequalificationfromworker'
+import { xAmzTargetMturkrequesterservicev20170117Getaccountbalance } from './modules/xAmzTargetMturkrequesterservicev20170117Getaccountbalance'
+import { xAmzTargetMturkrequesterservicev20170117Getassignment } from './modules/xAmzTargetMturkrequesterservicev20170117Getassignment'
+import { xAmzTargetMturkrequesterservicev20170117Getfileuploadurl } from './modules/xAmzTargetMturkrequesterservicev20170117Getfileuploadurl'
+import { xAmzTargetMturkrequesterservicev20170117Gethit } from './modules/xAmzTargetMturkrequesterservicev20170117Gethit'
+import { xAmzTargetMturkrequesterservicev20170117Getqualificationscore } from './modules/xAmzTargetMturkrequesterservicev20170117Getqualificationscore'
+import { xAmzTargetMturkrequesterservicev20170117Getqualificationtype } from './modules/xAmzTargetMturkrequesterservicev20170117Getqualificationtype'
+import { xAmzTargetMturkrequesterservicev20170117Listassignmentsforhit } from './modules/xAmzTargetMturkrequesterservicev20170117Listassignmentsforhit'
+import { xAmzTargetMturkrequesterservicev20170117Listbonuspayments } from './modules/xAmzTargetMturkrequesterservicev20170117Listbonuspayments'
+import { xAmzTargetMturkrequesterservicev20170117Listhits } from './modules/xAmzTargetMturkrequesterservicev20170117Listhits'
+import { xAmzTargetMturkrequesterservicev20170117Listhitsforqualificationtype } from './modules/xAmzTargetMturkrequesterservicev20170117Listhitsforqualificationtype'
+import { xAmzTargetMturkrequesterservicev20170117Listqualificationrequests } from './modules/xAmzTargetMturkrequesterservicev20170117Listqualificationrequests'
+import { xAmzTargetMturkrequesterservicev20170117Listqualificationtypes } from './modules/xAmzTargetMturkrequesterservicev20170117Listqualificationtypes'
+import { xAmzTargetMturkrequesterservicev20170117Listreviewpolicyresultsforhit } from './modules/xAmzTargetMturkrequesterservicev20170117Listreviewpolicyresultsforhit'
+import { xAmzTargetMturkrequesterservicev20170117Listreviewablehits } from './modules/xAmzTargetMturkrequesterservicev20170117Listreviewablehits'
+import { xAmzTargetMturkrequesterservicev20170117Listworkerblocks } from './modules/xAmzTargetMturkrequesterservicev20170117Listworkerblocks'
+import { xAmzTargetMturkrequesterservicev20170117Listworkerswithqualificationtype } from './modules/xAmzTargetMturkrequesterservicev20170117Listworkerswithqualificationtype'
+import { xAmzTargetMturkrequesterservicev20170117Notifyworkers } from './modules/xAmzTargetMturkrequesterservicev20170117Notifyworkers'
+import { xAmzTargetMturkrequesterservicev20170117Rejectassignment } from './modules/xAmzTargetMturkrequesterservicev20170117Rejectassignment'
+import { xAmzTargetMturkrequesterservicev20170117Rejectqualificationrequest } from './modules/xAmzTargetMturkrequesterservicev20170117Rejectqualificationrequest'
+import { xAmzTargetMturkrequesterservicev20170117Sendbonus } from './modules/xAmzTargetMturkrequesterservicev20170117Sendbonus'
+import { xAmzTargetMturkrequesterservicev20170117Sendtesteventnotification } from './modules/xAmzTargetMturkrequesterservicev20170117Sendtesteventnotification'
+import { xAmzTargetMturkrequesterservicev20170117Updateexpirationforhit } from './modules/xAmzTargetMturkrequesterservicev20170117Updateexpirationforhit'
+import { xAmzTargetMturkrequesterservicev20170117Updatehitreviewstatus } from './modules/xAmzTargetMturkrequesterservicev20170117Updatehitreviewstatus'
+import { xAmzTargetMturkrequesterservicev20170117Updatehittypeofhit } from './modules/xAmzTargetMturkrequesterservicev20170117Updatehittypeofhit'
+import { xAmzTargetMturkrequesterservicev20170117Updatenotificationsettings } from './modules/xAmzTargetMturkrequesterservicev20170117Updatenotificationsettings'
+import { xAmzTargetMturkrequesterservicev20170117Updatequalificationtype } from './modules/xAmzTargetMturkrequesterservicev20170117Updatequalificationtype'
+
+export const app = new Elysia()
+  .use(xAmzTargetMturkrequesterservicev20170117Acceptqualificationrequest)
+  .use(xAmzTargetMturkrequesterservicev20170117Approveassignment)
+  .use(xAmzTargetMturkrequesterservicev20170117Associatequalificationwithworker)
+  .use(xAmzTargetMturkrequesterservicev20170117Createadditionalassignmentsforhit)
+  .use(xAmzTargetMturkrequesterservicev20170117Createhit)
+  .use(xAmzTargetMturkrequesterservicev20170117Createhittype)
+  .use(xAmzTargetMturkrequesterservicev20170117Createhitwithhittype)
+  .use(xAmzTargetMturkrequesterservicev20170117Createqualificationtype)
+  .use(xAmzTargetMturkrequesterservicev20170117Createworkerblock)
+  .use(xAmzTargetMturkrequesterservicev20170117Deletehit)
+  .use(xAmzTargetMturkrequesterservicev20170117Deletequalificationtype)
+  .use(xAmzTargetMturkrequesterservicev20170117Deleteworkerblock)
+  .use(xAmzTargetMturkrequesterservicev20170117Disassociatequalificationfromworker)
+  .use(xAmzTargetMturkrequesterservicev20170117Getaccountbalance)
+  .use(xAmzTargetMturkrequesterservicev20170117Getassignment)
+  .use(xAmzTargetMturkrequesterservicev20170117Getfileuploadurl)
+  .use(xAmzTargetMturkrequesterservicev20170117Gethit)
+  .use(xAmzTargetMturkrequesterservicev20170117Getqualificationscore)
+  .use(xAmzTargetMturkrequesterservicev20170117Getqualificationtype)
+  .use(xAmzTargetMturkrequesterservicev20170117Listassignmentsforhit)
+  .use(xAmzTargetMturkrequesterservicev20170117Listbonuspayments)
+  .use(xAmzTargetMturkrequesterservicev20170117Listhits)
+  .use(xAmzTargetMturkrequesterservicev20170117Listhitsforqualificationtype)
+  .use(xAmzTargetMturkrequesterservicev20170117Listqualificationrequests)
+  .use(xAmzTargetMturkrequesterservicev20170117Listqualificationtypes)
+  .use(xAmzTargetMturkrequesterservicev20170117Listreviewpolicyresultsforhit)
+  .use(xAmzTargetMturkrequesterservicev20170117Listreviewablehits)
+  .use(xAmzTargetMturkrequesterservicev20170117Listworkerblocks)
+  .use(xAmzTargetMturkrequesterservicev20170117Listworkerswithqualificationtype)
+  .use(xAmzTargetMturkrequesterservicev20170117Notifyworkers)
+  .use(xAmzTargetMturkrequesterservicev20170117Rejectassignment)
+  .use(xAmzTargetMturkrequesterservicev20170117Rejectqualificationrequest)
+  .use(xAmzTargetMturkrequesterservicev20170117Sendbonus)
+  .use(xAmzTargetMturkrequesterservicev20170117Sendtesteventnotification)
+  .use(xAmzTargetMturkrequesterservicev20170117Updateexpirationforhit)
+  .use(xAmzTargetMturkrequesterservicev20170117Updatehitreviewstatus)
+  .use(xAmzTargetMturkrequesterservicev20170117Updatehittypeofhit)
+  .use(xAmzTargetMturkrequesterservicev20170117Updatenotificationsettings)
+  .use(xAmzTargetMturkrequesterservicev20170117Updatequalificationtype)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

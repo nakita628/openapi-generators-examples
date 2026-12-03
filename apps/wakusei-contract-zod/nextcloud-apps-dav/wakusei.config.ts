@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// dav 0.0.1, official OpenAPI spec:
+// https://github.com/nextcloud/server/blob/8f0475f13a7cedd436314d93374b0b32a34de753/apps/dav/openapi.json
+export default defineConfig({ input: 'https://raw.githubusercontent.com/nextcloud/server/master/apps/dav/openapi.json', output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' } })

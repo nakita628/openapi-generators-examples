@@ -1,0 +1,109 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import { ErrorSchema, InputFileSchema } from '../components'
+
+export const createNewStickerSetHandler = new Hono().post(
+  '/createNewStickerSet',
+  describeRoute({
+    description:
+      'Use this method to create a new sticker set owned by a user. The bot will be able to edit the sticker set thus created. You **must** use exactly one of the fields *png\\_sticker* or *tgs\\_sticker*. Returns *True* on success.',
+    externalDocs: { url: 'https://core.telegram.org/bots/api/#createnewstickerset' },
+    responses: {
+      '200': {
+        content: {
+          'application/json': {
+            schema: resolver(
+              z.object({ ok: z.boolean().default(true), result: z.boolean().default(true) }),
+            ),
+          },
+        },
+        description: '',
+      },
+      default: {
+        content: { 'application/json': { schema: resolver(ErrorSchema) } },
+        description: '',
+      },
+    },
+  }),
+  validator(
+    'form',
+    z.object({
+      contains_masks: z
+        .stringbool()
+        .meta({ description: 'Pass *True*, if a set of mask stickers should be created' })
+        .exactOptional(),
+      emojis: z.string().meta({ description: 'One or more emoji corresponding to the sticker' }),
+      mask_position: z
+        .object({
+          point: z
+            .enum(['forehead', 'eyes', 'mouth', 'chin'])
+            .meta({
+              description:
+                'The part of the face relative to which the mask should be placed. One of “forehead”, “eyes”, “mouth”, or “chin”.',
+            }),
+          scale: z
+            .preprocess(
+              (val) =>
+                typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+                  ? Number(val)
+                  : val,
+              z.number(),
+            )
+            .meta({ description: 'Mask scaling coefficient. For example, 2.0 means double size.' }),
+          x_shift: z
+            .preprocess(
+              (val) =>
+                typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+                  ? Number(val)
+                  : val,
+              z.number(),
+            )
+            .meta({
+              description:
+                'Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example, choosing -1.0 will place mask just to the left of the default mask position.',
+            }),
+          y_shift: z
+            .preprocess(
+              (val) =>
+                typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+                  ? Number(val)
+                  : val,
+              z.number(),
+            )
+            .meta({
+              description:
+                'Shift by Y-axis measured in heights of the mask scaled to the face size, from top to bottom. For example, 1.0 will place the mask just below the default mask position.',
+            }),
+        })
+        .meta({
+          description:
+            'This object describes the position on faces where a mask should be placed by default.',
+          externalDocs: { url: 'https://core.telegram.org/bots/api/#maskposition' },
+        })
+        .exactOptional(),
+      name: z
+        .string()
+        .meta({
+          description:
+            "Short name of sticker set, to be used in `t.me/addstickers/` URLs (e.g., *animals*). Can contain only english letters, digits and underscores. Must begin with a letter, can't contain consecutive underscores and must end in *“\\_by\\_<bot username>”*. *<bot\\_username>* is case insensitive. 1-64 characters.",
+        }),
+      png_sticker: z
+        .union([InputFileSchema, z.string()])
+        .meta({
+          description:
+            '**PNG** image with the sticker, must be up to 512 kilobytes in size, dimensions must not exceed 512px, and either width or height must be exactly 512px. Pass a *file\\_id* as a String to send a file that already exists on the Telegram servers, pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data. [More info on Sending Files »](https://core.telegram.org/bots/api/#sending-files)',
+        })
+        .exactOptional(),
+      tgs_sticker: InputFileSchema.exactOptional(),
+      title: z.string().meta({ description: 'Sticker set title, 1-64 characters' }),
+      user_id: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        )
+        .meta({ description: 'User identifier of created sticker set owner' }),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

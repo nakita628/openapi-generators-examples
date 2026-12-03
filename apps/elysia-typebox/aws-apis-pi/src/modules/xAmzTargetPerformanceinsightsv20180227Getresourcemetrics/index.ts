@@ -1,0 +1,82 @@
+import { Elysia } from 'elysia'
+import {
+  DataPointSchema,
+  DataPointsListSchema,
+  DimensionGroupSchema,
+  DimensionMapSchema,
+  DoubleSchema,
+  GetResourceMetricsRequestSchema,
+  GetResourceMetricsResponseSchema,
+  ISOTimestampSchema,
+  IntegerSchema,
+  InternalServiceErrorSchema,
+  InvalidArgumentExceptionSchema,
+  LimitSchema,
+  MaxResultsSchema,
+  MetricKeyDataPointsSchema,
+  MetricKeyDataPointsListSchema,
+  MetricQuerySchema,
+  MetricQueryFilterMapSchema,
+  MetricQueryListSchema,
+  NextTokenSchema,
+  NotAuthorizedExceptionSchema,
+  PeriodAlignmentSchema,
+  RequestStringSchema,
+  RequestStringListSchema,
+  ResponseResourceMetricKeySchema,
+  ServiceTypeSchema,
+  StringSchema,
+} from '../../components/schemas'
+import { XAmzTargetPerformanceinsightsv20180227GetresourcemetricsModel } from './model'
+
+export const xAmzTargetPerformanceinsightsv20180227Getresourcemetrics = new Elysia()
+  .model({
+    DataPoint: DataPointSchema,
+    DataPointsList: DataPointsListSchema,
+    DimensionGroup: DimensionGroupSchema,
+    DimensionMap: DimensionMapSchema,
+    Double: DoubleSchema,
+    GetResourceMetricsRequest: GetResourceMetricsRequestSchema,
+    GetResourceMetricsResponse: GetResourceMetricsResponseSchema,
+    ISOTimestamp: ISOTimestampSchema,
+    Integer: IntegerSchema,
+    InternalServiceError: InternalServiceErrorSchema,
+    InvalidArgumentException: InvalidArgumentExceptionSchema,
+    Limit: LimitSchema,
+    MaxResults: MaxResultsSchema,
+    MetricKeyDataPoints: MetricKeyDataPointsSchema,
+    MetricKeyDataPointsList: MetricKeyDataPointsListSchema,
+    MetricQuery: MetricQuerySchema,
+    MetricQueryFilterMap: MetricQueryFilterMapSchema,
+    MetricQueryList: MetricQueryListSchema,
+    NextToken: NextTokenSchema,
+    NotAuthorizedException: NotAuthorizedExceptionSchema,
+    PeriodAlignment: PeriodAlignmentSchema,
+    RequestString: RequestStringSchema,
+    RequestStringList: RequestStringListSchema,
+    ResponseResourceMetricKey: ResponseResourceMetricKeySchema,
+    ServiceType: ServiceTypeSchema,
+    String: StringSchema,
+  })
+  .post(
+    '/#X-Amz-Target=PerformanceInsightsv20180227.GetResourceMetrics',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query: XAmzTargetPerformanceinsightsv20180227GetresourcemetricsModel.GetResourceMetricsQuery,
+      headers:
+        XAmzTargetPerformanceinsightsv20180227GetresourcemetricsModel.GetResourceMetricsHeaders,
+      body: 'GetResourceMetricsRequest',
+      response: {
+        200: 'GetResourceMetricsResponse',
+        480: 'InvalidArgumentException',
+        481: 'InternalServiceError',
+        482: 'NotAuthorizedException',
+      },
+      detail: {
+        tags: [],
+        description:
+          '<p>Retrieve Performance Insights metrics for a set of data sources over a time period. You can provide specific dimension groups and dimensions, and provide aggregation and filtering criteria for each group.</p> <note> <p>Each response element returns a maximum of 500 bytes. For larger elements, such as SQL statements, only the first 500 bytes are returned.</p> </note>',
+        operationId: 'GetResourceMetrics',
+      },
+    },
+  )

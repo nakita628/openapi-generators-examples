@@ -64522,7 +64522,7 @@ export const getApiV4DatabasesDatabaseNameDictionaryTables = os
   })
   .input(
     z.object({
-      database_name: z.enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+      database_name: z.enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
       table_size: z.enum(['small', 'medium', 'large', 'over_limit']).nullable().exactOptional(),
     }),
   )
@@ -75178,7 +75178,7 @@ export const getApiV4AdminMigrationsPending = os
   .input(
     z.object({
       database: z
-        .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+        .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
         .nullable()
         .default('main')
         .exactOptional(),
@@ -75204,7 +75204,7 @@ export const postApiV4AdminMigrationsTimestampMark = os
         z.number().int(),
       ),
       database: z
-        .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+        .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
         .nullable()
         .default('main')
         .meta({ description: 'Database name for which the migration is skipped.' })
@@ -75723,7 +75723,7 @@ export const getApiV4AdminBatchedBackgroundOperations = os
   .input(
     z.object({
       database: z
-        .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+        .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
         .nullable()
         .default('main')
         .exactOptional(),
@@ -75748,7 +75748,7 @@ export const getApiV4AdminBatchedBackgroundOperationsId = os
         z.number().int(),
       ),
       database: z
-        .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+        .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
         .nullable()
         .default('main')
         .exactOptional(),
@@ -75772,7 +75772,7 @@ export const putApiV4AdminBatchedBackgroundOperationsIdStop = os
         z.number().int(),
       ),
       database: z
-        .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+        .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
         .nullable()
         .default('main')
         .meta({ description: 'Name of the database.' })
@@ -75797,7 +75797,7 @@ export const putApiV4AdminBatchedBackgroundOperationsIdRestart = os
         z.number().int(),
       ),
       database: z
-        .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+        .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
         .nullable()
         .default('main')
         .meta({ description: 'Name of the database.' })
@@ -75823,7 +75823,7 @@ export const getApiV4AdminBatchedBackgroundMigrationsId = os
         z.number().int(),
       ),
       database: z
-        .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+        .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
         .nullable()
         .default('main')
         .exactOptional(),
@@ -75844,7 +75844,7 @@ export const getApiV4AdminBatchedBackgroundMigrations = os
   .input(
     z.object({
       database: z
-        .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+        .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
         .nullable()
         .default('main')
         .exactOptional(),
@@ -75869,7 +75869,7 @@ export const putApiV4AdminBatchedBackgroundMigrationsIdResume = os
         z.number().int(),
       ),
       database: z
-        .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+        .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
         .nullable()
         .default('main')
         .meta({ description: 'Name of the database.' })
@@ -75894,7 +75894,7 @@ export const putApiV4AdminBatchedBackgroundMigrationsIdPause = os
         z.number().int(),
       ),
       database: z
-        .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+        .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
         .nullable()
         .default('main')
         .meta({ description: 'Name of the database.' })

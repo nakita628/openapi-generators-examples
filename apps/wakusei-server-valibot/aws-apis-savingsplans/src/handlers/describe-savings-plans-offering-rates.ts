@@ -1,0 +1,65 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import {
+  DescribeSavingsPlansOfferingRatesResponseSchema,
+  SavingsPlanOfferingRateFilterElementSchema,
+  SavingsPlanPaymentOptionSchema,
+  SavingsPlanProductTypeSchema,
+  SavingsPlanRateOperationSchema,
+  SavingsPlanRateServiceCodeSchema,
+  SavingsPlanRateUsageTypeSchema,
+  SavingsPlanTypeSchema,
+  UUIDSchema,
+} from '../components'
+
+export const postDescribeSavingsPlansOfferingRates = os
+  .route({
+    method: 'POST',
+    path: '/DescribeSavingsPlansOfferingRates',
+    description: 'Describes the specified Savings Plans offering rates.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.partial(
+      v.object({
+        savingsPlanOfferingIds: v.pipe(
+          v.array(UUIDSchema),
+          v.description('The IDs of the offerings.'),
+        ),
+        savingsPlanPaymentOptions: v.pipe(
+          v.array(SavingsPlanPaymentOptionSchema),
+          v.description('The payment options.'),
+        ),
+        savingsPlanTypes: v.pipe(v.array(SavingsPlanTypeSchema), v.description('The plan types.')),
+        products: v.pipe(v.array(SavingsPlanProductTypeSchema), v.description('The AWS products.')),
+        serviceCodes: v.pipe(
+          v.array(SavingsPlanRateServiceCodeSchema),
+          v.description('The services.'),
+        ),
+        usageTypes: v.pipe(
+          v.array(SavingsPlanRateUsageTypeSchema),
+          v.description('The usage details of the line item in the billing report.'),
+        ),
+        operations: v.pipe(
+          v.array(SavingsPlanRateOperationSchema),
+          v.description('The specific AWS operation for the line item in the billing report.'),
+        ),
+        filters: v.pipe(
+          v.array(SavingsPlanOfferingRateFilterElementSchema),
+          v.description('The filters.'),
+        ),
+        nextToken: v.pipe(
+          v.pipe(v.string(), v.regex(/^[A-Za-z0-9\/=\+]+$/), v.maxCodePoints(1024)),
+          v.description('The token for the next page of results.'),
+        ),
+        maxResults: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(1000)),
+          v.description(
+            'The maximum number of results to return with a single call. To retrieve additional results, make another call with the returned token value.',
+          ),
+        ),
+      }),
+    ),
+  )
+  .output(DescribeSavingsPlansOfferingRatesResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

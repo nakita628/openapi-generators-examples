@@ -1,0 +1,259 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+
+export const postApiKeyExpiring = os
+  .route({
+    method: 'POST',
+    path: '/api_key.expiring',
+    tags: ['API keys'],
+    summary: 'api_key.expiring',
+    description: 'Occurs when an API key expires in 7 days.',
+    successDescription:
+      "Respond with an HTTP 200 status code within 5 seconds to let Paddle know that you successfully received the message.\n\nIf your server sends another kind of status code or doesn't respond, Paddle automatically retries using an exponential backoff schedule.",
+  })
+  .input(
+    z.object({
+      event_id: z
+        .string()
+        .regex(/^evt_[a-z\d]{26}$/)
+        .meta({
+          description: 'Unique Paddle ID for this event, prefixed with `evt_`.',
+          examples: ['evt_01gks14ge726w50ch2tmaw2a1x'],
+        }),
+      event_type: z
+        .enum([
+          'address.created',
+          'address.imported',
+          'address.updated',
+          'adjustment.created',
+          'adjustment.updated',
+          'api_key.created',
+          'api_key.expired',
+          'api_key.expiring',
+          'api_key.revoked',
+          'api_key.updated',
+          'api_key_exposure.created',
+          'business.created',
+          'business.imported',
+          'business.updated',
+          'client_token.created',
+          'client_token.revoked',
+          'client_token.updated',
+          'customer.created',
+          'customer.imported',
+          'customer.updated',
+          'discount.created',
+          'discount.imported',
+          'discount.updated',
+          'discount_group.created',
+          'discount_group.updated',
+          'payment_method.saved',
+          'payment_method.deleted',
+          'payout.created',
+          'payout.paid',
+          'price.created',
+          'price.imported',
+          'price.updated',
+          'product.created',
+          'product.imported',
+          'product.updated',
+          'report.created',
+          'report.updated',
+          'subscription.activated',
+          'subscription.canceled',
+          'subscription.created',
+          'subscription.imported',
+          'subscription.past_due',
+          'subscription.paused',
+          'subscription.resumed',
+          'subscription.trialing',
+          'subscription.updated',
+          'transaction.billed',
+          'transaction.canceled',
+          'transaction.completed',
+          'transaction.created',
+          'transaction.paid',
+          'transaction.past_due',
+          'transaction.payment_failed',
+          'transaction.ready',
+          'transaction.revised',
+          'transaction.updated',
+        ])
+        .meta({ description: 'Type of event sent by Paddle, in the format `entity.event_type`.' }),
+      occurred_at: z.iso
+        .datetime({ offset: true })
+        .meta({
+          description: 'RFC 3339 datetime string of when this event occurred.',
+          examples: ['2024-10-12T07:20:50.52Z'],
+        }),
+      notification_id: z
+        .string()
+        .regex(/^ntf_[a-z\d]{26}$/)
+        .meta({
+          description: 'Unique Paddle ID for this notification, prefixed with `ntf_`.',
+          examples: ['ntf_01ghbkd0frb9k95cnhwd1bxpvk'],
+        }),
+      data: z
+        .object({
+          id: z
+            .string()
+            .regex(/^apikey_[a-z\d]{26}$/)
+            .meta({
+              description: 'Unique Paddle ID for this API key entity, prefixed with `apikey_`.',
+              examples: ['apikey_01ghbkd0frb9k95cnhwd1bxpvk'],
+            }),
+          name: z
+            .string()
+            .min(1)
+            .max(150)
+            .meta({
+              description: 'Short name of this API key. Typically unique and human-identifiable.',
+            }),
+          description: z
+            .union([
+              z
+                .string()
+                .min(1)
+                .max(250)
+                .meta({
+                  description:
+                    "Short description of this API key. Typically gives details about what the API key is used for and where it's used.",
+                }),
+              z.null(),
+            ])
+            .meta({
+              description:
+                "Short description of this API key. Typically gives details about what the API key is used for and where it's used.",
+            }),
+          key: z
+            .string()
+            .regex(/^[a-z\d_:]*\*\*\*\*$/)
+            .meta({
+              description:
+                'An obfuscated version of this API key, prefixed with `pdl_` and containing `_apikey_ `.',
+            }),
+          status: z
+            .enum(['active', 'expired', 'revoked'])
+            .meta({ description: 'Status of this API key.' }),
+          permissions: z
+            .array(
+              z.enum([
+                'account.read',
+                'account.write',
+                'address.read',
+                'address.write',
+                'adjustment.read',
+                'adjustment.write',
+                'balance_currency.read',
+                'balance_currency.write',
+                'business.read',
+                'business.write',
+                'checkout_domain.read',
+                'checkout_domain.write',
+                'checkout_settings.read',
+                'checkout_settings.write',
+                'client_token.read',
+                'client_token.write',
+                'currency_conversion.read',
+                'currency_conversion.write',
+                'customer.read',
+                'customer.write',
+                'customer_auth_token.write',
+                'customer_portal_session.write',
+                'discount.read',
+                'discount.write',
+                'metrics.read',
+                'notification.read',
+                'notification.write',
+                'notification_setting.read',
+                'notification_setting.write',
+                'notification_simulation.read',
+                'notification_simulation.write',
+                'payment_method.read',
+                'payment_method.write',
+                'price.read',
+                'price.write',
+                'product.read',
+                'product.write',
+                'report.read',
+                'report.write',
+                'statement_descriptor.read',
+                'statement_descriptor.write',
+                'subscription.read',
+                'subscription.write',
+                'subscription_history.read',
+                'tax_settings.read',
+                'tax_settings.write',
+                'transaction.read',
+                'transaction.write',
+                'verification.read',
+              ]),
+            )
+            .meta({
+              description:
+                'Permissions assigned to this API key. Determines what actions the API key can perform.',
+            }),
+          exposed_at: z
+            .union([
+              z.iso
+                .datetime({ offset: true })
+                .meta({
+                  description: 'RFC 3339 datetime string.',
+                  examples: ['2024-10-12T07:20:50.52Z'],
+                }),
+              z.null(),
+            ])
+            .meta({
+              description:
+                'RFC 3339 datetime string of when this API key was first exposed. `null` if never exposed.',
+            }),
+          expires_at: z
+            .union([
+              z.iso
+                .datetime({ offset: true })
+                .meta({
+                  description: 'RFC 3339 datetime string.',
+                  examples: ['2024-10-12T07:20:50.52Z'],
+                }),
+              z.null(),
+            ])
+            .meta({ description: 'RFC 3339 datetime string of when this API key expires.' }),
+          rotatable: z
+            .union([z.boolean(), z.null()])
+            .meta({
+              description:
+                'Whether this API key can be rotated. `null` for events that occurred before this field was introduced.',
+            }),
+          last_used_at: z
+            .union([
+              z.iso
+                .datetime({ offset: true })
+                .meta({
+                  description: 'RFC 3339 datetime string.',
+                  examples: ['2024-10-12T07:20:50.52Z'],
+                }),
+              z.null(),
+            ])
+            .meta({
+              description:
+                'RFC 3339 datetime string of when this API key was last used (accurate to within 1 hour). `null` if never used.',
+            }),
+          created_at: z.iso
+            .datetime({ offset: true })
+            .meta({
+              description:
+                'RFC 3339 datetime string of when this entity was created. Set automatically by Paddle.',
+              examples: ['2024-10-12T07:20:50.52Z'],
+            }),
+          updated_at: z.iso
+            .datetime({ offset: true })
+            .meta({
+              description:
+                'RFC 3339 datetime string of when this entity was updated. Set automatically by Paddle.',
+              examples: ['2024-10-13T07:20:50.52Z'],
+            }),
+        })
+        .meta({ description: 'New or changed entity.' }),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

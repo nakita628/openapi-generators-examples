@@ -1,0 +1,119 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { Schema } from 'effect'
+import {
+  RequestLimitExceededSchema,
+  InternalServerErrorSchema,
+  ProvisionedThroughputExceededExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  ItemCollectionSizeLimitExceededExceptionSchema,
+  ConditionalCheckFailedExceptionSchema,
+  TransactionConflictExceptionSchema,
+  ExecuteStatementOutputSchema,
+  ExecuteStatementInputSchema,
+  DuplicateItemExceptionSchema,
+} from '../components'
+
+export const xAmzTargetDynamoDb20120810ExecuteStatementHandler = new Hono().post(
+  '/#X-Amz-Target=DynamoDB_20120810.ExecuteStatement',
+  describeRoute({
+    operationId: 'ExecuteStatement',
+    description:
+      '<p>This operation allows you to perform reads and singleton writes on data stored in DynamoDB, using PartiQL.</p> <p>For PartiQL reads (<code>SELECT</code> statement), if the total number of processed items exceeds the maximum dataset size limit of 1 MB, the read stops and results are returned to the user as a <code>LastEvaluatedKey</code> value to continue the read in a subsequent operation. If the filter criteria in <code>WHERE</code> clause does not match any data, the read will return an empty result set.</p> <p>A single <code>SELECT</code> statement response can return up to the maximum number of items (if using the Limit parameter) or a maximum of 1 MB of data (and then apply any filtering to the results using <code>WHERE</code> clause). If <code>LastEvaluatedKey</code> is present in the response, you need to paginate the result set. If <code>NextToken</code> is present, you need to paginate the result set and include <code>NextToken</code>.</p>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(ExecuteStatementOutputSchema)),
+          },
+        },
+      },
+      '480': {
+        description: 'ConditionalCheckFailedException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(ConditionalCheckFailedExceptionSchema)),
+          },
+        },
+      },
+      '481': {
+        description: 'ProvisionedThroughputExceededException',
+        content: {
+          'application/json': {
+            schema: resolver(
+              Schema.toStandardSchemaV1(ProvisionedThroughputExceededExceptionSchema),
+            ),
+          },
+        },
+      },
+      '482': {
+        description: 'ResourceNotFoundException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(ResourceNotFoundExceptionSchema)),
+          },
+        },
+      },
+      '483': {
+        description: 'ItemCollectionSizeLimitExceededException',
+        content: {
+          'application/json': {
+            schema: resolver(
+              Schema.toStandardSchemaV1(ItemCollectionSizeLimitExceededExceptionSchema),
+            ),
+          },
+        },
+      },
+      '484': {
+        description: 'TransactionConflictException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(TransactionConflictExceptionSchema)),
+          },
+        },
+      },
+      '485': {
+        description: 'RequestLimitExceeded',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(RequestLimitExceededSchema)),
+          },
+        },
+      },
+      '486': {
+        description: 'InternalServerError',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(InternalServerErrorSchema)),
+          },
+        },
+      },
+      '487': {
+        description: 'DuplicateItemException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(DuplicateItemExceptionSchema)),
+          },
+        },
+      },
+    },
+  }),
+  validator(
+    'header',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+        'x-amz-date': Schema.optionalKey(Schema.String),
+        'x-amz-algorithm': Schema.optionalKey(Schema.String),
+        'x-amz-credential': Schema.optionalKey(Schema.String),
+        'x-amz-security-token': Schema.optionalKey(Schema.String),
+        'x-amz-signature': Schema.optionalKey(Schema.String),
+        'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        'x-amz-target': Schema.Literal('DynamoDB_20120810.ExecuteStatement'),
+      }),
+    ),
+  ),
+  validator('json', Schema.toStandardSchemaV1(ExecuteStatementInputSchema)),
+  (c) => { throw new Error('Not implemented') },
+)

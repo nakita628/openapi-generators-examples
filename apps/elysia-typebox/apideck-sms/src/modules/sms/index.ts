@@ -1,0 +1,145 @@
+import { Elysia } from 'elysia'
+import {
+  BadRequestResponseSchema,
+  CreateMessageResponseSchema,
+  CurrencySchema,
+  DeleteMessageResponseSchema,
+  GetMessageResponseSchema,
+  GetMessagesResponseSchema,
+  LinksSchema,
+  MessageSchema,
+  MetaSchema,
+  NotFoundResponseSchema,
+  PaymentRequiredResponseSchema,
+  UnauthorizedResponseSchema,
+  UnexpectedErrorResponseSchema,
+  UnifiedIdSchema,
+  UnprocessableResponseSchema,
+  UpdateMessageResponseSchema,
+} from '../../components/schemas'
+import { SmsModel } from './model'
+
+export const sms = new Elysia()
+  .model({
+    BadRequestResponse: BadRequestResponseSchema,
+    CreateMessageResponse: CreateMessageResponseSchema,
+    Currency: CurrencySchema,
+    DeleteMessageResponse: DeleteMessageResponseSchema,
+    GetMessageResponse: GetMessageResponseSchema,
+    GetMessagesResponse: GetMessagesResponseSchema,
+    Links: LinksSchema,
+    Message: MessageSchema,
+    Meta: MetaSchema,
+    NotFoundResponse: NotFoundResponseSchema,
+    PaymentRequiredResponse: PaymentRequiredResponseSchema,
+    UnauthorizedResponse: UnauthorizedResponseSchema,
+    UnexpectedErrorResponse: UnexpectedErrorResponseSchema,
+    UnifiedId: UnifiedIdSchema,
+    UnprocessableResponse: UnprocessableResponseSchema,
+    UpdateMessageResponse: UpdateMessageResponseSchema,
+  })
+  .get('/sms/messages', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: SmsModel.messagesAllQuery,
+    headers: SmsModel.messagesAllHeaders,
+    response: {
+      200: 'GetMessagesResponse',
+      400: 'BadRequestResponse',
+      401: 'UnauthorizedResponse',
+      402: 'PaymentRequiredResponse',
+      404: 'NotFoundResponse',
+      422: 'UnprocessableResponse',
+      default: 'UnexpectedErrorResponse',
+    },
+    detail: {
+      tags: ['Messages'],
+      summary: 'List Messages',
+      description: 'List Messages',
+      operationId: 'messagesAll',
+      security: [{ apiKey: [] }],
+    },
+  })
+  .post('/sms/messages', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: SmsModel.messagesAddQuery,
+    headers: SmsModel.messagesAddHeaders,
+    body: 'Message',
+    response: {
+      201: 'CreateMessageResponse',
+      400: 'BadRequestResponse',
+      401: 'UnauthorizedResponse',
+      402: 'PaymentRequiredResponse',
+      404: 'NotFoundResponse',
+      422: 'UnprocessableResponse',
+      default: 'UnexpectedErrorResponse',
+    },
+    detail: {
+      tags: ['Messages'],
+      summary: 'Create Message',
+      description: 'Create Message',
+      operationId: 'messagesAdd',
+      security: [{ apiKey: [] }],
+    },
+  })
+  .get('/sms/messages/:id', ({ params, query, headers }) => { throw new Error('Not implemented') }, {
+    params: SmsModel.messagesOneParams,
+    query: SmsModel.messagesOneQuery,
+    headers: SmsModel.messagesOneHeaders,
+    response: {
+      200: 'GetMessageResponse',
+      400: 'BadRequestResponse',
+      401: 'UnauthorizedResponse',
+      402: 'PaymentRequiredResponse',
+      404: 'NotFoundResponse',
+      422: 'UnprocessableResponse',
+      default: 'UnexpectedErrorResponse',
+    },
+    detail: {
+      tags: ['Messages'],
+      summary: 'Get Message',
+      description: 'Get Message',
+      operationId: 'messagesOne',
+      security: [{ apiKey: [] }],
+    },
+  })
+  .delete('/sms/messages/:id', ({ params, query, headers }) => { throw new Error('Not implemented') }, {
+    params: SmsModel.messagesDeleteParams,
+    query: SmsModel.messagesDeleteQuery,
+    headers: SmsModel.messagesDeleteHeaders,
+    response: {
+      200: 'DeleteMessageResponse',
+      400: 'BadRequestResponse',
+      401: 'UnauthorizedResponse',
+      402: 'PaymentRequiredResponse',
+      404: 'NotFoundResponse',
+      422: 'UnprocessableResponse',
+      default: 'UnexpectedErrorResponse',
+    },
+    detail: {
+      tags: ['Messages'],
+      summary: 'Delete Message',
+      description: 'Delete Message',
+      operationId: 'messagesDelete',
+      security: [{ apiKey: [] }],
+    },
+  })
+  .patch('/sms/messages/:id', ({ params, query, headers, body }) => { throw new Error('Not implemented') }, {
+    params: SmsModel.messagesUpdateParams,
+    query: SmsModel.messagesUpdateQuery,
+    headers: SmsModel.messagesUpdateHeaders,
+    body: 'Message',
+    response: {
+      200: 'UpdateMessageResponse',
+      400: 'BadRequestResponse',
+      401: 'UnauthorizedResponse',
+      402: 'PaymentRequiredResponse',
+      404: 'NotFoundResponse',
+      422: 'UnprocessableResponse',
+      default: 'UnexpectedErrorResponse',
+    },
+    detail: {
+      tags: ['Messages'],
+      summary: 'Update Message',
+      description: 'Update Message',
+      operationId: 'messagesUpdate',
+      security: [{ apiKey: [] }],
+    },
+  })

@@ -1,0 +1,86 @@
+import { Elysia } from 'elysia'
+import {
+  GetLifecyclePolicyPreviewRequestSchema,
+  GetLifecyclePolicyPreviewResponseSchema,
+  ImageActionTypeSchema,
+  ImageCountSchema,
+  ImageDigestSchema,
+  ImageIdentifierSchema,
+  ImageIdentifierListSchema,
+  ImageTagSchema,
+  ImageTagListSchema,
+  InvalidParameterExceptionSchema,
+  LifecyclePolicyPreviewFilterSchema,
+  LifecyclePolicyPreviewNotFoundExceptionSchema,
+  LifecyclePolicyPreviewResultSchema,
+  LifecyclePolicyPreviewResultListSchema,
+  LifecyclePolicyPreviewStatusSchema,
+  LifecyclePolicyPreviewSummarySchema,
+  LifecyclePolicyRuleActionSchema,
+  LifecyclePolicyRulePrioritySchema,
+  LifecyclePolicyTextSchema,
+  LifecyclePreviewMaxResultsSchema,
+  NextTokenSchema,
+  PushTimestampSchema,
+  RegistryIdSchema,
+  RepositoryNameSchema,
+  RepositoryNotFoundExceptionSchema,
+  ServerExceptionSchema,
+  TagStatusSchema,
+} from '../../components/schemas'
+import { XAmzTargetAmazonec2containerregistryV20150921GetlifecyclepolicypreviewModel } from './model'
+
+export const xAmzTargetAmazonec2containerregistryV20150921Getlifecyclepolicypreview = new Elysia()
+  .model({
+    GetLifecyclePolicyPreviewRequest: GetLifecyclePolicyPreviewRequestSchema,
+    GetLifecyclePolicyPreviewResponse: GetLifecyclePolicyPreviewResponseSchema,
+    ImageActionType: ImageActionTypeSchema,
+    ImageCount: ImageCountSchema,
+    ImageDigest: ImageDigestSchema,
+    ImageIdentifier: ImageIdentifierSchema,
+    ImageIdentifierList: ImageIdentifierListSchema,
+    ImageTag: ImageTagSchema,
+    ImageTagList: ImageTagListSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    LifecyclePolicyPreviewFilter: LifecyclePolicyPreviewFilterSchema,
+    LifecyclePolicyPreviewNotFoundException: LifecyclePolicyPreviewNotFoundExceptionSchema,
+    LifecyclePolicyPreviewResult: LifecyclePolicyPreviewResultSchema,
+    LifecyclePolicyPreviewResultList: LifecyclePolicyPreviewResultListSchema,
+    LifecyclePolicyPreviewStatus: LifecyclePolicyPreviewStatusSchema,
+    LifecyclePolicyPreviewSummary: LifecyclePolicyPreviewSummarySchema,
+    LifecyclePolicyRuleAction: LifecyclePolicyRuleActionSchema,
+    LifecyclePolicyRulePriority: LifecyclePolicyRulePrioritySchema,
+    LifecyclePolicyText: LifecyclePolicyTextSchema,
+    LifecyclePreviewMaxResults: LifecyclePreviewMaxResultsSchema,
+    NextToken: NextTokenSchema,
+    PushTimestamp: PushTimestampSchema,
+    RegistryId: RegistryIdSchema,
+    RepositoryName: RepositoryNameSchema,
+    RepositoryNotFoundException: RepositoryNotFoundExceptionSchema,
+    ServerException: ServerExceptionSchema,
+    TagStatus: TagStatusSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AmazonEC2ContainerRegistry_V20150921.GetLifecyclePolicyPreview',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query:
+        XAmzTargetAmazonec2containerregistryV20150921GetlifecyclepolicypreviewModel.GetLifecyclePolicyPreviewQuery,
+      headers:
+        XAmzTargetAmazonec2containerregistryV20150921GetlifecyclepolicypreviewModel.GetLifecyclePolicyPreviewHeaders,
+      body: 'GetLifecyclePolicyPreviewRequest',
+      response: {
+        200: 'GetLifecyclePolicyPreviewResponse',
+        480: 'ServerException',
+        481: 'InvalidParameterException',
+        482: 'RepositoryNotFoundException',
+        483: 'LifecyclePolicyPreviewNotFoundException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Retrieves the results of the lifecycle policy preview request for the specified repository.',
+        operationId: 'GetLifecyclePolicyPreview',
+      },
+    },
+  )

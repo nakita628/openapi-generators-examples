@@ -1,0 +1,67 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ChannelSchema,
+  ChannelArnSchema,
+  ChannelLatencyModeSchema,
+  ChannelNameSchema,
+  ChannelRecordingConfigurationArnSchema,
+  ChannelTypeSchema,
+  CreateChannelResponseSchema,
+  IngestEndpointSchema,
+  InsecureIngestSchema,
+  IsAuthorizedSchema,
+  PendingVerificationSchema,
+  PlaybackURLSchema,
+  ResourceNotFoundExceptionSchema,
+  ServiceQuotaExceededExceptionSchema,
+  StreamKeySchema,
+  StreamKeyArnSchema,
+  StreamKeyValueSchema,
+  TagValueSchema,
+  TagsSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { CreatechannelModel } from './model'
+
+export const createchannel = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Channel: ChannelSchema,
+    ChannelArn: ChannelArnSchema,
+    ChannelLatencyMode: ChannelLatencyModeSchema,
+    ChannelName: ChannelNameSchema,
+    ChannelRecordingConfigurationArn: ChannelRecordingConfigurationArnSchema,
+    ChannelType: ChannelTypeSchema,
+    CreateChannelResponse: CreateChannelResponseSchema,
+    IngestEndpoint: IngestEndpointSchema,
+    InsecureIngest: InsecureIngestSchema,
+    IsAuthorized: IsAuthorizedSchema,
+    PendingVerification: PendingVerificationSchema,
+    PlaybackURL: PlaybackURLSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ServiceQuotaExceededException: ServiceQuotaExceededExceptionSchema,
+    StreamKey: StreamKeySchema,
+    StreamKeyArn: StreamKeyArnSchema,
+    StreamKeyValue: StreamKeyValueSchema,
+    TagValue: TagValueSchema,
+    Tags: TagsSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/CreateChannel', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: CreatechannelModel.CreateChannelHeaders,
+    body: CreatechannelModel.CreateChannelBody,
+    response: {
+      200: 'CreateChannelResponse',
+      480: 'ResourceNotFoundException',
+      481: 'AccessDeniedException',
+      482: 'ValidationException',
+      483: 'PendingVerification',
+      484: 'ServiceQuotaExceededException',
+    },
+    detail: {
+      tags: [],
+      description: 'Creates a new channel and an associated stream key to start streaming.',
+      operationId: 'CreateChannel',
+    },
+  })

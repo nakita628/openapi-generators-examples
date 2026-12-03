@@ -1,0 +1,65 @@
+import { Hono } from 'hono'
+import { describeRoute, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import { DeletableAttributeSchema, StringSchema } from '../components'
+
+export const actionBatchDeleteAttributesHandler = new Hono()
+  .get(
+    '/#Action=BatchDeleteAttributes',
+    describeRoute({
+      operationId: 'GET_BatchDeleteAttributes',
+      description:
+        "<p> Performs multiple DeleteAttributes operations in a single call, which reduces round trips and latencies. This enables Amazon SimpleDB to optimize requests, which generally yields better throughput. </p> <note> <p> If you specify BatchDeleteAttributes without attributes or values, all the attributes for the item are deleted. </p> <p> BatchDeleteAttributes is an idempotent operation; running it multiple times on the same item or attribute doesn't result in an error. </p> <p> The BatchDeleteAttributes operation succeeds or fails in its entirety. There are no partial deletes. You can execute multiple BatchDeleteAttributes operations and other operations in parallel. However, large numbers of concurrent BatchDeleteAttributes calls can result in Service Unavailable (503) responses. </p> <p> This operation is vulnerable to exceeding the maximum URL size when making a REST request using the HTTP GET method. </p> <p> This operation does not support conditions using Expected.X.Name, Expected.X.Value, or Expected.X.Exists. </p> </note> <p> The following limitations are enforced for this operation: <ul> <li>1 MB request size</li> <li>25 item limit per BatchDeleteAttributes operation</li> </ul> </p>",
+      responses: { '200': { description: 'Success' } },
+    }),
+    validator(
+      'query',
+      type({
+        AWSAccessKeyId: 'string',
+        Action: "'BatchDeleteAttributes'",
+        SignatureMethod: 'string',
+        SignatureVersion: 'string',
+        Timestamp: 'string',
+        Version: "'2009-04-15'",
+        Signature: 'string',
+        DomainName: 'string',
+        Items: type('unknown').pipe(
+          (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+          type(
+            type(
+              type({
+                Name: type(StringSchema).and('unknown'),
+                'Attributes?': type('unknown').pipe(
+                  (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                  type(type(DeletableAttributeSchema).and('unknown')).array(),
+                ),
+              }),
+            ).and('unknown'),
+          ).array(),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=BatchDeleteAttributes',
+    describeRoute({
+      operationId: 'POST_BatchDeleteAttributes',
+      description:
+        "<p> Performs multiple DeleteAttributes operations in a single call, which reduces round trips and latencies. This enables Amazon SimpleDB to optimize requests, which generally yields better throughput. </p> <note> <p> If you specify BatchDeleteAttributes without attributes or values, all the attributes for the item are deleted. </p> <p> BatchDeleteAttributes is an idempotent operation; running it multiple times on the same item or attribute doesn't result in an error. </p> <p> The BatchDeleteAttributes operation succeeds or fails in its entirety. There are no partial deletes. You can execute multiple BatchDeleteAttributes operations and other operations in parallel. However, large numbers of concurrent BatchDeleteAttributes calls can result in Service Unavailable (503) responses. </p> <p> This operation is vulnerable to exceeding the maximum URL size when making a REST request using the HTTP GET method. </p> <p> This operation does not support conditions using Expected.X.Name, Expected.X.Value, or Expected.X.Exists. </p> </note> <p> The following limitations are enforced for this operation: <ul> <li>1 MB request size</li> <li>25 item limit per BatchDeleteAttributes operation</li> </ul> </p>",
+      responses: { '200': { description: 'Success' } },
+    }),
+    validator(
+      'query',
+      type({
+        AWSAccessKeyId: 'string',
+        Action: "'BatchDeleteAttributes'",
+        SignatureMethod: 'string',
+        SignatureVersion: 'string',
+        Timestamp: 'string',
+        Version: "'2009-04-15'",
+        Signature: 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

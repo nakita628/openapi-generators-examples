@@ -1,0 +1,4562 @@
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions, CreateMutationOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getDumpsKey() {
+  return ['dumps'] as const
+}
+
+export function getHealthKey() {
+  return ['health'] as const
+}
+
+export function getIndexesKey() {
+  return ['indexes'] as const
+}
+
+export function getKeysKey() {
+  return ['keys'] as const
+}
+
+export function getStatsKey() {
+  return ['stats'] as const
+}
+
+export function getTasksKey() {
+  return ['tasks'] as const
+}
+
+export function getVersionKey() {
+  return ['version'] as const
+}
+
+export function getPostDumpsMutationKey() {
+  return ['dumps', '/dumps', 'POST'] as const
+}
+
+export function getPostDumpsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.dumps.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.dumps.post>>, { error: null }>['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.dumps.post>[0]
+      options?: Parameters<typeof client.dumps.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostDumpsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.dumps.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostDumps<
+  TError = Exclude<Awaited<ReturnType<typeof client.dumps.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.dumps.post>>, { error: null }>['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.dumps.post>[0]
+          options?: Parameters<typeof client.dumps.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostDumpsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getHealthQueryKey() {
+  return ['health', '/health'] as const
+}
+
+export function getHealthQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.health.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.health.get>>['error'], null>,
+>(options?: Parameters<typeof client.health.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.health.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getHealthQueryKey>
+  >({
+    queryKey: getHealthQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.health.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectHealth<
+  TData = Extract<Awaited<ReturnType<typeof client.health.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.health.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.health.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getHealthQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.health.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getHealthQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getIndexesQueryKey(options?: Parameters<typeof client.indexes.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['indexes', '/indexes', keyArgs] as const
+}
+
+export function getIndexesQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.indexes.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.get>>['error'], null>,
+>(options?: Parameters<typeof client.indexes.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.indexes.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesQueryKey>
+  >({
+    queryKey: getIndexesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexes<
+  TData = Extract<Awaited<ReturnType<typeof client.indexes.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.indexes.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.indexes.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getIndexesQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostIndexesMutationKey() {
+  return ['indexes', '/indexes', 'POST'] as const
+}
+
+export function getPostIndexesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.indexes.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.indexes.post>[0]
+      options?: Parameters<typeof client.indexes.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostIndexesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostIndexes<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.indexes.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.indexes.post>[0]
+          options?: Parameters<typeof client.indexes.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostIndexesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksQueryKey() {
+  return ['indexes', '/indexes/books'] as const
+}
+
+export function getIndexesBooksQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.indexes.books.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.get>>['error'], null>,
+>(options?: Parameters<typeof client.indexes.books.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.indexes.books.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksQueryKey>
+  >({
+    queryKey: getIndexesBooksQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooks<
+  TData = Extract<Awaited<ReturnType<typeof client.indexes.books.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.indexes.books.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.indexes.books.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getIndexesBooksQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getDeleteIndexesBooksMutationKey() {
+  return ['indexes', '/indexes/books', 'DELETE'] as const
+}
+
+export function getDeleteIndexesBooksMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.delete>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.indexes.books.delete>>, { error: null }>['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.indexes.books.delete>[0]
+      options?: Parameters<typeof client.indexes.books.delete>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIndexesBooksMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteIndexesBooks<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.delete>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.indexes.books.delete>>, { error: null }>['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.indexes.books.delete>[0]
+          options?: Parameters<typeof client.indexes.books.delete>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteIndexesBooksMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPatchIndexesBooksMutationKey() {
+  return ['indexes', '/indexes/books', 'PATCH'] as const
+}
+
+export function getPatchIndexesBooksMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.patch>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.indexes.books.patch>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.indexes.books.patch>[0]
+      options?: Parameters<typeof client.indexes.books.patch>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchIndexesBooksMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPatchIndexesBooks<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.patch>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.indexes.books.patch>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.indexes.books.patch>[0]
+          options?: Parameters<typeof client.indexes.books.patch>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPatchIndexesBooksMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksDocumentsQueryKey(
+  options?: Parameters<typeof client.indexes.books.documents.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['indexes', '/indexes/books/documents', keyArgs] as const
+}
+
+export function getIndexesBooksDocumentsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.indexes.books.documents.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.documents.get>>['error'], null>,
+>(options?: Parameters<typeof client.indexes.books.documents.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.indexes.books.documents.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksDocumentsQueryKey>
+  >({
+    queryKey: getIndexesBooksDocumentsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.documents.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksDocuments<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.indexes.books.documents.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.documents.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.documents.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksDocumentsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.indexes.books.documents.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getIndexesBooksDocumentsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPutIndexesBooksDocumentsMutationKey() {
+  return ['indexes', '/indexes/books/documents', 'PUT'] as const
+}
+
+export function getPutIndexesBooksDocumentsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.documents.put>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.indexes.books.documents.put>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.indexes.books.documents.put>[0]
+      options?: Parameters<typeof client.indexes.books.documents.put>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutIndexesBooksDocumentsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.documents.put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutIndexesBooksDocuments<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.documents.put>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.documents.put>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.indexes.books.documents.put>[0]
+          options?: Parameters<typeof client.indexes.books.documents.put>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutIndexesBooksDocumentsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostIndexesBooksDocumentsMutationKey() {
+  return ['indexes', '/indexes/books/documents', 'POST'] as const
+}
+
+export function getPostIndexesBooksDocumentsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.documents.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.indexes.books.documents.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.indexes.books.documents.post>[0]
+      options?: Parameters<typeof client.indexes.books.documents.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostIndexesBooksDocumentsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.documents.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostIndexesBooksDocuments<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.documents.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.documents.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.indexes.books.documents.post>[0]
+          options?: Parameters<typeof client.indexes.books.documents.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostIndexesBooksDocumentsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteIndexesBooksDocumentsMutationKey() {
+  return ['indexes', '/indexes/books/documents', 'DELETE'] as const
+}
+
+export function getDeleteIndexesBooksDocumentsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.documents.delete>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.indexes.books.documents.delete>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.indexes.books.documents.delete>[0]
+      options?: Parameters<typeof client.indexes.books.documents.delete>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIndexesBooksDocumentsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.documents.delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteIndexesBooksDocuments<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.documents.delete>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.documents.delete>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.indexes.books.documents.delete>[0]
+          options?: Parameters<typeof client.indexes.books.documents.delete>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteIndexesBooksDocumentsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteIndexesBooksDocuments1MutationKey() {
+  return ['indexes', '/indexes/books/documents/1', 'DELETE'] as const
+}
+
+export function getDeleteIndexesBooksDocuments1MutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.documents)['1']['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.documents)['1']['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client.indexes.books.documents)['1']['delete']>[0]
+      options?: Parameters<(typeof client.indexes.books.documents)['1']['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIndexesBooksDocuments1MutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.documents['1'].delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteIndexesBooksDocuments1<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.documents)['1']['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.documents)['1']['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<(typeof client.indexes.books.documents)['1']['delete']>[0]
+          options?: Parameters<(typeof client.indexes.books.documents)['1']['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteIndexesBooksDocuments1MutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksDocuments2QueryKey(
+  options?: Parameters<(typeof client.indexes.books.documents)['2']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['indexes', '/indexes/books/documents/2', keyArgs] as const
+}
+
+export function getIndexesBooksDocuments2QueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.documents)['2']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.documents)['2']['get']>>['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client.indexes.books.documents)['2']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.documents)['2']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksDocuments2QueryKey>
+  >({
+    queryKey: getIndexesBooksDocuments2QueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.documents['2'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksDocuments2<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.documents)['2']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.documents)['2']['get']>>['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.documents)['2']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksDocuments2QueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.indexes.books.documents)['2']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getIndexesBooksDocuments2QueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostIndexesBooksDocumentsDeleteBatchMutationKey() {
+  return ['indexes', '/indexes/books/documents/delete-batch', 'POST'] as const
+}
+
+export function getPostIndexesBooksDocumentsDeleteBatchMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.documents)['delete-batch']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.documents)['delete-batch']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client.indexes.books.documents)['delete-batch']['post']>[0]
+      options?: Parameters<(typeof client.indexes.books.documents)['delete-batch']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostIndexesBooksDocumentsDeleteBatchMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.documents['delete-batch'].post(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostIndexesBooksDocumentsDeleteBatch<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.documents)['delete-batch']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.documents)['delete-batch']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<(typeof client.indexes.books.documents)['delete-batch']['post']>[0]
+          options?: Parameters<(typeof client.indexes.books.documents)['delete-batch']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostIndexesBooksDocumentsDeleteBatchMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksSearchQueryKey(
+  options?: Parameters<typeof client.indexes.books.search.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['indexes', '/indexes/books/search', keyArgs] as const
+}
+
+export function getIndexesBooksSearchQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.indexes.books.search.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.search.get>>['error'], null>,
+>(options?: Parameters<typeof client.indexes.books.search.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.indexes.books.search.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksSearchQueryKey>
+  >({
+    queryKey: getIndexesBooksSearchQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.search.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksSearch<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.indexes.books.search.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.search.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.search.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksSearchQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.indexes.books.search.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getIndexesBooksSearchQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostIndexesBooksSearchMutationKey() {
+  return ['indexes', '/indexes/books/search', 'POST'] as const
+}
+
+export function getPostIndexesBooksSearchMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.search.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.indexes.books.search.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.indexes.books.search.post>[0]
+      options?: Parameters<typeof client.indexes.books.search.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostIndexesBooksSearchMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.search.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostIndexesBooksSearch<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.search.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.search.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.indexes.books.search.post>[0]
+          options?: Parameters<typeof client.indexes.books.search.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostIndexesBooksSearchMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksSettingsQueryKey() {
+  return ['indexes', '/indexes/books/settings'] as const
+}
+
+export function getIndexesBooksSettingsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.indexes.books.settings.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.settings.get>>['error'], null>,
+>(options?: Parameters<typeof client.indexes.books.settings.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.indexes.books.settings.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksSettingsQueryKey>
+  >({
+    queryKey: getIndexesBooksSettingsQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.settings.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksSettings<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.indexes.books.settings.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.settings.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.settings.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksSettingsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.indexes.books.settings.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getIndexesBooksSettingsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getDeleteIndexesBooksSettingsMutationKey() {
+  return ['indexes', '/indexes/books/settings', 'DELETE'] as const
+}
+
+export function getDeleteIndexesBooksSettingsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.settings.delete>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.indexes.books.settings.delete>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.indexes.books.settings.delete>[0]
+      options?: Parameters<typeof client.indexes.books.settings.delete>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIndexesBooksSettingsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings.delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteIndexesBooksSettings<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.settings.delete>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.settings.delete>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.indexes.books.settings.delete>[0]
+          options?: Parameters<typeof client.indexes.books.settings.delete>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteIndexesBooksSettingsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPatchIndexesBooksSettingsMutationKey() {
+  return ['indexes', '/indexes/books/settings', 'PATCH'] as const
+}
+
+export function getPatchIndexesBooksSettingsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.settings.patch>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.indexes.books.settings.patch>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.indexes.books.settings.patch>[0]
+      options?: Parameters<typeof client.indexes.books.settings.patch>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchIndexesBooksSettingsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings.patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPatchIndexesBooksSettings<
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.settings.patch>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.settings.patch>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.indexes.books.settings.patch>[0]
+          options?: Parameters<typeof client.indexes.books.settings.patch>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPatchIndexesBooksSettingsMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksSettingsDisplayedAttributesQueryKey() {
+  return ['indexes', '/indexes/books/settings/displayed-attributes'] as const
+}
+
+export function getIndexesBooksSettingsDisplayedAttributesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['displayed-attributes']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['displayed-attributes']['get']>
+    >['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client.indexes.books.settings)['displayed-attributes']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['displayed-attributes']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksSettingsDisplayedAttributesQueryKey>
+  >({
+    queryKey: getIndexesBooksSettingsDisplayedAttributesQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.settings['displayed-attributes'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksSettingsDisplayedAttributes<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['displayed-attributes']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['displayed-attributes']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client.indexes.books.settings)['displayed-attributes']['get']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksSettingsDisplayedAttributesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.indexes.books.settings)['displayed-attributes']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getIndexesBooksSettingsDisplayedAttributesQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutIndexesBooksSettingsDisplayedAttributesMutationKey() {
+  return ['indexes', '/indexes/books/settings/displayed-attributes', 'PUT'] as const
+}
+
+export function getPutIndexesBooksSettingsDisplayedAttributesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['displayed-attributes']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['displayed-attributes']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client.indexes.books.settings)['displayed-attributes']['put']>[0]
+      options?: Parameters<(typeof client.indexes.books.settings)['displayed-attributes']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutIndexesBooksSettingsDisplayedAttributesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['displayed-attributes'].put(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutIndexesBooksSettingsDisplayedAttributes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['displayed-attributes']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client.indexes.books.settings)['displayed-attributes']['put']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<(typeof client.indexes.books.settings)['displayed-attributes']['put']>[0]
+          options?: Parameters<
+            (typeof client.indexes.books.settings)['displayed-attributes']['put']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutIndexesBooksSettingsDisplayedAttributesMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteIndexesBooksSettingsDisplayedAttributesMutationKey() {
+  return ['indexes', '/indexes/books/settings/displayed-attributes', 'DELETE'] as const
+}
+
+export function getDeleteIndexesBooksSettingsDisplayedAttributesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['displayed-attributes']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['displayed-attributes']['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<(typeof client.indexes.books.settings)['displayed-attributes']['delete']>[0]
+      options?: Parameters<
+        (typeof client.indexes.books.settings)['displayed-attributes']['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIndexesBooksSettingsDisplayedAttributesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['displayed-attributes'].delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteIndexesBooksSettingsDisplayedAttributes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['displayed-attributes']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client.indexes.books.settings)['displayed-attributes']['delete']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            (typeof client.indexes.books.settings)['displayed-attributes']['delete']
+          >[0]
+          options?: Parameters<
+            (typeof client.indexes.books.settings)['displayed-attributes']['delete']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteIndexesBooksSettingsDisplayedAttributesMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksSettingsDistinctAttributeQueryKey() {
+  return ['indexes', '/indexes/books/settings/distinct-attribute'] as const
+}
+
+export function getIndexesBooksSettingsDistinctAttributeQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['distinct-attribute']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['distinct-attribute']['get']>
+    >['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client.indexes.books.settings)['distinct-attribute']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['distinct-attribute']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksSettingsDistinctAttributeQueryKey>
+  >({
+    queryKey: getIndexesBooksSettingsDistinctAttributeQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.settings['distinct-attribute'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksSettingsDistinctAttribute<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['distinct-attribute']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['distinct-attribute']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.settings)['distinct-attribute']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksSettingsDistinctAttributeQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.indexes.books.settings)['distinct-attribute']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getIndexesBooksSettingsDistinctAttributeQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutIndexesBooksSettingsDistinctAttributeMutationKey() {
+  return ['indexes', '/indexes/books/settings/distinct-attribute', 'PUT'] as const
+}
+
+export function getPutIndexesBooksSettingsDistinctAttributeMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['distinct-attribute']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['distinct-attribute']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client.indexes.books.settings)['distinct-attribute']['put']>[0]
+      options?: Parameters<(typeof client.indexes.books.settings)['distinct-attribute']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutIndexesBooksSettingsDistinctAttributeMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['distinct-attribute'].put(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutIndexesBooksSettingsDistinctAttribute<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['distinct-attribute']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.settings)['distinct-attribute']['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<(typeof client.indexes.books.settings)['distinct-attribute']['put']>[0]
+          options?: Parameters<
+            (typeof client.indexes.books.settings)['distinct-attribute']['put']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutIndexesBooksSettingsDistinctAttributeMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteIndexesBooksSettingsDistinctAttributeMutationKey() {
+  return ['indexes', '/indexes/books/settings/distinct-attribute', 'DELETE'] as const
+}
+
+export function getDeleteIndexesBooksSettingsDistinctAttributeMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['distinct-attribute']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['distinct-attribute']['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<(typeof client.indexes.books.settings)['distinct-attribute']['delete']>[0]
+      options?: Parameters<
+        (typeof client.indexes.books.settings)['distinct-attribute']['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIndexesBooksSettingsDistinctAttributeMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['distinct-attribute'].delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteIndexesBooksSettingsDistinctAttribute<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['distinct-attribute']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client.indexes.books.settings)['distinct-attribute']['delete']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            (typeof client.indexes.books.settings)['distinct-attribute']['delete']
+          >[0]
+          options?: Parameters<
+            (typeof client.indexes.books.settings)['distinct-attribute']['delete']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteIndexesBooksSettingsDistinctAttributeMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksSettingsFacetingQueryKey() {
+  return ['indexes', '/indexes/books/settings/faceting'] as const
+}
+
+export function getIndexesBooksSettingsFacetingQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.indexes.books.settings.faceting.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.faceting.get>>['error'],
+    null
+  >,
+>(options?: Parameters<typeof client.indexes.books.settings.faceting.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.indexes.books.settings.faceting.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksSettingsFacetingQueryKey>
+  >({
+    queryKey: getIndexesBooksSettingsFacetingQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.settings.faceting.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksSettingsFaceting<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.indexes.books.settings.faceting.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.faceting.get>>['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.settings.faceting.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksSettingsFacetingQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.indexes.books.settings.faceting.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getIndexesBooksSettingsFacetingQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getDeleteIndexesBooksSettingsFacetingMutationKey() {
+  return ['indexes', '/indexes/books/settings/faceting', 'DELETE'] as const
+}
+
+export function getDeleteIndexesBooksSettingsFacetingMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.faceting.delete>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.indexes.books.settings.faceting.delete>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.indexes.books.settings.faceting.delete>[0]
+      options?: Parameters<typeof client.indexes.books.settings.faceting.delete>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIndexesBooksSettingsFacetingMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings.faceting.delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteIndexesBooksSettingsFaceting<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.faceting.delete>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.settings.faceting.delete>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.indexes.books.settings.faceting.delete>[0]
+          options?: Parameters<typeof client.indexes.books.settings.faceting.delete>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteIndexesBooksSettingsFacetingMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPatchIndexesBooksSettingsFacetingMutationKey() {
+  return ['indexes', '/indexes/books/settings/faceting', 'PATCH'] as const
+}
+
+export function getPatchIndexesBooksSettingsFacetingMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.faceting.patch>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.indexes.books.settings.faceting.patch>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.indexes.books.settings.faceting.patch>[0]
+      options?: Parameters<typeof client.indexes.books.settings.faceting.patch>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchIndexesBooksSettingsFacetingMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings.faceting.patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPatchIndexesBooksSettingsFaceting<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.faceting.patch>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.settings.faceting.patch>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.indexes.books.settings.faceting.patch>[0]
+          options?: Parameters<typeof client.indexes.books.settings.faceting.patch>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPatchIndexesBooksSettingsFacetingMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksSettingsFilterableAttributesQueryKey() {
+  return ['indexes', '/indexes/books/settings/filterable-attributes'] as const
+}
+
+export function getIndexesBooksSettingsFilterableAttributesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['filterable-attributes']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['filterable-attributes']['get']>
+    >['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client.indexes.books.settings)['filterable-attributes']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['filterable-attributes']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksSettingsFilterableAttributesQueryKey>
+  >({
+    queryKey: getIndexesBooksSettingsFilterableAttributesQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.settings['filterable-attributes'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksSettingsFilterableAttributes<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['filterable-attributes']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['filterable-attributes']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client.indexes.books.settings)['filterable-attributes']['get']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksSettingsFilterableAttributesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.indexes.books.settings)['filterable-attributes']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getIndexesBooksSettingsFilterableAttributesQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutIndexesBooksSettingsFilterableAttributesMutationKey() {
+  return ['indexes', '/indexes/books/settings/filterable-attributes', 'PUT'] as const
+}
+
+export function getPutIndexesBooksSettingsFilterableAttributesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['filterable-attributes']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['filterable-attributes']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client.indexes.books.settings)['filterable-attributes']['put']>[0]
+      options?: Parameters<
+        (typeof client.indexes.books.settings)['filterable-attributes']['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutIndexesBooksSettingsFilterableAttributesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['filterable-attributes'].put(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutIndexesBooksSettingsFilterableAttributes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['filterable-attributes']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client.indexes.books.settings)['filterable-attributes']['put']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<
+            (typeof client.indexes.books.settings)['filterable-attributes']['put']
+          >[0]
+          options?: Parameters<
+            (typeof client.indexes.books.settings)['filterable-attributes']['put']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutIndexesBooksSettingsFilterableAttributesMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteIndexesBooksSettingsFilterableAttributesMutationKey() {
+  return ['indexes', '/indexes/books/settings/filterable-attributes', 'DELETE'] as const
+}
+
+export function getDeleteIndexesBooksSettingsFilterableAttributesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['filterable-attributes']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<(typeof client.indexes.books.settings)['filterable-attributes']['delete']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        (typeof client.indexes.books.settings)['filterable-attributes']['delete']
+      >[0]
+      options?: Parameters<
+        (typeof client.indexes.books.settings)['filterable-attributes']['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIndexesBooksSettingsFilterableAttributesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['filterable-attributes'].delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteIndexesBooksSettingsFilterableAttributes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['filterable-attributes']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client.indexes.books.settings)['filterable-attributes']['delete']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            (typeof client.indexes.books.settings)['filterable-attributes']['delete']
+          >[0]
+          options?: Parameters<
+            (typeof client.indexes.books.settings)['filterable-attributes']['delete']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteIndexesBooksSettingsFilterableAttributesMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksSettingsPaginationQueryKey() {
+  return ['indexes', '/indexes/books/settings/pagination'] as const
+}
+
+export function getIndexesBooksSettingsPaginationQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.indexes.books.settings.pagination.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.pagination.get>>['error'],
+    null
+  >,
+>(options?: Parameters<typeof client.indexes.books.settings.pagination.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.indexes.books.settings.pagination.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksSettingsPaginationQueryKey>
+  >({
+    queryKey: getIndexesBooksSettingsPaginationQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.settings.pagination.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksSettingsPagination<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.indexes.books.settings.pagination.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.pagination.get>>['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.settings.pagination.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksSettingsPaginationQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.indexes.books.settings.pagination.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getIndexesBooksSettingsPaginationQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getDeleteIndexesBooksSettingsPaginationMutationKey() {
+  return ['indexes', '/indexes/books/settings/pagination', 'DELETE'] as const
+}
+
+export function getDeleteIndexesBooksSettingsPaginationMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.pagination.delete>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.indexes.books.settings.pagination.delete>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.indexes.books.settings.pagination.delete>[0]
+      options?: Parameters<typeof client.indexes.books.settings.pagination.delete>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIndexesBooksSettingsPaginationMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings.pagination.delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteIndexesBooksSettingsPagination<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.pagination.delete>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.settings.pagination.delete>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.indexes.books.settings.pagination.delete>[0]
+          options?: Parameters<typeof client.indexes.books.settings.pagination.delete>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteIndexesBooksSettingsPaginationMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPatchIndexesBooksSettingsPaginationMutationKey() {
+  return ['indexes', '/indexes/books/settings/pagination', 'PATCH'] as const
+}
+
+export function getPatchIndexesBooksSettingsPaginationMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.pagination.patch>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.indexes.books.settings.pagination.patch>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.indexes.books.settings.pagination.patch>[0]
+      options?: Parameters<typeof client.indexes.books.settings.pagination.patch>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchIndexesBooksSettingsPaginationMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings.pagination.patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPatchIndexesBooksSettingsPagination<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.pagination.patch>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.settings.pagination.patch>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.indexes.books.settings.pagination.patch>[0]
+          options?: Parameters<typeof client.indexes.books.settings.pagination.patch>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPatchIndexesBooksSettingsPaginationMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksSettingsRankingRulesQueryKey() {
+  return ['indexes', '/indexes/books/settings/ranking-rules'] as const
+}
+
+export function getIndexesBooksSettingsRankingRulesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['ranking-rules']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['ranking-rules']['get']>>['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client.indexes.books.settings)['ranking-rules']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['ranking-rules']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksSettingsRankingRulesQueryKey>
+  >({
+    queryKey: getIndexesBooksSettingsRankingRulesQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.settings['ranking-rules'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksSettingsRankingRules<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['ranking-rules']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['ranking-rules']['get']>>['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.settings)['ranking-rules']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksSettingsRankingRulesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.indexes.books.settings)['ranking-rules']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getIndexesBooksSettingsRankingRulesQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutIndexesBooksSettingsRankingRulesMutationKey() {
+  return ['indexes', '/indexes/books/settings/ranking-rules', 'PUT'] as const
+}
+
+export function getPutIndexesBooksSettingsRankingRulesMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['ranking-rules']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['ranking-rules']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client.indexes.books.settings)['ranking-rules']['put']>[0]
+      options?: Parameters<(typeof client.indexes.books.settings)['ranking-rules']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutIndexesBooksSettingsRankingRulesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['ranking-rules'].put(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutIndexesBooksSettingsRankingRules<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['ranking-rules']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.settings)['ranking-rules']['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<(typeof client.indexes.books.settings)['ranking-rules']['put']>[0]
+          options?: Parameters<(typeof client.indexes.books.settings)['ranking-rules']['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutIndexesBooksSettingsRankingRulesMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteIndexesBooksSettingsRankingRulesMutationKey() {
+  return ['indexes', '/indexes/books/settings/ranking-rules', 'DELETE'] as const
+}
+
+export function getDeleteIndexesBooksSettingsRankingRulesMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['ranking-rules']['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['ranking-rules']['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<(typeof client.indexes.books.settings)['ranking-rules']['delete']>[0]
+      options?: Parameters<(typeof client.indexes.books.settings)['ranking-rules']['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIndexesBooksSettingsRankingRulesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['ranking-rules'].delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteIndexesBooksSettingsRankingRules<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['ranking-rules']['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.settings)['ranking-rules']['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<(typeof client.indexes.books.settings)['ranking-rules']['delete']>[0]
+          options?: Parameters<(typeof client.indexes.books.settings)['ranking-rules']['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteIndexesBooksSettingsRankingRulesMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksSettingsSearchableAttributesQueryKey() {
+  return ['indexes', '/indexes/books/settings/searchable-attributes'] as const
+}
+
+export function getIndexesBooksSettingsSearchableAttributesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['searchable-attributes']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['searchable-attributes']['get']>
+    >['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client.indexes.books.settings)['searchable-attributes']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['searchable-attributes']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksSettingsSearchableAttributesQueryKey>
+  >({
+    queryKey: getIndexesBooksSettingsSearchableAttributesQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.settings['searchable-attributes'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksSettingsSearchableAttributes<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['searchable-attributes']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['searchable-attributes']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client.indexes.books.settings)['searchable-attributes']['get']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksSettingsSearchableAttributesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.indexes.books.settings)['searchable-attributes']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getIndexesBooksSettingsSearchableAttributesQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutIndexesBooksSettingsSearchableAttributesMutationKey() {
+  return ['indexes', '/indexes/books/settings/searchable-attributes', 'PUT'] as const
+}
+
+export function getPutIndexesBooksSettingsSearchableAttributesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['searchable-attributes']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['searchable-attributes']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client.indexes.books.settings)['searchable-attributes']['put']>[0]
+      options?: Parameters<
+        (typeof client.indexes.books.settings)['searchable-attributes']['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutIndexesBooksSettingsSearchableAttributesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['searchable-attributes'].put(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutIndexesBooksSettingsSearchableAttributes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['searchable-attributes']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client.indexes.books.settings)['searchable-attributes']['put']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<
+            (typeof client.indexes.books.settings)['searchable-attributes']['put']
+          >[0]
+          options?: Parameters<
+            (typeof client.indexes.books.settings)['searchable-attributes']['put']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutIndexesBooksSettingsSearchableAttributesMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteIndexesBooksSettingsSearchableAttributesMutationKey() {
+  return ['indexes', '/indexes/books/settings/searchable-attributes', 'DELETE'] as const
+}
+
+export function getDeleteIndexesBooksSettingsSearchableAttributesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['searchable-attributes']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<(typeof client.indexes.books.settings)['searchable-attributes']['delete']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        (typeof client.indexes.books.settings)['searchable-attributes']['delete']
+      >[0]
+      options?: Parameters<
+        (typeof client.indexes.books.settings)['searchable-attributes']['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIndexesBooksSettingsSearchableAttributesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['searchable-attributes'].delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteIndexesBooksSettingsSearchableAttributes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['searchable-attributes']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client.indexes.books.settings)['searchable-attributes']['delete']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            (typeof client.indexes.books.settings)['searchable-attributes']['delete']
+          >[0]
+          options?: Parameters<
+            (typeof client.indexes.books.settings)['searchable-attributes']['delete']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteIndexesBooksSettingsSearchableAttributesMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksSettingsSortableAttributesQueryKey() {
+  return ['indexes', '/indexes/books/settings/sortable-attributes'] as const
+}
+
+export function getIndexesBooksSettingsSortableAttributesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['sortable-attributes']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['sortable-attributes']['get']>
+    >['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client.indexes.books.settings)['sortable-attributes']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['sortable-attributes']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksSettingsSortableAttributesQueryKey>
+  >({
+    queryKey: getIndexesBooksSettingsSortableAttributesQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.settings['sortable-attributes'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksSettingsSortableAttributes<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['sortable-attributes']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['sortable-attributes']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.settings)['sortable-attributes']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksSettingsSortableAttributesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.indexes.books.settings)['sortable-attributes']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getIndexesBooksSettingsSortableAttributesQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutIndexesBooksSettingsSortableAttributesMutationKey() {
+  return ['indexes', '/indexes/books/settings/sortable-attributes', 'PUT'] as const
+}
+
+export function getPutIndexesBooksSettingsSortableAttributesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['sortable-attributes']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['sortable-attributes']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client.indexes.books.settings)['sortable-attributes']['put']>[0]
+      options?: Parameters<(typeof client.indexes.books.settings)['sortable-attributes']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutIndexesBooksSettingsSortableAttributesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['sortable-attributes'].put(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutIndexesBooksSettingsSortableAttributes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['sortable-attributes']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.settings)['sortable-attributes']['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<(typeof client.indexes.books.settings)['sortable-attributes']['put']>[0]
+          options?: Parameters<
+            (typeof client.indexes.books.settings)['sortable-attributes']['put']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutIndexesBooksSettingsSortableAttributesMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteIndexesBooksSettingsSortableAttributesMutationKey() {
+  return ['indexes', '/indexes/books/settings/sortable-attributes', 'DELETE'] as const
+}
+
+export function getDeleteIndexesBooksSettingsSortableAttributesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['sortable-attributes']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['sortable-attributes']['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<(typeof client.indexes.books.settings)['sortable-attributes']['delete']>[0]
+      options?: Parameters<
+        (typeof client.indexes.books.settings)['sortable-attributes']['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIndexesBooksSettingsSortableAttributesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['sortable-attributes'].delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteIndexesBooksSettingsSortableAttributes<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['sortable-attributes']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client.indexes.books.settings)['sortable-attributes']['delete']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            (typeof client.indexes.books.settings)['sortable-attributes']['delete']
+          >[0]
+          options?: Parameters<
+            (typeof client.indexes.books.settings)['sortable-attributes']['delete']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteIndexesBooksSettingsSortableAttributesMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksSettingsStopWordsQueryKey() {
+  return ['indexes', '/indexes/books/settings/stop-words'] as const
+}
+
+export function getIndexesBooksSettingsStopWordsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['stop-words']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['stop-words']['get']>>['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client.indexes.books.settings)['stop-words']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['stop-words']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksSettingsStopWordsQueryKey>
+  >({
+    queryKey: getIndexesBooksSettingsStopWordsQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.settings['stop-words'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksSettingsStopWords<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['stop-words']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['stop-words']['get']>>['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.settings)['stop-words']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksSettingsStopWordsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.indexes.books.settings)['stop-words']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getIndexesBooksSettingsStopWordsQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutIndexesBooksSettingsStopWordsMutationKey() {
+  return ['indexes', '/indexes/books/settings/stop-words', 'PUT'] as const
+}
+
+export function getPutIndexesBooksSettingsStopWordsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['stop-words']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['stop-words']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client.indexes.books.settings)['stop-words']['put']>[0]
+      options?: Parameters<(typeof client.indexes.books.settings)['stop-words']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutIndexesBooksSettingsStopWordsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['stop-words'].put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutIndexesBooksSettingsStopWords<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['stop-words']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.settings)['stop-words']['put']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<(typeof client.indexes.books.settings)['stop-words']['put']>[0]
+          options?: Parameters<(typeof client.indexes.books.settings)['stop-words']['put']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutIndexesBooksSettingsStopWordsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteIndexesBooksSettingsStopWordsMutationKey() {
+  return ['indexes', '/indexes/books/settings/stop-words', 'DELETE'] as const
+}
+
+export function getDeleteIndexesBooksSettingsStopWordsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['stop-words']['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['stop-words']['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<(typeof client.indexes.books.settings)['stop-words']['delete']>[0]
+      options?: Parameters<(typeof client.indexes.books.settings)['stop-words']['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIndexesBooksSettingsStopWordsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['stop-words'].delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteIndexesBooksSettingsStopWords<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['stop-words']['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.settings)['stop-words']['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<(typeof client.indexes.books.settings)['stop-words']['delete']>[0]
+          options?: Parameters<(typeof client.indexes.books.settings)['stop-words']['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteIndexesBooksSettingsStopWordsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksSettingsSynonymsQueryKey() {
+  return ['indexes', '/indexes/books/settings/synonyms'] as const
+}
+
+export function getIndexesBooksSettingsSynonymsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.indexes.books.settings.synonyms.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.synonyms.get>>['error'],
+    null
+  >,
+>(options?: Parameters<typeof client.indexes.books.settings.synonyms.get>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.indexes.books.settings.synonyms.get>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksSettingsSynonymsQueryKey>
+  >({
+    queryKey: getIndexesBooksSettingsSynonymsQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.settings.synonyms.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksSettingsSynonyms<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.indexes.books.settings.synonyms.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.synonyms.get>>['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.settings.synonyms.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksSettingsSynonymsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.indexes.books.settings.synonyms.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getIndexesBooksSettingsSynonymsQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getPutIndexesBooksSettingsSynonymsMutationKey() {
+  return ['indexes', '/indexes/books/settings/synonyms', 'PUT'] as const
+}
+
+export function getPutIndexesBooksSettingsSynonymsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.synonyms.put>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.indexes.books.settings.synonyms.put>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.indexes.books.settings.synonyms.put>[0]
+      options?: Parameters<typeof client.indexes.books.settings.synonyms.put>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutIndexesBooksSettingsSynonymsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings.synonyms.put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutIndexesBooksSettingsSynonyms<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.synonyms.put>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.settings.synonyms.put>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.indexes.books.settings.synonyms.put>[0]
+          options?: Parameters<typeof client.indexes.books.settings.synonyms.put>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPutIndexesBooksSettingsSynonymsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteIndexesBooksSettingsSynonymsMutationKey() {
+  return ['indexes', '/indexes/books/settings/synonyms', 'DELETE'] as const
+}
+
+export function getDeleteIndexesBooksSettingsSynonymsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.synonyms.delete>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.indexes.books.settings.synonyms.delete>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.indexes.books.settings.synonyms.delete>[0]
+      options?: Parameters<typeof client.indexes.books.settings.synonyms.delete>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIndexesBooksSettingsSynonymsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings.synonyms.delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteIndexesBooksSettingsSynonyms<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.indexes.books.settings.synonyms.delete>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.settings.synonyms.delete>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.indexes.books.settings.synonyms.delete>[0]
+          options?: Parameters<typeof client.indexes.books.settings.synonyms.delete>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteIndexesBooksSettingsSynonymsMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksSettingsTypoToleranceQueryKey() {
+  return ['indexes', '/indexes/books/settings/typo-tolerance'] as const
+}
+
+export function getIndexesBooksSettingsTypoToleranceQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['typo-tolerance']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['typo-tolerance']['get']>>['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client.indexes.books.settings)['typo-tolerance']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['typo-tolerance']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksSettingsTypoToleranceQueryKey>
+  >({
+    queryKey: getIndexesBooksSettingsTypoToleranceQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.settings['typo-tolerance'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksSettingsTypoTolerance<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['typo-tolerance']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['typo-tolerance']['get']>>['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.settings)['typo-tolerance']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksSettingsTypoToleranceQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.indexes.books.settings)['typo-tolerance']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getIndexesBooksSettingsTypoToleranceQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getDeleteIndexesBooksSettingsTypoToleranceMutationKey() {
+  return ['indexes', '/indexes/books/settings/typo-tolerance', 'DELETE'] as const
+}
+
+export function getDeleteIndexesBooksSettingsTypoToleranceMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['typo-tolerance']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['typo-tolerance']['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<(typeof client.indexes.books.settings)['typo-tolerance']['delete']>[0]
+      options?: Parameters<(typeof client.indexes.books.settings)['typo-tolerance']['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteIndexesBooksSettingsTypoToleranceMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['typo-tolerance'].delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteIndexesBooksSettingsTypoTolerance<
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.indexes.books.settings)['typo-tolerance']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.settings)['typo-tolerance']['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<(typeof client.indexes.books.settings)['typo-tolerance']['delete']>[0]
+          options?: Parameters<
+            (typeof client.indexes.books.settings)['typo-tolerance']['delete']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteIndexesBooksSettingsTypoToleranceMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPatchIndexesBooksSettingsTypoToleranceMutationKey() {
+  return ['indexes', '/indexes/books/settings/typo-tolerance', 'PATCH'] as const
+}
+
+export function getPatchIndexesBooksSettingsTypoToleranceMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['typo-tolerance']['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes.books.settings)['typo-tolerance']['patch']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client.indexes.books.settings)['typo-tolerance']['patch']>[0]
+      options?: Parameters<(typeof client.indexes.books.settings)['typo-tolerance']['patch']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchIndexesBooksSettingsTypoToleranceMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes.books.settings['typo-tolerance'].patch(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPatchIndexesBooksSettingsTypoTolerance<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes.books.settings)['typo-tolerance']['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes.books.settings)['typo-tolerance']['patch']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<(typeof client.indexes.books.settings)['typo-tolerance']['patch']>[0]
+          options?: Parameters<(typeof client.indexes.books.settings)['typo-tolerance']['patch']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPatchIndexesBooksSettingsTypoToleranceMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getIndexesBooksStatsQueryKey() {
+  return ['indexes', '/indexes/books/stats'] as const
+}
+
+export function getIndexesBooksStatsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.indexes.books.stats.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.stats.get>>['error'], null>,
+>(options?: Parameters<typeof client.indexes.books.stats.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.indexes.books.stats.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexesBooksStatsQueryKey>
+  >({
+    queryKey: getIndexesBooksStatsQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.indexes.books.stats.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndexesBooksStats<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.indexes.books.stats.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.indexes.books.stats.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.indexes.books.stats.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexesBooksStatsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.indexes.books.stats.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getIndexesBooksStatsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostIndexesSwapIndexesMutationKey() {
+  return ['indexes', '/indexes/swap-indexes', 'POST'] as const
+}
+
+export function getPostIndexesSwapIndexesMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes)['swap-indexes']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.indexes)['swap-indexes']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client.indexes)['swap-indexes']['post']>[0]
+      options?: Parameters<(typeof client.indexes)['swap-indexes']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostIndexesSwapIndexesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.indexes['swap-indexes'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostIndexesSwapIndexes<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.indexes)['swap-indexes']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.indexes)['swap-indexes']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<(typeof client.indexes)['swap-indexes']['post']>[0]
+          options?: Parameters<(typeof client.indexes)['swap-indexes']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostIndexesSwapIndexesMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getKeysQueryKey(options?: Parameters<typeof client.keys.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['keys', '/keys', keyArgs] as const
+}
+
+export function getKeysQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.keys.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.keys.get>>['error'], null>,
+>(options?: Parameters<typeof client.keys.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.keys.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getKeysQueryKey>
+  >({
+    queryKey: getKeysQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.keys.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectKeys<
+  TData = Extract<Awaited<ReturnType<typeof client.keys.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.keys.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.keys.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getKeysQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.keys.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getKeysQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostKeysMutationKey() {
+  return ['keys', '/keys', 'POST'] as const
+}
+
+export function getPostKeysMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.keys.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.keys.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.keys.post>[0]
+      options?: Parameters<typeof client.keys.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostKeysMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.keys.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostKeys<
+  TError = Exclude<Awaited<ReturnType<typeof client.keys.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.keys.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.keys.post>[0]
+          options?: Parameters<typeof client.keys.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostKeysMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getKeysL8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705QueryKey() {
+  return [
+    'keys',
+    '/keys/L8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705',
+  ] as const
+}
+
+export function getKeysL8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705QueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        typeof client.keys.L8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705.get
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        typeof client.keys.L8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705.get
+      >
+    >['error'],
+    null
+  >,
+>(
+  options?: Parameters<
+    typeof client.keys.L8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705.get
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          typeof client.keys.L8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705.get
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<
+      typeof getKeysL8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705QueryKey
+    >
+  >({
+    queryKey:
+      getKeysL8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705QueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } =
+        await client.keys.L8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705.get(
+          { ...options, fetch: { ...options?.fetch, signal } },
+        )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectKeysL8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        typeof client.keys.L8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705.get
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        typeof client.keys.L8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705.get
+      >
+    >['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              typeof client.keys.L8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705.get
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<
+          typeof getKeysL8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705QueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      typeof client.keys.L8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705.get
+    >[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getKeysL8l05tFb188aab693735bbaf1f898b9902fb39f865160d39dddba2b47b940115a0430705QueryOptions<
+        TData,
+        TError
+      >(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getDeleteKeysKN2aK9EO8a7b627e425717d9196c8081552ca004e513545ed178f8a56981dbd3080d4a5bMutationKey() {
+  return [
+    'keys',
+    '/keys/kN2aK9EO8a7b627e425717d9196c8081552ca004e513545ed178f8a56981dbd3080d4a5b',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteKeysKN2aK9EO8a7b627e425717d9196c8081552ca004e513545ed178f8a56981dbd3080d4a5bMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        typeof client.keys.kN2aK9EO8a7b627e425717d9196c8081552ca004e513545ed178f8a56981dbd3080d4a5b.delete
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          typeof client.keys.kN2aK9EO8a7b627e425717d9196c8081552ca004e513545ed178f8a56981dbd3080d4a5b.delete
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        typeof client.keys.kN2aK9EO8a7b627e425717d9196c8081552ca004e513545ed178f8a56981dbd3080d4a5b.delete
+      >[0]
+      options?: Parameters<
+        typeof client.keys.kN2aK9EO8a7b627e425717d9196c8081552ca004e513545ed178f8a56981dbd3080d4a5b.delete
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey:
+      getDeleteKeysKN2aK9EO8a7b627e425717d9196c8081552ca004e513545ed178f8a56981dbd3080d4a5bMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } =
+        await client.keys.kN2aK9EO8a7b627e425717d9196c8081552ca004e513545ed178f8a56981dbd3080d4a5b.delete(
+          body,
+          options,
+        )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteKeysKN2aK9EO8a7b627e425717d9196c8081552ca004e513545ed178f8a56981dbd3080d4a5b<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        typeof client.keys.kN2aK9EO8a7b627e425717d9196c8081552ca004e513545ed178f8a56981dbd3080d4a5b.delete
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              typeof client.keys.kN2aK9EO8a7b627e425717d9196c8081552ca004e513545ed178f8a56981dbd3080d4a5b.delete
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            typeof client.keys.kN2aK9EO8a7b627e425717d9196c8081552ca004e513545ed178f8a56981dbd3080d4a5b.delete
+          >[0]
+          options?: Parameters<
+            typeof client.keys.kN2aK9EO8a7b627e425717d9196c8081552ca004e513545ed178f8a56981dbd3080d4a5b.delete
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteKeysKN2aK9EO8a7b627e425717d9196c8081552ca004e513545ed178f8a56981dbd3080d4a5bMutationOptions<
+        TError,
+        TOnMutateResult
+      >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPatchKeysWYZjGJyBcdb0621b97999c233246a8ec0a35d0fcd9a6417ef8ccee0c8978b64b123af2ddMutationKey() {
+  return [
+    'keys',
+    '/keys/wYZjGJyBcdb0621b97999c233246a8ec0a35d0fcd9a6417ef8ccee0c8978b64b123af2dd',
+    'PATCH',
+  ] as const
+}
+
+export function getPatchKeysWYZjGJyBcdb0621b97999c233246a8ec0a35d0fcd9a6417ef8ccee0c8978b64b123af2ddMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        typeof client.keys.wYZjGJyBcdb0621b97999c233246a8ec0a35d0fcd9a6417ef8ccee0c8978b64b123af2dd.patch
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          typeof client.keys.wYZjGJyBcdb0621b97999c233246a8ec0a35d0fcd9a6417ef8ccee0c8978b64b123af2dd.patch
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        typeof client.keys.wYZjGJyBcdb0621b97999c233246a8ec0a35d0fcd9a6417ef8ccee0c8978b64b123af2dd.patch
+      >[0]
+      options?: Parameters<
+        typeof client.keys.wYZjGJyBcdb0621b97999c233246a8ec0a35d0fcd9a6417ef8ccee0c8978b64b123af2dd.patch
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPatchKeysWYZjGJyBcdb0621b97999c233246a8ec0a35d0fcd9a6417ef8ccee0c8978b64b123af2ddMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } =
+        await client.keys.wYZjGJyBcdb0621b97999c233246a8ec0a35d0fcd9a6417ef8ccee0c8978b64b123af2dd.patch(
+          body,
+          options,
+        )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPatchKeysWYZjGJyBcdb0621b97999c233246a8ec0a35d0fcd9a6417ef8ccee0c8978b64b123af2dd<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        typeof client.keys.wYZjGJyBcdb0621b97999c233246a8ec0a35d0fcd9a6417ef8ccee0c8978b64b123af2dd.patch
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              typeof client.keys.wYZjGJyBcdb0621b97999c233246a8ec0a35d0fcd9a6417ef8ccee0c8978b64b123af2dd.patch
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<
+            typeof client.keys.wYZjGJyBcdb0621b97999c233246a8ec0a35d0fcd9a6417ef8ccee0c8978b64b123af2dd.patch
+          >[0]
+          options?: Parameters<
+            typeof client.keys.wYZjGJyBcdb0621b97999c233246a8ec0a35d0fcd9a6417ef8ccee0c8978b64b123af2dd.patch
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults =
+      getPatchKeysWYZjGJyBcdb0621b97999c233246a8ec0a35d0fcd9a6417ef8ccee0c8978b64b123af2ddMutationOptions<
+        TError,
+        TOnMutateResult
+      >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getStatsQueryKey() {
+  return ['stats', '/stats'] as const
+}
+
+export function getStatsQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.stats.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.stats.get>>['error'], null>,
+>(options?: Parameters<typeof client.stats.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.stats.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getStatsQueryKey>
+  >({
+    queryKey: getStatsQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.stats.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectStats<
+  TData = Extract<Awaited<ReturnType<typeof client.stats.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.stats.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.stats.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getStatsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.stats.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getStatsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getTasksQueryKey(options?: Parameters<typeof client.tasks.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['tasks', '/tasks', keyArgs] as const
+}
+
+export function getTasksQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.tasks.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.tasks.get>>['error'], null>,
+>(options?: Parameters<typeof client.tasks.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.tasks.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getTasksQueryKey>
+  >({
+    queryKey: getTasksQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.tasks.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectTasks<
+  TData = Extract<Awaited<ReturnType<typeof client.tasks.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.tasks.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.tasks.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getTasksQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.tasks.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getTasksQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getDeleteTasksMutationKey() {
+  return ['tasks', '/tasks', 'DELETE'] as const
+}
+
+export function getDeleteTasksMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.tasks.delete>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.tasks.delete>>, { error: null }>['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.tasks.delete>[0]
+      options?: Parameters<typeof client.tasks.delete>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteTasksMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.tasks.delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteTasks<
+  TError = Exclude<Awaited<ReturnType<typeof client.tasks.delete>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.tasks.delete>>, { error: null }>['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.tasks.delete>[0]
+          options?: Parameters<typeof client.tasks.delete>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getDeleteTasksMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getTasks0QueryKey() {
+  return ['tasks', '/tasks/0'] as const
+}
+
+export function getTasks0QueryOptions<
+  TData = Extract<Awaited<ReturnType<(typeof client.tasks)['0']['get']>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client.tasks)['0']['get']>>['error'], null>,
+>(options?: Parameters<(typeof client.tasks)['0']['get']>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<(typeof client.tasks)['0']['get']>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getTasks0QueryKey>
+  >({
+    queryKey: getTasks0QueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.tasks['0'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectTasks0<
+  TData = Extract<Awaited<ReturnType<(typeof client.tasks)['0']['get']>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client.tasks)['0']['get']>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<(typeof client.tasks)['0']['get']>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getTasks0QueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.tasks)['0']['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getTasks0QueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostTasksCancelMutationKey() {
+  return ['tasks', '/tasks/cancel', 'POST'] as const
+}
+
+export function getPostTasksCancelMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.tasks.cancel.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.tasks.cancel.post>>, { error: null }>['data'],
+    TError,
+    {
+      body?: Parameters<typeof client.tasks.cancel.post>[0]
+      options?: Parameters<typeof client.tasks.cancel.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostTasksCancelMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.tasks.cancel.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostTasksCancel<
+  TError = Exclude<Awaited<ReturnType<typeof client.tasks.cancel.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.tasks.cancel.post>>, { error: null }>['data'],
+        TError,
+        {
+          body?: Parameters<typeof client.tasks.cancel.post>[0]
+          options?: Parameters<typeof client.tasks.cancel.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostTasksCancelMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getVersionQueryKey() {
+  return ['version', '/version'] as const
+}
+
+export function getVersionQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.version.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.version.get>>['error'], null>,
+>(options?: Parameters<typeof client.version.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.version.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getVersionQueryKey>
+  >({
+    queryKey: getVersionQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.version.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectVersion<
+  TData = Extract<Awaited<ReturnType<typeof client.version.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.version.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.version.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getVersionQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.version.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getVersionQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}

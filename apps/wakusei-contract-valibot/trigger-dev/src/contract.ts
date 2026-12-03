@@ -1,0 +1,48 @@
+import { oc } from '@orpc/contract'
+import * as v from 'valibot'
+import {
+  CreateBatchRequestSchema,
+  CreateBatchResponseSchema,
+  EventRequestSchema,
+  EventResponseSchema,
+  StreamBatchItemsResponseSchema,
+} from './components'
+
+export const contract = {
+  postApiV1Events: oc
+    .route({
+      method: 'POST',
+      path: '/api/v1/events',
+      tags: ['Events'],
+      summary: 'Create an event',
+      description: 'Send an event to Trigger.dev to trigger job runs through eventTrigger()',
+      successDescription: 'Event successfully sent',
+    })
+    .input(EventRequestSchema)
+    .output(EventResponseSchema),
+  postApiV3Batches: oc
+    .route({
+      method: 'POST',
+      path: '/api/v3/batches',
+      tags: ['Batches'],
+      summary: 'Create a batch (Phase 1)',
+      description:
+        'Phase 1 of 2-phase batch API. Creates a batch record and optionally blocks the parent run for batchTriggerAndWait.\nAfter creating a batch, stream items via POST /api/v3/batches/{batchId}/items.\n',
+      successStatus: 202,
+      successDescription: 'Batch successfully created',
+    })
+    .input(CreateBatchRequestSchema)
+    .output(CreateBatchResponseSchema),
+  postApiV3BatchesBatchIdItems: oc
+    .route({
+      method: 'POST',
+      path: '/api/v3/batches/{batchId}/items',
+      tags: ['Batches'],
+      summary: 'Stream batch items (Phase 2)',
+      description:
+        'Phase 2 of 2-phase batch API. Accepts an NDJSON stream of batch items and enqueues them.\nEach line in the body should be a valid BatchItemNDJSON object.\nThe stream is processed with backpressure - items are enqueued as they arrive.\nThe batch is sealed when the stream completes successfully.\n',
+      successDescription: 'Items successfully processed',
+    })
+    .input(v.object({ batchId: v.string() }))
+    .output(StreamBatchItemsResponseSchema),
+}

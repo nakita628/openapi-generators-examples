@@ -1,0 +1,80 @@
+import { Elysia } from 'elysia'
+import {
+  CodeMismatchExceptionSchema,
+  EnableSoftwareTokenMFAExceptionSchema,
+  ForbiddenExceptionSchema,
+  InternalErrorExceptionSchema,
+  InvalidParameterExceptionSchema,
+  InvalidUserPoolConfigurationExceptionSchema,
+  NotAuthorizedExceptionSchema,
+  PasswordResetRequiredExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  SessionTypeSchema,
+  SoftwareTokenMFANotFoundExceptionSchema,
+  SoftwareTokenMFAUserCodeTypeSchema,
+  StringTypeSchema,
+  TokenModelTypeSchema,
+  TooManyRequestsExceptionSchema,
+  UserNotConfirmedExceptionSchema,
+  UserNotFoundExceptionSchema,
+  VerifySoftwareTokenRequestSchema,
+  VerifySoftwareTokenResponseSchema,
+  VerifySoftwareTokenResponseTypeSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwscognitoidentityproviderserviceVerifysoftwaretokenModel } from './model'
+
+export const xAmzTargetAwscognitoidentityproviderserviceVerifysoftwaretoken = new Elysia()
+  .model({
+    CodeMismatchException: CodeMismatchExceptionSchema,
+    EnableSoftwareTokenMFAException: EnableSoftwareTokenMFAExceptionSchema,
+    ForbiddenException: ForbiddenExceptionSchema,
+    InternalErrorException: InternalErrorExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    InvalidUserPoolConfigurationException: InvalidUserPoolConfigurationExceptionSchema,
+    NotAuthorizedException: NotAuthorizedExceptionSchema,
+    PasswordResetRequiredException: PasswordResetRequiredExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    SessionType: SessionTypeSchema,
+    SoftwareTokenMFANotFoundException: SoftwareTokenMFANotFoundExceptionSchema,
+    SoftwareTokenMFAUserCodeType: SoftwareTokenMFAUserCodeTypeSchema,
+    StringType: StringTypeSchema,
+    TokenModelType: TokenModelTypeSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    UserNotConfirmedException: UserNotConfirmedExceptionSchema,
+    UserNotFoundException: UserNotFoundExceptionSchema,
+    VerifySoftwareTokenRequest: VerifySoftwareTokenRequestSchema,
+    VerifySoftwareTokenResponse: VerifySoftwareTokenResponseSchema,
+    VerifySoftwareTokenResponseType: VerifySoftwareTokenResponseTypeSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AWSCognitoIdentityProviderService.VerifySoftwareToken',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetAwscognitoidentityproviderserviceVerifysoftwaretokenModel.VerifySoftwareTokenHeaders,
+      body: 'VerifySoftwareTokenRequest',
+      response: {
+        200: 'VerifySoftwareTokenResponse',
+        480: 'InvalidParameterException',
+        481: 'ResourceNotFoundException',
+        482: 'InvalidUserPoolConfigurationException',
+        483: 'NotAuthorizedException',
+        484: 'TooManyRequestsException',
+        485: 'PasswordResetRequiredException',
+        486: 'UserNotFoundException',
+        487: 'UserNotConfirmedException',
+        488: 'InternalErrorException',
+        489: 'EnableSoftwareTokenMFAException',
+        490: 'NotAuthorizedException',
+        491: 'SoftwareTokenMFANotFoundException',
+        492: 'CodeMismatchException',
+        493: 'ForbiddenException',
+      },
+      detail: {
+        tags: [],
+        description:
+          "<p>Use this API to register a user's entered time-based one-time password (TOTP) code and mark the user's software token MFA status as \"verified\" if successful. The request takes an access token or a session string, but not both.</p> <note> <p>Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito native and OIDC APIs</a>.</p> </note>",
+        operationId: 'VerifySoftwareToken',
+      },
+    },
+  )

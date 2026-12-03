@@ -1,0 +1,665 @@
+import { t } from 'elysia'
+import {
+  Advanced200ResponseSchema,
+  ApiBadRequestErrorResponseBodySchema,
+  ApiForbiddenErrorResponseBodySchema,
+  ApiInternalServerErrorResponseBodySchema,
+  ApiNotFoundErrorResponseBodySchema,
+  ApiParameterTooLongErrorResponseBodySchema,
+  ApiTooManyRequestsErrorResponseBodySchema,
+  ApiUnauthorizedErrorResponseBodySchema,
+  DividendsCalendarItemSchema,
+  GetAnalystRatingsLight200ResponseSchema,
+  GetAnalystRatingsUsEquities200ResponseSchema,
+  GetApiUsage200ResponseSchema,
+  GetBalanceSheet200ResponseSchema,
+  GetBalanceSheetConsolidated200ResponseSchema,
+  GetBonds200ResponseSchema,
+  GetCashFlow200ResponseSchema,
+  GetCashFlowConsolidated200ResponseSchema,
+  GetCommodities200ResponseSchema,
+  GetCountries200ResponseSchema,
+  GetCrossListings200ResponseSchema,
+  GetCryptocurrencies200ResponseSchema,
+  GetCryptocurrencyExchanges200ResponseSchema,
+  GetCurrencyConversion200ResponseSchema,
+  GetDirectHolders200ResponseSchema,
+  GetDividends200ResponseSchema,
+  GetETFsFamily200ResponseSchema,
+  GetETFsList200ResponseSchema,
+  GetETFsType200ResponseSchema,
+  GetETFsWorld200ResponseSchema,
+  GetETFsWorldComposition200ResponseSchema,
+  GetETFsWorldPerformance200ResponseSchema,
+  GetETFsWorldRisk200ResponseSchema,
+  GetETFsWorldSummary200ResponseSchema,
+  GetEarliestTimestamp200ResponseSchema,
+  GetEarnings200ResponseSchema,
+  GetEarningsCalendar200ResponseSchema,
+  GetEarningsEstimate200ResponseSchema,
+  GetEdgarFilingsArchive200ResponseSchema,
+  GetEod200ResponseSchema,
+  GetEpsRevisions200ResponseSchema,
+  GetEpsTrend200ResponseSchema,
+  GetEtf200ResponseSchema,
+  GetExchangeRate200ResponseSchema,
+  GetExchangeSchedule200ResponseSchema,
+  GetExchanges200ResponseSchema,
+  GetForexPairs200ResponseSchema,
+  GetFundHolders200ResponseSchema,
+  GetFunds200ResponseSchema,
+  GetGrowthEstimates200ResponseSchema,
+  GetIncomeStatement200ResponseSchema,
+  GetIncomeStatementConsolidated200ResponseSchema,
+  GetInsiderTransactions200ResponseSchema,
+  GetInstitutionalHolders200ResponseSchema,
+  GetInstrumentType200ResponseSchema,
+  GetIntervals200ResponseSchema,
+  GetIpoCalendar200ResponseValueInnerSchema,
+  GetKeyExecutives200ResponseSchema,
+  GetLastChanges200ResponseSchema,
+  GetLogo200ResponseSchema,
+  GetMarketCap200ResponseSchema,
+  GetMoneyMarketFundsList200ResponseSchema,
+  GetMoneyMarketFundsWorld200ResponseSchema,
+  GetMutualFundsFamily200ResponseSchema,
+  GetMutualFundsList200ResponseSchema,
+  GetMutualFundsType200ResponseSchema,
+  GetMutualFundsWorld200ResponseSchema,
+  GetMutualFundsWorldComposition200ResponseSchema,
+  GetMutualFundsWorldPerformance200ResponseSchema,
+  GetMutualFundsWorldPurchaseInfo200ResponseSchema,
+  GetMutualFundsWorldRatings200ResponseSchema,
+  GetMutualFundsWorldRisk200ResponseSchema,
+  GetMutualFundsWorldSummary200ResponseSchema,
+  GetMutualFundsWorldSustainability200ResponseSchema,
+  GetPrice200ResponseSchema,
+  GetPriceTarget200ResponseSchema,
+  GetProfile200ResponseSchema,
+  GetQuote200ResponseSchema,
+  GetRecommendations200ResponseSchema,
+  GetRevenueEstimate200ResponseSchema,
+  GetSourceSanctionedEntities200ResponseSchema,
+  GetSplits200ResponseSchema,
+  GetStatistics200ResponseSchema,
+  GetStocks200ResponseSchema,
+  GetSymbolSearch200ResponseSchema,
+  GetTaxInfo200ResponseSchema,
+  GetTechnicalIndicators200ResponseSchema,
+  GetTimeSeries200ResponseSchema,
+  GetTimeSeriesAd200ResponseSchema,
+  GetTimeSeriesAdOsc200ResponseSchema,
+  GetTimeSeriesAdd200ResponseSchema,
+  GetTimeSeriesAdx200ResponseSchema,
+  GetTimeSeriesAdxr200ResponseSchema,
+  GetTimeSeriesApo200ResponseSchema,
+  GetTimeSeriesAroon200ResponseSchema,
+  GetTimeSeriesAroonOsc200ResponseSchema,
+  GetTimeSeriesAtr200ResponseSchema,
+  GetTimeSeriesAvg200ResponseSchema,
+  GetTimeSeriesAvgPrice200ResponseSchema,
+  GetTimeSeriesBBands200ResponseSchema,
+  GetTimeSeriesBeta200ResponseSchema,
+  GetTimeSeriesBop200ResponseSchema,
+  GetTimeSeriesCci200ResponseSchema,
+  GetTimeSeriesCeil200ResponseSchema,
+  GetTimeSeriesCmo200ResponseSchema,
+  GetTimeSeriesCoppock200ResponseSchema,
+  GetTimeSeriesCorrel200ResponseSchema,
+  GetTimeSeriesCross200ResponseSchema,
+  GetTimeSeriesCrsi200ResponseSchema,
+  GetTimeSeriesDema200ResponseSchema,
+  GetTimeSeriesDiv200ResponseSchema,
+  GetTimeSeriesDpo200ResponseSchema,
+  GetTimeSeriesDx200ResponseSchema,
+  GetTimeSeriesEma200ResponseSchema,
+  GetTimeSeriesExp200ResponseSchema,
+  GetTimeSeriesFloor200ResponseSchema,
+  GetTimeSeriesHeikinashiCandles200ResponseSchema,
+  GetTimeSeriesHlc3200ResponseSchema,
+  GetTimeSeriesHtDcPeriod200ResponseSchema,
+  GetTimeSeriesHtDcPhase200ResponseSchema,
+  GetTimeSeriesHtPhasor200ResponseSchema,
+  GetTimeSeriesHtSine200ResponseSchema,
+  GetTimeSeriesHtTrendMode200ResponseSchema,
+  GetTimeSeriesHtTrendline200ResponseSchema,
+  GetTimeSeriesIchimoku200ResponseSchema,
+  GetTimeSeriesKama200ResponseSchema,
+  GetTimeSeriesKeltner200ResponseSchema,
+  GetTimeSeriesKst200ResponseSchema,
+  GetTimeSeriesLinearReg200ResponseSchema,
+  GetTimeSeriesLinearRegAngle200ResponseSchema,
+  GetTimeSeriesLinearRegIntercept200ResponseSchema,
+  GetTimeSeriesLinearRegSlope200ResponseSchema,
+  GetTimeSeriesLn200ResponseSchema,
+  GetTimeSeriesLog10200ResponseSchema,
+  GetTimeSeriesMa200ResponseSchema,
+  GetTimeSeriesMacd200ResponseSchema,
+  GetTimeSeriesMacdExt200ResponseSchema,
+  GetTimeSeriesMacdSlope200ResponseSchema,
+  GetTimeSeriesMama200ResponseSchema,
+  GetTimeSeriesMax200ResponseSchema,
+  GetTimeSeriesMaxIndex200ResponseSchema,
+  GetTimeSeriesMcGinleyDynamic200ResponseSchema,
+  GetTimeSeriesMedPrice200ResponseSchema,
+  GetTimeSeriesMfi200ResponseSchema,
+  GetTimeSeriesMidPoint200ResponseSchema,
+  GetTimeSeriesMidPrice200ResponseSchema,
+  GetTimeSeriesMin200ResponseSchema,
+  GetTimeSeriesMinIndex200ResponseSchema,
+  GetTimeSeriesMinMax200ResponseSchema,
+  GetTimeSeriesMinMaxIndex200ResponseSchema,
+  GetTimeSeriesMinusDI200ResponseSchema,
+  GetTimeSeriesMinusDM200ResponseSchema,
+  GetTimeSeriesMom200ResponseSchema,
+  GetTimeSeriesMult200ResponseSchema,
+  GetTimeSeriesNatr200ResponseSchema,
+  GetTimeSeriesObv200ResponseSchema,
+  GetTimeSeriesPercentB200ResponseSchema,
+  GetTimeSeriesPivotPointsHL200ResponseSchema,
+  GetTimeSeriesPlusDI200ResponseSchema,
+  GetTimeSeriesPlusDM200ResponseSchema,
+  GetTimeSeriesPpo200ResponseSchema,
+  GetTimeSeriesRoc200ResponseSchema,
+  GetTimeSeriesRocp200ResponseSchema,
+  GetTimeSeriesRocr100200ResponseSchema,
+  GetTimeSeriesRocr200ResponseSchema,
+  GetTimeSeriesRsi200ResponseSchema,
+  GetTimeSeriesRvol200ResponseSchema,
+  GetTimeSeriesSar200ResponseSchema,
+  GetTimeSeriesSarExt200ResponseSchema,
+  GetTimeSeriesSma200ResponseSchema,
+  GetTimeSeriesSqrt200ResponseSchema,
+  GetTimeSeriesStdDev200ResponseSchema,
+  GetTimeSeriesStoch200ResponseSchema,
+  GetTimeSeriesStochF200ResponseSchema,
+  GetTimeSeriesStochRsi200ResponseSchema,
+  GetTimeSeriesSub200ResponseSchema,
+  GetTimeSeriesSum200ResponseSchema,
+  GetTimeSeriesSuperTrend200ResponseSchema,
+  GetTimeSeriesSuperTrendHeikinAshiCandles200ResponseSchema,
+  GetTimeSeriesT3ma200ResponseSchema,
+  GetTimeSeriesTRange200ResponseSchema,
+  GetTimeSeriesTema200ResponseSchema,
+  GetTimeSeriesTrima200ResponseSchema,
+  GetTimeSeriesTsf200ResponseSchema,
+  GetTimeSeriesTypPrice200ResponseSchema,
+  GetTimeSeriesUltOsc200ResponseSchema,
+  GetTimeSeriesVar200ResponseSchema,
+  GetTimeSeriesVwap200ResponseSchema,
+  GetTimeSeriesWclPrice200ResponseSchema,
+  GetTimeSeriesWillR200ResponseSchema,
+  GetTimeSeriesWma200ResponseSchema,
+  InlineObject10Schema,
+  InlineObject11Schema,
+  InlineObject12Schema,
+  InlineObject13Schema,
+  InlineObject14Schema,
+  InlineObject15Schema,
+  InlineObject16Schema,
+  InlineObject17Schema,
+  InlineObject1Schema,
+  InlineObject2Schema,
+  InlineObject3Schema,
+  InlineObject4Schema,
+  InlineObject5Schema,
+  InlineObject6Schema,
+  InlineObject7Schema,
+  InlineObject8Schema,
+  InlineObject9Schema,
+  InlineObjectSchema,
+  MarketMoversResponseBodySchema,
+  MarketStateResponseItemSchema,
+  PressReleasesListParameters200ResponseSchema,
+  SplitsCalendarResponseItemSchema,
+} from './schemas'
+
+export const ApiBadRequestErrorResponseResponseSchema = ApiBadRequestErrorResponseBodySchema
+
+export const ApiForbiddenErrorResponseResponseSchema = ApiForbiddenErrorResponseBodySchema
+
+export const ApiInternalServerErrorResponseResponseSchema = ApiInternalServerErrorResponseBodySchema
+
+export const ApiNotFoundErrorResponseResponseSchema = ApiNotFoundErrorResponseBodySchema
+
+export const ApiParameterTooLongErrorResponseResponseSchema =
+  ApiParameterTooLongErrorResponseBodySchema
+
+export const ApiTooManyRequestsErrorResponseResponseSchema =
+  ApiTooManyRequestsErrorResponseBodySchema
+
+export const ApiUnauthorizedErrorResponseResponseSchema = ApiUnauthorizedErrorResponseBodySchema
+
+export const ApiUsageResponseResponseSchema = GetApiUsage200ResponseSchema
+
+export const BatchResponseResponseSchema = Advanced200ResponseSchema
+
+export const BondsResponseResponseSchema = GetBonds200ResponseSchema
+
+export const CommoditiesResponseResponseSchema = GetCommodities200ResponseSchema
+
+export const CrossListingsResponseResponseSchema = GetCrossListings200ResponseSchema
+
+export const CryptocurrenciesResponseResponseSchema = GetCryptocurrencies200ResponseSchema
+
+export const CryptocurrencyExchangesResponseResponseSchema =
+  GetCryptocurrencyExchanges200ResponseSchema
+
+export const CurrencyConversionResponseResponseSchema = GetCurrencyConversion200ResponseSchema
+
+export const ETFsFamilyResponseResponseSchema = GetETFsFamily200ResponseSchema
+
+export const ETFsListResponseResponseSchema = GetETFsList200ResponseSchema
+
+export const ETFsTypeResponseResponseSchema = GetETFsType200ResponseSchema
+
+export const EarliestTimestampResponseResponseSchema = GetEarliestTimestamp200ResponseSchema
+
+export const EarningsCalendarResponseResponseSchema = GetEarningsCalendar200ResponseSchema
+
+export const EarningsResponseResponseSchema = GetEarnings200ResponseSchema
+
+export const EodResponseResponseSchema = GetEod200ResponseSchema
+
+export const EtfResponseResponseSchema = GetEtf200ResponseSchema
+
+export const ExchangeRateResponseResponseSchema = GetExchangeRate200ResponseSchema
+
+export const ExchangeScheduleResponseResponseSchema = GetExchangeSchedule200ResponseSchema
+
+export const ExchangesResponseResponseSchema = GetExchanges200ResponseSchema
+
+export const ForexResponseResponseSchema = GetForexPairs200ResponseSchema
+
+export const FundsResponseResponseSchema = GetFunds200ResponseSchema
+
+export const GetAssetsResponseResponseSchema = InlineObjectSchema
+
+export const GetCountriesResponseResponseSchema = GetCountries200ResponseSchema
+
+export const GetInstrumentTypeResponseResponseSchema = GetInstrumentType200ResponseSchema
+
+export const IndicesResponseResponseSchema = InlineObject1Schema
+
+export const IntervalsResponseResponseSchema = GetIntervals200ResponseSchema
+
+export const MarketMoversResponseValueResponseSchema = t.Void()
+
+export const MarketStateResponseResponseSchema = t.Array(MarketStateResponseItemSchema)
+
+export const MoneyMarketFundsListResponseResponseSchema = GetMoneyMarketFundsList200ResponseSchema
+
+export const MoneyMarketFundsWorldResponseResponseSchema = GetMoneyMarketFundsWorld200ResponseSchema
+
+export const MutualFundsFamilyResponseResponseSchema = GetMutualFundsFamily200ResponseSchema
+
+export const MutualFundsListResponseResponseSchema = GetMutualFundsList200ResponseSchema
+
+export const MutualFundsTypeResponseResponseSchema = GetMutualFundsType200ResponseSchema
+
+export const PressReleasesListParametersResponseResponseSchema =
+  PressReleasesListParameters200ResponseSchema
+
+export const PriceResponseResponseSchema = GetPrice200ResponseSchema
+
+export const QuoteResponseResponseSchema = GetQuote200ResponseSchema
+
+export const ResponseAnalystRatingsLightResponseSchema = GetAnalystRatingsLight200ResponseSchema
+
+export const ResponseAnalystRatingsUsEquitiesResponseSchema =
+  GetAnalystRatingsUsEquities200ResponseSchema
+
+export const ResponseBalanceSheetResponseSchema = GetBalanceSheet200ResponseSchema
+
+export const ResponseBalanceSheetConsolidatedResponseSchema =
+  GetBalanceSheetConsolidated200ResponseSchema
+
+export const ResponseCashFlowResponseSchema = GetCashFlow200ResponseSchema
+
+export const ResponseCashFlowConsolidatedResponseSchema = GetCashFlowConsolidated200ResponseSchema
+
+export const ResponseDirectHoldersResponseSchema = GetDirectHolders200ResponseSchema
+
+export const ResponseDividendsResponseSchema = GetDividends200ResponseSchema
+
+export const ResponseDividendsCalendarResponseSchema = t.Array(DividendsCalendarItemSchema)
+
+export const ResponseETFsWorldResponseSchema = GetETFsWorld200ResponseSchema
+
+export const ResponseETFsWorldCompositionResponseSchema = GetETFsWorldComposition200ResponseSchema
+
+export const ResponseETFsWorldPerformanceResponseSchema = GetETFsWorldPerformance200ResponseSchema
+
+export const ResponseETFsWorldPurchaseInfoResponseSchema = InlineObject2Schema
+
+export const ResponseETFsWorldRatingsResponseSchema = InlineObject3Schema
+
+export const ResponseETFsWorldRiskResponseSchema = GetETFsWorldRisk200ResponseSchema
+
+export const ResponseETFsWorldSummaryResponseSchema = GetETFsWorldSummary200ResponseSchema
+
+export const ResponseETFsWorldSustainabilityResponseSchema = InlineObject4Schema
+
+export const ResponseEarningsEstimatesResponseSchema = GetEarningsEstimate200ResponseSchema
+
+export const ResponseEdgarFilingsArchiveResponseSchema = GetEdgarFilingsArchive200ResponseSchema
+
+export const ResponseEpsRevisionsResponseSchema = GetEpsRevisions200ResponseSchema
+
+export const ResponseEpsTrendResponseSchema = GetEpsTrend200ResponseSchema
+
+export const ResponseFundHoldersResponseSchema = GetFundHolders200ResponseSchema
+
+export const ResponseGrowthEstimatesResponseSchema = GetGrowthEstimates200ResponseSchema
+
+export const ResponseIncomeStatementResponseSchema = GetIncomeStatement200ResponseSchema
+
+export const ResponseIncomeStatementConsolidatedResponseSchema =
+  GetIncomeStatementConsolidated200ResponseSchema
+
+export const ResponseInsiderTransactionsResponseSchema = GetInsiderTransactions200ResponseSchema
+
+export const ResponseInstitutionalHoldersResponseSchema = GetInstitutionalHolders200ResponseSchema
+
+export const ResponseIpoCalendarResponseSchema = t.Record(
+  t.String(),
+  t.Array(GetIpoCalendar200ResponseValueInnerSchema),
+)
+
+export const ResponseKeyExecutivesResponseSchema = GetKeyExecutives200ResponseSchema
+
+export const ResponseLastChangesResponseSchema = GetLastChanges200ResponseSchema
+
+export const ResponseLogoResponseSchema = GetLogo200ResponseSchema
+
+export const ResponseMarketCapResponseSchema = GetMarketCap200ResponseSchema
+
+export const ResponseMarketMoversResponseSchema = MarketMoversResponseBodySchema
+
+export const ResponseMutualFundsWorldResponseSchema = GetMutualFundsWorld200ResponseSchema
+
+export const ResponseMutualFundsWorldCompositionResponseSchema =
+  GetMutualFundsWorldComposition200ResponseSchema
+
+export const ResponseMutualFundsWorldPerformanceResponseSchema =
+  GetMutualFundsWorldPerformance200ResponseSchema
+
+export const ResponseMutualFundsWorldPurchaseInfoResponseSchema =
+  GetMutualFundsWorldPurchaseInfo200ResponseSchema
+
+export const ResponseMutualFundsWorldRatingsResponseSchema =
+  GetMutualFundsWorldRatings200ResponseSchema
+
+export const ResponseMutualFundsWorldRiskResponseSchema = GetMutualFundsWorldRisk200ResponseSchema
+
+export const ResponseMutualFundsWorldSummaryResponseSchema =
+  GetMutualFundsWorldSummary200ResponseSchema
+
+export const ResponseMutualFundsWorldSustainabilityResponseSchema =
+  GetMutualFundsWorldSustainability200ResponseSchema
+
+export const ResponseOptionsChainResponseSchema = InlineObject5Schema
+
+export const ResponseOptionsExpirationResponseSchema = InlineObject6Schema
+
+export const ResponsePriceTargetResponseSchema = GetPriceTarget200ResponseSchema
+
+export const ResponseProfileResponseSchema = GetProfile200ResponseSchema
+
+export const ResponseRecommendationsResponseSchema = GetRecommendations200ResponseSchema
+
+export const ResponseRevenueEstimateResponseSchema = GetRevenueEstimate200ResponseSchema
+
+export const ResponseSourceSanctionedEntitiesResponseSchema =
+  GetSourceSanctionedEntities200ResponseSchema
+
+export const ResponseSplitsResponseSchema = GetSplits200ResponseSchema
+
+export const ResponseSplitsCalendarResponseSchema = t.Array(SplitsCalendarResponseItemSchema)
+
+export const ResponseStatisticsResponseSchema = GetStatistics200ResponseSchema
+
+export const ResponseTaxInfoResponseSchema = GetTaxInfo200ResponseSchema
+
+export const StockExchangesResponseResponseSchema = InlineObject7Schema
+
+export const StocksResponseResponseSchema = GetStocks200ResponseSchema
+
+export const SymbolSearchResponseResponseSchema = GetSymbolSearch200ResponseSchema
+
+export const TechnicalIndicatorsResponseResponseSchema = GetTechnicalIndicators200ResponseSchema
+
+export const TimeSeriesCrossResponseResponseSchema = GetTimeSeriesCross200ResponseSchema
+
+export const TimeSeriesResponseResponseSchema = GetTimeSeries200ResponseSchema
+
+export const TimeSeriesResponseAcosResponseSchema = InlineObject8Schema
+
+export const TimeSeriesResponseAdResponseSchema = GetTimeSeriesAd200ResponseSchema
+
+export const TimeSeriesResponseAdOscResponseSchema = GetTimeSeriesAdOsc200ResponseSchema
+
+export const TimeSeriesResponseAddResponseSchema = GetTimeSeriesAdd200ResponseSchema
+
+export const TimeSeriesResponseAdxResponseSchema = GetTimeSeriesAdx200ResponseSchema
+
+export const TimeSeriesResponseAdxrResponseSchema = GetTimeSeriesAdxr200ResponseSchema
+
+export const TimeSeriesResponseApoResponseSchema = GetTimeSeriesApo200ResponseSchema
+
+export const TimeSeriesResponseAroonResponseSchema = GetTimeSeriesAroon200ResponseSchema
+
+export const TimeSeriesResponseAroonOscResponseSchema = GetTimeSeriesAroonOsc200ResponseSchema
+
+export const TimeSeriesResponseAsinResponseSchema = InlineObject9Schema
+
+export const TimeSeriesResponseAtanResponseSchema = InlineObject10Schema
+
+export const TimeSeriesResponseAtrResponseSchema = GetTimeSeriesAtr200ResponseSchema
+
+export const TimeSeriesResponseAvgResponseSchema = GetTimeSeriesAvg200ResponseSchema
+
+export const TimeSeriesResponseAvgPriceResponseSchema = GetTimeSeriesAvgPrice200ResponseSchema
+
+export const TimeSeriesResponseBBandsResponseSchema = GetTimeSeriesBBands200ResponseSchema
+
+export const TimeSeriesResponseBetaResponseSchema = GetTimeSeriesBeta200ResponseSchema
+
+export const TimeSeriesResponseBopResponseSchema = GetTimeSeriesBop200ResponseSchema
+
+export const TimeSeriesResponseCciResponseSchema = GetTimeSeriesCci200ResponseSchema
+
+export const TimeSeriesResponseCeilResponseSchema = GetTimeSeriesCeil200ResponseSchema
+
+export const TimeSeriesResponseCmoResponseSchema = GetTimeSeriesCmo200ResponseSchema
+
+export const TimeSeriesResponseCoppockResponseSchema = GetTimeSeriesCoppock200ResponseSchema
+
+export const TimeSeriesResponseCorrelResponseSchema = GetTimeSeriesCorrel200ResponseSchema
+
+export const TimeSeriesResponseCosResponseSchema = InlineObject11Schema
+
+export const TimeSeriesResponseCoshResponseSchema = InlineObject12Schema
+
+export const TimeSeriesResponseCrsiResponseSchema = GetTimeSeriesCrsi200ResponseSchema
+
+export const TimeSeriesResponseDemaResponseSchema = GetTimeSeriesDema200ResponseSchema
+
+export const TimeSeriesResponseDivResponseSchema = GetTimeSeriesDiv200ResponseSchema
+
+export const TimeSeriesResponseDpoResponseSchema = GetTimeSeriesDpo200ResponseSchema
+
+export const TimeSeriesResponseDxResponseSchema = GetTimeSeriesDx200ResponseSchema
+
+export const TimeSeriesResponseEmaResponseSchema = GetTimeSeriesEma200ResponseSchema
+
+export const TimeSeriesResponseExpResponseSchema = GetTimeSeriesExp200ResponseSchema
+
+export const TimeSeriesResponseFloorResponseSchema = GetTimeSeriesFloor200ResponseSchema
+
+export const TimeSeriesResponseHeikinashiCandlesResponseSchema =
+  GetTimeSeriesHeikinashiCandles200ResponseSchema
+
+export const TimeSeriesResponseHlc3ResponseSchema = GetTimeSeriesHlc3200ResponseSchema
+
+export const TimeSeriesResponseHtDcPeriodResponseSchema = GetTimeSeriesHtDcPeriod200ResponseSchema
+
+export const TimeSeriesResponseHtDcPhaseResponseSchema = GetTimeSeriesHtDcPhase200ResponseSchema
+
+export const TimeSeriesResponseHtPhasorResponseSchema = GetTimeSeriesHtPhasor200ResponseSchema
+
+export const TimeSeriesResponseHtSineResponseSchema = GetTimeSeriesHtSine200ResponseSchema
+
+export const TimeSeriesResponseHtTrendModeResponseSchema = GetTimeSeriesHtTrendMode200ResponseSchema
+
+export const TimeSeriesResponseHtTrendlineResponseSchema = GetTimeSeriesHtTrendline200ResponseSchema
+
+export const TimeSeriesResponseIchimokuResponseSchema = GetTimeSeriesIchimoku200ResponseSchema
+
+export const TimeSeriesResponseKamaResponseSchema = GetTimeSeriesKama200ResponseSchema
+
+export const TimeSeriesResponseKeltnerResponseSchema = GetTimeSeriesKeltner200ResponseSchema
+
+export const TimeSeriesResponseKstResponseSchema = GetTimeSeriesKst200ResponseSchema
+
+export const TimeSeriesResponseLinearRegResponseSchema = GetTimeSeriesLinearReg200ResponseSchema
+
+export const TimeSeriesResponseLinearRegAngleResponseSchema =
+  GetTimeSeriesLinearRegAngle200ResponseSchema
+
+export const TimeSeriesResponseLinearRegInterceptResponseSchema =
+  GetTimeSeriesLinearRegIntercept200ResponseSchema
+
+export const TimeSeriesResponseLinearRegSlopeResponseSchema =
+  GetTimeSeriesLinearRegSlope200ResponseSchema
+
+export const TimeSeriesResponseLnResponseSchema = GetTimeSeriesLn200ResponseSchema
+
+export const TimeSeriesResponseLog10ResponseSchema = GetTimeSeriesLog10200ResponseSchema
+
+export const TimeSeriesResponseMaResponseSchema = GetTimeSeriesMa200ResponseSchema
+
+export const TimeSeriesResponseMaVpResponseSchema = InlineObject13Schema
+
+export const TimeSeriesResponseMacdResponseSchema = GetTimeSeriesMacd200ResponseSchema
+
+export const TimeSeriesResponseMacdExtResponseSchema = GetTimeSeriesMacdExt200ResponseSchema
+
+export const TimeSeriesResponseMacdSlopeResponseSchema = GetTimeSeriesMacdSlope200ResponseSchema
+
+export const TimeSeriesResponseMamaResponseSchema = GetTimeSeriesMama200ResponseSchema
+
+export const TimeSeriesResponseMaxResponseSchema = GetTimeSeriesMax200ResponseSchema
+
+export const TimeSeriesResponseMaxIndexResponseSchema = GetTimeSeriesMaxIndex200ResponseSchema
+
+export const TimeSeriesResponseMcGinleyDynamicResponseSchema =
+  GetTimeSeriesMcGinleyDynamic200ResponseSchema
+
+export const TimeSeriesResponseMedPriceResponseSchema = GetTimeSeriesMedPrice200ResponseSchema
+
+export const TimeSeriesResponseMfiResponseSchema = GetTimeSeriesMfi200ResponseSchema
+
+export const TimeSeriesResponseMidPointResponseSchema = GetTimeSeriesMidPoint200ResponseSchema
+
+export const TimeSeriesResponseMidPriceResponseSchema = GetTimeSeriesMidPrice200ResponseSchema
+
+export const TimeSeriesResponseMinResponseSchema = GetTimeSeriesMin200ResponseSchema
+
+export const TimeSeriesResponseMinIndexResponseSchema = GetTimeSeriesMinIndex200ResponseSchema
+
+export const TimeSeriesResponseMinMaxResponseSchema = GetTimeSeriesMinMax200ResponseSchema
+
+export const TimeSeriesResponseMinMaxIndexResponseSchema = GetTimeSeriesMinMaxIndex200ResponseSchema
+
+export const TimeSeriesResponseMinusDIResponseSchema = GetTimeSeriesMinusDI200ResponseSchema
+
+export const TimeSeriesResponseMinusDMResponseSchema = GetTimeSeriesMinusDM200ResponseSchema
+
+export const TimeSeriesResponseMomResponseSchema = GetTimeSeriesMom200ResponseSchema
+
+export const TimeSeriesResponseMultResponseSchema = GetTimeSeriesMult200ResponseSchema
+
+export const TimeSeriesResponseNatrResponseSchema = GetTimeSeriesNatr200ResponseSchema
+
+export const TimeSeriesResponseObvResponseSchema = GetTimeSeriesObv200ResponseSchema
+
+export const TimeSeriesResponsePercentBResponseSchema = GetTimeSeriesPercentB200ResponseSchema
+
+export const TimeSeriesResponsePivotPointsHLResponseSchema =
+  GetTimeSeriesPivotPointsHL200ResponseSchema
+
+export const TimeSeriesResponsePlusDIResponseSchema = GetTimeSeriesPlusDI200ResponseSchema
+
+export const TimeSeriesResponsePlusDMResponseSchema = GetTimeSeriesPlusDM200ResponseSchema
+
+export const TimeSeriesResponsePpoResponseSchema = GetTimeSeriesPpo200ResponseSchema
+
+export const TimeSeriesResponseRocResponseSchema = GetTimeSeriesRoc200ResponseSchema
+
+export const TimeSeriesResponseRocpResponseSchema = GetTimeSeriesRocp200ResponseSchema
+
+export const TimeSeriesResponseRocrResponseSchema = GetTimeSeriesRocr200ResponseSchema
+
+export const TimeSeriesResponseRocr100ResponseSchema = GetTimeSeriesRocr100200ResponseSchema
+
+export const TimeSeriesResponseRsiResponseSchema = GetTimeSeriesRsi200ResponseSchema
+
+export const TimeSeriesResponseRvolResponseSchema = GetTimeSeriesRvol200ResponseSchema
+
+export const TimeSeriesResponseSarResponseSchema = GetTimeSeriesSar200ResponseSchema
+
+export const TimeSeriesResponseSarExtResponseSchema = GetTimeSeriesSarExt200ResponseSchema
+
+export const TimeSeriesResponseSinResponseSchema = InlineObject14Schema
+
+export const TimeSeriesResponseSinhResponseSchema = InlineObject15Schema
+
+export const TimeSeriesResponseSmaResponseSchema = GetTimeSeriesSma200ResponseSchema
+
+export const TimeSeriesResponseSqrtResponseSchema = GetTimeSeriesSqrt200ResponseSchema
+
+export const TimeSeriesResponseStdDevResponseSchema = GetTimeSeriesStdDev200ResponseSchema
+
+export const TimeSeriesResponseStochResponseSchema = GetTimeSeriesStoch200ResponseSchema
+
+export const TimeSeriesResponseStochFResponseSchema = GetTimeSeriesStochF200ResponseSchema
+
+export const TimeSeriesResponseStochRsiResponseSchema = GetTimeSeriesStochRsi200ResponseSchema
+
+export const TimeSeriesResponseSubResponseSchema = GetTimeSeriesSub200ResponseSchema
+
+export const TimeSeriesResponseSumResponseSchema = GetTimeSeriesSum200ResponseSchema
+
+export const TimeSeriesResponseSuperTrendResponseSchema = GetTimeSeriesSuperTrend200ResponseSchema
+
+export const TimeSeriesResponseSuperTrendHeikinAshiCandlesResponseSchema =
+  GetTimeSeriesSuperTrendHeikinAshiCandles200ResponseSchema
+
+export const TimeSeriesResponseT3maResponseSchema = GetTimeSeriesT3ma200ResponseSchema
+
+export const TimeSeriesResponseTRangeResponseSchema = GetTimeSeriesTRange200ResponseSchema
+
+export const TimeSeriesResponseTanResponseSchema = InlineObject16Schema
+
+export const TimeSeriesResponseTanhResponseSchema = InlineObject17Schema
+
+export const TimeSeriesResponseTemaResponseSchema = GetTimeSeriesTema200ResponseSchema
+
+export const TimeSeriesResponseTrimaResponseSchema = GetTimeSeriesTrima200ResponseSchema
+
+export const TimeSeriesResponseTsfResponseSchema = GetTimeSeriesTsf200ResponseSchema
+
+export const TimeSeriesResponseTypPriceResponseSchema = GetTimeSeriesTypPrice200ResponseSchema
+
+export const TimeSeriesResponseUltOscResponseSchema = GetTimeSeriesUltOsc200ResponseSchema
+
+export const TimeSeriesResponseVarResponseSchema = GetTimeSeriesVar200ResponseSchema
+
+export const TimeSeriesResponseVwapResponseSchema = GetTimeSeriesVwap200ResponseSchema
+
+export const TimeSeriesResponseWclPriceResponseSchema = GetTimeSeriesWclPrice200ResponseSchema
+
+export const TimeSeriesResponseWillRResponseSchema = GetTimeSeriesWillR200ResponseSchema
+
+export const TimeSeriesResponseWmaResponseSchema = GetTimeSeriesWma200ResponseSchema

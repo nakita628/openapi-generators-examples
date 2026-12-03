@@ -1,0 +1,47 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import {
+  InternalServerErrorSchema,
+  CreateActivationResultSchema,
+  CreateActivationRequestSchema,
+  InvalidParametersSchema,
+} from '../components'
+
+export const xAmzTargetAmazonSsmCreateActivationHandler = new Hono().post(
+  '/#X-Amz-Target=AmazonSSM.CreateActivation',
+  describeRoute({
+    operationId: 'CreateActivation',
+    description:
+      '<p>Generates an activation code and activation ID you can use to register your on-premises servers, edge devices, or virtual machine (VM) with Amazon Web Services Systems Manager. Registering these machines with Systems Manager makes it possible to manage them using Systems Manager capabilities. You use the activation code and ID when installing SSM Agent on machines in your hybrid environment. For more information about requirements for managing on-premises machines using Systems Manager, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-managedinstances.html">Setting up Amazon Web Services Systems Manager for hybrid environments</a> in the <i>Amazon Web Services Systems Manager User Guide</i>. </p> <note> <p>Amazon Elastic Compute Cloud (Amazon EC2) instances, edge devices, and on-premises servers and VMs that are configured for Systems Manager are all called <i>managed nodes</i>.</p> </note>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(CreateActivationResultSchema) } },
+      },
+      '480': {
+        description: 'InvalidParameters',
+        content: { 'application/json': { schema: resolver(InvalidParametersSchema) } },
+      },
+      '481': {
+        description: 'InternalServerError',
+        content: { 'application/json': { schema: resolver(InternalServerErrorSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    v.object({
+      'x-amz-content-sha256': v.optional(v.string()),
+      'x-amz-date': v.optional(v.string()),
+      'x-amz-algorithm': v.optional(v.string()),
+      'x-amz-credential': v.optional(v.string()),
+      'x-amz-security-token': v.optional(v.string()),
+      'x-amz-signature': v.optional(v.string()),
+      'x-amz-signedheaders': v.optional(v.string()),
+      'x-amz-target': v.literal('AmazonSSM.CreateActivation'),
+    }),
+  ),
+  validator('json', CreateActivationRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

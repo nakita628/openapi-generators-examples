@@ -1,0 +1,1522 @@
+import { t } from 'elysia'
+
+export const AddressSchema = t.Object(
+  {
+    city: t.String({ example: 'Impalaland' }),
+    country: t.String({
+      example: 'GBR',
+      description: 'Three-character country code in ISO alpha-3 format.',
+    }),
+    countryName: t.String({
+      example: 'United Kingdom',
+      description: 'English name of the country.',
+    }),
+    line1: t.String({ example: '12 Sample Avenue', description: 'First line of the address.' }),
+    line2: t.Optional(
+      t.Union([t.String({ description: 'Second line of the address.' }), t.Null()]),
+    ),
+    postalCode: t.String({ example: '12345' }),
+    region: t.Optional(t.Union([t.String(), t.Null()])),
+  },
+  { title: 'Address', description: 'Physical address' },
+)
+
+export const AdjustmentConditionLengthOfStayRuleSchema = t.Object(
+  {
+    rules: t.Object({
+      bookableDateRange: t.Object(
+        { end: t.String({ example: '2021-08-23' }), start: t.String({ example: '2021-05-15' }) },
+        { description: 'The date range the adjustment applies to, inclusive.' },
+      ),
+      nightsRange: t.Object(
+        { max: t.Number({ example: 5 }), min: t.Number({ minimum: 1, example: 3 }) },
+        { description: 'The number of nights the adjustment applies to, inclusive.' },
+      ),
+    }),
+    type: t.Literal('LENGTH_OF_STAY', {
+      description:
+        'The type of the condition. Currently we only support conditions based on length of stay.',
+    }),
+  },
+  { title: 'Adjustment: Conditions' },
+)
+
+export const AdjustmentConditionsSchema = AdjustmentConditionLengthOfStayRuleSchema
+
+export const AmenitySchema = t.Object(
+  {
+    code: t.Number({
+      example: 1234,
+      description:
+        'Unique identifier of this amenity according to the Open Travel Alliance HAC (Hotel Amenity Code) standard for hotels and RAC (Room Amenity Code) standard for rooms.',
+    }),
+    formatted: t.String({
+      example: 'WiFi',
+      description: 'A human-readable English description of the amenity.',
+    }),
+  },
+  {
+    title: 'Amenity',
+    description:
+      '<!--\ntype: tab\ntitle: Description\n-->\nFeature or facility available in the hotel or room type. For the full list of property and room amenity codes, you can click on the "Room Amenities" and "Property Amenities" tab.\n\n<!--\ntype: tab\ntitle: Room Amenities\n-->\nBelow you will find a list of all room amenities in JSON format.\n```json\n{\n  "2": "Air conditioning",\n  "3": "Alarm clock",\n  "5": "AM/FM radio",\n  "8": "Barbeque grills",\n  "9": "Bath tub with spray jets",\n  "10": "Bathrobe",\n  "11": "Bathroom amenities (free toiletries)",\n  "13": "Bathtub",\n  "14": "Bathtub only",\n  "15": "Bath or Shower",\n  "16": "Bidet",\n  "18": "Cable television",\n  "19": "Coffee/Tea maker",\n  "20": "Color television",\n  "21": "Computer",\n  "22": "Connecting rooms",\n  "25": "Cordless phone",\n  "28": "Desk",\n  "29": "Desk with lamp",\n  "32": "Dishwasher",\n  "38": "Fax machine",\n  "41": "Fireplace",\n  "46": "Free movies/video",\n  "47": "Full kitchen",\n  "49": "Grecian tub",\n  "50": "Hairdryer",\n  "54": "Internet access",\n  "55": "Iron (ironing facilities)",\n  "56": "Ironing board",\n  "57": "Whirpool",\n  "59": "Kitchen",\n  "60": "Kitchen supplies",\n  "61": "Kitchenette",\n  "63": "Laptop",\n  "64": "Large desk",\n  "68": "Microwave",\n  "69": "Minibar",\n  "72": "Multi-line phone",\n  "77": "Oven",\n  "78": "Pay per view movies on TV",\n  "80": "Phone in bathroom",\n  "81": "Plates and bowls",\n  "85": "Private bathroom",\n  "88": "Refrigerator",\n  "89": "Refrigerator with ice maker",\n  "92": "Safe",\n  "94": "Separate closet",\n  "97": "Shower only",\n  "98": "Silverware/utensils",\n  "99": "Sitting area",\n  "103": "Speaker phone",\n  "105": "Stove",\n  "108": "Telephone for hearing impaired",\n  "115": "VCR movies",\n  "117": "Video games",\n  "119": "Wake-up calls",\n  "123": "Wireless internet connection",\n  "126": "Air conditioning individually controlled in room",\n  "127": "Bathtub & whirlpool separate",\n  "129": "CD  player",\n  "133": "Desk with electrical outlet",\n  "138": "Marble bathroom",\n  "139": "List of movie channels available",\n  "141": "Oversized bathtub",\n  "142": "Shower",\n  "144": "Soundproofed room",\n  "146": "Tables and chairs",\n  "147": "Two-line phone",\n  "149": "Washer/dryer",\n  "155": "Separate tub and shower",\n  "157": "Ceiling fan",\n  "158": "CNN available",\n  "162": "Closets in room",\n  "163": "DVD player",\n  "164": "Mini-refrigerator",\n  "166": "Self-controlled heating/cooling system",\n  "167": "Toaster",\n  "193": "Shared bathroom",\n  "194": "Telephone TDD/Textphone",\n  "210": "Satellite television",\n  "214": "iPod docking station",\n  "217": "Satellite radio",\n  "218": "Video on demand",\n  "220": "Gulf view",\n  "223": "Mountain view",\n  "224": "Ocean view",\n  "228": "Slippers",\n  "230": "Chair provided with desk",\n  "234": "Luxury linen type",\n  "245": "Private pool",\n  "246": "High Definition (HD) Flat Panel Television  - 32 inches or greater",\n  "251": "TV",\n  "254": "Video game player:",\n  "256": "Dining room seats",\n  "258": "Mobile/cellular phones",\n  "259": "Movies",\n  "260": "Multiple closets",\n  "262": "Safe large enough to accommodate a laptop",\n  "265": "Bluray player",\n  "268": "Non-allergenic room",\n  "270": "Seating area with sofa/chair",\n  "271": "Separate toilet area",\n  "273": "Widescreen TV",\n  "276": "Separate tub or shower",\n  "249": "Double (Bed)",\n  "200": "Futon Mat",\n  "58": "Extra large Double",\n  "86": "Large Double",\n  "102": "Sofa Bed",\n  "113": "Twin (bed)",\n  "203": "Single (bed)",\n  "4001": "Bunk bed",\n  "5001": "Coffee/Tea maker",\n  "5002": "Internet facilities",\n  "5003": "Mini-bar",\n  "5004": "Shower",\n  "5005": "Bath",\n  "5006": "Safe Deposit Box",\n  "5007": "Pay-per-view Channels",\n  "5008": "TV",\n  "5009": "Telephone",\n  "5010": "Fax",\n  "5011": "Airconditioning",\n  "5012": "Hair Dryer",\n  "5013": "Wake Up Service/Alarm-clock",\n  "5014": "Hot Tub",\n  "5015": "Clothing Iron",\n  "5016": "Kitchenette",\n  "5017": "Balcony",\n  "5018": "Trouser Press",\n  "5019": "Bath-robe",\n  "5020": "Spa Bath",\n  "5021": "Radio",\n  "5022": "Refrigerator",\n  "5023": "Desk",\n  "5024": "Shared Bathroom",\n  "5025": "Ironing facilities",\n  "5026": "Seating area",\n  "5027": "Free Toiletries",\n  "5028": "DVD-Player",\n  "5029": "CD-Player",\n  "5030": "Fan",\n  "5031": "Toilet",\n  "5032": "Microwave",\n  "5033": "Dishwasher",\n  "5034": "Washing machine",\n  "5035": "Video",\n  "5036": "Video Games",\n  "5037": "Patio",\n  "5038": "Bathroom",\n  "5039": "Extra long beds (> 2 meter)",\n  "5040": "Heating",\n  "5041": "Dressing room",\n  "5042": "Guest toilet",\n  "5043": "Slippers",\n  "5044": "Satellite Channels",\n  "5045": "Kitchen",\n  "5046": "Wireless internet",\n  "5068": "Cable channels",\n  "5069": "Bath or Shower",\n  "5070": "Carpeted Floor",\n  "5071": "Fireplace",\n  "5072": "Additional Toilet",\n  "5073": "Interconnecting Room(s) available",\n  "5074": "Laptop Safe Box",\n  "5075": "Flat-screen TV",\n  "5076": "Private Entrance",\n  "5077": "Sofa",\n  "5079": "Soundproofing",\n  "5080": "Tiled / Marble floor",\n  "5081": "View",\n  "5082": "Wooden / Parquet floor",\n  "5083": "Wake Up Service",\n  "5084": "Alarm Clock",\n  "5085": "Dining Area",\n  "5086": "Electric Kettle",\n  "5087": "Executive Lounge Access",\n  "5088": "iPod Docking Station",\n  "5089": "Kitchenware",\n  "5090": "Mosquito Net",\n  "5091": "Towels/Linens at surcharge",\n  "5092": "Sauna",\n  "5093": "Private Pool",\n  "5094": "Tumble dryer (machine)",\n  "5095": "Wardrobe/Closet",\n  "5096": "Oven",\n  "5097": "Stove",\n  "5098": "Toaster",\n  "5099": "Barbecue",\n  "5100": "Bidet",\n  "5101": "Computer",\n  "5102": "iPad",\n  "5103": "Game Console",\n  "5104": "Game Console - Xbox 360",\n  "5105": "Game Console - PS2",\n  "5106": "Game Console - PS3",\n  "5107": "Game Console - Nintendo Wii",\n  "5108": "Sea View",\n  "5109": "Lake View",\n  "5110": "Garden View",\n  "5111": "Pool View",\n  "5112": "Mountain View",\n  "5113": "Landmark View",\n  "5114": "Laptop",\n  "5115": "Allergy-Free",\n  "5116": "Cleaning products",\n  "5117": "Electric blankets",\n  "5118": "Additional Bathroom",\n  "5119": "Blu-ray player",\n  "5120": "Coffee Machine",\n  "5121": "City View",\n  "5122": "River View",\n  "5123": "Terrace",\n  "5124": "Towels",\n  "5125": "Linen",\n  "5126": "Dining table",\n  "5127": "Children highchair",\n  "5129": "Outdoor furniture",\n  "5130": "Outdoor dining area",\n  "5131": "Entire property on ground floor",\n  "5132": "Upper floor reachable by lift",\n  "5133": "Upper floor reachable by stairs only",\n  "5134": "Entire unit wheelchair accessible",\n  "5135": "Detached",\n  "5136": "Semi-detached",\n  "5137": "Private flat in block of flats",\n  "5138": "Clothes Rack",\n  "5139": "Rollaway bed",\n  "5140": "Clothes drying rack",\n  "5141": "Toilet paper",\n  "5142": "Child safety socket covers",\n  "5143": "Board games/puzzles",\n  "5144": "Book/DVD/Music library for children",\n  "5145": "Baby safety gates",\n  "5146": "Sofa bed",\n  "5147": "toilet with grab rails",\n  "5148": "adapted bath",\n  "5149": "roll in shower",\n  "5150": "walk in shower",\n  "5151": "higher level toilet",\n  "5152": "low bathroom sink",\n  "5153": "bathroom emergency pull cord",\n  "5154": "shower chair",\n  "5157": "rooftop pool",\n  "5158": "infinity pool",\n  "5159": "pool with view",\n  "5160": "heated pool",\n  "5161": "salt-water pool",\n  "5162": "plunge pool",\n  "5163": "pool towels",\n  "5164": "shallow end",\n  "5165": "pool cover",\n  "5166": "wine/champagne",\n  "5167": "bottle of water",\n  "5168": "fruits",\n  "5169": "chocolate/cookies",\n  "5170": "Trash cans",\n  "5171": "Wine glasses",\n  "5172": "Game console - Xbox One",\n  "5173": "Game console - Wii U",\n  "5174": "Game console - PS4",\n  "5175": "Children crib/cots",\n  "5176": "toothbrush",\n  "5177": "shampoo",\n  "5178": "conditioner",\n  "5179": "body soap",\n  "5180": "shower cap",\n  "5181": "pajamas",\n  "5182": "yukata",\n  "5184": "socket near the bed",\n  "5185": "adapter",\n  "5186": "feather pillow",\n  "5187": "non-feather pillow",\n  "5188": "hypoallergenic pillow",\n  "5189": "Accessible by Lift",\n  "5190": "Inner courtyard view",\n  "5191": "Quiet street view",\n  "5196": "Portable Wifi",\n  "5198": "Smartphone",\n  "5199": "Streaming service (such as Netflix)",\n  "5200": "Lockers",\n  "5201": "Fire alarms or smoke detectors",\n  "5202": "Fire extinguishers",\n  "5203": "Metal keys access",\n  "5204": "Electronic key card access",\n  "5205": "Reading light",\n  "5206": "Earplugs",\n  "5207": "Private curtain",\n  "5211": "Carbon monoxide detector",\n  "5212": "Carbon monoxide source"\n}\n\n```\n\n\n<!--\ntype: tab\ntitle: Property Amenities\n-->\nBelow you will find a list of all property amenities in JSON format.\n```JSON\n{\n  "1": "24-hour front desk",\n  "5": "Air conditioning",\n  "7": "ATM on site",\n  "8": "Baby sitting",\n  "9": "BBQ/Picnic area",\n  "14": "Library",\n  "15": "Car rental",\n  "16": "Casino",\n  "22": "Concierge desk",\n  "26": "Currency exchange",\n  "33": "Elevators",\n  "35": "Fitness Center",\n  "36": "Express Check-in/Check-out",\n  "41": "Airport shuttle (free)",\n  "44": "Game room",\n  "45": "Souvenir/Gift Shop",\n  "49": "Heated pool",\n  "50": "Housekeeping - daily",\n  "53": "Indoor parking",\n  "54": "Indoor pool",\n  "55": "Jacuzzi (Hot Tub)",\n  "60": "Evening Entertainment",\n  "61": "Massage",\n  "62": "Nightclub/DJ",\n  "66": "Outdoor pool",\n  "76": "Restaurant",\n  "77": "Room service",\n  "78": "Safe",\n  "79": "Sauna",\n  "81": "Shoeshine",\n  "83": "Solarium",\n  "86": "Turkish/ Steam Bath",\n  "91": "Tour Desk",\n  "96": "Dry cleaning",\n  "97": "Valet parking",\n  "98": "Vending Machine(snacks)",\n  "116": "Accessible parking",\n  "122": "Shops (on site)",\n  "149": "Grocery shopping service available",\n  "165": "Bar",\n  "168": "Laundry",\n  "173": "Breakfast",\n  "186": "Street parking",\n  "193": "Playground",\n  "197": "Lockers",\n  "198": "Non-smoking rooms",\n  "202": "Bicycle rentals",\n  "228": "Business center",\n  "230": "Secured parking",\n  "233": "Tennis court",\n  "234": "Water Sport Facilities (on site)",\n  "236": "Golf Course (within 2 miles)",\n  "237": "Horseback riding",\n  "239": "Beachfront",\n  "242": "Heating",\n  "262": "Shared Kitchen",\n  "269": "Meeting/Banquet Facilities",\n  "272": "Skiing",\n  "282": "Airport shuttle service (surcharge)",\n  "283": "Baggage Storage",\n  "292": "Newspaper",\n  "310": "Hypoallergenic room available",\n  "312": "All Spaces Non-Smoking (public and private)",\n  "316": "Electric vehicle charging station",\n  "327": "Events ticket service",\n  "342": "Snack bar",\n  "5154": "Swimming pool",\n  "5044": "Spa and wellness centre",\n  "5041": "Family Rooms",\n  "5123": "Airport shuttle with surcharge",\n  "5086": "Fitness centre",\n  "5006": "Terrace",\n  "5005": "Garden",\n  "5056": "Water park",\n  "5054": "Kids\' club",\n  "5000": "Breakfast in the room",\n  "5001": "Public transport tickets",\n  "5002": "Bikes available (free)",\n  "5003": "Outdoor furniture",\n  "5004": "Outdoor fireplace",\n  "5007": "Sun terrace",\n  "5008": "Chapel/shrine",\n  "5009": "Shared lounge/TV area",\n  "5010": "Ironing service",\n  "5011": "Trouser press",\n  "5012": "Designated smoking area",\n  "5013": "Pet basket",\n  "5014": "Pet bowls",\n  "5015": "Beach",\n  "5016": "Bowling",\n  "5017": "Darts",\n  "5018": "Fishing",\n  "5020": "Hiking",\n  "5021": "Minigolf",\n  "5022": "Snorkeling",\n  "5023": "Squash",\n  "5024": "Windsurfing",\n  "5025": "Billiard",\n  "5026": "Table tennis",\n  "5027": "Canoeing",\n  "5028": "Ski-to-door access",\n  "5029": "Diving",\n  "5030": "Tennis equipment",\n  "5031": "Badminton equipment",\n  "5032": "Cycling",\n  "5033": "Ski storage",\n  "5034": "Ski school",\n  "5035": "Ski equipment hire (on site)",\n  "5036": "Ski pass vendor",\n  "5037": "Private beach area",\n  "5039": "Rooms/Facilities for Disabled",\n  "5040": "Hair dresser-beautician",\n  "5042": "Viproom facilities",\n  "5043": "Bridal Suite",\n  "5045": "Karaoke",\n  "5046": "Soundproof-rooms",\n  "5047": "Packed Lunches",\n  "5048": "Ticket service",\n  "5049": "Entertainment Staff",\n  "5050": "Private Check-in/Check-out",\n  "5051": "Special Diet Menus (on request)",\n  "5052": "Vending Machine (drinks)",\n  "5053": "Hot Spring Bath",\n  "5055": "Minimarket on site",\n  "5057": "Adult only",\n  "5058": "Open-air bath",\n  "5059": "Public bath",\n  "5060": "Water slide",\n  "5061": "Board games/puzzles",\n  "5062": "Book/DVD/Music library for children",\n  "5063": "Indoor play area",\n  "5064": "Kids\' outdoor play equipment",\n  "5065": "Baby safety gates",\n  "5066": "Children television networks",\n  "5067": "Kid meals",\n  "5068": "Kid-friendly buffet",\n  "5069": "Pool towels",\n  "5070": "Wine/Champagne",\n  "5071": "Bottle of water",\n  "5072": "Fruits",\n  "5073": "Chocolate/Cookies",\n  "5074": "Strollers",\n  "5075": "On-site coffee house",\n  "5076": "Sun loungers or beach chairs",\n  "5077": "Sun umbrellas",\n  "5078": "Picnic area",\n  "5079": "Beauty Services",\n  "5080": "Spa Facilities",\n  "5081": "Steam room",\n  "5082": "Spa lounge/relaxation area",\n  "5083": "Foot bath",\n  "5084": "Spa/wellness packages",\n  "5085": "Massage chair",\n  "5087": "Yoga classes",\n  "5088": "Fitness classes",\n  "5089": "Personal trainer",\n  "5090": "Fitness/spa locker rooms",\n  "5091": "Kids pool",\n  "5092": "Shuttle Service",\n  "5093": "Temporary art galleries",\n  "5094": "Pub crawls",\n  "5095": "Stand-up comedy",\n  "5096": "Movie nights",\n  "5097": "Walking tours",\n  "5098": "Bike tours",\n  "5099": "Themed dinner nights",\n  "5100": "Happy hour",\n  "5101": "Tour or class about local culture",\n  "5102": "Cooking class",\n  "5103": "Live music/performance",\n  "5104": "Live sports events (broadcast)",\n  "5105": "Archery",\n  "5106": "Aerobics",\n  "5107": "Bingo",\n  "5108": "Ski Shuttle",\n  "5109": "Outdoor Swimming Pool (all year)",\n  "5110": "Outdoor Swimming Pool (seasonal)",\n  "5111": "Indoor Swimming Pool (all year)",\n  "5112": "Indoor Swimming Pool (seasonal)",\n  "5113": "Swimming pool toys",\n  "5114": "Rooftop pool",\n  "5115": "Infinity pool",\n  "5116": "Pool with view",\n  "5117": "Salt-water pool",\n  "5118": "Plunge pool",\n  "5119": "Pool bar",\n  "5120": "Shallow end pool",\n  "5121": "Pool cover",\n  "5122": "Fence around pool",\n  "5124": "Property is wheel chair accessible",\n  "5125": "Toilet with grab rails",\n  "5126": "Higher level toilet",\n  "5127": "Low bathroom sink",\n  "5128": "Bathroom emergency pull cord",\n  "5129": "Visual aids: Braille",\n  "5130": "Visual aids: Tactile Signs",\n  "5131": "Auditory Guidance",\n  "5132": "Back massage",\n  "5133": "Neck massage",\n  "5134": "Foot massage",\n  "5135": "Couples massage",\n  "5136": "Head massage",\n  "5137": "Hand massage",\n  "5138": "Full body massage",\n  "5139": "Facial treatments",\n  "5140": "Waxing services",\n  "5141": "Make up services",\n  "5142": "Hair treatments",\n  "5143": "Manicure",\n  "5144": "Pedicure",\n  "5145": "Hair cut",\n  "5146": "Hair colouring",\n  "5147": "Hair styling",\n  "5148": "Body Treatments",\n  "5149": "Body scrub",\n  "5150": "Body wrap",\n  "5151": "Light therapy",\n  "5152": "Shuttle Service (free)",\n  "5153": "Shuttle Service (surcharge)",\n  "5156": "No Single-Use Toiletries",\n  "5157": "Towels Changed Upon Request",\n  "5158": "24-hour security",\n  "5159": "Security alarm",\n  "5160": "Smoke alarms",\n  "5161": "CCTV in common areas",\n  "5162": "CCTV outside property",\n  "5163": "Fire extinguishers",\n  "5164": "Key access",\n  "5165": "Key card access",\n  "5166": "Carbon monoxide detector",\n  "5167": "Carbon monoxide source",\n  "5168": "No plastic stirrers",\n  "5169": "No plastic straws",\n  "5170": "No plastic cups",\n  "5171": "No plastic bottles for water",\n  "5172": "No plastic bottles for non-water",\n  "5173": "No plastic cutlery",\n  "5174": "Keycard for room electricity",\n  "5175": "Opt-out from daily room cleaning",\n  "5176": "Refillable water stations",\n  "5177": "Bike rental",\n  "5178": "Bike parking",\n  "6000": "Lunch",\n  "6001": "Dinner"\n}\n```\n\n<!-- type: tab-end -->',
+  },
+)
+
+export const MoneySchema = t.Object(
+  {
+    amount: t.Integer({
+      maximum: 9007199254740991,
+      example: 9500,
+      description:
+        'Amount in the smallest unit of the currency. E.g. 234.56 € is expressed as 23456 (in Euro cents to avoid rounding errors in calculations).',
+    }),
+    currency: t.Object(
+      {
+        code: t.String({
+          example: 'EUR',
+          description: 'Three-character currency code in ISO 4217 notation.',
+        }),
+      },
+      { title: 'CurrencyDetails', description: 'Details of the currency.' },
+    ),
+  },
+  {
+    title: 'Money',
+    description:
+      'An amount of money in the specified currency (used in the context of prices, fees, refunds etc.)',
+  },
+)
+
+export const CancellationFeeSchema = t.Object(
+  {
+    count: t.Optional(
+      t.Number({
+        example: 100,
+        description:
+          'The value that is used in calculation of the cost. This could be 50 in case of a 50% fee being charged for a type "PERCENTAGE" or 2 in case of the initial two nights of the stay being charged in full as a fee if the type is "NIGHTS".',
+      }),
+    ),
+    price: MoneySchema,
+    type: t.UnionEnum(['NON_REFUNDABLE', 'PERCENTAGE', 'NONE', 'NIGHTS', 'FLAT'], {
+      example: 'PERCENTAGE',
+      description:
+        'The way in which the cancellation fee is calculated. This can be "NONE" in case a full refund is paid out, "NON_REFUNDABLE" if no refund is paid out and the full amount is due, "PERCENTAGE" if a percentage of the total price for the stay is charged as cancellation fee, "NIGHTS" if a defined number of initial nights of the stay are charged in full as cancellation fee or "FLAT" in case a flat cancellation fee is charged.',
+      default: undefined,
+    }),
+  },
+  {
+    title: 'Cancellation fee',
+    description: 'Describes the costs associated with a cancellation and how it is calculated.',
+  },
+)
+
+export const CancellationPolicySchema = t.Object(
+  {
+    end: t.Optional(
+      t.String({
+        example: '2020-12-17 23:59:59.999',
+        description:
+          "The time (in the hotel's local timezone) at which the policy takes effect, in ISO 8601 format. If omitted, the policy applies open-ended until the guests' stay.",
+      }),
+    ),
+    fee: CancellationFeeSchema,
+    formatted: t.String({
+      example: 'Non-refundable after October 19, 2021 00:00',
+      description:
+        'Human-readable plain English cancellation policy information, ready to be shown to your guests.',
+    }),
+    start: t.String({
+      example: '2020-12-15 23:59:59.999',
+      description:
+        "The time (in the hotel's local timezone) at which the policy takes effect, in ISO 8601 format. If omitted, the policy is already in effect.",
+    }),
+  },
+  { title: 'Cancellation policy', description: 'A rule that applies if the booking is cancelled.' },
+)
+
+export const RateComponentSchema = t.Object(
+  {
+    formatted: t.String({
+      example: 'breakfast',
+      description:
+        'Human-readable plain English version of the component included in the rate, ready to be shown to your guests.',
+    }),
+    includedInRate: t.Optional(t.Boolean()),
+    type: t.UnionEnum(['BREAKFAST', 'LUNCH', 'DINNER', 'WELCOME_BEVERAGE', 'ALL_INCLUSIVE'], {
+      example: 'BREAKFAST',
+      description:
+        'The type of product or service included in the price. We currently support rates including "BREAKFAST", "LUNCH", "DINNER" and "ALL_INCLUSIVE".',
+      default: undefined,
+    }),
+  },
+  {
+    title: 'Rate component',
+    description:
+      'Product or service offered as part of a rate in addition to accommodation in the room.',
+  },
+)
+
+export const HotelAgreementStubSchema = t.Union([
+  t.Object(
+    {
+      conditions: t.Optional(
+        t.Array(t.String({ example: 'PRIVATE_RATE' }), {
+          description:
+            'A deal may have conditions set to it. For example, the deal may only apply for a closed user group (PRIVATE_RATE) or sold along with another component e.g flights (PACKAGED)',
+        }),
+      ),
+      dealId: t.String({
+        example: 'D1234',
+        description: 'The unique identifier for this deal request.',
+      }),
+      dealsSellable: t.Optional(
+        t.Object(
+          {
+            remaining: t.Optional(
+              t.Number({ example: 5, description: 'The amount of deals remaining that can sold.' }),
+            ),
+          },
+          { description: 'There is a limit to the number of deals that can be sold. ' },
+        ),
+      ),
+      discount: t.Optional(
+        t.Object(
+          {
+            count: t.Optional(
+              t.Number({ example: 10, description: 'This is the amount of discount received.' }),
+            ),
+            type: t.Optional(
+              t.String({
+                example: 'FLATFEE',
+                description: 'This is the type of discount which can be: PERCENTAGE or FLAT_FEE.',
+              }),
+            ),
+          },
+          {
+            example: { count: 10, type: 'PERCENTAGE' },
+            description:
+              "Rather than selling the hotel's generally available public rates, if a discount is agreed on, bookings made with this deal will have a reduced rate.",
+          },
+        ),
+      ),
+      hotelAgreementId: t.String({
+        example: 'A82983',
+        description: 'Unique identifier for the hotel agreement.',
+      }),
+      href: t.Optional(
+        t.String({
+          example: 'v1/deal-requests/D1234/agreements/A76543',
+          description: 'URI that allows access to the full deal information.',
+        }),
+      ),
+      specialInstructions: t.Union([
+        t.String({
+          example: 'This deal can only be sold via desktop (not allowed for mobile apps)',
+          description:
+            'These are conditions set by you the seller or the hotel for which the deal can be sold. For example: this deal can only be sold on mobile. Any specialInstructions will override other variables, for example, if an instruction includes: All bookings are non refundable, this will override any pre-existing cancellationPolicy.',
+        }),
+        t.Null(),
+      ]),
+    },
+    {
+      title: 'Hotel Agreement (stub)',
+      description: 'Essential information on an agreement with a hotel.',
+    },
+  ),
+  t.Null(),
+])
+
+export const TaxOrFeeSchema = t.Object(
+  {
+    category: t.Optional(
+      t.UnionEnum(['VAT', 'CITY_TAX', 'OTHER'], {
+        description: 'Structured information on what type the type of tax or fee.',
+        default: undefined,
+      }),
+    ),
+    charges: t.Optional(MoneySchema),
+    formatted: t.Optional(
+      t.String({
+        minLength: 1,
+        example: '10% VAT',
+        description:
+          'Formatted English description of this tax or fee, ready to be shown to your guests.',
+      }),
+    ),
+  },
+  { title: 'Tax / fee', description: 'Details of a tax or fee (included or excluded in a rate).' },
+)
+
+export const BookedRateSchema = t.Object(
+  {
+    cancellationPolicies: t.Array(CancellationPolicySchema, { minItems: 1, uniqueItems: true }),
+    components: t.Array(RateComponentSchema, { minItems: 0, uniqueItems: true }),
+    end: t.Date({ example: '2021-11-23' }),
+    hotelAgreement: HotelAgreementStubSchema,
+    maxOccupancy: t.Optional(t.Number()),
+    retailRate: t.Object(
+      {
+        taxesAndFees: t.Object(
+          {
+            includedInRate: t.Optional(
+              t.Array(TaxOrFeeSchema, {
+                minItems: 0,
+                description:
+                  'Taxes and fees that are included in the `retailRate.total` price paid at the time of booking.',
+              }),
+            ),
+            payAtHotel: t.Optional(
+              t.Array(TaxOrFeeSchema, {
+                minItems: 0,
+                description:
+                  'Taxes and fees that need to be payed at the hotel (often upon arrival or departure). This frequently happens for fees that only need to be collected based on certain conditions (e.g. a guest coming from abroad or being older than a certain age).',
+              }),
+            ),
+          },
+          {
+            description:
+              'Breakdown of taxes (e.g. VAT, city tax) and fees (e.g. cleaning or resort fees).',
+          },
+        ),
+        total: MoneySchema,
+      },
+      {
+        description:
+          "The public retail rate you should quote and charge your guest. You're not allowed to quote or charge an amount lower than this if your website or app is publicly accessible.",
+      },
+    ),
+    sellerCommissionPercentage: t.Number({
+      format: 'float',
+      example: 9.5,
+      description:
+        'The commission percentage you as a seller will earn from this booking, based on `retailRate.total`.',
+    }),
+    start: t.Date({ example: '2021-11-20' }),
+  },
+  {
+    title: 'Room rate',
+    description:
+      'Information on the price of the booked room, other components of the room (such as breakfast, lunch or a welcome drink) and the cancellation policies that apply.',
+  },
+)
+
+export const NotesBookedRoomSchema = t.Object(
+  {
+    fromGuest: t.Union([
+      t.String({
+        description:
+          'Notes your guest has entered as part of the booking for this booked room. These allow them to communicate anything noteworthy about this booked room to the hotel, e.g. special instructions around room setup, that the minibar should not contain any alcoholic beverages or a wheelchair-accessible room is required.',
+      }),
+      t.Null(),
+    ]),
+    fromSeller: t.Union([
+      t.String({
+        description:
+          'Notes from you as a seller allow you to communicate any instructions for this booked room. These are communicated to the hotel as coming from you. You can use this field to provide the hotel with pointers about e.g. room setup, connecting doors that need to be opened, extrabeds to be placed in the rooms or any other instructions.',
+      }),
+      t.Null(),
+    ]),
+  },
+  {
+    description:
+      "Notes about this booked room. These might be requests for room setup (e.g. extra beds or requests to remove alcoholic beverages from the minibar) or other requests related to this particular booked room.\nThese fields allow for **Markdown formatting** that's displayed to hotels in its rendered format in most circumstances but might fall back to text-only in scenarios where that's not possible.",
+  },
+)
+
+export const BookedRoomSchema = t.Object(
+  {
+    adults: t.Optional(
+      t.Number({
+        format: 'integer',
+        minimum: 1,
+        description: 'Number of adult guests booked for this room type.',
+      }),
+    ),
+    notes: NotesBookedRoomSchema,
+    rate: BookedRateSchema,
+    roomType: t.Object(
+      {
+        name: t.String({
+          example: 'Penthouse Suite',
+          description: "The hotel's name for this room type.",
+        }),
+        roomTypeId: t.String({
+          format: 'uuid',
+          example: 'd5b192ce-c45f-46da-abf5-3880b429b7cc',
+          description: 'Unique identifier of this room type within the Impala platform.',
+        }),
+      },
+      { description: 'Booked room' },
+    ),
+    sellerToImpalaPayment: t.Optional(MoneySchema),
+  },
+  { title: 'Booked room', description: '' },
+)
+
+export const PersonInfoSchema = t.Object(
+  {
+    email: t.String({
+      example: 'jocelin.carreon.crespo@example.com',
+      description: 'Email address.',
+    }),
+    firstName: t.String({ example: 'Jocelín', description: 'First name.' }),
+    lastName: t.String({ example: 'Carreón Sample', description: 'Family name or surname.' }),
+  },
+  { title: 'Person', description: 'Information on a person and their contact details.' },
+)
+
+export const TimeRangeSchema = t.Object(
+  {
+    from: t.Optional(t.String({ example: '13:00', description: 'Time in ISO 8601 time format.' })),
+    to: t.Optional(t.String({ example: '21:00', description: 'Time in ISO 8601 time format.' })),
+  },
+  {
+    example: { from: '12:00', to: '21:00' },
+    title: 'Time range',
+    description:
+      'A time range. Open-ended time ranges are indicated by omitting either `start` or `end` in the object.',
+  },
+)
+
+export const ImageSchema = t.Object(
+  {
+    altText: t.Optional(
+      t.Union([
+        t.String({
+          example: 'A photo of an object',
+          description:
+            'Alternative text for the image (to be used e.g. to cater to screenreaders).',
+        }),
+        t.Null(),
+      ]),
+    ),
+    height: t.Number({ example: 4000, description: 'Height in pixels.' }),
+    url: t.String({
+      format: 'uri',
+      example: 'https://cdn.impala.travel/ckhlsuxbb000b3b666rr9ussq.jpg',
+      description:
+        'The url of this image. The url of an image might change over time, and we therefore advise not to store or cache image URLs within your app beyond a few minutes.',
+    }),
+    width: t.Number({ example: 4000, description: 'Width in pixels.' }),
+  },
+  { title: 'Image' },
+)
+
+export const LocationSchema = t.Object(
+  {
+    latitude: t.Number({ example: 58.386186, description: 'WGS 84 latitude.' }),
+    longitude: t.Number({ example: -9.952549, description: 'WGS 84 longitude.' }),
+  },
+  {
+    title: 'Location',
+    description: 'Precise location on a map (using WGS 84 longitude and latitude notation)',
+  },
+)
+
+export const HotelStubSchema = t.Object(
+  {
+    address: AddressSchema,
+    checkIn: t.Optional(TimeRangeSchema),
+    checkOut: t.Optional(TimeRangeSchema),
+    emails: t.Optional(t.Array(t.String())),
+    hotelId: t.String({
+      format: 'uuid',
+      example: '60a06628-2c71-44bf-9685-efbd2df4179e',
+      description: 'Unique identifier for this hotel within the Impala platform.',
+    }),
+    href: t.Optional(
+      t.String({
+        example: '/v1/hotels/60a06628-2c71-44bf-9685-efbd2df4179e',
+        description: 'URI that allows access to the full hotel information.',
+      }),
+    ),
+    images: t.Array(ImageSchema, {
+      description:
+        'Photos of the hotel, sorted in the recommended display order (e.g. for photo galleries) starting with the recommended hero image.',
+    }),
+    location: LocationSchema,
+    name: t.String({ example: 'Impala Minimalist Palace', description: 'Name of the hotel.' }),
+    phoneNumbers: t.Optional(t.Array(t.String(), { description: "The hotel's phone number(s)" })),
+    starRating: t.Union([
+      t.Number({
+        format: 'double',
+        example: 2.5,
+        description: 'The star rating (or star-equivalent rating)',
+      }),
+      t.Null(),
+    ]),
+    timezone: t.Optional(
+      t.String({ example: 'AST', description: 'The timezone the hotel is in - e.g AST' }),
+    ),
+  },
+  {
+    title: 'Hotel information (stub)',
+    description:
+      'Essential information on a hotel returned as part of other resources, linking to the full resource within its `href` field.',
+  },
+)
+
+export const BookingSchema = t.Object(
+  {
+    bookedRooms: t.Array(BookedRoomSchema, { description: 'List of rooms booked' }),
+    bookingId: t.String({
+      example: 'IM-0199-00000103',
+      description: 'Unique identifier for this booking within the Impala platform.',
+    }),
+    cancellation: t.Optional(
+      t.Union([
+        t.Object(
+          { fee: CancellationFeeSchema },
+          {
+            description:
+              'Returned in case the booking (or parts of it) has been cancelled. Contains information on the cancellation.',
+          },
+        ),
+        t.Null(),
+      ]),
+    ),
+    contact: t.Intersect(
+      [
+        PersonInfoSchema,
+        t.Object({
+          contactId: t.String({
+            format: 'uuid',
+            example: '3c8aa2ff-5e5e-4f23-bcfc-9036ba818a84',
+            description: 'Unique identifier of this guest within the Impala platform.',
+          }),
+        }),
+      ],
+      { description: 'Guest details for this booking.' },
+    ),
+    createdAt: t.Date({
+      example: '2020-10-20T12:38:22Z',
+      description: 'Date and time (in UTC and ISO 8601 format) when the booking was created.',
+    }),
+    end: t.Date({ example: '2020-10-24', description: 'The departure date of the booking.' }),
+    hotel: HotelStubSchema,
+    hotelConfirmationCode: t.Optional(
+      t.Union([
+        t.String({
+          example: '04M3995',
+          description: "The hotel's confirmation identifier for this booking.",
+        }),
+        t.Null(),
+      ]),
+    ),
+    notes: t.Object(
+      {
+        fromGuest: t.Union([
+          t.String({
+            description:
+              "Notes your guest has entered as part of the booking. These allow them to communicate anything to the hotel (e.g. that they're travelling for a special occassion or have a particular room assignment preference).",
+          }),
+          t.Null(),
+        ]),
+        fromSeller: t.Union([
+          t.String({
+            description:
+              'Notes you as a seller want to communicated to the hotel. These might be around operational processes to watch out for. Impala communicates these as coming from you.',
+          }),
+          t.Null(),
+        ]),
+      },
+      {
+        description:
+          "The notes that were transmitted to the hotel as part of this booking.\n\nThese fields allow for **Markdown formatting** that's displayed to hotels in its rendered format in most circumstances but might fall back to text-only in scenarios where that's not possible.",
+      },
+    ),
+    paymentBearerToken: t.Optional(
+      t.Union([
+        t.String({
+          description:
+            'If status is PAYMENT_REQUIRED, then this should be used as the Authorisation header for the POST to the /payments endpoint.',
+        }),
+        t.Null(),
+      ]),
+    ),
+    paymentClientSecret: t.Optional(
+      t.Union([
+        t.String({
+          description:
+            'If status is PAYMENT_REQUIRED, then this should be used as the client secret when rendering Impala Payment Elements in the UI.',
+        }),
+        t.Null(),
+      ]),
+    ),
+    start: t.Date({ example: '2020-10-21', description: 'The arrival date of the booking.' }),
+    status: t.UnionEnum(
+      ['CANCELLED', 'PENDING', 'ACCEPTED', 'PAYMENT_REQUIRED', 'PAYMENT_ABANDONED'],
+      {
+        example: 'ACCEPTED',
+        description:
+          "Status of this booking within the Impala platform. When you make a booking, it'll first appear as `PENDING` until we receive the hotel's confirmation details. At this point your booking will move to `ACCEPTED`.",
+        default: undefined,
+      },
+    ),
+    updatedAt: t.Date({
+      example: '2020-10-22T20:12:33Z',
+      description: 'Date and time (in UTC and ISO 8601 format) when the booking was last updated.',
+    }),
+  },
+  { title: 'Booking', description: 'Details of an existing booking.' },
+)
+
+export const NotesBookingSchema = t.Object(
+  {
+    fromGuest: t.Optional(
+      t.String({
+        description:
+          'Notes a guest has entered as they made the book can be added here. This allows you to display a free text field to your guests where they can enter any information they want to communicate to the hotel (e.g. that their booking is for a special occassion or that they have a particular room preference).',
+      }),
+    ),
+    fromSeller: t.Optional(
+      t.String({
+        description:
+          'Notes you as a seller want to communicate to the hotel. You might use this field to communicate operational processes to watch out for (e.g. providing the hotel with context around where the booking was made or what to watch out for) or information about the guest.',
+      }),
+    ),
+  },
+  {
+    description:
+      'Notes allow sellers to their guests to communicate relevant information to the hotel.',
+  },
+)
+
+export const BookingRequestSchema = t.Object(
+  {
+    bookingContact: PersonInfoSchema,
+    end: t.Date({
+      description: 'The last day of the desired stay range in ISO 8601 format YYYY-MM-DD.',
+    }),
+    notes: t.Optional(NotesBookingSchema),
+    paymentType: t.Optional(
+      t.Literal('API', { description: 'How will the guest make payment for this booking?' }),
+    ),
+    rooms: t.Array(
+      t.Object({
+        adults: t.Number({
+          example: 2,
+          description: 'The number of adult guests staying in the room.',
+        }),
+        notes: t.Optional(NotesBookedRoomSchema),
+        rateId: t.String({
+          example: '3rX3IaqkpJaPlttxoFoM3uDcHJEZCAuByqfBSLUPMvkBGyu7IAlhbxl3rZ7cVmVj6TbXL4EfiHlTA',
+          description:
+            'The unique identifier of this rate within Impala. Every rate returned in the `roomTypes[].rates[]` array when retrieving hotel availability includes this id.',
+        }),
+      }),
+      { description: 'List of room type identifiers to be booked.' },
+    ),
+    start: t.Date({
+      description: 'The first day of the desired stay range in ISO 8601 format YYYY-MM-DD.',
+    }),
+  },
+  { title: 'Booking request (used for creating a booking)' },
+)
+
+export const RatePlanRoomSchema = t.Object(
+  {
+    adults: t.Number({ description: 'number of adult guests' }),
+    notes: t.Optional(NotesBookedRoomSchema),
+    price: t.Intersect([MoneySchema, t.Unknown()]),
+    ratePlanId: t.Number(),
+    roomTypeId: t.String({ format: 'uuid' }),
+  },
+  { title: 'BookingDataPerRoom' },
+)
+
+export const BookingRequestWithRatePlansSchema = t.Object(
+  {
+    bookingContact: t.Object(
+      {
+        email: t.Optional(
+          t.String({ description: 'The email address of the guest for the booking.' }),
+        ),
+        firstName: t.String({ description: 'The first name of the guest for the booking.' }),
+        lastName: t.String({ description: 'The first name of the guest for the booking.' }),
+      },
+      {
+        title: 'BookingContact',
+        description: 'Contact data to the guest that booked the accomodation',
+      },
+    ),
+    dealId: t.Optional(
+      t.String({
+        description:
+          'The id of the deal that contains agreement made between the hotel and company',
+      }),
+    ),
+    end: t.Date({
+      description: 'The last day of the desired stay range in ISO 8601 format YYYY-MM-DD.',
+    }),
+    notes: t.Optional(NotesBookingSchema),
+    paymentType: t.Optional(
+      t.Literal('API', { description: 'How will the guest make payment for this booking?' }),
+    ),
+    rooms: t.Array(RatePlanRoomSchema, {
+      description: 'Array of rooms booked within this booking',
+    }),
+    start: t.Date({
+      description: 'The first day of the desired stay range in ISO 8601 format YYYY-MM-DD.',
+    }),
+  },
+  { description: 'Request body with the explicit rate taken from the rate calendar endpoint' },
+)
+
+export const ConditionsSchema = t.Object(
+  {
+    cancellationDeadline: t.Union([t.Number({ format: 'days' }), t.Null()]),
+    cancellationPolicy: t.Union([
+      t.Union(
+        [
+          t.Literal('FREE_CANCELLATION'),
+          t.Literal('FREE_CANCELLATION_24'),
+          t.Literal('FREE_CANCELLATION_48'),
+          t.Literal('FREE_CANCELLATION_WEEK'),
+          t.Literal('NON_REFUNDABLE'),
+          t.Null(),
+        ],
+        { description: 'Type of cancellation policy applicable to the rate' },
+      ),
+      t.Null(),
+    ]),
+  },
+  { title: 'Conditions', description: 'Conditions described by the rate plan.' },
+)
+
+export const DealRequestSchema = t.Object(
+  {
+    bookingWindowRestriction: t.Union([
+      t.Object(
+        {
+          maxDaysBeforeCheckIn: t.Optional(
+            t.Union([
+              t.Number({
+                description:
+                  'Maximum number of days (inclusive) before check-in that this deal can be booked with',
+              }),
+              t.Null(),
+            ]),
+          ),
+          minDaysBeforeCheckIn: t.Optional(
+            t.Union([
+              t.Number({
+                description:
+                  'Minimum number of days (inclusive) before check-in that this deal can be booked with',
+              }),
+              t.Null(),
+            ]),
+          ),
+        },
+        {
+          description:
+            'Only show and apply this deal for bookings made min/max days before check-in',
+        },
+      ),
+      t.Null(),
+    ]),
+    cancellationPolicy: t.Union([
+      t.Object(
+        {
+          count: t.Number({
+            example: 2,
+            description: 'This is the cancellation policy applicable to the deal.',
+          }),
+          type: t.UnionEnum(
+            ['DAYS_BEFORE_ARRIVAL_AT_MIDNIGHT', 'DAYS_BEFORE_ARRIVAL_AT_CHECK_IN_TIME'],
+            {
+              example: 'DAYS_BEFORE_ARRIVAL_AT_MIDNIGHT',
+              description: 'Cancellation may exist in minutes, hours or days prior to a stay.',
+              default: undefined,
+            },
+          ),
+        },
+        {
+          description:
+            "Public rates hotels offer come with cancellation policies the hotel defines (e.g. free to cancel until 14 days before arrival). If you agree on cancellation policies here, this means they override the hotel's own policies for any booking made with this deal (e.g. free to cancel until two days before arrival).",
+        },
+      ),
+      t.Null(),
+    ]),
+    commission: t.Union([
+      t.Object(
+        {
+          count: t.Number({
+            example: 14,
+            description: 'This is the amount of commission you will receive.',
+          }),
+          type: t.Literal('PERCENTAGE', {
+            example: 'PERCENTAGE',
+            description: 'This is the type of commission which can be: PERCENTAGE or FLAT_FEE.',
+          }),
+        },
+        {
+          description:
+            'Rather than the commission Impala has pre-negotiated with the hotel, bookings made with this deal will generate the commission defined here for you.',
+        },
+      ),
+      t.Null(),
+    ]),
+    conditions: t.Array(
+      t.UnionEnum(['PACKAGED', 'PRIVATE_RATE'], {
+        example: 'PRIVATE_RATE',
+        description:
+          "The conditions under which you commit to selling this deal. If no value is returned, you're able to sell this deal publicly on a website or app where it's discoverable by search engines and meta search engines. If `PRIVATE_RATE` is returned, this deal can only be shown behind a login and can't be advertised publicly to visitors of your app, website or service. If `PACKAGED` is returned, you've committed to selling this deal with opaque pricing as part of a package with other services like flights, tours.",
+        default: undefined,
+      }),
+      {
+        description:
+          'A deal may have conditions set to it. For example, the deal may only apply for a closed user group (PRIVATE_RATE) or sold along with another component e.g flights (PACKAGED)',
+      },
+    ),
+    createdAt: t.Date({
+      example: '2020-01-01T10:36:25.267Z',
+      description:
+        "Date and time (in UTC and ISO 8601 format) when the deal's static content was created.",
+    }),
+    dealRequestId: t.String({
+      example: 'D4578932323',
+      description: 'The unique identifier for this deal request',
+    }),
+    dealRequestStatus: t.UnionEnum(['PENDING', 'ACCEPTED', 'REJECTED'], {
+      example: 'ACCEPTED',
+      description: 'The status of the deal request.',
+      default: undefined,
+    }),
+    dealType: t.UnionEnum(['SENT_ON_IMPALA', 'EXTERNAL', 'IMPALA_SHARED'], {
+      example: 'IMPALA_SHARED',
+      description: 'The type of the deal request.',
+      default: undefined,
+    }),
+    discount: t.Object(
+      {
+        count: t.Number({ example: 5, description: 'The amount of discount received.' }),
+        type: t.UnionEnum(['PERCENTAGE', 'FLAT_FEE'], {
+          example: 'PERCENTAGE',
+          description: 'The type of discount, either PERCENTAGE or FLAT_FEE.',
+          default: undefined,
+        }),
+      },
+      {
+        description:
+          "Rather than selling the hotel's generally available public rates, if a discount is agreed on, bookings made with this deal will have a reduced rate.",
+      },
+    ),
+    lengthOfStay: t.Object(
+      {
+        max: t.Union([
+          t.Integer({
+            maximum: 9007199254740991,
+            example: 14,
+            description:
+              'The maximum number of nights (inclusive) a guest can stay to be able to book this deal.',
+          }),
+          t.Null(),
+        ]),
+        min: t.Integer({
+          maximum: 9007199254740991,
+          example: 1,
+          description:
+            'The minimum number of nights (inclusive) a guest has to stay to be able to book this deal.',
+        }),
+      },
+      {
+        description:
+          "You're agreeing with the hotel that any booking made will have a minimum and/or maximum amount of nights.",
+      },
+    ),
+    sellableInDateRanges: t.Union([
+      t.Array(
+        t.Object({
+          end: t.Date({
+            example: '2021-12-31',
+            description: 'The last date on which you can sell rates using this deal.',
+          }),
+          start: t.Date({
+            example: '2021-01-01',
+            description: 'The earliest date on which you can sell rates using this deal.',
+          }),
+        }),
+        {
+          minItems: 1,
+          uniqueItems: true,
+          description: 'The date ranges within which you can sell rates using this deal.',
+        },
+      ),
+      t.Null(),
+    ]),
+    specialInstructions: t.Union([
+      t.String({
+        example: 'This deal can only be sold via desktop (not allowed for mobile apps)',
+        description:
+          'These are conditions set by you the seller or the hotel for which the deal can be sold. For example: this deal can only be sold on mobile. Any specialInstructions will override other variables, for example, if an instruction includes: All bookings are non refundable, this will override any pre-existing cancellationPolicy. ',
+      }),
+      t.Null(),
+    ]),
+    stayDateRanges: t.Array(
+      t.Object({
+        end: t.Date({
+          example: '2021-12-31',
+          description: 'The last departure date guests can book for the conditions you agreed.',
+        }),
+        start: t.Date({
+          example: '2021-01-01',
+          description: 'The earliest arrival date guests can book for the conditions you agreed.',
+        }),
+      }),
+      {
+        minItems: 1,
+        uniqueItems: true,
+        description:
+          'The date ranges within which guests you sell can stay at the hotel with the conditions you agree, given the hotel has rooms available.',
+      },
+    ),
+    updatedAt: t.Date({
+      example: '2020-11-27T10:46:35.569Z',
+      description:
+        "Date and time (in UTC and ISO 8601 format) when the deal's static content was last updated.",
+    }),
+  },
+  {
+    title: 'Deal Request',
+    description:
+      "A deal request you've sent to hotels on Impala. [Read more about how deal requests work.](deal-requests-and-hotel-agreements.md)",
+  },
+)
+
+export const ExternalUrlSchema = t.Object({
+  name: t.Optional(
+    t.UnionEnum(['BOOKING.COM', 'HOTELS.COM'], {
+      description: 'Destination of the external url',
+      default: undefined,
+    }),
+  ),
+  url: t.Optional(t.String({ description: 'Value of the external url' })),
+})
+
+export const GenericErrorSchema = t.Object(
+  {
+    code: t.Optional(
+      t.String({
+        example: 'ERROR_CODE',
+        description: 'Error code for you to use programatically, for error logging and debugging.',
+      }),
+    ),
+    message: t.String({
+      example: 'Resource not found',
+      description:
+        'Error message intended to aid developers in debugging issues. We strongly advise against displaying this information publicly to your guests as it **might contain sensitive implementation details**.',
+    }),
+  },
+  { title: 'Error response' },
+)
+
+export const GuestPaymentErrorStubSchema = t.Object(
+  {
+    code: t.String({ example: 'PAYMENT_FAILED' }),
+    message: t.String({
+      example: 'Incorrect cvc number',
+      description:
+        'Information about why we could not successfully charge the guest for the booking',
+    }),
+  },
+  { title: 'guestPaymentError', description: '' },
+)
+
+export const GuestPaymentStubSchema = t.Object(
+  {
+    authorisationRedirectUrl: t.Optional(t.String({ example: 'https://www.starling.3ds.co.uk' })),
+    createdAt: t.Date(),
+    paymentId: t.String(),
+    status: t.UnionEnum(['COMPLETED', 'PROCESSING', 'AUTHORISATION_REQUIRED'], {
+      default: undefined,
+    }),
+  },
+  { title: 'guestPayment' },
+)
+
+export const HotelAgreementSchema = t.Object(
+  {
+    cancellationPolicy: t.Union([
+      t.Object(
+        {
+          count: t.Number({ example: 2 }),
+          type: t.UnionEnum(
+            ['DAYS_BEFORE_ARRIVAL_AT_MIDNIGHT', 'DAYS_BEFORE_ARRIVAL_AT_CHECK_IN_TIME'],
+            { example: 'DAYS_BEFORE_ARRIVAL_AT_MIDNIGHT', default: undefined },
+          ),
+        },
+        {
+          description:
+            "Public rates hotels offer come with cancellation policies the hotel defines (e.g. free to cancel until 14 days before arrival). If you agree on cancellation policies here, this means they override the hotel's own policies for any booking made with this deal (e.g. free to cancel until two days before arrival).",
+        },
+      ),
+      t.Null(),
+    ]),
+    commission: t.Union([
+      t.Object(
+        {
+          count: t.Number({ example: 14 }),
+          type: t.Literal('PERCENTAGE', { example: 'PERCENTAGE' }),
+        },
+        {
+          description:
+            'Rather than the commission Impala has pre-negotiated with the hotel, bookings made with this deal will generate the commission defined here for you.',
+        },
+      ),
+      t.Null(),
+    ]),
+    conditions: t.Array(
+      t.UnionEnum(['PACKAGED', 'PRIVATE_RATE'], {
+        example: 'PRIVATE_RATE',
+        description:
+          "The conditions under which you commit to selling this deal. If no value is returned, you're able to sell this deal publicly on a website or app where it's discoverable by search engines and meta search engines. If `PRIVATE_RATE` is returned, this deal can only be shown behind a login and can't be advertised publicly to visitors of your app, website or service. If `PACKAGED` is returned, you've committed to selling this deal with opaque pricing as part of a package with other services like flights, tours.",
+        default: undefined,
+      }),
+      {
+        description:
+          'A deal may have conditions set to it. For example, the deal may only apply for a closed user group (PRIVATE_RATE) or sold along with another component e.g flights (PACKAGED)',
+      },
+    ),
+    createdAt: t.Date({
+      example: '2020-01-01T10:36:25.267Z',
+      description:
+        "Date and time (in UTC and ISO 8601 format) when the hotel's stable content (i.e. all the details of the hotel excluding its rates) was created.",
+    }),
+    dealsSellable: t.Union([t.Object({ max: t.Number() }), t.Null()]),
+    discount: t.Object(
+      { count: t.Number({ example: 5 }), type: t.Literal('PERCENTAGE', { example: 'PERCENTAGE' }) },
+      {
+        description:
+          "Rather than selling the hotel's generally available public rates, if a discount is agreed on, bookings made with this deal will have a reduced rate.",
+      },
+    ),
+    hotelAgreementId: t.String({
+      example: 'A82983',
+      description: 'The unique identifier for this hotel agreement',
+    }),
+    hotelAgreementStatus: t.UnionEnum(['ACCEPTED', 'REJECTED', 'PENDING'], { default: undefined }),
+    hotelId: t.String({
+      example: 'D4578932323',
+      description: 'The unique identifier for this deal request',
+    }),
+    lengthOfStay: t.Object(
+      {
+        max: t.Union([
+          t.Integer({
+            maximum: 9007199254740991,
+            example: 14,
+            description:
+              'The maximum number of nights (inclusive) a guest has to stay to be able to book this deal.',
+          }),
+          t.Null(),
+        ]),
+        min: t.Integer({
+          maximum: 9007199254740991,
+          example: 1,
+          description:
+            'The minimum number of nights (inclusive) a guest has to stay to be able to book this deal.',
+        }),
+      },
+      {
+        description:
+          "You're agreeing with the hotel that any booking made will have a minimum and/or maximum amount of nights.",
+      },
+    ),
+    sellableInDateRanges: t.Union([
+      t.Array(
+        t.Object({
+          end: t.Date({
+            example: '2021-12-31',
+            description: 'The last date on which you can sell rates using this deal.',
+          }),
+          start: t.Date({
+            example: '2021-01-01',
+            description: 'The date on which you can sell rates using this deal.',
+          }),
+        }),
+        {
+          minItems: 1,
+          uniqueItems: true,
+          description: 'The date ranges within which you can sell rates using this deal.',
+        },
+      ),
+      t.Null(),
+    ]),
+    specialInstructions: t.Union([
+      t.String({
+        example: 'This deal can only be sold via desktop (not allowed for mobile apps)',
+        description:
+          'These are conditions set by you the seller or the hotel for which the deal can be sold. For example: this deal can only be sold on mobile. Any specialInstructions will override other variables, for example, if an instruction includes: All bookings are non refundable, this will override any pre-existing cancellationPolicy.',
+      }),
+      t.Null(),
+    ]),
+    stayDateRanges: t.Array(
+      t.Object({
+        end: t.Date({
+          example: '2021-12-31',
+          description: 'The last departure date guests can book for the conditions you agreed.',
+        }),
+        start: t.Date({
+          example: '2021-01-01',
+          description: 'The earliest arrival date guests can book for the conditions you agreed.',
+        }),
+      }),
+      {
+        minItems: 1,
+        uniqueItems: true,
+        description:
+          'The date ranges within which guests you sell can stay at the hotel with the conditions you agree, given the hotel has rooms available.',
+      },
+    ),
+    updatedAt: t.Date({
+      example: '2020-11-27T10:46:35.569Z',
+      description:
+        "Date and time (in UTC and ISO 8601 format) when the hotel's stable content (i.e. all the details of the hotel excluding its rates)  was last updated.",
+    }),
+  },
+  {
+    title: 'Hotel agreement',
+    description:
+      'Hotel agreements detail which hotels have accepted/rejected the conditions of your deal request. ',
+  },
+)
+
+export const RateSchema = t.Object(
+  {
+    cancellationPolicies: t.Array(CancellationPolicySchema, { minItems: 1, uniqueItems: true }),
+    components: t.Array(RateComponentSchema, { minItems: 0, uniqueItems: true }),
+    end: t.Date({ example: '2021-11-23' }),
+    hotelAgreement: HotelAgreementStubSchema,
+    maxOccupancy: t.Integer({
+      maximum: 9007199254740991,
+      example: 2,
+      description: 'Maximum number of adults included in the rate.',
+    }),
+    rateId: t.String({
+      minLength: 1,
+      example: '3rX3IaqkpJaPlttxoFoM3uDcHJEZCAuByqfBSLUPMvkBGyu7IAlhbxl3rZ7cVmVj6TbXL4EfiHlTA',
+    }),
+    ratePlanId: t.Optional(
+      t.Integer({
+        maximum: 9007199254740991,
+        example: 1,
+        description:
+          'The rate plan ID that is attached to this rate. Each rate plan ID can specify a unique combination of a cancellation policy and a meal plan.',
+      }),
+    ),
+    retailRate: t.Object(
+      {
+        taxesAndFees: t.Object(
+          {
+            includedInRate: t.Optional(
+              t.Array(TaxOrFeeSchema, {
+                minItems: 0,
+                description:
+                  'Taxes and fees that are included in the `retailRate.total` price paid at the time of booking.',
+              }),
+            ),
+            payAtHotel: t.Optional(
+              t.Array(TaxOrFeeSchema, {
+                minItems: 0,
+                description:
+                  'Taxes and fees that need to be payed at the hotel (often upon arrival or departure). This frequently happens for fees that only need to be collected based on certain conditions (e.g. a guest coming from abroad or being older than a certain age).',
+              }),
+            ),
+          },
+          {
+            description:
+              'Breakdown of taxes (e.g. VAT, city tax) and fees (e.g. cleaning or resort fees).',
+          },
+        ),
+        total: MoneySchema,
+      },
+      {
+        description:
+          "The public retail rate you should quote and charge your guest. You're not allowed to quote or charge an amount lower than this if your website or app is publicly accessible.",
+      },
+    ),
+    roomsSellable: t.Optional(
+      t.Number({
+        description:
+          'Amount of rooms which can be sold for this occupancy level and room type at this rate price.',
+      }),
+    ),
+    sellerCommissionPercentage: t.Number({
+      format: 'float',
+      example: 9.5,
+      description:
+        'The commission percentage you as a seller will earn from this booking, based on `retailRate.total`.',
+    }),
+    sellerToImpalaPayment: t.Optional(MoneySchema),
+    start: t.Date({ example: '2021-11-20' }),
+  },
+  {
+    title: 'Room rate',
+    description:
+      'Information on the price of the room, other components of the room (such as breakfast, lunch or a welcome drink) and the cancellation policies that apply.',
+  },
+)
+
+export const RoomTypeSchema = t.Object(
+  {
+    amenities: t.Array(AmenitySchema),
+    description: t.String({
+      example: 'Modern room with plenty of natural light and modern furniture.',
+      description: 'Description',
+    }),
+    images: t.Array(ImageSchema, { description: 'Lists photos of this room type' }),
+    maxOccupancy: t.Integer({
+      maximum: 9007199254740991,
+      example: 4,
+      description: 'Maximum number of adults that can occupy the room.',
+    }),
+    name: t.String({ example: 'Standard Room', description: 'Name' }),
+    rates: t.Optional(
+      t.Array(RateSchema, {
+        description:
+          'Bookable rates for this room type and the start and end dates of your availability search.',
+      }),
+    ),
+    roomTypeId: t.String({
+      format: 'uuid',
+      example: 'd5b192ce-c45f-46da-abf5-3880b429b7cc',
+      description: 'Unique identifier of the room type within the Impala platform.',
+    }),
+  },
+  { title: 'Room type', description: 'Bookable category of bookable rooms within a hotel' },
+)
+
+export const HotelFullDetailSchema = t.Object(
+  {
+    address: AddressSchema,
+    amenities: t.Array(AmenitySchema),
+    checkIn: TimeRangeSchema,
+    checkOut: TimeRangeSchema,
+    contractable: t.Boolean({
+      example: true,
+      description: 'This determines if you can negotiate directly with the hotel. ',
+    }),
+    createdAt: t.Optional(
+      t.Date({
+        example: '2020-01-01T10:36:25.267Z',
+        description:
+          "Date and time (in UTC and ISO 8601 format) when the hotel's stable content (i.e. all the details of the hotel excluding its rates) was created.",
+      }),
+    ),
+    currency: t.String({
+      example: 'USD',
+      description: 'The standard currency code used by the hotel.',
+    }),
+    description: t.Optional(
+      t.Object({
+        short: t.Optional(
+          t.String({
+            example:
+              "Don't expect anything fancy. This fictional example hotel has the bare minimum content, rate availability and features you can expect from any hotel on the Impala platform (https://impala.travel). It contains minimum photography at the minimum resolution, only the fields that you can expect to see on every hotel on the platform, and only one room type and rate. Testing with this hotel means your app works well in the rare cases where a hotel has only minimum content available.",
+            description:
+              "A short description that helps highlight what's special about this hotel.",
+          }),
+        ),
+      }),
+    ),
+    emails: t.Array(t.String()),
+    externalUrls: t.Array(ExternalUrlSchema),
+    hotelId: t.String({
+      format: 'uuid',
+      example: '60a06628-2c71-44bf-9685-efbd2df4179e',
+      description: 'Unique identifier for this hotel within the Impala platform.',
+    }),
+    images: t.Array(ImageSchema, {
+      description:
+        'Photos of the hotel, sorted in the recommended display order (e.g. for photo galleries) starting with the recommended hero image.',
+    }),
+    location: LocationSchema,
+    name: t.String({ example: 'Impala Minimalist Palace', description: 'Name of the hotel.' }),
+    phoneNumbers: t.Array(t.String(), { description: "The hotel's phone number(s)" }),
+    roomCount: t.Number({ example: 30, description: 'The number of rooms at the hotel.' }),
+    roomTypes: t.Array(RoomTypeSchema, {
+      description: 'List of room types available at this hotel.',
+    }),
+    starRating: t.Union([
+      t.Number({
+        format: 'double',
+        example: 2.5,
+        description: 'The star rating (or star-equivalent rating)',
+      }),
+      t.Null(),
+    ]),
+    termsAndConditions: t.String({
+      example: 'Please note that passport details will be collected at check-in.',
+      description:
+        'Rules and terms that apply to this hotel and have to be shown to your guest before the make their booking.',
+    }),
+    timezone: t.Optional(
+      t.String({ example: 'ATC', description: 'The timezone the hotel is in - e.g AST' }),
+    ),
+    updatedAt: t.Optional(
+      t.Date({
+        example: '2020-11-27T10:46:35.569Z',
+        description:
+          "Date and time (in UTC and ISO 8601 format) when the hotel's stable content (i.e. all the details of the hotel excluding its rates)  was last updated.",
+      }),
+    ),
+    websiteUrl: t.Union([t.String({ description: "The URL to the hotel's website." }), t.Null()]),
+  },
+  {
+    title: 'Hotel information (full)',
+    description: 'Full details on a hotel, including its room types and available rates',
+  },
+)
+
+export const PaginationSchema = t.Object(
+  {
+    count: t.Number({
+      format: 'int32',
+      example: 10,
+      description: 'The number of items returned on this page.',
+    }),
+    next: t.Union([
+      t.String({
+        example: '/v1/sample?size=20&offset=120',
+        description:
+          'The absolute URL pointing to the next page. Will be null if there are no next pages.',
+      }),
+      t.Null(),
+    ]),
+    prev: t.Union([
+      t.String({
+        example: '/v1/sample?size=20&offset=80',
+        description:
+          'The absolute URL pointing to the previous page. Will be null if there are no previous pages.',
+      }),
+      t.Null(),
+    ]),
+    total: t.Number({
+      format: 'int32',
+      example: 1500,
+      description: 'The total number of items that exist for your query across all pages.',
+    }),
+  },
+  {
+    title: 'Pagination information',
+    description: 'Information that helps paginate through lists of resources.',
+  },
+)
+
+export const RateAdjustmentSchema = t.Object(
+  {
+    adjustmentId: t.Optional(
+      t.String({ format: 'uuid', description: 'Unique identifier of this rate adjustment.' }),
+    ),
+    amount: t.Number({
+      minimum: 0,
+      maximum: 100,
+      example: 5,
+      description: 'The percentage discount between 0 and 100.',
+    }),
+    conditions: t.Array(AdjustmentConditionLengthOfStayRuleSchema, {
+      minItems: 1,
+      uniqueItems: true,
+      description: 'A list of conditions for the adjustment to apply.',
+    }),
+    type: t.Literal('PERCENTAGE', { description: 'The adjustment type.' }),
+  },
+  { title: 'Adjustment' },
+)
+
+export const RatePlanRestrictionsSchema = t.Object(
+  {
+    lengthOfStay: t.Object(
+      {
+        max: t.Optional(
+          t.Number({
+            description:
+              'The maximum number of nights (inclusive) a guest can stay to be eligible for this rate plan.',
+          }),
+        ),
+        min: t.Number({
+          description:
+            'The minimum number of nights (inclusive) a guest has to stay to be eligible for this rate plan.',
+        }),
+      },
+      {
+        description:
+          'Determines the length of stay in nights for which this rate plan can be booked.',
+      },
+    ),
+  },
+  { title: 'Rate plan restrictions', description: 'Restrictions that apply to this rate plan.' },
+)
+
+export const RatePlanRateSchema = t.Object(
+  {
+    adults: t.Number({
+      minimum: 1,
+      description: 'The number of adults in the room for which this price applies.',
+    }),
+    retailRate: MoneySchema,
+    roomsSellable: t.Number({
+      description:
+        'Amount of room which can be sold for this occupancy level and room type at this rate price.',
+    }),
+  },
+  { title: 'Rate plans: rate price for date' },
+)
+
+export const RatesPerDateSchema = t.Object(
+  {
+    closed: t.Boolean({
+      description: 'Determines whether the rate is available for a stay including this date.',
+    }),
+    closedToArrival: t.Optional(
+      t.Boolean({
+        description: 'Determines whether the rate is available if the arrival falls on this date.',
+      }),
+    ),
+    closedToDeparture: t.Optional(
+      t.Boolean({
+        description:
+          'Determines whether the rate is available if the departure falls on this date.',
+      }),
+    ),
+    date: t.String({ minLength: 1, description: '' }),
+    rates: t.Array(RatePlanRateSchema, {
+      uniqueItems: true,
+      description: 'Rate prices for each occupancy the room can accommodate.',
+    }),
+    staythrough: t.Optional(
+      t.Object(
+        { min: t.Number({ description: 'Expressed in minimum value.' }) },
+        {
+          description:
+            'The minimum number of nights (inclusive) that the guest has to book which include the date to be eligible for this rate.',
+        },
+      ),
+    ),
+  },
+  { title: 'Rate plans: Rates available for a date' },
+)
+
+export const RatePlanRoomTypeSchema = t.Object(
+  {
+    dates: t.Array(RatesPerDateSchema, {
+      minItems: 1,
+      uniqueItems: true,
+      description: 'A list of future dates and their rate prices for this rate plan and room type.',
+    }),
+    maxOccupancy: t.Number({
+      minimum: 1,
+      description: 'Number of adults that the room can accommodate.',
+    }),
+    name: t.String({
+      minLength: 1,
+      example: 'Junior Suite',
+      description: 'Formatted room type name.',
+    }),
+    roomTypeId: t.String({
+      format: 'uuid',
+      minLength: 1,
+      description: 'Unique identifier of this room type.',
+    }),
+  },
+  { title: 'RoomType' },
+)
+
+export const RatePlanSchema = t.Object(
+  {
+    adjustments: t.Optional(
+      t.Array(RateAdjustmentSchema, {
+        uniqueItems: true,
+        description: 'A list of adjustments that could apply to this rate.',
+      }),
+    ),
+    components: t.Optional(t.Array(RateComponentSchema)),
+    conditions: ConditionsSchema,
+    description: t.String({
+      minLength: 1,
+      example: 'NON_REFUNDABLE,DINNER',
+      description: 'Human-readable summary describing this rate plan.',
+    }),
+    hotelId: t.String({
+      format: 'uuid',
+      minLength: 1,
+      description: 'The unique identifier of the hotel this rate plan is available for.',
+    }),
+    ratePlanId: t.Number({
+      format: '6 digit',
+      description: 'The integer identifier of this rate plan.',
+    }),
+    restrictions: RatePlanRestrictionsSchema,
+    roomTypes: t.Array(RatePlanRoomTypeSchema, {
+      minItems: 1,
+      uniqueItems: true,
+      description: 'A list of room types this rate plan is bookable for.',
+    }),
+  },
+  {
+    title: 'Rate plan info',
+    description:
+      'Rate plan encapsulates rates given a set of internal conditions like cancellation policy or meal plan.',
+  },
+)
+
+export const UpdateBookingVersionAtTimestampSchema = t.Date({
+  example: '2020-12-20T11:01:30.745Z',
+  description: 'The timestamp of when the booking was last updated',
+  writeOnly: true,
+})
+
+export const UpdateBookingContactRequestSchema = t.Object(
+  {
+    bookingContact: PersonInfoSchema,
+    updateBookingVersionAtTimestamp: UpdateBookingVersionAtTimestampSchema,
+  },
+  { title: 'UpdateBookingContactRequest', description: 'Request body for update contact booking' },
+)
+
+export const UpdateBookingRequestSchema = t.Intersect(
+  [
+    BookingRequestSchema,
+    t.Object(
+      { updateBookingVersionAtTimestamp: UpdateBookingVersionAtTimestampSchema },
+      { title: 'updateBookingRequest' },
+    ),
+  ],
+  { title: 'Booking request (used for updating a booking)', description: '' },
+)
+
+export const UpdateBookingRequestWithRatePlansSchema = t.Intersect([
+  BookingRequestWithRatePlansSchema,
+  t.Object(
+    { updateBookingVersionAtTimestamp: UpdateBookingVersionAtTimestampSchema },
+    { title: 'updateBookingRequest' },
+  ),
+])
+
+export const ValidationResultSchema = t.Object(
+  {
+    code: t.String({
+      example: 'ANY_REQUIRED',
+      description: 'Error code intended for logging and debugging.',
+    }),
+    field: t.Optional(
+      t.String({
+        example: 'start',
+        description:
+          'Name of the field that has failed to validate. Intended to aid developers in finding and fixing implementation mistakes.',
+      }),
+    ),
+    message: t.String({
+      example: '"start" is required',
+      description:
+        'Error message in English intended to aid developers in finding and solving implementation mistakes. Do not display to your guests as it **might contain sensitive implementation information**.',
+    }),
+  },
+  { title: 'Validation result', description: 'Describes the validation that failed.' },
+)
+
+export const ValidationErrorSchema = t.Intersect(
+  [GenericErrorSchema, t.Object({ validations: t.Optional(t.Array(ValidationResultSchema)) })],
+  { title: 'Validation error response' },
+)

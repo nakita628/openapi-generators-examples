@@ -1,0 +1,190 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import {
+  AuthenticateUserByNameSchema,
+  AuthenticationResultSchema,
+  CreateUserByNameSchema,
+  ForgotPasswordDtoSchema,
+  ForgotPasswordPinDtoSchema,
+  ForgotPasswordResultSchema,
+  PinRedeemResultSchema,
+  QuickConnectDtoSchema,
+  UserDtoSchema,
+} from '../components'
+
+export const getUsers = os
+  .route({
+    method: 'GET',
+    path: '/Users',
+    tags: ['User'],
+    summary: 'Gets a list of users.',
+    successDescription: 'Users returned.',
+  })
+  .input(
+    z.object({
+      isHidden: z.stringbool().exactOptional(),
+      isDisabled: z.stringbool().exactOptional(),
+    }),
+  )
+  .output(z.array(UserDtoSchema))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postUsers = os
+  .route({
+    method: 'POST',
+    path: '/Users',
+    tags: ['User'],
+    summary: 'Updates a user.',
+    successStatus: 204,
+    successDescription: 'User updated.',
+  })
+  .input(z.object({ userId: z.uuid().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getUsersUserId = os
+  .route({
+    method: 'GET',
+    path: '/Users/{userId}',
+    tags: ['User'],
+    summary: 'Gets a user by Id.',
+    successDescription: 'User returned.',
+  })
+  .input(z.object({ userId: z.uuid() }))
+  .output(UserDtoSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteUsersUserId = os
+  .route({
+    method: 'DELETE',
+    path: '/Users/{userId}',
+    tags: ['User'],
+    summary: 'Deletes a user.',
+    successStatus: 204,
+    successDescription: 'User deleted.',
+  })
+  .input(z.object({ userId: z.uuid() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postUsersUserIdPolicy = os
+  .route({
+    method: 'POST',
+    path: '/Users/{userId}/Policy',
+    tags: ['User'],
+    summary: 'Updates a user policy.',
+    successStatus: 204,
+    successDescription: 'User policy updated.',
+  })
+  .input(z.object({ userId: z.uuid() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postUsersAuthenticateByName = os
+  .route({
+    method: 'POST',
+    path: '/Users/AuthenticateByName',
+    tags: ['Authentication'],
+    summary: 'Authenticates a user by name.',
+    successDescription: 'User authenticated.',
+  })
+  .input(
+    AuthenticateUserByNameSchema.meta({
+      description: 'The authenticate user by name request body.',
+    }),
+  )
+  .output(AuthenticationResultSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postUsersAuthenticateWithQuickConnect = os
+  .route({
+    method: 'POST',
+    path: '/Users/AuthenticateWithQuickConnect',
+    tags: ['Authentication'],
+    summary: 'Authenticates a user with quick connect.',
+    successDescription: 'User authenticated.',
+  })
+  .input(QuickConnectDtoSchema.meta({ description: 'The quick connect request body.' }))
+  .output(AuthenticationResultSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postUsersConfiguration = os
+  .route({
+    method: 'POST',
+    path: '/Users/Configuration',
+    tags: ['User'],
+    summary: 'Updates a user configuration.',
+    successStatus: 204,
+    successDescription: 'User configuration updated.',
+  })
+  .input(z.object({ userId: z.uuid().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postUsersForgotPassword = os
+  .route({
+    method: 'POST',
+    path: '/Users/ForgotPassword',
+    tags: ['Authentication'],
+    summary: 'Initiates the forgot password process for a local user.',
+    successDescription: 'Password reset process started.',
+  })
+  .input(ForgotPasswordDtoSchema.meta({ description: 'Forgot Password request body DTO.' }))
+  .output(ForgotPasswordResultSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postUsersForgotPasswordPin = os
+  .route({
+    method: 'POST',
+    path: '/Users/ForgotPassword/Pin',
+    tags: ['Authentication'],
+    summary: 'Redeems a forgot password pin.',
+    successDescription: 'Pin reset process started.',
+  })
+  .input(
+    ForgotPasswordPinDtoSchema.meta({ description: 'Forgot Password Pin enter request body DTO.' }),
+  )
+  .output(PinRedeemResultSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getUsersMe = os
+  .route({
+    method: 'GET',
+    path: '/Users/Me',
+    tags: ['User'],
+    summary: 'Gets the user based on auth token.',
+    successDescription: 'User returned.',
+  })
+  .output(UserDtoSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postUsersNew = os
+  .route({
+    method: 'POST',
+    path: '/Users/New',
+    tags: ['User'],
+    summary: 'Creates a user.',
+    successDescription: 'User created.',
+  })
+  .input(CreateUserByNameSchema.meta({ description: 'The create user by name request body.' }))
+  .output(UserDtoSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postUsersPassword = os
+  .route({
+    method: 'POST',
+    path: '/Users/Password',
+    tags: ['User'],
+    summary: "Updates a user's password.",
+    successStatus: 204,
+    successDescription: 'Password successfully reset.',
+  })
+  .input(z.object({ userId: z.uuid().exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getUsersPublic = os
+  .route({
+    method: 'GET',
+    path: '/Users/Public',
+    tags: ['User'],
+    summary: 'Gets a list of publicly visible users for display on a login screen.',
+    successDescription: 'Public users returned.',
+  })
+  .output(z.array(UserDtoSchema))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

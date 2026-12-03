@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// scaffolder 1, official OpenAPI spec:
+// https://github.com/backstage/backstage/blob/4755167125b2bdd584e3e20012162469e64cfbda/plugins/scaffolder-backend/src/schema/openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/backstage/backstage/master/plugins/scaffolder-backend/src/schema/openapi.yaml', schema: 'effect', defineHandler: { output: 'src/routes.ts', template: true } })

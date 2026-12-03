@@ -1,0 +1,15 @@
+import { os } from '@orpc/server'
+import { CreateAnswerRequestSchema, CreateAnswerResponseSchema } from '../components'
+
+export const postAnswers = os
+  .route({
+    method: 'POST',
+    path: '/answers',
+    tags: ['OpenAI'],
+    summary:
+      'Answers the specified question using the provided documents and examples.\n\nThe endpoint first [searches](/docs/api-reference/searches) over provided documents or files to find relevant context. The relevant context is combined with the provided examples and question to create the prompt for [completion](/docs/api-reference/completions).\n',
+    deprecated: true,
+  })
+  .input(CreateAnswerRequestSchema)
+  .output(CreateAnswerResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

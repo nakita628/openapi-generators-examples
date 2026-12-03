@@ -1,0 +1,59 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  InvalidParameterExceptionSchema,
+  OrganizationNotFoundExceptionSchema,
+  OrganizationStateExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  UpdateAvailabilityConfigurationResponseSchema,
+  UpdateAvailabilityConfigurationRequestSchema,
+} from '../components'
+
+export const xAmzTargetWorkMailServiceUpdateAvailabilityConfigurationHandler = new Hono().post(
+  '/#X-Amz-Target=WorkMailService.UpdateAvailabilityConfiguration',
+  describeRoute({
+    operationId: 'UpdateAvailabilityConfiguration',
+    description:
+      'Updates an existing <code>AvailabilityConfiguration</code> for the given WorkMail organization and domain.',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: {
+          'application/json': { schema: resolver(UpdateAvailabilityConfigurationResponseSchema) },
+        },
+      },
+      '480': {
+        description: 'OrganizationNotFoundException',
+        content: { 'application/json': { schema: resolver(OrganizationNotFoundExceptionSchema) } },
+      },
+      '481': {
+        description: 'OrganizationStateException',
+        content: { 'application/json': { schema: resolver(OrganizationStateExceptionSchema) } },
+      },
+      '482': {
+        description: 'ResourceNotFoundException',
+        content: { 'application/json': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+      },
+      '483': {
+        description: 'InvalidParameterException',
+        content: { 'application/json': { schema: resolver(InvalidParameterExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    z.object({
+      'x-amz-content-sha256': z.string().exactOptional(),
+      'x-amz-date': z.string().exactOptional(),
+      'x-amz-algorithm': z.string().exactOptional(),
+      'x-amz-credential': z.string().exactOptional(),
+      'x-amz-security-token': z.string().exactOptional(),
+      'x-amz-signature': z.string().exactOptional(),
+      'x-amz-signedheaders': z.string().exactOptional(),
+      'x-amz-target': z.literal('WorkMailService.UpdateAvailabilityConfiguration'),
+    }),
+  ),
+  validator('json', UpdateAvailabilityConfigurationRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

@@ -2115,6 +2115,10 @@ Problems found while generating are reported where the code lives: schema genera
 
 | Issue | Effect here |
 | --- | --- |
+| [truth#205](https://github.com/nakita628/truth/issues/205) `parseOpenAPI` rejects OpenAPI 3.2.0 | AdGuard Home, Docker Hub, Obsidian Local REST, OpenProject and Traefik whoami are not generated |
+| [wakusei#45](https://github.com/nakita628/wakusei/issues/45) a document with `webhooks` and no `paths` throws | wakusei does not generate the Adyen notification documents |
+| [takibi-hono#106](https://github.com/nakita628/takibi-hono/issues/106) a document with `webhooks` and no `paths` throws | takibi-hono does not generate the Adyen notification documents |
+| [openapi-to-trpc#72](https://github.com/nakita628/openapi-to-trpc/issues/72) a document with `webhooks` and no `paths` throws | openapi-to-trpc does not generate the Adyen notification documents |
 | [takibi-hono#96](https://github.com/nakita628/takibi-hono/issues/96) effect `allOf` code uses `SchemaGetter` and `SchemaIssue` without importing them | the takibi-hono Effect apps fail on Discord, LINE Messaging API, LINE Webhook, OpenAI, Spotify, Train Travel and freee人事労務 (the component schema file too) |
 | [truth#203](https://github.com/nakita628/truth/issues/203) a `$ref` to a path-item schema is emitted as an undeclared identifier | wakusei, openapi-to-trpc and takibi-hono fail `TS2304` on freee人事労務; the 14 takibi-hono apps also fail it on freee会計 (form bodies that `$ref` the JSON body) |
 | [takibi-hono#101](https://github.com/nakita628/takibi-hono/issues/101) about 1900 routes in one handler file overflow the call stack on Node.js | none under bun; GitLab (1873 operations under `/api/v4`) overflows on Node.js once #102 is out of the way |

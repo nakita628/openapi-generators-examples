@@ -1,0 +1,80 @@
+import { Elysia } from 'elysia'
+import {
+  CreatedDateSchema,
+  DescribeStorediSCSIVolumesInputSchema,
+  DescribeStorediSCSIVolumesOutputSchema,
+  DiskIdSchema,
+  DoubleObjectSchema,
+  InternalServerErrorSchema,
+  InvalidGatewayRequestExceptionSchema,
+  KMSKeySchema,
+  NetworkInterfaceIdSchema,
+  PositiveIntObjectSchema,
+  SnapshotIdSchema,
+  StorediSCSIVolumeSchema,
+  StorediSCSIVolumesSchema,
+  TargetARNSchema,
+  TargetNameSchema,
+  VolumeARNSchema,
+  VolumeARNsSchema,
+  VolumeAttachmentStatusSchema,
+  VolumeIdSchema,
+  VolumeStatusSchema,
+  VolumeTypeSchema,
+  VolumeUsedInBytesSchema,
+  VolumeiSCSIAttributesSchema,
+  BooleanSchema,
+  IntegerSchema,
+  LongSchema,
+} from '../../components/schemas'
+import { XAmzTargetStoragegateway20130630DescribestorediscsivolumesModel } from './model'
+
+export const xAmzTargetStoragegateway20130630Describestorediscsivolumes = new Elysia()
+  .model({
+    CreatedDate: CreatedDateSchema,
+    DescribeStorediSCSIVolumesInput: DescribeStorediSCSIVolumesInputSchema,
+    DescribeStorediSCSIVolumesOutput: DescribeStorediSCSIVolumesOutputSchema,
+    DiskId: DiskIdSchema,
+    DoubleObject: DoubleObjectSchema,
+    InternalServerError: InternalServerErrorSchema,
+    InvalidGatewayRequestException: InvalidGatewayRequestExceptionSchema,
+    KMSKey: KMSKeySchema,
+    NetworkInterfaceId: NetworkInterfaceIdSchema,
+    PositiveIntObject: PositiveIntObjectSchema,
+    SnapshotId: SnapshotIdSchema,
+    StorediSCSIVolume: StorediSCSIVolumeSchema,
+    StorediSCSIVolumes: StorediSCSIVolumesSchema,
+    TargetARN: TargetARNSchema,
+    TargetName: TargetNameSchema,
+    VolumeARN: VolumeARNSchema,
+    VolumeARNs: VolumeARNsSchema,
+    VolumeAttachmentStatus: VolumeAttachmentStatusSchema,
+    VolumeId: VolumeIdSchema,
+    VolumeStatus: VolumeStatusSchema,
+    VolumeType: VolumeTypeSchema,
+    VolumeUsedInBytes: VolumeUsedInBytesSchema,
+    VolumeiSCSIAttributes: VolumeiSCSIAttributesSchema,
+    Boolean: BooleanSchema,
+    Integer: IntegerSchema,
+    Long: LongSchema,
+  })
+  .post(
+    '/#X-Amz-Target=StorageGateway_20130630.DescribeStorediSCSIVolumes',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetStoragegateway20130630DescribestorediscsivolumesModel.DescribeStorediSCSIVolumesHeaders,
+      body: 'DescribeStorediSCSIVolumesInput',
+      response: {
+        200: 'DescribeStorediSCSIVolumesOutput',
+        480: 'InvalidGatewayRequestException',
+        481: 'InternalServerError',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Returns the description of the gateway volumes specified in the request. The list of gateway volumes in the request must be from one gateway. In the response, Storage Gateway returns volume information sorted by volume ARNs. This operation is only supported in stored volume gateway type.',
+        operationId: 'DescribeStorediSCSIVolumes',
+      },
+    },
+  )

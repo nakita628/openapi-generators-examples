@@ -1,0 +1,1523 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import {
+  BoxScoreSchema,
+  BoxScoreV3Schema,
+  ByeSchema,
+  DailyFantasyPlayerSchema,
+  DailyFantasyScoringSchema,
+  DfsSlateSchema,
+  FantasyDefenseGameSchema,
+  FantasyDefenseSeasonSchema,
+  FantasyPlayerSchema,
+  GameSchema,
+  InjurySchema,
+  NewsSchema,
+  PlayerSchema,
+  PlayerDetailSchema,
+  PlayerGameSchema,
+  PlayerGameRedZoneSchema,
+  PlayerInfoSchema,
+  PlayerOwnershipSchema,
+  PlayerSeasonSchema,
+  PlayerSeasonRedZoneSchema,
+  PlayerSeasonThirdDownSchema,
+  ScheduleSchema,
+  ScoreSchema,
+  StadiumSchema,
+  StandingSchema,
+  TeamSchema,
+  TeamGameSchema,
+  TeamSeasonSchema,
+  TimeframeSchema,
+} from '../components'
+
+export const formatHandler = new Hono()
+  .get(
+    '/:format/ActiveBoxScores',
+    describeRoute({
+      description:
+        'This method returns box scores for all games that are either in-progress or have been updated within the last 30 minutes.',
+      operationId: 'LegacyBoxScoresActive',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(BoxScoreSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Legacy Box Scores Active',
+    }),
+    validator('param', v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML') })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/AllTeams',
+    describeRoute({
+      description: 'Gets all teams, including pro bowl teams.',
+      operationId: 'TeamsAll',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(TeamSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Teams (All)',
+    }),
+    validator('param', v.object({ format: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/AreAnyGamesInProgress',
+    describeRoute({
+      description:
+        'Returns <code>true</code> if there is at least one game being played at the time of the request or <code>false</code> if there are none.',
+      operationId: 'AreGamesInProgress',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.boolean()) } },
+          description: '',
+        },
+      },
+      summary: 'Are Games In Progress',
+    }),
+    validator('param', v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML') })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/BoxScore/:season/:week/:hometeam',
+    describeRoute({
+      operationId: 'LegacyBoxScore',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(BoxScoreSchema) } },
+          description: '',
+        },
+      },
+      summary: 'Legacy Box Score',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+        hometeam: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/BoxScoreByScoreIDV3/:scoreid',
+    describeRoute({
+      operationId: 'BoxScoreByScoreidV',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(BoxScoreV3Schema) } },
+          description: '',
+        },
+      },
+      summary: 'Box Score by ScoreID V3',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), scoreid: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/BoxScoreV3/:season/:week/:hometeam',
+    describeRoute({
+      operationId: 'BoxScoreV',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(BoxScoreV3Schema) } },
+          description: '',
+        },
+      },
+      summary: 'Box Score V3',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+        hometeam: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/BoxScores/:season/:week',
+    describeRoute({
+      description: 'This method returns all box scores for a given season and week.',
+      operationId: 'LegacyBoxScores',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(BoxScoreSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Legacy Box Scores',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/BoxScoresDelta/:season/:week/:minutes',
+    describeRoute({
+      description:
+        'This method returns all box scores for a given season and week, but only returns player stats that have changed in the last X minutes.',
+      operationId: 'LegacyBoxScoresDelta',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(BoxScoreSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Legacy Box Scores Delta',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+        minutes: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/BoxScoresDeltaV3/:season/:week/:playerstoinclude/:minutes',
+    describeRoute({
+      description:
+        'This method returns all box scores for a given season and week, but only returns player stats that have changed in the last X minutes. You can also filter by type of player stats to include, such as traditional fantasy players, IDP players or all players.',
+      operationId: 'BoxScoresDeltaV',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(BoxScoreV3Schema)) } },
+          description: '',
+        },
+      },
+      summary: 'Box Scores Delta V3',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+        playerstoinclude: v.optional(v.picklist(['all', 'fantasy', 'idp']), 'all'),
+        minutes: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Byes/:season',
+    describeRoute({
+      description: 'Get bye weeks for the teams during a specified NFL season. ',
+      operationId: 'ByeWeeks',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(ByeSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Bye Weeks',
+    }),
+    validator('param', v.object({ format: v.string(), season: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/CurrentSeason',
+    describeRoute({
+      description:
+        'Year of the current NFL season. This value changes at the start of the new NFL league year. The earliest season for Fantasy data is 2001. The earliest season for Team data is 1985. The earliest season for Fantasy data is 2001. The earliest season for Team data is 1985.',
+      operationId: 'SeasonCurrent',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(v.nullable(v.pipe(v.number(), v.integer()))) },
+          },
+          description: '',
+        },
+      },
+      summary: 'Season Current',
+    }),
+    validator('param', v.object({ format: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/CurrentWeek',
+    describeRoute({
+      description:
+        'Number of the current week of the NFL season. This value usually changes on Tuesday nights or Wednesday mornings at midnight ET.',
+      operationId: 'WeekCurrent',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(v.nullable(v.pipe(v.number(), v.integer()))) },
+          },
+          description: '',
+        },
+      },
+      summary: 'Week Current',
+    }),
+    validator('param', v.object({ format: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/DailyFantasyPlayers/:date',
+    describeRoute({
+      operationId: 'DailyFantasyPlayers',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(DailyFantasyPlayerSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Daily Fantasy Players',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), date: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/DailyFantasyPoints/:date',
+    describeRoute({
+      operationId: 'DailyFantasyScoring',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(DailyFantasyScoringSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Daily Fantasy Scoring',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), date: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/DfsSlatesByDate/:date',
+    describeRoute({
+      operationId: 'DfsSlatesByDate',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(DfsSlateSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'DFS Slates by Date',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), date: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/DfsSlatesByWeek/:season/:week',
+    describeRoute({
+      operationId: 'DfsSlatesByWeek',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(DfsSlateSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'DFS Slates by Week',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/FantasyDefenseByGame/:season/:week',
+    describeRoute({
+      operationId: 'FantasyDefenseGameStats',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(FantasyDefenseGameSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Fantasy Defense Game Stats',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/FantasyDefenseByGameByTeam/:season/:week/:team',
+    describeRoute({
+      operationId: 'FantasyDefenseGameStatsByTeam',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(FantasyDefenseGameSchema) } },
+          description: '',
+        },
+      },
+      summary: 'Fantasy Defense Game Stats by Team',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+        team: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/FantasyDefenseBySeason/:season',
+    describeRoute({
+      operationId: 'FantasyDefenseSeasonStats',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(v.array(FantasyDefenseSeasonSchema)) },
+          },
+          description: '',
+        },
+      },
+      summary: 'Fantasy Defense Season Stats',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), season: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/FantasyDefenseBySeasonByTeam/:season/:team',
+    describeRoute({
+      operationId: 'FantasyDefenseSeasonStatsByTeam',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(FantasyDefenseSeasonSchema) } },
+          description: '',
+        },
+      },
+      summary: 'Fantasy Defense Season Stats by Team',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        team: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/FantasyPlayers',
+    describeRoute({
+      description:
+        'This method returns a comprehensive list of draftable fantasy football players, including QB, RB, WR, TE, K and DEF.  Players are sorted by ADP (AverageDraftPosition).',
+      operationId: 'FantasyPlayersWithAdp',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(FantasyPlayerSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Fantasy Players with ADP',
+    }),
+    validator('param', v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML') })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/FantasyPlayersIDP',
+    describeRoute({
+      description:
+        'This method returns the top 300+ IDP Fantasy Players for the current or upcoming season, ordered by AverageDraftPositionIDP.',
+      operationId: 'IdpFantasyPlayersWithAdp',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(FantasyPlayerSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'IDP Fantasy Players with ADP',
+    }),
+    validator('param', v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML') })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/FinalBoxScores',
+    describeRoute({
+      operationId: 'LegacyBoxScoresFinal',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(BoxScoreSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Legacy Box Scores Final',
+    }),
+    validator('param', v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML') })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/FreeAgents',
+    describeRoute({
+      operationId: 'PlayerDetailsByFreeAgents',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Details by Free Agents',
+    }),
+    validator('param', v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML') })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/GameLeagueLeaders/:season/:week/:position/:column',
+    describeRoute({
+      operationId: 'LeagueLeadersByWeek',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerGameSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'League Leaders by Week',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+        position: v.optional(
+          v.picklist(['ALL', 'OFFENSE', 'QB', 'RB', 'WR', 'TE', 'DEFENSE', 'DL', 'LB', 'DB', 'K']),
+          'ALL',
+        ),
+        column: v.picklist([
+          'FantasyPoints',
+          'PassingYards',
+          'RushingYards',
+          'Receptions',
+          'Sacks',
+          'Interceptions',
+          'Touchdowns',
+        ]),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/GameStats/:season',
+    describeRoute({
+      description: 'Game stats for a specified season.',
+      operationId: 'GameStatsBySeasonDeprecatedUseTeamGameStatsInstead',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(GameSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Game Stats by Season (Deprecated, use Team Game Stats instead)',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), season: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/GameStatsByWeek/:season/:week',
+    describeRoute({
+      description: 'Game stats for a specified season and week.',
+      operationId: 'GameStatsByWeekDeprecatedUseTeamGameStatsInstead',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(GameSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Game Stats by Week (Deprecated, use Team Game Stats instead)',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Injuries/:season/:week',
+    describeRoute({
+      operationId: 'Injuries',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(InjurySchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Injuries',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Injuries/:season/:week/:team',
+    describeRoute({
+      operationId: 'InjuriesByTeam',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(InjurySchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Injuries by Team',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+        team: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/LastCompletedSeason',
+    describeRoute({
+      description:
+        'Year of the most recently completed season. this value changes immediately after the Super Bowl. The earliest season for Fantasy data is 2001. The earliest season for Team data is 1985.',
+      operationId: 'SeasonLastCompleted',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(v.nullable(v.pipe(v.number(), v.integer()))) },
+          },
+          description: '',
+        },
+      },
+      summary: 'Season Last Completed',
+    }),
+    validator('param', v.object({ format: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/LastCompletedWeek',
+    describeRoute({
+      description:
+        'Number of the current week of the NFL season. This value usually changes on Tuesday nights or Wednesday mornings at midnight ET.',
+      operationId: 'WeekLastCompleted',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(v.nullable(v.pipe(v.number(), v.integer()))) },
+          },
+          description: '',
+        },
+      },
+      summary: 'Week Last Completed',
+    }),
+    validator('param', v.object({ format: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/LiveBoxScores',
+    describeRoute({
+      operationId: 'LegacyBoxScoresLive',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(BoxScoreSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Legacy Box Scores Live',
+    }),
+    validator('param', v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML') })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/News',
+    describeRoute({
+      operationId: 'News',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(NewsSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'News',
+    }),
+    validator('param', v.object({ format: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/NewsByDate/:date',
+    describeRoute({
+      operationId: 'NewsByDate',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(NewsSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'News by Date',
+    }),
+    validator('param', v.object({ format: v.string(), date: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/NewsByPlayerID/:playerid',
+    describeRoute({
+      operationId: 'NewsByPlayer',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(NewsSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'News by Player',
+    }),
+    validator('param', v.object({ format: v.string(), playerid: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/NewsByTeam/:team',
+    describeRoute({
+      operationId: 'NewsByTeam',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(NewsSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'News by Team',
+    }),
+    validator('param', v.object({ format: v.string(), team: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Player/:playerid',
+    describeRoute({
+      operationId: 'PlayerDetailsByPlayer',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(PlayerDetailSchema) } },
+          description: '',
+        },
+      },
+      summary: 'Player Details by Player',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), playerid: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameRedZoneInsideFiveStats/:season/:week',
+    describeRoute({
+      operationId: 'PlayerGameRedZoneStatsInsideFive',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerGameRedZoneSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Game Red Zone Stats Inside Five',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameRedZoneInsideTenStats/:season/:week',
+    describeRoute({
+      operationId: 'PlayerGameRedZoneStatsInsideTen',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerGameRedZoneSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Game Red Zone Stats Inside Ten',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameRedZoneStats/:season/:week',
+    describeRoute({
+      operationId: 'PlayerGameRedZoneStats',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerGameRedZoneSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Game Red Zone Stats',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameStatsByPlayerID/:season/:week/:playerid',
+    describeRoute({
+      operationId: 'PlayerGameStatsByPlayer',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(PlayerGameSchema) } },
+          description: '',
+        },
+      },
+      summary: 'Player Game Stats by Player',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+        playerid: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameStatsBySeason/:season/:playerid/:numberofgames',
+    describeRoute({
+      operationId: 'PlayerGameLogsBySeason',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerGameSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Game Logs By Season',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.picklist(['JSON', 'XML']),
+        season: v.string(),
+        playerid: v.string(),
+        numberofgames: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameStatsByTeam/:season/:week/:team',
+    describeRoute({
+      operationId: 'PlayerGameStatsByTeam',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerGameSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Game Stats by Team',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+        team: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameStatsByWeek/:season/:week',
+    describeRoute({
+      operationId: 'PlayerGameStatsByWeek',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerGameSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Game Stats by Week',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameStatsByWeekDelta/:season/:week/:minutes',
+    describeRoute({
+      operationId: 'PlayerGameStatsByWeekDelta',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerGameSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Game Stats by Week Delta',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+        minutes: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameStatsDelta/:minutes',
+    describeRoute({
+      operationId: 'PlayerGameStatsDelta',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerGameSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Game Stats Delta',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), minutes: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerOwnership/:season/:week',
+    describeRoute({
+      operationId: 'FantasyPlayerOwnershipPercentagesSeasonLong',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerOwnershipSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Fantasy Player Ownership Percentages (Season-Long)',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerSeasonRedZoneInsideFiveStats/:season',
+    describeRoute({
+      operationId: 'PlayerSeasonRedZoneStatsInsideFive',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerSeasonRedZoneSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Season Red Zone Stats Inside Five',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), season: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerSeasonRedZoneInsideTenStats/:season',
+    describeRoute({
+      operationId: 'PlayerSeasonRedZoneStatsInsideTen',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerSeasonRedZoneSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Season Red Zone Stats Inside Ten',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), season: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerSeasonRedZoneStats/:season',
+    describeRoute({
+      operationId: 'PlayerSeasonRedZoneStats',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerSeasonRedZoneSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Season Red Zone Stats',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), season: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerSeasonStats/:season',
+    describeRoute({
+      operationId: 'PlayerSeasonStats',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerSeasonSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Season Stats',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), season: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerSeasonStatsByPlayerID/:season/:playerid',
+    describeRoute({
+      operationId: 'PlayerSeasonStatsByPlayer',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerSeasonSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Season Stats by Player',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        playerid: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerSeasonStatsByTeam/:season/:team',
+    describeRoute({
+      operationId: 'PlayerSeasonStatsByTeam',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerSeasonSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Season Stats by Team',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        team: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerSeasonThirdDownStats/:season',
+    describeRoute({
+      operationId: 'PlayerSeasonThirdDownStats',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(v.array(PlayerSeasonThirdDownSchema)) },
+          },
+          description: '',
+        },
+      },
+      summary: 'Player Season Third Down Stats',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), season: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Players',
+    describeRoute({
+      operationId: 'PlayerDetailsByAvailable',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Details by Available',
+    }),
+    validator('param', v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML') })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Players/:team',
+    describeRoute({
+      operationId: 'PlayerDetailsByTeam',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerDetailSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Details by Team',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), team: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/ProBowlers/:season',
+    describeRoute({
+      operationId: 'ProBowlers',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerInfoSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Pro Bowlers',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), season: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/RecentlyUpdatedBoxScores/:minutes',
+    describeRoute({
+      operationId: 'LegacyBoxScoresDeltaCurrentWeek',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(BoxScoreSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Legacy Box Scores Delta (Current Week)',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), minutes: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Rookies/:season',
+    describeRoute({
+      operationId: 'PlayerDetailsByRookieDraftYear',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Player Details by Rookie Draft Year',
+    }),
+    validator('param', v.object({ format: v.string(), season: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Schedules/:season',
+    describeRoute({
+      description: 'Game schedule for a specified season.',
+      operationId: 'Schedule',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(ScheduleSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Schedule',
+    }),
+    validator('param', v.object({ format: v.string(), season: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Scores/:season',
+    describeRoute({
+      description: 'Game scores for a specified season.',
+      operationId: 'ScoresBySeason',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(ScoreSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Scores by Season ',
+    }),
+    validator('param', v.object({ format: v.string(), season: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/ScoresByDate/:date',
+    describeRoute({
+      description: 'Get game scores for a specified week of a season.',
+      operationId: 'ScoresByDate',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(ScoreSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Scores by Date',
+    }),
+    validator('param', v.object({ format: v.string(), date: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/ScoresByWeek/:season/:week',
+    describeRoute({
+      description: 'Get game scores for a specified week of a season.',
+      operationId: 'ScoresByWeek',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(ScoreSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Scores by Week',
+    }),
+    validator('param', v.object({ format: v.string(), season: v.string(), week: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/SeasonLeagueLeaders/:season/:position/:column',
+    describeRoute({
+      operationId: 'LeagueLeadersBySeason',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(PlayerSeasonSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'League Leaders by Season',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        position: v.optional(
+          v.picklist(['ALL', 'OFFENSE', 'QB', 'RB', 'WR', 'TE', 'DEFENSE', 'DL', 'LB', 'DB', 'K']),
+          'ALL',
+        ),
+        column: v.picklist([
+          'FantasyPoints',
+          'PassingYards',
+          'RushingYards',
+          'Receptions',
+          'Sacks',
+          'Interceptions',
+          'Touchdowns',
+        ]),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/SimulatedBoxScoresV3/:numberofplays',
+    describeRoute({
+      description:
+        'Gets simulated live box scores of NFL games, covering the Conference Championship games on January 21, 2018.',
+      operationId: 'BoxScoresVSimulation',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(BoxScoreV3Schema)) } },
+          description: '',
+        },
+      },
+      summary: 'Box Scores V3 Simulation',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        numberofplays: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/SimulatedScores/:numberofplays',
+    describeRoute({
+      description:
+        'Gets simulated live scores of NFL games, covering the Conference Championship games on January 21, 2018.',
+      operationId: 'ScoresByWeekSimulation',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(ScoreSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Scores by Week Simulation',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        numberofplays: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Stadiums',
+    describeRoute({
+      description: 'This method returns all stadiums.',
+      operationId: 'Stadiums',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(StadiumSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Stadiums',
+    }),
+    validator('param', v.object({ format: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Standings/:season',
+    describeRoute({
+      operationId: 'Standings',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(StandingSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Standings',
+    }),
+    validator('param', v.object({ format: v.string(), season: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/TeamGameStats/:season/:week',
+    describeRoute({
+      operationId: 'TeamGameStats',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(TeamGameSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Team Game Stats',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.optional(v.picklist(['XML', 'JSON']), 'XML'),
+        season: v.string(),
+        week: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/TeamGameStatsBySeason/:season/:teamid/:numberofgames',
+    describeRoute({
+      description: 'Game by game log of total team statistics.',
+      operationId: 'TeamGameLogsBySeason',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(TeamGameSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Team Game Logs By Season',
+    }),
+    validator(
+      'param',
+      v.object({
+        format: v.picklist(['JSON', 'XML']),
+        season: v.string(),
+        teamid: v.string(),
+        numberofgames: v.string(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/TeamSeasonStats/:season',
+    describeRoute({
+      operationId: 'TeamSeasonStats',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(TeamSeasonSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Team Season Stats',
+    }),
+    validator(
+      'param',
+      v.object({ format: v.optional(v.picklist(['XML', 'JSON']), 'XML'), season: v.string() }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Teams',
+    describeRoute({
+      description: 'Gets all active teams.',
+      operationId: 'TeamsActive',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(TeamSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Teams (Active)',
+    }),
+    validator('param', v.object({ format: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Teams/:season',
+    describeRoute({
+      description: 'List of teams playing in a specified season.',
+      operationId: 'TeamsBySeason',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(TeamSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Teams by Season',
+    }),
+    validator('param', v.object({ format: v.string(), season: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/Timeframes/:type',
+    describeRoute({
+      description: 'Get detailed information about past, present, and future timeframes.',
+      operationId: 'Timeframes',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(TimeframeSchema)) } },
+          description: '',
+        },
+      },
+      summary: 'Timeframes',
+    }),
+    validator('param', v.object({ format: v.string(), type: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/UpcomingSeason',
+    describeRoute({
+      description:
+        'Year of the current NFL season, if we are in the mid-season. If we are in the off-season, then year of the next upcoming season. This value changes immediately after the Super Bowl. The earliest season for Fantasy data is 2001. The earliest season for Team data is 1985.',
+      operationId: 'SeasonUpcoming',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(v.nullable(v.pipe(v.number(), v.integer()))) },
+          },
+          description: '',
+        },
+      },
+      summary: 'Season Upcoming',
+    }),
+    validator('param', v.object({ format: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/UpcomingWeek',
+    describeRoute({
+      description:
+        'Number of the current week of the NFL season. This value usually changes on Tuesday nights or Wednesday mornings at midnight ET.',
+      operationId: 'WeekUpcoming',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(v.nullable(v.pipe(v.number(), v.integer()))) },
+          },
+          description: '',
+        },
+      },
+      summary: 'Week Upcoming',
+    }),
+    validator('param', v.object({ format: v.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )

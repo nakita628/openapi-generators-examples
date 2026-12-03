@@ -13,6 +13,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -24,7 +25,7 @@ export const recommendationsHandler = new Hono()
           v.description(
             'The target size of the list of recommended tracks. For seeds with unusually small pools or when highly restrictive filtering is applied, it may be impossible to generate the requested number of recommended tracks. Debugging information for such cases is available in the response. Default: 20\\. Minimum: 1\\. Maximum: 100.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
         market: v.optional(
           v.pipe(
@@ -67,6 +68,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -83,6 +85,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -99,6 +102,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -115,6 +119,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -131,6 +136,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -147,6 +153,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -163,6 +170,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -177,6 +185,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -191,6 +200,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -203,6 +213,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -219,6 +230,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -235,6 +247,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -251,6 +264,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -267,6 +281,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -283,6 +298,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -299,6 +315,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 11 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -315,6 +332,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 11 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -331,6 +349,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 11 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -347,6 +366,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -363,6 +383,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -379,6 +400,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -395,6 +417,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -409,6 +432,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -423,6 +447,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -437,6 +462,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -453,6 +479,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -469,6 +496,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -485,6 +513,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -501,6 +530,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -517,6 +547,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -533,6 +564,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -549,6 +581,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -565,6 +598,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -581,6 +615,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -595,6 +630,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -609,6 +645,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -621,6 +658,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', maximum: 11 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -636,6 +674,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -650,6 +689,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -664,6 +704,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -680,6 +721,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -696,6 +738,7 @@ export const recommendationsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),

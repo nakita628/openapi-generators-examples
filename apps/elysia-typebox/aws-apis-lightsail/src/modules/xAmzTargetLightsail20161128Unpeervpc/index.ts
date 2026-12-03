@@ -1,0 +1,67 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccountSetupInProgressExceptionSchema,
+  InvalidInputExceptionSchema,
+  IsoDateSchema,
+  NonEmptyStringSchema,
+  NotFoundExceptionSchema,
+  OperationSchema,
+  OperationFailureExceptionSchema,
+  OperationStatusSchema,
+  OperationTypeSchema,
+  RegionNameSchema,
+  ResourceLocationSchema,
+  ResourceNameSchema,
+  ResourceTypeSchema,
+  ServiceExceptionSchema,
+  UnauthenticatedExceptionSchema,
+  UnpeerVpcRequestSchema,
+  UnpeerVpcResultSchema,
+  BooleanSchema,
+  StringSchema,
+} from '../../components/schemas'
+import { XAmzTargetLightsail20161128UnpeervpcModel } from './model'
+
+export const xAmzTargetLightsail20161128Unpeervpc = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccountSetupInProgressException: AccountSetupInProgressExceptionSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    IsoDate: IsoDateSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    Operation: OperationSchema,
+    OperationFailureException: OperationFailureExceptionSchema,
+    OperationStatus: OperationStatusSchema,
+    OperationType: OperationTypeSchema,
+    RegionName: RegionNameSchema,
+    ResourceLocation: ResourceLocationSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceType: ResourceTypeSchema,
+    ServiceException: ServiceExceptionSchema,
+    UnauthenticatedException: UnauthenticatedExceptionSchema,
+    UnpeerVpcRequest: UnpeerVpcRequestSchema,
+    UnpeerVpcResult: UnpeerVpcResultSchema,
+    Boolean: BooleanSchema,
+    String: StringSchema,
+  })
+  .post('/#X-Amz-Target=Lightsail_20161128.UnpeerVpc', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetLightsail20161128UnpeervpcModel.UnpeerVpcHeaders,
+    body: 'UnpeerVpcRequest',
+    response: {
+      200: 'UnpeerVpcResult',
+      480: 'ServiceException',
+      481: 'InvalidInputException',
+      482: 'NotFoundException',
+      483: 'OperationFailureException',
+      484: 'AccessDeniedException',
+      485: 'AccountSetupInProgressException',
+      486: 'UnauthenticatedException',
+    },
+    detail: {
+      tags: [],
+      description: "Unpeers the Lightsail VPC from the user's default VPC.",
+      operationId: 'UnpeerVpc',
+    },
+  })

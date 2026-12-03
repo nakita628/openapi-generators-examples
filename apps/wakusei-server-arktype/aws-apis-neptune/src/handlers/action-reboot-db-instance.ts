@@ -1,0 +1,33 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+
+export const getActionRebootDBInstance = os
+  .route({
+    method: 'GET',
+    path: '/#Action=RebootDBInstance',
+    description:
+      '<p>You might need to reboot your DB instance, usually for maintenance reasons. For example, if you make certain modifications, or if you change the DB parameter group associated with the DB instance, you must reboot the instance for the changes to take effect.</p> <p>Rebooting a DB instance restarts the database engine service. Rebooting a DB instance results in a momentary outage, during which the DB instance status is set to rebooting.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      DBInstanceIdentifier: type('string'),
+      'ForceFailover?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      Action: type("'RebootDBInstance'"),
+      Version: type("'2014-10-31'"),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postActionRebootDBInstance = os
+  .route({
+    method: 'POST',
+    path: '/#Action=RebootDBInstance',
+    description:
+      '<p>You might need to reboot your DB instance, usually for maintenance reasons. For example, if you make certain modifications, or if you change the DB parameter group associated with the DB instance, you must reboot the instance for the changes to take effect.</p> <p>Rebooting a DB instance restarts the database engine service. Rebooting a DB instance results in a momentary outage, during which the DB instance status is set to rebooting.</p>',
+    successDescription: 'Success',
+  })
+  .input(type({ Action: type("'RebootDBInstance'"), Version: type("'2014-10-31'") }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

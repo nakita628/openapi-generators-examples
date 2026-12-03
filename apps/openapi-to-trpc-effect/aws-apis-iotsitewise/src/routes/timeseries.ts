@@ -1,0 +1,221 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Schema } from 'effect'
+import { DescribeTimeSeriesResponseSchema, ListTimeSeriesResponseSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const timeseriesRouter = t.router({
+  postTimeseriesAssociateAliasAssetIdPropertyId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alias: Schema.String.check(
+            Schema.isPattern(/[^\u0000-\u001F\u007F]+/),
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+          ),
+          assetId: Schema.String.check(
+            Schema.isPattern(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/),
+            Schema.makeFilter((input) => [...input].length === 36, {
+              expected: 'a string of 36 characters',
+            }),
+          ),
+          propertyId: Schema.String.check(
+            Schema.isPattern(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/),
+            Schema.makeFilter((input) => [...input].length === 36, {
+              expected: 'a string of 36 characters',
+            }),
+          ),
+          clientToken: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/\S{36,64}/),
+              Schema.makeFilter((input) => [...input].length >= 36, {
+                expected: 'a string of at least 36 characters',
+              }),
+              Schema.makeFilter((input) => [...input].length <= 64, {
+                expected: 'a string of at most 64 characters',
+              }),
+            ).annotate({
+              description:
+                "A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.",
+            }),
+          ),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postTimeseriesDelete: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alias: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/[^\u0000-\u001F\u007F]+/),
+              Schema.makeFilter((input) => [...input].length >= 1, {
+                expected: 'a string of at least 1 character',
+              }),
+            ),
+          ),
+          assetId: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/),
+              Schema.makeFilter((input) => [...input].length === 36, {
+                expected: 'a string of 36 characters',
+              }),
+            ),
+          ),
+          propertyId: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/),
+              Schema.makeFilter((input) => [...input].length === 36, {
+                expected: 'a string of 36 characters',
+              }),
+            ),
+          ),
+          clientToken: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/\S{36,64}/),
+              Schema.makeFilter((input) => [...input].length >= 36, {
+                expected: 'a string of at least 36 characters',
+              }),
+              Schema.makeFilter((input) => [...input].length <= 64, {
+                expected: 'a string of at most 64 characters',
+              }),
+            ).annotate({
+              description:
+                "A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.",
+            }),
+          ),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getTimeseriesDescribe: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alias: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/[^\u0000-\u001F\u007F]+/),
+              Schema.makeFilter((input) => [...input].length >= 1, {
+                expected: 'a string of at least 1 character',
+              }),
+            ),
+          ),
+          assetId: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/),
+              Schema.makeFilter((input) => [...input].length === 36, {
+                expected: 'a string of 36 characters',
+              }),
+            ),
+          ),
+          propertyId: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/),
+              Schema.makeFilter((input) => [...input].length === 36, {
+                expected: 'a string of 36 characters',
+              }),
+            ),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(DescribeTimeSeriesResponseSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postTimeseriesDisassociateAliasAssetIdPropertyId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alias: Schema.String.check(
+            Schema.isPattern(/[^\u0000-\u001F\u007F]+/),
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+          ),
+          assetId: Schema.String.check(
+            Schema.isPattern(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/),
+            Schema.makeFilter((input) => [...input].length === 36, {
+              expected: 'a string of 36 characters',
+            }),
+          ),
+          propertyId: Schema.String.check(
+            Schema.isPattern(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/),
+            Schema.makeFilter((input) => [...input].length === 36, {
+              expected: 'a string of 36 characters',
+            }),
+          ),
+          clientToken: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/\S{36,64}/),
+              Schema.makeFilter((input) => [...input].length >= 36, {
+                expected: 'a string of at least 36 characters',
+              }),
+              Schema.makeFilter((input) => [...input].length <= 64, {
+                expected: 'a string of at most 64 characters',
+              }),
+            ).annotate({
+              description:
+                "A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.",
+            }),
+          ),
+        }),
+      ),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getTimeseries: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          nextToken: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/[A-Za-z0-9+\/=]+/),
+              Schema.makeFilter((input) => [...input].length >= 1, {
+                expected: 'a string of at least 1 character',
+              }),
+              Schema.makeFilter((input) => [...input].length <= 4096, {
+                expected: 'a string of at most 4096 characters',
+              }),
+            ),
+          ),
+          maxResults: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(250),
+            ),
+          ),
+          assetId: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/),
+              Schema.makeFilter((input) => [...input].length === 36, {
+                expected: 'a string of 36 characters',
+              }),
+            ),
+          ),
+          aliasPrefix: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/[^\u0000-\u001F\u007F]+/),
+              Schema.makeFilter((input) => [...input].length >= 1, {
+                expected: 'a string of at least 1 character',
+              }),
+            ),
+          ),
+          timeSeriesType: Schema.optionalKey(Schema.Literals(['ASSOCIATED', 'DISASSOCIATED'])),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(ListTimeSeriesResponseSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

@@ -1,0 +1,75 @@
+import { Elysia } from 'elysia'
+import {
+  CommonByteCountSchema,
+  CommonDateTimeSchema,
+  CommonDurationSchema,
+  CommonHostSchema,
+  CommonHumanReadableByteCountSchema,
+  CommonIdSchema,
+  CommonIndexNameSchema,
+  CommonIpSchema,
+  CommonNameSchema,
+  CommonPercentageStringSchema,
+  CommonTransportAddressSchema,
+  CommonUnitMillisSchema,
+  CommonUuidSchema,
+  CommonVersionStringSchema,
+  IndicesRecoveryFileDetailsSchema,
+  IndicesRecoveryRecoveryBytesSchema,
+  IndicesRecoveryRecoveryFilesSchema,
+  IndicesRecoveryRecoveryIndexStatusSchema,
+  IndicesRecoveryRecoveryOriginSchema,
+  IndicesRecoveryRecoveryStartStatusSchema,
+  IndicesRecoveryRecoveryStatusSchema,
+  IndicesRecoveryShardRecoverySchema,
+  IndicesRecoveryTranslogStatusSchema,
+  IndicesRecoveryVerifyIndexSchema,
+} from '../../components/schemas'
+import { RecoveryModel } from './model'
+
+export const recovery = new Elysia()
+  .model({
+    CommonByteCount: CommonByteCountSchema,
+    CommonDateTime: CommonDateTimeSchema,
+    CommonDuration: CommonDurationSchema,
+    CommonHost: CommonHostSchema,
+    CommonHumanReadableByteCount: CommonHumanReadableByteCountSchema,
+    CommonId: CommonIdSchema,
+    CommonIndexName: CommonIndexNameSchema,
+    CommonIp: CommonIpSchema,
+    CommonName: CommonNameSchema,
+    CommonPercentageString: CommonPercentageStringSchema,
+    CommonTransportAddress: CommonTransportAddressSchema,
+    CommonUnitMillis: CommonUnitMillisSchema,
+    CommonUuid: CommonUuidSchema,
+    CommonVersionString: CommonVersionStringSchema,
+    IndicesRecoveryFileDetails: IndicesRecoveryFileDetailsSchema,
+    IndicesRecoveryRecoveryBytes: IndicesRecoveryRecoveryBytesSchema,
+    IndicesRecoveryRecoveryFiles: IndicesRecoveryRecoveryFilesSchema,
+    IndicesRecoveryRecoveryIndexStatus: IndicesRecoveryRecoveryIndexStatusSchema,
+    IndicesRecoveryRecoveryOrigin: IndicesRecoveryRecoveryOriginSchema,
+    IndicesRecoveryRecoveryStartStatus: IndicesRecoveryRecoveryStartStatusSchema,
+    IndicesRecoveryRecoveryStatus: IndicesRecoveryRecoveryStatusSchema,
+    IndicesRecoveryShardRecovery: IndicesRecoveryShardRecoverySchema,
+    IndicesRecoveryTranslogStatus: IndicesRecoveryTranslogStatusSchema,
+    IndicesRecoveryVerifyIndex: IndicesRecoveryVerifyIndexSchema,
+  })
+  .get('/_recovery', ({ query }) => { throw new Error('Not implemented') }, {
+    query: RecoveryModel.indicesRecovery0Query,
+    response: { 200: RecoveryModel.indicesRecovery0Response200 },
+    detail: {
+      tags: [],
+      description: 'Returns information about ongoing index shard recoveries.',
+      operationId: 'indices.recovery.0',
+    },
+  })
+  .get('/:alias/_recovery', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: RecoveryModel.indicesRecovery1Params,
+    query: RecoveryModel.indicesRecovery1Query,
+    response: { 200: RecoveryModel.indicesRecovery1Response200 },
+    detail: {
+      tags: [],
+      description: 'Returns information about ongoing index shard recoveries.',
+      operationId: 'indices.recovery.1',
+    },
+  })

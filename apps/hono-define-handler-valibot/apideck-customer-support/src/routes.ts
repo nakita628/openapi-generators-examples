@@ -1,0 +1,2000 @@
+import { defineHandler } from 'hono/factory'
+import * as v from 'valibot'
+
+export const RowVersionSchema = v.pipe(
+  v.nullable(v.string()),
+  v.description(
+    'A binary value used to detect updates to a object and prevent data conflicts. It is incremented each time an update is made to the object.',
+  ),
+  v.metadata({ examples: ['1-12345'] }),
+)
+
+export type RowVersion = v.InferOutput<typeof RowVersionSchema>
+
+export const AddressSchema = v.partial(
+  v.strictObject({
+    city: v.pipe(
+      v.nullable(v.string()),
+      v.description('Name of city.'),
+      v.metadata({ examples: ['San Francisco'] }),
+    ),
+    contact_name: v.pipe(v.nullable(v.string()), v.metadata({ examples: ['Elon Musk'] })),
+    country: v.pipe(
+      v.nullable(v.string()),
+      v.description('country code according to ISO 3166-1 alpha-2.'),
+      v.metadata({ examples: ['US'] }),
+    ),
+    county: v.pipe(
+      v.nullable(v.string()),
+      v.description('Address field that holds a sublocality, such as a county'),
+      v.metadata({ examples: ['Santa Clara'] }),
+    ),
+    email: v.pipe(v.nullable(v.string()), v.metadata({ examples: ['elon@musk.com'] })),
+    fax: v.pipe(v.nullable(v.string()), v.metadata({ examples: ['122-111-1111'] })),
+    id: v.pipe(v.nullable(v.string()), v.metadata({ examples: ['123'] })),
+    latitude: v.pipe(v.nullable(v.string()), v.metadata({ examples: ['40.759211'] })),
+    line1: v.pipe(
+      v.nullable(v.string()),
+      v.description('Line 1 of the address e.g. number, street, suite, apt #, etc.'),
+      v.metadata({ examples: ['Main street'] }),
+    ),
+    line2: v.pipe(
+      v.nullable(v.string()),
+      v.description('Line 2 of the address'),
+      v.metadata({ examples: ['apt #'] }),
+    ),
+    line3: v.pipe(
+      v.nullable(v.string()),
+      v.description('Line 3 of the address'),
+      v.metadata({ examples: ['Suite #'] }),
+    ),
+    line4: v.pipe(
+      v.nullable(v.string()),
+      v.description('Line 4 of the address'),
+      v.metadata({ examples: ['delivery instructions'] }),
+    ),
+    longitude: v.pipe(v.nullable(v.string()), v.metadata({ examples: ['-73.984638'] })),
+    name: v.pipe(v.nullable(v.string()), v.metadata({ examples: ['HQ US'] })),
+    phone_number: v.pipe(v.nullable(v.string()), v.metadata({ examples: ['111-111-1111'] })),
+    postal_code: v.pipe(
+      v.nullable(v.string()),
+      v.description('Zip code or equivalent.'),
+      v.metadata({ examples: ['94104'] }),
+    ),
+    row_version: RowVersionSchema,
+    salutation: v.pipe(v.nullable(v.string()), v.metadata({ examples: ['Mr'] })),
+    state: v.pipe(
+      v.nullable(v.string()),
+      v.description('Name of state'),
+      v.metadata({ examples: ['CA'] }),
+    ),
+    street_number: v.pipe(
+      v.nullable(v.string()),
+      v.description('Street number'),
+      v.metadata({ examples: ['25'] }),
+    ),
+    string: v.pipe(
+      v.nullable(v.string()),
+      v.metadata({ examples: ['25 Spring Street, Blackburn, VIC 3130'] }),
+    ),
+    type: v.pipe(
+      v.picklist(['primary', 'secondary', 'home', 'office', 'shipping', 'billing', 'other']),
+      v.metadata({ examples: ['primary'] }),
+    ),
+    website: v.pipe(v.nullable(v.string()), v.metadata({ examples: ['https://elonmusk.com'] })),
+  }),
+)
+
+export type Address = v.InferOutput<typeof AddressSchema>
+
+export const BadRequestResponseSchema = v.partial(
+  v.object({
+    detail: v.pipe(
+      v.union([
+        v.pipe(v.string(), v.metadata({ examples: ['Missing property foobar'] })),
+        v.pipe(v.object({}), v.metadata({ examples: [{ missing: [{ foobar: 'required' }] }] })),
+      ]),
+      v.description(
+        'Contains parameter or domain specific information related to the error and why it occurred.',
+      ),
+    ),
+    error: v.pipe(
+      v.string(),
+      v.description(
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 7231)',
+      ),
+      v.metadata({ examples: ['Bad Request'] }),
+    ),
+    message: v.pipe(
+      v.string(),
+      v.description('A human-readable message providing more details about the error.'),
+      v.metadata({ examples: ['Invalid Params'] }),
+    ),
+    ref: v.pipe(
+      v.string(),
+      v.description('Link to documentation of error type'),
+      v.metadata({ examples: ['https://developers.apideck.com/errors#requestvalidationerror'] }),
+    ),
+    status_code: v.pipe(
+      v.number(),
+      v.description('HTTP status code'),
+      v.metadata({ examples: [400] }),
+    ),
+    type_name: v.pipe(
+      v.string(),
+      v.description('The type of error returned'),
+      v.metadata({ examples: ['RequestValidationError'] }),
+    ),
+  }),
+)
+
+export type BadRequestResponse = v.InferOutput<typeof BadRequestResponseSchema>
+
+export const CurrencySchema = v.pipe(
+  v.nullable(
+    v.picklist([
+      'UNKNOWN_CURRENCY',
+      'AED',
+      'AFN',
+      'ALL',
+      'AMD',
+      'ANG',
+      'AOA',
+      'ARS',
+      'AUD',
+      'AWG',
+      'AZN',
+      'BAM',
+      'BBD',
+      'BDT',
+      'BGN',
+      'BHD',
+      'BIF',
+      'BMD',
+      'BND',
+      'BOB',
+      'BOV',
+      'BRL',
+      'BSD',
+      'BTN',
+      'BWP',
+      'BYR',
+      'BZD',
+      'CAD',
+      'CDF',
+      'CHE',
+      'CHF',
+      'CHW',
+      'CLF',
+      'CLP',
+      'CNY',
+      'COP',
+      'COU',
+      'CRC',
+      'CUC',
+      'CUP',
+      'CVE',
+      'CZK',
+      'DJF',
+      'DKK',
+      'DOP',
+      'DZD',
+      'EGP',
+      'ERN',
+      'ETB',
+      'EUR',
+      'FJD',
+      'FKP',
+      'GBP',
+      'GEL',
+      'GHS',
+      'GIP',
+      'GMD',
+      'GNF',
+      'GTQ',
+      'GYD',
+      'HKD',
+      'HNL',
+      'HRK',
+      'HTG',
+      'HUF',
+      'IDR',
+      'ILS',
+      'INR',
+      'IQD',
+      'IRR',
+      'ISK',
+      'JMD',
+      'JOD',
+      'JPY',
+      'KES',
+      'KGS',
+      'KHR',
+      'KMF',
+      'KPW',
+      'KRW',
+      'KWD',
+      'KYD',
+      'KZT',
+      'LAK',
+      'LBP',
+      'LKR',
+      'LRD',
+      'LSL',
+      'LTL',
+      'LVL',
+      'LYD',
+      'MAD',
+      'MDL',
+      'MGA',
+      'MKD',
+      'MMK',
+      'MNT',
+      'MOP',
+      'MRO',
+      'MUR',
+      'MVR',
+      'MWK',
+      'MXN',
+      'MXV',
+      'MYR',
+      'MZN',
+      'NAD',
+      'NGN',
+      'NIO',
+      'NOK',
+      'NPR',
+      'NZD',
+      'OMR',
+      'PAB',
+      'PEN',
+      'PGK',
+      'PHP',
+      'PKR',
+      'PLN',
+      'PYG',
+      'QAR',
+      'RON',
+      'RSD',
+      'RUB',
+      'RWF',
+      'SAR',
+      'SBD',
+      'SCR',
+      'SDG',
+      'SEK',
+      'SGD',
+      'SHP',
+      'SLL',
+      'SOS',
+      'SRD',
+      'SSP',
+      'STD',
+      'SVC',
+      'SYP',
+      'SZL',
+      'THB',
+      'TJS',
+      'TMT',
+      'TND',
+      'TOP',
+      'TRC',
+      'TRY',
+      'TTD',
+      'TWD',
+      'TZS',
+      'UAH',
+      'UGX',
+      'USD',
+      'USN',
+      'USS',
+      'UYI',
+      'UYU',
+      'UZS',
+      'VEF',
+      'VND',
+      'VUV',
+      'WST',
+      'XAF',
+      'XAG',
+      'XAU',
+      'XBA',
+      'XBB',
+      'XBC',
+      'XBD',
+      'XCD',
+      'XDR',
+      'XOF',
+      'XPD',
+      'XPF',
+      'XPT',
+      'XTS',
+      'XXX',
+      'YER',
+      'ZAR',
+      'ZMK',
+      'ZMW',
+      'BTC',
+      'ETH',
+    ]),
+  ),
+  v.description(
+    'Indicates the associated currency for an amount of money. Values correspond to [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217).',
+  ),
+  v.metadata({ examples: ['USD'] }),
+)
+
+export type Currency = v.InferOutput<typeof CurrencySchema>
+
+export const BankAccountSchema = v.partial(
+  v.strictObject({
+    account_name: v.pipe(
+      v.nullable(v.string()),
+      v.description('The name which you used in opening your bank account.'),
+      v.metadata({ examples: ['SPACEX LLC'] }),
+    ),
+    account_number: v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'A bank account number is a number that is tied to your bank account. If you have several bank accounts, such as personal, joint, business (and so on), each account will have a different account number.',
+      ),
+      v.metadata({ examples: ['123465'] }),
+    ),
+    account_type: v.pipe(
+      v.nullable(v.picklist(['bank_account', 'credit_card', 'other'])),
+      v.description('The type of bank account.'),
+      v.metadata({ examples: ['credit_card'] }),
+    ),
+    bank_code: v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'A bank code is a code assigned by a central bank, a bank supervisory body or a Bankers Association in a country to all its licensed member banks or financial institutions.',
+      ),
+      v.metadata({ examples: ['BNH'] }),
+    ),
+    bic: v.pipe(v.nullable(v.string()), v.metadata({ examples: ['AUDSCHGGXXX'] })),
+    branch_identifier: v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'A branch identifier is a unique identifier for a branch of a bank or financial institution.',
+      ),
+      v.metadata({ examples: ['001'] }),
+    ),
+    bsb_number: v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'A BSB is a 6 digit numeric code used for identifying the branch of an Australian or New Zealand bank or financial institution.',
+      ),
+      v.metadata({ examples: ['062-001'] }),
+    ),
+    currency: CurrencySchema,
+    iban: v.pipe(v.nullable(v.string()), v.metadata({ examples: ['CH2989144532982975332'] })),
+  }),
+)
+
+export type BankAccount = v.InferOutput<typeof BankAccountSchema>
+
+export const CustomFieldSchema = v.strictObject({
+  description: v.optional(
+    v.pipe(
+      v.string(),
+      v.description('More information about the custom field'),
+      v.metadata({ examples: ['Employee Level'] }),
+    ),
+  ),
+  id: v.pipe(v.string(), v.metadata({ examples: ['2389328923893298'] })),
+  name: v.optional(
+    v.pipe(
+      v.string(),
+      v.description('Name of the custom field.'),
+      v.metadata({ examples: ['employee_level'] }),
+    ),
+  ),
+  value: v.optional(
+    v.union([
+      v.pipe(v.nullable(v.string()), v.metadata({ examples: ['Uses Salesforce and Marketo'] })),
+      v.pipe(v.nullable(v.number()), v.metadata({ examples: [10] })),
+      v.pipe(v.nullable(v.boolean()), v.metadata({ examples: [true] })),
+      v.array(v.string()),
+    ]),
+  ),
+})
+
+export type CustomField = v.InferOutput<typeof CustomFieldSchema>
+
+export const EmailSchema = v.strictObject({
+  email: v.pipe(
+    v.pipe(v.string(), v.email(), v.minCodePoints(1)),
+    v.metadata({ examples: ['elon@musk.com'] }),
+  ),
+  id: v.optional(v.pipe(v.string(), v.metadata({ examples: ['123'] }))),
+  type: v.optional(
+    v.pipe(
+      v.picklist(['primary', 'secondary', 'work', 'personal', 'billing', 'other']),
+      v.metadata({ examples: ['primary'] }),
+    ),
+  ),
+})
+
+export type Email = v.InferOutput<typeof EmailSchema>
+
+export const FirstNameSchema = v.pipe(
+  v.nullable(v.string()),
+  v.description('The first name of the person.'),
+  v.metadata({ examples: ['Elon'] }),
+)
+
+export type FirstName = v.InferOutput<typeof FirstNameSchema>
+
+export const LastNameSchema = v.pipe(
+  v.nullable(v.string()),
+  v.description('The last name of the person.'),
+  v.metadata({ examples: ['Musk'] }),
+)
+
+export type LastName = v.InferOutput<typeof LastNameSchema>
+
+export const PhoneNumberSchema = v.strictObject({
+  area_code: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['323'] }))),
+  country_code: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['1'] }))),
+  extension: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['105'] }))),
+  id: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['12345'] }))),
+  number: v.pipe(
+    v.pipe(v.string(), v.minCodePoints(1)),
+    v.metadata({ examples: ['111-111-1111'] }),
+  ),
+  type: v.optional(
+    v.pipe(
+      v.picklist([
+        'primary',
+        'secondary',
+        'home',
+        'work',
+        'office',
+        'mobile',
+        'assistant',
+        'fax',
+        'direct-dial-in',
+        'personal',
+        'other',
+      ]),
+      v.metadata({ examples: ['primary'] }),
+    ),
+  ),
+})
+
+export type PhoneNumber = v.InferOutput<typeof PhoneNumberSchema>
+
+export const SocialLinkSchema = v.strictObject({
+  id: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['12345'] }))),
+  type: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['twitter'] }))),
+  url: v.pipe(
+    v.pipe(v.string(), v.minCodePoints(1)),
+    v.metadata({ examples: ['https://www.twitter.com/apideck-io'] }),
+  ),
+})
+
+export type SocialLink = v.InferOutput<typeof SocialLinkSchema>
+
+export const TagsSchema = v.pipe(v.array(v.string()), v.metadata({ examples: [['New']] }))
+
+export type Tags = v.InferOutput<typeof TagsSchema>
+
+export const WebsiteSchema = v.strictObject({
+  id: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['12345'] }))),
+  type: v.optional(
+    v.pipe(
+      v.picklist(['primary', 'secondary', 'work', 'personal', 'other']),
+      v.metadata({ examples: ['primary'] }),
+    ),
+  ),
+  url: v.pipe(
+    v.pipe(v.string(), v.minCodePoints(1)),
+    v.metadata({ examples: ['http://example.com'] }),
+  ),
+})
+
+export type Website = v.InferOutput<typeof WebsiteSchema>
+
+export const CompanySchema = v.strictObject({
+  abn_branch: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'An ABN Branch (also known as a GST Branch) is used if part of your business needs to account for GST separately from its parent entity.',
+      ),
+      v.metadata({ examples: ['123'] }),
+    ),
+  ),
+  abn_or_tfn: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'An ABN is necessary for operating a business, while a TFN (Tax File Number) is required for any person working in Australia.',
+      ),
+      v.metadata({ examples: ['46 115 614 695'] }),
+    ),
+  ),
+  acn: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'The Australian Company Number (ACN) is a nine digit number with the last digit being a check digit calculated using a modified modulus 10 calculation. ASIC has adopted a convention of always printing and displaying the ACN in the format XXX XXX XXX; three blocks of three characters, each block separated by a blank.',
+      ),
+      v.metadata({ examples: ['XXX XXX XXX'] }),
+    ),
+  ),
+  addresses: v.optional(v.array(AddressSchema)),
+  annual_revenue: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('Annual revenue'),
+      v.metadata({ examples: ['+$35m'] }),
+    ),
+  ),
+  bank_accounts: v.optional(v.array(BankAccountSchema)),
+  birthday: v.optional(
+    v.pipe(
+      v.nullable(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ),
+        ),
+      ),
+      v.description('The date of birth of the person.'),
+      v.metadata({ examples: ['2000-08-12'] }),
+    ),
+  ),
+  created_at: v.optional(
+    v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2020-09-30T07:43:32.000Z'], readOnly: true }),
+    ),
+  ),
+  created_by: v.optional(
+    v.pipe(v.nullable(v.string()), v.metadata({ examples: ['12345'], readOnly: true })),
+  ),
+  currency: v.optional(CurrencySchema),
+  custom_fields: v.optional(v.array(CustomFieldSchema)),
+  deleted: v.optional(v.pipe(v.boolean(), v.metadata({ examples: [false], readOnly: true }))),
+  description: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.metadata({
+        examples: [
+          'Space Exploration Technologies Corp. is an American aerospace manufacturer, space transportation services and communications company headquartered in Hawthorne, California.',
+        ],
+      }),
+    ),
+  ),
+  emails: v.optional(v.array(EmailSchema)),
+  fax: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['+12129876543'] }))),
+  first_name: v.optional(FirstNameSchema),
+  id: v.optional(v.pipe(v.string(), v.metadata({ examples: ['12345'], readOnly: true }))),
+  image: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.metadata({ examples: ['https://www.spacex.com/static/images/share.jpg'] }),
+    ),
+  ),
+  industry: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('Industry'),
+      v.metadata({ examples: ['Apparel'] }),
+    ),
+  ),
+  interaction_count: v.optional(
+    v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.metadata({ examples: [1], readOnly: true }),
+    ),
+  ),
+  last_activity_at: v.optional(
+    v.pipe(
+      v.nullable(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+      ),
+      v.metadata({ examples: ['2020-09-30T07:43:32.000Z'], readOnly: true }),
+    ),
+  ),
+  last_name: v.optional(LastNameSchema),
+  name: v.pipe(v.pipe(v.string(), v.minCodePoints(1)), v.metadata({ examples: ['SpaceX'] })),
+  number_of_employees: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('Number of employees'),
+      v.metadata({ examples: ['500-1000'] }),
+    ),
+  ),
+  owner_id: v.optional(v.pipe(v.string(), v.metadata({ examples: ['12345'] }))),
+  ownership: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('Ownership'),
+      v.metadata({ examples: ['Public'] }),
+    ),
+  ),
+  parent_id: v.optional(
+    v.pipe(
+      v.string(),
+      v.description('Parent ID'),
+      v.metadata({ examples: ['22345'], readOnly: true }),
+    ),
+  ),
+  payee_number: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['78932EN'] }))),
+  phone_numbers: v.optional(v.array(PhoneNumberSchema)),
+  read_only: v.optional(v.pipe(v.nullable(v.boolean()), v.metadata({ examples: [false] }))),
+  row_type: v.optional(
+    v.partial(
+      v.object({
+        id: v.pipe(v.string(), v.metadata({ examples: ['12345'] })),
+        name: v.pipe(v.string(), v.metadata({ examples: ['Customer Account'] })),
+      }),
+    ),
+  ),
+  sales_tax_number: v.optional(
+    v.pipe(v.nullable(v.string()), v.metadata({ examples: ['12456EN'] })),
+  ),
+  salutation: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description("A formal salutation for the person. For example, 'Mr', 'Mrs'"),
+      v.metadata({ examples: ['Mr'] }),
+    ),
+  ),
+  social_links: v.optional(v.array(SocialLinkSchema)),
+  status: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['Open'] }))),
+  tags: v.optional(TagsSchema),
+  updated_at: v.optional(
+    v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2020-09-30T07:43:32.000Z'], readOnly: true }),
+    ),
+  ),
+  updated_by: v.optional(
+    v.pipe(v.nullable(v.string()), v.metadata({ examples: ['12345'], readOnly: true })),
+  ),
+  vat_number: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('VAT number'),
+      v.metadata({ examples: ['BE0689615164'] }),
+    ),
+  ),
+  websites: v.optional(v.array(WebsiteSchema)),
+})
+
+export type Company = v.InferOutput<typeof CompanySchema>
+
+export const CompanyNameSchema = v.pipe(
+  v.nullable(v.string()),
+  v.description('The name of the company.'),
+  v.metadata({ examples: ['SpaceX'] }),
+)
+
+export type CompanyName = v.InferOutput<typeof CompanyNameSchema>
+
+export const ContactSchema = v.strictObject({
+  active: v.optional(v.pipe(v.nullable(v.boolean()), v.metadata({ examples: [true] }))),
+  addresses: v.optional(v.array(AddressSchema)),
+  birthday: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['2000-08-12'] }))),
+  company_id: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['23456'] }))),
+  company_name: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['23456'] }))),
+  created_at: v.optional(
+    v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2017-08-12T20:43:21.291Z'], readOnly: true }),
+    ),
+  ),
+  current_balance: v.optional(v.pipe(v.nullable(v.number()), v.metadata({ examples: [10.5] }))),
+  custom_fields: v.optional(v.array(CustomFieldSchema)),
+  department: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['Engineering'] }))),
+  description: v.optional(
+    v.pipe(v.nullable(v.string()), v.metadata({ examples: ['Internal champion'] })),
+  ),
+  email_domain: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['gmail.com'] }))),
+  emails: v.optional(v.array(EmailSchema)),
+  fax: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['+12129876543'] }))),
+  first_call_at: v.optional(
+    v.pipe(
+      v.nullable(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+      ),
+      v.metadata({ examples: ['2020-09-30T07:43:32.000Z'], readOnly: true }),
+    ),
+  ),
+  first_email_at: v.optional(
+    v.pipe(
+      v.nullable(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+      ),
+      v.metadata({ examples: ['2020-09-30T07:43:32.000Z'], readOnly: true }),
+    ),
+  ),
+  first_name: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['Elon'] }))),
+  gender: v.optional(
+    v.pipe(
+      v.nullable(v.picklist(['male', 'female', 'unisex'])),
+      v.metadata({ examples: ['female'] }),
+    ),
+  ),
+  id: v.optional(v.pipe(v.string(), v.metadata({ examples: ['12345'], readOnly: true }))),
+  image: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.metadata({ examples: ['https://unavatar.io/elon-musk'], deprecated: true }),
+    ),
+  ),
+  language: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('language code according to ISO 639-1. For the United States - EN'),
+      v.metadata({ examples: ['EN'] }),
+    ),
+  ),
+  last_activity_at: v.optional(
+    v.pipe(
+      v.nullable(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+      ),
+      v.metadata({ examples: ['2020-09-30T07:43:32.000Z'], readOnly: true }),
+    ),
+  ),
+  last_name: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['Musk'] }))),
+  lead_id: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['34567'] }))),
+  lead_source: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['Cold Call'] }))),
+  middle_name: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['D.'] }))),
+  name: v.pipe(v.pipe(v.string(), v.minCodePoints(1)), v.metadata({ examples: ['Elon Musk'] })),
+  owner_id: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['54321'] }))),
+  phone_numbers: v.optional(v.array(PhoneNumberSchema)),
+  photo_url: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The URL of the photo of a person.'),
+      v.metadata({ examples: ['https://unavatar.io/elon-musk'] }),
+    ),
+  ),
+  prefix: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['Mr.'] }))),
+  social_links: v.optional(v.array(SocialLinkSchema)),
+  status: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['open'] }))),
+  suffix: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['PhD'] }))),
+  tags: v.optional(TagsSchema),
+  title: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['CEO'] }))),
+  type: v.optional(
+    v.pipe(
+      v.nullable(v.picklist(['customer', 'supplier', 'employee', 'personal'])),
+      v.metadata({ examples: ['personal'] }),
+    ),
+  ),
+  updated_at: v.optional(
+    v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2017-08-12T20:43:21.291Z'], readOnly: true }),
+    ),
+  ),
+  websites: v.optional(v.array(WebsiteSchema)),
+})
+
+export type Contact = v.InferOutput<typeof ContactSchema>
+
+export const UnifiedIdSchema = v.object({
+  id: v.pipe(
+    v.string(),
+    v.description('The unique identifier of the resource'),
+    v.metadata({ examples: ['12345'], readOnly: true }),
+  ),
+})
+
+export type UnifiedId = v.InferOutput<typeof UnifiedIdSchema>
+
+export const CreateCustomerSupportCustomerResponseSchema = v.object({
+  data: UnifiedIdSchema,
+  operation: v.pipe(
+    v.string(),
+    v.description('Operation performed'),
+    v.metadata({ examples: ['add'] }),
+  ),
+  resource: v.pipe(
+    v.string(),
+    v.description('Unified API resource name'),
+    v.metadata({ examples: ['customers'] }),
+  ),
+  service: v.pipe(
+    v.string(),
+    v.description('Apideck ID of service provider'),
+    v.metadata({ examples: ['kustomer'] }),
+  ),
+  status: v.pipe(
+    v.string(),
+    v.description('HTTP Response Status'),
+    v.metadata({ examples: ['OK'] }),
+  ),
+  status_code: v.pipe(
+    v.pipe(v.number(), v.integer()),
+    v.description('HTTP Response Status Code'),
+    v.metadata({ examples: [200] }),
+  ),
+})
+
+export type CreateCustomerSupportCustomerResponse = v.InferOutput<
+  typeof CreateCustomerSupportCustomerResponseSchema
+>
+
+export const CustomerSupportCustomerSchema = v.partial(
+  v.strictObject({
+    addresses: v.array(AddressSchema),
+    bank_accounts: BankAccountSchema,
+    company_name: CompanyNameSchema,
+    created_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The date and time when the object was created.'),
+      v.metadata({ examples: ['2020-09-30T07:43:32.000Z'], readOnly: true }),
+    ),
+    created_by: v.pipe(
+      v.nullable(v.string()),
+      v.description('The user who created the object.'),
+      v.metadata({ examples: ['12345'], readOnly: true }),
+    ),
+    currency: CurrencySchema,
+    emails: v.array(EmailSchema),
+    first_name: FirstNameSchema,
+    id: v.pipe(
+      v.string(),
+      v.description('A unique identifier for an object.'),
+      v.metadata({ examples: ['12345'], readOnly: true }),
+    ),
+    individual: v.pipe(v.nullable(v.boolean()), v.metadata({ examples: [true] })),
+    last_name: LastNameSchema,
+    notes: v.pipe(
+      v.nullable(v.string()),
+      v.metadata({ examples: ['Some notes about this customer'] }),
+    ),
+    phone_numbers: v.array(PhoneNumberSchema),
+    status: v.pipe(
+      v.nullable(v.picklist(['active', 'archived', 'gdpr-erasure-request', 'unknown'])),
+      v.description('Customer status'),
+      v.metadata({ examples: ['active'] }),
+    ),
+    tax_number: v.pipe(v.nullable(v.string()), v.metadata({ examples: ['US123945459'] })),
+    updated_at: v.pipe(
+      v.nullable(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+      ),
+      v.description('The date and time when the object was last updated.'),
+      v.metadata({ examples: ['2020-09-30T07:43:32.000Z'], readOnly: true }),
+    ),
+    updated_by: v.pipe(
+      v.nullable(v.string()),
+      v.description('The user who last updated the object.'),
+      v.metadata({ examples: ['12345'], readOnly: true }),
+    ),
+  }),
+)
+
+export type CustomerSupportCustomer = v.InferOutput<typeof CustomerSupportCustomerSchema>
+
+export const DeleteCustomerSupportCustomerResponseSchema = v.object({
+  data: UnifiedIdSchema,
+  operation: v.pipe(
+    v.string(),
+    v.description('Operation performed'),
+    v.metadata({ examples: ['delete'] }),
+  ),
+  resource: v.pipe(
+    v.string(),
+    v.description('Unified API resource name'),
+    v.metadata({ examples: ['customers'] }),
+  ),
+  service: v.pipe(
+    v.string(),
+    v.description('Apideck ID of service provider'),
+    v.metadata({ examples: ['kustomer'] }),
+  ),
+  status: v.pipe(
+    v.string(),
+    v.description('HTTP Response Status'),
+    v.metadata({ examples: ['OK'] }),
+  ),
+  status_code: v.pipe(
+    v.pipe(v.number(), v.integer()),
+    v.description('HTTP Response Status Code'),
+    v.metadata({ examples: [200] }),
+  ),
+})
+
+export type DeleteCustomerSupportCustomerResponse = v.InferOutput<
+  typeof DeleteCustomerSupportCustomerResponseSchema
+>
+
+export const GetCustomerSupportCustomerResponseSchema = v.object({
+  data: CustomerSupportCustomerSchema,
+  operation: v.pipe(
+    v.string(),
+    v.description('Operation performed'),
+    v.metadata({ examples: ['one'] }),
+  ),
+  resource: v.pipe(
+    v.string(),
+    v.description('Unified API resource name'),
+    v.metadata({ examples: ['customers'] }),
+  ),
+  service: v.pipe(
+    v.string(),
+    v.description('Apideck ID of service provider'),
+    v.metadata({ examples: ['kustomer'] }),
+  ),
+  status: v.pipe(
+    v.string(),
+    v.description('HTTP Response Status'),
+    v.metadata({ examples: ['OK'] }),
+  ),
+  status_code: v.pipe(
+    v.pipe(v.number(), v.integer()),
+    v.description('HTTP Response Status Code'),
+    v.metadata({ examples: [200] }),
+  ),
+})
+
+export type GetCustomerSupportCustomerResponse = v.InferOutput<
+  typeof GetCustomerSupportCustomerResponseSchema
+>
+
+export const LinksSchema = v.pipe(
+  v.partial(
+    v.object({
+      current: v.pipe(
+        v.string(),
+        v.description('Link to navigate to the current page through the API'),
+        v.metadata({ examples: ['https://unify.apideck.com/crm/companies'] }),
+      ),
+      next: v.pipe(
+        v.nullable(v.string()),
+        v.description('Link to navigate to the previous page through the API'),
+        v.metadata({
+          examples: ['https://unify.apideck.com/crm/companies?cursor=em9oby1jcm06OnBhZ2U6OjM'],
+        }),
+      ),
+      previous: v.pipe(
+        v.nullable(v.string()),
+        v.description('Link to navigate to the previous page through the API'),
+        v.metadata({
+          examples: ['https://unify.apideck.com/crm/companies?cursor=em9oby1jcm06OnBhZ2U6OjE%3D'],
+        }),
+      ),
+    }),
+  ),
+  v.description('Links to navigate to previous or next pages through the API'),
+)
+
+export type Links = v.InferOutput<typeof LinksSchema>
+
+export const MetaSchema = v.pipe(
+  v.partial(
+    v.object({
+      cursors: v.pipe(
+        v.partial(
+          v.object({
+            current: v.pipe(
+              v.nullable(v.string()),
+              v.description('Cursor to navigate to the current page of results through the API'),
+              v.metadata({ examples: ['em9oby1jcm06OnBhZ2U6OjI='] }),
+            ),
+            next: v.pipe(
+              v.nullable(v.string()),
+              v.description('Cursor to navigate to the next page of results through the API'),
+              v.metadata({ examples: ['em9oby1jcm06OnBhZ2U6OjM='] }),
+            ),
+            previous: v.pipe(
+              v.nullable(v.string()),
+              v.description('Cursor to navigate to the previous page of results through the API'),
+              v.metadata({ examples: ['em9oby1jcm06OnBhZ2U6OjE='] }),
+            ),
+          }),
+        ),
+        v.description('Cursors to navigate to previous or next pages through the API'),
+      ),
+      items_on_page: v.pipe(
+        v.pipe(v.number(), v.integer()),
+        v.description('Number of items returned in the data property of the response'),
+        v.metadata({ examples: [50] }),
+      ),
+    }),
+  ),
+  v.description('Response metadata'),
+)
+
+export type Meta = v.InferOutput<typeof MetaSchema>
+
+export const GetCustomerSupportCustomersResponseSchema = v.object({
+  data: v.array(CustomerSupportCustomerSchema),
+  links: v.optional(LinksSchema),
+  meta: v.optional(MetaSchema),
+  operation: v.pipe(
+    v.string(),
+    v.description('Operation performed'),
+    v.metadata({ examples: ['all'] }),
+  ),
+  resource: v.pipe(
+    v.string(),
+    v.description('Unified API resource name'),
+    v.metadata({ examples: ['customers'] }),
+  ),
+  service: v.pipe(
+    v.string(),
+    v.description('Apideck ID of service provider'),
+    v.metadata({ examples: ['kustomer'] }),
+  ),
+  status: v.pipe(
+    v.string(),
+    v.description('HTTP Response Status'),
+    v.metadata({ examples: ['OK'] }),
+  ),
+  status_code: v.pipe(
+    v.pipe(v.number(), v.integer()),
+    v.description('HTTP Response Status Code'),
+    v.metadata({ examples: [200] }),
+  ),
+})
+
+export type GetCustomerSupportCustomersResponse = v.InferOutput<
+  typeof GetCustomerSupportCustomersResponseSchema
+>
+
+export const LeadSchema = v.strictObject({
+  addresses: v.optional(v.array(AddressSchema)),
+  company_id: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['2'] }))),
+  company_name: v.pipe(v.nullable(v.string()), v.metadata({ examples: ['Spacex'] })),
+  contact_id: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['2'] }))),
+  created_at: v.optional(
+    v.pipe(v.string(), v.metadata({ examples: ['2020-09-30T07:43:32.000Z'], readOnly: true })),
+  ),
+  currency: v.optional(CurrencySchema),
+  custom_fields: v.optional(v.array(CustomFieldSchema)),
+  description: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['A thinker'] }))),
+  emails: v.optional(v.array(EmailSchema)),
+  fax: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['+12129876543'] }))),
+  first_name: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['Elon'] }))),
+  id: v.optional(v.pipe(v.string(), v.metadata({ examples: ['12345'], readOnly: true }))),
+  language: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('language code according to ISO 639-1. For the United States - EN'),
+      v.metadata({ examples: ['EN'] }),
+    ),
+  ),
+  last_name: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['Musk'] }))),
+  lead_source: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['Cold Call'] }))),
+  monetary_amount: v.optional(v.pipe(v.nullable(v.number()), v.metadata({ examples: [75000] }))),
+  name: v.pipe(v.pipe(v.string(), v.minCodePoints(1)), v.metadata({ examples: ['Elon Musk'] })),
+  owner_id: v.optional(v.pipe(v.string(), v.metadata({ examples: ['54321'] }))),
+  phone_numbers: v.optional(v.array(PhoneNumberSchema)),
+  prefix: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['Sir'] }))),
+  social_links: v.optional(v.array(SocialLinkSchema)),
+  status: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['New'] }))),
+  tags: v.optional(TagsSchema),
+  title: v.optional(v.pipe(v.nullable(v.string()), v.metadata({ examples: ['CEO'] }))),
+  updated_at: v.optional(
+    v.pipe(v.string(), v.metadata({ examples: ['2020-09-30T07:43:32.000Z'], readOnly: true })),
+  ),
+  websites: v.optional(v.array(WebsiteSchema)),
+})
+
+export type Lead = v.InferOutput<typeof LeadSchema>
+
+export const NotFoundResponseSchema = v.partial(
+  v.object({
+    detail: v.pipe(
+      v.union([
+        v.pipe(v.string(), v.metadata({ examples: ["Could not find widget with id: '123'"] })),
+        v.pipe(
+          v.object({}),
+          v.metadata({ examples: [{ not_found: { entity: 'widget', id: '123' } }] }),
+        ),
+      ]),
+      v.description(
+        'Contains parameter or domain specific information related to the error and why it occurred.',
+      ),
+    ),
+    error: v.pipe(
+      v.string(),
+      v.description(
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 7231)',
+      ),
+      v.metadata({ examples: ['Not Found'] }),
+    ),
+    message: v.pipe(
+      v.string(),
+      v.description('A human-readable message providing more details about the error.'),
+      v.metadata({ examples: ['Unknown Widget'] }),
+    ),
+    ref: v.pipe(
+      v.string(),
+      v.description('Link to documentation of error type'),
+      v.metadata({ examples: ['https://developers.apideck.com/errors#entitynotfounderror'] }),
+    ),
+    status_code: v.pipe(
+      v.number(),
+      v.description('HTTP status code'),
+      v.metadata({ examples: [404] }),
+    ),
+    type_name: v.pipe(
+      v.string(),
+      v.description('The type of error returned'),
+      v.metadata({ examples: ['EntityNotFoundError'] }),
+    ),
+  }),
+)
+
+export type NotFoundResponse = v.InferOutput<typeof NotFoundResponseSchema>
+
+export const NotImplementedResponseSchema = v.partial(
+  v.object({
+    detail: v.pipe(
+      v.union([
+        v.pipe(
+          v.string(),
+          v.metadata({
+            examples: [
+              "Failed to retrieve Widget tokenUrl from 'components.securitySchemes.OAuth2.flows'",
+            ],
+          }),
+        ),
+        v.object({}),
+      ]),
+      v.description(
+        'Contains parameter or domain specific information related to the error and why it occurred.',
+      ),
+    ),
+    error: v.pipe(
+      v.string(),
+      v.description(
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 7231)',
+      ),
+      v.metadata({ examples: ['Not Implemented'] }),
+    ),
+    message: v.pipe(
+      v.string(),
+      v.description('A human-readable message providing more details about the error.'),
+      v.metadata({ examples: ['Unmapped Attribute'] }),
+    ),
+    ref: v.pipe(
+      v.string(),
+      v.description('Link to documentation of error type'),
+      v.metadata({ examples: ['https://developers.apideck.com/errors#mappingerror'] }),
+    ),
+    status_code: v.pipe(
+      v.number(),
+      v.description('HTTP status code'),
+      v.metadata({ examples: [501] }),
+    ),
+    type_name: v.pipe(
+      v.string(),
+      v.description('The type of error returned'),
+      v.metadata({ examples: ['MappingError'] }),
+    ),
+  }),
+)
+
+export type NotImplementedResponse = v.InferOutput<typeof NotImplementedResponseSchema>
+
+export const OpportunitySchema = v.strictObject({
+  close_date: v.optional(
+    v.pipe(
+      v.nullable(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ),
+        ),
+      ),
+      v.description(
+        'The actual closing date for the opportunity. If close_date is null, the opportunity is not closed yet.',
+      ),
+      v.metadata({ examples: ['2020-10-30'] }),
+    ),
+  ),
+  company_id: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The unique identifier of the company associated with the opportunity.'),
+      v.metadata({ examples: ['12345'] }),
+    ),
+  ),
+  company_name: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The name of the company associated with the opportunity.'),
+      v.metadata({ examples: ['Copper'] }),
+    ),
+  ),
+  contact_id: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The unique identifier of the contact associated with the opportunity.'),
+      v.metadata({ examples: ['12345'] }),
+    ),
+  ),
+  contact_ids: v.optional(
+    v.pipe(
+      v.array(v.pipe(v.string(), v.metadata({ examples: ['12345'] }))),
+      v.description(
+        'An array of unique identifiers of all contacts associated with the opportunity.',
+      ),
+    ),
+  ),
+  created_at: v.optional(
+    v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The date and time when the opportunity was created.'),
+      v.metadata({ examples: ['2020-09-30T07:43:32.000Z'], readOnly: true }),
+    ),
+  ),
+  created_by: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The unique identifier of the user who created the opportunity.'),
+      v.metadata({ examples: ['12345'], readOnly: true }),
+    ),
+  ),
+  currency: v.optional(CurrencySchema),
+  custom_fields: v.optional(v.array(CustomFieldSchema)),
+  date_last_contacted: v.optional(
+    v.pipe(
+      v.nullable(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+      ),
+      v.description('The date and time when the opportunity was last contacted.'),
+      v.metadata({ examples: ['2020-09-30T00:00:00.000Z'], readOnly: true }),
+    ),
+  ),
+  date_lead_created: v.optional(
+    v.pipe(
+      v.nullable(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+      ),
+      v.description('The date and time when the lead associated with the opportunity was created.'),
+      v.metadata({ examples: ['2020-09-30T00:00:00.000Z'], readOnly: true }),
+    ),
+  ),
+  date_stage_changed: v.optional(
+    v.pipe(
+      v.nullable(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+      ),
+      v.description('The date and time when the stage of the opportunity was last changed.'),
+      v.metadata({ examples: ['2020-09-30T00:00:00.000Z'], readOnly: true }),
+    ),
+  ),
+  deleted: v.optional(
+    v.pipe(
+      v.boolean(),
+      v.description('Indicates whether the opportunity has been deleted.'),
+      v.metadata({ examples: [false], readOnly: true }),
+    ),
+  ),
+  description: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('A description of the opportunity.'),
+      v.metadata({
+        examples: [
+          'Opportunities are created for People and Companies that are interested in buying your products or services. Create Opportunities for People and Companies to move them through one of your Pipelines.',
+        ],
+      }),
+    ),
+  ),
+  expected_revenue: v.optional(
+    v.pipe(
+      v.nullable(v.number()),
+      v.description('The expected revenue from the opportunity'),
+      v.metadata({ examples: [75000], readOnly: true }),
+    ),
+  ),
+  id: v.optional(
+    v.pipe(
+      v.string(),
+      v.description('A unique identifier for the opportunity.'),
+      v.metadata({ examples: ['12345'], readOnly: true }),
+    ),
+  ),
+  interaction_count: v.optional(
+    v.pipe(
+      v.nullable(v.number()),
+      v.description('The number of interactions with the opportunity.'),
+      v.metadata({ examples: [0], readOnly: true }),
+    ),
+  ),
+  last_activity_at: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The date and time of the last activity associated with the opportunity.'),
+      v.metadata({ examples: ['2020-09-30T07:43:32.000Z'], readOnly: true }),
+    ),
+  ),
+  lead_id: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The unique identifier of the lead associated with the opportunity.'),
+      v.metadata({ examples: ['12345'] }),
+    ),
+  ),
+  lead_source: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The source of the lead associated with the opportunity.'),
+      v.metadata({ examples: ['Website'] }),
+    ),
+  ),
+  loss_reason: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The reason why the opportunity was lost.'),
+      v.metadata({ examples: ['No budget'] }),
+    ),
+  ),
+  loss_reason_id: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The unique identifier of the reason why the opportunity was lost.'),
+      v.metadata({ examples: ['12345'] }),
+    ),
+  ),
+  monetary_amount: v.optional(
+    v.pipe(
+      v.nullable(v.number()),
+      v.description('The monetary value associated with the opportunity'),
+      v.metadata({ examples: [75000] }),
+    ),
+  ),
+  owner_id: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The unique identifier of the user who owns the opportunity.'),
+      v.metadata({ examples: ['12345'] }),
+    ),
+  ),
+  pipeline_id: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The unique identifier of the pipeline associated with the opportunity'),
+      v.metadata({ examples: ['12345'] }),
+    ),
+  ),
+  pipeline_stage_id: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'The unique identifier of the stage in the pipeline associated with the opportunity.',
+      ),
+      v.metadata({ examples: ['12345'] }),
+    ),
+  ),
+  primary_contact_id: v.pipe(
+    v.nullable(v.string()),
+    v.description('The unique identifier of the primary contact associated with the opportunity.'),
+    v.metadata({ examples: ['12345'] }),
+  ),
+  priority: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The priority level of the opportunity.'),
+      v.metadata({ examples: ['None'] }),
+    ),
+  ),
+  source_id: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The unique identifier of the source of the opportunity.'),
+      v.metadata({ examples: ['12345'] }),
+    ),
+  ),
+  stage_last_changed_at: v.optional(
+    v.pipe(
+      v.nullable(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+      ),
+      v.description('The date and time when the stage of the opportunity was last changed.'),
+      v.metadata({ examples: ['2020-09-30T07:43:32.000Z'] }),
+    ),
+  ),
+  status: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The current status of the opportunity.'),
+      v.metadata({ examples: ['Open'] }),
+    ),
+  ),
+  status_id: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The unique identifier of the current status of the opportunity.'),
+      v.metadata({ examples: ['12345'] }),
+    ),
+  ),
+  tags: v.optional(TagsSchema),
+  title: v.pipe(
+    v.pipe(v.string(), v.minCodePoints(1)),
+    v.description('The title or name of the opportunity.'),
+    v.metadata({ examples: ['New Rocket'] }),
+  ),
+  type: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The type of the opportunity'),
+      v.metadata({ examples: ['Existing Customer - Upgrade'] }),
+    ),
+  ),
+  updated_at: v.optional(
+    v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The date and time when the opportunity was last updated.'),
+      v.metadata({ examples: ['2020-09-30T07:43:32.000Z'], readOnly: true }),
+    ),
+  ),
+  updated_by: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The unique identifier of the user who last updated the opportunity.'),
+      v.metadata({ examples: ['12345'], readOnly: true }),
+    ),
+  ),
+  win_probability: v.optional(
+    v.pipe(
+      v.nullable(v.number()),
+      v.description('The probability of winning the opportunity, expressed as a percentage.'),
+      v.metadata({ examples: [40] }),
+    ),
+  ),
+  won_reason: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The reason why the opportunity was won.'),
+      v.metadata({ examples: ['Best pitch'] }),
+    ),
+  ),
+  won_reason_id: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The unique identifier of the reason why the opportunity was won.'),
+      v.metadata({ examples: ['12345'] }),
+    ),
+  ),
+})
+
+export type Opportunity = v.InferOutput<typeof OpportunitySchema>
+
+export const PaymentRequiredResponseSchema = v.partial(
+  v.object({
+    detail: v.pipe(
+      v.string(),
+      v.description(
+        'Contains parameter or domain specific information related to the error and why it occurred.',
+      ),
+      v.metadata({ examples: ['You have reached your limit of 2000'] }),
+    ),
+    error: v.pipe(
+      v.string(),
+      v.description(
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 7231)',
+      ),
+      v.metadata({ examples: ['Payment Required'] }),
+    ),
+    message: v.pipe(
+      v.string(),
+      v.description('A human-readable message providing more details about the error.'),
+      v.metadata({ examples: ['Request Limit Reached'] }),
+    ),
+    ref: v.pipe(
+      v.string(),
+      v.description('Link to documentation of error type'),
+      v.metadata({ examples: ['https://developers.apideck.com/errors#requestlimiterror'] }),
+    ),
+    status_code: v.pipe(
+      v.number(),
+      v.description('HTTP status code'),
+      v.metadata({ examples: [402] }),
+    ),
+    type_name: v.pipe(
+      v.string(),
+      v.description('The type of error returned'),
+      v.metadata({ examples: ['RequestLimitError'] }),
+    ),
+  }),
+)
+
+export type PaymentRequiredResponse = v.InferOutput<typeof PaymentRequiredResponseSchema>
+
+export const TooManyRequestsResponseSchema = v.partial(
+  v.object({
+    detail: v.partial(v.object({ context: v.string(), error: v.any() })),
+    error: v.pipe(
+      v.string(),
+      v.description(
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 6585)',
+      ),
+      v.metadata({ examples: ['Too Many Requests'] }),
+    ),
+    message: v.pipe(
+      v.string(),
+      v.description('A human-readable message providing more details about the error.'),
+      v.metadata({ examples: ['Connector Rate Limit Error'] }),
+    ),
+    ref: v.pipe(
+      v.string(),
+      v.description('Link to documentation of error type'),
+      v.metadata({ examples: ['https://developers.apideck.com/errors#connectorratelimiterror'] }),
+    ),
+    status_code: v.pipe(
+      v.number(),
+      v.description('HTTP status code'),
+      v.metadata({ examples: [429] }),
+    ),
+    type_name: v.pipe(
+      v.string(),
+      v.description('The type of error returned'),
+      v.metadata({ examples: ['ConnectorRateLimitError'] }),
+    ),
+  }),
+)
+
+export type TooManyRequestsResponse = v.InferOutput<typeof TooManyRequestsResponseSchema>
+
+export const UnauthorizedResponseSchema = v.partial(
+  v.object({
+    detail: v.pipe(
+      v.string(),
+      v.description(
+        'Contains parameter or domain specific information related to the error and why it occurred.',
+      ),
+      v.metadata({
+        examples: ['Failed to generate valid JWT Session. Verify applicationId is correct'],
+      }),
+    ),
+    error: v.pipe(
+      v.string(),
+      v.description(
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 7231)',
+      ),
+      v.metadata({ examples: ['Unauthorized'] }),
+    ),
+    message: v.pipe(
+      v.string(),
+      v.description('A human-readable message providing more details about the error.'),
+      v.metadata({ examples: ['Unauthorized Request'] }),
+    ),
+    ref: v.pipe(
+      v.string(),
+      v.description('Link to documentation of error type'),
+      v.metadata({ examples: ['https://developers.apideck.com/errors#unauthorizederror'] }),
+    ),
+    status_code: v.pipe(
+      v.number(),
+      v.description('HTTP status code'),
+      v.metadata({ examples: [401] }),
+    ),
+    type_name: v.pipe(
+      v.string(),
+      v.description('The type of error returned'),
+      v.metadata({ examples: ['UnauthorizedError'] }),
+    ),
+  }),
+)
+
+export type UnauthorizedResponse = v.InferOutput<typeof UnauthorizedResponseSchema>
+
+export const UnexpectedErrorResponseSchema = v.partial(
+  v.object({
+    detail: v.pipe(
+      v.union([
+        v.pipe(v.string(), v.metadata({ examples: ['Missing Header: x-apideck-consumer-id'] })),
+        v.pipe(
+          v.object({}),
+          v.metadata({ examples: [{ missing: [{ 'x-apideck-consumer-id': 'required' }] }] }),
+        ),
+      ]),
+      v.description(
+        'Contains parameter or domain specific information related to the error and why it occurred.',
+      ),
+    ),
+    error: v.pipe(
+      v.string(),
+      v.description(
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 7231)',
+      ),
+      v.metadata({ examples: ['Bad Request'] }),
+    ),
+    message: v.pipe(
+      v.string(),
+      v.description('A human-readable message providing more details about the error.'),
+      v.metadata({ examples: ['Invalid Params'] }),
+    ),
+    ref: v.pipe(
+      v.string(),
+      v.description('Link to documentation of error type'),
+      v.metadata({ examples: ['https://developers.apideck.com/errors#unauthorizederror'] }),
+    ),
+    status_code: v.pipe(
+      v.number(),
+      v.description('HTTP status code'),
+      v.metadata({ examples: [400] }),
+    ),
+    type_name: v.pipe(
+      v.string(),
+      v.description('The type of error returned'),
+      v.metadata({ examples: ['RequestHeadersValidationError'] }),
+    ),
+  }),
+)
+
+export type UnexpectedErrorResponse = v.InferOutput<typeof UnexpectedErrorResponseSchema>
+
+export const UnprocessableResponseSchema = v.partial(
+  v.object({
+    detail: v.pipe(
+      v.string(),
+      v.description(
+        'Contains parameter or domain specific information related to the error and why it occurred.',
+      ),
+      v.metadata({
+        examples: ['Unprocessable request, please verify your request headers and body.'],
+      }),
+    ),
+    error: v.pipe(
+      v.string(),
+      v.description(
+        'Contains an explanation of the status_code as defined in HTTP/1.1 standard (RFC 7231)',
+      ),
+      v.metadata({ examples: ['Unprocessable Entity'] }),
+    ),
+    message: v.pipe(
+      v.string(),
+      v.description('A human-readable message providing more details about the error.'),
+      v.metadata({ examples: ['Invalid State'] }),
+    ),
+    ref: v.pipe(
+      v.string(),
+      v.description('Link to documentation of error type'),
+      v.metadata({ examples: ['https://developers.apideck.com/errors#invalidstateerror'] }),
+    ),
+    status_code: v.pipe(
+      v.number(),
+      v.description('HTTP status code'),
+      v.metadata({ examples: [422] }),
+    ),
+    type_name: v.pipe(
+      v.string(),
+      v.description('The type of error returned'),
+      v.metadata({ examples: ['InvalidStateError'] }),
+    ),
+  }),
+)
+
+export type UnprocessableResponse = v.InferOutput<typeof UnprocessableResponseSchema>
+
+export const UpdateCustomerSupportCustomerResponseSchema = v.object({
+  data: UnifiedIdSchema,
+  operation: v.pipe(
+    v.string(),
+    v.description('Operation performed'),
+    v.metadata({ examples: ['update'] }),
+  ),
+  resource: v.pipe(
+    v.string(),
+    v.description('Unified API resource name'),
+    v.metadata({ examples: ['customers'] }),
+  ),
+  service: v.pipe(
+    v.string(),
+    v.description('Apideck ID of service provider'),
+    v.metadata({ examples: ['kustomer'] }),
+  ),
+  status: v.pipe(
+    v.string(),
+    v.description('HTTP Response Status'),
+    v.metadata({ examples: ['OK'] }),
+  ),
+  status_code: v.pipe(
+    v.pipe(v.number(), v.integer()),
+    v.description('HTTP Response Status Code'),
+    v.metadata({ examples: [200] }),
+  ),
+})
+
+export type UpdateCustomerSupportCustomerResponse = v.InferOutput<
+  typeof UpdateCustomerSupportCustomerResponseSchema
+>
+
+export const ApplicationIdParamsSchema = v.string()
+export const ConsumerIdParamsSchema = v.string()
+export const CursorParamsSchema = v.nullable(v.string())
+export const FieldsParamsSchema = v.nullable(v.string())
+export const IdParamsSchema = v.string()
+export const LimitParamsSchema = v.pipe(
+  v.optional(
+    v.pipe(
+      v.string(),
+      v.regex(/^-?(?:0|[1-9]\d*)$/),
+      v.metadata({ type: 'integer', minimum: 1, maximum: 200 }),
+      v.transform((input) => Number(input)),
+      v.number(),
+      v.safeInteger(),
+      v.minValue(1),
+      v.maxValue(200),
+    ),
+    '20',
+  ),
+  v.metadata({ default: 20 }),
+)
+export const RawParamsSchema = v.optional(
+  v.pipe(
+    v.string(),
+    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+  ),
+  'false',
+)
+export const ServiceIdParamsSchema = v.string()
+
+export const ApiKeySecurityScheme = {
+  description:
+    'To use API you have to sign up and get your own API key. Unify API accounts have sandbox mode and live mode API keys. \nTo change modes just use the appropriate key to get a live or test object. You can find your API keys on the unify settings of your Apideck app.\nYour Apideck application_id can also be found on the same page.\n\nAuthenticate your API requests by including your test or live secret API key in the request header. \n\n- Bearer authorization header: `Authorization: Bearer <your-apideck-api-key>`\n- Application id header: `x-apideck-app-id: <your-apideck-app-id>`\n\nYou should use the public keys on the SDKs and the secret keys to authenticate API requests.\n\n**Do not share or include your secret API keys on client side code.** Your API keys carry significant privileges. Please ensure to keep them 100% secure and be sure to not share your secret API keys in areas that are publicly accessible like GitHub.\n\nLearn how to set the Authorization header inside Postman https://learning.postman.com/docs/postman/sending-api-requests/authorization/#api-key\n\nGo to Unify to grab your API KEY https://app.apideck.com/unify/api-keys\n',
+  in: 'header',
+  name: 'Authorization',
+  type: 'apiKey',
+}
+
+export const BadRequestResponseResponse = {
+  content: { 'application/json': { schema: BadRequestResponseSchema } },
+  description: 'Bad Request',
+}
+export const CreateCustomerSupportCustomerResponseResponse = {
+  content: { 'application/json': { schema: CreateCustomerSupportCustomerResponseSchema } },
+  description: 'CustomerSupportCustomers',
+}
+export const DeleteCustomerSupportCustomerResponseResponse = {
+  content: { 'application/json': { schema: DeleteCustomerSupportCustomerResponseSchema } },
+  description: 'CustomerSupportCustomers',
+}
+export const GetCustomerSupportCustomerResponseResponse = {
+  content: { 'application/json': { schema: GetCustomerSupportCustomerResponseSchema } },
+  description: 'CustomerSupportCustomers',
+}
+export const GetCustomerSupportCustomersResponseResponse = {
+  content: { 'application/json': { schema: GetCustomerSupportCustomersResponseSchema } },
+  description: 'CustomerSupportCustomers',
+}
+export const NotFoundResponseResponse = {
+  content: { 'application/json': { schema: NotFoundResponseSchema } },
+  description: 'The specified resource was not found',
+}
+export const NotImplementedResponseResponse = {
+  content: { 'application/json': { schema: NotImplementedResponseSchema } },
+  description: 'Not Implemented',
+}
+export const PaymentRequiredResponseResponse = {
+  content: { 'application/json': { schema: PaymentRequiredResponseSchema } },
+  description: 'Payment Required',
+}
+export const TooManyRequestsResponseResponse = {
+  content: { 'application/json': { schema: TooManyRequestsResponseSchema } },
+  description: 'Too Many Requests',
+}
+export const UnauthorizedResponseResponse = {
+  content: { 'application/json': { schema: UnauthorizedResponseSchema } },
+  description: 'Unauthorized',
+}
+export const UnexpectedErrorResponseResponse = {
+  content: { 'application/json': { schema: UnexpectedErrorResponseSchema } },
+  description: 'Unexpected error',
+}
+export const UnprocessableResponseResponse = {
+  content: { 'application/json': { schema: UnprocessableResponseSchema } },
+  description: 'Unprocessable',
+}
+export const UpdateCustomerSupportCustomerResponseResponse = {
+  content: { 'application/json': { schema: UpdateCustomerSupportCustomerResponseSchema } },
+  description: 'CustomerSupportCustomers',
+}
+
+export const getCustomerSupportCustomersHandler = defineHandler({
+  query: v.object({
+    raw: v.optional(
+      v.pipe(
+        v.string(),
+        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+      ),
+      'false',
+    ),
+    cursor: v.optional(v.nullable(v.string())),
+    limit: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 200 }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+          v.minValue(1),
+          v.maxValue(200),
+        ),
+        '20',
+      ),
+      v.metadata({ default: 20 }),
+    ),
+    fields: v.optional(v.nullable(v.string())),
+  }),
+  header: v.object({
+    'x-apideck-consumer-id': v.string(),
+    'x-apideck-app-id': v.string(),
+    'x-apideck-service-id': v.optional(v.string()),
+  }),
+  response: GetCustomerSupportCustomersResponseSchema,
+})
+
+export const postCustomerSupportCustomersHandler = defineHandler({
+  query: v.object({
+    raw: v.optional(
+      v.pipe(
+        v.string(),
+        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+      ),
+      'false',
+    ),
+  }),
+  header: v.object({
+    'x-apideck-consumer-id': v.string(),
+    'x-apideck-app-id': v.string(),
+    'x-apideck-service-id': v.optional(v.string()),
+  }),
+  json: CustomerSupportCustomerSchema,
+  response: CreateCustomerSupportCustomerResponseSchema,
+})
+
+export const getCustomerSupportCustomersIdHandler = defineHandler({
+  param: v.object({ id: v.string() }),
+  query: v.object({
+    raw: v.optional(
+      v.pipe(
+        v.string(),
+        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+      ),
+      'false',
+    ),
+    fields: v.optional(v.nullable(v.string())),
+  }),
+  header: v.object({
+    'x-apideck-consumer-id': v.string(),
+    'x-apideck-app-id': v.string(),
+    'x-apideck-service-id': v.optional(v.string()),
+  }),
+  response: GetCustomerSupportCustomerResponseSchema,
+})
+
+export const deleteCustomerSupportCustomersIdHandler = defineHandler({
+  param: v.object({ id: v.string() }),
+  query: v.object({
+    raw: v.optional(
+      v.pipe(
+        v.string(),
+        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+      ),
+      'false',
+    ),
+  }),
+  header: v.object({
+    'x-apideck-consumer-id': v.string(),
+    'x-apideck-app-id': v.string(),
+    'x-apideck-service-id': v.optional(v.string()),
+  }),
+  response: DeleteCustomerSupportCustomerResponseSchema,
+})
+
+export const patchCustomerSupportCustomersIdHandler = defineHandler({
+  param: v.object({ id: v.string() }),
+  query: v.object({
+    raw: v.optional(
+      v.pipe(
+        v.string(),
+        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+      ),
+      'false',
+    ),
+  }),
+  header: v.object({
+    'x-apideck-consumer-id': v.string(),
+    'x-apideck-app-id': v.string(),
+    'x-apideck-service-id': v.optional(v.string()),
+  }),
+  json: CustomerSupportCustomerSchema,
+  response: UpdateCustomerSupportCustomerResponseSchema,
+})

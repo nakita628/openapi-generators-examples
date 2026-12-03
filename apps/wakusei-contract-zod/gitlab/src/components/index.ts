@@ -39145,7 +39145,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'Maximum number of payment form requests per hour per authenticated user, or per IP address during identity verification. Default: `20`. Set to `0` to disable the rate limit.',
+        'Maximum number of payment form requests per hour per authenticated user, or per IP address during identity verification. Default: `35`. Set to `0` to disable the rate limit.',
     })
     .exactOptional(),
   subscriptions_validate_payment_method_per_hour_limit: z
@@ -66664,7 +66664,7 @@ export type PutApiV4ApplicationPlanLimitsRequestSchema = z.infer<
 
 export const PostApiV4AdminMigrationsTimestampMarkRequestSchema = z.object({
   database: z
-    .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+    .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
     .nullable()
     .default('main')
     .meta({ description: 'Database name for which the migration is skipped.' })
@@ -67113,7 +67113,7 @@ export type PutApiV4BroadcastMessagesIdRequestSchema = z.infer<
 
 export const PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = z.object({
   database: z
-    .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+    .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
     .nullable()
     .default('main')
     .meta({ description: 'Name of the database.' })
@@ -67126,7 +67126,7 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = z.infe
 
 export const PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = z.object({
   database: z
-    .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+    .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
     .nullable()
     .default('main')
     .meta({ description: 'Name of the database.' })
@@ -67139,7 +67139,7 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = z.i
 
 export const PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = z.object({
   database: z
-    .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+    .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
     .nullable()
     .default('main')
     .meta({ description: 'Name of the database.' })
@@ -67152,7 +67152,7 @@ export type PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = z.in
 
 export const PutApiV4AdminBatchedBackgroundMigrationsIdPauseRequestSchema = z.object({
   database: z
-    .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+    .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
     .nullable()
     .default('main')
     .meta({ description: 'Name of the database.' })

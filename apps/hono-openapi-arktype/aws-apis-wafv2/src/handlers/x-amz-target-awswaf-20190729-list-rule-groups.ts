@@ -1,0 +1,52 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  WAFInternalErrorExceptionSchema,
+  WAFInvalidParameterExceptionSchema,
+  WAFInvalidOperationExceptionSchema,
+  ListRuleGroupsResponseSchema,
+  ListRuleGroupsRequestSchema,
+} from '../components'
+
+export const xAmzTargetAwswaf20190729ListRuleGroupsHandler = new Hono().post(
+  '/#X-Amz-Target=AWSWAF_20190729.ListRuleGroups',
+  describeRoute({
+    operationId: 'ListRuleGroups',
+    description:
+      'Retrieves an array of <a>RuleGroupSummary</a> objects for the rule groups that you manage. ',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(ListRuleGroupsResponseSchema) } },
+      },
+      '480': {
+        description: 'WAFInternalErrorException',
+        content: { 'application/json': { schema: resolver(WAFInternalErrorExceptionSchema) } },
+      },
+      '481': {
+        description: 'WAFInvalidParameterException',
+        content: { 'application/json': { schema: resolver(WAFInvalidParameterExceptionSchema) } },
+      },
+      '482': {
+        description: 'WAFInvalidOperationException',
+        content: { 'application/json': { schema: resolver(WAFInvalidOperationExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'AWSWAF_20190729.ListRuleGroups'",
+    }),
+  ),
+  validator('json', ListRuleGroupsRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

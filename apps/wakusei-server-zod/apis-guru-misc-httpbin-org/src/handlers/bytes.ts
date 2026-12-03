@@ -1,0 +1,20 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+
+export const getBytesN = os
+  .route({
+    method: 'GET',
+    path: '/bytes/{n}',
+    tags: ['Dynamic data'],
+    summary: 'Returns n random bytes generated with given seed',
+    successDescription: 'Bytes.',
+  })
+  .input(
+    z.object({
+      n: z.preprocess(
+        (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+        z.number().int(),
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -1,0 +1,124 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+
+export const comicCollectionHandler = new Hono()
+  .get(
+    '/comicCollection',
+    sValidator('query', type({ uid: 'string', 'apiKey?': 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/comicCollection/search',
+    sValidator(
+      'query',
+      type({
+        'pageNumber?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'pageSize?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'apiKey?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/comicCollection/search',
+    sValidator(
+      'query',
+      type({
+        'pageNumber?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'pageSize?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'sort?': 'string',
+        'apiKey?': 'string',
+      }),
+    ),
+    sValidator(
+      'form',
+      type({
+        'title?': type('string').describe('Comic collection title'),
+        'publishedYearFrom?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647')
+          .describe('Starting year the comic collection was published'),
+        'publishedYearTo?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647')
+          .describe('Ending year the comic collection was published'),
+        'numberOfPagesFrom?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647')
+          .describe('Minimal number of pages'),
+        'numberOfPagesTo?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647')
+          .describe('Maximal number of pages'),
+        'stardateFrom?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+              ? Number(data)
+              : Number.NaN
+            return Number.isFinite(value) ? value : ctx.error('a number')
+          })
+          .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38))
+          .describe('Starting stardate of comic collection stories'),
+        'stardateTo?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+              ? Number(data)
+              : Number.NaN
+            return Number.isFinite(value) ? value : ctx.error('a number')
+          })
+          .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38))
+          .describe('Ending stardate of comic collections stories'),
+        'yearFrom?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647')
+          .describe('Starting year of comic collection stories'),
+        'yearTo?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647')
+          .describe('Ending year of comic collections stories'),
+        'photonovel?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i)
+          .pipe((data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data))
+          .describe('Whether it should be an photonovel collection'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

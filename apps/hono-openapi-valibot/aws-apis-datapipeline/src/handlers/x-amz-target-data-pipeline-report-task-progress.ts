@@ -1,0 +1,62 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import {
+  PipelineNotFoundExceptionSchema,
+  PipelineDeletedExceptionSchema,
+  InternalServiceErrorSchema,
+  InvalidRequestExceptionSchema,
+  TaskNotFoundExceptionSchema,
+  ReportTaskProgressOutputSchema,
+  ReportTaskProgressInputSchema,
+} from '../components'
+
+export const xAmzTargetDataPipelineReportTaskProgressHandler = new Hono().post(
+  '/#X-Amz-Target=DataPipeline.ReportTaskProgress',
+  describeRoute({
+    operationId: 'ReportTaskProgress',
+    description:
+      '<p>Task runners call <code>ReportTaskProgress</code> when assigned a task to acknowledge that it has the task. If the web service does not receive this acknowledgement within 2 minutes, it assigns the task in a subsequent <a>PollForTask</a> call. After this initial acknowledgement, the task runner only needs to report progress every 15 minutes to maintain its ownership of the task. You can change this reporting time from 15 minutes by specifying a <code>reportProgressTimeout</code> field in your pipeline.</p> <p>If a task runner does not report its status after 5 minutes, AWS Data Pipeline assumes that the task runner is unable to process the task and reassigns the task in a subsequent response to <a>PollForTask</a>. Task runners should call <code>ReportTaskProgress</code> every 60 seconds.</p>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(ReportTaskProgressOutputSchema) } },
+      },
+      '480': {
+        description: 'InternalServiceError',
+        content: { 'application/json': { schema: resolver(InternalServiceErrorSchema) } },
+      },
+      '481': {
+        description: 'InvalidRequestException',
+        content: { 'application/json': { schema: resolver(InvalidRequestExceptionSchema) } },
+      },
+      '482': {
+        description: 'TaskNotFoundException',
+        content: { 'application/json': { schema: resolver(TaskNotFoundExceptionSchema) } },
+      },
+      '483': {
+        description: 'PipelineNotFoundException',
+        content: { 'application/json': { schema: resolver(PipelineNotFoundExceptionSchema) } },
+      },
+      '484': {
+        description: 'PipelineDeletedException',
+        content: { 'application/json': { schema: resolver(PipelineDeletedExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    v.object({
+      'x-amz-content-sha256': v.optional(v.string()),
+      'x-amz-date': v.optional(v.string()),
+      'x-amz-algorithm': v.optional(v.string()),
+      'x-amz-credential': v.optional(v.string()),
+      'x-amz-security-token': v.optional(v.string()),
+      'x-amz-signature': v.optional(v.string()),
+      'x-amz-signedheaders': v.optional(v.string()),
+      'x-amz-target': v.literal('DataPipeline.ReportTaskProgress'),
+    }),
+  ),
+  validator('json', ReportTaskProgressInputSchema),
+  (c) => { throw new Error('Not implemented') },
+)

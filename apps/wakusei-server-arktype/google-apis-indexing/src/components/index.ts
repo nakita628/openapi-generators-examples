@@ -1,0 +1,39 @@
+import { type } from 'arktype'
+
+export const UrlNotificationSchema = type({
+  'notifyTime?': type('string').describe(
+    'Creation timestamp for this notification. Users should _not_ specify it, the field is ignored at the request time.',
+  ),
+  'type?': type("'URL_NOTIFICATION_TYPE_UNSPECIFIED' | 'URL_UPDATED' | 'URL_DELETED'").describe(
+    'The URL life cycle event that Google is being notified about.',
+  ),
+  'url?': type('string').describe(
+    'The object of this notification. The URL must be owned by the publisher of this notification and, in case of `URL_UPDATED` notifications, it _must_ be crawlable by Google.',
+  ),
+}).describe(
+  '`UrlNotification` is the resource used in all Indexing API calls. It describes one event in the life cycle of a Web Document.',
+)
+
+export type UrlNotificationSchema = typeof UrlNotificationSchema.infer
+
+export const UrlNotificationMetadataSchema = type({
+  'latestRemove?': UrlNotificationSchema.describe(
+    'Latest notification received with type `URL_REMOVED`.',
+  ),
+  'latestUpdate?': UrlNotificationSchema.describe(
+    'Latest notification received with type `URL_UPDATED`.',
+  ),
+  'url?': type('string').describe('URL to which this metadata refers.'),
+}).describe(
+  'Summary of the most recent Indexing API notifications successfully received, for a given URL.',
+)
+
+export type UrlNotificationMetadataSchema = typeof UrlNotificationMetadataSchema.infer
+
+export const PublishUrlNotificationResponseSchema = type({
+  'urlNotificationMetadata?': UrlNotificationMetadataSchema.describe(
+    'Description of the notification events received for this URL.',
+  ),
+}).describe('Output for PublishUrlNotification')
+
+export type PublishUrlNotificationResponseSchema = typeof PublishUrlNotificationResponseSchema.infer

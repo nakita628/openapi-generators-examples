@@ -1,0 +1,1281 @@
+import { type } from 'arktype'
+
+export const PaginationSchema = type({
+  'page?': 'number.integer',
+  'pageSize?': 'number.integer',
+  'pageCount?': 'number.integer',
+  'itemCount?': 'number.integer',
+})
+
+export type PaginationSchema = typeof PaginationSchema.infer
+
+export const InvalidFieldSchema = type({
+  'name?': type('string').describe('The name of the field that caused the error'),
+  'reason?': type('string').describe('The reason the error occurred'),
+})
+
+export type InvalidFieldSchema = typeof InvalidFieldSchema.infer
+
+export const ProblemSchema = type({
+  'type?': type('string').describe('The type of error format'),
+  'title?': type('string').describe('The type of the error'),
+  'status?': type('string').describe('The error status code'),
+  'detail?': type('string').describe('A description of the error'),
+  'instance?': 'string',
+  'invalidFields?': type(InvalidFieldSchema).array(),
+}).describe('The object returned for a bad request')
+
+export type ProblemSchema = typeof ProblemSchema.infer
+
+export const AddressSchema = type({
+  addressLine1: type('string').describe('Address line 1 for employee home address'),
+  'addressLine2?': type('string').describe('Address line 2 for employee home address'),
+  city: type('string').describe('Suburb for employee home address'),
+  postCode: type('string').describe('PostCode for employee home address'),
+  'countryName?': type('string').describe('Country of HomeAddress'),
+})
+
+export type AddressSchema = typeof AddressSchema.infer
+
+export const NICategoryLetterSchema = type
+  .enumerated('A', 'B', 'C', 'F', 'H', 'I', 'J', 'L', 'M', 'S', 'V', 'X', 'Z', 'D', 'E', 'K', 'N')
+  .describe("The employee's NI Category letter.")
+
+export type NICategoryLetterSchema = typeof NICategoryLetterSchema.infer
+
+export const NICategorySchema = type(
+  type({
+    'niCategory?': "'F' | 'I' | 'L' | 'S' | 'N' | 'E' | 'D' | 'K'",
+    workplacePostcode: 'unknown',
+  }),
+).or(type({ 'niCategory?': "'V'", dateFirstEmployedAsCivilian: 'unknown' }))
+
+export type NICategorySchema = typeof NICategorySchema.infer
+
+export const EmploymentStatusSchema = type(
+  "'Employee' | 'Worker' | 'Unspecified' | 'OffPayrollWorker'",
+).describe('The employment status of the employee.')
+
+export type EmploymentStatusSchema = typeof EmploymentStatusSchema.infer
+
+export const ContractTypeSchema = type(
+  "'FullTime' | 'PartTime' | 'ZeroHour' | 'Unspecified'",
+).describe('The contract type of the employee.')
+
+export type ContractTypeSchema = typeof ContractTypeSchema.infer
+
+export const DevelopmentalRoleDetailsSchema = type({
+  startDate: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('The start date of the developmental role'),
+  endDate: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('The end date of the developmental role'),
+  developmentalRole: type('string').describe(
+    'The developmental role type - "Apprentice" is the only supported role currently',
+  ),
+  'publicKey?': type('string.uuid').describe(
+    'The public key of the developmental role. Public key is required if the intention is to edit an existing developmental role. If no key is supplied a new developmental role will be created',
+  ),
+})
+
+export type DevelopmentalRoleDetailsSchema = typeof DevelopmentalRoleDetailsSchema.infer
+
+export const ContractsSchema = type({
+  startDate: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe(
+    'The contract start date of the employee. This will be locked once an employee has been paid and cannot be changed (YYYY-MM-DD)',
+  ),
+  employmentStatus: EmploymentStatusSchema,
+  contractType: ContractTypeSchema,
+  'publicKey?': type('string.uuid').describe(
+    'The public key of the contract. Public key is required if the intention is to edit an existing contract. If no key is supplied a new contract will be created',
+  ),
+  'isFixedTerm?': type('boolean').describe(
+    'describes whether the contract is fixed term (required if trying to create Fixed term contract)',
+  ),
+  'fixedTermEndDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe(
+    'The fixed term end date of the employee. Not required if isFixedTerm is false or not provided (required if trying to create Fixed term contract)',
+  ),
+  'developmentalRoleDetails?': DevelopmentalRoleDetailsSchema,
+})
+
+export type ContractsSchema = typeof ContractsSchema.infer
+
+export const EmployeeSchema = type({
+  'employeeID?': type('string.uuid').describe('Xero unique identifier for the employee'),
+  title: type('string').describe('Title of the employee'),
+  firstName: type('string').describe('First name of employee'),
+  lastName: type('string').describe('Last name of employee'),
+  dateOfBirth: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Date of birth of the employee (YYYY-MM-DD)'),
+  address: AddressSchema,
+  'email?': type('string').describe('The email address for the employee'),
+  gender: type("'M' | 'F'").describe('The employee’s gender'),
+  'phoneNumber?': type('string').describe('Employee phone number'),
+  'startDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Employment start date of the employee at the time it was requested'),
+  'endDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Employment end date of the employee at the time it was requested'),
+  'payrollCalendarID?': type('string.uuid').describe(
+    'Xero unique identifier for the payroll calendar of the employee',
+  ),
+  'updatedDateUTC?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('UTC timestamp of last update to the employee'),
+  'createdDateUTC?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('UTC timestamp when the employee was created in Xero'),
+  'niCategory?': NICategoryLetterSchema,
+  'niCategories?': type(NICategorySchema).array().describe("The employee's NI categories"),
+  'nationalInsuranceNumber?': type('string').describe('National insurance number of the employee'),
+  'isOffPayrollWorker?': type('boolean').describe('Whether the employee is an off payroll worker'),
+  'contracts?': type(ContractsSchema).array().describe("The employee's contracts"),
+})
+
+export type EmployeeSchema = typeof EmployeeSchema.infer
+
+export const EmployeesSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'employees?': type(EmployeeSchema).array(),
+})
+
+export type EmployeesSchema = typeof EmployeesSchema.infer
+
+export const EmployeeObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'employee?': EmployeeSchema,
+  'problem?': ProblemSchema,
+})
+
+export type EmployeeObjectSchema = typeof EmployeeObjectSchema.infer
+
+export const EmploymentSchema = type({
+  payrollCalendarID: type('string.uuid').describe(
+    'Xero unique identifier for the payroll calendar of the employee',
+  ),
+  startDate: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Start date of the employment (YYYY-MM-DD)'),
+  employeeNumber: type('string').describe('The employment number of the employee'),
+  'niCategory?': NICategoryLetterSchema,
+  niCategories: type(NICategorySchema).array().describe("The employee's NI categories"),
+  'contracts?': type(ContractsSchema).array().describe("The employee's contracts"),
+})
+
+export type EmploymentSchema = typeof EmploymentSchema.infer
+
+export const EmploymentObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'employment?': EmploymentSchema,
+})
+
+export type EmploymentObjectSchema = typeof EmploymentObjectSchema.infer
+
+export const EmployeeTaxSchema = type({
+  'starterType?': type('string').describe('The Starter type.'),
+  'starterDeclaration?': type('string').describe('Starter declaration.'),
+  'taxCode?': type('string').describe('The Tax code.'),
+  'w1M1?': type('boolean').describe('Describes whether the tax settings is W1M1'),
+  'previousTaxablePay?': type('number').describe('The previous taxable pay'),
+  'previousTaxPaid?': type('number').describe('The tax amount previously paid'),
+  'studentLoanDeduction?': type('string').describe("The employee's student loan deduction type"),
+  'hasPostGraduateLoans?': type('boolean').describe(
+    'Describes whether the employee has post graduate loans',
+  ),
+  'isDirector?': type('boolean').describe('Describes whether the employee is director'),
+  'directorshipStartDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('The directorship start date'),
+  'nicCalculationMethod?': type('string').describe('NICs calculation method'),
+})
+
+export type EmployeeTaxSchema = typeof EmployeeTaxSchema.infer
+
+export const EmployeeTaxObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'employeeTax?': EmployeeTaxSchema,
+})
+
+export type EmployeeTaxObjectSchema = typeof EmployeeTaxObjectSchema.infer
+
+export const EmployeeOpeningBalancesSchema = type({
+  'statutoryAdoptionPay?': type('number').describe(
+    'The total accumulated statutory adoption pay amount received by the employee for current fiscal year to date',
+  ),
+  'statutoryMaternityPay?': type('number').describe(
+    'The total accumulated statutory maternity pay amount received by the employee for current fiscal year to date',
+  ),
+  'statutoryPaternityPay?': type('number').describe(
+    'The total accumulated statutory paternity pay amount received by the employee for current fiscal year to date',
+  ),
+  'statutorySharedParentalPay?': type('number').describe(
+    'The total accumulated statutory shared parental pay amount received by the employee for current fiscal year to date',
+  ),
+  'statutorySickPay?': type('number').describe(
+    'The total accumulated statutory sick pay amount received by the employee for current fiscal year to date',
+  ),
+  'priorEmployeeNumber?': type('number').describe(
+    "The unique employee number issued by the employee's former employer",
+  ),
+})
+
+export type EmployeeOpeningBalancesSchema = typeof EmployeeOpeningBalancesSchema.infer
+
+export const EmployeeOpeningBalancesObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'openingBalances?': EmployeeOpeningBalancesSchema,
+})
+
+export type EmployeeOpeningBalancesObjectSchema = typeof EmployeeOpeningBalancesObjectSchema.infer
+
+export const LeavePeriodSchema = type({
+  'periodStartDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('The Pay Period Start Date (YYYY-MM-DD)'),
+  'periodEndDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('The Pay Period End Date (YYYY-MM-DD)'),
+  'numberOfUnits?': type('number').describe('The Number of Units for the leave'),
+  'periodStatus?': type("'Approved' | 'Completed'").describe('Period Status'),
+})
+
+export type LeavePeriodSchema = typeof LeavePeriodSchema.infer
+
+export const EmployeeLeaveSchema = type({
+  'leaveID?': type('string.uuid').describe('The Xero identifier for LeaveType'),
+  leaveTypeID: type('string.uuid').describe('The Xero identifier for LeaveType'),
+  description: type('string').describe('The description of the leave  (max length = 50)'),
+  startDate: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Start date of the leave (YYYY-MM-DD)'),
+  endDate: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('End date of the leave (YYYY-MM-DD)'),
+  'periods?': type(LeavePeriodSchema)
+    .array()
+    .describe(
+      'The leave period information. The StartDate, EndDate and NumberOfUnits needs to be specified when you do not want to calculate NumberOfUnits automatically. Using incorrect period StartDate and EndDate will result in automatic computation of the NumberOfUnits.',
+    ),
+  'updatedDateUTC?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('UTC timestamp of last update to the leave type note'),
+})
+
+export type EmployeeLeaveSchema = typeof EmployeeLeaveSchema.infer
+
+export const EmployeeLeavesSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'leave?': type(EmployeeLeaveSchema).array(),
+})
+
+export type EmployeeLeavesSchema = typeof EmployeeLeavesSchema.infer
+
+export const EmployeeLeaveObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'leave?': EmployeeLeaveSchema,
+})
+
+export type EmployeeLeaveObjectSchema = typeof EmployeeLeaveObjectSchema.infer
+
+export const LeavePeriodsSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'periods?': type(LeavePeriodSchema).array(),
+})
+
+export type LeavePeriodsSchema = typeof LeavePeriodsSchema.infer
+
+export const EmployeeLeaveBalanceSchema = type({
+  'name?': type('string').describe('Name of the leave type.'),
+  'leaveTypeID?': type('string.uuid').describe('The Xero identifier for leave type'),
+  'balance?': type('number').describe(
+    'The employees current balance for the corresponding leave type.',
+  ),
+  'typeOfUnits?': type('string').describe('The type of the units of the leave.'),
+})
+
+export type EmployeeLeaveBalanceSchema = typeof EmployeeLeaveBalanceSchema.infer
+
+export const EmployeeLeaveBalancesSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'leaveBalances?': type(EmployeeLeaveBalanceSchema).array(),
+})
+
+export type EmployeeLeaveBalancesSchema = typeof EmployeeLeaveBalancesSchema.infer
+
+export const EmployeeStatutoryLeaveBalanceSchema = type({
+  'leaveType?': type(
+    "'Sick' | 'Adoption' | 'Maternity' | 'Paternity' | 'Sharedparental' | 'Bereavement' | 'NeonatalCare'",
+  ).describe('The type of statutory leave'),
+  'balanceRemaining?': type('number').describe(
+    'The balance remaining for the corresponding leave type as of specified date.',
+  ),
+  'units?': type("'Hours'").describe('The units will be "Hours"'),
+})
+
+export type EmployeeStatutoryLeaveBalanceSchema = typeof EmployeeStatutoryLeaveBalanceSchema.infer
+
+export const EmployeeStatutoryLeaveBalanceObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'leaveBalance?': EmployeeStatutoryLeaveBalanceSchema,
+})
+
+export type EmployeeStatutoryLeaveBalanceObjectSchema =
+  typeof EmployeeStatutoryLeaveBalanceObjectSchema.infer
+
+export const EmployeeStatutoryLeaveSummarySchema = type({
+  'statutoryLeaveID?': type('string.uuid').describe(
+    'The unique identifier (guid) of a statutory leave.',
+  ),
+  'employeeID?': type('string.uuid').describe('The unique identifier (guid) of the employee'),
+  'type?': type(
+    "'Sick' | 'Adoption' | 'Maternity' | 'Paternity' | 'Sharedparental' | 'Bereavement' | 'NeonatalCare' | 'BereavementNire'",
+  ).describe('The category of statutory leave'),
+  'startDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('The date when the leave starts'),
+  'endDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('The date when the leave ends'),
+  'isEntitled?': type('boolean').describe('Whether the leave was entitled to receive payment'),
+  'status?': type("'Pending' | 'In-Progress' | 'Completed'").describe('The status of the leave'),
+})
+
+export type EmployeeStatutoryLeaveSummarySchema = typeof EmployeeStatutoryLeaveSummarySchema.infer
+
+export const EmployeeStatutoryLeavesSummariesSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'statutoryLeaves?': type(EmployeeStatutoryLeaveSummarySchema).array(),
+})
+
+export type EmployeeStatutoryLeavesSummariesSchema =
+  typeof EmployeeStatutoryLeavesSummariesSchema.infer
+
+export const EmployeeStatutorySickLeaveSchema = type({
+  'statutoryLeaveID?': type('string.uuid').describe(
+    'The unique identifier (guid) of a statutory leave',
+  ),
+  employeeID: type('string.uuid').describe('The unique identifier (guid) of the employee'),
+  leaveTypeID: type('string.uuid').describe(
+    'The unique identifier (guid) of the "Statutory Sick Leave (non-pensionable)" pay item',
+  ),
+  startDate: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('The date when the leave starts'),
+  endDate: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('The date when the leave ends'),
+  'type?': type('string').describe('the type of statutory leave'),
+  'status?': type('string').describe('the type of statutory leave'),
+  workPattern: type('string[]').describe(
+    'The days of the work week the employee is scheduled to work at the time the leave is taken',
+  ),
+  isPregnancyRelated: type('boolean').describe('Whether the sick leave was pregnancy related'),
+  sufficientNotice: type('boolean').describe(
+    'Whether the employee provided sufficient notice and documentation as required by the employer supporting the sick leave request',
+  ),
+  'isEntitled?': type('boolean').describe('Whether the leave was entitled to receive payment'),
+  'entitlementWeeksRequested?': type('number').describe('The amount of requested time (in weeks)'),
+  'entitlementWeeksQualified?': type('number').describe(
+    'The amount of statutory sick leave time off (in weeks) that is available to take at the time the leave was requested',
+  ),
+  'entitlementWeeksRemaining?': type('number').describe(
+    'A calculated amount of time (in weeks) that remains for the statutory sick leave period',
+  ),
+  'overlapsWithOtherLeave?': type('boolean').describe(
+    "Whether another leave (Paternity, Shared Parental specifically) occurs during the requested leave's period. While this is allowed it could affect payment amounts",
+  ),
+  'entitlementFailureReasons?': type(
+    "'UnableToCalculateAwe' | 'AweLowerThanLel' | 'NotQualifiedInPreviousPiw' | 'ExceededMaximumEntitlementWeeksOfSsp' | 'ExceededMaximumDurationOfPiw' | 'SufficientNoticeNotGiven'",
+  )
+    .array()
+    .describe(
+      'If the leave requested was considered "not entitled", the reasons why are listed here.',
+    ),
+})
+
+export type EmployeeStatutorySickLeaveSchema = typeof EmployeeStatutorySickLeaveSchema.infer
+
+export const EmployeeStatutorySickLeavesSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'statutorySickLeave?': type(EmployeeStatutorySickLeaveSchema).array(),
+})
+
+export type EmployeeStatutorySickLeavesSchema = typeof EmployeeStatutorySickLeavesSchema.infer
+
+export const EmployeeStatutorySickLeaveObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'statutorySickLeave?': EmployeeStatutorySickLeaveSchema,
+})
+
+export type EmployeeStatutorySickLeaveObjectSchema =
+  typeof EmployeeStatutorySickLeaveObjectSchema.infer
+
+export const EmployeeLeaveTypeSchema = type({
+  leaveTypeID: type('string.uuid').describe('The Xero identifier for leave type'),
+  scheduleOfAccrual: type(
+    "'BeginningOfCalendarYear' | 'OnAnniversaryDate' | 'EachPayPeriod' | 'OnHourWorked'",
+  ).describe('The schedule of accrual'),
+  'hoursAccruedAnnually?': type('number').describe(
+    'The number of hours accrued for the leave annually. This is 0 when the scheduleOfAccrual chosen is "OnHourWorked"',
+  ),
+  'maximumToAccrue?': type('number').describe(
+    'The maximum number of hours that can be accrued for the leave',
+  ),
+  'openingBalance?': type('number').describe(
+    'The initial number of hours assigned when the leave was added to the employee',
+  ),
+  'rateAccruedHourly?': type('number').describe(
+    'The number of hours added to the leave balance for every hour worked by the employee. This is normally 0, unless the scheduleOfAccrual chosen is "OnHourWorked"',
+  ),
+  'scheduleOfAccrualDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe(
+    'The date when an employee becomes entitled to their accrual. Only applicable when scheduleOfAccrual is "OnAnniversaryDate"',
+  ),
+})
+
+export type EmployeeLeaveTypeSchema = typeof EmployeeLeaveTypeSchema.infer
+
+export const EmployeeLeaveTypesSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'leaveTypes?': type(EmployeeLeaveTypeSchema).array(),
+})
+
+export type EmployeeLeaveTypesSchema = typeof EmployeeLeaveTypesSchema.infer
+
+export const EmployeeLeaveTypeObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'leaveType?': EmployeeLeaveTypeSchema,
+})
+
+export type EmployeeLeaveTypeObjectSchema = typeof EmployeeLeaveTypeObjectSchema.infer
+
+export const EarningsTemplateSchema = type({
+  'payTemplateEarningID?': type('string.uuid').describe(
+    'The Xero identifier for the earnings template',
+  ),
+  'ratePerUnit?': type('number').describe('The rate per unit'),
+  'numberOfUnits?': type('number').describe('The rate per unit'),
+  'fixedAmount?': type('number').describe('The fixed amount per period'),
+  'earningsRateID?': type('string.uuid').describe('The corresponding earnings rate identifier'),
+  'name?': type('string').describe('The read-only name of the Earning Template.'),
+})
+
+export type EarningsTemplateSchema = typeof EarningsTemplateSchema.infer
+
+export const EarningsTemplatesSchema = type(EarningsTemplateSchema).array()
+
+export type EarningsTemplatesSchema = typeof EarningsTemplatesSchema.infer
+
+export const EmployeePayTemplateSchema = type({
+  'employeeID?': type('string.uuid').describe('Unique identifier for the employee'),
+  earningTemplates: EarningsTemplatesSchema,
+})
+
+export type EmployeePayTemplateSchema = typeof EmployeePayTemplateSchema.infer
+
+export const EmployeePayTemplateObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'payTemplate?': EmployeePayTemplateSchema,
+})
+
+export type EmployeePayTemplateObjectSchema = typeof EmployeePayTemplateObjectSchema.infer
+
+export const EmployeePayTemplatesSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'earningTemplates?': EarningsTemplatesSchema,
+})
+
+export type EmployeePayTemplatesSchema = typeof EmployeePayTemplatesSchema.infer
+
+export const EarningsTemplateObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'earningTemplate?': EarningsTemplateSchema,
+})
+
+export type EarningsTemplateObjectSchema = typeof EarningsTemplateObjectSchema.infer
+
+export const BenefitSchema = type({
+  'id?': type('string.uuid').describe('unique identifier in Xero'),
+  name: type('string').describe('Name of the employer pension'),
+  category: type("'StakeholderPension' | 'Other'").describe(
+    'Category type of the employer pension',
+  ),
+  liabilityAccountId: type('string.uuid').describe('Xero identifier for Liability Account'),
+  expenseAccountId: type('string.uuid').describe('Xero identifier for Expense Account'),
+  'standardAmount?': type('number').describe('Standard amount of the employer pension'),
+  percentage: type('number').describe('Percentage of gross of the employer pension'),
+  calculationType: type("'FixedAmount' | 'PercentageOfGross'").describe(
+    'Calculation Type of the employer pension (FixedAmount or PercentageOfGross).',
+  ),
+  'currentRecord?': type('boolean').describe('Identifier of a record is active or not.'),
+  'subjectToNIC?': type('boolean').describe('Identifier of subject To NIC'),
+  'subjectToPension?': type('boolean').describe('Identifier of subject To pension'),
+  'subjectToTax?': type('boolean').describe('Identifier of subject To Tax'),
+  'isCalculatingOnQualifyingEarnings?': type('boolean').describe(
+    'Identifier of calculating on qualifying earnings',
+  ),
+  'showBalanceToEmployee?': type('boolean').describe('display the balance to employee'),
+})
+
+export type BenefitSchema = typeof BenefitSchema.infer
+
+export const BenefitsSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'benefits?': type(BenefitSchema).array(),
+})
+
+export type BenefitsSchema = typeof BenefitsSchema.infer
+
+export const BenefitObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'benefit?': BenefitSchema,
+})
+
+export type BenefitObjectSchema = typeof BenefitObjectSchema.infer
+
+export const DeductionSchema = type({
+  'deductionId?': type('string.uuid').describe('The Xero identifier for Deduction'),
+  deductionName: type('string').describe('Name of the deduction'),
+  'deductionCategory?': type(
+    "'CapitalContributions' | 'ChildCareVoucher' | 'MakingGood' | 'PostgraduateLoanDeductions' | 'PrivateUsePayments' | 'SalarySacrifice' | 'StakeholderPension' | 'StakeholderPensionPostTax' | 'StudentLoanDeductions' | 'UkOther'",
+  ).describe('Deduction Category type'),
+  liabilityAccountId: type('string.uuid').describe('Xero identifier for Liability Account'),
+  'currentRecord?': type('boolean').describe('Identifier of a record is active or not.'),
+  'standardAmount?': type('number').describe('Standard amount of the deduction'),
+  'reducesSuperLiability?': type('boolean').describe('Identifier of reduces super liability'),
+  'reducesTaxLiability?': type('boolean').describe('Identifier of reduces tax liability'),
+  'calculationType?': type("'FixedAmount' | 'PercentageOfGross'").describe(
+    'determine the calculation type whether fixed amount or percentage of gross',
+  ),
+  'percentage?': type('number').describe('Percentage of gross'),
+  'subjectToNIC?': type('boolean').describe('Identifier of subject To NIC'),
+  'subjectToTax?': type('boolean').describe('Identifier of subject To Tax'),
+  'isReducedByBasicRate?': type('boolean').describe(
+    'Identifier of reduced by basic rate applicable or not',
+  ),
+  'applyToPensionCalculations?': type('boolean').describe(
+    'Identifier for apply to pension calculations',
+  ),
+  'isCalculatingOnQualifyingEarnings?': type('boolean').describe(
+    'Identifier of calculating on qualifying earnings',
+  ),
+  'isPension?': type('boolean').describe('Identifier of applicable for pension or not'),
+})
+
+export type DeductionSchema = typeof DeductionSchema.infer
+
+export const DeductionsSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'deductions?': type(DeductionSchema).array(),
+})
+
+export type DeductionsSchema = typeof DeductionsSchema.infer
+
+export const DeductionObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'deduction?': DeductionSchema,
+})
+
+export type DeductionObjectSchema = typeof DeductionObjectSchema.infer
+
+export const StatutoryDeductionCategorySchema = type(
+  "'AdditionalStudentLoan' | 'ChildSupport' | 'CourtFines' | 'Creditor' | 'FederalLevy' | 'InlandRevenueArrears' | 'KiwiSaver' | 'MsdRepayments' | 'NonPriorityOrder' | 'PriorityOrder' | 'TableBased' | 'StudentLoan' | 'VoluntaryStudentLoan' | 'USChildSupport'",
+).describe('Statutory Deduction Category')
+
+export type StatutoryDeductionCategorySchema = typeof StatutoryDeductionCategorySchema.infer
+
+export const StatutoryDeductionSchema = type({
+  'id?': type('string.uuid').describe('The Xero identifier for earnings order'),
+  'name?': type('string').describe('Name of the earnings order'),
+  'statutoryDeductionCategory?': StatutoryDeductionCategorySchema,
+  'liabilityAccountId?': type('string.uuid').describe('Xero identifier for Liability Account'),
+  'currentRecord?': type('boolean').describe('Identifier of a record is active or not.'),
+})
+
+export type StatutoryDeductionSchema = typeof StatutoryDeductionSchema.infer
+
+export const StatutoryDeductionsSchema = type(StatutoryDeductionSchema).array()
+
+export type StatutoryDeductionsSchema = typeof StatutoryDeductionsSchema.infer
+
+export const EarningsOrderSchema = type({
+  'id?': type('string.uuid').describe('Xero unique identifier for an earning rate'),
+  name: type('string').describe('Name of the earning order'),
+  'statutoryDeductionCategory?': StatutoryDeductionCategorySchema,
+  'liabilityAccountId?': type('string.uuid').describe('Xero identifier for Liability Account'),
+  'currentRecord?': type('boolean').describe('Identifier of a record is active or not.'),
+})
+
+export type EarningsOrderSchema = typeof EarningsOrderSchema.infer
+
+export const EarningsOrdersSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'statutoryDeductions?': type(EarningsOrderSchema).array(),
+})
+
+export type EarningsOrdersSchema = typeof EarningsOrdersSchema.infer
+
+export const EarningsOrderObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'statutoryDeduction?': EarningsOrderSchema,
+})
+
+export type EarningsOrderObjectSchema = typeof EarningsOrderObjectSchema.infer
+
+export const EarningsRateSchema = type({
+  'earningsRateID?': type('string.uuid').describe('Xero unique identifier for an earning rate'),
+  name: type('string').describe('Name of the earning rate'),
+  earningsType: type
+    .enumerated(
+      'Allowance',
+      'BackPay',
+      'Bonus',
+      'Commission',
+      'LumpSum',
+      'OtherEarnings',
+      'OvertimeEarnings',
+      'RegularEarnings',
+      'StatutoryAdoptionPay',
+      'StatutoryAdoptionPayNonPensionable',
+      'StatutoryBereavementPay',
+      'StatutoryMaternityPay',
+      'StatutoryMaternityPayNonPensionable',
+      'StatutoryPaternityPay',
+      'StatutoryPaternityPayNonPensionable',
+      'StatutoryParentalBereavementPayNonPensionable',
+      'StatutorySharedParentalPay',
+      'StatutorySharedParentalPayNonPensionable',
+      'StatutorySickPay',
+      'StatutorySickPayNonPensionable',
+      'TipsNonDirect',
+      'TipsDirect',
+      'TerminationPay',
+      'StatutoryNeonatalCarePay',
+      'StatutoryNeonatalCarePayNonPensionable',
+      'StatutoryBereavementPayNorthernIreland',
+    )
+    .describe('Indicates how an employee will be paid when taking this type of earning'),
+  rateType: type("'RatePerUnit' | 'MultipleOfOrdinaryEarningsRate' | 'FixedAmount'").describe(
+    'Indicates the type of the earning rate',
+  ),
+  typeOfUnits: type('string').describe('The type of units used to record earnings'),
+  'currentRecord?': type('boolean').describe('Indicates whether an earning type is active'),
+  expenseAccountID: type('string.uuid').describe(
+    'The account that will be used for the earnings rate',
+  ),
+  'ratePerUnit?': type('number').describe(
+    'Default rate per unit (optional). Only applicable if RateType is RatePerUnit',
+  ),
+  'multipleOfOrdinaryEarningsRate?': type('number').describe(
+    'This is the multiplier used to calculate the rate per unit, based on the employee’s ordinary earnings rate. For example, for time and a half enter 1.5. Only applicable if RateType is MultipleOfOrdinaryEarningsRate',
+  ),
+  'fixedAmount?': type('number').describe(
+    'Optional Fixed Rate Amount. Applicable for FixedAmount Rate',
+  ),
+})
+
+export type EarningsRateSchema = typeof EarningsRateSchema.infer
+
+export const EarningsRatesSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'earningsRates?': type(EarningsRateSchema).array(),
+})
+
+export type EarningsRatesSchema = typeof EarningsRatesSchema.infer
+
+export const EarningsRateObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'earningsRate?': EarningsRateSchema,
+})
+
+export type EarningsRateObjectSchema = typeof EarningsRateObjectSchema.infer
+
+export const LeaveTypeSchema = type({
+  'leaveID?': type('string.uuid').describe('Xero unique identifier for the leave'),
+  'leaveTypeID?': type('string.uuid').describe('Xero unique identifier for the leave type'),
+  name: type('string').describe('Name of the leave type'),
+  isPaidLeave: type('boolean').describe(
+    'Indicate that an employee will be paid when taking this type of leave',
+  ),
+  showOnPayslip: type('boolean').describe(
+    'Indicate that a balance for this leave type to be shown on the employee’s payslips',
+  ),
+  'updatedDateUTC?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('UTC timestamp of last update to the leave type note'),
+  'isActive?': type('boolean').describe('Shows whether the leave type is active or not'),
+  'isStatutoryLeave?': type('boolean').describe(
+    'Shows whether the leave type is a statutory leave type or not',
+  ),
+})
+
+export type LeaveTypeSchema = typeof LeaveTypeSchema.infer
+
+export const LeaveTypesSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'leaveTypes?': type(LeaveTypeSchema).array(),
+})
+
+export type LeaveTypesSchema = typeof LeaveTypesSchema.infer
+
+export const LeaveTypeObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'leaveType?': LeaveTypeSchema,
+})
+
+export type LeaveTypeObjectSchema = typeof LeaveTypeObjectSchema.infer
+
+export const ReimbursementSchema = type({
+  'reimbursementID?': type('string.uuid').describe('Xero unique identifier for a reimbursement'),
+  name: type('string').describe('Name of the reimbursement'),
+  accountID: type('string.uuid').describe(
+    'Xero unique identifier for the account used for the reimbursement',
+  ),
+  'currentRecord?': type('boolean').describe('Indicates that whether the reimbursement is active'),
+})
+
+export type ReimbursementSchema = typeof ReimbursementSchema.infer
+
+export const ReimbursementsSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'reimbursements?': type(ReimbursementSchema).array(),
+})
+
+export type ReimbursementsSchema = typeof ReimbursementsSchema.infer
+
+export const ReimbursementObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'reimbursement?': ReimbursementSchema,
+})
+
+export type ReimbursementObjectSchema = typeof ReimbursementObjectSchema.infer
+
+export const TimesheetLineSchema = type({
+  'timesheetLineID?': type('string.uuid').describe('The Xero identifier for a Timesheet Line'),
+  date: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('The Date that this Timesheet Line is for (YYYY-MM-DD)'),
+  earningsRateID: type('string.uuid').describe(
+    'The Xero identifier for the Earnings Rate that the Timesheet is for',
+  ),
+  'trackingItemID?': type('string.uuid').describe(
+    'The Xero identifier for the Tracking Item that the Timesheet is for',
+  ),
+  numberOfUnits: type('number').describe('The Number of Units of the Timesheet Line'),
+})
+
+export type TimesheetLineSchema = typeof TimesheetLineSchema.infer
+
+export const TimesheetLinesSchema = type(TimesheetLineSchema).array()
+
+export type TimesheetLinesSchema = typeof TimesheetLinesSchema.infer
+
+export const TimesheetSchema = type({
+  'timesheetID?': type('string.uuid').describe('The Xero identifier for a Timesheet'),
+  payrollCalendarID: type('string.uuid').describe(
+    'The Xero identifier for the Payroll Calendar that the Timesheet applies to',
+  ),
+  employeeID: type('string.uuid').describe(
+    'The Xero identifier for the Employee that the Timesheet is for',
+  ),
+  startDate: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('The Start Date of the Timesheet period (YYYY-MM-DD)'),
+  endDate: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('The End Date of the Timesheet period (YYYY-MM-DD)'),
+  'status?': type("'Draft' | 'Approved' | 'Completed'").describe('Status of the timesheet'),
+  'totalHours?': type('number').describe('The Total Hours of the Timesheet'),
+  'updatedDateUTC?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('The UTC date time that the Timesheet was last updated'),
+  'timesheetLines?': TimesheetLinesSchema,
+})
+
+export type TimesheetSchema = typeof TimesheetSchema.infer
+
+export const TimesheetsSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'timesheets?': type(TimesheetSchema).array(),
+})
+
+export type TimesheetsSchema = typeof TimesheetsSchema.infer
+
+export const TimesheetObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'timesheet?': TimesheetSchema,
+})
+
+export type TimesheetObjectSchema = typeof TimesheetObjectSchema.infer
+
+export const TimesheetLineObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'timesheetLine?': TimesheetLineSchema,
+})
+
+export type TimesheetLineObjectSchema = typeof TimesheetLineObjectSchema.infer
+
+export const PayRunCalendarSchema = type({
+  'payrollCalendarID?': type('string.uuid').describe(
+    'Xero unique identifier for the payroll calendar',
+  ),
+  name: type('string').describe('Name of the calendar'),
+  calendarType: type(
+    "'Weekly' | 'Fortnightly' | 'FourWeekly' | 'Monthly' | 'Annual' | 'Quarterly'",
+  ).describe('Type of the calendar'),
+  periodStartDate: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Period start date of the calendar'),
+  'periodEndDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Period end date of the calendar'),
+  paymentDate: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Payment date of the calendar'),
+  'updatedDateUTC?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('UTC timestamp of the last update to the pay run calendar'),
+})
+
+export type PayRunCalendarSchema = typeof PayRunCalendarSchema.infer
+
+export const PayRunCalendarsSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'payRunCalendars?': type(PayRunCalendarSchema).array(),
+})
+
+export type PayRunCalendarsSchema = typeof PayRunCalendarsSchema.infer
+
+export const PayRunCalendarObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'payRunCalendar?': PayRunCalendarSchema,
+})
+
+export type PayRunCalendarObjectSchema = typeof PayRunCalendarObjectSchema.infer
+
+export const BankAccountSchema = type({
+  accountName: type('string').describe('Bank account name (max length = 32)'),
+  accountNumber: type('string').describe('Bank account number (digits only; max length = 8)'),
+  sortCode: type('string').describe('Bank account sort code (6 digits)'),
+})
+
+export type BankAccountSchema = typeof BankAccountSchema.infer
+
+export const PaymentMethodSchema = type({
+  paymentMethod: type("'Cheque' | 'Electronically' | 'Manual'").describe('The payment method code'),
+  'bankAccounts?': type(BankAccountSchema).array(),
+})
+
+export type PaymentMethodSchema = typeof PaymentMethodSchema.infer
+
+export const PaymentMethodObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'paymentMethod?': PaymentMethodSchema,
+})
+
+export type PaymentMethodObjectSchema = typeof PaymentMethodObjectSchema.infer
+
+export const SalaryAndWageSchema = type({
+  'salaryAndWagesID?': type('string.uuid').describe(
+    'Xero unique identifier for a salary and wages record',
+  ),
+  earningsRateID: type('string.uuid').describe('Xero unique identifier for an earnings rate'),
+  numberOfUnitsPerWeek: type('number').describe(
+    'The Number of Units per week for the corresponding salary and wages',
+  ),
+  'ratePerUnit?': type('number').describe(
+    'The rate of each unit for the corresponding salary and wages',
+  ),
+  'numberOfUnitsPerDay?': type('number').describe(
+    'The Number of Units per day for the corresponding salary and wages',
+  ),
+  effectiveFrom: type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('The effective date of the corresponding salary and wages'),
+  annualSalary: type('number').describe('The annual salary'),
+  status: type("'Active' | 'Pending' | 'History'").describe(
+    'The current status of the corresponding salary and wages',
+  ),
+  paymentType: type("'Salary' | 'Hourly'").describe(
+    'The type of the payment of the corresponding salary and wages',
+  ),
+})
+
+export type SalaryAndWageSchema = typeof SalaryAndWageSchema.infer
+
+export const SalaryAndWagesSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'salaryAndWages?': type(SalaryAndWageSchema).array(),
+})
+
+export type SalaryAndWagesSchema = typeof SalaryAndWagesSchema.infer
+
+export const SalaryAndWageObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'salaryAndWages?': SalaryAndWageSchema,
+})
+
+export type SalaryAndWageObjectSchema = typeof SalaryAndWageObjectSchema.infer
+
+export const EarningsLineSchema = type({
+  'earningsLineID?': type('string.uuid').describe('Xero identifier for payroll earnings line'),
+  'earningsRateID?': type('string.uuid').describe('Xero identifier for payroll earnings rate'),
+  'displayName?': type('string').describe('name of earnings rate for display in UI'),
+  'ratePerUnit?': type('number').describe('Rate per unit for earnings line'),
+  'numberOfUnits?': type('number').describe('Earnings number of units'),
+  'fixedAmount?': type('number').describe(
+    'Earnings fixed amount. Only applicable if the EarningsRate RateType is Fixed',
+  ),
+  'amount?': type('number').describe('The amount of the earnings line.'),
+  'isLinkedToTimesheet?': type('boolean').describe(
+    'Identifies if the earnings is taken from the timesheet. False for earnings line',
+  ),
+  'isAverageDailyPayRate?': type('boolean').describe(
+    'Identifies if the earnings is using an average daily pay rate',
+  ),
+})
+
+export type EarningsLineSchema = typeof EarningsLineSchema.infer
+
+export const EarningsLinesSchema = type(EarningsLineSchema).array()
+
+export type EarningsLinesSchema = typeof EarningsLinesSchema.infer
+
+export const LeaveEarningsLineSchema = type({
+  'earningsRateID?': type('string.uuid').describe(
+    'Xero identifier for payroll leave earnings rate',
+  ),
+  'ratePerUnit?': type('number').describe('Rate per unit for leave earnings line'),
+  'numberOfUnits?': type('number').describe('Leave earnings number of units'),
+  'fixedAmount?': type('number').describe(
+    'Leave earnings fixed amount. Only applicable if the EarningsRate RateType is Fixed',
+  ),
+  'amount?': type('number').describe('The amount of the earnings line.'),
+  'isLinkedToTimesheet?': type('boolean').describe(
+    'Identifies if the leave earnings is taken from the timesheet. False for leave earnings line',
+  ),
+})
+
+export type LeaveEarningsLineSchema = typeof LeaveEarningsLineSchema.infer
+
+export const LeaveEarningsLinesSchema = type(LeaveEarningsLineSchema).array()
+
+export type LeaveEarningsLinesSchema = typeof LeaveEarningsLinesSchema.infer
+
+export const TimesheetEarningsLineSchema = type({
+  'earningsRateID?': type('string.uuid').describe(
+    'Xero identifier for payroll timesheet earnings rate',
+  ),
+  'ratePerUnit?': type('number').describe('Rate per unit for timesheet earnings line'),
+  'numberOfUnits?': type('number').describe('Timesheet earnings number of units'),
+  'fixedAmount?': type('number').describe(
+    'Timesheet earnings fixed amount. Only applicable if the EarningsRate RateType is Fixed',
+  ),
+  'amount?': type('number').describe('The amount of the timesheet earnings line.'),
+  'isLinkedToTimesheet?': type('boolean').describe(
+    'Identifies if the timesheet earnings is taken from the timesheet. False for leave earnings line',
+  ),
+})
+
+export type TimesheetEarningsLineSchema = typeof TimesheetEarningsLineSchema.infer
+
+export const TimesheetEarningsLinesSchema = type(TimesheetEarningsLineSchema).array()
+
+export type TimesheetEarningsLinesSchema = typeof TimesheetEarningsLinesSchema.infer
+
+export const DeductionLineSchema = type({
+  'deductionTypeID?': type('string.uuid').describe('Xero identifier for payroll deduction'),
+  'amount?': type('number').describe('The amount of the deduction line'),
+  'subjectToTax?': type('boolean').describe('Identifies if the deduction is subject to tax'),
+  'percentage?': type('number').describe('Deduction rate percentage'),
+})
+
+export type DeductionLineSchema = typeof DeductionLineSchema.infer
+
+export const DeductionLinesSchema = type(DeductionLineSchema).array()
+
+export type DeductionLinesSchema = typeof DeductionLinesSchema.infer
+
+export const ReimbursementLineSchema = type({
+  'reimbursementTypeID?': type('string.uuid').describe('Xero identifier for payroll reimbursement'),
+  'description?': type('string').describe('Reimbursement line description'),
+  'amount?': type('number').describe('Reimbursement amount'),
+})
+
+export type ReimbursementLineSchema = typeof ReimbursementLineSchema.infer
+
+export const ReimbursementLinesSchema = type(ReimbursementLineSchema).array()
+
+export type ReimbursementLinesSchema = typeof ReimbursementLinesSchema.infer
+
+export const LeaveAccrualLineSchema = type({
+  'leaveTypeID?': type('string.uuid').describe('Xero identifier for the Leave type'),
+  'numberOfUnits?': type('number').describe('Leave accrual number of units'),
+})
+
+export type LeaveAccrualLineSchema = typeof LeaveAccrualLineSchema.infer
+
+export const LeaveAccrualLinesSchema = type(LeaveAccrualLineSchema).array()
+
+export type LeaveAccrualLinesSchema = typeof LeaveAccrualLinesSchema.infer
+
+export const BenefitLineSchema = type({
+  'benefitTypeID?': type('string.uuid').describe('Xero identifier for payroll benefit type'),
+  'displayName?': type('string').describe('Benefit display name'),
+  'amount?': type('number').describe('The amount of the benefit line.'),
+  'fixedAmount?': type('number').describe('Benefit fixed amount'),
+  'percentage?': type('number').describe('Benefit rate percentage'),
+})
+
+export type BenefitLineSchema = typeof BenefitLineSchema.infer
+
+export const BenefitLinesSchema = type(BenefitLineSchema).array()
+
+export type BenefitLinesSchema = typeof BenefitLinesSchema.infer
+
+export const PaymentLineSchema = type({
+  'paymentLineID?': type('string.uuid').describe('Xero identifier for payroll payment line'),
+  'amount?': type('number').describe('The amount of the payment line'),
+  'accountNumber?': type('string').describe('The account number'),
+  'sortCode?': type('string').describe('The account sort code'),
+  'accountName?': type('string').describe('The account name'),
+})
+
+export type PaymentLineSchema = typeof PaymentLineSchema.infer
+
+export const PaymentLinesSchema = type(PaymentLineSchema).array()
+
+export type PaymentLinesSchema = typeof PaymentLinesSchema.infer
+
+export const TaxLineSchema = type({
+  'taxLineID?': type('string.uuid').describe('Xero identifier for payroll tax line'),
+  'description?': type('string').describe('Tax line description'),
+  'isEmployerTax?': type('boolean').describe(
+    'Identifies if the amount is paid for by the employee or employer. True if employer pays the tax',
+  ),
+  'amount?': type('number').describe('The amount of the tax line'),
+  'globalTaxTypeID?': type('string').describe('Tax type ID'),
+  'manualAdjustment?': type('boolean').describe(
+    'Identifies if the tax line is a manual adjustment',
+  ),
+})
+
+export type TaxLineSchema = typeof TaxLineSchema.infer
+
+export const TaxLinesSchema = type(TaxLineSchema).array()
+
+export type TaxLinesSchema = typeof TaxLinesSchema.infer
+
+export const CourtOrderLineSchema = type({
+  'courtOrderTypeID?': type('string.uuid').describe('Xero identifier for payroll court order type'),
+  'amount?': type('number').describe('Amount'),
+})
+
+export type CourtOrderLineSchema = typeof CourtOrderLineSchema.infer
+
+export const CourtOrderLinesSchema = type(CourtOrderLineSchema).array()
+
+export type CourtOrderLinesSchema = typeof CourtOrderLinesSchema.infer
+
+export const PayslipSchema = type({
+  'paySlipID?': type('string.uuid').describe('The Xero identifier for a Payslip'),
+  'employeeID?': type('string.uuid').describe('The Xero identifier for payroll employee'),
+  'payRunID?': type('string.uuid').describe('The Xero identifier for the associated payrun'),
+  'lastEdited?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('The date payslip was last updated'),
+  'firstName?': type('string').describe('Employee first name'),
+  'lastName?': type('string').describe('Employee last name'),
+  'totalEarnings?': type('number').describe(
+    'Total earnings before any deductions. Same as gross earnings for UK.',
+  ),
+  'grossEarnings?': type('number').describe(
+    'Total earnings before any deductions. Same as total earnings for UK.',
+  ),
+  'totalPay?': type('number').describe('The employee net pay'),
+  'totalEmployerTaxes?': type('number').describe("The employer's tax obligation"),
+  'totalEmployeeTaxes?': type('number').describe(
+    "The part of an employee's earnings that is deducted for tax purposes",
+  ),
+  'totalDeductions?': type('number').describe(
+    "Total amount subtracted from an employee's earnings to reach total pay",
+  ),
+  'totalReimbursements?': type('number').describe(
+    'Total reimbursements are nontaxable payments to an employee used to repay out-of-pocket expenses when the person incurs those expenses through employment',
+  ),
+  'totalCourtOrders?': type('number').describe(
+    "Total amounts required by law to subtract from the employee's earnings",
+  ),
+  'totalBenefits?': type('number').describe(
+    'Benefits (also called fringe benefits, perquisites or perks) are various non-earnings compensations provided to employees in addition to their normal earnings or salaries',
+  ),
+  'bacsHash?': type('string').describe('BACS Service User Number'),
+  'paymentMethod?': type("'Cheque' | 'Electronically' | 'Manual'").describe(
+    'The payment method code',
+  ),
+  'earningsLines?': EarningsLinesSchema,
+  'leaveEarningsLines?': LeaveEarningsLinesSchema,
+  'timesheetEarningsLines?': TimesheetEarningsLinesSchema,
+  'deductionLines?': DeductionLinesSchema,
+  'reimbursementLines?': ReimbursementLinesSchema,
+  'leaveAccrualLines?': LeaveAccrualLinesSchema,
+  'benefitLines?': BenefitLinesSchema,
+  'paymentLines?': PaymentLinesSchema,
+  'employeeTaxLines?': TaxLinesSchema,
+  'employerTaxLines?': TaxLinesSchema,
+  'courtOrderLines?': CourtOrderLinesSchema,
+})
+
+export type PayslipSchema = typeof PayslipSchema.infer
+
+export const PayRunSchema = type({
+  'payRunID?': type('string.uuid').describe('Xero unique identifier for the pay run'),
+  'payrollCalendarID?': type('string.uuid').describe(
+    'Xero unique identifier for the payroll calendar',
+  ),
+  'periodStartDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Period start date of the payroll calendar'),
+  'periodEndDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Period end date of the payroll calendar'),
+  'paymentDate?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Payment date of the pay run'),
+  'totalCost?': type('number').describe('Total cost of the pay run'),
+  'totalPay?': type('number').describe('Total pay of the pay run'),
+  'payRunStatus?': type("'Draft' | 'Posted'").describe('Pay run status'),
+  'payRunType?': type("'Scheduled' | 'Unscheduled' | 'EarlierYearUpdate'").describe('Pay run type'),
+  'calendarType?': type(
+    "'Weekly' | 'Fortnightly' | 'FourWeekly' | 'Monthly' | 'Annual' | 'Quarterly'",
+  ).describe('Calendar type of the pay run'),
+  'postedDateTime?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Posted date time of the pay run'),
+  'paySlips?': type(PayslipSchema).array(),
+})
+
+export type PayRunSchema = typeof PayRunSchema.infer
+
+export const PayRunsSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'payRuns?': type(PayRunSchema).array(),
+})
+
+export type PayRunsSchema = typeof PayRunsSchema.infer
+
+export const PayRunObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'payRun?': PayRunSchema,
+})
+
+export type PayRunObjectSchema = typeof PayRunObjectSchema.infer
+
+export const PayslipObjectSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'paySlip?': PayslipSchema,
+})
+
+export type PayslipObjectSchema = typeof PayslipObjectSchema.infer
+
+export const PayslipsSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'paySlips?': type(PayslipSchema).array(),
+})
+
+export type PayslipsSchema = typeof PayslipsSchema.infer
+
+export const AccountSchema = type({
+  'accountID?': type('string.uuid').describe('The Xero identifier for Settings.'),
+  'type?': type(
+    "'BANK' | 'EMPLOYERSNIC' | 'NICLIABILITY' | 'PAYEECONTRIBUTION' | 'PAYELIABILITY' | 'WAGESPAYABLE' | 'WAGESEXPENSE'",
+  ).describe('The assigned AccountType'),
+  'code?': type('string').describe('A unique 3 digit number for each Account'),
+  'name?': type('string').describe('Name of the Account.'),
+})
+
+export type AccountSchema = typeof AccountSchema.infer
+
+export const AccountsSchema = type({ 'accounts?': type(AccountSchema).array() })
+
+export type AccountsSchema = typeof AccountsSchema.infer
+
+export const SettingsSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'settings?': AccountsSchema,
+})
+
+export type SettingsSchema = typeof SettingsSchema.infer
+
+export const BankAccountsSchema = type(BankAccountSchema).array()
+
+export type BankAccountsSchema = typeof BankAccountsSchema.infer
+
+export const TrackingCategorySchema = type({
+  'employeeGroupsTrackingCategoryID?': type('string.uuid').describe(
+    'The Xero identifier for Employee groups tracking category.',
+  ),
+  'timesheetTrackingCategoryID?': type('string.uuid').describe(
+    'The Xero identifier for Timesheet tracking category.',
+  ),
+})
+
+export type TrackingCategorySchema = typeof TrackingCategorySchema.infer
+
+export const TrackingCategoriesSchema = type({
+  'pagination?': PaginationSchema,
+  'problem?': ProblemSchema,
+  'trackingCategories?': TrackingCategorySchema,
+})
+
+export type TrackingCategoriesSchema = typeof TrackingCategoriesSchema.infer

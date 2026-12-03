@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Service Networking API v1beta, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/googleapis.com/servicenetworking/v1beta/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/servicenetworking/v1beta/openapi.yaml', schema: 'arktype', openapi: true })

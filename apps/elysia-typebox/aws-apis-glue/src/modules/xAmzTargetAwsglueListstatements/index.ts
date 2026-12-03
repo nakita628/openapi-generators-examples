@@ -1,0 +1,68 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  DoubleValueSchema,
+  EntityNotFoundExceptionSchema,
+  GenericStringSchema,
+  IllegalSessionStateExceptionSchema,
+  IntegerValueSchema,
+  InternalServiceExceptionSchema,
+  InvalidInputExceptionSchema,
+  ListStatementsRequestSchema,
+  ListStatementsResponseSchema,
+  LongValueSchema,
+  NameStringSchema,
+  OperationTimeoutExceptionSchema,
+  OrchestrationNameStringSchema,
+  OrchestrationStringListSchema,
+  OrchestrationTokenSchema,
+  StatementSchema,
+  StatementListSchema,
+  StatementOutputSchema,
+  StatementOutputDataSchema,
+  StatementStateSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsglueListstatementsModel } from './model'
+
+export const xAmzTargetAwsglueListstatements = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    DoubleValue: DoubleValueSchema,
+    EntityNotFoundException: EntityNotFoundExceptionSchema,
+    GenericString: GenericStringSchema,
+    IllegalSessionStateException: IllegalSessionStateExceptionSchema,
+    IntegerValue: IntegerValueSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    ListStatementsRequest: ListStatementsRequestSchema,
+    ListStatementsResponse: ListStatementsResponseSchema,
+    LongValue: LongValueSchema,
+    NameString: NameStringSchema,
+    OperationTimeoutException: OperationTimeoutExceptionSchema,
+    OrchestrationNameString: OrchestrationNameStringSchema,
+    OrchestrationStringList: OrchestrationStringListSchema,
+    OrchestrationToken: OrchestrationTokenSchema,
+    Statement: StatementSchema,
+    StatementList: StatementListSchema,
+    StatementOutput: StatementOutputSchema,
+    StatementOutputData: StatementOutputDataSchema,
+    StatementState: StatementStateSchema,
+  })
+  .post('/#X-Amz-Target=AWSGlue.ListStatements', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsglueListstatementsModel.ListStatementsHeaders,
+    body: 'ListStatementsRequest',
+    response: {
+      200: 'ListStatementsResponse',
+      480: 'AccessDeniedException',
+      481: 'EntityNotFoundException',
+      482: 'InternalServiceException',
+      483: 'OperationTimeoutException',
+      484: 'InvalidInputException',
+      485: 'IllegalSessionStateException',
+    },
+    detail: {
+      tags: [],
+      description: 'Lists statements for the session.',
+      operationId: 'ListStatements',
+    },
+  })

@@ -1,0 +1,1 @@
+export abstract class XAmzTargetKinesisanalytics20180523Deleteapplication {}

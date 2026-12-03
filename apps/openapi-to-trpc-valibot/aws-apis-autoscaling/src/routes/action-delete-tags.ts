@@ -1,0 +1,24 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as v from 'valibot'
+import { TagSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const ActionDeleteTagsRouter = t.router({
+  getActionDeleteTags: t.procedure
+    .input(
+      v.object({
+        Tags: v.array(TagSchema),
+        Action: v.literal('DeleteTags'),
+        Version: v.literal('2011-01-01'),
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postActionDeleteTags: t.procedure
+    .input(v.object({ Action: v.literal('DeleteTags'), Version: v.literal('2011-01-01') }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

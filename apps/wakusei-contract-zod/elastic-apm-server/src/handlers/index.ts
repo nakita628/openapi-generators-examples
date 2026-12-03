@@ -1,0 +1,7 @@
+export * from './config'
+export * from './intake'
+export * from './opentelemetry-proto-collector-logs-v1-logs-service'
+export * from './opentelemetry-proto-collector-metrics-v1-metrics-service'
+export * from './opentelemetry-proto-collector-trace-v1-trace-service'
+export * from './root'
+export * from './v1'

@@ -1,0 +1,52 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+
+export const getTemplatesEmailInfo = os
+  .route({
+    method: 'GET',
+    path: '/templates/email/info',
+    tags: ['Templates', 'Email Templates'],
+    summary: 'See Email Template Information',
+    description:
+      'Use to get information on your email templates.\n\nUse the Template REST APIs to programmatically manage the email templates that you have stored on the Braze dashboard, on the Templates & Media page. Braze provides two endpoints for creating and updating your email templates.\n\n### Request Components\n- [Template Identifier](https://www.braze.com/docs/api/identifier_types/)',
+  })
+  .input(
+    z.object({
+      email_template_id: z
+        .string()
+        .meta({ examples: ['{{email_template_id}}'] })
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getTemplatesEmailList = os
+  .route({
+    method: 'GET',
+    path: '/templates/email/list',
+    tags: ['Templates', 'Email Templates'],
+    summary: 'List Available Email Templates',
+    description:
+      'Use this endpoint to get a list of available templates in your Braze account.\n\nUse the Template REST APIs to programmatically manage the email templates that you have stored on the Braze dashboard, on the Templates & Media page. Braze provides two endpoints for creating and updating your email templates.\n\n### Successful Response Properties\n```json\n{\n  "count": number of templates returned\n  "templates": [template with the following properties]:\n    "email_template_id": (string) your email template\'s API Identifier,\n    "template_name": (string) the name of your email template,\n    "created_at": (string, in ISO 8601),\n    "updated_at": (string, in ISO 8601),\n    "tags": (array of strings) tags appended to the template\n}\n  ```',
+  })
+  .input(
+    z.object({
+      modified_after: z
+        .string()
+        .meta({ examples: ['2020-01-01T01:01:01.000000'] })
+        .exactOptional(),
+      modified_before: z
+        .string()
+        .meta({ examples: ['2020-02-01T01:01:01.000000'] })
+        .exactOptional(),
+      limit: z
+        .string()
+        .meta({ examples: ['1'] })
+        .exactOptional(),
+      offset: z
+        .string()
+        .meta({ examples: ['0'] })
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

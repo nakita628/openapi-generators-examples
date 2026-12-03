@@ -1,0 +1,67 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccountSetupInProgressExceptionSchema,
+  GetStaticIpsRequestSchema,
+  GetStaticIpsResultSchema,
+  InvalidInputExceptionSchema,
+  IpAddressSchema,
+  IsoDateSchema,
+  NonEmptyStringSchema,
+  NotFoundExceptionSchema,
+  OperationFailureExceptionSchema,
+  RegionNameSchema,
+  ResourceLocationSchema,
+  ResourceNameSchema,
+  ResourceTypeSchema,
+  ServiceExceptionSchema,
+  StaticIpSchema,
+  StaticIpListSchema,
+  UnauthenticatedExceptionSchema,
+  BooleanSchema,
+  StringSchema,
+} from '../../components/schemas'
+import { XAmzTargetLightsail20161128GetstaticipsModel } from './model'
+
+export const xAmzTargetLightsail20161128Getstaticips = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccountSetupInProgressException: AccountSetupInProgressExceptionSchema,
+    GetStaticIpsRequest: GetStaticIpsRequestSchema,
+    GetStaticIpsResult: GetStaticIpsResultSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    IpAddress: IpAddressSchema,
+    IsoDate: IsoDateSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    OperationFailureException: OperationFailureExceptionSchema,
+    RegionName: RegionNameSchema,
+    ResourceLocation: ResourceLocationSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceType: ResourceTypeSchema,
+    ServiceException: ServiceExceptionSchema,
+    StaticIp: StaticIpSchema,
+    StaticIpList: StaticIpListSchema,
+    UnauthenticatedException: UnauthenticatedExceptionSchema,
+    Boolean: BooleanSchema,
+    String: StringSchema,
+  })
+  .post('/#X-Amz-Target=Lightsail_20161128.GetStaticIps', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetLightsail20161128GetstaticipsModel.GetStaticIpsHeaders,
+    body: 'GetStaticIpsRequest',
+    response: {
+      200: 'GetStaticIpsResult',
+      480: 'ServiceException',
+      481: 'InvalidInputException',
+      482: 'NotFoundException',
+      483: 'OperationFailureException',
+      484: 'AccessDeniedException',
+      485: 'AccountSetupInProgressException',
+      486: 'UnauthenticatedException',
+    },
+    detail: {
+      tags: [],
+      description: "Returns information about all static IPs in the user's account.",
+      operationId: 'GetStaticIps',
+    },
+  })

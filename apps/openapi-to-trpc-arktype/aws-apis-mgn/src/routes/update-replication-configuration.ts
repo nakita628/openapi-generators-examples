@@ -1,0 +1,75 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import {
+  ReplicationConfigurationReplicatedDiskSchema,
+  ReplicationConfigurationSchema,
+  SecurityGroupIDSchema,
+  TagValueSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const UpdateReplicationConfigurationRouter = t.router({
+  postUpdateReplicationConfiguration: t.procedure
+    .input(
+      type({
+        'associateDefaultSecurityGroup?': type('boolean').describe(
+          'Update replication configuration associate default Application Migration Service Security group request.',
+        ),
+        'bandwidthThrottling?': type('number.integer >= 0').describe(
+          'Update replication configuration bandwidth throttling request.',
+        ),
+        'createPublicIP?': type('boolean').describe(
+          'Update replication configuration create Public IP request.',
+        ),
+        'dataPlaneRouting?': type("'PRIVATE_IP' | 'PUBLIC_IP'").describe(
+          'Update replication configuration data plane routing request.',
+        ),
+        'defaultLargeStagingDiskType?': type("'GP2' | 'ST1' | 'GP3'").describe(
+          'Update replication configuration use default large Staging Disk type request.',
+        ),
+        'ebsEncryption?': type("'DEFAULT' | 'CUSTOM'").describe(
+          'Update replication configuration EBS encryption request.',
+        ),
+        'ebsEncryptionKeyArn?': type('string')
+          .narrow((data, ctx) => [...data].length >= 20 || ctx.mustBe('at least 20 characters'))
+          .narrow((data, ctx) => [...data].length <= 2048 || ctx.mustBe('at most 2048 characters'))
+          .describe('Update replication configuration EBS encryption key ARN request.'),
+        'name?': type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters'))
+          .describe('Update replication configuration name request.'),
+        'replicatedDisks?': type(type(ReplicationConfigurationReplicatedDiskSchema).array())
+          .and(type('0 <= unknown[] <= 60'))
+          .describe('Update replication configuration replicated disks request.'),
+        'replicationServerInstanceType?': type('string')
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .narrow((data, ctx) => [...data].length <= 255 || ctx.mustBe('at most 255 characters'))
+          .describe('Update replication configuration Replication Server instance type request.'),
+        'replicationServersSecurityGroupsIDs?': type(type(SecurityGroupIDSchema).array())
+          .and(type('0 <= unknown[] <= 32'))
+          .describe(
+            'Update replication configuration Replication Server Security Groups IDs request.',
+          ),
+        sourceServerID: type('string')
+          .and(/^s-[0-9a-zA-Z]{17}$/)
+          .narrow((data, ctx) => [...data].length === 19 || ctx.mustBe('exactly 19 characters'))
+          .describe('Update replication configuration Source Server ID request.'),
+        'stagingAreaSubnetId?': type('string')
+          .and(/^subnet-[0-9a-fA-F]{8,}$/)
+          .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+          .narrow((data, ctx) => [...data].length <= 255 || ctx.mustBe('at most 255 characters'))
+          .describe('Update replication configuration Staging Area subnet request.'),
+        'stagingAreaTags?': type({ '[string]': TagValueSchema }).describe(
+          'Update replication configuration Staging Area Tags request.',
+        ),
+        'useDedicatedReplicationServer?': type('boolean').describe(
+          'Update replication configuration use dedicated Replication Server request.',
+        ),
+      }),
+    )
+    .output(ReplicationConfigurationSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

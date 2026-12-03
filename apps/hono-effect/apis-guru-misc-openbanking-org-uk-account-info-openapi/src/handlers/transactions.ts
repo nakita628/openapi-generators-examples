@@ -1,0 +1,47 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Schema } from 'effect'
+
+export const transactionsHandler = new Hono().get(
+  '/transactions',
+  sValidator(
+    'query',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        fromBookingDateTime: Schema.optionalKey(
+          Schema.String.check(
+            Schema.isPattern(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+            ),
+          ),
+        ),
+        toBookingDateTime: Schema.optionalKey(
+          Schema.String.check(
+            Schema.isPattern(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+            ),
+          ),
+        ),
+      }),
+    ),
+  ),
+  sValidator(
+    'header',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        'x-fapi-auth-date': Schema.optionalKey(
+          Schema.String.check(
+            Schema.isPattern(
+              /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}:\d{2} (GMT|UTC)$/,
+            ),
+          ),
+        ),
+        'x-fapi-customer-ip-address': Schema.optionalKey(Schema.String),
+        'x-fapi-interaction-id': Schema.optionalKey(Schema.String),
+        authorization: Schema.String,
+        'x-customer-user-agent': Schema.optionalKey(Schema.String),
+      }),
+    ),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

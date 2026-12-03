@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// Resend 1.5.1, official OpenAPI spec:
+// https://github.com/resend/resend-openapi/blob/5ac8a5faa228424374675a9444054cd12aef1c0e/resend.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/resend/resend-openapi/main/resend.yaml', output: '.', mode: 'server', schema: 'valibot' })

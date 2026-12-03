@@ -1,0 +1,24 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as z from 'zod'
+import { LoginRequestSchema, OAuth2TokenExchangeSchema } from '../components'
+
+export const authHandler = new Hono()
+  .post('/auth/sessions', sValidator('json', LoginRequestSchema), (c) => { throw new Error('Not implemented') })
+  .delete(
+    '/auth/sessions/:sessionId',
+    sValidator('param', z.object({ sessionId: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/auth/providers', (c) => { throw new Error('Not implemented') })
+  .get(
+    '/auth/oauth2/:provider/redirect',
+    sValidator('param', z.object({ provider: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/auth/oauth2/:provider/callback',
+    sValidator('param', z.object({ provider: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post('/auth/oauth2/token', sValidator('json', OAuth2TokenExchangeSchema), (c) => { throw new Error('Not implemented') })

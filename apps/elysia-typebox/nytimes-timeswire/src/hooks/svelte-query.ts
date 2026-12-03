@@ -1,0 +1,69 @@
+import { createQuery, queryOptions } from '@tanstack/svelte-query'
+import type { CreateQueryOptions, QueryClient } from '@tanstack/svelte-query'
+import { client } from '../lib'
+
+export function getContentJsonKey() {
+  return ['content.json'] as const
+}
+
+export function getContentJsonQueryKey(
+  options: Parameters<(typeof client)['content.json']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['content.json', '/content.json', keyArgs] as const
+}
+
+export function getContentJsonQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['content.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client)['content.json']['get']>>['error'], null>,
+>(options: Parameters<(typeof client)['content.json']['get']>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<(typeof client)['content.json']['get']>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getContentJsonQueryKey>
+  >({
+    queryKey: getContentJsonQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client['content.json'].get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createContentJson<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['content.json']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client)['content.json']['get']>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client)['content.json']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getContentJsonQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<(typeof client)['content.json']['get']>[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getContentJsonQueryOptions<TData, TError>(clientOptions), ...query }
+  }, queryClient)
+}

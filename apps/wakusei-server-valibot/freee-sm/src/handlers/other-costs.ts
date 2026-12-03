@@ -1,0 +1,354 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import {
+  OtherCostDetailSchema,
+  OtherCostMinimalResponseSchema,
+  PaginationMetaSchema,
+  WithCompanyIdSchema,
+} from '../components'
+
+export const getOtherCosts = os
+  .route({
+    method: 'GET',
+    path: '/other_costs',
+    tags: ['other_costs'],
+    summary: 'その他原価一覧',
+    description:
+      '<h2 id="">概要</h2>\n<p>その他原価の一覧を取得します。\n登録されているその他原価情報を一覧形式で取得できます。\n各種フィルタ条件を指定することで、特定の条件に合致するその他原価のみを取得することが可能です。\n</p>\n<h2 id="_2">定義</h2>\n<ul>\n<li>\n<p>start_amount_excluding_tax : 金額(税抜)の絞り込み下限</p>\n</li>\n<li>\n<p>end_amount_excluding_tax : 金額(税抜)の絞り込み上限</p>\n</li>\n<li>\n<p>business_ids : 案件ID(複数指定可)</p>\n</li>\n<li>\n<p>other_cost_no : その他原価No.</p>\n</li>\n<li>\n<p>start_last_updated_date : 更新日(絞り込み開始)</p>\n</li>\n<li>\n<p>end_last_updated_date : 更新日(絞り込み終了)</p>\n</li>\n<li>\n<p>start_incurred_date : 発生日の絞り込み開始日</p>\n</li>\n<li>\n<p>end_incurred_date : 発生日の絞り込み終了日</p>\n</li>\n<li>\n<p>canceled : 取消状態(デフォルト:false)</p>\n</li>\n</ul>\n<p>\n`limit`と`offset`パラメータを使用してページネーションが可能です。\nデフォルトでは20件ずつ取得され、最大100件まで一度に取得できます。\n</p>',
+    successDescription: 'その他原価一覧のレスポンス',
+  })
+  .input(
+    v.object({
+      company_id: v.pipe(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
+        v.metadata({ examples: [1] }),
+      ),
+      start_amount_excluding_tax: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(-999999999999n),
+          v.maxValue(999999999999n),
+        ),
+      ),
+      end_amount_excluding_tax: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(-999999999999n),
+          v.maxValue(999999999999n),
+        ),
+      ),
+      'business_ids[]': v.optional(
+        v.pipe(
+          v.unknown(),
+          v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+          v.array(
+            v.pipe(
+              v.pipe(v.string(), v.codePoints(26)),
+              v.metadata({ examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'] }),
+            ),
+          ),
+        ),
+      ),
+      other_cost_no: v.optional(v.pipe(v.string(), v.metadata({ examples: ['OC-2024-0001'] }))),
+      canceled: v.optional(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          'false',
+        ),
+      ),
+      start_last_updated_date: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          ),
+          v.metadata({ examples: ['2025-01-01'] }),
+        ),
+      ),
+      end_last_updated_date: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          ),
+          v.metadata({ examples: ['2025-05-01'] }),
+        ),
+      ),
+      start_incurred_date: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          ),
+          v.metadata({ examples: ['2025-01-01'] }),
+        ),
+      ),
+      end_incurred_date: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          ),
+          v.metadata({ examples: ['2025-12-31'] }),
+        ),
+      ),
+      limit: v.optional(
+        v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+              v.minValue(1),
+              v.maxValue(100),
+            ),
+            '20',
+          ),
+          v.metadata({ default: 20 }),
+        ),
+      ),
+      offset: v.optional(
+        v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+              v.minValue(0),
+              v.maxValue(2147483647),
+            ),
+            '0',
+          ),
+          v.metadata({ default: 0 }),
+        ),
+      ),
+    }),
+  )
+  .output(
+    v.strictObject({ other_costs: v.array(OtherCostDetailSchema), meta: PaginationMetaSchema }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postOtherCosts = os
+  .route({
+    method: 'POST',
+    path: '/other_costs',
+    tags: ['other_costs'],
+    summary: 'その他原価登録',
+    description:
+      '<h2 id="">概要</h2>\n<p>新しいその他原価を登録します。\n案件に紐づくその他原価、または案件に紐づかないその他原価を登録できます。\n</p>\n<h2 id="_2">定義</h2>\n<h3>必須項目</h3>\n<ul>\n<li>\n<p>company_id : 事業所ID</p>\n</li>\n<li>\n<p>amount_excluding_tax : 金額(税抜)</p>\n</li>\n<li>\n<p>incurred_date : 発生日</p>\n</li>\n</ul>\n<h3>任意項目</h3>\n<ul>\n<li>\n<p>business_id : 案件ID</p>\n</li>\n<li>\n<p>memo : メモ</p>\n</li>\n</ul>',
+    successStatus: 201,
+    successDescription: 'その他原価登録のレスポンス',
+  })
+  .input(
+    v.intersect([
+      WithCompanyIdSchema,
+      v.strictObject({
+        business_id: v.optional(
+          v.pipe(
+            v.nullable(v.pipe(v.string(), v.codePoints(26))),
+            v.description('案件ID'),
+            v.metadata({ examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'] }),
+          ),
+        ),
+        amount_excluding_tax: v.pipe(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(-999999999999n),
+            v.maxValue(999999999999n),
+          ),
+          v.description('税抜金額'),
+          v.metadata({ examples: [10000] }),
+        ),
+        incurred_date: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          ),
+          v.description('発生日'),
+          v.metadata({ examples: ['2025-04-01'] }),
+        ),
+        memo: v.optional(
+          v.pipe(
+            v.nullable(v.string()),
+            v.description('メモ'),
+            v.metadata({ examples: ['その他原価メモ'] }),
+          ),
+        ),
+      }),
+    ]),
+  )
+  .output(OtherCostMinimalResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getOtherCostsId = os
+  .route({
+    method: 'GET',
+    path: '/other_costs/{id}',
+    tags: ['other_costs'],
+    summary: 'その他原価詳細取得',
+    description: '<h2 id="">概要</h2>\n<p>指定されたIDのその他原価の詳細情報を取得します。\n</p>',
+    successDescription: 'その他原価詳細取得のレスポンス',
+  })
+  .input(
+    v.object({
+      id: v.pipe(
+        v.pipe(v.string(), v.codePoints(26)),
+        v.metadata({ examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'] }),
+      ),
+      company_id: v.pipe(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
+        v.metadata({ examples: [1] }),
+      ),
+    }),
+  )
+  .output(OtherCostDetailSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchOtherCostsId = os
+  .route({
+    method: 'PATCH',
+    path: '/other_costs/{id}',
+    tags: ['other_costs'],
+    summary: 'その他原価更新',
+    description:
+      '<h2 id="">概要</h2>\n<p>指定されたIDのその他原価を更新します。\n送信したフィールドのみが更新され、送信しなかったフィールドは変更されません。\n</p>\n<h2 id="_2">定義</h2>\n<h3>更新可能項目</h3>\n<ul>\n<li>\n<p>business_id : 案件ID</p>\n</li>\n<li>\n<p>amount_excluding_tax : 金額(税抜)</p>\n</li>\n<li>\n<p>incurred_date : 発生日</p>\n</li>\n<li>\n<p>memo : メモ</p>\n</li>\n</ul>\n<p>※全ての項目は任意です。更新したい項目のみを送信してください。</p>\n<h2 id="_3">注意点</h2>\n<p>freee会計の取引明細インポートから登録されたその他原価は本APIでは更新できません。該当データを更新しようとした場合はエラーになります。</p>',
+    successDescription: 'その他原価更新のレスポンス',
+  })
+  .input(
+    v.object({
+      id: v.pipe(
+        v.pipe(v.string(), v.codePoints(26)),
+        v.metadata({ examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'] }),
+      ),
+    }),
+  )
+  .output(OtherCostMinimalResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postOtherCostsIdRestoration = os
+  .route({
+    method: 'POST',
+    path: '/other_costs/{id}/restoration',
+    tags: ['other_costs'],
+    summary: 'その他原価復元',
+    description: '<h2 id="">概要</h2>\n<p>指定されたIDの取消済みその他原価を復元します。\n</p>',
+    successDescription: 'その他原価復元のレスポンス',
+  })
+  .input(
+    v.object({
+      id: v.pipe(
+        v.pipe(v.string(), v.codePoints(26)),
+        v.metadata({ examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'] }),
+      ),
+      company_id: v.pipe(
+        v.pipe(
+          v.union([
+            v.bigint(),
+            v.pipe(v.number(), v.integer()),
+            v.pipe(v.string(), v.regex(/^-?\d+$/)),
+          ]),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
+        v.description('事業所ID'),
+        v.metadata({ examples: [1] }),
+      ),
+    }),
+  )
+  .output(OtherCostMinimalResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postOtherCostsIdCancellation = os
+  .route({
+    method: 'POST',
+    path: '/other_costs/{id}/cancellation',
+    tags: ['other_costs'],
+    summary: 'その他原価取消',
+    description: '<h2 id="">概要</h2>\n<p>指定されたIDのその他原価を取り消します。\n</p>',
+    successDescription: 'その他原価取消のレスポンス',
+  })
+  .input(
+    v.object({
+      id: v.pipe(
+        v.pipe(v.string(), v.codePoints(26)),
+        v.metadata({ examples: ['01JPP4FD1CVQWCDSWA90VE1ZTM'] }),
+      ),
+      company_id: v.pipe(
+        v.pipe(
+          v.union([
+            v.bigint(),
+            v.pipe(v.number(), v.integer()),
+            v.pipe(v.string(), v.regex(/^-?\d+$/)),
+          ]),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(9223372036854775808n),
+        ),
+        v.description('事業所ID'),
+        v.metadata({ examples: [1] }),
+      ),
+    }),
+  )
+  .output(OtherCostMinimalResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

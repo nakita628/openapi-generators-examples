@@ -1,0 +1,132 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as v from 'valibot'
+import { NitroSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const programmesRouter = t.router({
+  getProgrammes: t.procedure
+    .input(
+      v.object({
+        sort: v.optional(
+          v.picklist([
+            'group_position',
+            'pid',
+            'position',
+            'promotion',
+            'release_date',
+            'relevance',
+            'scheduled_start',
+            'strict_title',
+            'title',
+            'tree',
+          ]),
+        ),
+        sort_direction: v.optional(v.picklist(['ascending', 'descending'])),
+        mixin: v.optional(
+          v.array(
+            v.picklist([
+              'alternate_images',
+              'ancestor_titles',
+              'availability',
+              'available_simulcasts',
+              'available_versions',
+              'available_webcasts',
+              'contributions',
+              'duration',
+              'genre_groupings',
+              'genre_groups',
+              'images',
+              'is_embeddable',
+              'previous_next',
+              'programme_type',
+              'related_links',
+              'titles',
+              'versions_availability',
+            ]),
+          ),
+        ),
+        audio_described: v.optional(v.array(v.picklist(['true', 'false']))),
+        availability: v.optional(v.array(v.picklist(['available', 'pending']))),
+        availability_entity_type: v.optional(v.array(v.picklist(['episode', 'clip']))),
+        availability_from: v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+            ),
+          ),
+        ),
+        availability_type: v.optional(v.array(v.picklist(['ondemand', 'webcast', 'simulcast']))),
+        children_of: v.optional(
+          v.array(
+            v.pipe(v.string(), v.regex(/^([0-9,a-d,f-h,j-n,p-t,v-z]){8,}$/), v.minCodePoints(8)),
+          ),
+        ),
+        descendants_of: v.optional(
+          v.array(
+            v.pipe(v.string(), v.regex(/^([0-9,a-d,f-h,j-n,p-t,v-z]){8,}$/), v.minCodePoints(8)),
+          ),
+        ),
+        duration: v.optional(v.array(v.picklist(['short', 'medium', 'long']))),
+        entity_type: v.optional(v.array(v.picklist(['brand', 'series', 'episode', 'clip']))),
+        format: v.optional(v.array(v.string())),
+        genre: v.optional(v.array(v.string())),
+        group: v.optional(
+          v.pipe(v.string(), v.regex(/^([0-9,a-d,f-h,j-n,p-t,v-z]){8,}$/), v.minCodePoints(8)),
+        ),
+        initial_letter: v.optional(v.pipe(v.string(), v.codePoints(1))),
+        initial_letter_end: v.optional(v.pipe(v.string(), v.codePoints(1))),
+        initial_letter_start: v.optional(v.pipe(v.string(), v.codePoints(1))),
+        initial_letter_strict: v.optional(v.array(v.pipe(v.string(), v.codePoints(1)))),
+        item: v.optional(
+          v.array(
+            v.pipe(v.string(), v.regex(/^([0-9,a-d,f-h,j-n,p-t,v-z]){8,}$/), v.minCodePoints(8)),
+          ),
+        ),
+        master_brand: v.optional(v.array(v.string())),
+        media_set: v.optional(v.string()),
+        media_type: v.optional(v.array(v.picklist(['audio', 'audio_video']))),
+        page: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1)), 1),
+        page_size: v.optional(v.pipe(v.number(), v.integer(), v.maxValue(300)), 10),
+        partner_id: v.optional(
+          v.array(
+            v.pipe(v.string(), v.regex(/^([0-9,a-d,f-h,j-n,p-t,v-z]){8,}$/), v.minCodePoints(8)),
+          ),
+        ),
+        partner_pid: v.optional(
+          v.array(
+            v.optional(
+              v.pipe(v.string(), v.regex(/^([0-9,a-d,f-h,j-n,p-t,v-z]){8,}$/), v.minCodePoints(8)),
+              's0000001',
+            ),
+          ),
+        ),
+        payment_type: v.optional(v.array(v.picklist(['free', 'bbcstore', 'uscansvod']))),
+        people: v.optional(
+          v.pipe(v.string(), v.regex(/^([0-9,a-d,f-h,j-n,p-t,v-z]){8,}$/), v.minCodePoints(8)),
+        ),
+        pid: v.optional(
+          v.array(
+            v.pipe(v.string(), v.regex(/^([0-9,a-d,f-h,j-n,p-t,v-z]){8,}$/), v.minCodePoints(8)),
+          ),
+        ),
+        promoted_for: v.optional(v.string()),
+        q: v.optional(v.string()),
+        signed: v.optional(v.array(v.picklist(['exclusive', 'inclusive', 'exclude']))),
+        tag_name: v.optional(v.string()),
+        tag_scheme: v.optional(v.string()),
+        tleo: v.optional(v.array(v.picklist(['true', 'false']))),
+        version: v.optional(
+          v.array(
+            v.pipe(v.string(), v.regex(/^([0-9,a-d,f-h,j-n,p-t,v-z]){8,}$/), v.minCodePoints(8)),
+          ),
+        ),
+        embargoed: v.optional(v.picklist(['include', 'exclude', 'only'])),
+      }),
+    )
+    .output(NitroSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

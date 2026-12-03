@@ -1,0 +1,250 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as v from 'valibot'
+
+export const dnsDomainHandler = new Hono()
+  .get(
+    '/dns-domain/:domain-id/record',
+    sValidator(
+      'param',
+      v.object({
+        'domain-id': v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/dns-domain/:domain-id/record',
+    sValidator(
+      'param',
+      v.object({
+        'domain-id': v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+      }),
+    ),
+    sValidator(
+      'json',
+      v.object({
+        name: v.pipe(v.string(), v.description('DNS domain record name')),
+        type: v.pipe(
+          v.picklist([
+            'NS',
+            'CAA',
+            'NAPTR',
+            'POOL',
+            'A',
+            'HINFO',
+            'CNAME',
+            'SSHFP',
+            'SRV',
+            'AAAA',
+            'MX',
+            'TXT',
+            'ALIAS',
+            'URL',
+          ]),
+          v.description('DNS domain record type'),
+        ),
+        content: v.pipe(v.string(), v.description('DNS domain record content')),
+        ttl: v.optional(
+          v.pipe(
+            v.pipe(
+              v.union([
+                v.bigint(),
+                v.pipe(v.number(), v.integer()),
+                v.pipe(v.string(), v.regex(/^-?\d+$/)),
+              ]),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
+            v.description('DNS domain record TTL'),
+          ),
+        ),
+        priority: v.optional(
+          v.pipe(
+            v.pipe(
+              v.union([
+                v.bigint(),
+                v.pipe(v.number(), v.integer()),
+                v.pipe(v.string(), v.regex(/^-?\d+$/)),
+              ]),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
+            v.description('DNS domain record priority'),
+          ),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/dns-domain', (c) => { throw new Error('Not implemented') })
+  .post(
+    '/dns-domain',
+    sValidator(
+      'json',
+      v.pipe(
+        v.partial(v.object({ 'unicode-name': v.pipe(v.string(), v.description('Domain name')) })),
+        v.description('DNS Domain'),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/dns-domain/:domain-id/record/:record-id',
+    sValidator(
+      'param',
+      v.object({
+        'domain-id': v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+        'record-id': v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/dns-domain/:domain-id/record/:record-id',
+    sValidator(
+      'param',
+      v.object({
+        'domain-id': v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+        'record-id': v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+      }),
+    ),
+    sValidator(
+      'json',
+      v.partial(
+        v.object({
+          name: v.pipe(v.string(), v.description('DNS domain record name')),
+          content: v.pipe(v.string(), v.description('DNS domain record content')),
+          ttl: v.pipe(
+            v.pipe(
+              v.union([
+                v.bigint(),
+                v.pipe(v.number(), v.integer()),
+                v.pipe(v.string(), v.regex(/^-?\d+$/)),
+              ]),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.gtValue(0n),
+            ),
+            v.description('DNS domain record TTL'),
+          ),
+          priority: v.pipe(
+            v.pipe(
+              v.union([
+                v.bigint(),
+                v.pipe(v.number(), v.integer()),
+                v.pipe(v.string(), v.regex(/^-?\d+$/)),
+              ]),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.gtValue(0n),
+            ),
+            v.description('DNS domain record priority'),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/dns-domain/:domain-id/record/:record-id',
+    sValidator(
+      'param',
+      v.object({
+        'domain-id': v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+        'record-id': v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/dns-domain/:id/zone',
+    sValidator(
+      'param',
+      v.object({
+        id: v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/dns-domain/:id',
+    sValidator(
+      'param',
+      v.object({
+        id: v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/dns-domain/:id',
+    sValidator(
+      'param',
+      v.object({
+        id: v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

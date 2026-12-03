@@ -1,0 +1,83 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  CreateDetectorVersionRequestSchema,
+  CreateDetectorVersionResultSchema,
+  DetectorVersionStatusSchema,
+  InternalServerExceptionSchema,
+  ListOfModelVersionsSchema,
+  ListOfStringsSchema,
+  ModelTypeEnumSchema,
+  ModelVersionSchema,
+  ResourceNotFoundExceptionSchema,
+  RuleSchema,
+  RuleExecutionModeSchema,
+  RuleListSchema,
+  TagSchema,
+  ThrottlingExceptionSchema,
+  ValidationExceptionSchema,
+  DescriptionSchema,
+  FloatVersionStringSchema,
+  FraudDetectorArnSchema,
+  IdentifierSchema,
+  ModelIdentifierSchema,
+  StringSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  WholeNumberVersionStringSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwshawksnestservicefacadeCreatedetectorversionModel } from './model'
+
+export const xAmzTargetAwshawksnestservicefacadeCreatedetectorversion = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    CreateDetectorVersionRequest: CreateDetectorVersionRequestSchema,
+    CreateDetectorVersionResult: CreateDetectorVersionResultSchema,
+    DetectorVersionStatus: DetectorVersionStatusSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ListOfModelVersions: ListOfModelVersionsSchema,
+    ListOfStrings: ListOfStringsSchema,
+    ModelTypeEnum: ModelTypeEnumSchema,
+    ModelVersion: ModelVersionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Rule: RuleSchema,
+    RuleExecutionMode: RuleExecutionModeSchema,
+    RuleList: RuleListSchema,
+    Tag: TagSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+    Description: DescriptionSchema,
+    FloatVersionString: FloatVersionStringSchema,
+    FraudDetectorArn: FraudDetectorArnSchema,
+    Identifier: IdentifierSchema,
+    ModelIdentifier: ModelIdentifierSchema,
+    String: StringSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    WholeNumberVersionString: WholeNumberVersionStringSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AWSHawksNestServiceFacade.CreateDetectorVersion',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetAwshawksnestservicefacadeCreatedetectorversionModel.CreateDetectorVersionHeaders,
+      body: 'CreateDetectorVersionRequest',
+      response: {
+        200: 'CreateDetectorVersionResult',
+        480: 'ValidationException',
+        481: 'ResourceNotFoundException',
+        482: 'InternalServerException',
+        483: 'ThrottlingException',
+        484: 'AccessDeniedException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Creates a detector version. The detector version starts in a <code>DRAFT</code> status.',
+        operationId: 'CreateDetectorVersion',
+      },
+    },
+  )

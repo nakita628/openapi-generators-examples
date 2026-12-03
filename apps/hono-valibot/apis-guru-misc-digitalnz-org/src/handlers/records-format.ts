@@ -1,0 +1,167 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as v from 'valibot'
+
+export const recordsFormatHandler = new Hono().get(
+  '/records.:format',
+  sValidator('param', v.object({ format: v.picklist(['json', 'xml']) })),
+  sValidator(
+    'query',
+    v.object({
+      text: v.optional(v.string()),
+      'and[category][]': v.optional(
+        v.picklist([
+          'Newspapers',
+          'Images',
+          'Books',
+          'Articles',
+          'Journals',
+          'Archives',
+          'Audio',
+          'Other',
+          'Manuscripts',
+          'Reference sources',
+          'Research papers',
+          'Videos',
+          'Music Score',
+          'Groups',
+          'Data',
+          'Websites',
+          'Sets',
+        ]),
+      ),
+      'and[content_partner][]': v.optional(v.string()),
+      'and[primary_collection][]': v.optional(v.string()),
+      'and[collection][]': v.optional(v.string()),
+      'and[usage][]': v.optional(
+        v.picklist(['Share', 'Modify', 'Use commercially', 'All rights reserved', 'Unknown']),
+      ),
+      'and[subject][]': v.optional(v.string()),
+      'and[dc_type][]': v.optional(v.string()),
+      'and[format][]': v.optional(v.string()),
+      'and[placename][]': v.optional(v.string()),
+      'and[creator][]': v.optional(v.string()),
+      'and[title][]': v.optional(v.string()),
+      'and[date]': v.optional(v.string()),
+      'and[year]': v.optional(v.string()),
+      'and[decade]': v.optional(v.string()),
+      'and[century]': v.optional(v.string()),
+      'without[{filter_field}]': v.optional(v.string()),
+      'and[or][{filter_field}][]': v.optional(v.string()),
+      'and[is_commercial_use]': v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      'and[has_large_thumbnail_url]': v.optional(v.literal('Y')),
+      'and[has_lat_lng]': v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.union([v.literal(true), v.literal(false)]),
+        ),
+      ),
+      geo_bbox: v.optional(v.string()),
+      fields: v.optional(v.string()),
+      sort: v.optional(v.picklist(['syndication_date', 'date'])),
+      direction: v.optional(v.picklist(['asc', 'desc']), 'asc'),
+      page: v.pipe(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 1 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(1),
+          ),
+          '1',
+        ),
+        v.metadata({ default: 1 }),
+      ),
+      per_page: v.pipe(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(0),
+            v.maxValue(100),
+          ),
+          '20',
+        ),
+        v.metadata({ default: 20 }),
+      ),
+      facets: v.optional(
+        v.pipe(
+          v.unknown(),
+          v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+          v.array(
+            v.picklist([
+              'category',
+              'content_partner',
+              'display_collection',
+              'collection',
+              'creator',
+              'placename',
+              'date',
+              'year',
+              'decade',
+              'century',
+              'language',
+              'rights',
+              'usage',
+              'copyright',
+              'subject',
+              'format',
+              'dc_type',
+            ]),
+          ),
+        ),
+      ),
+      facets_page: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1 }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+          v.minValue(1),
+        ),
+      ),
+      facets_per_page: v.pipe(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', maximum: 350 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.maxValue(350),
+          ),
+          '10',
+        ),
+        v.metadata({ default: 10 }),
+      ),
+      exclude_filters_from_facets: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+        'false',
+      ),
+    }),
+  ),
+  sValidator('header', v.partial(v.object({ 'authentication-token': v.string() }))),
+  (c) => { throw new Error('Not implemented') },
+)

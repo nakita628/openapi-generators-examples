@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// AWS Elemental MediaPackage 2017-10-12, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/amazonaws.com/mediapackage/2017-10-12/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/mediapackage/2017-10-12/openapi.yaml', output: '.', mode: 'server', schema: 'arktype' })

@@ -1,0 +1,21 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import { CorrectionSchema } from '../components'
+
+export const correctionSearchHandler = new Hono().get(
+  '/correction_search',
+  describeRoute({
+    description: 'Tries to correct a misspelled term from the search.',
+    responses: {
+      '200': {
+        content: { 'application/json': { schema: resolver(CorrectionSchema) } },
+        description: 'OK',
+      },
+    },
+    summary: 'Get attempt of correction of a misspelled term',
+    tags: ['Product List Page'],
+  }),
+  validator('query', type({ 'query?': 'string', 'locale?': 'string | null' })),
+  (c) => { throw new Error('Not implemented') },
+)

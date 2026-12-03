@@ -1,0 +1,198 @@
+import { t, type UnwrapSchema } from 'elysia'
+import { CountryViewModelSchema, StateViewModelSchema } from '../../components/schemas'
+
+export const ConsumerModel = {
+  getConsumerV1AppointmentsQuery: t.Object({
+    locationId: t.Optional(t.String()),
+    email: t.Optional(t.String()),
+    lastname: t.Optional(t.String()),
+    phone: t.Optional(t.String()),
+    serviceId: t.Optional(t.String()),
+    calendarId: t.Optional(t.String()),
+    resourceId: t.Optional(t.String()),
+    customerId: t.Optional(t.String()),
+    serviceAllocationId: t.Optional(t.String()),
+    startDate: t.Optional(t.Date()),
+    endDate: t.Optional(t.Date()),
+    status: t.Optional(t.String()),
+    bookedBy: t.Optional(t.String()),
+    offset: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    limit: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+  }),
+  postConsumerV1AppointmentsQuery: t.Object({ completeBooking: t.Optional(t.String()) }),
+  getConsumerV1AppointmentsBookingfieldsQuery: t.Object({ locationId: t.Optional(t.String()) }),
+  getConsumerV1AppointmentsCustomfieldsQuery: t.Object({ locationId: t.Optional(t.String()) }),
+  getConsumerV1AppointmentsByIdParams: t.Object({ id: t.String() }),
+  deleteConsumerV1AppointmentsByIdParams: t.Object({ id: t.String() }),
+  putConsumerV1AppointmentsByIdBookParams: t.Object({ id: t.String() }),
+  putConsumerV1AppointmentsByIdCancelParams: t.Object({ id: t.String() }),
+  putConsumerV1AppointmentsByIdConfirmParams: t.Object({
+    id: t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 }),
+  }),
+  putConsumerV1AppointmentsByIdConfirmQuery: t.Object({ undo: t.Optional(t.Boolean()) }),
+  putConsumerV1AppointmentsByIdNoshowParams: t.Object({
+    id: t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 }),
+  }),
+  putConsumerV1AppointmentsByIdRescheduleParams: t.Object({ id: t.String() }),
+  putConsumerV1AppointmentsByIdReserveParams: t.Object({ id: t.String() }),
+  putConsumerV1AppointmentsByIdReserveQuery: t.Object({
+    sendNotifications: t.Optional(t.Boolean()),
+  }),
+  getConsumerV1AvailabilityByServiceIdByStartDateByEndDateParams: t.Object({
+    serviceId: t.String(),
+    startDate: t.Date(),
+    endDate: t.Date(),
+  }),
+  getConsumerV1AvailabilityByServiceIdByStartDateByEndDateQuery: t.Object({
+    startTime: t.Optional(
+      t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 }),
+    ),
+    endTime: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    locationId: t.Optional(t.String()),
+    resourceId: t.Optional(t.String()),
+    resourceGroupId: t.Optional(t.String()),
+    resourceIds: t.Optional(t.String()),
+    roundRobin: t.Optional(t.String()),
+    duration: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    interval: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    timezoneName: t.Optional(t.String()),
+    tzOffset: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    destination: t.Optional(t.String()),
+    dayAvailabilityStartDate: t.Optional(t.Date()),
+    dayAvailability: t.Optional(
+      t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 }),
+    ),
+    firstDayAvailable: t.Optional(t.Boolean()),
+  }),
+  getConsumerV1AvailabilityByServiceIdByStartDateByEndDateDaysParams: t.Object({
+    serviceId: t.String(),
+    startDate: t.Date(),
+    endDate: t.Date(),
+  }),
+  getConsumerV1AvailabilityByServiceIdByStartDateByEndDateDaysQuery: t.Object({
+    locationId: t.Optional(t.String()),
+    resourceId: t.Optional(t.String()),
+    tzOffset: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+  }),
+  getConsumerV1AvailabilityByServiceIdByStartDateByEndDateUnavailableParams: t.Object({
+    serviceId: t.String(),
+    startDate: t.Date(),
+    endDate: t.Date(),
+  }),
+  getConsumerV1AvailabilityByServiceIdByStartDateByEndDateUnavailableQuery: t.Object({
+    locationId: t.Optional(t.String()),
+    resourceId: t.Optional(t.String()),
+    duration: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    tzOffset: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    skipTimePastUnavailability: t.Optional(t.Boolean()),
+  }),
+  getConsumerV1CustomersQuery: t.Object({
+    locationId: t.Optional(t.String()),
+    groupId: t.Optional(t.String()),
+    email: t.Optional(t.String()),
+    lastname: t.Optional(t.String()),
+    deleted: t.Optional(t.Boolean()),
+    offset: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    limit: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+  }),
+  getConsumerV1CustomersBookingfieldsQuery: t.Object({ locationId: t.Optional(t.String()) }),
+  getConsumerV1CustomersCountriesResponse200: t.Array(CountryViewModelSchema),
+  getConsumerV1CustomersCustomfieldsQuery: t.Object({
+    locationId: t.Optional(t.String()),
+    leadQuestions: t.Optional(t.Boolean()),
+  }),
+  getConsumerV1CustomersStatesQuery: t.Object({ country: t.Optional(t.String()) }),
+  getConsumerV1CustomersStatesResponse200: t.Array(StateViewModelSchema),
+  getConsumerV1CustomersByIdParams: t.Object({ id: t.String() }),
+  putConsumerV1CustomersByIdParams: t.Object({ id: t.String() }),
+  deleteConsumerV1CustomersByIdParams: t.Object({ id: t.String() }),
+  getConsumerV1LocationsQuery: t.Object({
+    name: t.Optional(t.String()),
+    nearestTo: t.Optional(t.String()),
+    proximity: t.Optional(
+      t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 }),
+    ),
+    units: t.Optional(t.String()),
+    serviceId: t.Optional(t.String()),
+    friendlyId: t.Optional(t.String()),
+    regionId: t.Optional(t.String()),
+    ignorePrimary: t.Optional(t.Boolean()),
+    offset: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    limit: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+  }),
+  getConsumerV1LocationsByIdParams: t.Object({ id: t.String() }),
+  getConsumerV1ResourcegroupsQuery: t.Object({
+    locationId: t.Optional(t.String()),
+    deleted: t.Optional(t.Boolean()),
+    offset: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    limit: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+  }),
+  getConsumerV1ResourcegroupsByIdParams: t.Object({ id: t.String() }),
+  getConsumerV1ResourcesQuery: t.Object({
+    locationId: t.Optional(t.String()),
+    resourceGroupId: t.Optional(
+      t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 }),
+    ),
+    email: t.Optional(t.String()),
+    name: t.Optional(t.String()),
+    sortOrder: t.Optional(t.String()),
+    offset: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    limit: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+  }),
+  getConsumerV1ResourcesByIdParams: t.Object({
+    id: t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 }),
+  }),
+  getConsumerV1ResourcesByIdServicesParams: t.Object({
+    id: t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 }),
+  }),
+  getConsumerV1ResourcesByIdServicesQuery: t.Object({
+    offset: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    limit: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+  }),
+  getConsumerV1ServicegroupsQuery: t.Object({
+    locationId: t.Optional(t.String()),
+    offset: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    limit: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+  }),
+  getConsumerV1ServicegroupsByIdParams: t.Object({
+    id: t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 }),
+  }),
+  getConsumerV1ServicesQuery: t.Object({
+    locationId: t.Optional(t.String()),
+    serviceGroupId: t.Optional(
+      t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 }),
+    ),
+    defaultService: t.Optional(t.Boolean()),
+    allLocations: t.Optional(t.Boolean()),
+    scope: t.Optional(t.UnionEnum(['company', 'location', 'all'], { default: undefined })),
+    name: t.Optional(t.String()),
+    serviceId: t.Optional(t.String()),
+    offset: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    limit: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    sortOrder: t.Optional(t.UnionEnum(['natural', 'name'], { default: undefined })),
+    sortDescending: t.Optional(t.Boolean()),
+  }),
+  getConsumerV1ServicesAllocationsByIdParams: t.Object({ id: t.String() }),
+  getConsumerV1ServicesByIdParams: t.Object({
+    id: t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 }),
+  }),
+  getConsumerV1ServicesByIdAllocationsParams: t.Object({ id: t.String() }),
+  getConsumerV1ServicesByIdAllocationsQuery: t.Object({
+    locationId: t.Optional(t.String()),
+    resourceId: t.Optional(t.String()),
+    startDate: t.Optional(t.Date()),
+    endDate: t.Optional(t.Date()),
+    offset: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    limit: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+  }),
+  getConsumerV1ServicesByIdResourcesParams: t.Object({ id: t.String() }),
+  getConsumerV1ServicesByIdResourcesQuery: t.Object({
+    locationId: t.Optional(t.String()),
+    offset: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    limit: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+  }),
+} as const
+
+export type ConsumerModel = {
+  [k in keyof typeof ConsumerModel]: UnwrapSchema<(typeof ConsumerModel)[k]>
+}

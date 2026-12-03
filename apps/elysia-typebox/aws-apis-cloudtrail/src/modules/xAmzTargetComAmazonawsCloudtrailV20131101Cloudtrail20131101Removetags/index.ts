@@ -1,0 +1,75 @@
+import { Elysia } from 'elysia'
+import {
+  ChannelNotFoundExceptionSchema,
+  CloudTrailARNInvalidExceptionSchema,
+  EventDataStoreNotFoundExceptionSchema,
+  InactiveEventDataStoreExceptionSchema,
+  InvalidTagParameterExceptionSchema,
+  InvalidTrailNameExceptionSchema,
+  NoManagementAccountSLRExistsExceptionSchema,
+  NotOrganizationMasterAccountExceptionSchema,
+  OperationNotPermittedExceptionSchema,
+  RemoveTagsRequestSchema,
+  RemoveTagsResponseSchema,
+  ResourceNotFoundExceptionSchema,
+  ResourceTypeNotSupportedExceptionSchema,
+  StringSchema,
+  TagSchema,
+  TagKeySchema,
+  TagValueSchema,
+  TagsListSchema,
+  UnsupportedOperationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetComAmazonawsCloudtrailV20131101Cloudtrail20131101RemovetagsModel } from './model'
+
+export const xAmzTargetComAmazonawsCloudtrailV20131101Cloudtrail20131101Removetags = new Elysia()
+  .model({
+    ChannelNotFoundException: ChannelNotFoundExceptionSchema,
+    CloudTrailARNInvalidException: CloudTrailARNInvalidExceptionSchema,
+    EventDataStoreNotFoundException: EventDataStoreNotFoundExceptionSchema,
+    InactiveEventDataStoreException: InactiveEventDataStoreExceptionSchema,
+    InvalidTagParameterException: InvalidTagParameterExceptionSchema,
+    InvalidTrailNameException: InvalidTrailNameExceptionSchema,
+    NoManagementAccountSLRExistsException: NoManagementAccountSLRExistsExceptionSchema,
+    NotOrganizationMasterAccountException: NotOrganizationMasterAccountExceptionSchema,
+    OperationNotPermittedException: OperationNotPermittedExceptionSchema,
+    RemoveTagsRequest: RemoveTagsRequestSchema,
+    RemoveTagsResponse: RemoveTagsResponseSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ResourceTypeNotSupportedException: ResourceTypeNotSupportedExceptionSchema,
+    String: StringSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagValue: TagValueSchema,
+    TagsList: TagsListSchema,
+    UnsupportedOperationException: UnsupportedOperationExceptionSchema,
+  })
+  .post(
+    '/#X-Amz-Target=com.amazonaws.cloudtrail.v20131101.CloudTrail_20131101.RemoveTags',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetComAmazonawsCloudtrailV20131101Cloudtrail20131101RemovetagsModel.RemoveTagsHeaders,
+      body: 'RemoveTagsRequest',
+      response: {
+        200: 'RemoveTagsResponse',
+        480: 'ResourceNotFoundException',
+        481: 'CloudTrailARNInvalidException',
+        482: 'ResourceTypeNotSupportedException',
+        483: 'InvalidTrailNameException',
+        484: 'InvalidTagParameterException',
+        485: 'InactiveEventDataStoreException',
+        486: 'EventDataStoreNotFoundException',
+        487: 'ChannelNotFoundException',
+        488: 'UnsupportedOperationException',
+        489: 'OperationNotPermittedException',
+        490: 'NotOrganizationMasterAccountException',
+        491: 'NoManagementAccountSLRExistsException',
+      },
+      detail: {
+        tags: [],
+        description: 'Removes the specified tags from a trail, event data store, or channel.',
+        operationId: 'RemoveTags',
+      },
+    },
+  )

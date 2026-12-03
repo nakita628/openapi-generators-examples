@@ -1,0 +1,204 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  EndpointgroupsEndpointGroupResponseSchema,
+  EndpointgroupsEndpointGroupCreatePayloadSchema,
+  EndpointgroupsEndpointGroupUpdatePayloadSchema,
+  PortainerEndpointGroupSchema,
+} from '../components'
+
+export const endpointGroupsHandler = new Hono()
+  .get(
+    '/endpoint_groups',
+    describeRoute({
+      description:
+        'List all environment(endpoint) groups based on the current user authorizations. Will\nreturn all environment(endpoint) groups if using an administrator account otherwise it will\nonly return authorized environment(endpoint) groups.\n**Access policy**: restricted',
+      operationId: 'EndpointGroupList',
+      responses: {
+        '200': {
+          description: 'Environment(Endpoint) group',
+          content: {
+            'application/json': {
+              schema: resolver(z.array(EndpointgroupsEndpointGroupResponseSchema)),
+            },
+          },
+        },
+        '500': { description: 'Server error' },
+      },
+      security: [{ ApiKeyAuth: [] }, { jwt: [] }],
+      summary: 'List Environment(Endpoint) groups',
+      tags: ['endpoint_groups'],
+    }),
+    validator('query', z.object({ size: z.stringbool().exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/endpoint_groups',
+    describeRoute({
+      description: 'Create a new environment(endpoint) group.\n**Access policy**: administrator',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(PortainerEndpointGroupSchema) } },
+        },
+        '400': { description: 'Invalid request' },
+        '500': { description: 'Server error' },
+      },
+      security: [{ ApiKeyAuth: [] }, { jwt: [] }],
+      summary: 'Create an Environment(Endpoint) Group',
+      tags: ['endpoint_groups'],
+    }),
+    validator('json', EndpointgroupsEndpointGroupCreatePayloadSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/endpoint_groups/:id',
+    describeRoute({
+      description:
+        'Retrieve details abont an environment(endpoint) group.\n**Access policy**: administrator',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': { schema: resolver(EndpointgroupsEndpointGroupResponseSchema) },
+          },
+        },
+        '400': { description: 'Invalid request' },
+        '404': { description: 'EndpointGroup not found' },
+        '500': { description: 'Server error' },
+      },
+      security: [{ ApiKeyAuth: [] }, { jwt: [] }],
+      summary: 'Inspect an Environment(Endpoint) group',
+      tags: ['endpoint_groups'],
+    }),
+    validator(
+      'param',
+      z.object({
+        id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+    validator('query', z.object({ size: z.stringbool().exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/endpoint_groups/:id',
+    describeRoute({
+      description: 'Update an environment(endpoint) group.\n**Access policy**: administrator',
+      operationId: 'EndpointGroupUpdate',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(PortainerEndpointGroupSchema) } },
+        },
+        '400': { description: 'Invalid request' },
+        '403': { description: "Renaming the default 'Unassigned' group is not allowed" },
+        '404': { description: 'EndpointGroup not found' },
+        '500': { description: 'Server error' },
+      },
+      security: [{ ApiKeyAuth: [] }, { jwt: [] }],
+      summary: 'Update an environment(endpoint) group',
+      tags: ['endpoint_groups'],
+    }),
+    validator(
+      'param',
+      z.object({
+        id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+    validator('json', EndpointgroupsEndpointGroupUpdatePayloadSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/endpoint_groups/:id',
+    describeRoute({
+      description: 'Remove an environment(endpoint) group.\n**Access policy**: administrator',
+      operationId: 'EndpointGroupDelete',
+      responses: {
+        '204': { description: 'Success' },
+        '400': { description: 'Invalid request' },
+        '404': { description: 'EndpointGroup not found' },
+        '500': { description: 'Server error' },
+      },
+      security: [{ ApiKeyAuth: [] }, { jwt: [] }],
+      summary: 'Remove an environment(endpoint) group',
+      tags: ['endpoint_groups'],
+    }),
+    validator(
+      'param',
+      z.object({
+        id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/endpoint_groups/:id/endpoints/:endpointId',
+    describeRoute({
+      description:
+        'Add an environment(endpoint) to an environment(endpoint) group\n**Access policy**: administrator',
+      operationId: 'EndpointGroupAddEndpoint',
+      responses: {
+        '204': { description: 'Success' },
+        '400': { description: 'Invalid request' },
+        '404': { description: 'EndpointGroup not found' },
+        '500': { description: 'Server error' },
+      },
+      security: [{ ApiKeyAuth: [] }, { jwt: [] }],
+      summary: 'Add an environment(endpoint) to an environment(endpoint) group',
+      tags: ['endpoint_groups'],
+    }),
+    validator(
+      'param',
+      z.object({
+        id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        endpointId: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/endpoint_groups/:id/endpoints/:endpointId',
+    describeRoute({
+      description: '**Access policy**: administrator',
+      operationId: 'EndpointGroupDeleteEndpoint',
+      responses: {
+        '204': { description: 'Success' },
+        '400': { description: 'Invalid request' },
+        '404': { description: 'EndpointGroup not found' },
+        '500': { description: 'Server error' },
+      },
+      security: [{ ApiKeyAuth: [] }, { jwt: [] }],
+      summary: 'Removes environment(endpoint) from an environment(endpoint) group',
+      tags: ['endpoint_groups'],
+    }),
+    validator(
+      'param',
+      z.object({
+        id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        endpointId: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

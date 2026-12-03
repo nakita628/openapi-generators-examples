@@ -1,0 +1,464 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import {
+  AssignmentSchema,
+  CapacityCommitmentSchema,
+  EmptySchema,
+  ListAssignmentsResponseSchema,
+  ListCapacityCommitmentsResponseSchema,
+  ListReservationsResponseSchema,
+  ReservationSchema,
+  SearchAssignmentsResponseSchema,
+  SplitCapacityCommitmentResponseSchema,
+  StatusSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const v1beta1Router = t.router({
+  getV1beta1Name: t.procedure
+    .input(
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.boolean().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        name: z.string(),
+      }),
+    )
+    .output(ReservationSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteV1beta1Name: t.procedure
+    .input(
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.boolean().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        name: z.string(),
+        force: z.boolean().exactOptional(),
+      }),
+    )
+    .output(EmptySchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchV1beta1Name: t.procedure
+    .input(
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.boolean().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        name: z.string(),
+        updateMask: z.string().exactOptional(),
+        assignee: z
+          .string()
+          .meta({
+            description:
+              'The resource which will use the reservation. E.g. `projects/myproject`, `folders/123`, or `organizations/456`.',
+          })
+          .exactOptional(),
+        jobType: z
+          .enum(['JOB_TYPE_UNSPECIFIED', 'PIPELINE', 'QUERY', 'ML_EXTERNAL'])
+          .meta({ description: 'Which type of jobs will use the reservation.' })
+          .exactOptional(),
+        state: z
+          .enum(['STATE_UNSPECIFIED', 'PENDING', 'ACTIVE'])
+          .meta({ description: 'Output only. State of the assignment.', readOnly: true })
+          .exactOptional(),
+      }),
+    )
+    .output(AssignmentSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV1beta1NameMove: t.procedure
+    .input(
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.boolean().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        name: z.string(),
+        destinationId: z
+          .string()
+          .meta({
+            description:
+              'The new reservation ID, e.g.: `projects/myotherproject/locations/US/reservations/team2-prod`',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(AssignmentSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV1beta1NameSplit: t.procedure
+    .input(
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.boolean().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        name: z.string(),
+        slotCount: z
+          .string()
+          .meta({ description: 'Number of slots in the capacity commitment after the split.' })
+          .exactOptional(),
+      }),
+    )
+    .output(SplitCapacityCommitmentResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getV1beta1ParentAssignments: t.procedure
+    .input(
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.boolean().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        parent: z.string(),
+        pageSize: z.int().exactOptional(),
+        pageToken: z.string().exactOptional(),
+      }),
+    )
+    .output(ListAssignmentsResponseSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV1beta1ParentAssignments: t.procedure
+    .input(
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.boolean().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        parent: z.string(),
+        assignmentId: z.string().exactOptional(),
+        assignee: z
+          .string()
+          .meta({
+            description:
+              'The resource which will use the reservation. E.g. `projects/myproject`, `folders/123`, or `organizations/456`.',
+          })
+          .exactOptional(),
+        jobType: z
+          .enum(['JOB_TYPE_UNSPECIFIED', 'PIPELINE', 'QUERY', 'ML_EXTERNAL'])
+          .meta({ description: 'Which type of jobs will use the reservation.' })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({
+            description:
+              'Output only. Name of the resource. E.g.: `projects/myproject/locations/US/reservations/team1-prod/assignments/123`. The assignment_id must only contain lower case alphanumeric characters or dashes and the max length is 64 characters.',
+            readOnly: true,
+          })
+          .exactOptional(),
+        state: z
+          .enum(['STATE_UNSPECIFIED', 'PENDING', 'ACTIVE'])
+          .meta({ description: 'Output only. State of the assignment.', readOnly: true })
+          .exactOptional(),
+      }),
+    )
+    .output(AssignmentSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getV1beta1ParentCapacityCommitments: t.procedure
+    .input(
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.boolean().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        parent: z.string(),
+        pageSize: z.int().exactOptional(),
+        pageToken: z.string().exactOptional(),
+      }),
+    )
+    .output(ListCapacityCommitmentsResponseSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV1beta1ParentCapacityCommitments: t.procedure
+    .input(
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.boolean().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        parent: z.string(),
+        capacityCommitmentId: z.string().exactOptional(),
+        enforceSingleAdminProjectPerOrg: z.boolean().exactOptional(),
+        commitmentEndTime: z
+          .string()
+          .meta({
+            description:
+              'Output only. The end of the current commitment period. It is applicable only for ACTIVE capacity commitments.',
+            readOnly: true,
+          })
+          .exactOptional(),
+        commitmentStartTime: z
+          .string()
+          .meta({
+            description:
+              'Output only. The start of the current commitment period. It is applicable only for ACTIVE capacity commitments.',
+            readOnly: true,
+          })
+          .exactOptional(),
+        failureStatus: StatusSchema.meta({
+          description: 'Output only. For FAILED commitment plan, provides the reason of failure.',
+          readOnly: true,
+        }).exactOptional(),
+        multiRegionAuxiliary: z
+          .boolean()
+          .meta({
+            description:
+              "Applicable only for commitments located within one of the BigQuery multi-regions (US or EU). If set to true, this commitment is placed in the organization's secondary region which is designated for disaster recovery purposes. If false, this commitment is placed in the organization's default region.",
+          })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({
+            description:
+              'Output only. The resource name of the capacity commitment, e.g., `projects/myproject/locations/US/capacityCommitments/123` The commitment_id must only contain lower case alphanumeric characters or dashes. It must start with a letter and must not end with a dash. Its maximum length is 64 characters.',
+            readOnly: true,
+          })
+          .exactOptional(),
+        plan: z
+          .enum(['COMMITMENT_PLAN_UNSPECIFIED', 'FLEX', 'TRIAL', 'MONTHLY', 'ANNUAL'])
+          .meta({ description: 'Capacity commitment commitment plan.' })
+          .exactOptional(),
+        renewalPlan: z
+          .enum(['COMMITMENT_PLAN_UNSPECIFIED', 'FLEX', 'TRIAL', 'MONTHLY', 'ANNUAL'])
+          .meta({
+            description:
+              'The plan this capacity commitment is converted to after commitment_end_time passes. Once the plan is changed, committed period is extended according to commitment plan. Only applicable for ANNUAL commitments.',
+          })
+          .exactOptional(),
+        slotCount: z
+          .string()
+          .meta({ description: 'Number of slots in this commitment.' })
+          .exactOptional(),
+        state: z
+          .enum(['STATE_UNSPECIFIED', 'PENDING', 'ACTIVE', 'FAILED'])
+          .meta({ description: 'Output only. State of the commitment.', readOnly: true })
+          .exactOptional(),
+      }),
+    )
+    .output(CapacityCommitmentSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV1beta1ParentCapacityCommitmentsMerge: t.procedure
+    .input(
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.boolean().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        parent: z.string(),
+        capacityCommitmentIds: z
+          .array(z.string())
+          .meta({
+            description:
+              "Ids of capacity commitments to merge. These capacity commitments must exist under admin project and location specified in the parent. ID is the last portion of capacity commitment name e.g., 'abc' for projects/myproject/locations/US/capacityCommitments/abc",
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(CapacityCommitmentSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getV1beta1ParentReservations: t.procedure
+    .input(
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.boolean().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        parent: z.string(),
+        filter: z.string().exactOptional(),
+        pageSize: z.int().exactOptional(),
+        pageToken: z.string().exactOptional(),
+      }),
+    )
+    .output(ListReservationsResponseSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postV1beta1ParentReservations: t.procedure
+    .input(
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.boolean().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        parent: z.string(),
+        reservationId: z.string().exactOptional(),
+        concurrency: z
+          .string()
+          .meta({
+            description:
+              'Job concurrency target which sets a soft upper bound on the number of jobs that can run concurrently in this reservation. This is a soft target due to asynchronous nature of the system and various optimizations for small queries. Default value is 0 which means that concurrency target will be automatically computed by the system. NOTE: this field is exposed as `target_job_concurrency` in the Information Schema, DDL and BQ CLI.',
+          })
+          .exactOptional(),
+        creationTime: z
+          .string()
+          .meta({ description: 'Output only. Creation time of the reservation.', readOnly: true })
+          .exactOptional(),
+        ignoreIdleSlots: z
+          .boolean()
+          .meta({
+            description:
+              'If false, any query or pipeline job using this reservation will use idle slots from other reservations within the same admin project. If true, a query or pipeline job using this reservation will execute with the slot capacity specified in the slot_capacity field at most.',
+          })
+          .exactOptional(),
+        multiRegionAuxiliary: z
+          .boolean()
+          .meta({
+            description:
+              "Applicable only for reservations located within one of the BigQuery multi-regions (US or EU). If set to true, this reservation is placed in the organization's secondary region which is designated for disaster recovery purposes. If false, this reservation is placed in the organization's default region.",
+          })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({
+            description:
+              'The resource name of the reservation, e.g., `projects/*/locations/*/reservations/team1-prod`. The reservation_id must only contain lower case alphanumeric characters or dashes. It must start with a letter and must not end with a dash. Its maximum length is 64 characters.',
+          })
+          .exactOptional(),
+        slotCapacity: z
+          .string()
+          .meta({
+            description:
+              "Minimum slots available to this reservation. A slot is a unit of computational power in BigQuery, and serves as the unit of parallelism. Queries using this reservation might use more slots during runtime if ignore_idle_slots is set to false. If the new reservation's slot capacity exceeds the project's slot capacity or if total slot capacity of the new reservation and its siblings exceeds the project's slot capacity, the request will fail with `google.rpc.Code.RESOURCE_EXHAUSTED`. NOTE: for reservations in US or EU multi-regions, slot capacity constraints are checked separately for default and auxiliary regions. See multi_region_auxiliary flag for more details.",
+          })
+          .exactOptional(),
+        updateTime: z
+          .string()
+          .meta({
+            description: 'Output only. Last update time of the reservation.',
+            readOnly: true,
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(ReservationSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getV1beta1ParentSearchAssignments: t.procedure
+    .input(
+      z.object({
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.boolean().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        parent: z.string(),
+        pageSize: z.int().exactOptional(),
+        pageToken: z.string().exactOptional(),
+        query: z.string().exactOptional(),
+      }),
+    )
+    .output(SearchAssignmentsResponseSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

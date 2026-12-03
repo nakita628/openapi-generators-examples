@@ -1,0 +1,91 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { Schema } from 'effect'
+import {
+  ValidationExceptionSchema,
+  InternalServerExceptionSchema,
+  ListFlowsResponseSchema,
+} from '../components'
+
+export const listFlowsHandler = new Hono().post(
+  '/list-flows',
+  describeRoute({
+    operationId: 'ListFlows',
+    description: ' Lists all of the flows associated with your account. ',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(ListFlowsResponseSchema)),
+          },
+        },
+      },
+      '480': {
+        description: 'ValidationException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(ValidationExceptionSchema)),
+          },
+        },
+      },
+      '481': {
+        description: 'InternalServerException',
+        content: {
+          'application/json': {
+            schema: resolver(Schema.toStandardSchemaV1(InternalServerExceptionSchema)),
+          },
+        },
+      },
+    },
+  }),
+  validator(
+    'query',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        maxResults: Schema.optionalKey(Schema.String),
+        nextToken: Schema.optionalKey(Schema.String),
+      }),
+    ),
+  ),
+  validator(
+    'header',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+        'x-amz-date': Schema.optionalKey(Schema.String),
+        'x-amz-algorithm': Schema.optionalKey(Schema.String),
+        'x-amz-credential': Schema.optionalKey(Schema.String),
+        'x-amz-security-token': Schema.optionalKey(Schema.String),
+        'x-amz-signature': Schema.optionalKey(Schema.String),
+        'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+      }),
+    ),
+  ),
+  validator(
+    'json',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        maxResults: Schema.optionalKey(
+          Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(1),
+            Schema.isLessThanOrEqualTo(100),
+          ).annotate({
+            description:
+              ' Specifies the maximum number of items that should be returned in the result set. ',
+          }),
+        ),
+        nextToken: Schema.optionalKey(
+          Schema.String.check(
+            Schema.isPattern(/\S+/),
+            Schema.makeFilter((input) => [...input].length <= 2048, {
+              expected: 'a string of at most 2048 characters',
+            }),
+          ).annotate({ description: ' The pagination token for next page of data. ' }),
+        ),
+      }),
+    ),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

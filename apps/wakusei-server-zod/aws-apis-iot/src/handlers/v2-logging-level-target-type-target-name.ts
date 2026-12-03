@@ -1,0 +1,18 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+
+export const deleteV2LoggingLevelTargetTypeTargetName = os
+  .route({
+    method: 'DELETE',
+    path: '/v2LoggingLevel#targetType&targetName',
+    description:
+      '<p>Deletes a logging level.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteV2LoggingLevel</a> action.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      targetType: z.enum(['DEFAULT', 'THING_GROUP', 'CLIENT_ID', 'SOURCE_IP', 'PRINCIPAL_ID']),
+      targetName: z.string(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

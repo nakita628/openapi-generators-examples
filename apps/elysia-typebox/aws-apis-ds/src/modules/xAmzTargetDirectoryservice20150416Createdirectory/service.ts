@@ -1,0 +1,1 @@
+export abstract class XAmzTargetDirectoryservice20150416Createdirectory {}

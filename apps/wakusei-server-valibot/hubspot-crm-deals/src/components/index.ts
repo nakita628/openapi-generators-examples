@@ -1,0 +1,1743 @@
+import * as v from 'valibot'
+
+export const AssociatedIdSchema = v.pipe(
+  v.object({
+    id: v.pipe(
+      v.string(),
+      v.description('The ID for the association type.'),
+      v.metadata({ examples: [null] }),
+    ),
+    type: v.pipe(
+      v.string(),
+      v.description('The type of association.'),
+      v.metadata({ examples: ['deal_to_contact'] }),
+    ),
+  }),
+  v.description('Contains the id and type of an association'),
+  v.metadata({ examples: [null] }),
+)
+
+export type AssociatedIdSchema = v.InferOutput<typeof AssociatedIdSchema>
+
+export const AssociationSpecSchema = v.pipe(
+  v.object({
+    associationCategory: v.pipe(
+      v.picklist(['HUBSPOT_DEFINED', 'INTEGRATOR_DEFINED', 'USER_DEFINED', 'WORK']),
+      v.description('The category of the association, such as "HUBSPOT_DEFINED".'),
+      v.metadata({ examples: [null] }),
+    ),
+    associationTypeId: v.pipe(
+      v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+      v.description('The ID representing the specific type of association.'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Defines the type, direction, and details of the relationship between two CRM objects.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type AssociationSpecSchema = v.InferOutput<typeof AssociationSpecSchema>
+
+export const AssociationSpecWithLabelSchema = v.pipe(
+  v.object({
+    category: v.pipe(
+      v.picklist(['HUBSPOT_DEFINED', 'INTEGRATOR_DEFINED', 'USER_DEFINED', 'WORK']),
+      v.description(
+        'Association category. Can be HUBSPOT_DEFINED, USER_DEFINED, INTEGRATOR_DEFINED or WORK',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    fromObjectTypeId: v.optional(
+      v.pipe(
+        v.string(),
+        v.description(
+          'A string representing the object type ID from which the association originates.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    label: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('A string representing the label for the association, which is optional.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    toObjectTypeId: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('A string representing the object type ID to which the association points.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    typeId: v.pipe(
+      v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+      v.description('An integer representing the unique identifier for the association type.'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Defines the type, direction, and details of the relationship between two CRM objects.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type AssociationSpecWithLabelSchema = v.InferOutput<typeof AssociationSpecWithLabelSchema>
+
+export const SimplePublicObjectBatchInputSchema = v.pipe(
+  v.object({
+    id: v.pipe(
+      v.string(),
+      v.description(
+        'The id to be updated. This can be the object id, or the unique property value of the idProperty property',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    idProperty: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('The name of a property whose values are unique for this object'),
+        v.metadata({ examples: ['my_unique_property_name'] }),
+      ),
+    ),
+    objectWriteTraceId: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('A unique identifier for tracing the request.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    properties: v.pipe(
+      v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+      v.description('Key-value pairs representing the properties of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Contains an array of CRM object records to be processed in a batch operation, each defined by their ID and properties.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type SimplePublicObjectBatchInputSchema = v.InferOutput<
+  typeof SimplePublicObjectBatchInputSchema
+>
+
+export const BatchInputSimplePublicObjectBatchInputSchema = v.pipe(
+  v.object({
+    inputs: v.pipe(
+      v.array(SimplePublicObjectBatchInputSchema),
+      v.description(
+        'An array of SimplePublicObjectBatchInput objects, each containing the properties and identifiers for a CRM object to be updated.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents a batch input component used to handle multiple simple public objects in a single API request. This component is typically used when performing batch operations to create, update, or delete multiple records simultaneously.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type BatchInputSimplePublicObjectBatchInputSchema = v.InferOutput<
+  typeof BatchInputSimplePublicObjectBatchInputSchema
+>
+
+export const PublicObjectIdSchema = v.pipe(
+  v.object({
+    id: v.pipe(
+      v.string(),
+      v.description('The unique ID of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description('Contains the Id of a Public Object'),
+  v.metadata({ examples: [null] }),
+)
+
+export type PublicObjectIdSchema = v.InferOutput<typeof PublicObjectIdSchema>
+
+export const PublicAssociationsForObjectSchema = v.pipe(
+  v.object({
+    to: PublicObjectIdSchema,
+    types: v.pipe(
+      v.array(AssociationSpecSchema),
+      v.description(
+        'An array of association specifications, each detailing a specific type of association between the objects.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents the associations for a specific object in HubSpot, detailing the types of associations and the related objects involved.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type PublicAssociationsForObjectSchema = v.InferOutput<
+  typeof PublicAssociationsForObjectSchema
+>
+
+export const SimplePublicObjectBatchInputForCreateSchema = v.pipe(
+  v.object({
+    associations: v.pipe(
+      v.array(PublicAssociationsForObjectSchema),
+      v.description(
+        'An array of associations that define the relationships between the CRM objects being created and other objects. Each association is specified using the PublicAssociationsForObject schema.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    objectWriteTraceId: v.optional(
+      v.pipe(
+        v.string(),
+        v.description(
+          'An identifier used for tracing the creation or update request of the object.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    properties: v.pipe(
+      v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+      v.description('Key value pairs representing the properties of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'An input object that contains a collection of objects to be created together in a batch.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type SimplePublicObjectBatchInputForCreateSchema = v.InferOutput<
+  typeof SimplePublicObjectBatchInputForCreateSchema
+>
+
+export const BatchInputSimplePublicObjectBatchInputForCreateSchema = v.pipe(
+  v.object({
+    inputs: v.pipe(
+      v.array(SimplePublicObjectBatchInputForCreateSchema),
+      v.description(
+        'An array of SimplePublicObjectBatchInputForCreate objects, each containing the properties and associations for a single object to be created.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents a batch input for creating multiple simple public objects in a single request. This component is used to streamline the process of adding new objects to a HubSpot account by allowing multiple entries to be created at once.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type BatchInputSimplePublicObjectBatchInputForCreateSchema = v.InferOutput<
+  typeof BatchInputSimplePublicObjectBatchInputForCreateSchema
+>
+
+export const SimplePublicObjectBatchInputUpsertSchema = v.pipe(
+  v.object({
+    id: v.pipe(
+      v.string(),
+      v.description('The unique ID of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+    idProperty: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('The name of a property whose values are unique for this object'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    objectWriteTraceId: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('An identifier for tracing the creation request.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    properties: v.pipe(
+      v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+      v.description('Key value pairs representing the properties of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents an object used in batch upsert operations, containing an object’s unique identifier, its properties, and optionally the unique property name and a write trace ID.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type SimplePublicObjectBatchInputUpsertSchema = v.InferOutput<
+  typeof SimplePublicObjectBatchInputUpsertSchema
+>
+
+export const BatchInputSimplePublicObjectBatchInputUpsertSchema = v.pipe(
+  v.object({
+    inputs: v.pipe(
+      v.array(SimplePublicObjectBatchInputUpsertSchema),
+      v.description(
+        'An array of SimplePublicObjectBatchInputUpsert objects, each containing the data for a single object to be created or updated. This is a required field.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents a batch input operation for upserting simple public objects in HubSpot. This component is used to process multiple upsert operations in a single request, improving efficiency and performance.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type BatchInputSimplePublicObjectBatchInputUpsertSchema = v.InferOutput<
+  typeof BatchInputSimplePublicObjectBatchInputUpsertSchema
+>
+
+export const SimplePublicObjectIdSchema = v.pipe(
+  v.object({
+    id: v.pipe(
+      v.string(),
+      v.description('The unique ID of the object.'),
+      v.metadata({ examples: ['430001'] }),
+    ),
+  }),
+  v.description('Contains the Id of a Public Object'),
+  v.metadata({ examples: [null] }),
+)
+
+export type SimplePublicObjectIdSchema = v.InferOutput<typeof SimplePublicObjectIdSchema>
+
+export const BatchInputSimplePublicObjectIdSchema = v.pipe(
+  v.object({
+    inputs: v.pipe(
+      v.array(SimplePublicObjectIdSchema),
+      v.description(
+        'An array of SimplePublicObjectId objects, each representing a unique identifier for a CRM object. This is used to specify the objects that are part of the batch operation.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents a batch input payload containing a list of simple public object IDs. This component is used when performing batch operations on multiple objects within HubSpot.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type BatchInputSimplePublicObjectIdSchema = v.InferOutput<
+  typeof BatchInputSimplePublicObjectIdSchema
+>
+
+export const BatchReadInputSimplePublicObjectIdSchema = v.pipe(
+  v.object({
+    idProperty: v.optional(
+      v.pipe(
+        v.string(),
+        v.description(
+          'When using a custom unique value property to retrieve records, the name of the property. Do not include this parameter if retrieving by record ID.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    inputs: v.pipe(
+      v.array(SimplePublicObjectIdSchema),
+      v.description(
+        'An array of SimplePublicObjectId objects, each representing an object to be read in the batch operation.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    properties: v.pipe(
+      v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+      v.description('Key-value pairs for setting properties for the new object.'),
+      v.metadata({ examples: [null] }),
+    ),
+    propertiesWithHistory: v.pipe(
+      v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+      v.description(
+        'Key-value pairs for setting properties for the new object and their histories.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Specifies the input for reading a batch of CRM objects, including arrays of object IDs, requested property names (with optional history), and an optional unique identifying property.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type BatchReadInputSimplePublicObjectIdSchema = v.InferOutput<
+  typeof BatchReadInputSimplePublicObjectIdSchema
+>
+
+export const ErrorDetailSchema = v.pipe(
+  v.object({
+    code: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('The status code associated with the error detail'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    context: v.optional(
+      v.pipe(
+        v.record(
+          v.string(),
+          v.pipe(
+            v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+            v.metadata({ examples: [null] }),
+          ),
+        ),
+        v.description('Context about the error condition'),
+        v.metadata({ examples: ['{missingScopes=[scope1, scope2]}'] }),
+      ),
+    ),
+    in: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('The name of the field or parameter in which the error was found.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    message: v.pipe(
+      v.string(),
+      v.description(
+        'A human readable message describing the error along with remediation steps where appropriate',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    subCategory: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('A specific category that contains more specific detail about the error'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+  }),
+  v.description(
+    'Represents detailed information about an error that occurred in the API. This component is used to provide additional context and specifics about errors, typically as part of an error response.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type ErrorDetailSchema = v.InferOutput<typeof ErrorDetailSchema>
+
+export const StandardErrorSchema = v.pipe(
+  v.object({
+    category: v.pipe(
+      v.string(),
+      v.description('The main category of the error.'),
+      v.metadata({ examples: [null] }),
+    ),
+    context: v.pipe(
+      v.record(
+        v.string(),
+        v.pipe(
+          v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+          v.metadata({ examples: [null] }),
+        ),
+      ),
+      v.description('Additional context-specific information related to the error.'),
+      v.metadata({ examples: [null] }),
+    ),
+    errors: v.pipe(
+      v.array(ErrorDetailSchema),
+      v.description('The detailed error objects.'),
+      v.metadata({ examples: [null] }),
+    ),
+    id: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('A unique ID for the error instance.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    links: v.pipe(
+      v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+      v.description('URLs linking to documentation or resources associated with the error.'),
+      v.metadata({ examples: [null] }),
+    ),
+    message: v.pipe(
+      v.string(),
+      v.description('A human-readable string describing the error and possible remediation steps.'),
+      v.metadata({ examples: [null] }),
+    ),
+    status: v.pipe(
+      v.string(),
+      v.description('The HTTP status code associated with the error.'),
+      v.metadata({ examples: [null] }),
+    ),
+    subCategory: v.optional(
+      v.pipe(
+        v.partial(v.object({})),
+        v.description('A more specific error category within each main category.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+  }),
+  v.description(
+    'Represents a standard error response in the HubSpot API, providing detailed information about an error that occurred during an API request.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type StandardErrorSchema = v.InferOutput<typeof StandardErrorSchema>
+
+export const PublicDefaultAssociationSchema = v.pipe(
+  v.object({
+    associationSpec: AssociationSpecSchema,
+    from: PublicObjectIdSchema,
+    to: PublicObjectIdSchema,
+  }),
+  v.description(
+    'The PublicDefaultAssociation component represents the default association configuration between two objects in HubSpot. It is used to define how objects are related to each other within the platform.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type PublicDefaultAssociationSchema = v.InferOutput<typeof PublicDefaultAssociationSchema>
+
+export const BatchResponsePublicDefaultAssociationSchema = v.pipe(
+  v.object({
+    completedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the batch processing was completed, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    errors: v.optional(
+      v.pipe(
+        v.array(StandardErrorSchema),
+        v.description(
+          'An array of StandardError objects detailing any errors that occurred during the batch operation.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    links: v.optional(
+      v.pipe(
+        v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+        v.description('An object containing relevant links related to the batch request.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    numErrors: v.optional(
+      v.pipe(
+        v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+        v.description('The total number of errors that occurred during the operation.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    requestedAt: v.optional(
+      v.pipe(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+        v.description(
+          'The timestamp when the batch request was initially made, in ISO 8601 format.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    results: v.pipe(
+      v.array(PublicDefaultAssociationSchema),
+      v.description(
+        'An array of PublicDefaultAssociation objects representing the results of the batch operation.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    startedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the batch processing began, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    status: v.pipe(
+      v.picklist(['CANCELED', 'COMPLETE', 'PENDING', 'PROCESSING']),
+      v.description(
+        'The status of the batch processing request: "PENDING", "PROCESSING", "CANCELLED", or "COMPLETE"',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description('The response returned after performing a batch operation on associations.'),
+  v.metadata({ examples: [null] }),
+)
+
+export type BatchResponsePublicDefaultAssociationSchema = v.InferOutput<
+  typeof BatchResponsePublicDefaultAssociationSchema
+>
+
+export const ValueWithTimestampSchema = v.pipe(
+  v.object({
+    sourceId: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('The unique ID of the property.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    sourceLabel: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('A human-readable label.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    sourceType: v.pipe(
+      v.string(),
+      v.description('The property type.'),
+      v.metadata({ examples: [null] }),
+    ),
+    timestamp: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the property was updated, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    updatedByUserId: v.optional(
+      v.pipe(
+        v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+        v.description('The ID of the user who last updated the property.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    value: v.pipe(
+      v.string(),
+      v.description('The property value.'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description('Property model that includes timestamp.'),
+  v.metadata({ examples: [null] }),
+)
+
+export type ValueWithTimestampSchema = v.InferOutput<typeof ValueWithTimestampSchema>
+
+export const PublicObjectWarningSchema = v.pipe(
+  v.object({
+    category: v.pipe(
+      v.string(),
+      v.description('A string representing the category of the warning.'),
+      v.metadata({ examples: [null] }),
+    ),
+    context: v.pipe(
+      v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+      v.description(
+        'An object providing additional context about the warning, with keys and values as strings.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    message: v.pipe(
+      v.string(),
+      v.description('A string containing the warning message.'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents a warning message related to a public object in HubSpot, providing details about the nature and context of the warning.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type PublicObjectWarningSchema = v.InferOutput<typeof PublicObjectWarningSchema>
+
+export const SimplePublicObjectSchema = v.pipe(
+  v.object({
+    archived: v.pipe(
+      v.boolean(),
+      v.description('Whether the object is archived.'),
+      v.metadata({ examples: [null] }),
+    ),
+    archivedAt: v.optional(
+      v.pipe(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+        v.description('The timestamp when the object was archived, in ISO 8601 format.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    createdAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the object was created, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    id: v.pipe(
+      v.string(),
+      v.description('The unique ID of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+    objectWriteTraceId: v.optional(
+      v.pipe(
+        v.string(),
+        v.description(
+          'An identifier used for tracing the creation or update request of the object.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    properties: v.pipe(
+      v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+      v.description('Key-value pairs representing the properties of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+    propertiesWithHistory: v.optional(
+      v.pipe(
+        v.record(
+          v.string(),
+          v.pipe(v.array(ValueWithTimestampSchema), v.metadata({ examples: [null] })),
+        ),
+        v.description(
+          'Key-value pairs representing the properties of the object along with their history.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    updatedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the object was last updated, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    url: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('A string representing the URL for this object.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    warnings: v.optional(
+      v.pipe(
+        v.array(PublicObjectWarningSchema),
+        v.description(
+          'An array of warnings related to this object, each containing a category, message, and context.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+  }),
+  v.description('A simple public object.'),
+  v.metadata({ examples: [null] }),
+)
+
+export type SimplePublicObjectSchema = v.InferOutput<typeof SimplePublicObjectSchema>
+
+export const BatchResponseSimplePublicObjectSchema = v.pipe(
+  v.object({
+    completedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the batch processing was completed, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    links: v.optional(
+      v.pipe(
+        v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+        v.description('An object containing relevant links related to the batch request.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    requestedAt: v.optional(
+      v.pipe(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+        v.description(
+          'The timestamp when the batch request was initially made, in ISO 8601 format.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    results: v.pipe(
+      v.array(SimplePublicObjectSchema),
+      v.description(
+        'An array of SimplePublicObject items representing the results of the batch operation.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    startedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the batch processing began, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    status: v.pipe(
+      v.picklist(['CANCELED', 'COMPLETE', 'PENDING', 'PROCESSING']),
+      v.description(
+        'The status of the batch processing request. The expected value is "COMPLETE".',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description('A public object batch response object'),
+  v.metadata({ examples: [null] }),
+)
+
+export type BatchResponseSimplePublicObjectSchema = v.InferOutput<
+  typeof BatchResponseSimplePublicObjectSchema
+>
+
+export const BatchResponseSimplePublicObjectWithErrorsSchema = v.pipe(
+  v.object({
+    completedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the batch process was completed, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    errors: v.optional(
+      v.pipe(
+        v.array(StandardErrorSchema),
+        v.description(
+          'An array of StandardError instances detailing any errors that occurred during the batch operation.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    links: v.optional(
+      v.pipe(
+        v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+        v.description('An object containing relevant links related to the batch request.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    numErrors: v.optional(
+      v.pipe(
+        v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+        v.description('The number of errors encountered during the batch process.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    requestedAt: v.optional(
+      v.pipe(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+        v.description('The timestamp when the batch process was initiated, in ISO 8601 format.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    results: v.pipe(
+      v.array(SimplePublicObjectSchema),
+      v.description(
+        'An array of SimplePublicObject instances representing the successful results of the batch operation.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    startedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the batch process began execution, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    status: v.pipe(
+      v.picklist(['CANCELED', 'COMPLETE', 'PENDING', 'PROCESSING']),
+      v.description(
+        'The status of the batch processing request - "PENDING", "PROCESSING", "CANCELLED", or "COMPLETE"',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents the result of a batch operation on CRM objects, including the processing status, batch results, timestamps, and a list of any errors encountered during the operation.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type BatchResponseSimplePublicObjectWithErrorsSchema = v.InferOutput<
+  typeof BatchResponseSimplePublicObjectWithErrorsSchema
+>
+
+export const SimplePublicUpsertObjectSchema = v.pipe(
+  v.object({
+    archived: v.pipe(
+      v.boolean(),
+      v.description('Whether the object is archived.'),
+      v.metadata({ examples: [null] }),
+    ),
+    archivedAt: v.optional(
+      v.pipe(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+        v.description('The timestamp when the object was archived, in ISO 8601 format.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    createdAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the object was created, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    id: v.pipe(
+      v.string(),
+      v.description('The unique ID of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+    new: v.pipe(
+      v.boolean(),
+      v.description('Whether the object is created.'),
+      v.metadata({ examples: [null] }),
+    ),
+    objectWriteTraceId: v.optional(
+      v.pipe(
+        v.string(),
+        v.description(
+          'An identifier used for tracing the creation or update request of the object.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    properties: v.pipe(
+      v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+      v.description('Key value pairs representing the properties of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+    propertiesWithHistory: v.optional(
+      v.pipe(
+        v.record(
+          v.string(),
+          v.pipe(v.array(ValueWithTimestampSchema), v.metadata({ examples: [null] })),
+        ),
+        v.description(
+          'Key-value pairs representing the properties of the object along with their history.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    updatedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the object was last updated, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    url: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('The URL associated with this object.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    warnings: v.optional(
+      v.pipe(
+        v.array(PublicObjectWarningSchema),
+        v.description(
+          'A list of warnings related to this object, each containing a category, message, and context.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+  }),
+  v.description('Represents a CRM object that has either been created or updated (upserted)'),
+  v.metadata({ examples: [null] }),
+)
+
+export type SimplePublicUpsertObjectSchema = v.InferOutput<typeof SimplePublicUpsertObjectSchema>
+
+export const BatchResponseSimplePublicUpsertObjectSchema = v.pipe(
+  v.object({
+    completedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the batch process was completed, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    links: v.optional(
+      v.pipe(
+        v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+        v.description('An object containing relevant links related to the batch request.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    requestedAt: v.optional(
+      v.pipe(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+        v.description('The timestamp when the batch process was initiated, in ISO 8601 format.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    results: v.pipe(
+      v.array(SimplePublicUpsertObjectSchema),
+      v.description(
+        'An array of objects representing the results of the batch upsert operation. Each object includes details about the created or updated CRM object.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    startedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the batch process began execution, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    status: v.pipe(
+      v.picklist(['CANCELED', 'COMPLETE', 'PENDING', 'PROCESSING']),
+      v.description(
+        'The status of the batch processing request. The expected value is "COMPLETE".',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents the result of a batch upsert operation, including the operation’s status, timestamps, and a list of successfully created or updated objects.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type BatchResponseSimplePublicUpsertObjectSchema = v.InferOutput<
+  typeof BatchResponseSimplePublicUpsertObjectSchema
+>
+
+export const BatchResponseSimplePublicUpsertObjectWithErrorsSchema = v.pipe(
+  v.object({
+    completedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the batch process was completed, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    errors: v.optional(
+      v.pipe(
+        v.array(StandardErrorSchema),
+        v.description(
+          'An array of errors that occurred during the batch operation. Each error is represented as a StandardError object.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    links: v.optional(
+      v.pipe(
+        v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+        v.description('An object containing relevant links related to the batch request.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    numErrors: v.optional(
+      v.pipe(
+        v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+        v.description('The number of errors encountered during the batch process.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    requestedAt: v.optional(
+      v.pipe(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+        v.description('The timestamp when the batch process was initiated, in ISO 8601 format.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    results: v.pipe(
+      v.array(SimplePublicUpsertObjectSchema),
+      v.description(
+        'An array of objects representing the results of the upsert operation. Each object is a SimplePublicUpsertObject.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    startedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the batch process began execution, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    status: v.pipe(
+      v.picklist(['CANCELED', 'COMPLETE', 'PENDING', 'PROCESSING']),
+      v.description(
+        'The status of the batch processing request. Can be: "PENDING", "PROCESSING", "CANCELLED", or "COMPLETE".',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents the response from a batch upsert operation, including the status, timestamps, successfully processed objects, and any errors that occurred during processing.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type BatchResponseSimplePublicUpsertObjectWithErrorsSchema = v.InferOutput<
+  typeof BatchResponseSimplePublicUpsertObjectWithErrorsSchema
+>
+
+export const NextPageSchema = v.pipe(
+  v.object({
+    after: v.pipe(
+      v.string(),
+      v.description('A paging cursor token for retrieving subsequent pages.'),
+      v.metadata({ examples: [null] }),
+    ),
+    link: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('A URL that can be used to retrieve the next page results.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+  }),
+  v.description(
+    'Specifies the paging information needed to retrieve the next set of results in a paginated API response',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type NextPageSchema = v.InferOutput<typeof NextPageSchema>
+
+export const PreviousPageSchema = v.pipe(
+  v.object({
+    before: v.pipe(
+      v.string(),
+      v.description('A paging cursor token for retrieving previous pages.'),
+      v.metadata({ examples: [null] }),
+    ),
+    link: v.optional(
+      v.pipe(
+        v.string(),
+        v.description("A URL that can be used to retrieve the previous pages' results."),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+  }),
+  v.description(
+    'specifies the paging information needed to retrieve the previous set of results in a paginated API response',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type PreviousPageSchema = v.InferOutput<typeof PreviousPageSchema>
+
+export const PagingSchema = v.pipe(
+  v.partial(v.object({ next: NextPageSchema, prev: PreviousPageSchema })),
+  v.description(
+    'Represents the pagination information for navigating through a list of results in the API. It provides details on how to access the previous or next set of results.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type PagingSchema = v.InferOutput<typeof PagingSchema>
+
+export const CollectionResponseAssociatedIdSchema = v.pipe(
+  v.object({
+    paging: v.optional(PagingSchema),
+    results: v.pipe(
+      v.array(AssociatedIdSchema),
+      v.description(
+        'An array of associated IDs, where each ID represents a linked object. The items in this array are of the type AssociatedId.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents a collection of associated IDs returned by an API request, including pagination details for navigating through the results.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type CollectionResponseAssociatedIdSchema = v.InferOutput<
+  typeof CollectionResponseAssociatedIdSchema
+>
+
+export const ForwardPagingSchema = v.pipe(
+  v.partial(v.object({ next: NextPageSchema })),
+  v.description(
+    'Paging information for forward-only pagination. Contains the next page reference when more results are available; omitted or empty on the last page.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type ForwardPagingSchema = v.InferOutput<typeof ForwardPagingSchema>
+
+export const MultiAssociatedObjectWithLabelSchema = v.pipe(
+  v.object({
+    associationTypes: v.pipe(
+      v.array(AssociationSpecWithLabelSchema),
+      v.description(
+        'An array of association specifications, each including a label. Each item in the array is an object that defines the type and category of the association.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    toObjectId: v.pipe(
+      v.string(),
+      v.description('Target unique ID of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents an object that is associated with multiple other objects, with optional context.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type MultiAssociatedObjectWithLabelSchema = v.InferOutput<
+  typeof MultiAssociatedObjectWithLabelSchema
+>
+
+export const CollectionResponseMultiAssociatedObjectWithLabelForwardPagingSchema = v.pipe(
+  v.object({
+    paging: v.optional(ForwardPagingSchema),
+    results: v.pipe(
+      v.array(MultiAssociatedObjectWithLabelSchema),
+      v.description(
+        'An array of objects, each representing an association with multiple labels. Each object includes details of the associated object and the labels applied to it.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents a paginated collection of objects that are associated with multiple labels, including the results and pagination details. This component is used when retrieving associated objects with specific labels in a forward-paging manner.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type CollectionResponseMultiAssociatedObjectWithLabelForwardPagingSchema = v.InferOutput<
+  typeof CollectionResponseMultiAssociatedObjectWithLabelForwardPagingSchema
+>
+
+export const SimplePublicObjectWithAssociationsSchema = v.pipe(
+  v.object({
+    archived: v.pipe(
+      v.boolean(),
+      v.description('Whether the object is archived.'),
+      v.metadata({ examples: [null] }),
+    ),
+    archivedAt: v.optional(
+      v.pipe(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        ),
+        v.description('The timestamp when the object was archived, in ISO 8601 format.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    associations: v.optional(
+      v.pipe(
+        v.record(v.string(), CollectionResponseAssociatedIdSchema),
+        v.description('A list defining relationships with other objects.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    createdAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the object was created, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    id: v.pipe(
+      v.string(),
+      v.description('The unique ID of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+    objectWriteTraceId: v.optional(
+      v.pipe(
+        v.string(),
+        v.description(
+          'An identifier used for tracing the creation or update request of the object.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    properties: v.pipe(
+      v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+      v.description('Key value pairs representing the properties of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+    propertiesWithHistory: v.optional(
+      v.pipe(
+        v.record(
+          v.string(),
+          v.pipe(v.array(ValueWithTimestampSchema), v.metadata({ examples: [null] })),
+        ),
+        v.description(
+          'Key-value pairs representing the properties of the object along with their history.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    updatedAt: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('The timestamp when the object was last updated, in ISO 8601 format.'),
+      v.metadata({ examples: [null] }),
+    ),
+    url: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('The URL link to access this object.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    warnings: v.optional(
+      v.pipe(
+        v.array(PublicObjectWarningSchema),
+        v.description(
+          'A list of warnings associated with this object, each containing a category, message, and context.',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+  }),
+  v.description(
+    'Represents a CRM object along with its properties, timestamps, and a set of associated object IDs grouped by association type.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type SimplePublicObjectWithAssociationsSchema = v.InferOutput<
+  typeof SimplePublicObjectWithAssociationsSchema
+>
+
+export const CollectionResponseSimplePublicObjectWithAssociationsForwardPagingSchema = v.pipe(
+  v.object({
+    paging: v.optional(ForwardPagingSchema),
+    results: v.pipe(
+      v.array(SimplePublicObjectWithAssociationsSchema),
+      v.description(
+        'An array of SimplePublicObjectWithAssociations objects, each representing a CRM object along with its associated data.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents a paginated collection response that includes simple public objects with their associations. This component is used to handle the results and pagination details when retrieving a list of objects from the API.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type CollectionResponseSimplePublicObjectWithAssociationsForwardPagingSchema = v.InferOutput<
+  typeof CollectionResponseSimplePublicObjectWithAssociationsForwardPagingSchema
+>
+
+export const CollectionResponseWithTotalSimplePublicObjectSchema = v.pipe(
+  v.object({
+    paging: v.optional(PagingSchema),
+    results: v.pipe(
+      v.array(SimplePublicObjectSchema),
+      v.description(
+        'An array of SimplePublicObject items, each representing a CRM object with its basic properties.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    total: v.pipe(
+      v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+      v.description('The number of available results'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents a list of simple objects returned from an API request, along with the total count of objects available.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type CollectionResponseWithTotalSimplePublicObjectSchema = v.InferOutput<
+  typeof CollectionResponseWithTotalSimplePublicObjectSchema
+>
+
+export const ErrorSchema = v.pipe(
+  v.object({
+    category: v.pipe(
+      v.string(),
+      v.description('The error category'),
+      v.metadata({ examples: [null] }),
+    ),
+    context: v.optional(
+      v.pipe(
+        v.record(
+          v.string(),
+          v.pipe(
+            v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+            v.metadata({ examples: [null] }),
+          ),
+        ),
+        v.description('Context about the error condition'),
+        v.metadata({
+          examples: ['{invalidPropertyName=[propertyValue], missingScopes=[scope1, scope2]}'],
+        }),
+      ),
+    ),
+    correlationId: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      ),
+      v.description(
+        'A unique identifier for the request. Include this value with any error reports or support tickets',
+      ),
+      v.metadata({ examples: ['aeb5f871-7f07-4993-9211-075dc63e7cbf'] }),
+    ),
+    errors: v.optional(
+      v.pipe(
+        v.array(ErrorDetailSchema),
+        v.description('further information about the error'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    links: v.optional(
+      v.pipe(
+        v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+        v.description(
+          'A map of link names to associated URIs containing documentation about the error or recommended remediation steps',
+        ),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    message: v.pipe(
+      v.string(),
+      v.description(
+        'A human readable message describing the error along with remediation steps where appropriate',
+      ),
+      v.metadata({ examples: ['An error occurred'] }),
+    ),
+    subCategory: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('A specific category that contains more specific detail about the error'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+  }),
+  v.description(
+    'Represents an error response returned by the API when an operation fails. This component is used in various endpoints to provide detailed information about the error encountered.',
+  ),
+  v.metadata({
+    examples: [
+      {
+        message: 'Invalid input (details will vary based on the error)',
+        correlationId: 'aeb5f871-7f07-4993-9211-075dc63e7cbf',
+        category: 'VALIDATION_ERROR',
+        links: { 'knowledge-base': 'https://www.hubspot.com/products/service/knowledge-base' },
+      },
+    ],
+  }),
+)
+
+export type ErrorSchema = v.InferOutput<typeof ErrorSchema>
+
+export const FilterSchema = v.pipe(
+  v.object({
+    highValue: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('The upper boundary value when using ranged-based filters.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    operator: v.pipe(
+      v.picklist([
+        'BETWEEN',
+        'CONTAINS_TOKEN',
+        'EQ',
+        'GT',
+        'GTE',
+        'HAS_PROPERTY',
+        'IN',
+        'LT',
+        'LTE',
+        'NEQ',
+        'NOT_CONTAINS_TOKEN',
+        'NOT_HAS_PROPERTY',
+        'NOT_IN',
+      ]),
+      v.description(
+        "The operator that defines the type of comparison to be made. Valid values include 'EQ', 'NEQ', 'LT', 'LTE', 'GT', 'GTE', 'BETWEEN', 'IN', 'NOT_IN', 'HAS_PROPERTY', 'NOT_HAS_PROPERTY', 'CONTAINS_TOKEN', and 'NOT_CONTAINS_TOKEN'.",
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    propertyName: v.pipe(
+      v.string(),
+      v.description('The name of the property to apply the filter to.'),
+      v.metadata({ examples: [null] }),
+    ),
+    value: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('The value to match against the property.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    values: v.optional(
+      v.pipe(
+        v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+        v.description('The values to match against the property.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+  }),
+  v.description(
+    'Defines a single condition for searching CRM objects, specifying the property to filter on, the operator to use (such as equals, greater than, or contains), and the value(s) to compare against. ',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type FilterSchema = v.InferOutput<typeof FilterSchema>
+
+export const FilterGroupSchema = v.pipe(
+  v.object({
+    filters: v.pipe(
+      v.array(FilterSchema),
+      v.description(
+        'An array of filter objects that define the criteria for filtering. Each filter specifies conditions such as property name, value, and operator.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents a group of filters used to query data within HubSpot. This component is used to define criteria for filtering records in various API endpoints.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type FilterGroupSchema = v.InferOutput<typeof FilterGroupSchema>
+
+export const LabelsBetweenObjectPairSchema = v.pipe(
+  v.object({
+    fromObjectId: v.pipe(
+      v.string(),
+      v.description('Source unique ID of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+    fromObjectTypeId: v.pipe(
+      v.string(),
+      v.description('Source object type.'),
+      v.metadata({ examples: [null] }),
+    ),
+    labels: v.pipe(
+      v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+      v.description(
+        'An array of strings representing the labels that describe the nature of the association between the two objects.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    toObjectId: v.pipe(
+      v.string(),
+      v.description('Target unique ID of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+    toObjectTypeId: v.pipe(
+      v.string(),
+      v.description('Target object type.'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description('The relationship descriptors applicable between two object types.'),
+  v.metadata({ examples: [null] }),
+)
+
+export type LabelsBetweenObjectPairSchema = v.InferOutput<typeof LabelsBetweenObjectPairSchema>
+
+export const PublicGdprDeleteInputSchema = v.pipe(
+  v.object({
+    idProperty: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('The name of a property whose values are unique for this object'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    objectId: v.pipe(
+      v.string(),
+      v.description('The unique ID of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'An input that contains the information required to process a public GDPR data deletion request.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type PublicGdprDeleteInputSchema = v.InferOutput<typeof PublicGdprDeleteInputSchema>
+
+export const PublicMergeInputSchema = v.pipe(
+  v.object({
+    objectIdToMerge: v.pipe(
+      v.string(),
+      v.description('The ID of the object that will be merged into the primary object.'),
+      v.metadata({ examples: [null] }),
+    ),
+    primaryObjectId: v.pipe(
+      v.string(),
+      v.description('The ID of the object that will remain after the merge.'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description('Input data for merging two records.'),
+  v.metadata({ examples: [null] }),
+)
+
+export type PublicMergeInputSchema = v.InferOutput<typeof PublicMergeInputSchema>
+
+export const PublicObjectSearchRequestSchema = v.pipe(
+  v.object({
+    after: v.pipe(
+      v.string(),
+      v.description('A paging cursor token for retrieving subsequent pages.'),
+      v.metadata({ examples: [null] }),
+    ),
+    filterGroups: v.pipe(
+      v.array(FilterGroupSchema),
+      v.description('Up to 6 groups of filters defining additional query criteria.'),
+      v.metadata({ examples: [null] }),
+    ),
+    limit: v.pipe(
+      v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+      v.description('The maximum results to return, up to 200 objects.'),
+      v.metadata({ examples: [null] }),
+    ),
+    properties: v.pipe(
+      v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+      v.description('A list of property names to include in the response.'),
+      v.metadata({ examples: [null] }),
+    ),
+    query: v.optional(
+      v.pipe(
+        v.string(),
+        v.description('The search query string, up to 3000 characters.'),
+        v.metadata({ examples: [null] }),
+      ),
+    ),
+    sorts: v.pipe(
+      v.array(v.pipe(v.string(), v.metadata({ examples: [null] }))),
+      v.description('Specifies sorting order based on object properties.'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description('Describes a search request'),
+  v.metadata({ examples: [null] }),
+)
+
+export type PublicObjectSearchRequestSchema = v.InferOutput<typeof PublicObjectSearchRequestSchema>
+
+export const SimplePublicObjectInputSchema = v.pipe(
+  v.object({
+    properties: v.pipe(
+      v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+      v.description('Key value pairs representing the properties of the object.'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Represents the input required to update a CRM object, containing an object with property names and their corresponding values.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type SimplePublicObjectInputSchema = v.InferOutput<typeof SimplePublicObjectInputSchema>
+
+export const SimplePublicObjectInputForCreateSchema = v.pipe(
+  v.object({
+    associations: v.pipe(
+      v.array(PublicAssociationsForObjectSchema),
+      v.description(
+        'An array of associations that link this object to other objects. Each association is defined by a PublicAssociationsForObject schema.',
+      ),
+      v.metadata({ examples: [null] }),
+    ),
+    properties: v.pipe(
+      v.record(v.string(), v.pipe(v.string(), v.metadata({ examples: [null] }))),
+      v.description('Key-value pairs for setting properties for the new object.'),
+      v.metadata({ examples: [null] }),
+    ),
+  }),
+  v.description(
+    'Is the input object used to create a new CRM object, containing the properties to be set and optional associations to link the new record with other CRM objects.',
+  ),
+  v.metadata({ examples: [null] }),
+)
+
+export type SimplePublicObjectInputForCreateSchema = v.InferOutput<
+  typeof SimplePublicObjectInputForCreateSchema
+>

@@ -1,0 +1,47 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import {
+  ValidationExceptionSchema,
+  JobNotFoundExceptionSchema,
+  GetJobDetailsOutputSchema,
+  GetJobDetailsInputSchema,
+} from '../components'
+
+export const xAmzTargetCodePipeline20150709GetJobDetailsHandler = new Hono().post(
+  '/#X-Amz-Target=CodePipeline_20150709.GetJobDetails',
+  describeRoute({
+    operationId: 'GetJobDetails',
+    description:
+      '<p>Returns information about a job. Used for custom actions only.</p> <important> <p>When this API is called, CodePipeline returns temporary credentials for the S3 bucket used to store artifacts for the pipeline, if the action requires access to that S3 bucket for input or output artifacts. This API also returns any secret values defined for the action.</p> </important>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(GetJobDetailsOutputSchema) } },
+      },
+      '480': {
+        description: 'ValidationException',
+        content: { 'application/json': { schema: resolver(ValidationExceptionSchema) } },
+      },
+      '481': {
+        description: 'JobNotFoundException',
+        content: { 'application/json': { schema: resolver(JobNotFoundExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    v.object({
+      'x-amz-content-sha256': v.optional(v.string()),
+      'x-amz-date': v.optional(v.string()),
+      'x-amz-algorithm': v.optional(v.string()),
+      'x-amz-credential': v.optional(v.string()),
+      'x-amz-security-token': v.optional(v.string()),
+      'x-amz-signature': v.optional(v.string()),
+      'x-amz-signedheaders': v.optional(v.string()),
+      'x-amz-target': v.literal('CodePipeline_20150709.GetJobDetails'),
+    }),
+  ),
+  validator('json', GetJobDetailsInputSchema),
+  (c) => { throw new Error('Not implemented') },
+)

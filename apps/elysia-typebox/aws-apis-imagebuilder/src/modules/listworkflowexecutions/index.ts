@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  CallRateLimitExceededExceptionSchema,
+  ClientExceptionSchema,
+  DateTimeSchema,
+  ForbiddenExceptionSchema,
+  ImageBuildMessageSchema,
+  ImageBuildVersionArnSchema,
+  InvalidPaginationTokenExceptionSchema,
+  InvalidRequestExceptionSchema,
+  ListWorkflowExecutionsResponseSchema,
+  NonEmptyStringSchema,
+  PaginationTokenSchema,
+  ServiceExceptionSchema,
+  ServiceUnavailableExceptionSchema,
+  WorkflowBuildVersionArnSchema,
+  WorkflowExecutionIdSchema,
+  WorkflowExecutionMessageSchema,
+  WorkflowExecutionMetadataSchema,
+  WorkflowExecutionStatusSchema,
+  WorkflowExecutionsListSchema,
+  WorkflowStepCountSchema,
+  WorkflowTypeSchema,
+} from '../../components/schemas'
+import { ListworkflowexecutionsModel } from './model'
+
+export const listworkflowexecutions = new Elysia()
+  .model({
+    CallRateLimitExceededException: CallRateLimitExceededExceptionSchema,
+    ClientException: ClientExceptionSchema,
+    DateTime: DateTimeSchema,
+    ForbiddenException: ForbiddenExceptionSchema,
+    ImageBuildMessage: ImageBuildMessageSchema,
+    ImageBuildVersionArn: ImageBuildVersionArnSchema,
+    InvalidPaginationTokenException: InvalidPaginationTokenExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    ListWorkflowExecutionsResponse: ListWorkflowExecutionsResponseSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    PaginationToken: PaginationTokenSchema,
+    ServiceException: ServiceExceptionSchema,
+    ServiceUnavailableException: ServiceUnavailableExceptionSchema,
+    WorkflowBuildVersionArn: WorkflowBuildVersionArnSchema,
+    WorkflowExecutionId: WorkflowExecutionIdSchema,
+    WorkflowExecutionMessage: WorkflowExecutionMessageSchema,
+    WorkflowExecutionMetadata: WorkflowExecutionMetadataSchema,
+    WorkflowExecutionStatus: WorkflowExecutionStatusSchema,
+    WorkflowExecutionsList: WorkflowExecutionsListSchema,
+    WorkflowStepCount: WorkflowStepCountSchema,
+    WorkflowType: WorkflowTypeSchema,
+  })
+  .post('/ListWorkflowExecutions', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: ListworkflowexecutionsModel.ListWorkflowExecutionsQuery,
+    headers: ListworkflowexecutionsModel.ListWorkflowExecutionsHeaders,
+    body: ListworkflowexecutionsModel.ListWorkflowExecutionsBody,
+    response: {
+      200: 'ListWorkflowExecutionsResponse',
+      480: 'ServiceException',
+      481: 'ClientException',
+      482: 'ServiceUnavailableException',
+      483: 'InvalidRequestException',
+      484: 'InvalidPaginationTokenException',
+      485: 'ForbiddenException',
+      486: 'CallRateLimitExceededException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Returns a list of workflow runtime instance metadata objects for a specific image build version.',
+      operationId: 'ListWorkflowExecutions',
+    },
+  })

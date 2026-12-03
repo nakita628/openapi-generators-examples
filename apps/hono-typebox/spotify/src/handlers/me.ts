@@ -12,7 +12,11 @@ export const meHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -24,7 +28,13 @@ export const meHandler = new Hono()
             .Encode((value) => String(value)),
         ),
         offset: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
@@ -84,7 +94,11 @@ export const meHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -96,7 +110,13 @@ export const meHandler = new Hono()
             .Encode((value) => String(value)),
         ),
         offset: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
@@ -195,7 +215,11 @@ export const meHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -207,7 +231,13 @@ export const meHandler = new Hono()
             .Encode((value) => String(value)),
         ),
         offset: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
@@ -302,7 +332,11 @@ export const meHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -314,7 +348,13 @@ export const meHandler = new Hono()
             .Encode((value) => String(value)),
         ),
         offset: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
@@ -409,7 +449,11 @@ export const meHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -421,7 +465,13 @@ export const meHandler = new Hono()
             .Encode((value) => String(value)),
         ),
         offset: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
@@ -500,7 +550,11 @@ export const meHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -512,7 +566,13 @@ export const meHandler = new Hono()
             .Encode((value) => String(value)),
         ),
         offset: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
@@ -610,7 +670,11 @@ export const meHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -875,7 +939,13 @@ export const meHandler = new Hono()
     tbValidator(
       'query',
       Type.Object({
-        position_ms: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+        position_ms: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
           .Decode((value) => Number(value))
           .Encode((value) => String(value)),
         device_id: Type.Optional(
@@ -915,7 +985,13 @@ export const meHandler = new Hono()
     tbValidator(
       'query',
       Type.Object({
-        volume_percent: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+        volume_percent: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
           .Decode((value) => Number(value))
           .Encode((value) => String(value)),
         device_id: Type.Optional(
@@ -935,7 +1011,10 @@ export const meHandler = new Hono()
       'query',
       Type.Object({
         state: Codec(
-          Type.String({ pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i }),
+          Type.String({
+            pattern:
+              '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+          }),
         )
           .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
           .Encode((value) => (value ? 'true' : 'false')),
@@ -959,7 +1038,11 @@ export const meHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -971,12 +1054,24 @@ export const meHandler = new Hono()
             .Encode((value) => String(value)),
         ),
         after: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
         before: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
@@ -1023,7 +1118,11 @@ export const meHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -1035,7 +1134,13 @@ export const meHandler = new Hono()
             .Encode((value) => String(value)),
         ),
         offset: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
@@ -1060,7 +1165,11 @@ export const meHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -1072,7 +1181,13 @@ export const meHandler = new Hono()
             .Encode((value) => String(value)),
         ),
         offset: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),

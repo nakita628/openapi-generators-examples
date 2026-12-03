@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// API Reference v0, official OpenAPI spec:
+// https://github.com/getsentry/sentry-api-schema/blob/d8e95f7f3c95b8aa5f60983f6f2239b71ac529d6/openapi-derefed.json
+export default defineConfig({ input: 'https://raw.githubusercontent.com/getsentry/sentry-api-schema/main/openapi-derefed.json', output: '.', mode: 'server', schema: 'arktype' })

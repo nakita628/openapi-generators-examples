@@ -1,0 +1,16 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import {
+  CancelReplicationTaskAssessmentRunMessageSchema,
+  CancelReplicationTaskAssessmentRunResponseSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetAmazonDMSv20160101CancelReplicationTaskAssessmentRunRouter = t.router({
+  postXAmzTargetAmazonDMSv20160101CancelReplicationTaskAssessmentRun: t.procedure
+    .input(CancelReplicationTaskAssessmentRunMessageSchema)
+    .output(CancelReplicationTaskAssessmentRunResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

@@ -1,0 +1,147 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AllowListCriteriaSchema,
+  AllowListStatusSchema,
+  AllowListStatusCodeSchema,
+  AllowListSummarySchema,
+  ConflictExceptionSchema,
+  CreateAllowListResponseSchema,
+  DeleteAllowListResponseSchema,
+  GetAllowListResponseSchema,
+  InternalServerExceptionSchema,
+  ListAllowListsResponseSchema,
+  ResourceNotFoundExceptionSchema,
+  S3WordsListSchema,
+  ServiceQuotaExceededExceptionSchema,
+  TagMapSchema,
+  ThrottlingExceptionSchema,
+  UpdateAllowListResponseSchema,
+  ValidationExceptionSchema,
+  ListOfAllowListSummarySchema,
+  StringSchema,
+  StringMin1Max1024PatternSSSchema,
+  StringMin1Max128PatternSchema,
+  StringMin1Max512PatternSSSchema,
+  StringMin22Max22PatternAZ0922Schema,
+  StringMin3Max255PatternAZaZ093255Schema,
+  StringMin71Max89PatternArnAwsAwsCnAwsUsGovMacie2AZ19920D12AllowListAZ0922Schema,
+  TimestampIso8601Schema,
+} from '../../components/schemas'
+import { AllowListsModel } from './model'
+
+export const allowLists = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AllowListCriteria: AllowListCriteriaSchema,
+    AllowListStatus: AllowListStatusSchema,
+    AllowListStatusCode: AllowListStatusCodeSchema,
+    AllowListSummary: AllowListSummarySchema,
+    ConflictException: ConflictExceptionSchema,
+    CreateAllowListResponse: CreateAllowListResponseSchema,
+    DeleteAllowListResponse: DeleteAllowListResponseSchema,
+    GetAllowListResponse: GetAllowListResponseSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ListAllowListsResponse: ListAllowListsResponseSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    S3WordsList: S3WordsListSchema,
+    ServiceQuotaExceededException: ServiceQuotaExceededExceptionSchema,
+    TagMap: TagMapSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    UpdateAllowListResponse: UpdateAllowListResponseSchema,
+    ValidationException: ValidationExceptionSchema,
+    ListOfAllowListSummary: ListOfAllowListSummarySchema,
+    String: StringSchema,
+    StringMin1Max1024PatternSS: StringMin1Max1024PatternSSSchema,
+    StringMin1Max128Pattern: StringMin1Max128PatternSchema,
+    StringMin1Max512PatternSS: StringMin1Max512PatternSSSchema,
+    StringMin22Max22PatternAZ0922: StringMin22Max22PatternAZ0922Schema,
+    StringMin3Max255PatternAZaZ093255: StringMin3Max255PatternAZaZ093255Schema,
+    StringMin71Max89PatternArnAwsAwsCnAwsUsGovMacie2AZ19920D12AllowListAZ0922:
+      StringMin71Max89PatternArnAwsAwsCnAwsUsGovMacie2AZ19920D12AllowListAZ0922Schema,
+    TimestampIso8601: TimestampIso8601Schema,
+  })
+  .get('/allow-lists', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: AllowListsModel.ListAllowListsQuery,
+    headers: AllowListsModel.ListAllowListsHeaders,
+    response: {
+      200: 'ListAllowListsResponse',
+      480: 'ThrottlingException',
+      481: 'ValidationException',
+      482: 'InternalServerException',
+      483: 'AccessDeniedException',
+    },
+    detail: {
+      tags: [],
+      description: 'Retrieves a subset of information about all the allow lists for an account.',
+      operationId: 'ListAllowLists',
+    },
+  })
+  .post('/allow-lists', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: AllowListsModel.CreateAllowListHeaders,
+    body: AllowListsModel.CreateAllowListBody,
+    response: {
+      200: 'CreateAllowListResponse',
+      480: 'ValidationException',
+      481: 'InternalServerException',
+      482: 'ServiceQuotaExceededException',
+      483: 'AccessDeniedException',
+      484: 'ResourceNotFoundException',
+      485: 'ThrottlingException',
+      486: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description: 'Creates and defines the settings for an allow list.',
+      operationId: 'CreateAllowList',
+    },
+  })
+  .get('/allow-lists/:id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: AllowListsModel.GetAllowListParams,
+    headers: AllowListsModel.GetAllowListHeaders,
+    response: {
+      200: 'GetAllowListResponse',
+      480: 'ResourceNotFoundException',
+      481: 'ThrottlingException',
+      482: 'ValidationException',
+      483: 'InternalServerException',
+      484: 'AccessDeniedException',
+    },
+    detail: {
+      tags: [],
+      description: 'Retrieves the settings and status of an allow list.',
+      operationId: 'GetAllowList',
+    },
+  })
+  .put('/allow-lists/:id', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: AllowListsModel.UpdateAllowListParams,
+    headers: AllowListsModel.UpdateAllowListHeaders,
+    body: AllowListsModel.UpdateAllowListBody,
+    response: {
+      200: 'UpdateAllowListResponse',
+      480: 'ResourceNotFoundException',
+      481: 'ThrottlingException',
+      482: 'ValidationException',
+      483: 'InternalServerException',
+      484: 'AccessDeniedException',
+    },
+    detail: {
+      tags: [],
+      description: 'Updates the settings for an allow list.',
+      operationId: 'UpdateAllowList',
+    },
+  })
+  .delete('/allow-lists/:id', ({ params, query, headers }) => { throw new Error('Not implemented') }, {
+    params: AllowListsModel.DeleteAllowListParams,
+    query: AllowListsModel.DeleteAllowListQuery,
+    headers: AllowListsModel.DeleteAllowListHeaders,
+    response: {
+      200: 'DeleteAllowListResponse',
+      480: 'ResourceNotFoundException',
+      481: 'ThrottlingException',
+      482: 'ValidationException',
+      483: 'InternalServerException',
+      484: 'AccessDeniedException',
+    },
+    detail: { tags: [], description: 'Deletes an allow list.', operationId: 'DeleteAllowList' },
+  })

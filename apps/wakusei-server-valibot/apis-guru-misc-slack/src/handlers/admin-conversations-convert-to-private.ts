@@ -1,0 +1,19 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import { DefsOkTrueSchema } from '../components'
+
+export const postAdminConversationsConvertToPrivate = os
+  .route({
+    method: 'POST',
+    path: '/admin.conversations.convertToPrivate',
+    tags: ['admin.conversations', 'admin'],
+    description: 'Convert a public channel to a private channel.',
+    successDescription: 'Typical success response',
+  })
+  .output(
+    v.pipe(
+      v.strictObject({ ok: DefsOkTrueSchema }),
+      v.description('Schema for successful response of admin.conversations.convertToPrivate'),
+    ),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

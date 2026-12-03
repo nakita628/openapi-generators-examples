@@ -1,0 +1,60 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import {
+  InvalidRequestExceptionSchema,
+  NotFoundExceptionSchema,
+  InternalServiceExceptionSchema,
+  UnsupportedRegionExceptionSchema,
+  DescribeMatchmakingRuleSetsOutputSchema,
+  DescribeMatchmakingRuleSetsInputSchema,
+} from '../components'
+
+export const xAmzTargetGameLiftDescribeMatchmakingRuleSetsHandler = new Hono().post(
+  '/#X-Amz-Target=GameLift.DescribeMatchmakingRuleSets',
+  describeRoute({
+    operationId: 'DescribeMatchmakingRuleSets',
+    description:
+      '<p>Retrieves the details for FlexMatch matchmaking rule sets. You can request all existing rule sets for the Region, or provide a list of one or more rule set names. When requesting multiple items, use the pagination parameters to retrieve results as a set of sequential pages. If successful, a rule set is returned for each requested name. </p> <p> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/gamelift/latest/flexmatchguide/match-rulesets.html">Build a rule set</a> </p> </li> </ul>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: {
+          'application/json': { schema: resolver(DescribeMatchmakingRuleSetsOutputSchema) },
+        },
+      },
+      '480': {
+        description: 'InvalidRequestException',
+        content: { 'application/json': { schema: resolver(InvalidRequestExceptionSchema) } },
+      },
+      '481': {
+        description: 'InternalServiceException',
+        content: { 'application/json': { schema: resolver(InternalServiceExceptionSchema) } },
+      },
+      '482': {
+        description: 'NotFoundException',
+        content: { 'application/json': { schema: resolver(NotFoundExceptionSchema) } },
+      },
+      '483': {
+        description: 'UnsupportedRegionException',
+        content: { 'application/json': { schema: resolver(UnsupportedRegionExceptionSchema) } },
+      },
+    },
+  }),
+  validator('query', v.partial(v.object({ Limit: v.string(), NextToken: v.string() }))),
+  validator(
+    'header',
+    v.object({
+      'x-amz-content-sha256': v.optional(v.string()),
+      'x-amz-date': v.optional(v.string()),
+      'x-amz-algorithm': v.optional(v.string()),
+      'x-amz-credential': v.optional(v.string()),
+      'x-amz-security-token': v.optional(v.string()),
+      'x-amz-signature': v.optional(v.string()),
+      'x-amz-signedheaders': v.optional(v.string()),
+      'x-amz-target': v.literal('GameLift.DescribeMatchmakingRuleSets'),
+    }),
+  ),
+  validator('json', DescribeMatchmakingRuleSetsInputSchema),
+  (c) => { throw new Error('Not implemented') },
+)

@@ -1,4 +1,4 @@
-import { Elysia, t } from 'elysia'
+import { Elysia } from 'elysia'
 import {
   AccountEnumStatusSchema,
   AccountEnumTypeSchema,
@@ -19,7 +19,6 @@ import {
   ApiV2010AccountCallSchema,
   ApiV2010AccountCallCallEventSchema,
   ApiV2010AccountCallCallNotificationSchema,
-  ApiV2010AccountCallCallNotificationInstanceSchema,
   ApiV2010AccountCallCallRecordingSchema,
   ApiV2010AccountCallPaymentsSchema,
   ApiV2010AccountCallRealtimeTranscriptionSchema,
@@ -44,7 +43,6 @@ import {
   ApiV2010AccountNewKeySchema,
   ApiV2010AccountNewSigningKeySchema,
   ApiV2010AccountNotificationSchema,
-  ApiV2010AccountNotificationInstanceSchema,
   ApiV2010AccountOutgoingCallerIdSchema,
   ApiV2010AccountQueueSchema,
   ApiV2010AccountQueueMemberSchema,
@@ -150,7 +148,6 @@ export const _20100401 = new Elysia()
     ApiV2010AccountCall: ApiV2010AccountCallSchema,
     ApiV2010AccountCallCallEvent: ApiV2010AccountCallCallEventSchema,
     ApiV2010AccountCallCallNotification: ApiV2010AccountCallCallNotificationSchema,
-    ApiV2010AccountCallCallNotificationInstance: ApiV2010AccountCallCallNotificationInstanceSchema,
     ApiV2010AccountCallCallRecording: ApiV2010AccountCallCallRecordingSchema,
     ApiV2010AccountCallPayments: ApiV2010AccountCallPaymentsSchema,
     ApiV2010AccountCallRealtimeTranscription: ApiV2010AccountCallRealtimeTranscriptionSchema,
@@ -182,7 +179,6 @@ export const _20100401 = new Elysia()
     ApiV2010AccountNewKey: ApiV2010AccountNewKeySchema,
     ApiV2010AccountNewSigningKey: ApiV2010AccountNewSigningKeySchema,
     ApiV2010AccountNotification: ApiV2010AccountNotificationSchema,
-    ApiV2010AccountNotificationInstance: ApiV2010AccountNotificationInstanceSchema,
     ApiV2010AccountOutgoingCallerId: ApiV2010AccountOutgoingCallerIdSchema,
     ApiV2010AccountQueue: ApiV2010AccountQueueSchema,
     ApiV2010AccountQueueMember: ApiV2010AccountQueueMemberSchema,
@@ -313,29 +309,6 @@ export const _20100401 = new Elysia()
       security: [{ accountSid_authToken: [] }],
     },
   })
-  .get('/2010-04-01/Accounts/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchAccountParams,
-    response: { 200: 'ApiV2010Account' },
-    detail: {
-      tags: ['Api20100401Account'],
-      summary: 'Fetch the account specified by the provided Account Sid',
-      description: 'Fetch the account specified by the provided Account Sid',
-      operationId: 'FetchAccount',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post('/2010-04-01/Accounts/:Sid.json', ({ params, body }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.UpdateAccountParams,
-    body: _20100401Model.UpdateAccountBody,
-    response: { 200: 'ApiV2010Account', 409: _20100401Model.UpdateAccountResponse409 },
-    detail: {
-      tags: ['Api20100401Account'],
-      summary: 'Modify the properties of a given Account',
-      description: 'Modify the properties of a given Account',
-      operationId: 'UpdateAccount',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
   .get('/2010-04-01/Accounts/:AccountSid/Addresses.json', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.ListAddressParams,
     query: _20100401Model.ListAddressQuery,
@@ -353,34 +326,6 @@ export const _20100401 = new Elysia()
     detail: {
       tags: ['Api20100401Address'],
       operationId: 'CreateAddress',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .get('/2010-04-01/Accounts/:AccountSid/Addresses/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchAddressParams,
-    response: { 200: 'ApiV2010AccountAddress' },
-    detail: {
-      tags: ['Api20100401Address'],
-      operationId: 'FetchAddress',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post('/2010-04-01/Accounts/:AccountSid/Addresses/:Sid.json', ({ params, body }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.UpdateAddressParams,
-    body: _20100401Model.UpdateAddressBody,
-    response: { 200: 'ApiV2010AccountAddress' },
-    detail: {
-      tags: ['Api20100401Address'],
-      operationId: 'UpdateAddress',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .delete('/2010-04-01/Accounts/:AccountSid/Addresses/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.DeleteAddressParams,
-    response: { 204: t.Void() },
-    detail: {
-      tags: ['Api20100401Address'],
-      operationId: 'DeleteAddress',
       security: [{ accountSid_authToken: [] }],
     },
   })
@@ -410,55 +355,6 @@ export const _20100401 = new Elysia()
       security: [{ accountSid_authToken: [] }],
     },
   })
-  .get('/2010-04-01/Accounts/:AccountSid/Applications/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchApplicationParams,
-    response: { 200: 'ApiV2010AccountApplication' },
-    detail: {
-      tags: ['Api20100401Application'],
-      summary: 'Fetch the application specified by the provided sid',
-      description: 'Fetch the application specified by the provided sid',
-      operationId: 'FetchApplication',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post('/2010-04-01/Accounts/:AccountSid/Applications/:Sid.json', ({ params, body }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.UpdateApplicationParams,
-    body: _20100401Model.UpdateApplicationBody,
-    response: { 200: 'ApiV2010AccountApplication' },
-    detail: {
-      tags: ['Api20100401Application'],
-      summary: "Updates the application's properties",
-      description: "Updates the application's properties",
-      operationId: 'UpdateApplication',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .delete('/2010-04-01/Accounts/:AccountSid/Applications/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.DeleteApplicationParams,
-    response: { 204: t.Void() },
-    detail: {
-      tags: ['Api20100401Application'],
-      summary: 'Delete the application by the specified application sid',
-      description: 'Delete the application by the specified application sid',
-      operationId: 'DeleteApplication',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .get(
-    '/2010-04-01/Accounts/:AccountSid/AuthorizedConnectApps/:ConnectAppSid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchAuthorizedConnectAppParams,
-      response: { 200: 'ApiV2010AccountAuthorizedConnectApp' },
-      detail: {
-        tags: ['Api20100401AuthorizedConnectApp'],
-        summary: 'Fetch an instance of an authorized-connect-app',
-        description: 'Fetch an instance of an authorized-connect-app',
-        operationId: 'FetchAuthorizedConnectApp',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
   .get('/2010-04-01/Accounts/:AccountSid/AuthorizedConnectApps.json', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.ListAuthorizedConnectAppParams,
     query: _20100401Model.ListAuthorizedConnectAppQuery,
@@ -483,19 +379,6 @@ export const _20100401 = new Elysia()
       security: [{ accountSid_authToken: [] }],
     },
   })
-  .get(
-    '/2010-04-01/Accounts/:AccountSid/AvailablePhoneNumbers/:CountryCode.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchAvailablePhoneNumberCountryParams,
-      response: { 200: 'ApiV2010AccountAvailablePhoneNumberCountry' },
-      detail: {
-        tags: ['Api20100401AvailablePhoneNumberCountry'],
-        operationId: 'FetchAvailablePhoneNumberCountry',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
   .get(
     '/2010-04-01/Accounts/:AccountSid/AvailablePhoneNumbers/:CountryCode/Local.json',
     ({ params, query }) => { throw new Error('Not implemented') },
@@ -633,42 +516,6 @@ export const _20100401 = new Elysia()
       security: [{ accountSid_authToken: [] }],
     },
   })
-  .get('/2010-04-01/Accounts/:AccountSid/Calls/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchCallParams,
-    response: { 200: 'ApiV2010AccountCall' },
-    detail: {
-      tags: ['Api20100401Call'],
-      summary: 'Fetch the call specified by the provided Call SID',
-      description: 'Fetch the call specified by the provided Call SID',
-      operationId: 'FetchCall',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post('/2010-04-01/Accounts/:AccountSid/Calls/:Sid.json', ({ params, body }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.UpdateCallParams,
-    body: _20100401Model.UpdateCallBody,
-    response: { 200: 'ApiV2010AccountCall' },
-    detail: {
-      tags: ['Api20100401Call'],
-      summary: 'Initiates a call redirect or terminates a call',
-      description: 'Initiates a call redirect or terminates a call',
-      operationId: 'UpdateCall',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .delete('/2010-04-01/Accounts/:AccountSid/Calls/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.DeleteCallParams,
-    response: { 204: t.Void() },
-    detail: {
-      tags: ['Api20100401Call'],
-      summary:
-        'Delete a Call record from your account. Once the record is deleted, it will no longer appear in the API and Account Portal logs.',
-      description:
-        'Delete a Call record from your account. Once the record is deleted, it will no longer appear in the API and Account Portal logs.',
-      operationId: 'DeleteCall',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
   .get('/2010-04-01/Accounts/:AccountSid/Calls/:CallSid/Events.json', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.ListCallEventParams,
     query: _20100401Model.ListCallEventQuery,
@@ -681,19 +528,6 @@ export const _20100401 = new Elysia()
       security: [{ accountSid_authToken: [] }],
     },
   })
-  .get(
-    '/2010-04-01/Accounts/:AccountSid/Calls/:CallSid/Notifications/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchCallNotificationParams,
-      response: { 200: 'ApiV2010AccountCallCallNotificationInstance' },
-      detail: {
-        tags: ['Api20100401CallNotification'],
-        operationId: 'FetchCallNotification',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
   .get(
     '/2010-04-01/Accounts/:AccountSid/Calls/:CallSid/Notifications.json',
     ({ params, query }) => { throw new Error('Not implemented') },
@@ -743,74 +577,6 @@ export const _20100401 = new Elysia()
       },
     },
   )
-  .get('/2010-04-01/Accounts/:AccountSid/Calls/:CallSid/Recordings/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchCallRecordingParams,
-    response: { 200: 'ApiV2010AccountCallCallRecording' },
-    detail: {
-      tags: ['Api20100401CallRecording'],
-      summary: 'Fetch an instance of a recording for a call',
-      description: 'Fetch an instance of a recording for a call',
-      operationId: 'FetchCallRecording',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post(
-    '/2010-04-01/Accounts/:AccountSid/Calls/:CallSid/Recordings/:Sid.json',
-    ({ params, body }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.UpdateCallRecordingParams,
-      body: _20100401Model.UpdateCallRecordingBody,
-      response: {
-        200: 'ApiV2010AccountCallCallRecording',
-        408: _20100401Model.UpdateCallRecordingResponse408,
-      },
-      detail: {
-        tags: ['Api20100401CallRecording'],
-        summary:
-          'Changes the status of the recording to paused, stopped, or in-progress. Note: Pass `Twilio.CURRENT` instead of recording sid to reference current active recording.',
-        description:
-          'Changes the status of the recording to paused, stopped, or in-progress. Note: Pass `Twilio.CURRENT` instead of recording sid to reference current active recording.',
-        operationId: 'UpdateCallRecording',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/Calls/:CallSid/Recordings/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteCallRecordingParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401CallRecording'],
-        summary: 'Delete a recording from your account',
-        description: 'Delete a recording from your account',
-        operationId: 'DeleteCallRecording',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .get('/2010-04-01/Accounts/:AccountSid/Conferences/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchConferenceParams,
-    response: { 200: 'ApiV2010AccountConference' },
-    detail: {
-      tags: ['Api20100401Conference'],
-      summary: 'Fetch an instance of a conference',
-      description: 'Fetch an instance of a conference',
-      operationId: 'FetchConference',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post('/2010-04-01/Accounts/:AccountSid/Conferences/:Sid.json', ({ params, body }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.UpdateConferenceParams,
-    body: _20100401Model.UpdateConferenceBody,
-    response: { 200: 'ApiV2010AccountConference' },
-    detail: {
-      tags: ['Api20100401Conference'],
-      operationId: 'UpdateConference',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
   .get('/2010-04-01/Accounts/:AccountSid/Conferences.json', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.ListConferenceParams,
     query: _20100401Model.ListConferenceQuery,
@@ -840,88 +606,6 @@ export const _20100401 = new Elysia()
       },
     },
   )
-  .get(
-    '/2010-04-01/Accounts/:AccountSid/Conferences/:ConferenceSid/Recordings/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchConferenceRecordingParams,
-      response: { 200: 'ApiV2010AccountConferenceConferenceRecording' },
-      detail: {
-        tags: ['Api20100401ConferenceRecording'],
-        summary: 'Fetch an instance of a recording for a call',
-        description: 'Fetch an instance of a recording for a call',
-        operationId: 'FetchConferenceRecording',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .post(
-    '/2010-04-01/Accounts/:AccountSid/Conferences/:ConferenceSid/Recordings/:Sid.json',
-    ({ params, body }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.UpdateConferenceRecordingParams,
-      body: _20100401Model.UpdateConferenceRecordingBody,
-      response: { 200: 'ApiV2010AccountConferenceConferenceRecording' },
-      detail: {
-        tags: ['Api20100401ConferenceRecording'],
-        summary:
-          'Changes the status of the recording to paused, stopped, or in-progress. Note: To use `Twilio.CURRENT`, pass it as recording sid.',
-        description:
-          'Changes the status of the recording to paused, stopped, or in-progress. Note: To use `Twilio.CURRENT`, pass it as recording sid.',
-        operationId: 'UpdateConferenceRecording',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/Conferences/:ConferenceSid/Recordings/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteConferenceRecordingParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401ConferenceRecording'],
-        summary: 'Delete a recording from your account',
-        description: 'Delete a recording from your account',
-        operationId: 'DeleteConferenceRecording',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .get('/2010-04-01/Accounts/:AccountSid/ConnectApps/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchConnectAppParams,
-    response: { 200: 'ApiV2010AccountConnectApp' },
-    detail: {
-      tags: ['Api20100401ConnectApp'],
-      summary: 'Fetch an instance of a connect-app',
-      description: 'Fetch an instance of a connect-app',
-      operationId: 'FetchConnectApp',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post('/2010-04-01/Accounts/:AccountSid/ConnectApps/:Sid.json', ({ params, body }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.UpdateConnectAppParams,
-    body: _20100401Model.UpdateConnectAppBody,
-    response: { 200: 'ApiV2010AccountConnectApp' },
-    detail: {
-      tags: ['Api20100401ConnectApp'],
-      summary: 'Update a connect-app with the specified parameters',
-      description: 'Update a connect-app with the specified parameters',
-      operationId: 'UpdateConnectApp',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .delete('/2010-04-01/Accounts/:AccountSid/ConnectApps/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.DeleteConnectAppParams,
-    response: { 204: t.Void() },
-    detail: {
-      tags: ['Api20100401ConnectApp'],
-      summary: 'Delete an instance of a connect-app',
-      description: 'Delete an instance of a connect-app',
-      operationId: 'DeleteConnectApp',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
   .get('/2010-04-01/Accounts/:AccountSid/ConnectApps.json', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.ListConnectAppParams,
     query: _20100401Model.ListConnectAppQuery,
@@ -949,45 +633,6 @@ export const _20100401 = new Elysia()
       },
     },
   )
-  .get('/2010-04-01/Accounts/:AccountSid/IncomingPhoneNumbers/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchIncomingPhoneNumberParams,
-    response: { 200: 'ApiV2010AccountIncomingPhoneNumber' },
-    detail: {
-      tags: ['Api20100401IncomingPhoneNumber'],
-      summary: 'Fetch an incoming-phone-number belonging to the account used to make the request.',
-      description:
-        'Fetch an incoming-phone-number belonging to the account used to make the request.',
-      operationId: 'FetchIncomingPhoneNumber',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post(
-    '/2010-04-01/Accounts/:AccountSid/IncomingPhoneNumbers/:Sid.json',
-    ({ params, body }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.UpdateIncomingPhoneNumberParams,
-      body: _20100401Model.UpdateIncomingPhoneNumberBody,
-      response: { 200: 'ApiV2010AccountIncomingPhoneNumber' },
-      detail: {
-        tags: ['Api20100401IncomingPhoneNumber'],
-        summary: 'Update an incoming-phone-number instance.',
-        description: 'Update an incoming-phone-number instance.',
-        operationId: 'UpdateIncomingPhoneNumber',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete('/2010-04-01/Accounts/:AccountSid/IncomingPhoneNumbers/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.DeleteIncomingPhoneNumberParams,
-    response: { 204: t.Void() },
-    detail: {
-      tags: ['Api20100401IncomingPhoneNumber'],
-      summary: 'Delete a phone-numbers belonging to the account used to make the request.',
-      description: 'Delete a phone-numbers belonging to the account used to make the request.',
-      operationId: 'DeleteIncomingPhoneNumber',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
   .get('/2010-04-01/Accounts/:AccountSid/IncomingPhoneNumbers.json', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.ListIncomingPhoneNumberParams,
     query: _20100401Model.ListIncomingPhoneNumberQuery,
@@ -1014,37 +659,6 @@ export const _20100401 = new Elysia()
       security: [{ accountSid_authToken: [] }],
     },
   })
-  .get(
-    '/2010-04-01/Accounts/:AccountSid/IncomingPhoneNumbers/:ResourceSid/AssignedAddOns/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchIncomingPhoneNumberAssignedAddOnParams,
-      response: { 200: 'ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn' },
-      detail: {
-        tags: ['Api20100401AssignedAddOn'],
-        summary: 'Fetch an instance of an Add-on installation currently assigned to this Number.',
-        description:
-          'Fetch an instance of an Add-on installation currently assigned to this Number.',
-        operationId: 'FetchIncomingPhoneNumberAssignedAddOn',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/IncomingPhoneNumbers/:ResourceSid/AssignedAddOns/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteIncomingPhoneNumberAssignedAddOnParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401AssignedAddOn'],
-        summary: 'Remove the assignment of an Add-on installation from the Number specified.',
-        description: 'Remove the assignment of an Add-on installation from the Number specified.',
-        operationId: 'DeleteIncomingPhoneNumberAssignedAddOn',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
   .get(
     '/2010-04-01/Accounts/:AccountSid/IncomingPhoneNumbers/:ResourceSid/AssignedAddOns.json',
     ({ params, query }) => { throw new Error('Not implemented') },
@@ -1073,23 +687,6 @@ export const _20100401 = new Elysia()
         summary: 'Assign an Add-on installation to the Number specified.',
         description: 'Assign an Add-on installation to the Number specified.',
         operationId: 'CreateIncomingPhoneNumberAssignedAddOn',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .get(
-    '/2010-04-01/Accounts/:AccountSid/IncomingPhoneNumbers/:ResourceSid/AssignedAddOns/:AssignedAddOnSid/Extensions/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchIncomingPhoneNumberAssignedAddOnExtensionParams,
-      response: {
-        200: 'ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension',
-      },
-      detail: {
-        tags: ['Api20100401AssignedAddOnExtension'],
-        summary: 'Fetch an instance of an Extension for the Assigned Add-on.',
-        description: 'Fetch an instance of an Extension for the Assigned Add-on.',
-        operationId: 'FetchIncomingPhoneNumberAssignedAddOnExtension',
         security: [{ accountSid_authToken: [] }],
       },
     },
@@ -1194,34 +791,6 @@ export const _20100401 = new Elysia()
       },
     },
   )
-  .get('/2010-04-01/Accounts/:AccountSid/Keys/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchKeyParams,
-    response: { 200: 'ApiV2010AccountKey' },
-    detail: {
-      tags: ['Api20100401Key'],
-      operationId: 'FetchKey',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post('/2010-04-01/Accounts/:AccountSid/Keys/:Sid.json', ({ params, body }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.UpdateKeyParams,
-    body: _20100401Model.UpdateKeyBody,
-    response: { 200: 'ApiV2010AccountKey' },
-    detail: {
-      tags: ['Api20100401Key'],
-      operationId: 'UpdateKey',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .delete('/2010-04-01/Accounts/:AccountSid/Keys/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.DeleteKeyParams,
-    response: { 204: t.Void() },
-    detail: {
-      tags: ['Api20100401Key'],
-      operationId: 'DeleteKey',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
   .get('/2010-04-01/Accounts/:AccountSid/Keys.json', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.ListKeyParams,
     query: _20100401Model.ListKeyQuery,
@@ -1243,36 +812,6 @@ export const _20100401 = new Elysia()
     },
   })
   .get(
-    '/2010-04-01/Accounts/:AccountSid/Messages/:MessageSid/Media/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchMediaParams,
-      response: { 200: 'ApiV2010AccountMessageMedia' },
-      detail: {
-        tags: ['Api20100401MediaInstance'],
-        summary: 'Fetch a single Media resource associated with a specific Message resource',
-        description: 'Fetch a single Media resource associated with a specific Message resource',
-        operationId: 'FetchMedia',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/Messages/:MessageSid/Media/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteMediaParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401MediaInstance'],
-        summary: 'Delete the Media resource.',
-        description: 'Delete the Media resource.',
-        operationId: 'DeleteMedia',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .get(
     '/2010-04-01/Accounts/:AccountSid/Messages/:MessageSid/Media.json',
     ({ params, query }) => { throw new Error('Not implemented') },
     {
@@ -1284,39 +823,6 @@ export const _20100401 = new Elysia()
         summary: 'Read a list of Media resources associated with a specific Message resource',
         description: 'Read a list of Media resources associated with a specific Message resource',
         operationId: 'ListMedia',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .get(
-    '/2010-04-01/Accounts/:AccountSid/Queues/:QueueSid/Members/:CallSid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchMemberParams,
-      response: { 200: 'ApiV2010AccountQueueMember' },
-      detail: {
-        tags: ['Api20100401Member'],
-        summary: 'Fetch a specific member from the queue',
-        description: 'Fetch a specific member from the queue',
-        operationId: 'FetchMember',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .post(
-    '/2010-04-01/Accounts/:AccountSid/Queues/:QueueSid/Members/:CallSid.json',
-    ({ params, body }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.UpdateMemberParams,
-      body: _20100401Model.UpdateMemberBody,
-      response: { 200: 'ApiV2010AccountQueueMember' },
-      detail: {
-        tags: ['Api20100401Member'],
-        summary:
-          "Dequeue a member from a queue and have the member's call begin executing the TwiML document at that URL",
-        description:
-          "Dequeue a member from a queue and have the member's call begin executing the TwiML document at that URL",
-        operationId: 'UpdateMember',
         security: [{ accountSid_authToken: [] }],
       },
     },
@@ -1361,42 +867,6 @@ export const _20100401 = new Elysia()
       security: [{ accountSid_authToken: [] }],
     },
   })
-  .get('/2010-04-01/Accounts/:AccountSid/Messages/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchMessageParams,
-    response: { 200: 'ApiV2010AccountMessage' },
-    detail: {
-      tags: ['Api20100401Message'],
-      summary: 'Fetch a specific Message',
-      description: 'Fetch a specific Message',
-      operationId: 'FetchMessage',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post('/2010-04-01/Accounts/:AccountSid/Messages/:Sid.json', ({ params, body }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.UpdateMessageParams,
-    body: _20100401Model.UpdateMessageBody,
-    response: { 200: 'ApiV2010AccountMessage' },
-    detail: {
-      tags: ['Api20100401Message'],
-      summary:
-        'Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent messages)',
-      description:
-        'Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent messages)',
-      operationId: 'UpdateMessage',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .delete('/2010-04-01/Accounts/:AccountSid/Messages/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.DeleteMessageParams,
-    response: { 204: t.Void() },
-    detail: {
-      tags: ['Api20100401Message'],
-      summary: 'Deletes a Message resource from your account',
-      description: 'Deletes a Message resource from your account',
-      operationId: 'DeleteMessage',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
   .post(
     '/2010-04-01/Accounts/:AccountSid/Messages/:MessageSid/Feedback.json',
     ({ params, body }) => { throw new Error('Not implemented') },
@@ -1437,17 +907,6 @@ export const _20100401 = new Elysia()
       security: [{ accountSid_authToken: [] }],
     },
   })
-  .get('/2010-04-01/Accounts/:AccountSid/Notifications/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchNotificationParams,
-    response: { 200: 'ApiV2010AccountNotificationInstance' },
-    detail: {
-      tags: ['Api20100401Notification'],
-      summary: 'Fetch a notification belonging to the account used to make the request',
-      description: 'Fetch a notification belonging to the account used to make the request',
-      operationId: 'FetchNotification',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
   .get('/2010-04-01/Accounts/:AccountSid/Notifications.json', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.ListNotificationParams,
     query: _20100401Model.ListNotificationQuery,
@@ -1458,40 +917,6 @@ export const _20100401 = new Elysia()
       description:
         'Retrieve a list of notifications belonging to the account used to make the request',
       operationId: 'ListNotification',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .get('/2010-04-01/Accounts/:AccountSid/OutgoingCallerIds/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchOutgoingCallerIdParams,
-    response: { 200: 'ApiV2010AccountOutgoingCallerId' },
-    detail: {
-      tags: ['Api20100401OutgoingCallerId'],
-      summary: 'Fetch an outgoing-caller-id belonging to the account used to make the request',
-      description: 'Fetch an outgoing-caller-id belonging to the account used to make the request',
-      operationId: 'FetchOutgoingCallerId',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post('/2010-04-01/Accounts/:AccountSid/OutgoingCallerIds/:Sid.json', ({ params, body }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.UpdateOutgoingCallerIdParams,
-    body: _20100401Model.UpdateOutgoingCallerIdBody,
-    response: { 200: 'ApiV2010AccountOutgoingCallerId' },
-    detail: {
-      tags: ['Api20100401OutgoingCallerId'],
-      summary: 'Updates the caller-id',
-      description: 'Updates the caller-id',
-      operationId: 'UpdateOutgoingCallerId',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .delete('/2010-04-01/Accounts/:AccountSid/OutgoingCallerIds/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.DeleteOutgoingCallerIdParams,
-    response: { 204: t.Void() },
-    detail: {
-      tags: ['Api20100401OutgoingCallerId'],
-      summary: 'Delete the caller-id specified from the account',
-      description: 'Delete the caller-id specified from the account',
-      operationId: 'DeleteOutgoingCallerId',
       security: [{ accountSid_authToken: [] }],
     },
   })
@@ -1519,52 +944,6 @@ export const _20100401 = new Elysia()
       security: [{ accountSid_authToken: [] }],
     },
   })
-  .get(
-    '/2010-04-01/Accounts/:AccountSid/Conferences/:ConferenceSid/Participants/:CallSid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchParticipantParams,
-      response: { 200: 'ApiV2010AccountConferenceParticipant' },
-      detail: {
-        tags: ['Api20100401Participant'],
-        summary: 'Fetch an instance of a participant',
-        description: 'Fetch an instance of a participant',
-        operationId: 'FetchParticipant',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .post(
-    '/2010-04-01/Accounts/:AccountSid/Conferences/:ConferenceSid/Participants/:CallSid.json',
-    ({ params, body }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.UpdateParticipantParams,
-      body: _20100401Model.UpdateParticipantBody,
-      response: { 200: 'ApiV2010AccountConferenceParticipant' },
-      detail: {
-        tags: ['Api20100401Participant'],
-        summary: 'Update the properties of the participant',
-        description: 'Update the properties of the participant',
-        operationId: 'UpdateParticipant',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/Conferences/:ConferenceSid/Participants/:CallSid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteParticipantParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401Participant'],
-        summary: 'Kick a participant from a given conference',
-        description: 'Kick a participant from a given conference',
-        operationId: 'DeleteParticipant',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
   .get(
     '/2010-04-01/Accounts/:AccountSid/Conferences/:ConferenceSid/Participants.json',
     ({ params, query }) => { throw new Error('Not implemented') },
@@ -1609,56 +988,6 @@ export const _20100401 = new Elysia()
       security: [{ accountSid_authToken: [] }],
     },
   })
-  .post(
-    '/2010-04-01/Accounts/:AccountSid/Calls/:CallSid/Payments/:Sid.json',
-    ({ params, body }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.UpdatePaymentsParams,
-      body: _20100401Model.UpdatePaymentsBody,
-      response: { 202: 'ApiV2010AccountCallPayments' },
-      detail: {
-        tags: ['Api20100401Payment'],
-        summary: 'update an instance of payments with different phases of payment flows.',
-        description: 'update an instance of payments with different phases of payment flows.',
-        operationId: 'UpdatePayments',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .get('/2010-04-01/Accounts/:AccountSid/Queues/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchQueueParams,
-    response: { 200: 'ApiV2010AccountQueue' },
-    detail: {
-      tags: ['Api20100401Queue'],
-      summary: 'Fetch an instance of a queue identified by the QueueSid',
-      description: 'Fetch an instance of a queue identified by the QueueSid',
-      operationId: 'FetchQueue',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post('/2010-04-01/Accounts/:AccountSid/Queues/:Sid.json', ({ params, body }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.UpdateQueueParams,
-    body: _20100401Model.UpdateQueueBody,
-    response: { 200: 'ApiV2010AccountQueue' },
-    detail: {
-      tags: ['Api20100401Queue'],
-      summary: 'Update the queue with the new parameters',
-      description: 'Update the queue with the new parameters',
-      operationId: 'UpdateQueue',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .delete('/2010-04-01/Accounts/:AccountSid/Queues/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.DeleteQueueParams,
-    response: { 204: t.Void() },
-    detail: {
-      tags: ['Api20100401Queue'],
-      summary: 'Remove an empty queue',
-      description: 'Remove an empty queue',
-      operationId: 'DeleteQueue',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
   .get('/2010-04-01/Accounts/:AccountSid/Queues.json', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.ListQueueParams,
     query: _20100401Model.ListQueueQuery,
@@ -1699,47 +1028,6 @@ export const _20100401 = new Elysia()
       },
     },
   )
-  .post(
-    '/2010-04-01/Accounts/:AccountSid/Calls/:CallSid/Transcriptions/:Sid.json',
-    ({ params, body }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.UpdateRealtimeTranscriptionParams,
-      body: _20100401Model.UpdateRealtimeTranscriptionBody,
-      response: { 200: 'ApiV2010AccountCallRealtimeTranscription' },
-      detail: {
-        tags: ['Api20100401CallTranscription'],
-        summary:
-          'Stop a Transcription using either the SID of the Transcription resource or the `name` used when creating the resource',
-        description:
-          'Stop a Transcription using either the SID of the Transcription resource or the `name` used when creating the resource',
-        operationId: 'UpdateRealtimeTranscription',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .get('/2010-04-01/Accounts/:AccountSid/Recordings/:Sid.json', ({ params, query }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchRecordingParams,
-    query: _20100401Model.FetchRecordingQuery,
-    response: { 200: 'ApiV2010AccountRecording' },
-    detail: {
-      tags: ['Api20100401Recording'],
-      summary: 'Fetch an instance of a recording',
-      description: 'Fetch an instance of a recording',
-      operationId: 'FetchRecording',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .delete('/2010-04-01/Accounts/:AccountSid/Recordings/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.DeleteRecordingParams,
-    response: { 204: t.Void() },
-    detail: {
-      tags: ['Api20100401Recording'],
-      summary: 'Delete a recording from your account',
-      description: 'Delete a recording from your account',
-      operationId: 'DeleteRecording',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
   .get('/2010-04-01/Accounts/:AccountSid/Recordings.json', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.ListRecordingParams,
     query: _20100401Model.ListRecordingQuery,
@@ -1754,36 +1042,6 @@ export const _20100401 = new Elysia()
     },
   })
   .get(
-    '/2010-04-01/Accounts/:AccountSid/Recordings/:RecordingSid/AddOnResults/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchRecordingAddOnResultParams,
-      response: { 200: 'ApiV2010AccountRecordingRecordingAddOnResult' },
-      detail: {
-        tags: ['Api20100401AddOnResult'],
-        summary: 'Fetch an instance of an AddOnResult',
-        description: 'Fetch an instance of an AddOnResult',
-        operationId: 'FetchRecordingAddOnResult',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/Recordings/:RecordingSid/AddOnResults/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteRecordingAddOnResultParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401AddOnResult'],
-        summary: 'Delete a result and purge all associated Payloads',
-        description: 'Delete a result and purge all associated Payloads',
-        operationId: 'DeleteRecordingAddOnResult',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .get(
     '/2010-04-01/Accounts/:AccountSid/Recordings/:RecordingSid/AddOnResults.json',
     ({ params, query }) => { throw new Error('Not implemented') },
     {
@@ -1795,36 +1053,6 @@ export const _20100401 = new Elysia()
         summary: 'Retrieve a list of results belonging to the recording',
         description: 'Retrieve a list of results belonging to the recording',
         operationId: 'ListRecordingAddOnResult',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .get(
-    '/2010-04-01/Accounts/:AccountSid/Recordings/:RecordingSid/AddOnResults/:AddOnResultSid/Payloads/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchRecordingAddOnResultPayloadParams,
-      response: { 200: 'ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload' },
-      detail: {
-        tags: ['Api20100401Payload'],
-        summary: 'Fetch an instance of a result payload',
-        description: 'Fetch an instance of a result payload',
-        operationId: 'FetchRecordingAddOnResultPayload',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/Recordings/:RecordingSid/AddOnResults/:AddOnResultSid/Payloads/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteRecordingAddOnResultPayloadParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401Payload'],
-        summary: 'Delete a payload from the result along with all associated Data',
-        description: 'Delete a payload from the result along with all associated Data',
-        operationId: 'DeleteRecordingAddOnResultPayload',
         security: [{ accountSid_authToken: [] }],
       },
     },
@@ -1863,32 +1091,6 @@ export const _20100401 = new Elysia()
     },
   )
   .get(
-    '/2010-04-01/Accounts/:AccountSid/Recordings/:RecordingSid/Transcriptions/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchRecordingTranscriptionParams,
-      response: { 200: 'ApiV2010AccountRecordingRecordingTranscription' },
-      detail: {
-        tags: ['Api20100401RecordingTranscription'],
-        operationId: 'FetchRecordingTranscription',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/Recordings/:RecordingSid/Transcriptions/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteRecordingTranscriptionParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401RecordingTranscription'],
-        operationId: 'DeleteRecordingTranscription',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .get(
     '/2010-04-01/Accounts/:AccountSid/Recordings/:RecordingSid/Transcriptions.json',
     ({ params, query }) => { throw new Error('Not implemented') },
     {
@@ -1902,29 +1104,6 @@ export const _20100401 = new Elysia()
       },
     },
   )
-  .get('/2010-04-01/Accounts/:AccountSid/SMS/ShortCodes/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchShortCodeParams,
-    response: { 200: 'ApiV2010AccountShortCode' },
-    detail: {
-      tags: ['Api20100401ShortCode'],
-      summary: 'Fetch an instance of a short code',
-      description: 'Fetch an instance of a short code',
-      operationId: 'FetchShortCode',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post('/2010-04-01/Accounts/:AccountSid/SMS/ShortCodes/:Sid.json', ({ params, body }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.UpdateShortCodeParams,
-    body: _20100401Model.UpdateShortCodeBody,
-    response: { 200: 'ApiV2010AccountShortCode' },
-    detail: {
-      tags: ['Api20100401ShortCode'],
-      summary: 'Update a short code with the following parameters',
-      description: 'Update a short code with the following parameters',
-      operationId: 'UpdateShortCode',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
   .get('/2010-04-01/Accounts/:AccountSid/SMS/ShortCodes.json', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.ListShortCodeParams,
     query: _20100401Model.ListShortCodeQuery,
@@ -1935,34 +1114,6 @@ export const _20100401 = new Elysia()
       description:
         'Retrieve a list of short-codes belonging to the account used to make the request',
       operationId: 'ListShortCode',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .get('/2010-04-01/Accounts/:AccountSid/SigningKeys/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchSigningKeyParams,
-    response: { 200: 'ApiV2010AccountSigningKey' },
-    detail: {
-      tags: ['Api20100401SigningKey'],
-      operationId: 'FetchSigningKey',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post('/2010-04-01/Accounts/:AccountSid/SigningKeys/:Sid.json', ({ params, body }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.UpdateSigningKeyParams,
-    body: _20100401Model.UpdateSigningKeyBody,
-    response: { 200: 'ApiV2010AccountSigningKey' },
-    detail: {
-      tags: ['Api20100401SigningKey'],
-      operationId: 'UpdateSigningKey',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .delete('/2010-04-01/Accounts/:AccountSid/SigningKeys/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.DeleteSigningKeyParams,
-    response: { 204: t.Void() },
-    detail: {
-      tags: ['Api20100401SigningKey'],
-      operationId: 'DeleteSigningKey',
       security: [{ accountSid_authToken: [] }],
     },
   })
@@ -1998,38 +1149,6 @@ export const _20100401 = new Elysia()
         summary: 'Create a new credential list mapping resource',
         description: 'Create a new credential list mapping resource',
         operationId: 'CreateSipAuthCallsCredentialListMapping',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .get(
-    '/2010-04-01/Accounts/:AccountSid/SIP/Domains/:DomainSid/Auth/Calls/CredentialListMappings/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchSipAuthCallsCredentialListMappingParams,
-      response: {
-        200: 'ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping',
-      },
-      detail: {
-        tags: ['Api20100401AuthCallsCredentialListMapping'],
-        summary: 'Fetch a specific instance of a credential list mapping',
-        description: 'Fetch a specific instance of a credential list mapping',
-        operationId: 'FetchSipAuthCallsCredentialListMapping',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/SIP/Domains/:DomainSid/Auth/Calls/CredentialListMappings/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteSipAuthCallsCredentialListMappingParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401AuthCallsCredentialListMapping'],
-        summary: 'Delete a credential list mapping from the requested domain',
-        description: 'Delete a credential list mapping from the requested domain',
-        operationId: 'DeleteSipAuthCallsCredentialListMapping',
         security: [{ accountSid_authToken: [] }],
       },
     },
@@ -2071,38 +1190,6 @@ export const _20100401 = new Elysia()
     },
   )
   .get(
-    '/2010-04-01/Accounts/:AccountSid/SIP/Domains/:DomainSid/Auth/Calls/IpAccessControlListMappings/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchSipAuthCallsIpAccessControlListMappingParams,
-      response: {
-        200: 'ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsIpAccessControlListMapping',
-      },
-      detail: {
-        tags: ['Api20100401AuthCallsIpAccessControlListMapping'],
-        summary: 'Fetch a specific instance of an IP Access Control List mapping',
-        description: 'Fetch a specific instance of an IP Access Control List mapping',
-        operationId: 'FetchSipAuthCallsIpAccessControlListMapping',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/SIP/Domains/:DomainSid/Auth/Calls/IpAccessControlListMappings/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteSipAuthCallsIpAccessControlListMappingParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401AuthCallsIpAccessControlListMapping'],
-        summary: 'Delete an IP Access Control List mapping from the requested domain',
-        description: 'Delete an IP Access Control List mapping from the requested domain',
-        operationId: 'DeleteSipAuthCallsIpAccessControlListMapping',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .get(
     '/2010-04-01/Accounts/:AccountSid/SIP/Domains/:DomainSid/Auth/Registrations/CredentialListMappings.json',
     ({ params, query }) => { throw new Error('Not implemented') },
     {
@@ -2139,38 +1226,6 @@ export const _20100401 = new Elysia()
     },
   )
   .get(
-    '/2010-04-01/Accounts/:AccountSid/SIP/Domains/:DomainSid/Auth/Registrations/CredentialListMappings/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchSipAuthRegistrationsCredentialListMappingParams,
-      response: {
-        200: 'ApiV2010AccountSipSipDomainSipAuthSipAuthRegistrationsSipAuthRegistrationsCredentialListMapping',
-      },
-      detail: {
-        tags: ['Api20100401AuthRegistrationsCredentialListMapping'],
-        summary: 'Fetch a specific instance of a credential list mapping',
-        description: 'Fetch a specific instance of a credential list mapping',
-        operationId: 'FetchSipAuthRegistrationsCredentialListMapping',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/SIP/Domains/:DomainSid/Auth/Registrations/CredentialListMappings/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteSipAuthRegistrationsCredentialListMappingParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401AuthRegistrationsCredentialListMapping'],
-        summary: 'Delete a credential list mapping from the requested domain',
-        description: 'Delete a credential list mapping from the requested domain',
-        operationId: 'DeleteSipAuthRegistrationsCredentialListMapping',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .get(
     '/2010-04-01/Accounts/:AccountSid/SIP/CredentialLists/:CredentialListSid/Credentials.json',
     ({ params, query }) => { throw new Error('Not implemented') },
     {
@@ -2202,52 +1257,6 @@ export const _20100401 = new Elysia()
       },
     },
   )
-  .get(
-    '/2010-04-01/Accounts/:AccountSid/SIP/CredentialLists/:CredentialListSid/Credentials/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchSipCredentialParams,
-      response: { 200: 'ApiV2010AccountSipSipCredentialListSipCredential' },
-      detail: {
-        tags: ['Api20100401Credential'],
-        summary: 'Fetch a single credential.',
-        description: 'Fetch a single credential.',
-        operationId: 'FetchSipCredential',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .post(
-    '/2010-04-01/Accounts/:AccountSid/SIP/CredentialLists/:CredentialListSid/Credentials/:Sid.json',
-    ({ params, body }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.UpdateSipCredentialParams,
-      body: _20100401Model.UpdateSipCredentialBody,
-      response: { 200: 'ApiV2010AccountSipSipCredentialListSipCredential' },
-      detail: {
-        tags: ['Api20100401Credential'],
-        summary: 'Update a credential resource.',
-        description: 'Update a credential resource.',
-        operationId: 'UpdateSipCredential',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/SIP/CredentialLists/:CredentialListSid/Credentials/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteSipCredentialParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401Credential'],
-        summary: 'Delete a credential resource.',
-        description: 'Delete a credential resource.',
-        operationId: 'DeleteSipCredential',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
   .get('/2010-04-01/Accounts/:AccountSid/SIP/CredentialLists.json', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.ListSipCredentialListParams,
     query: _20100401Model.ListSipCredentialListQuery,
@@ -2269,44 +1278,6 @@ export const _20100401 = new Elysia()
       summary: 'Create a Credential List',
       description: 'Create a Credential List',
       operationId: 'CreateSipCredentialList',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .get('/2010-04-01/Accounts/:AccountSid/SIP/CredentialLists/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchSipCredentialListParams,
-    response: { 200: 'ApiV2010AccountSipSipCredentialList' },
-    detail: {
-      tags: ['Api20100401CredentialList'],
-      summary: 'Get a Credential List',
-      description: 'Get a Credential List',
-      operationId: 'FetchSipCredentialList',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post(
-    '/2010-04-01/Accounts/:AccountSid/SIP/CredentialLists/:Sid.json',
-    ({ params, body }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.UpdateSipCredentialListParams,
-      body: _20100401Model.UpdateSipCredentialListBody,
-      response: { 200: 'ApiV2010AccountSipSipCredentialList' },
-      detail: {
-        tags: ['Api20100401CredentialList'],
-        summary: 'Update a Credential List',
-        description: 'Update a Credential List',
-        operationId: 'UpdateSipCredentialList',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete('/2010-04-01/Accounts/:AccountSid/SIP/CredentialLists/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.DeleteSipCredentialListParams,
-    response: { 204: t.Void() },
-    detail: {
-      tags: ['Api20100401CredentialList'],
-      summary: 'Delete a Credential List',
-      description: 'Delete a Credential List',
-      operationId: 'DeleteSipCredentialList',
       security: [{ accountSid_authToken: [] }],
     },
   })
@@ -2342,36 +1313,6 @@ export const _20100401 = new Elysia()
       },
     },
   )
-  .get(
-    '/2010-04-01/Accounts/:AccountSid/SIP/Domains/:DomainSid/CredentialListMappings/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchSipCredentialListMappingParams,
-      response: { 200: 'ApiV2010AccountSipSipDomainSipCredentialListMapping' },
-      detail: {
-        tags: ['Api20100401CredentialListMapping'],
-        summary: 'Fetch a single CredentialListMapping resource from an account.',
-        description: 'Fetch a single CredentialListMapping resource from an account.',
-        operationId: 'FetchSipCredentialListMapping',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/SIP/Domains/:DomainSid/CredentialListMappings/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteSipCredentialListMappingParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401CredentialListMapping'],
-        summary: 'Delete a CredentialListMapping resource from an account.',
-        description: 'Delete a CredentialListMapping resource from an account.',
-        operationId: 'DeleteSipCredentialListMapping',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
   .get('/2010-04-01/Accounts/:AccountSid/SIP/Domains.json', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.ListSipDomainParams,
     query: _20100401Model.ListSipDomainQuery,
@@ -2393,40 +1334,6 @@ export const _20100401 = new Elysia()
       summary: 'Create a new Domain',
       description: 'Create a new Domain',
       operationId: 'CreateSipDomain',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .get('/2010-04-01/Accounts/:AccountSid/SIP/Domains/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchSipDomainParams,
-    response: { 200: 'ApiV2010AccountSipSipDomain' },
-    detail: {
-      tags: ['Api20100401Domain'],
-      summary: 'Fetch an instance of a Domain',
-      description: 'Fetch an instance of a Domain',
-      operationId: 'FetchSipDomain',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post('/2010-04-01/Accounts/:AccountSid/SIP/Domains/:Sid.json', ({ params, body }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.UpdateSipDomainParams,
-    body: _20100401Model.UpdateSipDomainBody,
-    response: { 200: 'ApiV2010AccountSipSipDomain' },
-    detail: {
-      tags: ['Api20100401Domain'],
-      summary: 'Update the attributes of a domain',
-      description: 'Update the attributes of a domain',
-      operationId: 'UpdateSipDomain',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .delete('/2010-04-01/Accounts/:AccountSid/SIP/Domains/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.DeleteSipDomainParams,
-    response: { 204: t.Void() },
-    detail: {
-      tags: ['Api20100401Domain'],
-      summary: 'Delete an instance of a Domain',
-      description: 'Delete an instance of a Domain',
-      operationId: 'DeleteSipDomain',
       security: [{ accountSid_authToken: [] }],
     },
   })
@@ -2460,78 +1367,6 @@ export const _20100401 = new Elysia()
         summary: 'Create a new IpAccessControlList resource',
         description: 'Create a new IpAccessControlList resource',
         operationId: 'CreateSipIpAccessControlList',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .get('/2010-04-01/Accounts/:AccountSid/SIP/IpAccessControlLists/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchSipIpAccessControlListParams,
-    response: { 200: 'ApiV2010AccountSipSipIpAccessControlList' },
-    detail: {
-      tags: ['Api20100401IpAccessControlList'],
-      summary: 'Fetch a specific instance of an IpAccessControlList',
-      description: 'Fetch a specific instance of an IpAccessControlList',
-      operationId: 'FetchSipIpAccessControlList',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post(
-    '/2010-04-01/Accounts/:AccountSid/SIP/IpAccessControlLists/:Sid.json',
-    ({ params, body }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.UpdateSipIpAccessControlListParams,
-      body: _20100401Model.UpdateSipIpAccessControlListBody,
-      response: { 200: 'ApiV2010AccountSipSipIpAccessControlList' },
-      detail: {
-        tags: ['Api20100401IpAccessControlList'],
-        summary: 'Rename an IpAccessControlList',
-        description: 'Rename an IpAccessControlList',
-        operationId: 'UpdateSipIpAccessControlList',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/SIP/IpAccessControlLists/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteSipIpAccessControlListParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401IpAccessControlList'],
-        summary: 'Delete an IpAccessControlList from the requested account',
-        description: 'Delete an IpAccessControlList from the requested account',
-        operationId: 'DeleteSipIpAccessControlList',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .get(
-    '/2010-04-01/Accounts/:AccountSid/SIP/Domains/:DomainSid/IpAccessControlListMappings/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchSipIpAccessControlListMappingParams,
-      response: { 200: 'ApiV2010AccountSipSipDomainSipIpAccessControlListMapping' },
-      detail: {
-        tags: ['Api20100401IpAccessControlListMapping'],
-        summary: 'Fetch an IpAccessControlListMapping resource.',
-        description: 'Fetch an IpAccessControlListMapping resource.',
-        operationId: 'FetchSipIpAccessControlListMapping',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/SIP/Domains/:DomainSid/IpAccessControlListMappings/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteSipIpAccessControlListMappingParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401IpAccessControlListMapping'],
-        summary: 'Delete an IpAccessControlListMapping resource.',
-        description: 'Delete an IpAccessControlListMapping resource.',
-        operationId: 'DeleteSipIpAccessControlListMapping',
         security: [{ accountSid_authToken: [] }],
       },
     },
@@ -2600,52 +1435,6 @@ export const _20100401 = new Elysia()
       },
     },
   )
-  .get(
-    '/2010-04-01/Accounts/:AccountSid/SIP/IpAccessControlLists/:IpAccessControlListSid/IpAddresses/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.FetchSipIpAddressParams,
-      response: { 200: 'ApiV2010AccountSipSipIpAccessControlListSipIpAddress' },
-      detail: {
-        tags: ['Api20100401SipIpAddress'],
-        summary: 'Read one IpAddress resource.',
-        description: 'Read one IpAddress resource.',
-        operationId: 'FetchSipIpAddress',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .post(
-    '/2010-04-01/Accounts/:AccountSid/SIP/IpAccessControlLists/:IpAccessControlListSid/IpAddresses/:Sid.json',
-    ({ params, body }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.UpdateSipIpAddressParams,
-      body: _20100401Model.UpdateSipIpAddressBody,
-      response: { 200: 'ApiV2010AccountSipSipIpAccessControlListSipIpAddress' },
-      detail: {
-        tags: ['Api20100401SipIpAddress'],
-        summary: 'Update an IpAddress resource.',
-        description: 'Update an IpAddress resource.',
-        operationId: 'UpdateSipIpAddress',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/SIP/IpAccessControlLists/:IpAccessControlListSid/IpAddresses/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteSipIpAddressParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401SipIpAddress'],
-        summary: 'Delete an IpAddress resource.',
-        description: 'Delete an IpAddress resource.',
-        operationId: 'DeleteSipIpAddress',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
   .post('/2010-04-01/Accounts/:AccountSid/Calls/:CallSid/Siprec.json', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.CreateSiprecParams,
     body: _20100401Model.CreateSiprecBody,
@@ -2658,24 +1447,6 @@ export const _20100401 = new Elysia()
       security: [{ accountSid_authToken: [] }],
     },
   })
-  .post(
-    '/2010-04-01/Accounts/:AccountSid/Calls/:CallSid/Siprec/:Sid.json',
-    ({ params, body }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.UpdateSiprecParams,
-      body: _20100401Model.UpdateSiprecBody,
-      response: { 200: 'ApiV2010AccountCallSiprec' },
-      detail: {
-        tags: ['Api20100401Siprec'],
-        summary:
-          'Stop a Siprec using either the SID of the Siprec resource or the `name` used when creating the resource',
-        description:
-          'Stop a Siprec using either the SID of the Siprec resource or the `name` used when creating the resource',
-        operationId: 'UpdateSiprec',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
   .post('/2010-04-01/Accounts/:AccountSid/Calls/:CallSid/Streams.json', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.CreateStreamParams,
     body: _20100401Model.CreateStreamBody,
@@ -2688,24 +1459,6 @@ export const _20100401 = new Elysia()
       security: [{ accountSid_authToken: [] }],
     },
   })
-  .post(
-    '/2010-04-01/Accounts/:AccountSid/Calls/:CallSid/Streams/:Sid.json',
-    ({ params, body }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.UpdateStreamParams,
-      body: _20100401Model.UpdateStreamBody,
-      response: { 200: 'ApiV2010AccountCallStream' },
-      detail: {
-        tags: ['Api20100401Stream'],
-        summary:
-          'Stop a Stream using either the SID of the Stream resource or the `name` used when creating the resource',
-        description:
-          'Stop a Stream using either the SID of the Stream resource or the `name` used when creating the resource',
-        operationId: 'UpdateStream',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
   .post('/2010-04-01/Accounts/:AccountSid/Tokens.json', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.CreateTokenParams,
     body: _20100401Model.CreateTokenBody,
@@ -2715,28 +1468,6 @@ export const _20100401 = new Elysia()
       summary: 'Create a new token for ICE servers',
       description: 'Create a new token for ICE servers',
       operationId: 'CreateToken',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .get('/2010-04-01/Accounts/:AccountSid/Transcriptions/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchTranscriptionParams,
-    response: { 200: 'ApiV2010AccountTranscription' },
-    detail: {
-      tags: ['Api20100401Transcription'],
-      summary: 'Fetch an instance of a Transcription',
-      description: 'Fetch an instance of a Transcription',
-      operationId: 'FetchTranscription',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .delete('/2010-04-01/Accounts/:AccountSid/Transcriptions/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.DeleteTranscriptionParams,
-    response: { 204: t.Void() },
-    detail: {
-      tags: ['Api20100401Transcription'],
-      summary: 'Delete a transcription from the account used to make the request',
-      description: 'Delete a transcription from the account used to make the request',
-      operationId: 'DeleteTranscription',
       security: [{ accountSid_authToken: [] }],
     },
   })
@@ -2847,38 +1578,6 @@ export const _20100401 = new Elysia()
       security: [{ accountSid_authToken: [] }],
     },
   })
-  .get('/2010-04-01/Accounts/:AccountSid/Usage/Triggers/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.FetchUsageTriggerParams,
-    response: { 200: 'ApiV2010AccountUsageUsageTrigger' },
-    detail: {
-      tags: ['Api20100401Trigger'],
-      summary: 'Fetch and instance of a usage-trigger',
-      description: 'Fetch and instance of a usage-trigger',
-      operationId: 'FetchUsageTrigger',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .post('/2010-04-01/Accounts/:AccountSid/Usage/Triggers/:Sid.json', ({ params, body }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.UpdateUsageTriggerParams,
-    body: _20100401Model.UpdateUsageTriggerBody,
-    response: { 200: 'ApiV2010AccountUsageUsageTrigger' },
-    detail: {
-      tags: ['Api20100401Trigger'],
-      summary: 'Update an instance of a usage trigger',
-      description: 'Update an instance of a usage trigger',
-      operationId: 'UpdateUsageTrigger',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
-  .delete('/2010-04-01/Accounts/:AccountSid/Usage/Triggers/:Sid.json', ({ params }) => { throw new Error('Not implemented') }, {
-    params: _20100401Model.DeleteUsageTriggerParams,
-    response: { 204: t.Void() },
-    detail: {
-      tags: ['Api20100401Trigger'],
-      operationId: 'DeleteUsageTrigger',
-      security: [{ accountSid_authToken: [] }],
-    },
-  })
   .get('/2010-04-01/Accounts/:AccountSid/Usage/Triggers.json', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: _20100401Model.ListUsageTriggerParams,
     query: _20100401Model.ListUsageTriggerQuery,
@@ -2933,21 +1632,6 @@ export const _20100401 = new Elysia()
         summary: 'Subscribe to User Defined Messages for a given Call SID.',
         description: 'Subscribe to User Defined Messages for a given Call SID.',
         operationId: 'CreateUserDefinedMessageSubscription',
-        security: [{ accountSid_authToken: [] }],
-      },
-    },
-  )
-  .delete(
-    '/2010-04-01/Accounts/:AccountSid/Calls/:CallSid/UserDefinedMessageSubscriptions/:Sid.json',
-    ({ params }) => { throw new Error('Not implemented') },
-    {
-      params: _20100401Model.DeleteUserDefinedMessageSubscriptionParams,
-      response: { 204: t.Void() },
-      detail: {
-        tags: ['Api20100401UserDefinedMessageSubscription'],
-        summary: 'Delete a specific User Defined Message Subscription.',
-        description: 'Delete a specific User Defined Message Subscription.',
-        operationId: 'DeleteUserDefinedMessageSubscription',
         security: [{ accountSid_authToken: [] }],
       },
     },

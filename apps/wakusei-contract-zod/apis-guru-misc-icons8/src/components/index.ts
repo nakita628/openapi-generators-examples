@@ -1,0 +1,246 @@
+import * as z from 'zod'
+
+export const AuthArgumentSchema = z.object({
+  hash: z.string().meta({ description: 'Authorization hash' }),
+})
+
+export type AuthArgumentSchema = z.infer<typeof AuthArgumentSchema>
+
+export const CategoryV3ItemSchema = z.object({
+  category_code: z.string().exactOptional(),
+  category_name: z.string().exactOptional(),
+  subcategory: z.array(z.any()).exactOptional(),
+})
+
+export type CategoryV3ItemSchema = z.infer<typeof CategoryV3ItemSchema>
+
+export const CollectionWebFontTaskArgumentsSchema = z.object({
+  arguments: z
+    .object({
+      collection: z.string().meta({ description: 'collection identifier' }),
+      css_prefix: z
+        .string()
+        .meta({ description: 'prefix for CSS rules, used to generate LESS/SCSS' })
+        .exactOptional(),
+      css_rules_case: z
+        .enum(['lowercase', 'as_is'])
+        .meta({ description: 'glyph names conversion rule' })
+        .exactOptional(),
+      css_selector: z
+        .string()
+        .meta({
+          description:
+            'template for glyph selector; placeholder {{glyph}} will be replaced with glyph names',
+        })
+        .exactOptional(),
+      font_name: z.string().meta({ description: 'name of iconic webfont' }),
+    })
+    .exactOptional(),
+})
+
+export type CollectionWebFontTaskArgumentsSchema = z.infer<
+  typeof CollectionWebFontTaskArgumentsSchema
+>
+
+export const CompactCategoryV3ItemSchema = z.object({ api_code: z.string(), name: z.string() })
+
+export type CompactCategoryV3ItemSchema = z.infer<typeof CompactCategoryV3ItemSchema>
+
+export const CompactIconV3ItemSchema = z.object({
+  category: z.string().exactOptional(),
+  common_icon_id: z
+    .number()
+    .meta({
+      description:
+        'identifier for group of the same icons in different styles; i.e. id of all "home" icons',
+    }),
+  created: z.string().meta({ description: 'date (ISO8601 format) of icon was published' }),
+  features: z
+    .object({
+      bitmap: z
+        .number()
+        .meta({ description: '"Could user use images in bitmap / raster formats in any size ?"' }),
+      nolink: z
+        .number()
+        .meta({ description: '"Could user use images without any link to Icons8 ?"' }),
+      vector: z.number().meta({ description: '"Could user use images in vector formats ?"' }),
+    })
+    .meta({
+      description:
+        'internal service attribute; internal information about icon features; private; depend on the rights of the current user',
+    }),
+  id: z.number().meta({ description: 'unique icon identifier' }),
+  name: z.string().meta({ description: 'icon name' }),
+  platform_code: z.string().meta({ description: 'icon style' }),
+  share: z
+    .object({
+      png: z
+        .array(z.any())
+        .meta({ description: 'some raster images for share the icon' })
+        .exactOptional(),
+      url: z.string().meta({ description: 'short URL to use in twitter' }).exactOptional(),
+    })
+    .meta({ description: 'internal service attribute; some links to spread the world' })
+    .exactOptional(),
+  subcategory: z.object({ api_code: z.string(), name: z.string() }).exactOptional(),
+  svg: z.string().meta({ description: 'plain SVG content of icon' }),
+  url: z
+    .string()
+    .meta({
+      description:
+        'internal service attribute; the meaning of this attribute is "Identifier of thread at Disquss"',
+    })
+    .exactOptional(),
+  vector: z
+    .object({
+      eps: z.string().meta({ description: 'absolute URL to file in EPS format' }).exactOptional(),
+      pdf: z.string().meta({ description: 'absolute URL to file in PDF format' }).exactOptional(),
+      'svg-editable': z
+        .string()
+        .meta({ description: 'absolute URL to original SVG file' })
+        .exactOptional(),
+      'svg-simplified': z
+        .string()
+        .meta({ description: 'absolute URL to compressed and simplified SVG file' })
+        .exactOptional(),
+    })
+    .meta({
+      description:
+        "URLs to icon sources in different vector formats; private; depend on the current user and could be opened in user's browser only",
+    })
+    .exactOptional(),
+})
+
+export type CompactIconV3ItemSchema = z.infer<typeof CompactIconV3ItemSchema>
+
+export const IconV3ItemSchema = z.intersection(
+  CompactIconV3ItemSchema,
+  z.object({
+    category: z.string().exactOptional(),
+    common_icon_id: z
+      .number()
+      .meta({
+        description:
+          'identifier for group of the same icons in different styles; i.e. id of all "home" icons',
+      }),
+    created: z.string().meta({ description: 'date (ISO8601 format) of icon was published' }),
+    features: z
+      .object({
+        bitmap: z
+          .number()
+          .meta({
+            description: '"Could user use images in bitmap / raster formats in any size ?"',
+          }),
+        nolink: z
+          .number()
+          .meta({ description: '"Could user use images without any link to Icons8 ?"' }),
+        vector: z.number().meta({ description: '"Could user use images in vector formats ?"' }),
+      })
+      .meta({
+        description:
+          'internal service attribute; internal information about icon features; private; depend on the rights of the current user',
+      }),
+    id: z.number().meta({ description: 'unique icon identifier' }),
+    name: z.string().meta({ description: 'icon name' }),
+    platform_code: z.string().meta({ description: 'icon style' }),
+    share: z
+      .object({
+        png: z
+          .array(z.any())
+          .meta({ description: 'some raster images for share the icon' })
+          .exactOptional(),
+        url: z.string().meta({ description: 'short URL to use in twitter' }).exactOptional(),
+      })
+      .meta({ description: 'internal service attribute; some links to spread the world' })
+      .exactOptional(),
+    subcategory: z.object({ api_code: z.string(), name: z.string() }).exactOptional(),
+    svg: z.string().meta({ description: 'plain SVG content of icon' }),
+    url: z
+      .string()
+      .meta({
+        description:
+          'internal service attribute; the meaning of this attribute is "Identifier of thread at Disquss"',
+      })
+      .exactOptional(),
+    vector: z
+      .object({
+        eps: z.string().meta({ description: 'absolute URL to file in EPS format' }).exactOptional(),
+        pdf: z.string().meta({ description: 'absolute URL to file in PDF format' }).exactOptional(),
+        'svg-editable': z
+          .string()
+          .meta({ description: 'absolute URL to original SVG file' })
+          .exactOptional(),
+        'svg-simplified': z
+          .string()
+          .meta({ description: 'absolute URL to compressed and simplified SVG file' })
+          .exactOptional(),
+      })
+      .meta({
+        description:
+          "URLs to icon sources in different vector formats; private; depend on the current user and could be opened in user's browser only",
+      })
+      .exactOptional(),
+  }),
+)
+
+export type IconV3ItemSchema = z.infer<typeof IconV3ItemSchema>
+
+export const MetaSchema = z.any()
+
+export type MetaSchema = z.infer<typeof MetaSchema>
+
+export const SearchSchema = z.any()
+
+export type SearchSchema = z.infer<typeof SearchSchema>
+
+export const TaskErrorSchema = z.object({
+  code: z
+    .enum([
+      'json_not_valid',
+      'auth_required',
+      'auth_failed',
+      'access_denied',
+      'io_fail',
+      'database_fail',
+      'argument_is_missed',
+      'argument_is_wrong',
+      'paid_feature',
+      'not_possible',
+    ])
+    .meta({ description: 'error code' }),
+  description: z.string().meta({ description: 'human readable error message' }),
+})
+
+export type TaskErrorSchema = z.infer<typeof TaskErrorSchema>
+
+export const TaskResultSchema = z.object({
+  description: z.string().meta({ description: 'human readable description' }).exactOptional(),
+  id: z.string().meta({ description: 'task identifier' }),
+  results: z
+    .object({
+      zip: z.string().meta({ description: 'URL to webfont files in ZIP format' }).exactOptional(),
+    })
+    .exactOptional(),
+  status: z
+    .enum(['`preparing+', 'idle', 'in_progress', 'timeout', 'complete', 'failed'])
+    .meta({ description: 'task status' }),
+  type: z.enum(['create_web_font', 'create_svg_set']).meta({ description: 'task type' }),
+})
+
+export type TaskResultSchema = z.infer<typeof TaskResultSchema>
+
+export const TotalV3ItemSchema = z.object({
+  api_code: z
+    .enum(['ios7', 'win8', 'win10', 'android', 'androidL', 'color', 'office'])
+    .meta({
+      description: 'icons style code; in other places it named `plarform` or `platform_api_code`',
+    }),
+  name: z.string(),
+  total: z.number(),
+})
+
+export type TotalV3ItemSchema = z.infer<typeof TotalV3ItemSchema>
+
+export const WebFontsSchema = z.any()
+
+export type WebFontsSchema = z.infer<typeof WebFontsSchema>

@@ -62780,7 +62780,7 @@ export const contract = {
     })
     .input(
       z.object({
-        database_name: z.enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+        database_name: z.enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
         table_size: z.enum(['small', 'medium', 'large', 'over_limit']).nullable().exactOptional(),
       }),
     )
@@ -73031,7 +73031,7 @@ export const contract = {
     .input(
       z.object({
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+          .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
           .nullable()
           .default('main')
           .exactOptional(),
@@ -73055,7 +73055,7 @@ export const contract = {
           z.number().int(),
         ),
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+          .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
           .nullable()
           .default('main')
           .meta({ description: 'Database name for which the migration is skipped.' })
@@ -73540,7 +73540,7 @@ export const contract = {
     .input(
       z.object({
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+          .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
           .nullable()
           .default('main')
           .exactOptional(),
@@ -73563,7 +73563,7 @@ export const contract = {
           z.number().int(),
         ),
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+          .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
           .nullable()
           .default('main')
           .exactOptional(),
@@ -73585,7 +73585,7 @@ export const contract = {
           z.number().int(),
         ),
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+          .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
           .nullable()
           .default('main')
           .meta({ description: 'Name of the database.' })
@@ -73608,7 +73608,7 @@ export const contract = {
           z.number().int(),
         ),
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+          .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
           .nullable()
           .default('main')
           .meta({ description: 'Name of the database.' })
@@ -73632,7 +73632,7 @@ export const contract = {
           z.number().int(),
         ),
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+          .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
           .nullable()
           .default('main')
           .exactOptional(),
@@ -73651,7 +73651,7 @@ export const contract = {
     .input(
       z.object({
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+          .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
           .nullable()
           .default('main')
           .exactOptional(),
@@ -73674,7 +73674,7 @@ export const contract = {
           z.number().int(),
         ),
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+          .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
           .nullable()
           .default('main')
           .meta({ description: 'Name of the database.' })
@@ -73697,7 +73697,7 @@ export const contract = {
           z.number().int(),
         ),
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
+          .enum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])
           .nullable()
           .default('main')
           .meta({ description: 'Name of the database.' })

@@ -1,0 +1,30 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as v from 'valibot'
+
+export const partyHandler = new Hono()
+  .get(
+    '/party/:partyId',
+    sValidator('param', v.object({ partyId: v.pipe(v.string(), v.codePoints(18)) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/party/:partyId/associatedAttorneys',
+    sValidator('param', v.object({ partyId: v.pipe(v.string(), v.codePoints(18)) })),
+    sValidator(
+      'query',
+      v.partial(
+        v.object({
+          pageNumber: v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

@@ -1,0 +1,117 @@
+import { oc } from '@orpc/contract'
+import * as z from 'zod'
+import {
+  ConfigSchema,
+  ContainerThreatDetectionSettingsSchema,
+  WebSecurityScannerSettingsSchema,
+} from './components'
+
+export const contract = {
+  getV1beta2Name: oc
+    .route({
+      method: 'GET',
+      path: '/v1beta2/{name}',
+      tags: ['projects'],
+      description:
+        'Get the ContainerThreatDetectionSettings resource. In the returned settings response, a missing field only indicates that it was not explicitly set, so no assumption should be made about these fields. In other words, GetContainerThreatDetectionSettings does not calculate the effective service settings for the resource, which accounts for inherited settings and defaults. Instead, use CalculateContainerThreatDetectionSettings for this purpose.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        name: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    )
+    .output(ContainerThreatDetectionSettingsSchema),
+  patchV1beta2Name: oc
+    .route({
+      method: 'PATCH',
+      path: '/v1beta2/{name}',
+      tags: ['projects'],
+      description: 'Update the ContainerThreatDetectionSettings resource.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        name: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+        updateMask: z.string().exactOptional(),
+        modules: z
+          .record(z.string(), ConfigSchema)
+          .meta({
+            description:
+              "The configurations including the state of enablement for the service's different modules. The absence of a module in the map implies its configuration is inherited from its parent's.",
+          })
+          .exactOptional(),
+        serviceAccount: z
+          .string()
+          .meta({
+            description:
+              'Output only. The service account used by Container Threat Detection for scanning. Service accounts are scoped at the project level meaning this field will be empty at any level above a project.',
+            readOnly: true,
+          })
+          .exactOptional(),
+        serviceEnablementState: z
+          .enum(['ENABLEMENT_STATE_UNSPECIFIED', 'INHERITED', 'ENABLED', 'DISABLED'])
+          .meta({
+            description:
+              'The state of enablement for the service at its level of the resource hierarchy. A DISABLED state will override all module enablement_states to DISABLED.',
+          })
+          .exactOptional(),
+        updateTime: z
+          .string()
+          .meta({
+            description: 'Output only. The time the settings were last updated.',
+            readOnly: true,
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(ContainerThreatDetectionSettingsSchema),
+  getV1beta2NameCalculate: oc
+    .route({
+      method: 'GET',
+      path: '/v1beta2/{name}:calculate',
+      tags: ['projects'],
+      description:
+        'Calculates the effective WebSecurityScannerSettings based on its level in the resource hierarchy and its settings. Settings provided closer to the target resource take precedence over those further away (e.g. folder will override organization level settings). The default SCC setting for the detector service defaults can be overridden at organization, folder and project levels. No assumptions should be made about the SCC defaults as it is considered an internal implementation detail.',
+      successDescription: 'Successful response',
+    })
+    .input(
+      z.object({
+        name: z.string(),
+        '$.xgafv': z.enum(['1', '2']).exactOptional(),
+        access_token: z.string().exactOptional(),
+        alt: z.enum(['json', 'media', 'proto']).exactOptional(),
+        callback: z.string().exactOptional(),
+        fields: z.string().exactOptional(),
+        key: z.string().exactOptional(),
+        oauth_token: z.string().exactOptional(),
+        prettyPrint: z.stringbool().exactOptional(),
+        quotaUser: z.string().exactOptional(),
+        upload_protocol: z.string().exactOptional(),
+        uploadType: z.string().exactOptional(),
+      }),
+    )
+    .output(WebSecurityScannerSettingsSchema),
+}

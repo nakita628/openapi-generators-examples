@@ -1,15 +1,5 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
-import type {
-  CreateQueryOptions,
-  CreateMutationOptions,
-  InjectQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions, CreateMutationOptions } from '@tanstack/angular-query'
 import { client } from '../lib'
 
 export function getAlbumsKey() {
@@ -134,12 +124,11 @@ export function injectAlbumsId<
     >
     options?: Parameters<ReturnType<typeof client.albums>['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getAlbumsIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getAlbumsQueryKey(options: Parameters<typeof client.albums.get>[0]) {
@@ -185,12 +174,11 @@ export function injectAlbums<
     >
     options: Parameters<typeof client.albums.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getAlbumsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getAlbumsIdTracksQueryKey(
@@ -260,12 +248,11 @@ export function injectAlbumsIdTracks<
     >
     options?: Parameters<ReturnType<typeof client.albums>['tracks']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getAlbumsIdTracksQueryOptions<TData, TError>(params(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getArtistsIdQueryKey(params: Parameters<typeof client.artists>[0]) {
@@ -322,12 +309,11 @@ export function injectArtistsId<
     >
     options?: Parameters<ReturnType<typeof client.artists>['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getArtistsIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getArtistsQueryKey(options: Parameters<typeof client.artists.get>[0]) {
@@ -373,12 +359,11 @@ export function injectArtists<
     >
     options: Parameters<typeof client.artists.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getArtistsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getArtistsIdAlbumsQueryKey(
@@ -448,12 +433,11 @@ export function injectArtistsIdAlbums<
     >
     options?: Parameters<ReturnType<typeof client.artists>['albums']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getArtistsIdAlbumsQueryOptions<TData, TError>(params(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getArtistsIdTopTracksQueryKey(
@@ -523,7 +507,6 @@ export function injectArtistsIdTopTracks<
     >
     options?: Parameters<ReturnType<typeof client.artists>['top-tracks']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -531,7 +514,7 @@ export function injectArtistsIdTopTracks<
       ...getArtistsIdTopTracksQueryOptions<TData, TError>(params(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getArtistsIdRelatedArtistsQueryKey(params: Parameters<typeof client.artists>[0]) {
@@ -597,7 +580,6 @@ export function injectArtistsIdRelatedArtists<
     >
     options?: Parameters<ReturnType<typeof client.artists>['related-artists']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -605,7 +587,7 @@ export function injectArtistsIdRelatedArtists<
       ...getArtistsIdRelatedArtistsQueryOptions<TData, TError>(params(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getShowsIdQueryKey(
@@ -666,12 +648,11 @@ export function injectShowsId<
     >
     options?: Parameters<ReturnType<typeof client.shows>['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getShowsIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getShowsQueryKey(options: Parameters<typeof client.shows.get>[0]) {
@@ -717,12 +698,11 @@ export function injectShows<
     >
     options: Parameters<typeof client.shows.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getShowsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getShowsIdEpisodesQueryKey(
@@ -792,12 +772,11 @@ export function injectShowsIdEpisodes<
     >
     options?: Parameters<ReturnType<typeof client.shows>['episodes']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getShowsIdEpisodesQueryOptions<TData, TError>(params(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getEpisodesIdQueryKey(
@@ -861,12 +840,11 @@ export function injectEpisodesId<
     >
     options?: Parameters<ReturnType<typeof client.episodes>['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getEpisodesIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getEpisodesQueryKey(options: Parameters<typeof client.episodes.get>[0]) {
@@ -912,12 +890,11 @@ export function injectEpisodes<
     >
     options: Parameters<typeof client.episodes.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getEpisodesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getAudiobooksIdQueryKey(
@@ -981,12 +958,11 @@ export function injectAudiobooksId<
     >
     options?: Parameters<ReturnType<typeof client.audiobooks>['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getAudiobooksIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getAudiobooksQueryKey(options: Parameters<typeof client.audiobooks.get>[0]) {
@@ -1032,12 +1008,11 @@ export function injectAudiobooks<
     >
     options: Parameters<typeof client.audiobooks.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getAudiobooksQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getAudiobooksIdChaptersQueryKey(
@@ -1107,7 +1082,6 @@ export function injectAudiobooksIdChapters<
     >
     options?: Parameters<ReturnType<typeof client.audiobooks>['chapters']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1115,7 +1089,7 @@ export function injectAudiobooksIdChapters<
       ...getAudiobooksIdChaptersQueryOptions<TData, TError>(params(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMeAudiobooksQueryKey(options?: Parameters<typeof client.me.audiobooks.get>[0]) {
@@ -1161,12 +1135,11 @@ export function injectMeAudiobooks<
     >
     options?: Parameters<typeof client.me.audiobooks.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMeAudiobooksQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutMeAudiobooksMutationKey() {
@@ -1213,7 +1186,6 @@ export function injectPutMeAudiobooks<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -1223,7 +1195,7 @@ export function injectPutMeAudiobooks<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteMeAudiobooksMutationKey() {
@@ -1270,7 +1242,6 @@ export function injectDeleteMeAudiobooks<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -1280,7 +1251,7 @@ export function injectDeleteMeAudiobooks<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMeAudiobooksContainsQueryKey(
@@ -1337,12 +1308,11 @@ export function injectMeAudiobooksContains<
     >
     options: Parameters<typeof client.me.audiobooks.contains.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getMeAudiobooksContainsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getChaptersIdQueryKey(
@@ -1406,12 +1376,11 @@ export function injectChaptersId<
     >
     options?: Parameters<ReturnType<typeof client.chapters>['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getChaptersIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getChaptersQueryKey(options: Parameters<typeof client.chapters.get>[0]) {
@@ -1457,12 +1426,11 @@ export function injectChapters<
     >
     options: Parameters<typeof client.chapters.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getChaptersQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getTracksIdQueryKey(
@@ -1523,12 +1491,11 @@ export function injectTracksId<
     >
     options?: Parameters<ReturnType<typeof client.tracks>['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getTracksIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getTracksQueryKey(options: Parameters<typeof client.tracks.get>[0]) {
@@ -1574,12 +1541,11 @@ export function injectTracks<
     >
     options: Parameters<typeof client.tracks.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getTracksQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getSearchQueryKey(options: Parameters<typeof client.search.get>[0]) {
@@ -1625,12 +1591,11 @@ export function injectSearch<
     >
     options: Parameters<typeof client.search.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getSearchQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getMeQueryKey() {
@@ -1675,12 +1640,11 @@ export function injectMe<
     >
     options?: Parameters<typeof client.me.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMeQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPlaylistsPlaylistIdQueryKey(
@@ -1744,7 +1708,6 @@ export function injectPlaylistsPlaylistId<
     >
     options?: Parameters<ReturnType<typeof client.playlists>['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1752,7 +1715,7 @@ export function injectPlaylistsPlaylistId<
       ...getPlaylistsPlaylistIdQueryOptions<TData, TError>(params(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutPlaylistsPlaylistIdMutationKey() {
@@ -1806,7 +1769,6 @@ export function injectPutPlaylistsPlaylistId<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -1818,7 +1780,7 @@ export function injectPutPlaylistsPlaylistId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPlaylistsPlaylistIdTracksQueryKey(
@@ -1888,7 +1850,6 @@ export function injectPlaylistsPlaylistIdTracks<
     >
     options?: Parameters<ReturnType<typeof client.playlists>['tracks']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1896,7 +1857,7 @@ export function injectPlaylistsPlaylistIdTracks<
       ...getPlaylistsPlaylistIdTracksQueryOptions<TData, TError>(params(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutPlaylistsPlaylistIdTracksMutationKey() {
@@ -1956,7 +1917,6 @@ export function injectPutPlaylistsPlaylistIdTracks<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -1969,7 +1929,7 @@ export function injectPutPlaylistsPlaylistIdTracks<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostPlaylistsPlaylistIdTracksMutationKey() {
@@ -2029,7 +1989,6 @@ export function injectPostPlaylistsPlaylistIdTracks<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -2042,7 +2001,7 @@ export function injectPostPlaylistsPlaylistIdTracks<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeletePlaylistsPlaylistIdTracksMutationKey() {
@@ -2102,7 +2061,6 @@ export function injectDeletePlaylistsPlaylistIdTracks<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -2115,7 +2073,7 @@ export function injectDeletePlaylistsPlaylistIdTracks<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPlaylistsPlaylistIdItemsQueryKey(
@@ -2185,7 +2143,6 @@ export function injectPlaylistsPlaylistIdItems<
     >
     options?: Parameters<ReturnType<typeof client.playlists>['items']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2193,7 +2150,7 @@ export function injectPlaylistsPlaylistIdItems<
       ...getPlaylistsPlaylistIdItemsQueryOptions<TData, TError>(params(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutPlaylistsPlaylistIdItemsMutationKey() {
@@ -2253,7 +2210,6 @@ export function injectPutPlaylistsPlaylistIdItems<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -2265,7 +2221,7 @@ export function injectPutPlaylistsPlaylistIdItems<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostPlaylistsPlaylistIdItemsMutationKey() {
@@ -2325,7 +2281,6 @@ export function injectPostPlaylistsPlaylistIdItems<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -2338,7 +2293,7 @@ export function injectPostPlaylistsPlaylistIdItems<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeletePlaylistsPlaylistIdItemsMutationKey() {
@@ -2398,7 +2353,6 @@ export function injectDeletePlaylistsPlaylistIdItems<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -2411,7 +2365,7 @@ export function injectDeletePlaylistsPlaylistIdItems<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMePlaylistsQueryKey(options?: Parameters<typeof client.me.playlists.get>[0]) {
@@ -2457,12 +2411,11 @@ export function injectMePlaylists<
     >
     options?: Parameters<typeof client.me.playlists.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMePlaylistsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostMePlaylistsMutationKey() {
@@ -2509,7 +2462,6 @@ export function injectPostMePlaylists<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -2519,7 +2471,7 @@ export function injectPostMePlaylists<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutMeLibraryMutationKey() {
@@ -2566,7 +2518,6 @@ export function injectPutMeLibrary<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -2576,7 +2527,7 @@ export function injectPutMeLibrary<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteMeLibraryMutationKey() {
@@ -2623,7 +2574,6 @@ export function injectDeleteMeLibrary<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -2633,7 +2583,7 @@ export function injectDeleteMeLibrary<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMeLibraryContainsQueryKey(
@@ -2690,12 +2640,11 @@ export function injectMeLibraryContains<
     >
     options: Parameters<typeof client.me.library.contains.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getMeLibraryContainsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getMeAlbumsQueryKey(options?: Parameters<typeof client.me.albums.get>[0]) {
@@ -2741,12 +2690,11 @@ export function injectMeAlbums<
     >
     options?: Parameters<typeof client.me.albums.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMeAlbumsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutMeAlbumsMutationKey() {
@@ -2793,7 +2741,6 @@ export function injectPutMeAlbums<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -2803,7 +2750,7 @@ export function injectPutMeAlbums<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteMeAlbumsMutationKey() {
@@ -2850,7 +2797,6 @@ export function injectDeleteMeAlbums<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -2860,7 +2806,7 @@ export function injectDeleteMeAlbums<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMeAlbumsContainsQueryKey(
@@ -2914,12 +2860,11 @@ export function injectMeAlbumsContains<
     >
     options: Parameters<typeof client.me.albums.contains.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getMeAlbumsContainsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getMeTracksQueryKey(options?: Parameters<typeof client.me.tracks.get>[0]) {
@@ -2965,12 +2910,11 @@ export function injectMeTracks<
     >
     options?: Parameters<typeof client.me.tracks.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMeTracksQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutMeTracksMutationKey() {
@@ -3017,7 +2961,6 @@ export function injectPutMeTracks<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -3027,7 +2970,7 @@ export function injectPutMeTracks<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteMeTracksMutationKey() {
@@ -3074,7 +3017,6 @@ export function injectDeleteMeTracks<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -3084,7 +3026,7 @@ export function injectDeleteMeTracks<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMeTracksContainsQueryKey(
@@ -3138,12 +3080,11 @@ export function injectMeTracksContains<
     >
     options: Parameters<typeof client.me.tracks.contains.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getMeTracksContainsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getMeEpisodesQueryKey(options?: Parameters<typeof client.me.episodes.get>[0]) {
@@ -3189,12 +3130,11 @@ export function injectMeEpisodes<
     >
     options?: Parameters<typeof client.me.episodes.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMeEpisodesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutMeEpisodesMutationKey() {
@@ -3241,7 +3181,6 @@ export function injectPutMeEpisodes<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -3251,7 +3190,7 @@ export function injectPutMeEpisodes<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteMeEpisodesMutationKey() {
@@ -3298,7 +3237,6 @@ export function injectDeleteMeEpisodes<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -3308,7 +3246,7 @@ export function injectDeleteMeEpisodes<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMeEpisodesContainsQueryKey(
@@ -3365,12 +3303,11 @@ export function injectMeEpisodesContains<
     >
     options: Parameters<typeof client.me.episodes.contains.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getMeEpisodesContainsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getMeShowsQueryKey(options?: Parameters<typeof client.me.shows.get>[0]) {
@@ -3416,12 +3353,11 @@ export function injectMeShows<
     >
     options?: Parameters<typeof client.me.shows.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMeShowsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutMeShowsMutationKey() {
@@ -3468,7 +3404,6 @@ export function injectPutMeShows<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -3478,7 +3413,7 @@ export function injectPutMeShows<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteMeShowsMutationKey() {
@@ -3525,7 +3460,6 @@ export function injectDeleteMeShows<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -3535,7 +3469,7 @@ export function injectDeleteMeShows<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMeShowsContainsQueryKey(
@@ -3589,12 +3523,11 @@ export function injectMeShowsContains<
     >
     options: Parameters<typeof client.me.shows.contains.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getMeShowsContainsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getUsersUserIdQueryKey(params: Parameters<typeof client.users>[0]) {
@@ -3651,12 +3584,11 @@ export function injectUsersUserId<
     >
     options?: Parameters<ReturnType<typeof client.users>['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getUsersUserIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getUsersUserIdPlaylistsQueryKey(
@@ -3726,7 +3658,6 @@ export function injectUsersUserIdPlaylists<
     >
     options?: Parameters<ReturnType<typeof client.users>['playlists']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3734,7 +3665,7 @@ export function injectUsersUserIdPlaylists<
       ...getUsersUserIdPlaylistsQueryOptions<TData, TError>(params(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostUsersUserIdPlaylistsMutationKey() {
@@ -3794,7 +3725,6 @@ export function injectPostUsersUserIdPlaylists<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -3806,7 +3736,7 @@ export function injectPostUsersUserIdPlaylists<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutPlaylistsPlaylistIdFollowersMutationKey() {
@@ -3866,7 +3796,6 @@ export function injectPutPlaylistsPlaylistIdFollowers<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -3879,7 +3808,7 @@ export function injectPutPlaylistsPlaylistIdFollowers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeletePlaylistsPlaylistIdFollowersMutationKey() {
@@ -3939,7 +3868,6 @@ export function injectDeletePlaylistsPlaylistIdFollowers<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -3952,7 +3880,7 @@ export function injectDeletePlaylistsPlaylistIdFollowers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBrowseFeaturedPlaylistsQueryKey(
@@ -4018,12 +3946,11 @@ export function injectBrowseFeaturedPlaylists<
     >
     options?: Parameters<(typeof client.browse)['featured-playlists']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getBrowseFeaturedPlaylistsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getBrowseCategoriesQueryKey(
@@ -4077,12 +4004,11 @@ export function injectBrowseCategories<
     >
     options?: Parameters<typeof client.browse.categories.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getBrowseCategoriesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getBrowseCategoriesCategoryIdQueryKey(
@@ -4152,7 +4078,6 @@ export function injectBrowseCategoriesCategoryId<
     >
     options?: Parameters<ReturnType<typeof client.browse.categories>['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4160,7 +4085,7 @@ export function injectBrowseCategoriesCategoryId<
       ...getBrowseCategoriesCategoryIdQueryOptions<TData, TError>(params(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBrowseCategoriesCategoryIdPlaylistsQueryKey(
@@ -4230,7 +4155,6 @@ export function injectBrowseCategoriesCategoryIdPlaylists<
     >
     options?: Parameters<ReturnType<typeof client.browse.categories>['playlists']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4238,7 +4162,7 @@ export function injectBrowseCategoriesCategoryIdPlaylists<
       ...getBrowseCategoriesCategoryIdPlaylistsQueryOptions<TData, TError>(params(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPlaylistsPlaylistIdImagesQueryKey(
@@ -4306,7 +4230,6 @@ export function injectPlaylistsPlaylistIdImages<
     >
     options?: Parameters<ReturnType<typeof client.playlists>['images']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4314,7 +4237,7 @@ export function injectPlaylistsPlaylistIdImages<
       ...getPlaylistsPlaylistIdImagesQueryOptions<TData, TError>(params(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutPlaylistsPlaylistIdImagesMutationKey() {
@@ -4374,7 +4297,6 @@ export function injectPutPlaylistsPlaylistIdImages<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -4387,7 +4309,7 @@ export function injectPutPlaylistsPlaylistIdImages<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBrowseNewReleasesQueryKey(
@@ -4453,12 +4375,11 @@ export function injectBrowseNewReleases<
     >
     options?: Parameters<(typeof client.browse)['new-releases']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getBrowseNewReleasesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getMeFollowingQueryKey(options: Parameters<typeof client.me.following.get>[0]) {
@@ -4504,12 +4425,11 @@ export function injectMeFollowing<
     >
     options: Parameters<typeof client.me.following.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getMeFollowingQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutMeFollowingMutationKey() {
@@ -4556,7 +4476,6 @@ export function injectPutMeFollowing<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -4566,7 +4485,7 @@ export function injectPutMeFollowing<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteMeFollowingMutationKey() {
@@ -4613,7 +4532,6 @@ export function injectDeleteMeFollowing<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -4623,7 +4541,7 @@ export function injectDeleteMeFollowing<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMeFollowingContainsQueryKey(
@@ -4680,12 +4598,11 @@ export function injectMeFollowingContains<
     >
     options: Parameters<typeof client.me.following.contains.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getMeFollowingContainsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPlaylistsPlaylistIdFollowersContainsQueryKey(
@@ -4759,7 +4676,6 @@ export function injectPlaylistsPlaylistIdFollowersContains<
     >
     options?: Parameters<ReturnType<typeof client.playlists>['followers']['contains']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4770,7 +4686,7 @@ export function injectPlaylistsPlaylistIdFollowersContains<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getAudioFeaturesQueryKey(
@@ -4827,12 +4743,11 @@ export function injectAudioFeatures<
     >
     options: Parameters<(typeof client)['audio-features']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options()
     return { ...getAudioFeaturesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getAudioFeaturesIdQueryKey(
@@ -4901,12 +4816,11 @@ export function injectAudioFeaturesId<
     >
     options?: Parameters<ReturnType<(typeof client)['audio-features']>['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getAudioFeaturesIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getAudioAnalysisIdQueryKey(
@@ -4975,12 +4889,11 @@ export function injectAudioAnalysisId<
     >
     options?: Parameters<ReturnType<(typeof client)['audio-analysis']>['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getAudioAnalysisIdQueryOptions<TData, TError>(params(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getRecommendationsQueryKey(
@@ -5028,12 +4941,11 @@ export function injectRecommendations<
     >
     options?: Parameters<typeof client.recommendations.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getRecommendationsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getRecommendationsAvailableGenreSeedsQueryKey() {
@@ -5096,7 +5008,6 @@ export function injectRecommendationsAvailableGenreSeeds<
     >
     options?: Parameters<(typeof client.recommendations)['available-genre-seeds']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5104,7 +5015,7 @@ export function injectRecommendationsAvailableGenreSeeds<
       ...getRecommendationsAvailableGenreSeedsQueryOptions<TData, TError>(clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMePlayerQueryKey(options?: Parameters<typeof client.me.player.get>[0]) {
@@ -5150,12 +5061,11 @@ export function injectMePlayer<
     >
     options?: Parameters<typeof client.me.player.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMePlayerQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutMePlayerMutationKey() {
@@ -5202,7 +5112,6 @@ export function injectPutMePlayer<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -5212,7 +5121,7 @@ export function injectPutMePlayer<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMePlayerDevicesQueryKey() {
@@ -5263,12 +5172,11 @@ export function injectMePlayerDevices<
     >
     options?: Parameters<typeof client.me.player.devices.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMePlayerDevicesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getMePlayerCurrentlyPlayingQueryKey(
@@ -5334,12 +5242,11 @@ export function injectMePlayerCurrentlyPlaying<
     >
     options?: Parameters<(typeof client.me.player)['currently-playing']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMePlayerCurrentlyPlayingQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutMePlayerPlayMutationKey() {
@@ -5386,7 +5293,6 @@ export function injectPutMePlayerPlay<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -5396,7 +5302,7 @@ export function injectPutMePlayerPlay<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutMePlayerPauseMutationKey() {
@@ -5443,7 +5349,6 @@ export function injectPutMePlayerPause<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -5453,7 +5358,7 @@ export function injectPutMePlayerPause<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMePlayerNextMutationKey() {
@@ -5500,7 +5405,6 @@ export function injectPostMePlayerNext<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -5510,7 +5414,7 @@ export function injectPostMePlayerNext<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMePlayerPreviousMutationKey() {
@@ -5560,7 +5464,6 @@ export function injectPostMePlayerPrevious<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -5570,7 +5473,7 @@ export function injectPostMePlayerPrevious<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutMePlayerSeekMutationKey() {
@@ -5617,7 +5520,6 @@ export function injectPutMePlayerSeek<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -5627,7 +5529,7 @@ export function injectPutMePlayerSeek<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutMePlayerRepeatMutationKey() {
@@ -5674,7 +5576,6 @@ export function injectPutMePlayerRepeat<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -5684,7 +5585,7 @@ export function injectPutMePlayerRepeat<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutMePlayerVolumeMutationKey() {
@@ -5731,7 +5632,6 @@ export function injectPutMePlayerVolume<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -5741,7 +5641,7 @@ export function injectPutMePlayerVolume<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutMePlayerShuffleMutationKey() {
@@ -5788,7 +5688,6 @@ export function injectPutMePlayerShuffle<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -5798,7 +5697,7 @@ export function injectPutMePlayerShuffle<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMePlayerRecentlyPlayedQueryKey(
@@ -5864,12 +5763,11 @@ export function injectMePlayerRecentlyPlayed<
     >
     options?: Parameters<(typeof client.me.player)['recently-played']['get']>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMePlayerRecentlyPlayedQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getMePlayerQueueQueryKey() {
@@ -5914,12 +5812,11 @@ export function injectMePlayerQueue<
     >
     options?: Parameters<typeof client.me.player.queue.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMePlayerQueueQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostMePlayerQueueMutationKey() {
@@ -5966,7 +5863,6 @@ export function injectPostMePlayerQueue<
       'mutationFn'
     >
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation } = options?.() ?? {}
@@ -5976,7 +5872,7 @@ export function injectPostMePlayerQueue<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMarketsQueryKey() {
@@ -6021,12 +5917,11 @@ export function injectMarkets<
     >
     options?: Parameters<typeof client.markets.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMarketsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getMeTopArtistsQueryKey(options?: Parameters<typeof client.me.top.artists.get>[0]) {
@@ -6072,12 +5967,11 @@ export function injectMeTopArtists<
     >
     options?: Parameters<typeof client.me.top.artists.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMeTopArtistsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getMeTopTracksQueryKey(options?: Parameters<typeof client.me.top.tracks.get>[0]) {
@@ -6123,10 +6017,9 @@ export function injectMeTopTracks<
     >
     options?: Parameters<typeof client.me.top.tracks.get>[0]
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMeTopTracksQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }

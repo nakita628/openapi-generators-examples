@@ -1,0 +1,169 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  BadRequestSchema,
+  InternalErrorMessageSchema,
+  JobIdSchema,
+  RequestSchema,
+  ResponseSchema,
+} from '../components'
+
+export const vrpHandler = new Hono()
+  .post(
+    '/vrp',
+    describeRoute({
+      description:
+        '\nTo get started with the Route Optimization API, please read the [introduction](#tag/Route-Optimization-API).\n\nTo solve a new vehicle routing problem, make a HTTP POST to this URL\n\n```\nhttps://graphhopper.com/api/1/vrp?key=<your_key>\n```\n\nIt returns the solution to this problem in the JSON response.\n\nPlease note that this URL is very well suited to solve minor problems.\nLarger vehicle routing problems, which take longer than 10 seconds to solve, cannot be solved.\nTo solve them, please use the [batch mode URL](#operation/asyncVRP) instead.\n',
+      operationId: 'solveVRP',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResponseSchema) } },
+          description: 'A response containing the solution',
+          headers: {
+            'X-RateLimit-Credits': {
+              description:
+                'The credit costs for this request. Note it could be a decimal and even negative number, e.g. when an async request failed.',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Limit': {
+              description: 'Your current daily credit limit.',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Remaining': {
+              description: 'Your remaining credits until the reset.',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Reset': {
+              description:
+                'The number of seconds that you have to wait before a reset of the credit count is done.',
+              schema: { type: 'integer' },
+            },
+          },
+        },
+        '400': {
+          content: { 'application/json': { schema: resolver(BadRequestSchema) } },
+          description: 'Error occurred when reading the request. Request is invalid.',
+        },
+        '500': {
+          content: { 'application/json': { schema: resolver(InternalErrorMessageSchema) } },
+          description: 'Error occurred on server side.',
+        },
+      },
+      summary: 'POST route optimization problem',
+      tags: ['Route Optimization API'],
+    }),
+    validator('json', RequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/vrp/optimize',
+    describeRoute({
+      description:
+        "\nTo solve a vehicle routing problem, perform the following steps:\n\n1.) Make a HTTP POST to this URL\n\n```\nhttps://graphhopper.com/api/1/vrp/optimize?key=<your_key>\n```\n\nIt returns a job id (job_id).\n\n2.) Take the job id and fetch the solution for the vehicle routing problem from this URL:\n\n```\nhttps://graphhopper.com/api/1/vrp/solution/<job_id>?key=<your_key>\n```\n\nWe recommend to query the solution every 500ms until it returns 'status=finished'.\n\n**Note**: Since the workflow is a bit more cumbersome and since you lose some time in fetching the solution, you should always prefer\nthe [synchronous endpoint](#operation/solveVRP). You should use the batch mode only for long running problems.\n",
+      operationId: 'asyncVRP',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(JobIdSchema) } },
+          description:
+            'A jobId you can use to retrieve your solution from the server - see solution endpoint.',
+          headers: {
+            'X-RateLimit-Credits': {
+              description:
+                'The credit costs for this request. Note it could be a decimal and even negative number, e.g. when an async request failed.',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Limit': {
+              description: 'Your current daily credit limit.',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Remaining': {
+              description: 'Your remaining credits until the reset.',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Reset': {
+              description:
+                'The number of seconds that you have to wait before a reset of the credit count is done.',
+              schema: { type: 'integer' },
+            },
+          },
+          links: {
+            GetSolutionByJobId: {
+              description:
+                'The `job_id` value returned in the response can be used as the `jobId` parameter in `GET /vrp/{jobId}`.\n',
+              operationId: 'getSolution',
+              parameters: { jobId: '$response.body#/job_id' },
+            },
+          },
+        },
+        '400': {
+          content: { 'application/json': { schema: resolver(BadRequestSchema) } },
+          description: 'Error occurred when reading client request. Request is invalid.',
+        },
+        '500': {
+          content: { 'application/json': { schema: resolver(InternalErrorMessageSchema) } },
+          description: 'Error occurred on server side.',
+        },
+      },
+      summary: 'POST route optimization problem (batch mode)',
+      tags: ['Route Optimization API'],
+    }),
+    validator('json', RequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/vrp/solution/:jobId',
+    describeRoute({
+      description:
+        '\nTake the job id and fetch the solution for the vehicle routing problem from this URL:\n\n```\nhttps://graphhopper.com/api/1/vrp/solution/<job_id>?key=<your_key>\n```\n\nYou get the job id by sending a vehicle routing problem to the [batch mode URL](#operation/asyncVRP).\n',
+      operationId: 'getSolution',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResponseSchema) } },
+          description: 'A response containing the solution',
+          headers: {
+            'X-RateLimit-Credits': {
+              description:
+                'The credit costs for this request. Note it could be a decimal and even negative number, e.g. when an async request failed.',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Limit': {
+              description: 'Your current daily credit limit.',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Remaining': {
+              description: 'Your remaining credits until the reset.',
+              schema: { type: 'integer' },
+            },
+            'X-RateLimit-Reset': {
+              description:
+                'The number of seconds that you have to wait before a reset of the credit count is done.',
+              schema: { type: 'integer' },
+            },
+          },
+        },
+        '400': {
+          content: { 'application/json': { schema: resolver(BadRequestSchema) } },
+          description: 'Error occurred on client side such as invalid input.',
+        },
+        '404': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                type({
+                  'message?': type('string').describe('Error message'),
+                  'status?': type('string').describe('status'),
+                }),
+              ),
+            },
+          },
+          description: 'Requested solution could not be found.',
+        },
+        '500': { description: 'Error occurred on server side.' },
+      },
+      summary: 'GET the solution (batch mode)',
+      tags: ['Route Optimization API'],
+    }),
+    validator('param', type({ jobId: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )

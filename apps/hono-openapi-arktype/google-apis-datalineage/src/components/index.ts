@@ -1,0 +1,429 @@
+import { resolver } from 'hono-openapi'
+import { type } from 'arktype'
+
+declare global {
+  interface ArkEnv {
+    meta(): { ref?: string }
+  }
+}
+
+export const GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesRequestSchema = type({
+  'links?': type('string[]').describe(
+    'Required. An array of links to check for their associated LineageProcesses. The maximum number of items in this array is 100. If the request contains more than 100 links, it returns the `INVALID_ARGUMENT` error. Format: `projects/{project}/locations/{location}/links/{link}`.',
+  ),
+  'pageSize?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+    'The maximum number of processes to return in a single page of the response. A page may contain fewer results than this value.',
+  ),
+  'pageToken?': type('string').describe(
+    'The page token received from a previous `BatchSearchLinkProcesses` call. Use it to get the next page. When requesting subsequent pages of a response, remember that all parameters must match the values you provided in the original request.',
+  ),
+})
+  .describe('Request message for BatchSearchLinkProcesses.')
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesRequest' })
+
+export type GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesRequest =
+  typeof GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesRequestSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1ProcessLinkInfoSchema = type({
+  'endTime?': type('string').describe(
+    'The end of the last event establishing this link-process tuple.',
+  ),
+  'link?': type('string').describe(
+    'The name of the link in the format of `projects/{project}/locations/{location}/links/{link}`.',
+  ),
+  'startTime?': type('string').describe(
+    'The start of the first event establishing this link-process tuple.',
+  ),
+})
+  .describe('Link details.')
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1ProcessLinkInfo' })
+
+export type GoogleCloudDatacatalogLineageV1ProcessLinkInfo =
+  typeof GoogleCloudDatacatalogLineageV1ProcessLinkInfoSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1ProcessLinksSchema = type({
+  'links?': type(GoogleCloudDatacatalogLineageV1ProcessLinkInfoSchema)
+    .array()
+    .describe(
+      'An array containing link details objects of the links provided in the original request. A single process can result in creating multiple links. If any of the links you provide in the request are created by the same process, they all are included in this array.',
+    ),
+  'process?': type('string').describe(
+    'The process name in the format of `projects/{project}/locations/{location}/processes/{process}`.',
+  ),
+})
+  .describe('Links associated with a specific process.')
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1ProcessLinks' })
+
+export type GoogleCloudDatacatalogLineageV1ProcessLinks =
+  typeof GoogleCloudDatacatalogLineageV1ProcessLinksSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesResponseSchema = type({
+  'nextPageToken?': type('string').describe(
+    'The token to specify as `page_token` in the subsequent call to get the next page. Omitted if there are no more pages in the response.',
+  ),
+  'processLinks?': type(GoogleCloudDatacatalogLineageV1ProcessLinksSchema)
+    .array()
+    .describe('An array of processes associated with the specified links.'),
+})
+  .describe('Response message for BatchSearchLinkProcesses.')
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesResponse' })
+
+export type GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesResponse =
+  typeof GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesResponseSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1EntityReferenceSchema = type({
+  'fullyQualifiedName?': type('string').describe(
+    "Required. Fully Qualified Name of the entity. Useful for referencing entities that aren't represented as Google Cloud resources, for example, tables in Dataproc Metastore API. Examples: * `bigquery:dataset.project_id.dataset_id` * `bigquery:table.project_id.dataset_id.table_id` * `pubsub:project_id.topic_id` * `dataproc_metastore:projectId.locationId.instanceId.databaseId.tableId`",
+  ),
+})
+  .describe('The soft reference to everything you can attach a lineage event to.')
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1EntityReference' })
+
+export type GoogleCloudDatacatalogLineageV1EntityReference =
+  typeof GoogleCloudDatacatalogLineageV1EntityReferenceSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1EventLinkSchema = type({
+  'source?': GoogleCloudDatacatalogLineageV1EntityReferenceSchema.describe(
+    'Required. Reference to the source entity',
+  ),
+  'target?': GoogleCloudDatacatalogLineageV1EntityReferenceSchema.describe(
+    'Required. Reference to the target entity',
+  ),
+})
+  .describe('A lineage between source and target entities.')
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1EventLink' })
+
+export type GoogleCloudDatacatalogLineageV1EventLink =
+  typeof GoogleCloudDatacatalogLineageV1EventLinkSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1LineageEventSchema = type({
+  'endTime?': type('string').describe(
+    'Optional. The end of the transformation which resulted in this lineage event. For streaming scenarios, it should be the end of the period from which the lineage is being reported.',
+  ),
+  'links?': type(GoogleCloudDatacatalogLineageV1EventLinkSchema)
+    .array()
+    .describe("Optional. List of source-target pairs. Can't contain more than 100 tuples."),
+  'name?': type('string').describe(
+    'Immutable. The resource name of the lineage event. Format: `projects/{project}/locations/{location}/processes/{process}/runs/{run}/lineageEvents/{lineage_event}`. Can be specified or auto-assigned. {lineage_event} must be not longer than 200 characters and only contain characters in a set: `a-zA-Z0-9_-:.`',
+  ),
+  'startTime?': type('string').describe(
+    'Optional. The beginning of the transformation which resulted in this lineage event. For streaming scenarios, it should be the beginning of the period from which the lineage is being reported.',
+  ),
+})
+  .describe(
+    'A lineage event represents an operation on assets. Within the operation, the data flows from the source to the target defined in the links field.',
+  )
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1LineageEvent' })
+
+export type GoogleCloudDatacatalogLineageV1LineageEvent =
+  typeof GoogleCloudDatacatalogLineageV1LineageEventSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1LinkSchema = type({
+  'endTime?': type('string').describe('The end of the last event establishing this link.'),
+  'name?': type('string').describe(
+    'Output only. Immutable. The name of the link. Format: `projects/{project}/locations/{location}/links/{link}`.',
+  ),
+  'source?': GoogleCloudDatacatalogLineageV1EntityReferenceSchema.describe(
+    'The pointer to the entity that is the **source** of this link.',
+  ),
+  'startTime?': type('string').describe('The start of the first event establishing this link.'),
+  'target?': GoogleCloudDatacatalogLineageV1EntityReferenceSchema.describe(
+    'The pointer to the entity that is the **target** of this link.',
+  ),
+})
+  .describe(
+    'Links represent the data flow between **source** (upstream) and **target** (downstream) assets in transformation pipelines. Links are created when LineageEvents record data transformation between related assets.',
+  )
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1Link' })
+
+export type GoogleCloudDatacatalogLineageV1Link =
+  typeof GoogleCloudDatacatalogLineageV1LinkSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1ListLineageEventsResponseSchema = type({
+  'lineageEvents?': type(GoogleCloudDatacatalogLineageV1LineageEventSchema)
+    .array()
+    .describe('Lineage events from the specified project and location.'),
+  'nextPageToken?': type('string').describe(
+    'The token to specify as `page_token` in the next call to get the next page. If this field is omitted, there are no subsequent pages.',
+  ),
+})
+  .describe('Response message for ListLineageEvents.')
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1ListLineageEventsResponse' })
+
+export type GoogleCloudDatacatalogLineageV1ListLineageEventsResponse =
+  typeof GoogleCloudDatacatalogLineageV1ListLineageEventsResponseSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1OriginSchema = type({
+  'name?': type('string').describe(
+    'If the source_type isn\'t CUSTOM, the value of this field should be a Google Cloud resource name of the system, which reports lineage. The project and location parts of the resource name must match the project and location of the lineage resource being created. Examples: - `{source_type: COMPOSER, name: "projects/foo/locations/us/environments/bar"}` - `{source_type: BIGQUERY, name: "projects/foo/locations/eu"}` - `{source_type: CUSTOM, name: "myCustomIntegration"}`',
+  ),
+  'sourceType?': type(
+    "'SOURCE_TYPE_UNSPECIFIED' | 'CUSTOM' | 'BIGQUERY' | 'DATA_FUSION' | 'COMPOSER' | 'LOOKER_STUDIO' | 'DATAPROC'",
+  ).describe('Type of the source.'),
+})
+  .describe('Origin of a process.')
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1Origin' })
+
+export type GoogleCloudDatacatalogLineageV1Origin =
+  typeof GoogleCloudDatacatalogLineageV1OriginSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1ProcessSchema = type({
+  'attributes?': type({ '[string]': 'unknown' }).describe(
+    'Optional. The attributes of the process. Should only be used for the purpose of non-semantic management (classifying, describing or labeling the process). Up to 100 attributes are allowed.',
+  ),
+  'displayName?': type('string').describe(
+    'Optional. A human-readable name you can set to display in a user interface. Must be not longer than 200 characters and only contain UTF-8 letters or numbers, spaces or characters like `_-:&.`',
+  ),
+  'name?': type('string').describe(
+    'Immutable. The resource name of the lineage process. Format: `projects/{project}/locations/{location}/processes/{process}`. Can be specified or auto-assigned. {process} must be not longer than 200 characters and only contain characters in a set: `a-zA-Z0-9_-:.`',
+  ),
+  'origin?': GoogleCloudDatacatalogLineageV1OriginSchema.describe(
+    'Optional. The origin of this process and its runs and lineage events.',
+  ),
+})
+  .describe('A process is the definition of a data transformation operation.')
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1Process' })
+
+export type GoogleCloudDatacatalogLineageV1Process =
+  typeof GoogleCloudDatacatalogLineageV1ProcessSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1ListProcessesResponseSchema = type({
+  'nextPageToken?': type('string').describe(
+    'The token to specify as `page_token` in the next call to get the next page. If this field is omitted, there are no subsequent pages.',
+  ),
+  'processes?': type(GoogleCloudDatacatalogLineageV1ProcessSchema)
+    .array()
+    .describe('The processes from the specified project and location.'),
+})
+  .describe('Response message for ListProcesses.')
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1ListProcessesResponse' })
+
+export type GoogleCloudDatacatalogLineageV1ListProcessesResponse =
+  typeof GoogleCloudDatacatalogLineageV1ListProcessesResponseSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1RunSchema = type({
+  'attributes?': type({ '[string]': 'unknown' }).describe(
+    'Optional. The attributes of the run. Should only be used for the purpose of non-semantic management (classifying, describing or labeling the run). Up to 100 attributes are allowed.',
+  ),
+  'displayName?': type('string').describe(
+    'Optional. A human-readable name you can set to display in a user interface. Must be not longer than 1024 characters and only contain UTF-8 letters or numbers, spaces or characters like `_-:&.`',
+  ),
+  'endTime?': type('string').describe('Optional. The timestamp of the end of the run.'),
+  'name?': type('string').describe(
+    'Immutable. The resource name of the run. Format: `projects/{project}/locations/{location}/processes/{process}/runs/{run}`. Can be specified or auto-assigned. {run} must be not longer than 200 characters and only contain characters in a set: `a-zA-Z0-9_-:.`',
+  ),
+  'startTime?': type('string').describe('Required. The timestamp of the start of the run.'),
+  'state?': type("'UNKNOWN' | 'STARTED' | 'COMPLETED' | 'FAILED' | 'ABORTED'").describe(
+    'Required. The state of the run.',
+  ),
+})
+  .describe('A lineage run represents an execution of a process that creates lineage events.')
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1Run' })
+
+export type GoogleCloudDatacatalogLineageV1Run =
+  typeof GoogleCloudDatacatalogLineageV1RunSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1ListRunsResponseSchema = type({
+  'nextPageToken?': type('string').describe(
+    'The token to specify as `page_token` in the next call to get the next page. If this field is omitted, there are no subsequent pages.',
+  ),
+  'runs?': type(GoogleCloudDatacatalogLineageV1RunSchema)
+    .array()
+    .describe('The runs from the specified project and location.'),
+})
+  .describe('Response message for ListRuns.')
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1ListRunsResponse' })
+
+export type GoogleCloudDatacatalogLineageV1ListRunsResponse =
+  typeof GoogleCloudDatacatalogLineageV1ListRunsResponseSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1OperationMetadataSchema = type({
+  'createTime?': type('string').describe(
+    'Output only. The timestamp of the operation submission to the server.',
+  ),
+  'endTime?': type('string').describe(
+    'Output only. The timestamp of the operation termination, regardless of its success. This field is unset if the operation is still ongoing.',
+  ),
+  'operationType?': type("'TYPE_UNSPECIFIED' | 'DELETE'").describe(
+    'Output only. The type of the operation being performed.',
+  ),
+  'resource?': type('string').describe(
+    'Output only. The [relative name] (https://cloud.google.com//apis/design/resource_names#relative_resource_name) of the resource being operated on.',
+  ),
+  'resourceUuid?': type('string').describe(
+    'Output only. The UUID of the resource being operated on.',
+  ),
+  'state?': type("'STATE_UNSPECIFIED' | 'PENDING' | 'RUNNING' | 'SUCCEEDED' | 'FAILED'").describe(
+    'Output only. The current operation state.',
+  ),
+})
+  .describe('Metadata describing the operation.')
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1OperationMetadata' })
+
+export type GoogleCloudDatacatalogLineageV1OperationMetadata =
+  typeof GoogleCloudDatacatalogLineageV1OperationMetadataSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1SearchLinksRequestSchema = type({
+  'pageSize?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+    'Optional. The maximum number of links to return in a single page of the response. A page may contain fewer links than this value. If unspecified, at most 10 links are returned. Maximum value is 100; values greater than 100 are reduced to 100.',
+  ),
+  'pageToken?': type('string').describe(
+    'Optional. The page token received from a previous `SearchLinksRequest` call. Use it to get the next page. When requesting subsequent pages of a response, remember that all parameters must match the values you provided in the original request.',
+  ),
+  'source?': GoogleCloudDatacatalogLineageV1EntityReferenceSchema.describe(
+    'Optional. Send asset information in the **source** field to retrieve all links that lead from the specified asset to downstream assets.',
+  ),
+  'target?': GoogleCloudDatacatalogLineageV1EntityReferenceSchema.describe(
+    'Optional. Send asset information in the **target** field to retrieve all links that lead from upstream assets to the specified asset.',
+  ),
+})
+  .describe('Request message for SearchLinks.')
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1SearchLinksRequest' })
+
+export type GoogleCloudDatacatalogLineageV1SearchLinksRequest =
+  typeof GoogleCloudDatacatalogLineageV1SearchLinksRequestSchema.infer
+
+export const GoogleCloudDatacatalogLineageV1SearchLinksResponseSchema = type({
+  'links?': type(GoogleCloudDatacatalogLineageV1LinkSchema)
+    .array()
+    .describe(
+      'The list of links for a given asset. Can be empty if the asset has no relations of requested type (source or target).',
+    ),
+  'nextPageToken?': type('string').describe(
+    'The token to specify as `page_token` in the subsequent call to get the next page. Omitted if there are no more pages in the response.',
+  ),
+})
+  .describe('Response message for SearchLinks.')
+  .configure({ ref: 'GoogleCloudDatacatalogLineageV1SearchLinksResponse' })
+
+export type GoogleCloudDatacatalogLineageV1SearchLinksResponse =
+  typeof GoogleCloudDatacatalogLineageV1SearchLinksResponseSchema.infer
+
+export const GoogleLongrunningCancelOperationRequestSchema = type({})
+  .describe('The request message for Operations.CancelOperation.')
+  .configure({ ref: 'GoogleLongrunningCancelOperationRequest' })
+
+export type GoogleLongrunningCancelOperationRequest =
+  typeof GoogleLongrunningCancelOperationRequestSchema.infer
+
+export const GoogleRpcStatusSchema = type({
+  'code?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+    'The status code, which should be an enum value of google.rpc.Code.',
+  ),
+  'details?': type(
+    type({
+      '[string]': type('unknown').describe(
+        'Properties of the object. Contains field @type with type URL.',
+      ),
+    }),
+  )
+    .array()
+    .describe(
+      'A list of messages that carry the error details. There is a common set of message types for APIs to use.',
+    ),
+  'message?': type('string').describe(
+    'A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.',
+  ),
+})
+  .describe(
+    'The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors).',
+  )
+  .configure({ ref: 'GoogleRpcStatus' })
+
+export type GoogleRpcStatus = typeof GoogleRpcStatusSchema.infer
+
+export const GoogleLongrunningOperationSchema = type({
+  'done?': type('boolean').describe(
+    'If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available.',
+  ),
+  'error?': GoogleRpcStatusSchema.describe(
+    'The error result of the operation in case of failure or cancellation.',
+  ),
+  'metadata?': type({
+    '[string]': type('unknown').describe(
+      'Properties of the object. Contains field @type with type URL.',
+    ),
+  }).describe(
+    'Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any.',
+  ),
+  'name?': type('string').describe(
+    'The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`.',
+  ),
+  'response?': type({
+    '[string]': type('unknown').describe(
+      'Properties of the object. Contains field @type with type URL.',
+    ),
+  }).describe(
+    'The normal response of the operation in case of success. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`.',
+  ),
+})
+  .describe(
+    'This resource represents a long-running operation that is the result of a network API call.',
+  )
+  .configure({ ref: 'GoogleLongrunningOperation' })
+
+export type GoogleLongrunningOperation = typeof GoogleLongrunningOperationSchema.infer
+
+export const GoogleLongrunningListOperationsResponseSchema = type({
+  'nextPageToken?': type('string').describe('The standard List next-page token.'),
+  'operations?': type(GoogleLongrunningOperationSchema)
+    .array()
+    .describe('A list of operations that matches the specified filter in the request.'),
+})
+  .describe('The response message for Operations.ListOperations.')
+  .configure({ ref: 'GoogleLongrunningListOperationsResponse' })
+
+export type GoogleLongrunningListOperationsResponse =
+  typeof GoogleLongrunningListOperationsResponseSchema.infer
+
+export const GoogleProtobufEmptySchema = type({})
+  .describe(
+    'A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }',
+  )
+  .configure({ ref: 'GoogleProtobufEmpty' })
+
+export type GoogleProtobufEmpty = typeof GoogleProtobufEmptySchema.infer
+
+export const XgafvParamsSchema = resolver(type("'1' | '2'"))
+export const AccessTokenParamsSchema = resolver(type('string'))
+export const AltParamsSchema = resolver(type("'json' | 'media' | 'proto'"))
+export const CallbackParamsSchema = resolver(type('string'))
+export const FieldsParamsSchema = resolver(type('string'))
+export const KeyParamsSchema = resolver(type('string'))
+export const OauthTokenParamsSchema = resolver(type('string'))
+export const PrettyPrintParamsSchema = resolver(
+  type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+    /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+  ),
+)
+export const QuotaUserParamsSchema = resolver(type('string'))
+export const UploadTypeParamsSchema = resolver(type('string'))
+export const UploadProtocolParamsSchema = resolver(type('string'))
+
+export const Oauth2SecurityScheme = {
+  description: 'Oauth 2.0 implicit authentication',
+  flows: {
+    implicit: {
+      authorizationUrl: 'https://accounts.google.com/o/oauth2/auth',
+      scopes: {
+        'https://www.googleapis.com/auth/cloud-platform':
+          'See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.',
+      },
+    },
+  },
+  type: 'oauth2',
+}
+export const Oauth2cSecurityScheme = {
+  description: 'Oauth 2.0 authorizationCode authentication',
+  flows: {
+    authorizationCode: {
+      authorizationUrl: 'https://accounts.google.com/o/oauth2/auth',
+      scopes: {
+        'https://www.googleapis.com/auth/cloud-platform':
+          'See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.',
+      },
+      tokenUrl: 'https://accounts.google.com/o/oauth2/token',
+    },
+  },
+  type: 'oauth2',
+}

@@ -1,0 +1,87 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const ReturnpolicyonlineModel = {
+  contentReturnpolicyonlineListParams: t.Object({ cssGroupId: t.String() }),
+  contentReturnpolicyonlineListQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+  }),
+  contentReturnpolicyonlineCreateParams: t.Object({ cssGroupId: t.String() }),
+  contentReturnpolicyonlineCreateQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+  }),
+  contentReturnpolicyonlineGetParams: t.Object({
+    cssGroupId: t.String(),
+    returnPolicyId: t.String(),
+  }),
+  contentReturnpolicyonlineGetQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+  }),
+  contentReturnpolicyonlineDeleteParams: t.Object({
+    cssGroupId: t.String(),
+    returnPolicyId: t.String(),
+  }),
+  contentReturnpolicyonlineDeleteQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+  }),
+  contentReturnpolicyonlinePatchParams: t.Object({
+    cssGroupId: t.String(),
+    returnPolicyId: t.String(),
+  }),
+  contentReturnpolicyonlinePatchQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+  }),
+} as const
+
+export type ReturnpolicyonlineModel = {
+  [k in keyof typeof ReturnpolicyonlineModel]: UnwrapSchema<(typeof ReturnpolicyonlineModel)[k]>
+}

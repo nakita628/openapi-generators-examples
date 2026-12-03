@@ -1,0 +1,66 @@
+import { Elysia } from 'elysia'
+import {
+  ConcurrentRunsExceededExceptionSchema,
+  EntityNotFoundExceptionSchema,
+  ExecutionClassSchema,
+  GenericMapSchema,
+  GenericStringSchema,
+  IdStringSchema,
+  IntegerValueSchema,
+  InternalServiceExceptionSchema,
+  InvalidInputExceptionSchema,
+  NameStringSchema,
+  NotificationPropertySchema,
+  NotifyDelayAfterSchema,
+  NullableDoubleSchema,
+  NullableIntegerSchema,
+  OperationTimeoutExceptionSchema,
+  ResourceNumberLimitExceededExceptionSchema,
+  StartJobRunRequestSchema,
+  StartJobRunResponseSchema,
+  TimeoutSchema,
+  WorkerTypeSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsglueStartjobrunModel } from './model'
+
+export const xAmzTargetAwsglueStartjobrun = new Elysia()
+  .model({
+    ConcurrentRunsExceededException: ConcurrentRunsExceededExceptionSchema,
+    EntityNotFoundException: EntityNotFoundExceptionSchema,
+    ExecutionClass: ExecutionClassSchema,
+    GenericMap: GenericMapSchema,
+    GenericString: GenericStringSchema,
+    IdString: IdStringSchema,
+    IntegerValue: IntegerValueSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    NameString: NameStringSchema,
+    NotificationProperty: NotificationPropertySchema,
+    NotifyDelayAfter: NotifyDelayAfterSchema,
+    NullableDouble: NullableDoubleSchema,
+    NullableInteger: NullableIntegerSchema,
+    OperationTimeoutException: OperationTimeoutExceptionSchema,
+    ResourceNumberLimitExceededException: ResourceNumberLimitExceededExceptionSchema,
+    StartJobRunRequest: StartJobRunRequestSchema,
+    StartJobRunResponse: StartJobRunResponseSchema,
+    Timeout: TimeoutSchema,
+    WorkerType: WorkerTypeSchema,
+  })
+  .post('/#X-Amz-Target=AWSGlue.StartJobRun', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsglueStartjobrunModel.StartJobRunHeaders,
+    body: 'StartJobRunRequest',
+    response: {
+      200: 'StartJobRunResponse',
+      480: 'InvalidInputException',
+      481: 'EntityNotFoundException',
+      482: 'InternalServiceException',
+      483: 'OperationTimeoutException',
+      484: 'ResourceNumberLimitExceededException',
+      485: 'ConcurrentRunsExceededException',
+    },
+    detail: {
+      tags: [],
+      description: 'Starts a job run using a job definition.',
+      operationId: 'StartJobRun',
+    },
+  })

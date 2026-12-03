@@ -1,0 +1,28 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+
+const t = initTRPC.create()
+
+export const ActionGetUserRouter = t.router({
+  getActionGetUser: t.procedure
+    .input(
+      z.object({
+        UserName: z
+          .string()
+          .regex(/[\w+=,.@-]+/)
+          .min(1)
+          .max(128)
+          .exactOptional(),
+        Action: z.literal('GetUser'),
+        Version: z.literal('2010-05-08'),
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postActionGetUser: t.procedure
+    .input(z.object({ Action: z.literal('GetUser'), Version: z.literal('2010-05-08') }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

@@ -1,0 +1,1183 @@
+import { resolver } from 'hono-openapi'
+import * as v from 'valibot'
+
+export const AcceleratorSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        count: v.pipe(v.string(), v.description('How many accelerators of this type to attach.')),
+        type: v.pipe(
+          v.string(),
+          v.description(
+            'The accelerator type string (for example, "nvidia-tesla-k80"). Only NVIDIA GPU accelerators are currently supported. If an NVIDIA GPU is attached, the required runtime libraries will be made available to all containers under `/usr/local/nvidia`. The driver version to install must be specified using the NVIDIA driver version parameter on the virtual machine specification. Note that attaching a GPU increases the worker VM startup time by a few minutes.',
+          ),
+        ),
+      }),
+    ),
+    v.description('Carries information about an accelerator that can be attached to a VM.'),
+  ),
+  v.metadata({ ref: 'Accelerator' }),
+)
+
+export type Accelerator = v.InferOutput<typeof AcceleratorSchema>
+
+export const SecretSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        cipherText: v.pipe(
+          v.string(),
+          v.description(
+            'The value of the cipherText response from the `encrypt` method. This field is intentionally unaudited.',
+          ),
+        ),
+        keyName: v.pipe(
+          v.string(),
+          v.description(
+            'The name of the Cloud KMS key that will be used to decrypt the secret value. The VM service account must have the required permissions and authentication scopes to invoke the `decrypt` method on the specified key.',
+          ),
+        ),
+      }),
+    ),
+    v.description(
+      'Holds encrypted information that is only decrypted and stored in RAM by the worker VM when running the pipeline.',
+    ),
+  ),
+  v.metadata({ ref: 'Secret' }),
+)
+
+export type Secret = v.InferOutput<typeof SecretSchema>
+
+export const MountSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        disk: v.pipe(
+          v.string(),
+          v.description('The name of the disk to mount, as specified in the resources section.'),
+        ),
+        path: v.pipe(v.string(), v.description('The path to mount the disk inside the container.')),
+        readOnly: v.pipe(
+          v.boolean(),
+          v.description('If true, the disk is mounted read-only inside the container.'),
+        ),
+      }),
+    ),
+    v.description('Carries information about a particular disk mount inside a container.'),
+  ),
+  v.metadata({ ref: 'Mount' }),
+)
+
+export type Mount = v.InferOutput<typeof MountSchema>
+
+export const ActionSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        commands: v.pipe(
+          v.array(v.string()),
+          v.description(
+            'If specified, overrides the `CMD` specified in the container. If the container also has an `ENTRYPOINT` the values are used as entrypoint arguments. Otherwise, they are used as a command and arguments to run inside the container.',
+          ),
+        ),
+        credentials: v.pipe(
+          SecretSchema,
+          v.description(
+            'If the specified image is hosted on a private registry other than Google Container Registry, the credentials required to pull the image must be specified here as an encrypted secret. The secret must decrypt to a JSON-encoded dictionary containing both `username` and `password` keys.',
+          ),
+        ),
+        encryptedEnvironment: v.pipe(
+          SecretSchema,
+          v.description(
+            'The encrypted environment to pass into the container. This environment is merged with values specified in the google.genomics.v2alpha1.Pipeline message, overwriting any duplicate values. The secret must decrypt to a JSON-encoded dictionary where key-value pairs serve as environment variable names and their values. The decoded environment variables can overwrite the values specified by the `environment` field.',
+          ),
+        ),
+        entrypoint: v.pipe(
+          v.string(),
+          v.description('If specified, overrides the `ENTRYPOINT` specified in the container.'),
+        ),
+        environment: v.pipe(
+          v.record(v.string(), v.string()),
+          v.description(
+            'The environment to pass into the container. This environment is merged with values specified in the google.genomics.v2alpha1.Pipeline message, overwriting any duplicate values. In addition to the values passed here, a few other values are automatically injected into the environment. These cannot be hidden or overwritten. `GOOGLE_PIPELINE_FAILED` will be set to "1" if the pipeline failed because an action has exited with a non-zero status (and did not have the `IGNORE_EXIT_STATUS` flag set). This can be used to determine if additional debug or logging actions should execute. `GOOGLE_LAST_EXIT_STATUS` will be set to the exit status of the last non-background action that executed. This can be used by workflow engine authors to determine whether an individual action has succeeded or failed.',
+          ),
+        ),
+        flags: v.pipe(
+          v.array(
+            v.picklist([
+              'FLAG_UNSPECIFIED',
+              'IGNORE_EXIT_STATUS',
+              'RUN_IN_BACKGROUND',
+              'ALWAYS_RUN',
+              'ENABLE_FUSE',
+              'PUBLISH_EXPOSED_PORTS',
+              'DISABLE_IMAGE_PREFETCH',
+              'DISABLE_STANDARD_ERROR_CAPTURE',
+              'BLOCK_EXTERNAL_NETWORK',
+            ]),
+          ),
+          v.description('The set of flags to apply to this action.'),
+        ),
+        imageUri: v.pipe(
+          v.string(),
+          v.description(
+            "Required. The URI to pull the container image from. Note that all images referenced by actions in the pipeline are pulled before the first action runs. If multiple actions reference the same image, it is only pulled once, ensuring that the same image is used for all actions in a single pipeline. The image URI can be either a complete host and image specification (e.g., quay.io/biocontainers/samtools), a library and image name (e.g., google/cloud-sdk) or a bare image name ('bash') to pull from the default library. No schema is required in any of these cases. If the specified image is not public, the service account specified for the Virtual Machine must have access to pull the images from GCR, or appropriate credentials must be specified in the google.genomics.v2alpha1.Action.credentials field.",
+          ),
+        ),
+        labels: v.pipe(
+          v.record(v.string(), v.string()),
+          v.description(
+            'Labels to associate with the action. This field is provided to assist workflow engine authors in identifying actions (for example, to indicate what sort of action they perform, such as localization or debugging). They are returned in the operation metadata, but are otherwise ignored.',
+          ),
+        ),
+        mounts: v.pipe(
+          v.array(MountSchema),
+          v.description(
+            "A list of mounts to make available to the action. In addition to the values specified here, every action has a special virtual disk mounted under `/google` that contains log files and other operational components. - /google/logs All logs written during the pipeline execution. - /google/logs/output The combined standard output and standard error of all actions run as part of the pipeline execution. - /google/logs/action/*/stdout The complete contents of each individual action's standard output. - /google/logs/action/*/stderr The complete contents of each individual action's standard error output. ",
+          ),
+        ),
+        name: v.pipe(
+          v.string(),
+          v.description(
+            'An optional name for the container. The container hostname will be set to this name, making it useful for inter-container communication. The name must contain only upper and lowercase alphanumeric characters and hyphens and cannot start with a hyphen.',
+          ),
+        ),
+        pidNamespace: v.pipe(
+          v.string(),
+          v.description(
+            'An optional identifier for a PID namespace to run the action inside. Multiple actions should use the same string to share a namespace. If unspecified, a separate isolated namespace is used.',
+          ),
+        ),
+        portMappings: v.pipe(
+          v.record(
+            v.string(),
+            v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          ),
+          v.description(
+            'A map of containers to host port mappings for this container. If the container already specifies exposed ports, use the `PUBLISH_EXPOSED_PORTS` flag instead. The host port number must be less than 65536. If it is zero, an unused random port is assigned. To determine the resulting port number, consult the `ContainerStartedEvent` in the operation metadata.',
+          ),
+        ),
+        timeout: v.pipe(
+          v.string(),
+          v.description(
+            'The maximum amount of time to give the action to complete. If the action fails to complete before the timeout, it will be terminated and the exit status will be non-zero. The pipeline will continue or terminate based on the rules defined by the `ALWAYS_RUN` and `IGNORE_EXIT_STATUS` flags.',
+          ),
+        ),
+      }),
+    ),
+    v.description('Specifies a single action that runs a Docker container.'),
+  ),
+  v.metadata({ ref: 'Action' }),
+)
+
+export type Action = v.InferOutput<typeof ActionSchema>
+
+export const CancelOperationRequestSchema = v.pipe(
+  v.pipe(
+    v.partial(v.object({})),
+    v.description('The request message for Operations.CancelOperation.'),
+  ),
+  v.metadata({ ref: 'CancelOperationRequest' }),
+)
+
+export type CancelOperationRequest = v.InferOutput<typeof CancelOperationRequestSchema>
+
+export const EmptySchema = v.pipe(
+  v.pipe(
+    v.partial(v.object({})),
+    v.description(
+      'A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }',
+    ),
+  ),
+  v.metadata({ ref: 'Empty' }),
+)
+
+export type Empty = v.InferOutput<typeof EmptySchema>
+
+export const TimestampedEventSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        data: v.pipe(
+          v.record(
+            v.string(),
+            v.pipe(
+              v.any(),
+              v.description('Properties of the object. Contains field @type with type URL.'),
+            ),
+          ),
+          v.description('The event data.'),
+        ),
+        timestamp: v.pipe(v.string(), v.description('The time when the event happened.')),
+      }),
+    ),
+    v.description(
+      'An event that occured in the operation assigned to the worker and the time of occurance.',
+    ),
+  ),
+  v.metadata({ ref: 'TimestampedEvent' }),
+)
+
+export type TimestampedEvent = v.InferOutput<typeof TimestampedEventSchema>
+
+export const StatusSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        code: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description('The status code, which should be an enum value of google.rpc.Code.'),
+        ),
+        details: v.pipe(
+          v.array(
+            v.record(
+              v.string(),
+              v.pipe(
+                v.any(),
+                v.description('Properties of the object. Contains field @type with type URL.'),
+              ),
+            ),
+          ),
+          v.description(
+            'A list of messages that carry the error details. There is a common set of message types for APIs to use.',
+          ),
+        ),
+        message: v.pipe(
+          v.string(),
+          v.description(
+            'A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.',
+          ),
+        ),
+      }),
+    ),
+    v.description(
+      'The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors).',
+    ),
+  ),
+  v.metadata({ ref: 'Status' }),
+)
+
+export type Status = v.InferOutput<typeof StatusSchema>
+
+export const DiskStatusSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        freeSpaceBytes: v.pipe(v.string(), v.description('Free disk space.')),
+        totalSpaceBytes: v.pipe(v.string(), v.description('Total disk space.')),
+      }),
+    ),
+    v.description('The status of a disk on a VM.'),
+  ),
+  v.metadata({ ref: 'DiskStatus' }),
+)
+
+export type DiskStatus = v.InferOutput<typeof DiskStatusSchema>
+
+export const WorkerStatusSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        attachedDisks: v.pipe(
+          v.record(v.string(), DiskStatusSchema),
+          v.description('Status of attached disks.'),
+        ),
+        bootDisk: v.pipe(DiskStatusSchema, v.description('Status of the boot disk.')),
+        freeRamBytes: v.pipe(v.string(), v.description('Free RAM.')),
+        totalRamBytes: v.pipe(v.string(), v.description('Total RAM.')),
+        uptimeSeconds: v.pipe(v.string(), v.description('System uptime.')),
+      }),
+    ),
+    v.description('The status of the worker VM.'),
+  ),
+  v.metadata({ ref: 'WorkerStatus' }),
+)
+
+export type WorkerStatus = v.InferOutput<typeof WorkerStatusSchema>
+
+export const CheckInRequestSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        deadlineExpired: v.pipe(
+          EmptySchema,
+          v.description('The deadline has expired and the worker needs more time.'),
+        ),
+        event: v.pipe(
+          v.record(
+            v.string(),
+            v.pipe(
+              v.any(),
+              v.description('Properties of the object. Contains field @type with type URL.'),
+            ),
+          ),
+          v.description('A workflow specific event occurred.'),
+        ),
+        events: v.pipe(
+          v.array(TimestampedEventSchema),
+          v.description('A list of timestamped events.'),
+        ),
+        result: v.pipe(
+          StatusSchema,
+          v.description('The operation has finished with the given result.'),
+        ),
+        sosReport: v.pipe(v.string(), v.description('An SOS report for an unexpected VM failure.')),
+        workerStatus: v.pipe(
+          WorkerStatusSchema,
+          v.description('Data about the status of the worker VM.'),
+        ),
+      }),
+    ),
+    v.description('The parameters to the CheckIn method.'),
+  ),
+  v.metadata({ ref: 'CheckInRequest' }),
+)
+
+export type CheckInRequest = v.InferOutput<typeof CheckInRequestSchema>
+
+export const CheckInResponseSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        deadline: v.pipe(
+          v.string(),
+          v.description(
+            'The deadline by which the worker must request an extension. The backend will allow for network transmission time and other delays, but the worker must attempt to transmit the extension request no later than the deadline.',
+          ),
+        ),
+        features: v.pipe(
+          v.record(
+            v.string(),
+            v.pipe(
+              v.any(),
+              v.description('Properties of the object. Contains field @type with type URL.'),
+            ),
+          ),
+          v.description('Feature configuration for the operation.'),
+        ),
+        metadata: v.pipe(
+          v.record(
+            v.string(),
+            v.pipe(
+              v.any(),
+              v.description('Properties of the object. Contains field @type with type URL.'),
+            ),
+          ),
+          v.description('The metadata that describes the operation assigned to the worker.'),
+        ),
+      }),
+    ),
+    v.description('The response to the CheckIn method.'),
+  ),
+  v.metadata({ ref: 'CheckInResponse' }),
+)
+
+export type CheckInResponse = v.InferOutput<typeof CheckInResponseSchema>
+
+export const ContainerKilledEventSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        actionId: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description('The numeric ID of the action that started the container.'),
+        ),
+      }),
+    ),
+    v.description(
+      'An event generated when a container is forcibly terminated by the worker. Currently, this only occurs when the container outlives the timeout specified by the user.',
+    ),
+  ),
+  v.metadata({ ref: 'ContainerKilledEvent' }),
+)
+
+export type ContainerKilledEvent = v.InferOutput<typeof ContainerKilledEventSchema>
+
+export const ContainerStartedEventSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        actionId: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description('The numeric ID of the action that started this container.'),
+        ),
+        ipAddress: v.pipe(
+          v.string(),
+          v.description(
+            'The public IP address that can be used to connect to the container. This field is only populated when at least one port mapping is present. If the instance was created with a private address, this field will be empty even if port mappings exist.',
+          ),
+        ),
+        portMappings: v.pipe(
+          v.record(
+            v.string(),
+            v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          ),
+          v.description(
+            'The container-to-host port mappings installed for this container. This set will contain any ports exposed using the `PUBLISH_EXPOSED_PORTS` flag as well as any specified in the `Action` definition.',
+          ),
+        ),
+      }),
+    ),
+    v.description('An event generated when a container starts.'),
+  ),
+  v.metadata({ ref: 'ContainerStartedEvent' }),
+)
+
+export type ContainerStartedEvent = v.InferOutput<typeof ContainerStartedEventSchema>
+
+export const ContainerStoppedEventSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        actionId: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description('The numeric ID of the action that started this container.'),
+        ),
+        exitStatus: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description('The exit status of the container.'),
+        ),
+        stderr: v.pipe(
+          v.string(),
+          v.description(
+            'The tail end of any content written to standard error by the container. If the content emits large amounts of debugging noise or contains sensitive information, you can prevent the content from being printed by setting the `DISABLE_STANDARD_ERROR_CAPTURE` flag. Note that only a small amount of the end of the stream is captured here. The entire stream is stored in the `/google/logs` directory mounted into each action, and can be copied off the machine as described elsewhere.',
+          ),
+        ),
+      }),
+    ),
+    v.description('An event generated when a container exits.'),
+  ),
+  v.metadata({ ref: 'ContainerStoppedEvent' }),
+)
+
+export type ContainerStoppedEvent = v.InferOutput<typeof ContainerStoppedEventSchema>
+
+export const DelayedEventSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        cause: v.pipe(
+          v.string(),
+          v.description(
+            'A textual description of the cause of the delay. The string can change without notice because it is often generated by another service (such as Compute Engine).',
+          ),
+        ),
+        metrics: v.pipe(
+          v.array(v.string()),
+          v.description(
+            'If the delay was caused by a resource shortage, this field lists the Compute Engine metrics that are preventing this operation from running (for example, `CPUS` or `INSTANCES`). If the particular metric is not known, a single `UNKNOWN` metric will be present.',
+          ),
+        ),
+      }),
+    ),
+    v.description(
+      'An event generated whenever a resource limitation or transient error delays execution of a pipeline that was otherwise ready to run.',
+    ),
+  ),
+  v.metadata({ ref: 'DelayedEvent' }),
+)
+
+export type DelayedEvent = v.InferOutput<typeof DelayedEventSchema>
+
+export const DiskSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        name: v.pipe(
+          v.string(),
+          v.description(
+            'A user-supplied name for the disk. Used when mounting the disk into actions. The name must contain only upper and lowercase alphanumeric characters and hyphens and cannot start with a hyphen.',
+          ),
+        ),
+        sizeGb: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description(
+            'The size, in GB, of the disk to attach. If the size is not specified, a default is chosen to ensure reasonable I/O performance. If the disk type is specified as `local-ssd`, multiple local drives are automatically combined to provide the requested size. Note, however, that each physical SSD is 375GB in size, and no more than 8 drives can be attached to a single instance.',
+          ),
+        ),
+        sourceImage: v.pipe(
+          v.string(),
+          v.description('An optional image to put on the disk before attaching it to the VM.'),
+        ),
+        type: v.pipe(
+          v.string(),
+          v.description('The Compute Engine disk type. If unspecified, `pd-standard` is used.'),
+        ),
+      }),
+    ),
+    v.description(
+      'Carries information about a disk that can be attached to a VM. See https://cloud.google.com/compute/docs/disks/performance for more information about disk type, size, and performance considerations. Specify either `Volume` or `Disk`, but not both.',
+    ),
+  ),
+  v.metadata({ ref: 'Disk' }),
+)
+
+export type Disk = v.InferOutput<typeof DiskSchema>
+
+export const EventSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        description: v.pipe(
+          v.string(),
+          v.description(
+            'A human-readable description of the event. Note that these strings can change at any time without notice. Any application logic must use the information in the `details` field.',
+          ),
+        ),
+        details: v.pipe(
+          v.record(
+            v.string(),
+            v.pipe(
+              v.any(),
+              v.description('Properties of the object. Contains field @type with type URL.'),
+            ),
+          ),
+          v.description('Machine-readable details about the event.'),
+        ),
+        timestamp: v.pipe(v.string(), v.description('The time at which the event occurred.')),
+      }),
+    ),
+    v.description('Carries information about events that occur during pipeline execution.'),
+  ),
+  v.metadata({ ref: 'Event' }),
+)
+
+export type Event = v.InferOutput<typeof EventSchema>
+
+export const ExistingDiskSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        disk: v.pipe(
+          v.string(),
+          v.description(
+            'If `disk` contains slashes, the Cloud Life Sciences API assumes that it is a complete URL for the disk. If `disk` does not contain slashes, the Cloud Life Sciences API assumes that the disk is a zonal disk and a URL will be generated of the form `zones//disks/`, where `` is the zone in which the instance is allocated. The disk must be ext4 formatted. If all `Mount` references to this disk have the `read_only` flag set to true, the disk will be attached in `read-only` mode and can be shared with other instances. Otherwise, the disk will be available for writing but cannot be shared.',
+          ),
+        ),
+      }),
+    ),
+    v.description('Configuration for an existing disk to be attached to the VM.'),
+  ),
+  v.metadata({ ref: 'ExistingDisk' }),
+)
+
+export type ExistingDisk = v.InferOutput<typeof ExistingDiskSchema>
+
+export const FailedEventSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        cause: v.pipe(
+          v.string(),
+          v.description('The human-readable description of the cause of the failure.'),
+        ),
+        code: v.pipe(
+          v.picklist([
+            'OK',
+            'CANCELLED',
+            'UNKNOWN',
+            'INVALID_ARGUMENT',
+            'DEADLINE_EXCEEDED',
+            'NOT_FOUND',
+            'ALREADY_EXISTS',
+            'PERMISSION_DENIED',
+            'UNAUTHENTICATED',
+            'RESOURCE_EXHAUSTED',
+            'FAILED_PRECONDITION',
+            'ABORTED',
+            'OUT_OF_RANGE',
+            'UNIMPLEMENTED',
+            'INTERNAL',
+            'UNAVAILABLE',
+            'DATA_LOSS',
+          ]),
+          v.description('The Google standard error code that best describes this failure.'),
+        ),
+      }),
+    ),
+    v.description(
+      'An event generated when the execution of a pipeline has failed. Note that other events can continue to occur after this event.',
+    ),
+  ),
+  v.metadata({ ref: 'FailedEvent' }),
+)
+
+export type FailedEvent = v.InferOutput<typeof FailedEventSchema>
+
+export const OperationSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        done: v.pipe(
+          v.boolean(),
+          v.description(
+            'If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available.',
+          ),
+        ),
+        error: v.pipe(
+          StatusSchema,
+          v.description('The error result of the operation in case of failure or cancellation.'),
+        ),
+        metadata: v.pipe(
+          v.record(
+            v.string(),
+            v.pipe(
+              v.any(),
+              v.description('Properties of the object. Contains field @type with type URL.'),
+            ),
+          ),
+          v.description(
+            'An OperationMetadata or Metadata object. This will always be returned with the Operation.',
+          ),
+        ),
+        name: v.pipe(
+          v.string(),
+          v.description(
+            'The server-assigned name, which is only unique within the same service that originally returns it. For example: `operations/CJHU7Oi_ChDrveSpBRjfuL-qzoWAgEw`',
+          ),
+        ),
+        response: v.pipe(
+          v.record(
+            v.string(),
+            v.pipe(
+              v.any(),
+              v.description('Properties of the object. Contains field @type with type URL.'),
+            ),
+          ),
+          v.description('An Empty object.'),
+        ),
+      }),
+    ),
+    v.description(
+      'This resource represents a long-running operation that is the result of a network API call.',
+    ),
+  ),
+  v.metadata({ ref: 'Operation' }),
+)
+
+export type Operation = v.InferOutput<typeof OperationSchema>
+
+export const ListOperationsResponseSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        nextPageToken: v.pipe(v.string(), v.description('The standard List next-page token.')),
+        operations: v.pipe(
+          v.array(OperationSchema),
+          v.description('A list of operations that matches the specified filter in the request.'),
+        ),
+      }),
+    ),
+    v.description('The response message for Operations.ListOperations.'),
+  ),
+  v.metadata({ ref: 'ListOperationsResponse' }),
+)
+
+export type ListOperationsResponse = v.InferOutput<typeof ListOperationsResponseSchema>
+
+export const NetworkSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        name: v.pipe(
+          v.string(),
+          v.description(
+            "The network name to attach the VM's network interface to. The value will be prefixed with `global/networks/` unless it contains a `/`, in which case it is assumed to be a fully specified network resource URL. If unspecified, the global default network is used.",
+          ),
+        ),
+        subnetwork: v.pipe(
+          v.string(),
+          v.description(
+            'If the specified network is configured for custom subnet creation, the name of the subnetwork to attach the instance to must be specified here. The value is prefixed with `regions/*/subnetworks/` unless it contains a `/`, in which case it is assumed to be a fully specified subnetwork resource URL. If the `*` character appears in the value, it is replaced with the region that the virtual machine has been allocated in.',
+          ),
+        ),
+        usePrivateAddress: v.pipe(
+          v.boolean(),
+          v.description(
+            'If set to true, do not attach a public IP address to the VM. Note that without a public IP address, additional configuration is required to allow the VM to access Google services. See https://cloud.google.com/vpc/docs/configure-private-google-access for more information.',
+          ),
+        ),
+      }),
+    ),
+    v.description('VM networking options.'),
+  ),
+  v.metadata({ ref: 'Network' }),
+)
+
+export type Network = v.InferOutput<typeof NetworkSchema>
+
+export const ServiceAccountSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        email: v.pipe(
+          v.string(),
+          v.description(
+            'Email address of the service account. If not specified, the default Compute Engine service account for the project will be used.',
+          ),
+        ),
+        scopes: v.pipe(
+          v.array(v.string()),
+          v.description(
+            'List of scopes to be enabled for this service account on the VM, in addition to the cloud-platform API scope that will be added by default.',
+          ),
+        ),
+      }),
+    ),
+    v.description('Carries information about a Google Cloud service account.'),
+  ),
+  v.metadata({ ref: 'ServiceAccount' }),
+)
+
+export type ServiceAccount = v.InferOutput<typeof ServiceAccountSchema>
+
+export const NFSMountSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        target: v.pipe(
+          v.string(),
+          v.description('A target NFS mount. The target must be specified as `address:/mount".'),
+        ),
+      }),
+    ),
+    v.description('Configuration for an `NFSMount` to be attached to the VM.'),
+  ),
+  v.metadata({ ref: 'NFSMount' }),
+)
+
+export type NFSMount = v.InferOutput<typeof NFSMountSchema>
+
+export const PersistentDiskSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        sizeGb: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description(
+            'The size, in GB, of the disk to attach. If the size is not specified, a default is chosen to ensure reasonable I/O performance. If the disk type is specified as `local-ssd`, multiple local drives are automatically combined to provide the requested size. Note, however, that each physical SSD is 375GB in size, and no more than 8 drives can be attached to a single instance.',
+          ),
+        ),
+        sourceImage: v.pipe(
+          v.string(),
+          v.description('An image to put on the disk before attaching it to the VM.'),
+        ),
+        type: v.pipe(
+          v.string(),
+          v.description('The Compute Engine disk type. If unspecified, `pd-standard` is used.'),
+        ),
+      }),
+    ),
+    v.description(
+      'Configuration for a persistent disk to be attached to the VM. See https://cloud.google.com/compute/docs/disks/performance for more information about disk type, size, and performance considerations.',
+    ),
+  ),
+  v.metadata({ ref: 'PersistentDisk' }),
+)
+
+export type PersistentDisk = v.InferOutput<typeof PersistentDiskSchema>
+
+export const VolumeSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        existingDisk: v.pipe(
+          ExistingDiskSchema,
+          v.description('Configuration for a existing disk.'),
+        ),
+        nfsMount: v.pipe(NFSMountSchema, v.description('Configuration for an NFS mount.')),
+        persistentDisk: v.pipe(
+          PersistentDiskSchema,
+          v.description('Configuration for a persistent disk.'),
+        ),
+        volume: v.pipe(
+          v.string(),
+          v.description(
+            'A user-supplied name for the volume. Used when mounting the volume into `Actions`. The name must contain only upper and lowercase alphanumeric characters and hyphens and cannot start with a hyphen.',
+          ),
+        ),
+      }),
+    ),
+    v.description(
+      'Carries information about storage that can be attached to a VM. Specify either `Volume` or `Disk`, but not both.',
+    ),
+  ),
+  v.metadata({ ref: 'Volume' }),
+)
+
+export type Volume = v.InferOutput<typeof VolumeSchema>
+
+export const VirtualMachineSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        accelerators: v.pipe(
+          v.array(AcceleratorSchema),
+          v.description('The list of accelerators to attach to the VM.'),
+        ),
+        bootDiskSizeGb: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description(
+            'The size of the boot disk, in GB. The boot disk must be large enough to accommodate all of the Docker images from each action in the pipeline at the same time. If not specified, a small but reasonable default value is used.',
+          ),
+        ),
+        bootImage: v.pipe(
+          v.string(),
+          v.description(
+            'The host operating system image to use. Currently, only Container-Optimized OS images can be used. The default value is `projects/cos-cloud/global/images/family/cos-stable`, which selects the latest stable release of Container-Optimized OS. This option is provided to allow testing against the beta release of the operating system to ensure that the new version does not interact negatively with production pipelines. To test a pipeline against the beta release of Container-Optimized OS, use the value `projects/cos-cloud/global/images/family/cos-beta`.',
+          ),
+        ),
+        cpuPlatform: v.pipe(
+          v.string(),
+          v.description(
+            'The CPU platform to request. An instance based on a newer platform can be allocated, but never one with fewer capabilities. The value of this parameter must be a valid Compute Engine CPU platform name (such as "Intel Skylake"). This parameter is only useful for carefully optimized work loads where the CPU platform has a significant impact. For more information about the effect of this parameter, see https://cloud.google.com/compute/docs/instances/specify-min-cpu-platform.',
+          ),
+        ),
+        disks: v.pipe(
+          v.array(DiskSchema),
+          v.description(
+            'The list of disks to create and attach to the VM. Specify either the `volumes[]` field or the `disks[]` field, but not both.',
+          ),
+        ),
+        dockerCacheImages: v.pipe(
+          v.array(v.string()),
+          v.description(
+            'The Compute Engine Disk Images to use as a Docker cache. The disks will be mounted into the Docker folder in a way that the images present in the cache will not need to be pulled. The digests of the cached images must match those of the tags used or the latest version will still be pulled. The root directory of the ext4 image must contain `image` and `overlay2` directories copied from the Docker directory of a VM where the desired Docker images have already been pulled. Any images pulled that are not cached will be stored on the first cache disk instead of the boot disk. Only a single image is supported.',
+          ),
+        ),
+        enableStackdriverMonitoring: v.pipe(
+          v.boolean(),
+          v.description('Whether Stackdriver monitoring should be enabled on the VM.'),
+        ),
+        labels: v.pipe(
+          v.record(v.string(), v.string()),
+          v.description(
+            "Optional set of labels to apply to the VM and any attached disk resources. These labels must adhere to the [name and value restrictions](https://cloud.google.com/compute/docs/labeling-resources) on VM labels imposed by Compute Engine. Labels keys with the prefix 'google-' are reserved for use by Google. Labels applied at creation time to the VM. Applied on a best-effort basis to attached disk resources shortly after VM creation.",
+          ),
+        ),
+        machineType: v.pipe(
+          v.string(),
+          v.description(
+            'Required. The machine type of the virtual machine to create. Must be the short name of a standard machine type (such as "n1-standard-1") or a custom machine type (such as "custom-1-4096", where "1" indicates the number of vCPUs and "4096" indicates the memory in MB). See [Creating an instance with a custom machine type](https://cloud.google.com/compute/docs/instances/creating-instance-with-custom-machine-type#create) for more specifications on creating a custom machine type.',
+          ),
+        ),
+        network: v.pipe(NetworkSchema, v.description('The VM network configuration.')),
+        nvidiaDriverVersion: v.pipe(
+          v.string(),
+          v.description(
+            'The NVIDIA driver version to use when attaching an NVIDIA GPU accelerator. The version specified here must be compatible with the GPU libraries contained in the container being executed, and must be one of the drivers hosted in the `nvidia-drivers-us-public` bucket on Google Cloud Storage.',
+          ),
+        ),
+        preemptible: v.pipe(v.boolean(), v.description('If true, allocate a preemptible VM.')),
+        reservation: v.pipe(
+          v.string(),
+          v.description(
+            "If specified, the VM will only be allocated inside the matching reservation. It will fail if the VM parameters don't match the reservation.",
+          ),
+        ),
+        serviceAccount: v.pipe(
+          ServiceAccountSchema,
+          v.description(
+            'The service account to install on the VM. This account does not need any permissions other than those required by the pipeline.',
+          ),
+        ),
+        volumes: v.pipe(
+          v.array(VolumeSchema),
+          v.description(
+            'The list of disks and other storage to create or attach to the VM. Specify either the `volumes[]` field or the `disks[]` field, but not both.',
+          ),
+        ),
+      }),
+    ),
+    v.description('Carries information about a Compute Engine VM resource.'),
+  ),
+  v.metadata({ ref: 'VirtualMachine' }),
+)
+
+export type VirtualMachine = v.InferOutput<typeof VirtualMachineSchema>
+
+export const ResourcesSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        projectId: v.pipe(v.string(), v.description('The project ID to allocate resources in.')),
+        regions: v.pipe(
+          v.array(v.string()),
+          v.description(
+            'The list of regions allowed for VM allocation. If set, the `zones` field must not be set.',
+          ),
+        ),
+        virtualMachine: v.pipe(
+          VirtualMachineSchema,
+          v.description('The virtual machine specification.'),
+        ),
+        zones: v.pipe(
+          v.array(v.string()),
+          v.description(
+            'The list of zones allowed for VM allocation. If set, the `regions` field must not be set.',
+          ),
+        ),
+      }),
+    ),
+    v.description(
+      'The system resources for the pipeline run. At least one zone or region must be specified or the pipeline run will fail.',
+    ),
+  ),
+  v.metadata({ ref: 'Resources' }),
+)
+
+export type Resources = v.InferOutput<typeof ResourcesSchema>
+
+export const PipelineSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        actions: v.pipe(
+          v.array(ActionSchema),
+          v.description('The list of actions to execute, in the order they are specified.'),
+        ),
+        encryptedEnvironment: v.pipe(
+          SecretSchema,
+          v.description(
+            'The encrypted environment to pass into every action. Each action can also specify its own encrypted environment. The secret must decrypt to a JSON-encoded dictionary where key-value pairs serve as environment variable names and their values. The decoded environment variables can overwrite the values specified by the `environment` field.',
+          ),
+        ),
+        environment: v.pipe(
+          v.record(v.string(), v.string()),
+          v.description(
+            'The environment to pass into every action. Each action can also specify additional environment variables but cannot delete an entry from this map (though they can overwrite it with a different value).',
+          ),
+        ),
+        resources: v.pipe(ResourcesSchema, v.description('The resources required for execution.')),
+        timeout: v.pipe(
+          v.string(),
+          v.description(
+            'The maximum amount of time to give the pipeline to complete. This includes the time spent waiting for a worker to be allocated. If the pipeline fails to complete before the timeout, it will be cancelled and the error code will be set to DEADLINE_EXCEEDED. If unspecified, it will default to 7 days.',
+          ),
+        ),
+      }),
+    ),
+    v.description('Specifies a series of actions to execute, expressed as Docker containers.'),
+  ),
+  v.metadata({ ref: 'Pipeline' }),
+)
+
+export type Pipeline = v.InferOutput<typeof PipelineSchema>
+
+export const MetadataSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        createTime: v.pipe(
+          v.string(),
+          v.description('The time at which the operation was created by the API.'),
+        ),
+        endTime: v.pipe(
+          v.string(),
+          v.description('The time at which execution was completed and resources were cleaned up.'),
+        ),
+        events: v.pipe(
+          v.array(EventSchema),
+          v.description(
+            'The list of events that have happened so far during the execution of this operation.',
+          ),
+        ),
+        labels: v.pipe(
+          v.record(v.string(), v.string()),
+          v.description('The user-defined labels associated with this operation.'),
+        ),
+        pipeline: v.pipe(PipelineSchema, v.description('The pipeline this operation represents.')),
+        startTime: v.pipe(
+          v.string(),
+          v.description(
+            'The first time at which resources were allocated to execute the pipeline.',
+          ),
+        ),
+      }),
+    ),
+    v.description(
+      "Carries information about the pipeline execution that is returned in the long running operation's metadata field.",
+    ),
+  ),
+  v.metadata({ ref: 'Metadata' }),
+)
+
+export type Metadata = v.InferOutput<typeof MetadataSchema>
+
+export const PullStartedEventSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        imageUri: v.pipe(v.string(), v.description('The URI of the image that was pulled.')),
+      }),
+    ),
+    v.description('An event generated when the worker starts pulling an image.'),
+  ),
+  v.metadata({ ref: 'PullStartedEvent' }),
+)
+
+export type PullStartedEvent = v.InferOutput<typeof PullStartedEventSchema>
+
+export const PullStoppedEventSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        imageUri: v.pipe(v.string(), v.description('The URI of the image that was pulled.')),
+      }),
+    ),
+    v.description('An event generated when the worker stops pulling an image.'),
+  ),
+  v.metadata({ ref: 'PullStoppedEvent' }),
+)
+
+export type PullStoppedEvent = v.InferOutput<typeof PullStoppedEventSchema>
+
+export const RunPipelineRequestSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        labels: v.pipe(
+          v.record(v.string(), v.string()),
+          v.description(
+            'User-defined labels to associate with the returned operation. These labels are not propagated to any Google Cloud Platform resources used by the operation, and can be modified at any time. To associate labels with resources created while executing the operation, see the appropriate resource message (for example, `VirtualMachine`).',
+          ),
+        ),
+        pipeline: v.pipe(
+          PipelineSchema,
+          v.description('Required. The description of the pipeline to run.'),
+        ),
+        pubSubTopic: v.pipe(
+          v.string(),
+          v.description(
+            'The name of an existing Pub/Sub topic. The server will publish messages to this topic whenever the status of the operation changes. The Genomics Service Agent account must have publisher permissions to the specified topic or notifications will not be sent.',
+          ),
+        ),
+      }),
+    ),
+    v.description(
+      'The arguments to the `RunPipeline` method. The requesting user must have the `iam.serviceAccounts.actAs` permission for the Cloud Genomics service account or the request will fail.',
+    ),
+  ),
+  v.metadata({ ref: 'RunPipelineRequest' }),
+)
+
+export type RunPipelineRequest = v.InferOutput<typeof RunPipelineRequestSchema>
+
+export const RunPipelineResponseSchema = v.pipe(
+  v.pipe(
+    v.partial(v.object({})),
+    v.description(
+      "The response to the RunPipeline method, returned in the operation's result field on success.",
+    ),
+  ),
+  v.metadata({ ref: 'RunPipelineResponse' }),
+)
+
+export type RunPipelineResponse = v.InferOutput<typeof RunPipelineResponseSchema>
+
+export const UnexpectedExitStatusEventSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        actionId: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description('The numeric ID of the action that started the container.'),
+        ),
+        exitStatus: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description('The exit status of the container.'),
+        ),
+      }),
+    ),
+    v.description(
+      'An event generated when the execution of a container results in a non-zero exit status that was not otherwise ignored. Execution will continue, but only actions that are flagged as `ALWAYS_RUN` will be executed. Other actions will be skipped.',
+    ),
+  ),
+  v.metadata({ ref: 'UnexpectedExitStatusEvent' }),
+)
+
+export type UnexpectedExitStatusEvent = v.InferOutput<typeof UnexpectedExitStatusEventSchema>
+
+export const WorkerAssignedEventSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        instance: v.pipe(v.string(), v.description("The worker's instance name.")),
+        machineType: v.pipe(
+          v.string(),
+          v.description('The machine type that was assigned for the worker.'),
+        ),
+        zone: v.pipe(v.string(), v.description('The zone the worker is running in.')),
+      }),
+    ),
+    v.description('An event generated after a worker VM has been assigned to run the pipeline.'),
+  ),
+  v.metadata({ ref: 'WorkerAssignedEvent' }),
+)
+
+export type WorkerAssignedEvent = v.InferOutput<typeof WorkerAssignedEventSchema>
+
+export const WorkerReleasedEventSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.object({
+        instance: v.pipe(v.string(), v.description("The worker's instance name.")),
+        zone: v.pipe(v.string(), v.description('The zone the worker was running in.')),
+      }),
+    ),
+    v.description(
+      'An event generated when the worker VM that was assigned to the pipeline has been released (deleted).',
+    ),
+  ),
+  v.metadata({ ref: 'WorkerReleasedEvent' }),
+)
+
+export type WorkerReleasedEvent = v.InferOutput<typeof WorkerReleasedEventSchema>
+
+export const XgafvParamsSchema = resolver(v.picklist(['1', '2']))
+export const AccessTokenParamsSchema = resolver(v.string())
+export const AltParamsSchema = resolver(v.picklist(['json', 'media', 'proto']))
+export const CallbackParamsSchema = resolver(v.string())
+export const FieldsParamsSchema = resolver(v.string())
+export const KeyParamsSchema = resolver(v.string())
+export const OauthTokenParamsSchema = resolver(v.string())
+export const PrettyPrintParamsSchema = resolver(
+  v.pipe(
+    v.string(),
+    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+  ),
+)
+export const QuotaUserParamsSchema = resolver(v.string())
+export const UploadTypeParamsSchema = resolver(v.string())
+export const UploadProtocolParamsSchema = resolver(v.string())
+
+export const Oauth2SecurityScheme = {
+  description: 'Oauth 2.0 implicit authentication',
+  flows: {
+    implicit: {
+      authorizationUrl: 'https://accounts.google.com/o/oauth2/auth',
+      scopes: {
+        'https://www.googleapis.com/auth/cloud-platform':
+          'See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.',
+        'https://www.googleapis.com/auth/genomics': 'View and manage Genomics data',
+      },
+    },
+  },
+  type: 'oauth2',
+}
+export const Oauth2cSecurityScheme = {
+  description: 'Oauth 2.0 authorizationCode authentication',
+  flows: {
+    authorizationCode: {
+      authorizationUrl: 'https://accounts.google.com/o/oauth2/auth',
+      scopes: {
+        'https://www.googleapis.com/auth/cloud-platform':
+          'See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.',
+        'https://www.googleapis.com/auth/genomics': 'View and manage Genomics data',
+      },
+      tokenUrl: 'https://accounts.google.com/o/oauth2/token',
+    },
+  },
+  type: 'oauth2',
+}

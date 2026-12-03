@@ -1,0 +1,170 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  ChildObjectsSchema,
+  OoxmlDTOSchema,
+  ProblemDetailsSchema,
+  SharedPicturesSchema,
+  SharedPicturesDetailsSchema,
+} from '../components'
+
+export const imagesHandler = new Hono()
+  .get(
+    '/Images/ChildObjects/:id',
+    describeRoute({
+      description:
+        'This endpoint is helpful for helping users and bots identify dependent objects to this Shared and retreive their corresponding metadata in order to make modifications to those objects in downstream operations.',
+      operationId: 'shared_images_childobjects_get_id',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(z.array(ChildObjectsSchema)) } },
+          description: 'Success',
+        },
+        '400': {
+          content: { 'application/json': { schema: resolver(ProblemDetailsSchema) } },
+          description: 'Bad Request',
+        },
+        '401': {
+          content: { 'application/json': { schema: resolver(ProblemDetailsSchema) } },
+          description: 'Unauthorized',
+        },
+        '403': {
+          content: { 'application/json': { schema: resolver(ProblemDetailsSchema) } },
+          description: 'Forbidden',
+        },
+      },
+      summary: 'Shared: Get Dependent Objects Tree',
+      tags: ['Images'],
+    }),
+    validator('param', z.object({ id: z.uuid() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/Images/Details/:id',
+    describeRoute({
+      description: 'Returns object metadata and information about relative dependent objects ',
+      operationId: 'shared_images_details_get_id',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SharedPicturesDetailsSchema) } },
+          description: 'Success',
+        },
+        '401': { description: 'Unauthorized' },
+      },
+      summary: 'Shared: Get Details',
+      tags: ['Images'],
+    }),
+    validator('param', z.object({ id: z.uuid() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/Images/GetImage/:Id',
+    describeRoute({
+      description: 'Download Images extracted from Ooxml Documents',
+      operationId: 'shared_images_getimage_put_id',
+      responses: {
+        '200': { description: 'Success' },
+        '400': {
+          content: { 'application/json': { schema: resolver(ProblemDetailsSchema) } },
+          description: 'Bad Request',
+        },
+        '504': { description: 'Server Error' },
+      },
+      summary: 'Image: Download Image',
+      tags: ['Images'],
+    }),
+    validator('param', z.object({ Id: z.uuid().meta({ description: 'The Image Id' }) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/Images/OpenOfficeXml/:id',
+    describeRoute({
+      description:
+        'Return the subset of the xml content from within the latest edited version of the OpenXmlDocument from this Shared object.  The returned xml data conforms to the [Ecma-376 standard](http://www.ecma-international.org/publications/standards/Ecma-376.htm).  Use this endpoint a starting point for building client-side extensions that modify Presalytics widgets containing Shared objects.',
+      operationId: 'shared_images_openofficexml_get_id_updated',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(OoxmlDTOSchema) } },
+          description: 'Success',
+        },
+        '400': {
+          content: { 'application/json': { schema: resolver(ProblemDetailsSchema) } },
+          description: 'Bad Request',
+        },
+      },
+      summary: 'Shared: Get Underlying Xml',
+      tags: ['Images'],
+    }),
+    validator('param', z.object({ id: z.uuid() })),
+    validator('query', z.object({ updated: z.stringbool().default(true).exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/Images/OpenOfficeXml/:id',
+    describeRoute({
+      description:
+        'Directly eidt the underlying xml of a Shared object within an OpenOpenXml (e.g. Excel, Powerpoint) document. This endpoint will validatate the submitted xml against the [Ecma-376 standard](http://www.ecma-international.org/publications/standards/Ecma-376.htm) prior to saving modification.  Invalid xml will rejected by this endpoint and a (hopefully) helpful error message will be returned.  Use this endpoint for client-side automation of modifications ot Shared objects.',
+      operationId: 'shared_images_openofficexml_put_id',
+      responses: {
+        '200': { description: 'Success' },
+        '400': {
+          content: { 'application/json': { schema: resolver(ProblemDetailsSchema) } },
+          description: 'Bad Request',
+        },
+      },
+      summary: 'Shared: Modify Underlying Xml',
+      tags: ['Images'],
+    }),
+    validator('param', z.object({ id: z.string() })),
+    validator('json', OoxmlDTOSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/Images/Svg/:id',
+    describeRoute({
+      description:
+        'This endpoint is helpful for rending this Shared as an svg or image object that can then be rendered in a story, dashboard or website.',
+      operationId: 'shared_images_svg_get_id_use_cache',
+      responses: {
+        '200': {
+          content: {
+            'image/svg+xml': {
+              schema: resolver(z.file().meta({ description: 'The file byte stream.' })),
+            },
+          },
+          description: 'Returns an svg formatted-image of this object.',
+        },
+        '400': {
+          content: { 'application/json': { schema: resolver(ProblemDetailsSchema) } },
+          description: 'Bad Request',
+        },
+      },
+      summary: 'Shared: Get Svg file',
+      tags: ['Images'],
+    }),
+    validator('param', z.object({ id: z.uuid() })),
+    validator('query', z.object({ use_cache: z.stringbool().default(false).exactOptional() })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/Images/:id',
+    describeRoute({
+      description: 'Get by Id: Use this method to retrieve a Images object by its primary key (id)',
+      operationId: 'shared_images_get_id',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SharedPicturesSchema) } },
+          description: 'Success',
+        },
+        '401': { description: 'Unauthorized' },
+      },
+      summary: 'Images: Get by Id',
+      tags: ['Images'],
+    }),
+    validator(
+      'param',
+      z.object({ id: z.uuid().meta({ description: 'An Id of the respository DTO elemennt' }) }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

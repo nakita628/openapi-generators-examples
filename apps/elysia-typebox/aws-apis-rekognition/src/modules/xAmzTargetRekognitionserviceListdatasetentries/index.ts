@@ -1,0 +1,73 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  DatasetArnSchema,
+  DatasetEntriesSchema,
+  DatasetEntrySchema,
+  DatasetLabelSchema,
+  DatasetLabelsSchema,
+  ExtendedPaginationTokenSchema,
+  HasErrorsSchema,
+  InternalServerErrorSchema,
+  InvalidPaginationTokenExceptionSchema,
+  InvalidParameterExceptionSchema,
+  IsLabeledSchema,
+  ListDatasetEntriesPageSizeSchema,
+  ListDatasetEntriesRequestSchema,
+  ListDatasetEntriesResponseSchema,
+  ProvisionedThroughputExceededExceptionSchema,
+  QueryStringSchema,
+  ResourceInUseExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  ResourceNotReadyExceptionSchema,
+  ThrottlingExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetRekognitionserviceListdatasetentriesModel } from './model'
+
+export const xAmzTargetRekognitionserviceListdatasetentries = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    DatasetArn: DatasetArnSchema,
+    DatasetEntries: DatasetEntriesSchema,
+    DatasetEntry: DatasetEntrySchema,
+    DatasetLabel: DatasetLabelSchema,
+    DatasetLabels: DatasetLabelsSchema,
+    ExtendedPaginationToken: ExtendedPaginationTokenSchema,
+    HasErrors: HasErrorsSchema,
+    InternalServerError: InternalServerErrorSchema,
+    InvalidPaginationTokenException: InvalidPaginationTokenExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    IsLabeled: IsLabeledSchema,
+    ListDatasetEntriesPageSize: ListDatasetEntriesPageSizeSchema,
+    ListDatasetEntriesRequest: ListDatasetEntriesRequestSchema,
+    ListDatasetEntriesResponse: ListDatasetEntriesResponseSchema,
+    ProvisionedThroughputExceededException: ProvisionedThroughputExceededExceptionSchema,
+    QueryString: QueryStringSchema,
+    ResourceInUseException: ResourceInUseExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ResourceNotReadyException: ResourceNotReadyExceptionSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+  })
+  .post('/#X-Amz-Target=RekognitionService.ListDatasetEntries', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetRekognitionserviceListdatasetentriesModel.ListDatasetEntriesQuery,
+    headers: XAmzTargetRekognitionserviceListdatasetentriesModel.ListDatasetEntriesHeaders,
+    body: 'ListDatasetEntriesRequest',
+    response: {
+      200: 'ListDatasetEntriesResponse',
+      480: 'InternalServerError',
+      481: 'ThrottlingException',
+      482: 'ProvisionedThroughputExceededException',
+      483: 'InvalidParameterException',
+      484: 'AccessDeniedException',
+      485: 'ResourceInUseException',
+      486: 'ResourceNotFoundException',
+      487: 'InvalidPaginationTokenException',
+      488: 'ResourceNotReadyException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p> Lists the entries (images) within a dataset. An entry is a JSON Line that contains the information for a single image, including the image location, assigned labels, and object location bounding boxes. For more information, see <a href="https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/md-manifest-files.html">Creating a manifest file</a>.</p> <p>JSON Lines in the response include information about non-terminal errors found in the dataset. Non terminal errors are reported in <code>errors</code> lists within each JSON Line. The same information is reported in the training and testing validation result manifests that Amazon Rekognition Custom Labels creates during model training. </p> <p>You can filter the response in variety of ways, such as choosing which labels to return and returning JSON Lines created after a specific date. </p> <p>This operation requires permissions to perform the <code>rekognition:ListDatasetEntries</code> action.</p>',
+      operationId: 'ListDatasetEntries',
+    },
+  })

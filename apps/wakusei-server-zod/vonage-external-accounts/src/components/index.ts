@@ -1,0 +1,143 @@
+import * as z from 'zod'
+
+export const _401ResponseSchema = z.object({
+  detail: z
+    .string()
+    .meta({ examples: ["Request header 'Authorization' missing / Invalid Token"] })
+    .exactOptional(),
+  title: z
+    .string()
+    .meta({ examples: ['Unauthorised'] })
+    .exactOptional(),
+})
+
+export type _401ResponseSchema = z.infer<typeof _401ResponseSchema>
+
+export const _403ResponseSchema = z.object({
+  title: z
+    .string()
+    .meta({ examples: ['Wrong authentication - You are not authorised to access this resource'] })
+    .exactOptional(),
+})
+
+export type _403ResponseSchema = z.infer<typeof _403ResponseSchema>
+
+export const AccountResponseSchema = z.object({
+  access_token: z
+    .string()
+    .meta({
+      description: 'The provider access token (only for `messenger`)',
+      examples: ['accessToken'],
+    })
+    .exactOptional(),
+  api_key: z
+    .string()
+    .meta({ description: 'The external api key for this account', examples: ['abcd1234'] }),
+  applications: z
+    .array(z.string())
+    .meta({ description: 'The array of associated application ids', examples: [['applicationId']] })
+    .exactOptional(),
+  external_id: z
+    .string()
+    .meta({ description: 'The external identifier for this account', examples: ['12345678'] }),
+  name: z
+    .string()
+    .meta({ description: 'The account name', examples: ['name'] })
+    .exactOptional(),
+  provider: z
+    .enum(['messenger', 'viber_service_msg', 'whatsapp'])
+    .meta({
+      description: 'The provider (will be one of `messenger, viber_service_msg, whatsapp`).',
+      examples: ['messenger'],
+    }),
+})
+
+export type AccountResponseSchema = z.infer<typeof AccountResponseSchema>
+
+export const MessengerAccountResponseSchema = z.object({
+  access_token: z
+    .string()
+    .meta({ description: 'The provider access token', examples: ['myAccessToken'] }),
+  api_key: z
+    .string()
+    .meta({ description: 'The external api key for this account', examples: ['abcd1234'] }),
+  applications: z
+    .array(z.string())
+    .meta({
+      description: 'The array of associated application ids',
+      examples: [['optionalApplicationId']],
+    })
+    .exactOptional(),
+  external_id: z
+    .string()
+    .meta({ description: 'The external identifier for this account', examples: ['12345678'] }),
+  name: z
+    .string()
+    .meta({ description: 'The account name', examples: ['optionalName'] })
+    .exactOptional(),
+  provider: z
+    .string()
+    .meta({ description: 'The provider (will be `messenger`).', examples: ['messenger'] }),
+})
+
+export type MessengerAccountResponseSchema = z.infer<typeof MessengerAccountResponseSchema>
+
+export const VSMAccountResponseSchema = z.object({
+  api_key: z
+    .string()
+    .meta({ description: 'The external api key for this account', examples: ['abcd1234'] }),
+  applications: z
+    .array(z.string())
+    .meta({
+      description: 'The array of associated application ids',
+      examples: [['optionalApplicationId']],
+    })
+    .exactOptional(),
+  external_id: z
+    .string()
+    .meta({ description: 'The external identifier for this account', examples: ['12345678'] }),
+  name: z
+    .string()
+    .meta({ description: 'The account name', examples: ['optionalName'] })
+    .exactOptional(),
+  provider: z
+    .string()
+    .meta({
+      description: 'The provider (will be `viber_service_msg`).',
+      examples: ['viber_service_msg'],
+    }),
+})
+
+export type VSMAccountResponseSchema = z.infer<typeof VSMAccountResponseSchema>
+
+export const WAAccountResponseSchema = z.object({
+  api_key: z
+    .string()
+    .meta({ description: 'The external api key for this account', examples: ['abcd1234'] }),
+  applications: z
+    .array(z.string())
+    .meta({
+      description: 'The array of associated application ids',
+      examples: [['optionalApplicationId']],
+    })
+    .exactOptional(),
+  external_id: z
+    .string()
+    .meta({ description: 'The external identifier for this account', examples: ['12345678'] }),
+  name: z
+    .string()
+    .meta({ description: 'The account name', examples: ['optionalName'] })
+    .exactOptional(),
+  provider: z
+    .string()
+    .meta({ description: 'The provider (will be `whatsapp`).', examples: ['whatsapp'] }),
+})
+
+export type WAAccountResponseSchema = z.infer<typeof WAAccountResponseSchema>
+
+export const GetAllAccountResponseSchema = z.intersection(
+  z.intersection(MessengerAccountResponseSchema, VSMAccountResponseSchema),
+  WAAccountResponseSchema,
+)
+
+export type GetAllAccountResponseSchema = z.infer<typeof GetAllAccountResponseSchema>

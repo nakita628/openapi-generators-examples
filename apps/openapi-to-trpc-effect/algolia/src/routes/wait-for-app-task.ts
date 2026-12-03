@@ -1,0 +1,39 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Schema, SchemaTransformation } from 'effect'
+import { GetTaskResponseSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const waitForAppTaskRouter = t.router({
+  getWaitForAppTask: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          taskID: Schema.Union([
+            Schema.BigInt,
+            Schema.Number.check(Schema.isInt()),
+            Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+          ])
+            .pipe(
+              Schema.decodeTo(
+                Schema.BigInt,
+                SchemaTransformation.transform({
+                  decode: (input) => BigInt(input),
+                  encode: (output) => output,
+                }),
+              ),
+            )
+            .check(
+              Schema.isBetweenBigInt({
+                minimum: -9223372036854775808n,
+                maximum: 9223372036854775807n,
+              }),
+            ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(GetTaskResponseSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

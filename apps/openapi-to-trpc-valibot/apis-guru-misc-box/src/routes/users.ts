@@ -1,0 +1,546 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as v from 'valibot'
+import {
+  EmailAliasSchema,
+  EmailAliasesSchema,
+  FolderSchema,
+  GroupMembershipsSchema,
+  SessionTerminationMessageSchema,
+  TrackingCodeSchema,
+  UserAvatarSchema,
+  UserSchema,
+  UsersSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const usersRouter = t.router({
+  getUsers: t.procedure
+    .input(
+      v.object({
+        filter_term: v.optional(v.string()),
+        user_type: v.optional(v.picklist(['all', 'managed', 'external'])),
+        external_app_user_id: v.optional(v.string()),
+        fields: v.optional(v.array(v.string())),
+        offset: v.optional(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          0n,
+        ),
+        limit: v.optional(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.maxValue(1000n),
+          ),
+        ),
+        usemarker: v.optional(v.boolean()),
+        marker: v.optional(v.string()),
+      }),
+    )
+    .output(UsersSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postUsers: t.procedure
+    .input(
+      v.object({
+        fields: v.optional(v.array(v.string())),
+        address: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.maxCodePoints(255)),
+            v.description('The user’s address'),
+            v.metadata({ examples: ['900 Jefferson Ave, Redwood City, CA 94063'] }),
+          ),
+        ),
+        can_see_managed_users: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether the user can see other enterprise users in their\ncontact list'),
+            v.metadata({ examples: [true] }),
+          ),
+        ),
+        external_app_user_id: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'An external identifier for an app user, which can be used to look\nup the user. This can be used to tie user IDs from external\nidentity providers to Box users.',
+            ),
+            v.metadata({ examples: ['my-user-1234'] }),
+          ),
+        ),
+        is_exempt_from_device_limits: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether to exempt the user from enterprise device limits'),
+            v.metadata({ examples: [true] }),
+          ),
+        ),
+        is_exempt_from_login_verification: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether the user must use two-factor authentication'),
+            v.metadata({ examples: [true] }),
+          ),
+        ),
+        is_external_collab_restricted: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description(
+              'Whether the user is allowed to collaborate with users outside\ntheir enterprise',
+            ),
+            v.metadata({ examples: [true] }),
+          ),
+        ),
+        is_platform_access_only: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Specifies that the user is an app user.'),
+            v.metadata({ examples: [true] }),
+          ),
+        ),
+        is_sync_enabled: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether the user can use Box Sync'),
+            v.metadata({ examples: [true] }),
+          ),
+        ),
+        job_title: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.maxCodePoints(100)),
+            v.description('The user’s job title'),
+            v.metadata({ examples: ['CEO'] }),
+          ),
+        ),
+        language: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'The language of the user, formatted in modified version of the\n[ISO 639-1](/guides/api-calls/language-codes) format.',
+            ),
+            v.metadata({ examples: ['en'] }),
+          ),
+        ),
+        login: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'The email address the user uses to log in\n\nRequired, unless `is_platform_access_only`\nis set to `true`.',
+            ),
+            v.metadata({ examples: ['boss@box.com'] }),
+          ),
+        ),
+        name: v.pipe(
+          v.pipe(v.string(), v.maxCodePoints(50)),
+          v.description('The name of the user'),
+          v.metadata({ examples: ['Aaron Levie'] }),
+        ),
+        phone: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.maxCodePoints(100)),
+            v.description('The user’s phone number'),
+            v.metadata({ examples: ['6509241374'] }),
+          ),
+        ),
+        role: v.optional(
+          v.pipe(
+            v.picklist(['coadmin', 'user']),
+            v.description('The user’s enterprise role'),
+            v.metadata({ examples: ['user'] }),
+          ),
+        ),
+        space_amount: v.optional(
+          v.pipe(
+            v.pipe(
+              v.union([
+                v.bigint(),
+                v.pipe(v.number(), v.integer()),
+                v.pipe(v.string(), v.regex(/^-?\d+$/)),
+              ]),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+            v.description(
+              'The user’s total available space in bytes. Set this to `-1` to\nindicate unlimited storage.',
+            ),
+            v.metadata({ examples: [11345156112] }),
+          ),
+        ),
+        status: v.optional(
+          v.pipe(
+            v.picklist(['active', 'inactive', 'cannot_delete_edit', 'cannot_delete_edit_upload']),
+            v.description("The user's account status"),
+            v.metadata({ examples: ['active'] }),
+          ),
+        ),
+        timezone: v.optional(
+          v.pipe(
+            v.string(),
+            v.description("The user's timezone"),
+            v.metadata({ examples: ['Africa/Bujumbura'] }),
+          ),
+        ),
+        tracking_codes: v.optional(
+          v.pipe(
+            v.array(TrackingCodeSchema),
+            v.description(
+              'Tracking codes allow an admin to generate reports from the\nadmin console and assign an attribute to a specific group\nof users. This setting must be enabled for an enterprise before it\ncan be used.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(UserSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getUsersMe: t.procedure
+    .input(v.partial(v.object({ fields: v.array(v.string()) })))
+    .output(UserSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postUsersTerminateSessions: t.procedure
+    .input(
+      v.object({
+        user_ids: v.pipe(
+          v.array(v.string()),
+          v.description('A list of user IDs'),
+          v.metadata({ examples: [['123456', '456789']] }),
+        ),
+        user_logins: v.pipe(
+          v.array(v.string()),
+          v.description('A list of user logins'),
+          v.metadata({ examples: [['user@sample.com', 'user2@sample.com']] }),
+        ),
+      }),
+    )
+    .output(SessionTerminationMessageSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getUsersUserId: t.procedure
+    .input(v.object({ user_id: v.string(), fields: v.optional(v.array(v.string())) }))
+    .output(UserSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putUsersUserId: t.procedure
+    .input(
+      v.object({
+        user_id: v.string(),
+        fields: v.optional(v.array(v.string())),
+        address: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.maxCodePoints(255)),
+            v.description('The user’s address'),
+            v.metadata({ examples: ['900 Jefferson Ave, Redwood City, CA 94063'] }),
+          ),
+        ),
+        can_see_managed_users: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether the user can see other enterprise users in their\ncontact list'),
+            v.metadata({ examples: [true] }),
+          ),
+        ),
+        enterprise: v.optional(
+          v.pipe(
+            v.nullable(v.string()),
+            v.description(
+              'Set this to `null` to roll the user out of the enterprise\nand make them a free user',
+            ),
+            v.metadata({ examples: [null] }),
+          ),
+        ),
+        external_app_user_id: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'An external identifier for an app user, which can be used to look\nup the user. This can be used to tie user IDs from external\nidentity providers to Box users.\n\nNote: In order to update this field, you need to request a token\nusing the application that created the app user.',
+            ),
+            v.metadata({ examples: ['my-user-1234'] }),
+          ),
+        ),
+        is_exempt_from_device_limits: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether to exempt the user from enterprise device limits'),
+            v.metadata({ examples: [true] }),
+          ),
+        ),
+        is_exempt_from_login_verification: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether the user must use two-factor authentication'),
+            v.metadata({ examples: [true] }),
+          ),
+        ),
+        is_external_collab_restricted: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description(
+              'Whether the user is allowed to collaborate with users outside\ntheir enterprise',
+            ),
+            v.metadata({ examples: [true] }),
+          ),
+        ),
+        is_password_reset_required: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether the user is required to reset their password'),
+            v.metadata({ examples: [true] }),
+          ),
+        ),
+        is_sync_enabled: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether the user can use Box Sync'),
+            v.metadata({ examples: [true] }),
+          ),
+        ),
+        job_title: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.maxCodePoints(100)),
+            v.description('The user’s job title'),
+            v.metadata({ examples: ['CEO'] }),
+          ),
+        ),
+        language: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'The language of the user, formatted in modified version of the\n[ISO 639-1](/guides/api-calls/language-codes) format.',
+            ),
+            v.metadata({ examples: ['en'] }),
+          ),
+        ),
+        login: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              "The email address the user uses to log in\n\nNote: If the target user's email is not confirmed, then the\nprimary login address cannot be changed.",
+            ),
+            v.metadata({ examples: ['somename@box.com'] }),
+          ),
+        ),
+        name: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.maxCodePoints(50)),
+            v.description('The name of the user'),
+            v.metadata({ examples: ['Aaron Levie'] }),
+          ),
+        ),
+        notification_email: v.optional(
+          v.pipe(
+            v.nullable(
+              v.partial(
+                v.object({
+                  email: v.pipe(
+                    v.string(),
+                    v.description('The email address to send the notifications to.'),
+                    v.metadata({ examples: ['notifications@example.com'] }),
+                  ),
+                }),
+              ),
+            ),
+            v.description(
+              "An alternate notification email address to which email\nnotifications are sent. When it's confirmed, this will be\nthe email address to which notifications are sent instead of\nto the primary email address.\n\nSet this value to `null` to remove the notification email.",
+            ),
+          ),
+        ),
+        notify: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description(
+              'Whether the user should receive an email when they\nare rolled out of an enterprise',
+            ),
+            v.metadata({ examples: [true] }),
+          ),
+        ),
+        phone: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.maxCodePoints(100)),
+            v.description('The user’s phone number'),
+            v.metadata({ examples: ['6509241374'] }),
+          ),
+        ),
+        role: v.optional(
+          v.pipe(
+            v.picklist(['coadmin', 'user']),
+            v.description('The user’s enterprise role'),
+            v.metadata({ examples: ['user'] }),
+          ),
+        ),
+        space_amount: v.optional(
+          v.pipe(
+            v.pipe(
+              v.union([
+                v.bigint(),
+                v.pipe(v.number(), v.integer()),
+                v.pipe(v.string(), v.regex(/^-?\d+$/)),
+              ]),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
+            v.description(
+              'The user’s total available space in bytes. Set this to `-1` to\nindicate unlimited storage.',
+            ),
+            v.metadata({ examples: [11345156112] }),
+          ),
+        ),
+        status: v.optional(
+          v.pipe(
+            v.picklist(['active', 'inactive', 'cannot_delete_edit', 'cannot_delete_edit_upload']),
+            v.description("The user's account status"),
+            v.metadata({ examples: ['active'] }),
+          ),
+        ),
+        timezone: v.optional(
+          v.pipe(
+            v.string(),
+            v.description("The user's timezone"),
+            v.metadata({ examples: ['Africa/Bujumbura'] }),
+          ),
+        ),
+        tracking_codes: v.optional(
+          v.pipe(
+            v.array(TrackingCodeSchema),
+            v.description(
+              'Tracking codes allow an admin to generate reports from the\nadmin console and assign an attribute to a specific group\nof users. This setting must be enabled for an enterprise before it\ncan be used.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(UserSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteUsersUserId: t.procedure
+    .input(
+      v.object({
+        user_id: v.string(),
+        notify: v.optional(v.boolean()),
+        force: v.optional(v.boolean()),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getUsersUserIdAvatar: t.procedure.input(v.object({ user_id: v.string() })).query(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  postUsersUserIdAvatar: t.procedure
+    .input(v.object({ user_id: v.string() }))
+    .output(UserAvatarSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteUsersUserIdAvatar: t.procedure.input(v.object({ user_id: v.string() })).mutation(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  getUsersUserIdEmailAliases: t.procedure
+    .input(v.object({ user_id: v.string() }))
+    .output(EmailAliasesSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postUsersUserIdEmailAliases: t.procedure
+    .input(
+      v.object({
+        user_id: v.string(),
+        email: v.pipe(
+          v.string(),
+          v.description(
+            'The email address to add to the account as an alias.\n\nNote: The domain of the email alias needs to be registered\n to your enterprise.\nSee the [domain verification guide](\n  https://support.box.com/hc/en-us/articles/4408619650579-Domain-Verification\n  ) for steps to add a new domain.',
+          ),
+          v.metadata({ examples: ['alias@example.com'] }),
+        ),
+      }),
+    )
+    .output(EmailAliasSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteUsersUserIdEmailAliasesEmailAliasId: t.procedure
+    .input(v.object({ user_id: v.string(), email_alias_id: v.string() }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putUsersUserIdFolders0: t.procedure
+    .input(
+      v.object({
+        user_id: v.string(),
+        fields: v.optional(v.array(v.string())),
+        notify: v.optional(v.boolean()),
+        owned_by: v.pipe(
+          v.object({
+            id: v.pipe(
+              v.string(),
+              v.description('The ID of the user who the folder will be\ntransferred to'),
+              v.metadata({ examples: ['1232234'] }),
+            ),
+          }),
+          v.description('The user who the folder will be transferred to'),
+        ),
+      }),
+    )
+    .output(FolderSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getUsersUserIdMemberships: t.procedure
+    .input(
+      v.object({
+        user_id: v.string(),
+        limit: v.optional(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.maxValue(1000n),
+          ),
+        ),
+        offset: v.optional(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          0n,
+        ),
+      }),
+    )
+    .output(GroupMembershipsSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

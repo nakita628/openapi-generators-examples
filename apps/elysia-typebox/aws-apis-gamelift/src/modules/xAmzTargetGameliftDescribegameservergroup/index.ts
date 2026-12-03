@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AutoScalingGroupArnSchema,
+  BalancingStrategySchema,
+  DescribeGameServerGroupInputSchema,
+  DescribeGameServerGroupOutputSchema,
+  GameServerGroupSchema,
+  GameServerGroupActionSchema,
+  GameServerGroupActionsSchema,
+  GameServerGroupArnSchema,
+  GameServerGroupInstanceTypeSchema,
+  GameServerGroupNameSchema,
+  GameServerGroupNameOrArnSchema,
+  GameServerGroupStatusSchema,
+  GameServerProtectionPolicySchema,
+  IamRoleArnSchema,
+  InstanceDefinitionSchema,
+  InstanceDefinitionsSchema,
+  InternalServiceExceptionSchema,
+  InvalidRequestExceptionSchema,
+  NonZeroAndMaxStringSchema,
+  NotFoundExceptionSchema,
+  TimestampSchema,
+  UnauthorizedExceptionSchema,
+  WeightedCapacitySchema,
+} from '../../components/schemas'
+import { XAmzTargetGameliftDescribegameservergroupModel } from './model'
+
+export const xAmzTargetGameliftDescribegameservergroup = new Elysia()
+  .model({
+    AutoScalingGroupArn: AutoScalingGroupArnSchema,
+    BalancingStrategy: BalancingStrategySchema,
+    DescribeGameServerGroupInput: DescribeGameServerGroupInputSchema,
+    DescribeGameServerGroupOutput: DescribeGameServerGroupOutputSchema,
+    GameServerGroup: GameServerGroupSchema,
+    GameServerGroupAction: GameServerGroupActionSchema,
+    GameServerGroupActions: GameServerGroupActionsSchema,
+    GameServerGroupArn: GameServerGroupArnSchema,
+    GameServerGroupInstanceType: GameServerGroupInstanceTypeSchema,
+    GameServerGroupName: GameServerGroupNameSchema,
+    GameServerGroupNameOrArn: GameServerGroupNameOrArnSchema,
+    GameServerGroupStatus: GameServerGroupStatusSchema,
+    GameServerProtectionPolicy: GameServerProtectionPolicySchema,
+    IamRoleArn: IamRoleArnSchema,
+    InstanceDefinition: InstanceDefinitionSchema,
+    InstanceDefinitions: InstanceDefinitionsSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    NonZeroAndMaxString: NonZeroAndMaxStringSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    Timestamp: TimestampSchema,
+    UnauthorizedException: UnauthorizedExceptionSchema,
+    WeightedCapacity: WeightedCapacitySchema,
+  })
+  .post('/#X-Amz-Target=GameLift.DescribeGameServerGroup', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetGameliftDescribegameservergroupModel.DescribeGameServerGroupHeaders,
+    body: 'DescribeGameServerGroupInput',
+    response: {
+      200: 'DescribeGameServerGroupOutput',
+      480: 'InvalidRequestException',
+      481: 'NotFoundException',
+      482: 'UnauthorizedException',
+      483: 'InternalServiceException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p> <b>This operation is used with the Amazon GameLift FleetIQ solution and game server groups.</b> </p> <p>Retrieves information on a game server group. This operation returns only properties related to Amazon GameLift FleetIQ. To view or update properties for the corresponding Auto Scaling group, such as launch template, auto scaling policies, and maximum/minimum group size, access the Auto Scaling group directly.</p> <p>To get attributes for a game server group, provide a group name or ARN value. If successful, a <code>GameServerGroup</code> object is returned.</p> <p> <b>Learn more</b> </p> <p> <a href="https://docs.aws.amazon.com/gamelift/latest/fleetiqguide/gsg-intro.html">Amazon GameLift FleetIQ Guide</a> </p>',
+      operationId: 'DescribeGameServerGroup',
+    },
+  })

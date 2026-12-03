@@ -1,0 +1,31 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import {
+  ObjectTypeEnablementPublicResponseSchema,
+  PortalObjectTypeEnablementPublicResponseSchema,
+} from './components'
+
+export const contract = {
+  getCrmObjectLibrary202609Enablement: oc
+    .route({
+      method: 'GET',
+      path: '/crm/object-library/2026-09/enablement',
+      tags: ['Basic'],
+      summary: 'Get object activation statuses',
+      description:
+        "For all object types supporting enablement, returns whether they're enabled or disabled",
+      successDescription: 'successful operation',
+    })
+    .output(PortalObjectTypeEnablementPublicResponseSchema),
+  getCrmObjectLibrary202609EnablementObjectTypeId: oc
+    .route({
+      method: 'GET',
+      path: '/crm/object-library/2026-09/enablement/{objectTypeId}',
+      tags: ['Basic'],
+      summary: 'Get object activation status',
+      description: 'Fetch whether object type is enabled',
+      successDescription: 'successful operation',
+    })
+    .input(type({ objectTypeId: type('string') }))
+    .output(ObjectTypeEnablementPublicResponseSchema),
+}

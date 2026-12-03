@@ -1,0 +1,48 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as v from 'valibot'
+import { GetConnectionResponseSchema, StartConnectionResponseSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const connectionsRouter = t.router({
+  getConnectionsConnectionId: t.procedure
+    .input(
+      v.object({
+        ConnectionId: v.pipe(
+          v.string(),
+          v.regex(/^[a-zA-Z0-9+\/=]{1,1024}$/),
+          v.minCodePoints(1),
+          v.maxCodePoints(1024),
+        ),
+      }),
+    )
+    .output(GetConnectionResponseSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postConnections: t.procedure
+    .input(
+      v.object({
+        DeviceSerialNumber: v.pipe(
+          v.pipe(v.string(), v.regex(/^(\w+)$/), v.minCodePoints(1), v.maxCodePoints(100)),
+          v.description(' The serial number of the dongle. '),
+        ),
+        AssetId: v.pipe(
+          v.pipe(v.string(), v.regex(/^(\w+)$/), v.minCodePoints(1), v.maxCodePoints(100)),
+          v.description(' The ID of the Outpost server. '),
+        ),
+        ClientPublicKey: v.pipe(
+          v.pipe(v.string(), v.regex(/^[a-zA-Z0-9\/+]{43}=$/), v.codePoints(44)),
+          v.description(' The public key of the client. '),
+        ),
+        NetworkInterfaceDeviceIndex: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(1)),
+          v.description(' The device index of the network interface on the Outpost server. '),
+        ),
+      }),
+    )
+    .output(StartConnectionResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

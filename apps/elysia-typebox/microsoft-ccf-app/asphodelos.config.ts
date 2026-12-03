@@ -1,0 +1,15 @@
+import { defineConfig } from 'asphodelos'
+
+// CCF Sample Logging App 2.8.6, official OpenAPI spec:
+// https://github.com/microsoft/CCF/blob/5c17f9e1561819870da54ee2681c968e77a1d753/doc/schemas/app_openapi.json
+export default defineConfig({
+  input: 'https://raw.githubusercontent.com/microsoft/CCF/main/doc/schemas/app_openapi.json',
+  client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
+  swr: { output: 'src/hooks/swr.ts' },
+  'tanstack-query': { output: 'src/hooks/tanstack-query.ts' },
+  'preact-query': { output: 'src/hooks/preact-query.ts' },
+  'solid-query': { output: 'src/hooks/solid-query.ts' },
+  'vue-query': { output: 'src/hooks/vue-query.ts' },
+  'svelte-query': { output: 'src/hooks/svelte-query.ts' },
+  'angular-query': { output: 'src/hooks/angular-query.ts' },
+})

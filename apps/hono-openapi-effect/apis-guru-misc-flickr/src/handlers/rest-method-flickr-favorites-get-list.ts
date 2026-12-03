@@ -1,0 +1,96 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { Schema, SchemaTransformation } from 'effect'
+import { PhotoSchema } from '../components'
+
+export const restMethodFlickrFavoritesGetListHandler = new Hono().get(
+  '/rest?method=flickr.favorites.getList',
+  describeRoute({
+    description:
+      "Returns a list of the user's favorite photos. Only photos which the calling user has permission to see are returned.",
+    operationId: 'getFavoritesByPersonID',
+    responses: {
+      '200': {
+        content: {
+          'application/json': {
+            schema: resolver(
+              Schema.toStandardSchemaV1(
+                Schema.Struct({
+                  page: Schema.optionalKey(Schema.Number),
+                  pages: Schema.optionalKey(Schema.Number),
+                  perpage: Schema.optionalKey(Schema.Number),
+                  photos: Schema.optionalKey(Schema.Array(PhotoSchema)),
+                  total: Schema.optionalKey(Schema.Number),
+                }),
+              ),
+            ),
+          },
+        },
+        description: 'OK',
+      },
+    },
+    tags: ['Public'],
+  }),
+  validator(
+    'query',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        api_key: Schema.String,
+        user_id: Schema.String,
+        min_fave_date: Schema.optionalKey(
+          Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          ).pipe(
+            Schema.decodeTo(
+              Schema.Finite,
+              SchemaTransformation.transform({
+                decode: (input) => Number(input),
+                encode: (output) => String(output),
+              }),
+            ),
+          ),
+        ),
+        max_fave_date: Schema.optionalKey(
+          Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          ).pipe(
+            Schema.decodeTo(
+              Schema.Finite,
+              SchemaTransformation.transform({
+                decode: (input) => Number(input),
+                encode: (output) => String(output),
+              }),
+            ),
+          ),
+        ),
+        page: Schema.optionalKey(
+          Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          ).pipe(
+            Schema.decodeTo(
+              Schema.Finite,
+              SchemaTransformation.transform({
+                decode: (input) => Number(input),
+                encode: (output) => String(output),
+              }),
+            ),
+          ),
+        ),
+        per_page: Schema.optionalKey(
+          Schema.String.check(
+            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          ).pipe(
+            Schema.decodeTo(
+              Schema.Finite,
+              SchemaTransformation.transform({
+                decode: (input) => Number(input),
+                encode: (output) => String(output),
+              }),
+            ),
+          ),
+        ),
+      }),
+    ),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

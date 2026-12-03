@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// NASCAR v2 1.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/sportsdata.io/nascar-v2/1.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/sportsdata.io/nascar-v2/1.0/openapi.yaml', schema: 'zod' })

@@ -1,0 +1,61 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+
+export const getActionAssociateTrunkInterface = os
+  .route({
+    method: 'GET',
+    path: '/#Action=AssociateTrunkInterface',
+    description:
+      '<note> <p>This API action is currently in <b>limited preview only</b>. If you are interested in using this feature, contact your account manager.</p> </note> <p>Associates a branch network interface with a trunk network interface.</p> <p>Before you create the association, run the <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateNetworkInterface.html">create-network-interface</a> command and set <code>--interface-type</code> to <code>trunk</code>. You must also create a network interface for each branch network interface that you want to associate with the trunk network interface.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      BranchInterfaceId: v.string(),
+      TrunkInterfaceId: v.string(),
+      VlanId: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+      ),
+      GreKey: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+      ),
+      ClientToken: v.optional(v.string()),
+      DryRun: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      Action: v.literal('AssociateTrunkInterface'),
+      Version: v.literal('2016-11-15'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postActionAssociateTrunkInterface = os
+  .route({
+    method: 'POST',
+    path: '/#Action=AssociateTrunkInterface',
+    description:
+      '<note> <p>This API action is currently in <b>limited preview only</b>. If you are interested in using this feature, contact your account manager.</p> </note> <p>Associates a branch network interface with a trunk network interface.</p> <p>Before you create the association, run the <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateNetworkInterface.html">create-network-interface</a> command and set <code>--interface-type</code> to <code>trunk</code>. You must also create a network interface for each branch network interface that you want to associate with the trunk network interface.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({ Action: v.literal('AssociateTrunkInterface'), Version: v.literal('2016-11-15') }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

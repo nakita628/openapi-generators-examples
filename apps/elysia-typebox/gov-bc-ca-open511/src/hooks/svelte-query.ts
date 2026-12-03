@@ -1,0 +1,234 @@
+import { createQuery, queryOptions } from '@tanstack/svelte-query'
+import type { CreateQueryOptions, QueryClient } from '@tanstack/svelte-query'
+import { client } from '../lib'
+
+export function getAreasKey() {
+  return ['areas'] as const
+}
+
+export function getEventsKey() {
+  return ['events'] as const
+}
+
+export function getJurisdictionKey() {
+  return ['jurisdiction'] as const
+}
+
+export function getJurisdictiongeographyKey() {
+  return ['jurisdictiongeography'] as const
+}
+
+export function getAreasQueryKey(options?: Parameters<typeof client.areas.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['areas', '/areas', keyArgs] as const
+}
+
+export function getAreasQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.areas.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.areas.get>>['error'], null>,
+>(options?: Parameters<typeof client.areas.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.areas.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getAreasQueryKey>
+  >({
+    queryKey: getAreasQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.areas.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createAreas<
+  TData = Extract<Awaited<ReturnType<typeof client.areas.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.areas.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.areas.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getAreasQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.areas.get>[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getAreasQueryOptions<TData, TError>(clientOptions), ...query }
+  }, queryClient)
+}
+
+export function getEventsQueryKey(options?: Parameters<typeof client.events.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['events', '/events', keyArgs] as const
+}
+
+export function getEventsQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.events.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.events.get>>['error'], null>,
+>(options?: Parameters<typeof client.events.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.events.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getEventsQueryKey>
+  >({
+    queryKey: getEventsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.events.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createEvents<
+  TData = Extract<Awaited<ReturnType<typeof client.events.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.events.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.events.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getEventsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.events.get>[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getEventsQueryOptions<TData, TError>(clientOptions), ...query }
+  }, queryClient)
+}
+
+export function getJurisdictionQueryKey(options?: Parameters<typeof client.jurisdiction.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['jurisdiction', '/jurisdiction', keyArgs] as const
+}
+
+export function getJurisdictionQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.jurisdiction.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.jurisdiction.get>>['error'], null>,
+>(options?: Parameters<typeof client.jurisdiction.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.jurisdiction.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getJurisdictionQueryKey>
+  >({
+    queryKey: getJurisdictionQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.jurisdiction.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createJurisdiction<
+  TData = Extract<Awaited<ReturnType<typeof client.jurisdiction.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.jurisdiction.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.jurisdiction.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getJurisdictionQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.jurisdiction.get>[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getJurisdictionQueryOptions<TData, TError>(clientOptions), ...query }
+  }, queryClient)
+}
+
+export function getJurisdictiongeographyQueryKey(
+  options?: Parameters<typeof client.jurisdictiongeography.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['jurisdictiongeography', '/jurisdictiongeography', keyArgs] as const
+}
+
+export function getJurisdictiongeographyQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.jurisdictiongeography.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.jurisdictiongeography.get>>['error'], null>,
+>(options?: Parameters<typeof client.jurisdictiongeography.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.jurisdictiongeography.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getJurisdictiongeographyQueryKey>
+  >({
+    queryKey: getJurisdictiongeographyQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.jurisdictiongeography.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createJurisdictiongeography<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.jurisdictiongeography.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.jurisdictiongeography.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.jurisdictiongeography.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getJurisdictiongeographyQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.jurisdictiongeography.get>[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getJurisdictiongeographyQueryOptions<TData, TError>(clientOptions), ...query }
+  }, queryClient)
+}

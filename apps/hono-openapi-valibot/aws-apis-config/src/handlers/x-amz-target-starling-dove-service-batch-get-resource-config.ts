@@ -1,0 +1,49 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import {
+  ValidationExceptionSchema,
+  BatchGetResourceConfigResponseSchema,
+  BatchGetResourceConfigRequestSchema,
+  NoAvailableConfigurationRecorderExceptionSchema,
+} from '../components'
+
+export const xAmzTargetStarlingDoveServiceBatchGetResourceConfigHandler = new Hono().post(
+  '/#X-Amz-Target=StarlingDoveService.BatchGetResourceConfig',
+  describeRoute({
+    operationId: 'BatchGetResourceConfig',
+    description:
+      '<p>Returns the <code>BaseConfigurationItem</code> for one or more requested resources. The operation also returns a list of resources that are not processed in the current request. If there are no unprocessed resources, the operation returns an empty unprocessedResourceKeys list. </p> <note> <ul> <li> <p>The API does not return results for deleted resources.</p> </li> <li> <p> The API does not return any tags for the requested resources. This information is filtered out of the supplementaryConfiguration section of the API response.</p> </li> </ul> </note>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(BatchGetResourceConfigResponseSchema) } },
+      },
+      '480': {
+        description: 'ValidationException',
+        content: { 'application/json': { schema: resolver(ValidationExceptionSchema) } },
+      },
+      '481': {
+        description: 'NoAvailableConfigurationRecorderException',
+        content: {
+          'application/json': { schema: resolver(NoAvailableConfigurationRecorderExceptionSchema) },
+        },
+      },
+    },
+  }),
+  validator(
+    'header',
+    v.object({
+      'x-amz-content-sha256': v.optional(v.string()),
+      'x-amz-date': v.optional(v.string()),
+      'x-amz-algorithm': v.optional(v.string()),
+      'x-amz-credential': v.optional(v.string()),
+      'x-amz-security-token': v.optional(v.string()),
+      'x-amz-signature': v.optional(v.string()),
+      'x-amz-signedheaders': v.optional(v.string()),
+      'x-amz-target': v.literal('StarlingDoveService.BatchGetResourceConfig'),
+    }),
+  ),
+  validator('json', BatchGetResourceConfigRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

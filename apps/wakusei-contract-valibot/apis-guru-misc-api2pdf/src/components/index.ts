@@ -1,0 +1,136 @@
+import * as v from 'valibot'
+
+export const ApiResponseFailureSchema = v.partial(
+  v.object({
+    reason: v.pipe(
+      v.string(),
+      v.description('The reason for the PDF generation failure'),
+      v.metadata({ examples: ['Source website could not be found'] }),
+    ),
+    success: v.pipe(
+      v.boolean(),
+      v.description('Will be false if the operation failed'),
+      v.metadata({ examples: [false] }),
+    ),
+  }),
+)
+
+export type ApiResponseFailureSchema = v.InferOutput<typeof ApiResponseFailureSchema>
+
+export const ApiResponseSuccessSchema = v.partial(
+  v.object({
+    cost: v.pipe(
+      v.number(),
+      v.description('Cost of the operation (mbIn + mbOut) * $.001'),
+      v.metadata({ examples: [0.0007979] }),
+    ),
+    mbIn: v.pipe(
+      v.number(),
+      v.description('The amount of megabytes of bandwidth used to process the pdf'),
+      v.metadata({ examples: [0.06463] }),
+    ),
+    mbOut: v.pipe(
+      v.number(),
+      v.description('The amount of megabytes of bandwidth generated from the resulting pdf'),
+      v.metadata({ examples: [0.73327] }),
+    ),
+    pdf: v.pipe(
+      v.string(),
+      v.description('A url to the PDF that will exist only for 24 hours'),
+      v.metadata({ examples: ['https://link-to-your-pdf'] }),
+    ),
+    success: v.pipe(
+      v.boolean(),
+      v.description('Will be true if the operation suceeded'),
+      v.metadata({ examples: [true] }),
+    ),
+  }),
+)
+
+export type ApiResponseSuccessSchema = v.InferOutput<typeof ApiResponseSuccessSchema>
+
+export const ChromeAdvancedOptionsSchema = v.partial(
+  v.object({
+    landscape: v.pipe(v.string(), v.metadata({ examples: ['true'] })),
+    printBackground: v.pipe(v.boolean(), v.metadata({ examples: [false] })),
+  }),
+)
+
+export type ChromeAdvancedOptionsSchema = v.InferOutput<typeof ChromeAdvancedOptionsSchema>
+
+export const ChromeHtmlToPdfRequestSchema = v.object({
+  fileName: v.optional(v.pipe(v.string(), v.metadata({ examples: ['test.pdf'] }))),
+  html: v.pipe(v.string(), v.metadata({ examples: ['<p>Hello World</p>'] })),
+  inlinePdf: v.optional(v.pipe(v.boolean(), v.metadata({ examples: [true] }))),
+  options: v.optional(ChromeAdvancedOptionsSchema),
+})
+
+export type ChromeHtmlToPdfRequestSchema = v.InferOutput<typeof ChromeHtmlToPdfRequestSchema>
+
+export const ChromeUrlToPdfRequestSchema = v.object({
+  fileName: v.optional(v.pipe(v.string(), v.metadata({ examples: ['test.pdf'] }))),
+  inlinePdf: v.optional(v.pipe(v.boolean(), v.metadata({ examples: [true] }))),
+  options: v.optional(ChromeAdvancedOptionsSchema),
+  url: v.pipe(v.pipe(v.string(), v.url()), v.metadata({ examples: ['https://www.github.com'] })),
+})
+
+export type ChromeUrlToPdfRequestSchema = v.InferOutput<typeof ChromeUrlToPdfRequestSchema>
+
+export const LibreOfficeConvertRequestSchema = v.object({
+  fileName: v.optional(v.pipe(v.string(), v.metadata({ examples: ['test.pdf'] }))),
+  inlinePdf: v.optional(v.pipe(v.boolean(), v.metadata({ examples: [true] }))),
+  url: v.pipe(
+    v.pipe(v.string(), v.url()),
+    v.metadata({
+      examples: [
+        'https://www.api2pdf.com/wp-content/themes/api2pdf/assets/samples/sample-word-doc.docx',
+      ],
+    }),
+  ),
+})
+
+export type LibreOfficeConvertRequestSchema = v.InferOutput<typeof LibreOfficeConvertRequestSchema>
+
+export const MergeRequestSchema = v.object({
+  fileName: v.optional(v.pipe(v.string(), v.metadata({ examples: ['test.pdf'] }))),
+  inlinePdf: v.optional(v.pipe(v.boolean(), v.metadata({ examples: [true] }))),
+  urls: v.pipe(
+    v.array(v.string()),
+    v.metadata({ examples: [['link-to-pdf1', 'link-to-pdf2', 'link-to-pdf3']] }),
+  ),
+})
+
+export type MergeRequestSchema = v.InferOutput<typeof MergeRequestSchema>
+
+export const WkHtmlToPdfAdvancedOptionsSchema = v.partial(
+  v.object({
+    orientation: v.pipe(v.string(), v.metadata({ examples: ['landscape'] })),
+    pageSize: v.pipe(v.string(), v.metadata({ examples: ['A4'] })),
+  }),
+)
+
+export type WkHtmlToPdfAdvancedOptionsSchema = v.InferOutput<
+  typeof WkHtmlToPdfAdvancedOptionsSchema
+>
+
+export const WkHtmlToPdfHtmlToPdfRequestSchema = v.object({
+  fileName: v.optional(v.pipe(v.string(), v.metadata({ examples: ['test.pdf'] }))),
+  html: v.pipe(v.string(), v.metadata({ examples: ['<p>Hello World</p>'] })),
+  inlinePdf: v.optional(v.pipe(v.boolean(), v.metadata({ examples: [true] }))),
+  options: v.optional(WkHtmlToPdfAdvancedOptionsSchema),
+})
+
+export type WkHtmlToPdfHtmlToPdfRequestSchema = v.InferOutput<
+  typeof WkHtmlToPdfHtmlToPdfRequestSchema
+>
+
+export const WkHtmlToPdfUrlToPdfRequestSchema = v.object({
+  fileName: v.optional(v.pipe(v.string(), v.metadata({ examples: ['test.pdf'] }))),
+  inlinePdf: v.optional(v.pipe(v.boolean(), v.metadata({ examples: [true] }))),
+  options: v.optional(WkHtmlToPdfAdvancedOptionsSchema),
+  url: v.pipe(v.pipe(v.string(), v.url()), v.metadata({ examples: ['https://www.github.com'] })),
+})
+
+export type WkHtmlToPdfUrlToPdfRequestSchema = v.InferOutput<
+  typeof WkHtmlToPdfUrlToPdfRequestSchema
+>

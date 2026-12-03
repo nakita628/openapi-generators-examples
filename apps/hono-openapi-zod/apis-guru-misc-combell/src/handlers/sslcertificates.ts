@@ -1,0 +1,119 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  SslCertificateSchema,
+  SslCertificateDetailSchema,
+  SslCertificateFileFormatSchema,
+} from '../components'
+
+export const sslcertificatesHandler = new Hono()
+  .get(
+    '/sslcertificates',
+    describeRoute({
+      operationId: 'GetSslCertificates',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(z.array(SslCertificateSchema)) } },
+          description: 'Success',
+          headers: {
+            'X-Paging-Skipped': {
+              description: 'The number of results that have been skipped.',
+              schema: { type: 'integer' },
+            },
+            'X-Paging-Take': {
+              description:
+                'The number of items in the current take. The number might differ from the requested take. It represents the actual number of items returned in the response.',
+              schema: { type: 'integer' },
+            },
+            'X-Paging-TotalResults': {
+              description: 'The total number of results regardless of paging.',
+              schema: { type: 'integer' },
+            },
+          },
+        },
+      },
+      summary: 'Overview of SSL certificates',
+      tags: ['SSL certificates'],
+    }),
+    validator(
+      'query',
+      z.object({
+        skip: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
+          .meta({ description: 'The number of items to skip in the resultset.' })
+          .exactOptional(),
+        take: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
+          .meta({
+            description:
+              'The number of items to return in the resultset. The returned count can be equal or less than this number.',
+          })
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/sslcertificates/:sha1Fingerprint',
+    describeRoute({
+      operationId: 'GetSslCertificate',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SslCertificateDetailSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Detail of a SSL certificate',
+      tags: ['SSL certificates'],
+    }),
+    validator('param', z.object({ sha1Fingerprint: z.string() })),
+    validator(
+      'query',
+      z.object({
+        sha1_fingerprint: z
+          .string()
+          .meta({ description: 'The SHA-1 fingerprint of the certificate.' }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/sslcertificates/:sha1Fingerprint/download',
+    describeRoute({
+      description:
+        'Returns the certifcate as binary data with the content-type and the filename information in the response headers.',
+      operationId: 'DownloadCertificate',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(z.file()) } },
+          description: 'Success',
+        },
+        '400': { description: 'Invalid file_format or invalid password' },
+      },
+      summary: 'Download a SSL certificate',
+      tags: ['SSL certificates'],
+    }),
+    validator('param', z.object({ sha1Fingerprint: z.string() })),
+    validator(
+      'query',
+      z.object({
+        sha1_fingerprint: z
+          .string()
+          .meta({ description: 'The SHA-1 fingerprint of the certificate.' }),
+        file_format: SslCertificateFileFormatSchema,
+        password: z
+          .string()
+          .meta({ description: 'The password used to protect the certificate file.<br />' }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

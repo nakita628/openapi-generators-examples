@@ -1,0 +1,89 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  ResourceNotFoundExceptionSchema,
+  InvalidParameterExceptionSchema,
+  TooManyRequestsExceptionSchema,
+  NotAuthorizedExceptionSchema,
+  InternalErrorExceptionSchema,
+  UserNotFoundExceptionSchema,
+  InvalidUserPoolConfigurationExceptionSchema,
+  PasswordResetRequiredExceptionSchema,
+  UserNotConfirmedExceptionSchema,
+  ForbiddenExceptionSchema,
+  ListDevicesResponseSchema,
+  ListDevicesRequestSchema,
+} from '../components'
+
+export const xAmzTargetAwsCognitoIdentityProviderServiceListDevicesHandler = new Hono().post(
+  '/#X-Amz-Target=AWSCognitoIdentityProviderService.ListDevices',
+  describeRoute({
+    operationId: 'ListDevices',
+    description:
+      "<p>Lists the sign-in devices that Amazon Cognito has registered to the current user.</p> <note> <p>Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see <a href=\"https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html\">Using the Amazon Cognito native and OIDC APIs</a>.</p> </note>",
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(ListDevicesResponseSchema) } },
+      },
+      '480': {
+        description: 'InvalidParameterException',
+        content: { 'application/json': { schema: resolver(InvalidParameterExceptionSchema) } },
+      },
+      '481': {
+        description: 'ResourceNotFoundException',
+        content: { 'application/json': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+      },
+      '482': {
+        description: 'NotAuthorizedException',
+        content: { 'application/json': { schema: resolver(NotAuthorizedExceptionSchema) } },
+      },
+      '483': {
+        description: 'InvalidUserPoolConfigurationException',
+        content: {
+          'application/json': { schema: resolver(InvalidUserPoolConfigurationExceptionSchema) },
+        },
+      },
+      '484': {
+        description: 'TooManyRequestsException',
+        content: { 'application/json': { schema: resolver(TooManyRequestsExceptionSchema) } },
+      },
+      '485': {
+        description: 'PasswordResetRequiredException',
+        content: { 'application/json': { schema: resolver(PasswordResetRequiredExceptionSchema) } },
+      },
+      '486': {
+        description: 'UserNotFoundException',
+        content: { 'application/json': { schema: resolver(UserNotFoundExceptionSchema) } },
+      },
+      '487': {
+        description: 'UserNotConfirmedException',
+        content: { 'application/json': { schema: resolver(UserNotConfirmedExceptionSchema) } },
+      },
+      '488': {
+        description: 'InternalErrorException',
+        content: { 'application/json': { schema: resolver(InternalErrorExceptionSchema) } },
+      },
+      '489': {
+        description: 'ForbiddenException',
+        content: { 'application/json': { schema: resolver(ForbiddenExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'AWSCognitoIdentityProviderService.ListDevices'",
+    }),
+  ),
+  validator('json', ListDevicesRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

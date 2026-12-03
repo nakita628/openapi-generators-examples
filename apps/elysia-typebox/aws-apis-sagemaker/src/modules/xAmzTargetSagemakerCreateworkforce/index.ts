@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  CidrSchema,
+  CidrsSchema,
+  ClientIdSchema,
+  ClientSecretSchema,
+  CognitoConfigSchema,
+  CognitoUserPoolSchema,
+  CreateWorkforceRequestSchema,
+  CreateWorkforceResponseSchema,
+  OidcConfigSchema,
+  OidcEndpointSchema,
+  SourceIpConfigSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  WorkforceArnSchema,
+  WorkforceNameSchema,
+  WorkforceSecurityGroupIdSchema,
+  WorkforceSecurityGroupIdsSchema,
+  WorkforceSubnetIdSchema,
+  WorkforceSubnetsSchema,
+  WorkforceVpcConfigRequestSchema,
+  WorkforceVpcIdSchema,
+} from '../../components/schemas'
+import { XAmzTargetSagemakerCreateworkforceModel } from './model'
+
+export const xAmzTargetSagemakerCreateworkforce = new Elysia()
+  .model({
+    Cidr: CidrSchema,
+    Cidrs: CidrsSchema,
+    ClientId: ClientIdSchema,
+    ClientSecret: ClientSecretSchema,
+    CognitoConfig: CognitoConfigSchema,
+    CognitoUserPool: CognitoUserPoolSchema,
+    CreateWorkforceRequest: CreateWorkforceRequestSchema,
+    CreateWorkforceResponse: CreateWorkforceResponseSchema,
+    OidcConfig: OidcConfigSchema,
+    OidcEndpoint: OidcEndpointSchema,
+    SourceIpConfig: SourceIpConfigSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    WorkforceArn: WorkforceArnSchema,
+    WorkforceName: WorkforceNameSchema,
+    WorkforceSecurityGroupId: WorkforceSecurityGroupIdSchema,
+    WorkforceSecurityGroupIds: WorkforceSecurityGroupIdsSchema,
+    WorkforceSubnetId: WorkforceSubnetIdSchema,
+    WorkforceSubnets: WorkforceSubnetsSchema,
+    WorkforceVpcConfigRequest: WorkforceVpcConfigRequestSchema,
+    WorkforceVpcId: WorkforceVpcIdSchema,
+  })
+  .post('/#X-Amz-Target=SageMaker.CreateWorkforce', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetSagemakerCreateworkforceModel.CreateWorkforceHeaders,
+    body: 'CreateWorkforceRequest',
+    response: { 200: 'CreateWorkforceResponse' },
+    detail: {
+      tags: [],
+      description:
+        '<p>Use this operation to create a workforce. This operation will return an error if a workforce already exists in the Amazon Web Services Region that you specify. You can only create one workforce in each Amazon Web Services Region per Amazon Web Services account.</p> <p>If you want to create a new workforce in an Amazon Web Services Region where a workforce already exists, use the <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteWorkforce.html">DeleteWorkforce</a> API operation to delete the existing workforce and then use <code>CreateWorkforce</code> to create a new workforce.</p> <p>To create a private workforce using Amazon Cognito, you must specify a Cognito user pool in <code>CognitoConfig</code>. You can also create an Amazon Cognito workforce using the Amazon SageMaker console. For more information, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/sms-workforce-create-private.html"> Create a Private Workforce (Amazon Cognito)</a>.</p> <p>To create a private workforce using your own OIDC Identity Provider (IdP), specify your IdP configuration in <code>OidcConfig</code>. Your OIDC IdP must support <i>groups</i> because groups are used by Ground Truth and Amazon A2I to create work teams. For more information, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/sms-workforce-create-private-oidc.html"> Create a Private Workforce (OIDC IdP)</a>.</p>',
+      operationId: 'CreateWorkforce',
+    },
+  })

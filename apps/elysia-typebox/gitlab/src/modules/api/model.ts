@@ -23989,7 +23989,7 @@ export const ApiModel = {
     }),
   }),
   getApiV4DatabasesDatabaseNameDictionaryTablesParams: t.Object({
-    database_name: t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+    database_name: t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
       default: undefined,
     }),
   }),
@@ -30934,7 +30934,7 @@ export const ApiModel = {
   getApiV4AdminMigrationsPendingQuery: t.Object({
     database: t.Optional(
       t.Union([
-        t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+        t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
           default: 'main',
         }),
         t.Null(),
@@ -31017,7 +31017,7 @@ export const ApiModel = {
   getApiV4AdminBatchedBackgroundOperationsQuery: t.Object({
     database: t.Optional(
       t.Union([
-        t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+        t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
           default: 'main',
         }),
         t.Null(),
@@ -31034,7 +31034,7 @@ export const ApiModel = {
   getApiV4AdminBatchedBackgroundOperationsIdQuery: t.Object({
     database: t.Optional(
       t.Union([
-        t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+        t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
           default: 'main',
         }),
         t.Null(),
@@ -31053,7 +31053,7 @@ export const ApiModel = {
   getApiV4AdminBatchedBackgroundMigrationsIdQuery: t.Object({
     database: t.Optional(
       t.Union([
-        t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+        t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
           default: 'main',
         }),
         t.Null(),
@@ -31063,7 +31063,7 @@ export const ApiModel = {
   getApiV4AdminBatchedBackgroundMigrationsQuery: t.Object({
     database: t.Optional(
       t.Union([
-        t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+        t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
           default: 'main',
         }),
         t.Null(),

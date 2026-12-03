@@ -2289,7 +2289,11 @@ export const QueryLimitParamsSchema = Type.Optional(
   Codec(
     Type.Refine(
       Type.Refine(
-        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+        Type.Refine(
+          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+          (value) => Number.isSafeInteger(Number(value)),
+          () => 'must be a safe integer',
+        ),
         (value) => Number(value) >= 1,
         () => 'must be >= 1',
       ),
@@ -2301,7 +2305,13 @@ export const QueryLimitParamsSchema = Type.Optional(
     .Encode((value) => String(value)),
 )
 export const QueryOffsetParamsSchema = Type.Optional(
-  Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+  Codec(
+    Type.Refine(
+      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+      (value) => Number.isSafeInteger(Number(value)),
+      () => 'must be a safe integer',
+    ),
+  )
     .Decode((value) => Number(value))
     .Encode((value) => String(value)),
 )

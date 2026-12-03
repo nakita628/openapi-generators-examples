@@ -1,0 +1,66 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ColumnNameSchema,
+  DimensionNameValueSchema,
+  DimensionNameValueListSchema,
+  DimensionValueSchema,
+  InternalServerExceptionSchema,
+  ListAnomalyGroupTimeSeriesResponseSchema,
+  MetricNameSchema,
+  MetricValueSchema,
+  MetricValueListSchema,
+  NextTokenSchema,
+  ResourceNotFoundExceptionSchema,
+  TimeSeriesSchema,
+  TimeSeriesIdSchema,
+  TimeSeriesListSchema,
+  TimestampListSchema,
+  TimestampStringSchema,
+  TooManyRequestsExceptionSchema,
+  UUIDSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { ListanomalygrouptimeseriesModel } from './model'
+
+export const listanomalygrouptimeseries = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ColumnName: ColumnNameSchema,
+    DimensionNameValue: DimensionNameValueSchema,
+    DimensionNameValueList: DimensionNameValueListSchema,
+    DimensionValue: DimensionValueSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ListAnomalyGroupTimeSeriesResponse: ListAnomalyGroupTimeSeriesResponseSchema,
+    MetricName: MetricNameSchema,
+    MetricValue: MetricValueSchema,
+    MetricValueList: MetricValueListSchema,
+    NextToken: NextTokenSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    TimeSeries: TimeSeriesSchema,
+    TimeSeriesId: TimeSeriesIdSchema,
+    TimeSeriesList: TimeSeriesListSchema,
+    TimestampList: TimestampListSchema,
+    TimestampString: TimestampStringSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    UUID: UUIDSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/ListAnomalyGroupTimeSeries', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: ListanomalygrouptimeseriesModel.ListAnomalyGroupTimeSeriesQuery,
+    headers: ListanomalygrouptimeseriesModel.ListAnomalyGroupTimeSeriesHeaders,
+    body: ListanomalygrouptimeseriesModel.ListAnomalyGroupTimeSeriesBody,
+    response: {
+      200: 'ListAnomalyGroupTimeSeriesResponse',
+      480: 'InternalServerException',
+      481: 'AccessDeniedException',
+      482: 'ValidationException',
+      483: 'ResourceNotFoundException',
+      484: 'TooManyRequestsException',
+    },
+    detail: {
+      tags: [],
+      description: 'Gets a list of anomalous metrics for a measure in an anomaly group.',
+      operationId: 'ListAnomalyGroupTimeSeries',
+    },
+  })

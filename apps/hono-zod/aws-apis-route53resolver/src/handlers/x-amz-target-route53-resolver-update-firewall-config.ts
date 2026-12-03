@@ -1,0 +1,23 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as z from 'zod'
+import { UpdateFirewallConfigRequestSchema } from '../components'
+
+export const xAmzTargetRoute53ResolverUpdateFirewallConfigHandler = new Hono().post(
+  '/#X-Amz-Target=Route53Resolver.UpdateFirewallConfig',
+  sValidator(
+    'header',
+    z.object({
+      'x-amz-content-sha256': z.string().exactOptional(),
+      'x-amz-date': z.string().exactOptional(),
+      'x-amz-algorithm': z.string().exactOptional(),
+      'x-amz-credential': z.string().exactOptional(),
+      'x-amz-security-token': z.string().exactOptional(),
+      'x-amz-signature': z.string().exactOptional(),
+      'x-amz-signedheaders': z.string().exactOptional(),
+      'x-amz-target': z.literal('Route53Resolver.UpdateFirewallConfig'),
+    }),
+  ),
+  sValidator('json', UpdateFirewallConfigRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

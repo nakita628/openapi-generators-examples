@@ -37,6 +37,7 @@ export const getMeAudiobooks = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -48,7 +49,7 @@ export const getMeAudiobooks = os
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       ),
       offset: v.optional(
@@ -57,6 +58,7 @@ export const getMeAudiobooks = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -66,7 +68,7 @@ export const getMeAudiobooks = os
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       ),
     }),
@@ -183,6 +185,7 @@ export const getMePlaylists = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -194,7 +197,7 @@ export const getMePlaylists = os
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       ),
       offset: v.optional(
@@ -203,6 +206,7 @@ export const getMePlaylists = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -212,7 +216,7 @@ export const getMePlaylists = os
           v.description(
             "'The index of the first playlist to return. Default:\n0 (the first object). Maximum offset: 100.000\\. Use with `limit` to get the\nnext set of playlists.'\n",
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       ),
     }),
@@ -371,6 +375,7 @@ export const getMeAlbums = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -382,7 +387,7 @@ export const getMeAlbums = os
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       ),
       offset: v.optional(
@@ -391,6 +396,7 @@ export const getMeAlbums = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -400,7 +406,7 @@ export const getMeAlbums = os
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       ),
       market: v.optional(
@@ -523,6 +529,7 @@ export const getMeTracks = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -534,7 +541,7 @@ export const getMeTracks = os
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       ),
       offset: v.optional(
@@ -543,6 +550,7 @@ export const getMeTracks = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -552,7 +560,7 @@ export const getMeTracks = os
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       ),
     }),
@@ -690,6 +698,7 @@ export const getMeEpisodes = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -701,7 +710,7 @@ export const getMeEpisodes = os
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       ),
       offset: v.optional(
@@ -710,6 +719,7 @@ export const getMeEpisodes = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -719,7 +729,7 @@ export const getMeEpisodes = os
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       ),
     }),
@@ -820,6 +830,7 @@ export const getMeShows = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -831,7 +842,7 @@ export const getMeShows = os
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       ),
       offset: v.optional(
@@ -840,6 +851,7 @@ export const getMeShows = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -849,7 +861,7 @@ export const getMeShows = os
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       ),
     }),
@@ -968,6 +980,7 @@ export const getMeFollowing = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -979,7 +992,7 @@ export const getMeFollowing = os
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       ),
     }),
@@ -1350,6 +1363,7 @@ export const putMePlayerSeek = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1422,6 +1436,7 @@ export const putMePlayerVolume = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1497,6 +1512,7 @@ export const getMePlayerRecentlyPlayed = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1508,7 +1524,7 @@ export const getMePlayerRecentlyPlayed = os
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       ),
       after: v.optional(
@@ -1516,6 +1532,7 @@ export const getMePlayerRecentlyPlayed = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1531,6 +1548,7 @@ export const getMePlayerRecentlyPlayed = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1616,6 +1634,7 @@ export const getMeTopArtists = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1627,7 +1646,7 @@ export const getMeTopArtists = os
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       ),
       offset: v.optional(
@@ -1636,6 +1655,7 @@ export const getMeTopArtists = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1645,7 +1665,7 @@ export const getMeTopArtists = os
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       ),
     }),
@@ -1679,6 +1699,7 @@ export const getMeTopTracks = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1690,7 +1711,7 @@ export const getMeTopTracks = os
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       ),
       offset: v.optional(
@@ -1699,6 +1720,7 @@ export const getMeTopTracks = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1708,7 +1730,7 @@ export const getMeTopTracks = os
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       ),
     }),

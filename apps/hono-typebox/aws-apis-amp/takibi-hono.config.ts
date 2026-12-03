@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Amazon Prometheus Service 2020-08-01, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/amazonaws.com/amp/2020-08-01/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/amp/2020-08-01/openapi.yaml', schema: 'typebox' })

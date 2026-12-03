@@ -1,0 +1,1398 @@
+import { resolver } from 'hono-openapi'
+import * as v from 'valibot'
+
+export const AddParticipantsSearchResultSchema = v.pipe(
+  v.partial(
+    v.object({
+      department: v.pipe(v.string(), v.description('The department of the participant')),
+      firstName: v.pipe(v.string(), v.description('The first name of the participant')),
+      isMember: v.pipe(v.boolean(), v.description('is the participant a member, true or false')),
+      jobTitle: v.pipe(v.string(), v.description('The job title of the participant')),
+      lastName: v.pipe(v.string(), v.description('The last name of the participant')),
+      smallImageUri: v.pipe(
+        v.string(),
+        v.description('The uri of the small picture of the participant'),
+      ),
+      tenantId: v.pipe(v.string(), v.description('the tenant id of the participant')),
+      userId: v.pipe(v.string(), v.description('The id of the participant')),
+    }),
+  ),
+  v.metadata({ ref: 'AddParticipantsSearchResult' }),
+)
+
+export type AddParticipantsSearchResult = v.InferOutput<typeof AddParticipantsSearchResultSchema>
+
+export const AttachmentSchema = v.pipe(
+  v.partial(
+    v.object({
+      creationTime: v.pipe(v.number(), v.description('The creation time of the attachment.')),
+      creatorId: v.pipe(v.string(), v.description('The id of the creator of the attachment.')),
+      deleteUrl: v.pipe(v.string(), v.description('The delete URL of the attachment.')),
+      fileId: v.pipe(v.string(), v.description('The id of the attachment file.')),
+      fileName: v.pipe(v.string(), v.description('The name of the attachment file.')),
+      itemId: v.pipe(v.string(), v.description('The item id to which the attachment is attached.')),
+      mimeType: v.pipe(v.string(), v.description('The mime type of the attachment file.')),
+      modificationTime: v.pipe(
+        v.number(),
+        v.description('The modification time of the attachment.'),
+      ),
+      size: v.pipe(v.number(), v.description('The size of the attachment file.')),
+      url: v.pipe(v.string(), v.description('The URL of the attachment.')),
+    }),
+  ),
+  v.metadata({ ref: 'Attachment' }),
+)
+
+export type Attachment = v.InferOutput<typeof AttachmentSchema>
+
+export const SpaceSchema = v.pipe(
+  v.partial(
+    v.object({
+      accessModeType: v.pipe(
+        v.string(),
+        v.description('The name of the access mode type of the space.'),
+      ),
+      creationTime: v.pipe(v.number(), v.description('The space creation time.')),
+      creatorId: v.pipe(v.string(), v.description('The ID of the space creator.')),
+      defaultRole: v.pipe(
+        v.string(),
+        v.description('The name of the default role of a new participant.'),
+      ),
+      description: v.pipe(v.string(), v.description('The space description.')),
+      largePictureBase64: v.pipe(
+        v.string(),
+        v.description(
+          'Base64 encoded image that can be set during the creation and the update of a space.',
+        ),
+      ),
+      largePictureContentType: v.pipe(v.string(), v.description('The content type of the image.')),
+      largePictureId: v.pipe(
+        v.string(),
+        v.description('The file id of the large version of the picture.'),
+      ),
+      lastContentCreationTime: v.pipe(
+        v.number(),
+        v.description(
+          'Time stamp when the last content (topic / reply) was created within this space.',
+        ),
+      ),
+      lastContentCreatorId: v.pipe(
+        v.string(),
+        v.description('User ID of the user which created the last content.'),
+      ),
+      modificationTime: v.pipe(v.number(), v.description('The space modification time.')),
+      name: v.pipe(v.string(), v.description('The unique space name.')),
+      numberOfExternalParticipants: v.pipe(
+        v.number(),
+        v.description('Number of external participants in the space.'),
+      ),
+      numberOfParticipants: v.pipe(
+        v.number(),
+        v.description('Number of participants in the space.'),
+      ),
+      numberOfPinnedTopics: v.pipe(
+        v.number(),
+        v.description('Number of pinned topics in the space.'),
+      ),
+      numberOfReplies: v.pipe(v.number(), v.description('Number of replies in the space.')),
+      numberOfTopics: v.pipe(v.number(), v.description('Number of topics in the space.')),
+      ownerId: v.pipe(v.string(), v.description('The ID of the space owner.')),
+      smallPictureBase64: v.pipe(
+        v.string(),
+        v.description(
+          'Base64 encoded image that can be set during the creation and the update of a space.',
+        ),
+      ),
+      smallPictureContentType: v.pipe(v.string(), v.description('The content type of the image.')),
+      smallPictureId: v.pipe(
+        v.string(),
+        v.description('The file id of the small version of the picture.'),
+      ),
+      spaceId: v.pipe(
+        v.string(),
+        v.description(
+          'The unique space ID generated by the backend during the creation of the space.',
+        ),
+      ),
+      status: v.pipe(v.string(), v.description('The name of the status of the space.')),
+      tags: v.pipe(v.array(v.string()), v.description('The list of space tags.')),
+      tenantId: v.pipe(v.string(), v.description('The ID of the space tenant.')),
+      type: v.pipe(v.string(), v.description('The name of the space type.')),
+    }),
+  ),
+  v.metadata({ ref: 'Space' }),
+)
+
+export type Space = v.InferOutput<typeof SpaceSchema>
+
+export const BasicSearchResultSchema = v.pipe(
+  v.partial(
+    v.object({
+      spaces: v.pipe(v.array(SpaceSchema), v.description('List of spaces')),
+      status: v.pipe(
+        v.string(),
+        v.description('The status of the search (NORESULT, ERROR, TIMEOUT, MORERESULT)'),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'BasicSearchResult' }),
+)
+
+export type BasicSearchResult = v.InferOutput<typeof BasicSearchResultSchema>
+
+export const BridgeNumberSchema = v.pipe(
+  v.partial(
+    v.object({
+      bridgeNumber: v.pipe(
+        v.string(),
+        v.description(
+          'The number that has to be called to join the real time session of a conversation',
+        ),
+      ),
+      country: v.pipe(v.string(), v.description('The country where the bridge is hosted')),
+      isMostUsed: v.pipe(v.boolean(), v.description('Is most used')),
+      locale: v.pipe(v.string(), v.description('The locale of the bridge')),
+      name: v.pipe(v.string(), v.description('The name / identifier of the bridge')),
+      type: v.pipe(
+        v.string(),
+        v.description(
+          'Information of the billing for the call, i.e. if the caller has to pay or not for the call',
+        ),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'BridgeNumber' }),
+)
+
+export type BridgeNumber = v.InferOutput<typeof BridgeNumberSchema>
+
+export const ConversationSchema = v.pipe(
+  v.partial(
+    v.object({
+      avatar: v.pipe(
+        v.string(),
+        v.description('The URL of the small avatar image of the conversation'),
+      ),
+      avatarLarge: v.pipe(
+        v.string(),
+        v.description('The URL of the large avatar image of the conversation'),
+      ),
+      convId: v.pipe(v.string(), v.description('The ID of the conversation')),
+      creationTime: v.pipe(
+        v.number(),
+        v.description('UTC timestamp when the conversation was created'),
+      ),
+      creatorId: v.pipe(
+        v.string(),
+        v.description('The ID of the user who created the conversation'),
+      ),
+      creatorTenantId: v.pipe(
+        v.string(),
+        v.description(
+          'The ID of the Circuit domain (tenant) where the creator of the conversation belongs to',
+        ),
+      ),
+      description: v.pipe(
+        v.string(),
+        v.description(
+          'The description of the conversation. This field is available only for conversations with type COMMUNITY',
+        ),
+      ),
+      isGuestAccessDisabled: v.pipe(
+        v.boolean(),
+        v.description('Indicates whether guest access to the conversation is disabled or not'),
+      ),
+      isModerated: v.pipe(
+        v.boolean(),
+        v.description(
+          'Indicates whether the conversation is moderated or not. In a moderated conversation only participants who have been assigned the role of a moderator are allowed to add or remove participants into the conversation',
+        ),
+      ),
+      modificationTime: v.pipe(
+        v.number(),
+        v.description(
+          'UTC timestamp when the conversation was modified. A conversation is modified when any of the conversation object fields change but not when conversation items are added or edited',
+        ),
+      ),
+      participants: v.pipe(v.array(v.string()), v.description('Array of active participants')),
+      topic: v.pipe(
+        v.string(),
+        v.description(
+          'The title of the conversation. Conversations of type DIRECT cannot have a title',
+        ),
+      ),
+      topicPlaceholder: v.pipe(
+        v.string(),
+        v.description(
+          'The title of the conversation. Conversations of type DIRECT cannot have a title',
+        ),
+      ),
+      type: v.pipe(
+        v.string(),
+        v.description(
+          'The type of the conversation. It can be one of the following: DIRECT, GROUP, COMMUNITY or LARGE',
+        ),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'Conversation' }),
+)
+
+export type Conversation = v.InferOutput<typeof ConversationSchema>
+
+export const ConversationDetailsSchema = v.pipe(
+  v.partial(
+    v.object({
+      bridgeNumbers: v.pipe(
+        v.array(BridgeNumberSchema),
+        v.description(
+          'A list of bridge numbers which can be used to dial in to the real time session via phone',
+        ),
+      ),
+      convId: v.pipe(v.string(), v.description('missing documentation')),
+      conversationCreatorId: v.pipe(
+        v.string(),
+        v.description('The user ID of the conversation creator'),
+      ),
+      isModerationAllowed: v.pipe(
+        v.boolean(),
+        v.description('Indicates if the conversation is allowed to be moderated'),
+      ),
+      isRecordingAllowed: v.pipe(
+        v.boolean(),
+        v.description('Indicates if the conversation is allowed to be recorded'),
+      ),
+      link: v.pipe(
+        v.string(),
+        v.description('A link that can be used in a browser to join the session'),
+      ),
+      pin: v.pipe(v.string(), v.description('The PIN to join a real time session via phone')),
+    }),
+  ),
+  v.metadata({ ref: 'ConversationDetails' }),
+)
+
+export type ConversationDetails = v.InferOutput<typeof ConversationDetailsSchema>
+
+export const RtcEndedSchema = v.pipe(
+  v.partial(
+    v.object({
+      duration: v.pipe(v.number(), v.description('The duration of the call.')),
+      maxNumberOfAttendees: v.pipe(
+        v.number(),
+        v.description('The maximum number of attendees during a call.'),
+      ),
+      pickFromParticipant: v.pipe(
+        v.string(),
+        v.description('UserID of the pick from participant.'),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'RtcEnded' }),
+)
+
+export type RtcEnded = v.InferOutput<typeof RtcEndedSchema>
+
+export const RtcMovedSchema = v.pipe(
+  v.partial(
+    v.object({
+      conversationId: v.pipe(v.string(), v.description('ID of the conversation moved from or to.')),
+      direction: v.pipe(v.string(), v.description('Moved from or to conversation.')),
+    }),
+  ),
+  v.metadata({ ref: 'RtcMoved' }),
+)
+
+export type RtcMoved = v.InferOutput<typeof RtcMovedSchema>
+
+export const RtcParticipantSchema = v.pipe(
+  v.partial(
+    v.object({
+      displayName: v.pipe(v.string(), v.description('The display name of the participant.')),
+      fullyQualifiedNumber: v.pipe(v.string(), v.description('missing documentation')),
+      phoneNumber: v.pipe(v.string(), v.description('missing documentation')),
+      resolvedUser: v.pipe(v.any(), v.description('missing documentation')),
+      type: v.pipe(v.string(), v.description('The RTC type of the participant.')),
+      userId: v.pipe(v.string(), v.description('The ID of the participant.')),
+    }),
+  ),
+  v.metadata({ ref: 'RtcParticipant' }),
+)
+
+export type RtcParticipant = v.InferOutput<typeof RtcParticipantSchema>
+
+export const RtcItemSchema = v.pipe(
+  v.partial(
+    v.object({
+      ended: RtcEndedSchema,
+      missed: v.pipe(v.string(), v.description('Indicates a missed call.')),
+      moved: RtcMovedSchema,
+      rtcParticipants: v.pipe(
+        v.array(RtcParticipantSchema),
+        v.description('Participants of the call.'),
+      ),
+      type: v.pipe(v.string(), v.description('The type of the RTC item.')),
+    }),
+  ),
+  v.metadata({ ref: 'RtcItem' }),
+)
+
+export type RtcItem = v.InferOutput<typeof RtcItemSchema>
+
+export const SystemItemSchema = v.pipe(
+  v.partial(
+    v.object({
+      affectedParticipants: v.pipe(
+        v.array(v.string()),
+        v.description(
+          'List off affected participants (user ID of the Circuit user) in case the item type PARTICIPANT_ADDED or PARTICIPANT_REMOVED',
+        ),
+      ),
+      newTopic: v.pipe(
+        v.string(),
+        v.description(
+          'Filled with the new topic of a conversation if the type of the item is CONVERSATION_RENAMED.',
+        ),
+      ),
+      oldTopic: v.pipe(
+        v.string(),
+        v.description(
+          'Filled with the previous topic of a conversation if the type of the item is CONVERSATION_RENAMED.',
+        ),
+      ),
+      type: v.pipe(v.string(), v.description('The type of the system item')),
+    }),
+  ),
+  v.metadata({ ref: 'SystemItem' }),
+)
+
+export type SystemItem = v.InferOutput<typeof SystemItemSchema>
+
+export const PreviewSchema = v.pipe(
+  v.partial(
+    v.object({
+      imageURI: v.pipe(v.string(), v.description('n/a')),
+      srcURL: v.pipe(v.string(), v.description('n/a')),
+      title: v.pipe(v.string(), v.description('n/a')),
+      type: v.pipe(v.string(), v.description('n/a')),
+    }),
+  ),
+  v.metadata({ ref: 'Preview' }),
+)
+
+export type Preview = v.InferOutput<typeof PreviewSchema>
+
+export const ConversationTextItemSchema = v.pipe(
+  v.partial(
+    v.object({
+      content: v.pipe(v.string(), v.description('The content of the text item')),
+      contentType: v.pipe(
+        v.string(),
+        v.description(
+          'The type of the text item. It can be one of the following: RICH (with HTML content) or PLAIN (only text)',
+        ),
+      ),
+      formMetaData: v.pipe(v.string(), v.description('The meta data form')),
+      isWebhookMessage: v.pipe(v.boolean(), v.description('Is this a webhook message?')),
+      likedUserIds: v.pipe(
+        v.array(v.string()),
+        v.description('Array of IDs of the users who liked the item'),
+      ),
+      parentId: v.pipe(
+        v.string(),
+        v.description(
+          'The ID of the parent item of the text item. This field is optional and can be used for thread views',
+        ),
+      ),
+      preview: PreviewSchema,
+      state: v.pipe(
+        v.string(),
+        v.description(
+          'The state of the text item. It can be one of the following: CREATED (which denotes that it was not modified since its creation), EDITED (which denotes that the creator of this item modified the item) or DELETED (which denotes that the item itself exists but its content was removed)',
+        ),
+      ),
+      subject: v.pipe(
+        v.string(),
+        v.description(
+          'TThe subject of the text item. This field is optional and maybe filled when creating the text item',
+        ),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'ConversationTextItem' }),
+)
+
+export type ConversationTextItem = v.InferOutput<typeof ConversationTextItemSchema>
+
+export const ConversationItemSchema = v.pipe(
+  v.partial(
+    v.object({
+      attachments: v.pipe(
+        v.array(AttachmentSchema),
+        v.description('Array of files attached to the item'),
+      ),
+      convId: v.pipe(v.string(), v.description('The ID of the conversation the item belongs to')),
+      creationTime: v.pipe(v.number(), v.description('UTC timestamp when the item was created')),
+      creatorId: v.pipe(
+        v.string(),
+        v.description('The ID of the user who created the conversation item'),
+      ),
+      includeInUnreadCount: v.pipe(
+        v.boolean(),
+        v.description('Indicates whether the item is included in the unread message count'),
+      ),
+      itemId: v.pipe(v.string(), v.description('The ID of the item')),
+      modificationTime: v.pipe(
+        v.number(),
+        v.description('UTC timestamp when the conversation was modified'),
+      ),
+      rtc: RtcItemSchema,
+      system: SystemItemSchema,
+      text: ConversationTextItemSchema,
+      type: v.pipe(
+        v.string(),
+        v.description(
+          'The type of the conversation item. It can be one of the following TEXT, SYSTEM or RTC',
+        ),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'ConversationItem' }),
+)
+
+export type ConversationItem = v.InferOutput<typeof ConversationItemSchema>
+
+export const ConversationParticipantSchema = v.pipe(
+  v.partial(
+    v.object({
+      displayName: v.pipe(v.string(), v.description('The display name of the participant.')),
+      firstName: v.pipe(v.string(), v.description('The first name of the participant.')),
+      isDeleted: v.pipe(v.boolean(), v.description('If the participant is deleted.')),
+      largeImageUri: v.pipe(v.string(), v.description('The large image uri of the participant.')),
+      lastName: v.pipe(v.string(), v.description('The last name of the participant.')),
+      smallImageUri: v.pipe(v.string(), v.description('The small image uri of the participant;')),
+      type: v.pipe(v.string(), v.description('The type of the participant')),
+      userId: v.pipe(v.string(), v.description('The unique user id of the participant.')),
+    }),
+  ),
+  v.metadata({ ref: 'ConversationParticipant' }),
+)
+
+export type ConversationParticipant = v.InferOutput<typeof ConversationParticipantSchema>
+
+export const ConversationParticipantsListSchema = v.pipe(
+  v.partial(
+    v.object({
+      hasMore: v.pipe(
+        v.boolean(),
+        v.description('are more results available, then start another search with finer query'),
+      ),
+      participantList: v.pipe(
+        v.array(ConversationParticipantSchema),
+        v.description('list of participants'),
+      ),
+      searchPointer: v.pipe(v.string(), v.description('pointer for stored search ')),
+    }),
+  ),
+  v.metadata({ ref: 'ConversationParticipantsList' }),
+)
+
+export type ConversationParticipantsList = v.InferOutput<typeof ConversationParticipantsListSchema>
+
+export const ConversationSearchResultItemSchema = v.pipe(
+  v.partial(
+    v.object({
+      convId: v.pipe(
+        v.string(),
+        v.description('The ID of the conversation to which the matching items belong.'),
+      ),
+      itemIds: v.pipe(
+        v.array(v.string()),
+        v.description(
+          'The conversation items which contain the search result. The list maybe empty in case a hit was found for the conversation related data like topic or participants.',
+        ),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'ConversationSearchResultItem' }),
+)
+
+export type ConversationSearchResultItem = v.InferOutput<typeof ConversationSearchResultItemSchema>
+
+export const ConversationSearchResultSchema = v.pipe(
+  v.partial(
+    v.object({
+      matchingConversations: v.pipe(
+        v.array(ConversationSearchResultItemSchema),
+        v.description('A list of result items for conversations that match the search term.'),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'ConversationSearchResult' }),
+)
+
+export type ConversationSearchResult = v.InferOutput<typeof ConversationSearchResultSchema>
+
+export const ConversationsPageSchema = v.pipe(
+  v.partial(
+    v.object({
+      conversationList: v.pipe(v.array(ConversationSchema), v.description('List of conversations')),
+      hasMore: v.pipe(v.any(), v.description('Has more pages of conversations')),
+      nextPagePointer: v.pipe(
+        v.string(),
+        v.description('Pointer to the next set page of conversations'),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'ConversationsPage' }),
+)
+
+export type ConversationsPage = v.InferOutput<typeof ConversationsPageSchema>
+
+export const DirectoryResultSchema = v.pipe(
+  v.partial(
+    v.object({
+      hasMore: v.pipe(
+        v.boolean(),
+        v.description('are more results available, than start another search'),
+      ),
+      searchPointer: v.pipe(v.string(), v.description('pointer for stored search ')),
+      spaces: v.pipe(v.array(SpaceSchema), v.description('list of spaces')),
+    }),
+  ),
+  v.metadata({ ref: 'DirectoryResult' }),
+)
+
+export type DirectoryResult = v.InferOutput<typeof DirectoryResultSchema>
+
+export const SpaceAttachmentSchema = v.pipe(
+  v.partial(
+    v.object({
+      creationTime: v.pipe(v.number(), v.description('time this item has been created')),
+      creatorId: v.pipe(v.string(), v.description('the id of the creator')),
+      fileId: v.pipe(v.string(), v.description('the id of the field')),
+      fileName: v.pipe(v.string(), v.description('name of the file')),
+      inlineUsage: v.pipe(v.boolean(), v.description('is inline usage allowed')),
+      itemId: v.pipe(v.string(), v.description('id of the item')),
+      layout: v.pipe(v.string(), v.description('layout')),
+      mimeType: v.pipe(v.string(), v.description('the media type')),
+      modificationTime: v.pipe(
+        v.number(),
+        v.description('the time this item has been ben modified'),
+      ),
+      size: v.pipe(v.number(), v.description('size of this file')),
+      spaceId: v.pipe(v.string(), v.description('id of the space')),
+      thumbnailId: v.pipe(v.string(), v.description('the id of the tumbnail')),
+    }),
+  ),
+  v.metadata({ ref: 'SpaceAttachment' }),
+)
+
+export type SpaceAttachment = v.InferOutput<typeof SpaceAttachmentSchema>
+
+export const SpaceExternalAttachmentSchema = v.pipe(
+  v.partial(
+    v.object({
+      attachment: SpaceAttachmentSchema,
+      downloadLocation: v.pipe(v.string(), v.description('the location of the download')),
+      previewLocation: v.pipe(v.string(), v.description('the location of the preview')),
+      shareLinkToken: v.pipe(v.string(), v.description('The share link token')),
+      type: v.pipe(v.string(), v.description('the type')),
+    }),
+  ),
+  v.metadata({ ref: 'SpaceExternalAttachment' }),
+)
+
+export type SpaceExternalAttachment = v.InferOutput<typeof SpaceExternalAttachmentSchema>
+
+export const SpaceItemPreviewSchema = v.pipe(
+  v.partial(
+    v.object({
+      description: v.pipe(v.string(), v.description('The description of this preview')),
+      html: v.pipe(v.string(), v.description('Html code')),
+      imageURI: v.pipe(v.string(), v.description('The URI of the image')),
+      provider: v.pipe(v.string(), v.description('the provider')),
+      srcURL: v.pipe(v.string(), v.description('The URL of the source')),
+      title: v.pipe(v.string(), v.description('The title of this preview')),
+      type: v.pipe(v.string(), v.description('The type of this preview')),
+    }),
+  ),
+  v.metadata({ ref: 'SpaceItemPreview' }),
+)
+
+export type SpaceItemPreview = v.InferOutput<typeof SpaceItemPreviewSchema>
+
+export const SharedItemSchema = v.pipe(
+  v.partial(
+    v.object({
+      containerId: v.pipe(v.string(), v.description('The Id of the container')),
+      containerName: v.pipe(v.string(), v.description('Name of the container')),
+      containerType: v.pipe(v.string(), v.description('Type of the container')),
+      creationTime: v.pipe(v.number(), v.description('The time this Item has been created')),
+      creatorId: v.pipe(v.string(), v.description('The Id of the creator')),
+      itemId: v.pipe(v.string(), v.description('Id of the item')),
+      parentTopicId: v.pipe(v.string(), v.description('The Id of the parent topic')),
+      subType: v.pipe(v.string(), v.description('The subtype')),
+    }),
+  ),
+  v.metadata({ ref: 'SharedItem' }),
+)
+
+export type SharedItem = v.InferOutput<typeof SharedItemSchema>
+
+export const SpaceItemSchema = v.pipe(
+  v.partial(
+    v.object({
+      Status: v.pipe(v.string(), v.description('The Status of this item')),
+      attachments: v.pipe(v.array(SpaceAttachmentSchema), v.description('The list of attachments')),
+      complex: v.pipe(v.boolean(), v.description('Is this item complex')),
+      content: v.pipe(v.string(), v.description('The content of this item')),
+      creationTime: v.pipe(v.number(), v.description('The time this item got created')),
+      creatorId: v.pipe(v.string(), v.description('The Id of the creator')),
+      deletedBy: v.pipe(
+        v.string(),
+        v.description('Incase this item got deleted, the id of the deletor'),
+      ),
+      externalAttachments: v.pipe(
+        v.array(SpaceExternalAttachmentSchema),
+        v.description('A list of external attachments'),
+      ),
+      formMetaData: v.pipe(v.string(), v.description('Incase there is FormMetaData')),
+      itemId: v.pipe(v.string(), v.description('the Id of this item')),
+      mentionedUsers: v.pipe(
+        v.array(v.string()),
+        v.description('A list of userIds who have been mentioned in this item'),
+      ),
+      modificationTime: v.pipe(v.number(), v.description('the time this item got modified')),
+      numberOfLikes: v.pipe(v.number(), v.description('The number of likes')),
+      previews: v.pipe(v.array(SpaceItemPreviewSchema), v.description('A list of previews')),
+      sharedItems: v.pipe(v.array(SharedItemSchema), v.description('missing documentation')),
+      spaceId: v.pipe(v.string(), v.description('the Id of the space containing this item')),
+      tenantId: v.pipe(v.string(), v.description('the Id of the tenant')),
+    }),
+  ),
+  v.metadata({ ref: 'SpaceItem' }),
+)
+
+export type SpaceItem = v.InferOutput<typeof SpaceItemSchema>
+
+export const FlaggedItemSchema = v.pipe(
+  v.partial(v.object({ item: SpaceItemSchema, parentItem: SpaceItemSchema })),
+  v.metadata({ ref: 'FlaggedItem' }),
+)
+
+export type FlaggedItem = v.InferOutput<typeof FlaggedItemSchema>
+
+export const FlaggedItemsResultSchema = v.pipe(
+  v.partial(
+    v.object({
+      flaggedItems: v.pipe(v.array(FlaggedItemSchema), v.description('A list of flagged items')),
+      hasMore: v.pipe(
+        v.boolean(),
+        v.description('More results available (true-use searchpointer for next search/false)'),
+      ),
+      searchPointer: v.pipe(v.string(), v.description('The searchpointer')),
+    }),
+  ),
+  v.metadata({ ref: 'FlaggedItemsResult' }),
+)
+
+export type FlaggedItemsResult = v.InferOutput<typeof FlaggedItemsResultSchema>
+
+export const GetSpacesResultSchema = v.pipe(
+  v.partial(v.object({})),
+  v.metadata({ ref: 'GetSpacesResult' }),
+)
+
+export type GetSpacesResult = v.InferOutput<typeof GetSpacesResultSchema>
+
+export const IncomingWebhookSchema = v.pipe(
+  v.partial(
+    v.object({
+      conversationId: v.pipe(v.string(), v.description('The conversation where the posts go to')),
+      creationTime: v.pipe(
+        v.number(),
+        v.description('Milliseconds since 1.1.1900 when the hook was created'),
+      ),
+      creatorId: v.pipe(v.string(), v.description('Th e user who created the webhook')),
+      description: v.pipe(v.string(), v.description('A short plain text to describe the webhook')),
+      modificationTime: v.pipe(
+        v.number(),
+        v.description('Milliseconds since 1.1.1900 when the hook was modified'),
+      ),
+      name: v.pipe(v.string(), v.description('A name to identify the webhook')),
+      status: v.pipe(
+        v.string(),
+        v.description('Status may be ENABLED or DISABLED. A disabled hook cannot be used'),
+      ),
+      tenantId: v.pipe(
+        v.string(),
+        v.description('The tenant where the conversation and users belong to'),
+      ),
+      url: v.pipe(v.string(), v.description('The url where the webhokk can be used')),
+      userId: v.pipe(v.string(), v.description('The user who will occur as author of the posts')),
+      webhookId: v.pipe(v.string(), v.description('Unique id of the webhook')),
+    }),
+  ),
+  v.metadata({ ref: 'IncomingWebhook' }),
+)
+
+export type IncomingWebhook = v.InferOutput<typeof IncomingWebhookSchema>
+
+export const IncomingWebhookSlackMessageSchema = v.pipe(
+  v.partial(
+    v.object({
+      fileURL: v.pipe(v.string(), v.description('missing documentation')),
+      filename: v.pipe(v.string(), v.description('missing documentation')),
+      markdown: v.pipe(v.boolean(), v.description('missing documentation')),
+      subject: v.pipe(v.string(), v.description('missing documentation')),
+      text: v.pipe(
+        v.string(),
+        v.description(
+          'The text which will occur in the conversation. May contain formats like *bold* or _italic_',
+        ),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'IncomingWebhookSlackMessage' }),
+)
+
+export type IncomingWebhookSlackMessage = v.InferOutput<typeof IncomingWebhookSlackMessageSchema>
+
+export const LabelSchema = v.pipe(
+  v.partial(
+    v.object({
+      labelId: v.pipe(v.string(), v.description('The unique ID of the label')),
+      value: v.pipe(v.string(), v.description('The clear text value')),
+    }),
+  ),
+  v.metadata({ ref: 'Label' }),
+)
+
+export type Label = v.InferOutput<typeof LabelSchema>
+
+export const LabelIdsSchema = v.pipe(
+  v.partial(
+    v.object({ labelIds: v.pipe(v.array(v.string()), v.description('A list of label ids.')) }),
+  ),
+  v.metadata({ ref: 'LabelIds' }),
+)
+
+export type LabelIds = v.InferOutput<typeof LabelIdsSchema>
+
+export const ParticipantSchema = v.pipe(
+  v.partial(
+    v.object({
+      creationTime: v.pipe(
+        v.number(),
+        v.description('Time when the participant was added to the space'),
+      ),
+      labelIds: v.pipe(
+        v.array(v.string()),
+        v.description('The list of label IDs of all the labels assigned to the space.'),
+      ),
+      lastContentCreationTime: v.pipe(
+        v.number(),
+        v.description('Time stamp when user last created content in the space.'),
+      ),
+      lastReadTimestamp: v.pipe(
+        v.number(),
+        v.description('Last time stamp when the user read content in this space.'),
+      ),
+      modificationTime: v.pipe(
+        v.number(),
+        v.description('Time when the participant was changed last.'),
+      ),
+      numberOfReplies: v.pipe(
+        v.number(),
+        v.description('Number of replies in the space created by this participant.'),
+      ),
+      numberOfTopics: v.pipe(
+        v.number(),
+        v.description('Number of topics in the space created by this participant.'),
+      ),
+      role: v.pipe(v.string(), v.description('The name of the role of the participant.')),
+      spaceId: v.pipe(
+        v.string(),
+        v.description('The unique ID of the space to which the participant.'),
+      ),
+      state: v.pipe(v.string(), v.description('The name of the state of the participant;')),
+      tenantId: v.pipe(v.string(), v.description('The unique tenant id of the participant.')),
+      userId: v.pipe(v.string(), v.description('The unique user id of the participant.')),
+    }),
+  ),
+  v.metadata({ ref: 'Participant' }),
+)
+
+export type Participant = v.InferOutput<typeof ParticipantSchema>
+
+export const ParticipantAddResultSchema = v.pipe(
+  v.partial(v.object({})),
+  v.metadata({ ref: 'ParticipantAddResult' }),
+)
+
+export type ParticipantAddResult = v.InferOutput<typeof ParticipantAddResultSchema>
+
+export const ParticipantSearchResultSchema = v.pipe(
+  v.partial(
+    v.object({
+      creationTime: v.pipe(
+        v.number(),
+        v.description('Time when the participant was added to the space'),
+      ),
+      firstName: v.pipe(v.string(), v.description('The first name of the participant')),
+      lastName: v.pipe(v.string(), v.description('The last name of the participant')),
+      modificationTime: v.pipe(
+        v.number(),
+        v.description('Time when the participant was changed last.'),
+      ),
+      numberOfReplies: v.pipe(
+        v.number(),
+        v.description('Number of replies in the space created by this participant.'),
+      ),
+      numberOfTopics: v.pipe(
+        v.number(),
+        v.description('Number of topics in the space created by this participant.'),
+      ),
+      role: v.pipe(v.string(), v.description('The name of the role of the participant')),
+      smallImageUri: v.pipe(
+        v.string(),
+        v.description('The uri of the small picture of the participant'),
+      ),
+      state: v.pipe(v.string(), v.description('The name of the state of the participant')),
+      tenantId: v.pipe(v.string(), v.description('the tenant id of the participant')),
+      userId: v.pipe(v.string(), v.description('The id of the participant')),
+    }),
+  ),
+  v.metadata({ ref: 'ParticipantSearchResult' }),
+)
+
+export type ParticipantSearchResult = v.InferOutput<typeof ParticipantSearchResultSchema>
+
+export const ParticipantSearchResultLargeSchema = v.pipe(
+  v.partial(
+    v.object({
+      creationTime: v.pipe(
+        v.number(),
+        v.description('Time when the participant was added to the space'),
+      ),
+      department: v.pipe(v.string(), v.description('The department of the participant')),
+      firstName: v.pipe(v.string(), v.description('The first name of the participant')),
+      isMember: v.pipe(v.boolean(), v.description('Is the participant a member of the space')),
+      jobDescription: v.pipe(v.string(), v.description('The job description of the participant')),
+      lastContentCreationTime: v.pipe(
+        v.number(),
+        v.description('The last time the participant created content.'),
+      ),
+      lastName: v.pipe(v.string(), v.description('The last name of the participant')),
+      modificationTime: v.pipe(
+        v.number(),
+        v.description('Time when the participant was changed last.'),
+      ),
+      numberOfReplies: v.pipe(v.number(), v.description('The number of replies')),
+      numberOfTopics: v.pipe(v.number(), v.description('The number of topics')),
+      reason: v.pipe(v.string(), v.description('The reason of it all (42)')),
+      role: v.pipe(v.string(), v.description('The name of the role of the participant')),
+      smallImageUri: v.pipe(
+        v.string(),
+        v.description('The uri of the small picture of the participant'),
+      ),
+      spaceId: v.pipe(v.string(), v.description('The id of the space')),
+      state: v.pipe(v.string(), v.description('The name of the state ')),
+      tenantId: v.pipe(v.string(), v.description('the tenant id of the participant')),
+      userId: v.pipe(v.string(), v.description('The id of the participant')),
+    }),
+  ),
+  v.metadata({ ref: 'ParticipantSearchResultLarge' }),
+)
+
+export type ParticipantSearchResultLarge = v.InferOutput<typeof ParticipantSearchResultLargeSchema>
+
+export const ParticipantSpaceWrapperSchema = v.pipe(
+  v.partial(v.object({})),
+  v.metadata({ ref: 'ParticipantSpaceWrapper' }),
+)
+
+export type ParticipantSpaceWrapper = v.InferOutput<typeof ParticipantSpaceWrapperSchema>
+
+export const ParticipantsImportDataResultSchema = v.pipe(
+  v.partial(
+    v.object({
+      actualNumberOfImportedParticipants: v.pipe(
+        v.number(),
+        v.description('Actual number of imported participants'),
+      ),
+      estimatedImportDuration: v.pipe(v.number(), v.description('Estimated import duration')),
+      importEndDate: v.pipe(v.number(), v.description('Import end date')),
+      importFileId: v.pipe(v.string(), v.description('The file id of the import')),
+      importFileName: v.pipe(v.string(), v.description('The name of the import file')),
+      importProgress: v.pipe(v.number(), v.description('The progress of the import')),
+      importStartDate: v.pipe(v.number(), v.description('Import start date')),
+      importStatus: v.pipe(v.string(), v.description('The status of the import')),
+      plannedNumberOfImportedParticipants: v.pipe(
+        v.number(),
+        v.description('Planned number of imported participants'),
+      ),
+      resultFileId: v.pipe(v.string(), v.description('The file id of the result file')),
+      resultFileName: v.pipe(v.string(), v.description('The name of the result file')),
+    }),
+  ),
+  v.metadata({ ref: 'ParticipantsImportDataResult' }),
+)
+
+export type ParticipantsImportDataResult = v.InferOutput<typeof ParticipantsImportDataResultSchema>
+
+export const ParticipantsLikeSchema = v.pipe(
+  v.partial(
+    v.object({
+      firstName: v.pipe(v.string(), v.description('The first name of the user')),
+      largeImageUri: v.pipe(v.string(), v.description('The large image uri of the user')),
+      lastName: v.pipe(v.string(), v.description('The last name of the user')),
+      smallImageUri: v.pipe(v.string(), v.description('The small image uri of the user')),
+      userId: v.pipe(v.string(), v.description('The id of the user')),
+    }),
+  ),
+  v.metadata({ ref: 'ParticipantsLike' }),
+)
+
+export type ParticipantsLike = v.InferOutput<typeof ParticipantsLikeSchema>
+
+export const ParticipantsLikeResultSchema = v.pipe(
+  v.partial(
+    v.object({
+      hasMore: v.pipe(
+        v.boolean(),
+        v.description('More results available (true-use searchpointer for next search/false)'),
+      ),
+      participants: v.pipe(
+        v.array(ParticipantsLikeSchema),
+        v.description('A list of participants who like the topic'),
+      ),
+      searchPointer: v.pipe(v.string(), v.description('The searchpointer')),
+    }),
+  ),
+  v.metadata({ ref: 'ParticipantsLikeResult' }),
+)
+
+export type ParticipantsLikeResult = v.InferOutput<typeof ParticipantsLikeResultSchema>
+
+export const ParticipantsSearchResultSchema = v.pipe(
+  v.partial(
+    v.object({
+      hasMore: v.pipe(
+        v.boolean(),
+        v.description('are more results available, than start another search'),
+      ),
+      participants: v.pipe(
+        v.array(ParticipantSearchResultSchema),
+        v.description('list of participants'),
+      ),
+      searchPointer: v.pipe(v.string(), v.description('pointer for stored search ')),
+    }),
+  ),
+  v.metadata({ ref: 'ParticipantsSearchResult' }),
+)
+
+export type ParticipantsSearchResult = v.InferOutput<typeof ParticipantsSearchResultSchema>
+
+export const ParticipantsSearchResultLargeSchema = v.pipe(
+  v.partial(
+    v.object({
+      hasMore: v.pipe(
+        v.boolean(),
+        v.description('are more results available, then start another search with finer query'),
+      ),
+      participants: v.pipe(
+        v.array(ParticipantSearchResultLargeSchema),
+        v.description('list of participants'),
+      ),
+      searchPointer: v.pipe(v.string(), v.description('pointer for stored search ')),
+    }),
+  ),
+  v.metadata({ ref: 'ParticipantsSearchResultLarge' }),
+)
+
+export type ParticipantsSearchResultLarge = v.InferOutput<
+  typeof ParticipantsSearchResultLargeSchema
+>
+
+export const PinnedTopicSchema = v.pipe(
+  v.partial(
+    v.object({
+      conversationId: v.pipe(v.string(), v.description('"ID of the conversation"')),
+      conversationItemId: v.pipe(v.string(), v.description('"ID of the pinned topic"')),
+      pinnedTime: v.pipe(v.number(), v.description('"The exact moment the Pinning was happening"')),
+    }),
+  ),
+  v.metadata({ ref: 'PinnedTopic' }),
+)
+
+export type PinnedTopic = v.InferOutput<typeof PinnedTopicSchema>
+
+export const PresenceSchema = v.pipe(
+  v.partial(
+    v.object({
+      dndUntil: v.pipe(
+        v.number(),
+        v.description('Timestamp until the DND state of the user is active'),
+      ),
+      isOptedOut: v.pipe(
+        v.boolean(),
+        v.description('Indicates whether the user has opted out of their presence'),
+      ),
+      latitude: v.pipe(
+        v.pipe(v.number(), v.minValue(-3.4028234663852886e38), v.maxValue(3.4028234663852886e38)),
+        v.description('The latitude of the geo location of the user'),
+      ),
+      locationText: v.pipe(v.string(), v.description('The geo location of the user in clear text')),
+      longitude: v.pipe(
+        v.pipe(v.number(), v.minValue(-3.4028234663852886e38), v.maxValue(3.4028234663852886e38)),
+        v.description('The longitude of the geo location of the user'),
+      ),
+      mobile: v.pipe(
+        v.boolean(),
+        v.description(
+          'Identifies whether the presence state is based on the state information of a mobile device or not',
+        ),
+      ),
+      poor: v.pipe(v.boolean(), v.description('n/a')),
+      state: v.pipe(
+        v.string(),
+        v.description(
+          'The presence state of the user. It can be one of the following: AVAILABLE, OFFLINE, AWAY, BUSY, or DND (Do-Not-Disturb)',
+        ),
+      ),
+      statusMessage: v.pipe(v.string(), v.description('A free formed status message of the user')),
+      timeZoneOffset: v.pipe(
+        v.number(),
+        v.description('The timezone offset of the user compared to UTC'),
+      ),
+      userId: v.pipe(v.string(), v.description('The ID of the user')),
+    }),
+  ),
+  v.metadata({ ref: 'Presence' }),
+)
+
+export type Presence = v.InferOutput<typeof PresenceSchema>
+
+export const SpacePinnedTopicSchema = v.pipe(
+  v.partial(
+    v.object({
+      position: v.pipe(v.number(), v.description('The position of a pinned topic')),
+      subject: v.pipe(v.string(), v.description('The subject of a pinned topic')),
+      topicId: v.pipe(v.string(), v.description('The id of a pinned topic')),
+    }),
+  ),
+  v.metadata({ ref: 'SpacePinnedTopic' }),
+)
+
+export type SpacePinnedTopic = v.InferOutput<typeof SpacePinnedTopicSchema>
+
+export const SpaceReplySchema = v.pipe(
+  v.partial(
+    v.object({
+      parentTopicId: v.pipe(v.string(), v.description('The Id of the parent topic')),
+      spaceItem: SpaceItemSchema,
+    }),
+  ),
+  v.metadata({ ref: 'SpaceReply' }),
+)
+
+export type SpaceReply = v.InferOutput<typeof SpaceReplySchema>
+
+export const SpaceSearchResultDetailedSchema = v.pipe(
+  v.partial(
+    v.object({
+      fileIds: v.pipe(v.array(v.string()), v.description('=The list of file ids')),
+      itemIds: v.pipe(v.array(v.string()), v.description('=The list of items ids')),
+      spaceId: v.pipe(v.string(), v.description('The id of the space')),
+      status: v.pipe(
+        v.string(),
+        v.description('The status of the search (NORESULT, ERROR, TIMEOUT, MORERESULT)'),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'SpaceSearchResultDetailed' }),
+)
+
+export type SpaceSearchResultDetailed = v.InferOutput<typeof SpaceSearchResultDetailedSchema>
+
+export const SpaceSearchResultDetailedBackSchema = v.pipe(
+  v.partial(
+    v.object({
+      resList: v.pipe(
+        v.array(SpaceSearchResultDetailedSchema),
+        v.description(
+          'A list of v2restspacesearchresultdetailedback containing spaceId, item ids and file ids',
+        ),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'SpaceSearchResultDetailedBack' }),
+)
+
+export type SpaceSearchResultDetailedBack = v.InferOutput<
+  typeof SpaceSearchResultDetailedBackSchema
+>
+
+export const SpaceTopicSchema = v.pipe(
+  v.partial(
+    v.object({
+      lastContentCreationTime: v.pipe(
+        v.number(),
+        v.description('The last time new content was created'),
+      ),
+      lastContentCreatorId: v.pipe(v.string(), v.description('The Id of the last content creator')),
+      numberOfReplies: v.pipe(v.number(), v.description('The number of replies this topic has')),
+      pinned: v.pipe(v.boolean(), v.description('Is this topic pinned')),
+      spaceItem: SpaceItemSchema,
+      subject: v.pipe(v.string(), v.description('The subject of this topic')),
+      tags: v.pipe(v.array(v.string()), v.description('The tags ')),
+    }),
+  ),
+  v.metadata({ ref: 'SpaceTopic' }),
+)
+
+export type SpaceTopic = v.InferOutput<typeof SpaceTopicSchema>
+
+export const SpaceTopicWithRepliesSchema = v.pipe(
+  v.partial(
+    v.object({
+      replies: v.pipe(
+        v.array(SpaceReplySchema),
+        v.description('A List holding the replies for a topic'),
+      ),
+      topic: SpaceTopicSchema,
+    }),
+  ),
+  v.metadata({ ref: 'SpaceTopicWithReplies' }),
+)
+
+export type SpaceTopicWithReplies = v.InferOutput<typeof SpaceTopicWithRepliesSchema>
+
+export const SpacesSearchTermSchema = v.pipe(
+  v.partial(
+    v.object({
+      endTime: v.pipe(v.any(), v.description('The end time')),
+      scope: v.pipe(v.string(), v.description('The scope of the search')),
+      searchTerm: v.pipe(v.string(), v.description('The search term')),
+      startTime: v.pipe(v.any(), v.description('The start time')),
+    }),
+  ),
+  v.metadata({ ref: 'SpacesSearchTerm' }),
+)
+
+export type SpacesSearchTerm = v.InferOutput<typeof SpacesSearchTermSchema>
+
+export const SpacesSearchTermResultSchema = v.pipe(
+  v.partial(
+    v.object({
+      resList: v.pipe(
+        v.array(SpacesSearchTermSchema),
+        v.description('A list of space search terms.'),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'SpacesSearchTermResult' }),
+)
+
+export type SpacesSearchTermResult = v.InferOutput<typeof SpacesSearchTermResultSchema>
+
+export const StringSchema = v.pipe(
+  v.partial(v.object({ CASE_INSENSITIVE_ORDER: v.any() })),
+  v.metadata({ ref: 'String' }),
+)
+
+export type String = v.InferOutput<typeof StringSchema>
+
+export const SupportInfoSchema = v.pipe(
+  v.partial(
+    v.object({
+      supportEmailAddress: v.pipe(v.string(), v.description('The email address of the support')),
+      supportType: v.pipe(v.any(), v.description('The type of support (a number)')),
+    }),
+  ),
+  v.metadata({ ref: 'SupportInfo' }),
+)
+
+export type SupportInfo = v.InferOutput<typeof SupportInfoSchema>
+
+export const UserEmailAddressSchema = v.pipe(
+  v.partial(
+    v.object({
+      address: v.pipe(v.string(), v.description('the email address')),
+      type: v.pipe(v.string(), v.description('the type of the email address')),
+    }),
+  ),
+  v.metadata({ ref: 'UserEmailAddress' }),
+)
+
+export type UserEmailAddress = v.InferOutput<typeof UserEmailAddressSchema>
+
+export const UserPhoneNumberSchema = v.pipe(
+  v.partial(
+    v.object({
+      phoneNumber: v.pipe(v.string(), v.description('the phone number')),
+      type: v.pipe(v.string(), v.description('the type of the phone number')),
+    }),
+  ),
+  v.metadata({ ref: 'UserPhoneNumber' }),
+)
+
+export type UserPhoneNumber = v.InferOutput<typeof UserPhoneNumberSchema>
+
+export const UserSchema = v.pipe(
+  v.partial(
+    v.object({
+      avatar: v.pipe(v.string(), v.description('The URL of the small avatar picture.')),
+      avatarLarge: v.pipe(v.string(), v.description('The URL of the large avatar picture.')),
+      company: v.pipe(v.string(), v.description("The name of the user's company")),
+      department: v.pipe(v.string(), v.description('missing documentation')),
+      displayName: v.pipe(v.string(), v.description("The user's display name")),
+      emailAddress: v.pipe(v.string(), v.description('The primary email address of the user')),
+      emailAddresses: v.pipe(
+        v.array(UserEmailAddressSchema),
+        v.description('additional email addresses of the user'),
+      ),
+      firstName: v.pipe(v.string(), v.description('The first name of the user')),
+      jobTitle: v.pipe(v.string(), v.description('The job title of the user')),
+      lastName: v.pipe(v.string(), v.description('The last name of the user')),
+      locale: v.pipe(v.string(), v.description('The locale of the user. (E.g. en-US, de-DE)')),
+      phoneNumber: v.pipe(v.string(), v.description('provisioned phone number of the user')),
+      phoneNumbers: v.pipe(
+        v.array(UserPhoneNumberSchema),
+        v.description('additional phone numbers of the user'),
+      ),
+      primaryTenantId: v.pipe(v.string(), v.description('The primary tenant id')),
+      secondaryEmailAddress: v.pipe(v.string(), v.description('The secondary email address')),
+      secondaryTenantId: v.pipe(v.string(), v.description('The secondary tenant id')),
+      userId: v.pipe(v.string(), v.description('The ID of the user')),
+      userState: v.pipe(v.string(), v.description('The state of the user, e.g. deleted')),
+      userType: v.pipe(v.string(), v.description('the type of the user')),
+    }),
+  ),
+  v.metadata({ ref: 'User' }),
+)
+
+export type User = v.InferOutput<typeof UserSchema>
+
+export const V2DistributedClientInfoSchema = v.pipe(
+  v.partial(
+    v.object({
+      clientId: v.pipe(v.string(), v.description('The client id')),
+      clientVersion: v.pipe(v.string(), v.description('The version of the client')),
+      deviceSubtype: v.pipe(v.string(), v.description('The device sub type')),
+      deviceType: v.pipe(v.string(), v.description('The devicetype')),
+      hardwareModel: v.pipe(v.string(), v.description('The hardware model')),
+      homeNode: v.pipe(v.string(), v.description('The home node name')),
+      manufacturer: v.pipe(v.string(), v.description('The manufacturer')),
+      osVersion: v.pipe(v.string(), v.description('The version of the operating system')),
+      userId: v.pipe(v.string(), v.description('The user id')),
+    }),
+  ),
+  v.metadata({ ref: 'V2DistributedClientInfo' }),
+)
+
+export type V2DistributedClientInfo = v.InferOutput<typeof V2DistributedClientInfoSchema>
+
+export const WebHookSchema = v.pipe(
+  v.partial(
+    v.object({
+      creationTime: v.pipe(
+        v.number(),
+        v.description(
+          'The time when this WebHook was created. This does not necessary mean the time when an manifest file was created.',
+        ),
+      ),
+      filter: v.pipe(
+        v.array(v.string()),
+        v.description('An optional list of filter parameters for this webhook.'),
+      ),
+      id: v.pipe(
+        v.string(),
+        v.description(
+          'The unique identifier for this webhook. Can be used later to unregister the webhook.',
+        ),
+      ),
+      subscriptionIds: v.pipe(
+        v.array(v.string()),
+        v.description(
+          'The optional list of userids for which this webhook is subscribed, i.e. presence events for the user are forwarded to the WebHook callback URL.',
+        ),
+      ),
+      type: v.pipe(
+        v.string(),
+        v.description(
+          'The type of a WebHook. This can either be MANUAL or EXTENSION. While manual WebHooks are only temporary and for development only use, permanent ones (EXTENSION) will bemanaged by the system.',
+        ),
+      ),
+      url: v.pipe(v.string(), v.description('The callback URL of this webhook.')),
+      userId: v.pipe(
+        v.string(),
+        v.description(
+          'The user ID for which this webhook is subscribed, i.e. events for this user are forwarded to the WebHook callback URL.',
+        ),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'WebHook' }),
+)
+
+export type WebHook = v.InferOutput<typeof WebHookSchema>
+
+export const OauthSecurityScheme = {
+  flows: {
+    implicit: {
+      authorizationUrl: 'https://circuitsandbox.net/oauth/authorize',
+      scopes: {
+        ALL: 'allows full access to all functionalities of the REST API',
+        CALLS: 'allows to start or join real time collaboration session',
+        CALL_RECORDING: 'allows to record a call',
+        CREATE_CONVERSATIONS_CONTENT: 'Create content of conversations',
+        CREATE_SPACE_CONTENT: '*Originally missing*',
+        DELETE_CONVERSATIONS_CONTENT: 'Delete content of conversations',
+        DELETE_SPACE_CONTENT: '*Originally missing*',
+        MANAGE_CONVERSATIONS: 'Manage conversations',
+        MANAGE_PRESENCE: 'Manage presence state',
+        MANAGE_SPACE: '*Originally missing*',
+        MENTION_EVENT: 'allows to receive text item events in which the user was mentioned',
+        MODERATE_CONVERSATIONS: 'MOderate conversations',
+        ORGANIZE_CONVERSATIONS: 'Organize conversations',
+        ORGANIZE_SPACE: '*Originally missing*',
+        READ_CONVERSATIONS: 'allows to read conversations of the authenticated user',
+        READ_SPACE: '*Originally missing*',
+        READ_USER:
+          'allows to read user information for all users that belong to the tenant of the authenticated user',
+        READ_USER_PROFILE: 'allows to read the user profile of the authenticated user',
+        SEARCH_CONVERSATIONS: 'Search conversations',
+        UPDATE_CONVERSATION_CONTENT: 'Update content of conversations',
+        UPDATE_SPACE_CONTENT: '*Originally missing*',
+        USER_MANAGEMENT: 'allows to create, update and delete users',
+        USER_TO_USER: 'User2User',
+        WRITE_CONVERSATIONS:
+          'allows to create and update conversations of the authenticated user or to post messages',
+        WRITE_SPACE: '*Originally missing*',
+        WRITE_USER_PROFILE: 'allows to update the user profile of the authenticated user',
+      },
+    },
+  },
+  type: 'oauth2',
+}
+
+export const AddParticipantCommunityRequestBody = {
+  content: {
+    'application/x-www-form-urlencoded': {
+      schema: resolver(
+        v.object({
+          participants: v.pipe(
+            v.array(v.pipe(v.string(), v.maxCodePoints(6500))),
+            v.description(
+              'The IDs or the unique email addresses of the Circuit users that should to be added.',
+            ),
+          ),
+        }),
+      ),
+    },
+  },
+  required: true,
+}

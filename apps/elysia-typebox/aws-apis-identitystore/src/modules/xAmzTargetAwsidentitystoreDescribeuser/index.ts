@@ -1,0 +1,72 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AddressSchema,
+  AddressesSchema,
+  DescribeUserRequestSchema,
+  DescribeUserResponseSchema,
+  EmailSchema,
+  EmailsSchema,
+  ExternalIdSchema,
+  ExternalIdIdentifierSchema,
+  ExternalIdIssuerSchema,
+  ExternalIdsSchema,
+  IdentityStoreIdSchema,
+  InternalServerExceptionSchema,
+  NameSchema,
+  PhoneNumberSchema,
+  PhoneNumbersSchema,
+  ResourceIdSchema,
+  ResourceNotFoundExceptionSchema,
+  SensitiveBooleanTypeSchema,
+  SensitiveStringTypeSchema,
+  ThrottlingExceptionSchema,
+  UserNameSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsidentitystoreDescribeuserModel } from './model'
+
+export const xAmzTargetAwsidentitystoreDescribeuser = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Address: AddressSchema,
+    Addresses: AddressesSchema,
+    DescribeUserRequest: DescribeUserRequestSchema,
+    DescribeUserResponse: DescribeUserResponseSchema,
+    Email: EmailSchema,
+    Emails: EmailsSchema,
+    ExternalId: ExternalIdSchema,
+    ExternalIdIdentifier: ExternalIdIdentifierSchema,
+    ExternalIdIssuer: ExternalIdIssuerSchema,
+    ExternalIds: ExternalIdsSchema,
+    IdentityStoreId: IdentityStoreIdSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    Name: NameSchema,
+    PhoneNumber: PhoneNumberSchema,
+    PhoneNumbers: PhoneNumbersSchema,
+    ResourceId: ResourceIdSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    SensitiveBooleanType: SensitiveBooleanTypeSchema,
+    SensitiveStringType: SensitiveStringTypeSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    UserName: UserNameSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AWSIdentityStore.DescribeUser', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsidentitystoreDescribeuserModel.DescribeUserHeaders,
+    body: 'DescribeUserRequest',
+    response: {
+      200: 'DescribeUserResponse',
+      480: 'ResourceNotFoundException',
+      481: 'ThrottlingException',
+      482: 'AccessDeniedException',
+      483: 'InternalServerException',
+      484: 'ValidationException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Retrieves the user metadata and attributes from the <code>UserId</code> in an identity store.',
+      operationId: 'DescribeUser',
+    },
+  })

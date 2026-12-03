@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// Keycloak Admin REST API 1, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/keycloak.local/1/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/keycloak.local/1/openapi.yaml', output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' } })

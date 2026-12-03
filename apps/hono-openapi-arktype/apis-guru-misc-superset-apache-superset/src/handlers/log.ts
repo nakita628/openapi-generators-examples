@@ -1,0 +1,138 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  LogRestApiGetSchema,
+  LogRestApiGetListSchema,
+  LogRestApiPostSchema,
+  _400Response,
+  _401Response,
+  _404Response,
+  _422Response,
+  _500Response,
+} from '../components'
+
+export const logHandler = new Hono()
+  .get(
+    '/log/',
+    describeRoute({
+      description: 'Get a list of models',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                type({
+                  'count?': type('number').describe('The total record count on the backend'),
+                  'description_columns?': type({
+                    'column_name?': type('string').describe(
+                      'The description for the column name. Will be translated by babel',
+                    ),
+                  }),
+                  'ids?': type('string[]').describe(
+                    "A list of item ids, useful when you don't know the column id",
+                  ),
+                  'label_columns?': type({
+                    'column_name?': type('string').describe(
+                      'The label for the column name. Will be translated by babel',
+                    ),
+                  }),
+                  'list_columns?': type('string[]').describe('A list of columns'),
+                  'list_title?': type('string').describe(
+                    'A title to render. Will be translated by babel',
+                  ),
+                  'order_columns?': type('string[]').describe('A list of allowed columns to sort'),
+                  'result?': type(LogRestApiGetListSchema)
+                    .array()
+                    .describe('The result from the get list query'),
+                }),
+              ),
+            },
+          },
+          description: 'Items from Model',
+        },
+        '400': _400Response,
+        '401': _401Response,
+        '422': _422Response,
+        '500': _500Response,
+      },
+      security: [{ jwt: [] }],
+      tags: ['LogRestApi'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/log/',
+    describeRoute({
+      responses: {
+        '201': {
+          content: {
+            'application/json': {
+              schema: resolver(type({ 'id?': 'string', 'result?': LogRestApiPostSchema })),
+            },
+          },
+          description: 'Item inserted',
+        },
+        '400': _400Response,
+        '401': _401Response,
+        '422': _422Response,
+        '500': _500Response,
+      },
+      security: [{ jwt: [] }],
+      tags: ['LogRestApi'],
+    }),
+    validator('json', LogRestApiPostSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/log/:pk',
+    describeRoute({
+      description: 'Get an item model',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                type({
+                  'description_columns?': type({
+                    'column_name?': type('string').describe(
+                      'The description for the column name. Will be translated by babel',
+                    ),
+                  }),
+                  'id?': type('string').describe('The item id'),
+                  'label_columns?': type({
+                    'column_name?': type('string').describe(
+                      'The label for the column name. Will be translated by babel',
+                    ),
+                  }),
+                  'result?': LogRestApiGetSchema,
+                  'show_columns?': type('string[]').describe('A list of columns'),
+                  'show_title?': type('string').describe(
+                    'A title to render. Will be translated by babel',
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Item from Model',
+        },
+        '400': _400Response,
+        '401': _401Response,
+        '404': _404Response,
+        '422': _422Response,
+        '500': _500Response,
+      },
+      security: [{ jwt: [] }],
+      tags: ['LogRestApi'],
+    }),
+    validator(
+      'param',
+      type({
+        pk: type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

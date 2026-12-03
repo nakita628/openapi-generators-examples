@@ -1,0 +1,57 @@
+import { injectQuery, queryOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getAddressKey() {
+  return ['{address}'] as const
+}
+
+export function getAddressQueryKey(params: Parameters<typeof client>[0]) {
+  return ['{address}', '/{address}', params] as const
+}
+
+export function getAddressQueryOptions<
+  TData = Extract<Awaited<ReturnType<ReturnType<typeof client>['get']>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<ReturnType<typeof client>['get']>>['error'], null>,
+>(params: Parameters<typeof client>[0], options?: Parameters<ReturnType<typeof client>['get']>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<ReturnType<typeof client>['get']>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getAddressQueryKey>
+  >({
+    queryKey: getAddressQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client(params).get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectAddress<
+  TData = Extract<Awaited<ReturnType<ReturnType<typeof client>['get']>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<ReturnType<typeof client>['get']>>['error'], null>,
+>(
+  params: () => Parameters<typeof client>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<ReturnType<typeof client>['get']>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getAddressQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client>['get']>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getAddressQueryOptions<TData, TError>(params(), clientOptions), ...query }
+  })
+}

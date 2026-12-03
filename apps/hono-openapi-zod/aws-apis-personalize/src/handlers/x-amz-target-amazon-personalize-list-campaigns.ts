@@ -1,0 +1,51 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  InvalidInputExceptionSchema,
+  InvalidNextTokenExceptionSchema,
+  ListCampaignsResponseSchema,
+  ListCampaignsRequestSchema,
+} from '../components'
+
+export const xAmzTargetAmazonPersonalizeListCampaignsHandler = new Hono().post(
+  '/#X-Amz-Target=AmazonPersonalize.ListCampaigns',
+  describeRoute({
+    operationId: 'ListCampaigns',
+    description:
+      'Returns a list of campaigns that use the given solution. When a solution is not specified, all the campaigns associated with the account are listed. The response provides the properties for each campaign, including the Amazon Resource Name (ARN). For more information on campaigns, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateCampaign.html">CreateCampaign</a>.',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(ListCampaignsResponseSchema) } },
+      },
+      '480': {
+        description: 'InvalidInputException',
+        content: { 'application/json': { schema: resolver(InvalidInputExceptionSchema) } },
+      },
+      '481': {
+        description: 'InvalidNextTokenException',
+        content: { 'application/json': { schema: resolver(InvalidNextTokenExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'query',
+    z.object({ maxResults: z.string().exactOptional(), nextToken: z.string().exactOptional() }),
+  ),
+  validator(
+    'header',
+    z.object({
+      'x-amz-content-sha256': z.string().exactOptional(),
+      'x-amz-date': z.string().exactOptional(),
+      'x-amz-algorithm': z.string().exactOptional(),
+      'x-amz-credential': z.string().exactOptional(),
+      'x-amz-security-token': z.string().exactOptional(),
+      'x-amz-signature': z.string().exactOptional(),
+      'x-amz-signedheaders': z.string().exactOptional(),
+      'x-amz-target': z.literal('AmazonPersonalize.ListCampaigns'),
+    }),
+  ),
+  validator('json', ListCampaignsRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

@@ -1,0 +1,116 @@
+import { t, type UnwrapSchema } from 'elysia'
+import {
+  TflApiPresentationEntitiesArrivalDepartureSchema,
+  TflApiPresentationEntitiesDisruptedPointSchema,
+  TflApiPresentationEntitiesLineServiceTypeSchema,
+  TflApiPresentationEntitiesModeSchema,
+  TflApiPresentationEntitiesPlaceSchema,
+  TflApiPresentationEntitiesPredictionSchema,
+  TflApiPresentationEntitiesStopPointSchema,
+  TflApiPresentationEntitiesStopPointCategorySchema,
+  TflApiPresentationEntitiesStopPointRouteSectionSchema,
+} from '../../components/schemas'
+
+export const StoppointModel = {
+  StopPoint_GetByGeoPointQuery: t.Object({
+    stopTypes: t.Array(t.String()),
+    radius: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+    useStopPointHierarchy: t.Optional(t.Boolean()),
+    modes: t.Optional(t.Array(t.String())),
+    categories: t.Optional(t.Array(t.String())),
+    returnLines: t.Optional(t.Boolean()),
+    'location.lat': t.Number({ format: 'double' }),
+    'location.lon': t.Number({ format: 'double' }),
+  }),
+  StopPoint_MetaCategoriesResponse200: t.Array(TflApiPresentationEntitiesStopPointCategorySchema),
+  StopPoint_MetaModesResponse200: t.Array(TflApiPresentationEntitiesModeSchema),
+  StopPoint_MetaStopTypesResponse200: t.Array(t.String()),
+  StopPoint_GetByModeParams: t.Object({ modes: t.Array(t.String()) }),
+  StopPoint_GetByModeQuery: t.Object({
+    page: t.Optional(t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 })),
+  }),
+  StopPoint_DisruptionByModeParams: t.Object({ modes: t.Array(t.String()) }),
+  StopPoint_DisruptionByModeQuery: t.Object({ includeRouteBlockedStops: t.Optional(t.Boolean()) }),
+  StopPoint_DisruptionByModeResponse200: t.Array(TflApiPresentationEntitiesDisruptedPointSchema),
+  getStopPointSearchQuery: t.Object({
+    query: t.String(),
+    modes: t.Optional(t.Array(t.String())),
+    faresOnly: t.Optional(t.Boolean()),
+    maxResults: t.Optional(
+      t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 }),
+    ),
+    lines: t.Optional(t.Array(t.String())),
+    includeHubs: t.Optional(t.Boolean()),
+    tflOperatedNationalRailStationsOnly: t.Optional(t.Boolean()),
+  }),
+  StopPoint_SearchParams: t.Object({ query: t.String() }),
+  StopPoint_SearchQuery: t.Object({
+    modes: t.Optional(t.Array(t.String())),
+    faresOnly: t.Optional(t.Boolean()),
+    maxResults: t.Optional(
+      t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 }),
+    ),
+    lines: t.Optional(t.Array(t.String())),
+    includeHubs: t.Optional(t.Boolean()),
+    tflOperatedNationalRailStationsOnly: t.Optional(t.Boolean()),
+  }),
+  StopPoint_GetServiceTypesQuery: t.Object({
+    id: t.String(),
+    lineIds: t.Optional(t.Array(t.String())),
+    modes: t.Optional(t.Array(t.String())),
+  }),
+  StopPoint_GetServiceTypesResponse200: t.Array(TflApiPresentationEntitiesLineServiceTypeSchema),
+  StopPoint_GetBySmsParams: t.Object({ id: t.String() }),
+  StopPoint_GetBySmsQuery: t.Object({ output: t.Optional(t.String()) }),
+  StopPoint_GetByTypeParams: t.Object({ types: t.Array(t.String()) }),
+  StopPoint_GetByTypeResponse200: t.Array(TflApiPresentationEntitiesStopPointSchema),
+  StopPoint_GetByTypeWithPaginationParams: t.Object({
+    types: t.Array(t.String()),
+    page: t.Integer({ format: 'int32', minimum: -2147483648, maximum: 2147483647 }),
+  }),
+  StopPoint_GetByTypeWithPaginationResponse200: t.Array(TflApiPresentationEntitiesStopPointSchema),
+  StopPoint_GetParams: t.Object({ stopPointId: t.Array(t.String()) }),
+  StopPoint_GetQuery: t.Object({ includeCrowdingData: t.Optional(t.Boolean()) }),
+  StopPoint_GetResponse200: t.Array(TflApiPresentationEntitiesStopPointSchema),
+  StopPoint_DisruptionParams: t.Object({ stopPointId: t.Array(t.String()) }),
+  StopPoint_DisruptionQuery: t.Object({
+    getFamily: t.Optional(t.Boolean()),
+    includeRouteBlockedStops: t.Optional(t.Boolean()),
+    flattenResponse: t.Optional(t.Boolean()),
+  }),
+  StopPoint_DisruptionResponse200: t.Array(TflApiPresentationEntitiesDisruptedPointSchema),
+  StopPoint_ArrivalDeparturesParams: t.Object({ stopPointId: t.String() }),
+  StopPoint_ArrivalDeparturesQuery: t.Object({ lineIds: t.Array(t.String()) }),
+  StopPoint_ArrivalDeparturesResponse200: t.Array(TflApiPresentationEntitiesArrivalDepartureSchema),
+  StopPoint_ArrivalsParams: t.Object({ stopPointId: t.String() }),
+  StopPoint_ArrivalsResponse200: t.Array(TflApiPresentationEntitiesPredictionSchema),
+  StopPoint_ReachableFromParams: t.Object({ stopPointId: t.String(), lineId: t.String() }),
+  StopPoint_ReachableFromQuery: t.Object({
+    serviceTypes: t.Optional(t.Array(t.UnionEnum(['Regular', 'Night'], { default: undefined }))),
+  }),
+  StopPoint_ReachableFromResponse200: t.Array(TflApiPresentationEntitiesStopPointSchema),
+  StopPoint_CrowdingParams: t.Object({ stopPointId: t.String(), line: t.String() }),
+  StopPoint_CrowdingQuery: t.Object({
+    direction: t.UnionEnum(['inbound', 'outbound', 'all'], { default: undefined }),
+  }),
+  StopPoint_CrowdingResponse200: t.Array(TflApiPresentationEntitiesStopPointSchema),
+  StopPoint_DirectionParams: t.Object({ stopPointId: t.String(), toStopPointId: t.String() }),
+  StopPoint_DirectionQuery: t.Object({ lineId: t.Optional(t.String()) }),
+  StopPoint_DirectionResponse200: t.String(),
+  StopPoint_RouteParams: t.Object({ stopPointId: t.String() }),
+  StopPoint_RouteQuery: t.Object({
+    serviceTypes: t.Optional(t.Array(t.UnionEnum(['Regular', 'Night'], { default: undefined }))),
+  }),
+  StopPoint_RouteResponse200: t.Array(TflApiPresentationEntitiesStopPointRouteSectionSchema),
+  getStopPointByStopPointIdPlaceTypesParams: t.Object({ stopPointId: t.String() }),
+  getStopPointByStopPointIdPlaceTypesQuery: t.Object({ placeTypes: t.Array(t.String()) }),
+  getStopPointByStopPointIdPlaceTypesResponse200: t.Array(TflApiPresentationEntitiesPlaceSchema),
+  StopPoint_GetCarParksByIdParams: t.Object({ stopPointId: t.String() }),
+  StopPoint_GetCarParksByIdResponse200: t.Array(TflApiPresentationEntitiesPlaceSchema),
+  StopPoint_GetTaxiRanksByIdsParams: t.Object({ stopPointId: t.String() }),
+  StopPoint_GetTaxiRanksByIdsResponse200: t.Array(TflApiPresentationEntitiesPlaceSchema),
+} as const
+
+export type StoppointModel = {
+  [k in keyof typeof StoppointModel]: UnwrapSchema<(typeof StoppointModel)[k]>
+}

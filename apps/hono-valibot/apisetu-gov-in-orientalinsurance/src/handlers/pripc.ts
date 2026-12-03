@@ -1,0 +1,47 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as v from 'valibot'
+import { ConsentArtifactSchemaSchema } from '../components'
+
+export const pripcHandler = new Hono().post(
+  '/pripc/certificate',
+  sValidator(
+    'json',
+    v.object({
+      certificateParameters: v.optional(
+        v.object({
+          INSCODE: v.pipe(
+            v.string(),
+            v.description('INSCODE'),
+            v.metadata({ examples: ['99999999'] }),
+          ),
+          POLNO: v.pipe(
+            v.string(),
+            v.description('POLNO'),
+            v.metadata({ examples: ['215700/31/2020/211'] }),
+          ),
+          STARTDT: v.pipe(
+            v.string(),
+            v.description('STARTDT'),
+            v.metadata({ examples: ['13-APR-2019'] }),
+          ),
+        }),
+      ),
+      consentArtifact: v.optional(ConsentArtifactSchemaSchema),
+      format: v.pipe(v.literal('pdf'), v.description('The format of the certificate in response.')),
+      txnId: v.pipe(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+        v.description(
+          'A unique transaction id for this request in UUID format. It is used for tracking the request.',
+        ),
+        v.metadata({ examples: ['f7f1469c-29b0-4325-9dfc-c567200a70f7'] }),
+      ),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

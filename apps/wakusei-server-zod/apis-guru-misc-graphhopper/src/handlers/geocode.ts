@@ -1,0 +1,33 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import { GeocodingResponseSchema } from '../components'
+
+export const getGeocode = os
+  .route({
+    method: 'GET',
+    path: '/geocode',
+    tags: ['Geocoding API'],
+    summary: 'Geocoding Endpoint',
+    description:
+      '\n### Introduction\n\n![Geocoding Example](./img/geocoding-example.png)\n\n_Geocoding_ describes the process of transforming an textual address representation to a coordinate (`latitude,longitude`).\nFor example the conversion from `Berlin` to `52.5170365,13.3888599`.\n\n_Reverse geocoding_ converts a coordinate to a textual address representation or place name. Find out more about Geocoding itself on [Wikipedia](http://en.wikipedia.org/wiki/Geocoding).\n',
+    successDescription: 'An array found locations',
+  })
+  .input(
+    z.object({
+      q: z.string().exactOptional(),
+      locale: z.string().default('en').exactOptional(),
+      limit: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32(),
+        )
+        .default(10)
+        .exactOptional(),
+      reverse: z.stringbool().default(false).exactOptional(),
+      debug: z.stringbool().default(false).exactOptional(),
+      point: z.string().exactOptional(),
+      provider: z.string().default('default').exactOptional(),
+    }),
+  )
+  .output(GeocodingResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

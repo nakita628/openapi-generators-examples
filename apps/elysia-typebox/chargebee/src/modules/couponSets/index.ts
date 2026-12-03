@@ -1,0 +1,203 @@
+import { Elysia } from 'elysia'
+import {
+  _400Schema,
+  _401Schema,
+  _403Schema,
+  _404Schema,
+  _405Schema,
+  _409Schema,
+  _422Schema,
+  _429Schema,
+  _500Schema,
+  _503Schema,
+  CouponSetSchema,
+} from '../../components/schemas'
+import { CouponSetsModel } from './model'
+
+export const couponSets = new Elysia()
+  .model({
+    _400: _400Schema,
+    _401: _401Schema,
+    _403: _403Schema,
+    _404: _404Schema,
+    _405: _405Schema,
+    _409: _409Schema,
+    _422: _422Schema,
+    _429: _429Schema,
+    _500: _500Schema,
+    _503: _503Schema,
+    CouponSet: CouponSetSchema,
+  })
+  .get('/coupon_sets', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: CouponSetsModel.list_coupon_setsQuery,
+    headers: CouponSetsModel.list_coupon_setsHeaders,
+    response: {
+      200: CouponSetsModel.list_coupon_setsResponse200,
+      400: '_400',
+      401: '_401',
+      403: '_403',
+      404: '_404',
+      405: '_405',
+      409: '_409',
+      422: '_422',
+      429: '_429',
+      500: '_500',
+      503: '_503',
+    },
+    detail: {
+      tags: ['coupon_sets'],
+      summary: 'List coupon sets',
+      description: 'Use this API to get the list of all the coupon sets.\n',
+      operationId: 'list_coupon_sets',
+      security: [{ BasicAuth: [] }],
+    },
+  })
+  .post('/coupon_sets', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: CouponSetsModel.create_a_coupon_setHeaders,
+    body: CouponSetsModel.create_a_coupon_setBody,
+    response: {
+      200: CouponSetsModel.create_a_coupon_setResponse200,
+      400: '_400',
+      401: '_401',
+      403: '_403',
+      404: '_404',
+      405: '_405',
+      409: '_409',
+      422: '_422',
+      429: '_429',
+      500: '_500',
+      503: '_503',
+    },
+    detail: {
+      tags: ['coupon_sets'],
+      summary: 'Create a coupon set',
+      description:
+        'Create a coupon set with a coupon code compatible to your product offers and promotional discounts\n',
+      operationId: 'create_a_coupon_set',
+      security: [{ BasicAuth: [] }],
+    },
+  })
+  .post('/coupon_sets/:coupon-set-id/update', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: CouponSetsModel.update_a_coupon_setParams,
+    headers: CouponSetsModel.update_a_coupon_setHeaders,
+    body: CouponSetsModel.update_a_coupon_setBody,
+    response: {
+      200: CouponSetsModel.update_a_coupon_setResponse200,
+      400: '_400',
+      401: '_401',
+      403: '_403',
+      404: '_404',
+      405: '_405',
+      409: '_409',
+      422: '_422',
+      429: '_429',
+      500: '_500',
+      503: '_503',
+    },
+    detail: {
+      tags: ['coupon_sets'],
+      summary: 'Update a coupon set',
+      description:
+        'Use this API to update a specific coupon set by updating its `name` and the `meta_data`.\n',
+      operationId: 'update_a_coupon_set',
+      security: [{ BasicAuth: [] }],
+    },
+  })
+  .get('/coupon_sets/:coupon-set-id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: CouponSetsModel.retrieve_a_coupon_setParams,
+    headers: CouponSetsModel.retrieve_a_coupon_setHeaders,
+    response: {
+      200: CouponSetsModel.retrieve_a_coupon_setResponse200,
+      400: '_400',
+      401: '_401',
+      403: '_403',
+      404: '_404',
+      405: '_405',
+      409: '_409',
+      422: '_422',
+      429: '_429',
+      500: '_500',
+      503: '_503',
+    },
+    detail: {
+      tags: ['coupon_sets'],
+      summary: 'Retrieve a coupon set',
+      description: 'Use this API to retrieve a specific coupon set.\n',
+      operationId: 'retrieve_a_coupon_set',
+      security: [{ BasicAuth: [] }],
+    },
+  })
+  .post('/coupon_sets/:coupon-set-id/add_coupon_codes', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: CouponSetsModel.add_coupon_codes_to_coupon_setParams,
+    headers: CouponSetsModel.add_coupon_codes_to_coupon_setHeaders,
+    body: CouponSetsModel.add_coupon_codes_to_coupon_setBody,
+    response: {
+      200: CouponSetsModel.add_coupon_codes_to_coupon_setResponse200,
+      400: '_400',
+      401: '_401',
+      403: '_403',
+      404: '_404',
+      405: '_405',
+      409: '_409',
+      422: '_422',
+      429: '_429',
+      500: '_500',
+      503: '_503',
+    },
+    detail: {
+      tags: ['coupon_sets'],
+      summary: 'Add coupon codes to coupon set',
+      description: 'This API add coupon codes to an existing coupon set.\n',
+      operationId: 'add_coupon_codes_to_coupon_set',
+      security: [{ BasicAuth: [] }],
+    },
+  })
+  .post('/coupon_sets/:coupon-set-id/delete_unused_coupon_codes', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: CouponSetsModel.delete_unused_coupon_codesParams,
+    headers: CouponSetsModel.delete_unused_coupon_codesHeaders,
+    response: {
+      200: CouponSetsModel.delete_unused_coupon_codesResponse200,
+      400: '_400',
+      401: '_401',
+      403: '_403',
+      404: '_404',
+      405: '_405',
+      409: '_409',
+      422: '_422',
+      429: '_429',
+      500: '_500',
+      503: '_503',
+    },
+    detail: {
+      tags: ['coupon_sets'],
+      summary: 'Delete unused coupon codes',
+      description:
+        'Use this API to delete all the unutilised coupon codes from a specific coupon set.\n',
+      operationId: 'delete_unused_coupon_codes',
+      security: [{ BasicAuth: [] }],
+    },
+  })
+  .post('/coupon_sets/:coupon-set-id/delete', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: CouponSetsModel.delete_a_coupon_setParams,
+    headers: CouponSetsModel.delete_a_coupon_setHeaders,
+    response: {
+      200: CouponSetsModel.delete_a_coupon_setResponse200,
+      400: '_400',
+      401: '_401',
+      403: '_403',
+      404: '_404',
+      405: '_405',
+      409: '_409',
+      422: '_422',
+      429: '_429',
+      500: '_500',
+      503: '_503',
+    },
+    detail: {
+      tags: ['coupon_sets'],
+      summary: 'Delete a coupon set',
+      description: 'Use this endpoint to delete a specific coupon set\n',
+      operationId: 'delete_a_coupon_set',
+      security: [{ BasicAuth: [] }],
+    },
+  })

@@ -1,0 +1,1 @@
+export abstract class XAmzTargetStoragegateway20130630Describesmbsettings {}

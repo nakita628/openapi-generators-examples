@@ -3258,6 +3258,8 @@ export const api = new Elysia()
       401: t.Void(),
       403: t.Void(),
       404: t.Void(),
+      409: t.Void(),
+      503: t.Void(),
     },
     detail: {
       tags: ['GitLab Duo workflows', 'Internal operations'],

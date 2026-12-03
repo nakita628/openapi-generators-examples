@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Firewall Management Service 2018-01-01, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/amazonaws.com/fms/2018-01-01/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/fms/2018-01-01/openapi.yaml', schema: 'arktype' })

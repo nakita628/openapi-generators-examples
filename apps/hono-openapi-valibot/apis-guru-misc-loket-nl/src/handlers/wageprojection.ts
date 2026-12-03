@@ -1,0 +1,874 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+
+export const wageprojectionHandler = new Hono()
+  .get(
+    '/wageprojection/cladata/:collectiveLaborAgreementId',
+    describeRoute({
+      description:
+        '__Activity name :__ GetClaDataForWageProjectionByCollectiveLaborAgreementId\n\nGet de configuration of a specific Collective labor agreement. This configuration (data) can then be used (as input) to perform a wage calculation or wage projection with.\n',
+      operationId: 'GetClaDataForWageProjectionByCollectiveLaborAgreementId',
+      responses: {
+        '200': {
+          content: {
+            'application/json;version=2018-01-01': {
+              schema: resolver(
+                v.intersect([
+                  v.pipe(
+                    v.partial(
+                      v.object({
+                        version: v.partial(
+                          v.object({
+                            obsoleteDate: v.pipe(
+                              v.nullable(
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(
+                                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                  ),
+                                ),
+                              ),
+                              v.description(
+                                'The date (can be null) on which the `resourceVersion` is no longer supported/available',
+                              ),
+                            ),
+                            resourceVersion: v.pipe(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                              v.description('The resource version of the object in the response'),
+                              v.metadata({ examples: ['2018-12-31'] }),
+                            ),
+                          }),
+                        ),
+                      }),
+                    ),
+                    v.description('The version of the resource'),
+                  ),
+                  v.pipe(
+                    v.partial(
+                      v.object({
+                        messages: v.array(
+                          v.partial(
+                            v.object({
+                              code: v.pipe(
+                                v.pipe(
+                                  v.number(),
+                                  v.integer(),
+                                  v.minValue(-2147483648),
+                                  v.maxValue(2147483647),
+                                ),
+                                v.description('Identifying code for the message'),
+                                v.metadata({ examples: [12] }),
+                              ),
+                              description: v.pipe(
+                                v.string(),
+                                v.description('Describes the message'),
+                                v.metadata({ examples: ['<some warning>'] }),
+                              ),
+                              id: v.pipe(
+                                v.nullable(
+                                  v.pipe(
+                                    v.string(),
+                                    v.regex(
+                                      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                                    ),
+                                  ),
+                                ),
+                                v.description(
+                                  'In some cases when the message may relate to a specific entity, or specific group of entities, this field provides the identifier of that entity ',
+                                ),
+                                v.metadata({ examples: ['904d6856-6034-4624-bcbc-886188c115c5'] }),
+                              ),
+                              properties: v.pipe(
+                                v.array(v.string()),
+                                v.description('An array that can contain additional information'),
+                              ),
+                              type: v.pipe(
+                                v.string(),
+                                v.description(
+                                  'Indication of the type of message.\nSee [the general documentation for more information](./#section/Response/Messages)',
+                                ),
+                                v.metadata({ examples: ['Warning'] }),
+                              ),
+                            }),
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description(
+                      'a warning indacateds that the given payload is valide, however take notice of the warning this might ifluence behavour.',
+                    ),
+                  ),
+                  v.partial(
+                    v.object({
+                      content: v.partial(
+                        v.object({
+                          collectiveLaborAgreement: v.partial(
+                            v.object({
+                              baseForCalculation: v.array(
+                                v.partial(
+                                  v.object({
+                                    baseType: v.partial(
+                                      v.object({
+                                        key: v.pipe(
+                                          v.pipe(
+                                            v.number(),
+                                            v.integer(),
+                                            v.minValue(-2147483648),
+                                            v.maxValue(2147483647),
+                                          ),
+                                          v.description(
+                                            'The number for the base type\n\n  0 = nvt\n\n  1\t=\tVakantiebijslag\n  \n  2\t=\tExtra periode salaris\n',
+                                          ),
+                                          v.metadata({ examples: [1], readOnly: true }),
+                                        ),
+                                        value: v.pipe(
+                                          v.pipe(v.string(), v.maxCodePoints(14)),
+                                          v.description('The description baseType\n'),
+                                          v.metadata({
+                                            examples: ['Vakantiebijslag'],
+                                            readOnly: true,
+                                          }),
+                                        ),
+                                      }),
+                                    ),
+                                    description: v.pipe(
+                                      v.pipe(v.string(), v.maxCodePoints(50)),
+                                      v.metadata({
+                                        examples: ['vakantie toeslag'],
+                                        readOnly: true,
+                                      }),
+                                    ),
+                                    key: v.pipe(
+                                      v.nullable(
+                                        v.pipe(
+                                          v.number(),
+                                          v.integer(),
+                                          v.minValue(-2147483648),
+                                          v.maxValue(2147483647),
+                                        ),
+                                      ),
+                                      v.description('The key for the baseForCalculation'),
+                                      v.metadata({ examples: [1], readOnly: true }),
+                                    ),
+                                    percentage: v.pipe(
+                                      v.pipe(
+                                        v.number(),
+                                        v.minValue(0.000001),
+                                        v.maxValue(999.999999),
+                                      ),
+                                      v.description('The percentage'),
+                                      v.metadata({ examples: [8], readOnly: true }),
+                                    ),
+                                    resultPayrollComponent: v.pipe(
+                                      v.partial(
+                                        v.object({
+                                          description: v.pipe(
+                                            v.pipe(v.string(), v.maxCodePoints(14)),
+                                            v.description(
+                                              'The description of the payroll component\n',
+                                            ),
+                                            v.metadata({
+                                              examples: ['Output, VAKANTIE TOESL'],
+                                              readOnly: true,
+                                            }),
+                                          ),
+                                          key: v.pipe(
+                                            v.pipe(
+                                              v.number(),
+                                              v.integer(),
+                                              v.minValue(-2147483648),
+                                              v.maxValue(2147483647),
+                                            ),
+                                            v.description(
+                                              'The number for the payroll component. This number has meaning to payroll professionals using Loket.nl who often know many of them by heart.\n',
+                                            ),
+                                            v.metadata({ examples: [82], readOnly: true }),
+                                          ),
+                                        }),
+                                      ),
+                                      v.description(
+                                        'A payroll component. These components are the core of the wage calculation software.\n`payrollComponents` is a metadata field within the payroll administration, loonmodel and cao context. Possible values can be managed by the user.\n',
+                                      ),
+                                    ),
+                                  }),
+                                ),
+                              ),
+                              employments: v.array(
+                                v.partial(
+                                  v.object({
+                                    id: v.pipe(
+                                      v.pipe(
+                                        v.string(),
+                                        v.regex(
+                                          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                                        ),
+                                        v.regex(
+                                          /^[{(]?[0-9A-F]{8}[-]?([0-9A-F]{4}[-]?){3}[0-9A-F]{12}[)}]?$/,
+                                        ),
+                                      ),
+                                      v.description(
+                                        'The unique identifier of an object (GUID/UUID)',
+                                      ),
+                                      v.metadata({
+                                        examples: ['b14acd0d-75d7-4fc8-8b22-4a3924585cab'],
+                                        readOnly: true,
+                                      }),
+                                    ),
+                                  }),
+                                ),
+                              ),
+                              name: v.pipe(
+                                v.pipe(v.string(), v.maxCodePoints(70)),
+                                v.description('Name of the company'),
+                                v.metadata({ examples: ['Voorbeeld B.V.'], readOnly: true }),
+                              ),
+                              nextYear: v.partial(
+                                v.object({
+                                  available: v.pipe(
+                                    v.boolean(),
+                                    v.description(
+                                      'Are next payroll years values available yes or no ?',
+                                    ),
+                                    v.metadata({ readOnly: true }),
+                                  ),
+                                  status: v.nullable(
+                                    v.partial(
+                                      v.object({
+                                        key: v.pipe(
+                                          v.pipe(
+                                            v.number(),
+                                            v.integer(),
+                                            v.minValue(-2147483648),
+                                            v.maxValue(2147483647),
+                                          ),
+                                          v.description('The key for the status of the values'),
+                                          v.metadata({ examples: [1], readOnly: true }),
+                                        ),
+                                        value: v.pipe(
+                                          v.pipe(v.string(), v.maxCodePoints(50)),
+                                          v.description('The status of the values'),
+                                          v.metadata({ examples: ['Definitive'], readOnly: true }),
+                                        ),
+                                      }),
+                                    ),
+                                  ),
+                                  year: v.pipe(
+                                    v.pipe(
+                                      v.number(),
+                                      v.integer(),
+                                      v.minValue(-2147483648),
+                                      v.maxValue(2147483647),
+                                    ),
+                                    v.description('The year for which the numbers are available'),
+                                    v.metadata({ examples: [2017], readOnly: true }),
+                                  ),
+                                }),
+                              ),
+                            }),
+                          ),
+                        }),
+                      ),
+                    }),
+                  ),
+                ]),
+              ),
+            },
+          },
+          description: 'OK',
+        },
+        '400': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                v.intersect([
+                  v.pipe(
+                    v.partial(
+                      v.object({
+                        version: v.partial(
+                          v.object({
+                            obsoleteDate: v.pipe(
+                              v.nullable(
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(
+                                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                  ),
+                                ),
+                              ),
+                              v.description(
+                                'The date (can be null) on which the `resourceVersion` is no longer supported/available',
+                              ),
+                            ),
+                            resourceVersion: v.pipe(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                              v.description('The resource version of the object in the response'),
+                              v.metadata({ examples: ['2018-12-31'] }),
+                            ),
+                          }),
+                        ),
+                      }),
+                    ),
+                    v.description('The version of the resource'),
+                  ),
+                  v.pipe(
+                    v.partial(
+                      v.object({
+                        messages: v.array(
+                          v.partial(
+                            v.object({
+                              code: v.pipe(
+                                v.pipe(
+                                  v.number(),
+                                  v.integer(),
+                                  v.minValue(-2147483648),
+                                  v.maxValue(2147483647),
+                                ),
+                                v.description('Identifying code for the message'),
+                                v.metadata({ examples: [12] }),
+                              ),
+                              description: v.pipe(
+                                v.string(),
+                                v.description('Describes the message'),
+                                v.metadata({ examples: ['Invalid value for <field>'] }),
+                              ),
+                              id: v.pipe(
+                                v.nullable(
+                                  v.pipe(
+                                    v.string(),
+                                    v.regex(
+                                      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                                    ),
+                                  ),
+                                ),
+                                v.description(
+                                  'In some cases when the message may relate to a specific entity, or specific group of entities, this field provides the identifier of that entity',
+                                ),
+                                v.metadata({ examples: ['904d6856-6034-4624-bcbc-886188c115c5'] }),
+                              ),
+                              properties: v.pipe(
+                                v.array(v.string()),
+                                v.description('An array that can contain additional information'),
+                              ),
+                              type: v.pipe(
+                                v.string(),
+                                v.description(
+                                  'Indication of the type of message.\nSee [the general documentation for more information](./#section/Response/Messages)',
+                                ),
+                                v.metadata({ examples: ['BrokenBusinessRule'] }),
+                              ),
+                            }),
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description(
+                      'a broken business rule indacateds that the given payload is not valide',
+                    ),
+                  ),
+                  v.partial(v.object({ content: v.partial(v.object({})) })),
+                ]),
+              ),
+            },
+          },
+          description: 'Bad Request',
+        },
+        '401': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                v.partial(
+                  v.object({
+                    message: v.pipe(
+                      v.string(),
+                      v.metadata({ examples: ['Authorization has been denied for this request.'] }),
+                    ),
+                  }),
+                ),
+              ),
+            },
+          },
+          description: 'Unauthorized',
+        },
+        '403': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                v.partial(
+                  v.object({
+                    message: v.pipe(
+                      v.string(),
+                      v.metadata({
+                        examples: [
+                          'Insufficient rights for this request, reason \\"User doesn\'t have rechten to perform activity for the given Id.\\"',
+                        ],
+                      }),
+                    ),
+                  }),
+                ),
+              ),
+            },
+          },
+          description: 'Forbidden',
+        },
+        '404': { description: 'Not Found' },
+        '500': { description: 'Internal Server Error' },
+      },
+      summary: 'Wage projection Collective labor agreements defaults',
+      tags: ['Wage projection'],
+    }),
+    validator(
+      'param',
+      v.object({
+        collectiveLaborAgreementId: v.pipe(
+          v.string(),
+          v.regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        ),
+      }),
+    ),
+    validator(
+      'query',
+      v.object({
+        filter: v.optional(
+          v.pipe(v.string(), v.metadata({ examples: ['cancellationPeriodTimeUnit.key eq 4'] })),
+        ),
+        orderBy: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.regex(/^-?\w+(,-?\w+)*$/)),
+            v.metadata({ examples: ['-companyName,address.houseNumber'] }),
+          ),
+        ),
+        pageNumber: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            '1',
+          ),
+          v.metadata({ examples: [2], default: 1 }),
+        ),
+        pageSize: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            '250',
+          ),
+          v.metadata({ examples: [20], default: 250 }),
+        ),
+      }),
+    ),
+    validator(
+      'header',
+      v.object({
+        authorization: v.pipe(
+          v.pipe(v.string(), v.regex(/^Bearer\s[\w-]+$/)),
+          v.metadata({ examples: ['Bearer <TOKEN>'] }),
+        ),
+        accept: v.pipe(
+          v.string(),
+          v.metadata({ examples: ['application/json;version=2018-01-01'] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/wageprojection/collectivelaboragreements',
+    describeRoute({
+      description:
+        '__Activity name :__ GetCollectiveLaborAgreementsByUserId\n\nGet a list of all collective labor agreements (CLA) accessible to the current user\n',
+      operationId: 'GetCollectiveLaborAgreementsByUserId',
+      responses: {
+        '200': {
+          content: {
+            'application/json;version=2018-01-01': {
+              schema: resolver(
+                v.intersect([
+                  v.pipe(
+                    v.partial(
+                      v.object({
+                        currentPage: v.pipe(
+                          v.pipe(v.number(), v.integer()),
+                          v.description('Current page returned in the response'),
+                          v.metadata({ examples: [2] }),
+                        ),
+                        pageSize: v.pipe(
+                          v.pipe(v.number(), v.integer()),
+                          v.description('Number of records in the response'),
+                          v.metadata({ examples: [250] }),
+                        ),
+                        totalPages: v.pipe(
+                          v.pipe(v.number(), v.integer()),
+                          v.description('Number of pages available'),
+                          v.metadata({ examples: [3] }),
+                        ),
+                        totalSize: v.pipe(
+                          v.pipe(v.number(), v.integer()),
+                          v.description(
+                            'Total number of records, taking into account the given filter.',
+                          ),
+                          v.metadata({ examples: [650] }),
+                        ),
+                      }),
+                    ),
+                    v.description('data to be used for paging'),
+                  ),
+                  v.pipe(
+                    v.partial(
+                      v.object({
+                        version: v.partial(
+                          v.object({
+                            obsoleteDate: v.pipe(
+                              v.nullable(
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(
+                                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                  ),
+                                ),
+                              ),
+                              v.description(
+                                'The date (can be null) on which the `resourceVersion` is no longer supported/available',
+                              ),
+                            ),
+                            resourceVersion: v.pipe(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                              v.description('The resource version of the object in the response'),
+                              v.metadata({ examples: ['2018-12-31'] }),
+                            ),
+                          }),
+                        ),
+                      }),
+                    ),
+                    v.description('The version of the resource'),
+                  ),
+                  v.pipe(
+                    v.partial(
+                      v.object({
+                        messages: v.array(
+                          v.partial(
+                            v.object({
+                              code: v.pipe(
+                                v.pipe(
+                                  v.number(),
+                                  v.integer(),
+                                  v.minValue(-2147483648),
+                                  v.maxValue(2147483647),
+                                ),
+                                v.description('Identifying code for the message'),
+                                v.metadata({ examples: [12] }),
+                              ),
+                              description: v.pipe(
+                                v.string(),
+                                v.description('Describes the message'),
+                                v.metadata({ examples: ['<some warning>'] }),
+                              ),
+                              id: v.pipe(
+                                v.nullable(
+                                  v.pipe(
+                                    v.string(),
+                                    v.regex(
+                                      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                                    ),
+                                  ),
+                                ),
+                                v.description(
+                                  'In some cases when the message may relate to a specific entity, or specific group of entities, this field provides the identifier of that entity ',
+                                ),
+                                v.metadata({ examples: ['904d6856-6034-4624-bcbc-886188c115c5'] }),
+                              ),
+                              properties: v.pipe(
+                                v.array(v.string()),
+                                v.description('An array that can contain additional information'),
+                              ),
+                              type: v.pipe(
+                                v.string(),
+                                v.description(
+                                  'Indication of the type of message.\nSee [the general documentation for more information](./#section/Response/Messages)',
+                                ),
+                                v.metadata({ examples: ['Warning'] }),
+                              ),
+                            }),
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description(
+                      'a warning indacateds that the given payload is valide, however take notice of the warning this might ifluence behavour.',
+                    ),
+                  ),
+                  v.partial(
+                    v.object({
+                      _embedded: v.array(
+                        v.partial(
+                          v.object({
+                            id: v.pipe(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                                ),
+                                v.regex(
+                                  /^[{(]?[0-9A-F]{8}[-]?([0-9A-F]{4}[-]?){3}[0-9A-F]{12}[)}]?$/,
+                                ),
+                              ),
+                              v.description('The unique identifier of an object (GUID/UUID)'),
+                              v.metadata({
+                                examples: ['b14acd0d-75d7-4fc8-8b22-4a3924585cab'],
+                                readOnly: true,
+                              }),
+                            ),
+                            name: v.pipe(
+                              v.pipe(v.string(), v.maxCodePoints(70)),
+                              v.description('Name of the company'),
+                              v.metadata({ examples: ['Voorbeeld B.V.'], readOnly: false }),
+                            ),
+                          }),
+                        ),
+                      ),
+                    }),
+                  ),
+                ]),
+              ),
+            },
+          },
+          description: 'OK',
+        },
+        '400': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                v.intersect([
+                  v.pipe(
+                    v.partial(
+                      v.object({
+                        version: v.partial(
+                          v.object({
+                            obsoleteDate: v.pipe(
+                              v.nullable(
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(
+                                    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                  ),
+                                ),
+                              ),
+                              v.description(
+                                'The date (can be null) on which the `resourceVersion` is no longer supported/available',
+                              ),
+                            ),
+                            resourceVersion: v.pipe(
+                              v.pipe(
+                                v.string(),
+                                v.regex(
+                                  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+                                ),
+                              ),
+                              v.description('The resource version of the object in the response'),
+                              v.metadata({ examples: ['2018-12-31'] }),
+                            ),
+                          }),
+                        ),
+                      }),
+                    ),
+                    v.description('The version of the resource'),
+                  ),
+                  v.pipe(
+                    v.partial(
+                      v.object({
+                        messages: v.array(
+                          v.partial(
+                            v.object({
+                              code: v.pipe(
+                                v.pipe(
+                                  v.number(),
+                                  v.integer(),
+                                  v.minValue(-2147483648),
+                                  v.maxValue(2147483647),
+                                ),
+                                v.description('Identifying code for the message'),
+                                v.metadata({ examples: [12] }),
+                              ),
+                              description: v.pipe(
+                                v.string(),
+                                v.description('Describes the message'),
+                                v.metadata({ examples: ['Invalid value for <field>'] }),
+                              ),
+                              id: v.pipe(
+                                v.nullable(
+                                  v.pipe(
+                                    v.string(),
+                                    v.regex(
+                                      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                                    ),
+                                  ),
+                                ),
+                                v.description(
+                                  'In some cases when the message may relate to a specific entity, or specific group of entities, this field provides the identifier of that entity',
+                                ),
+                                v.metadata({ examples: ['904d6856-6034-4624-bcbc-886188c115c5'] }),
+                              ),
+                              properties: v.pipe(
+                                v.array(v.string()),
+                                v.description('An array that can contain additional information'),
+                              ),
+                              type: v.pipe(
+                                v.string(),
+                                v.description(
+                                  'Indication of the type of message.\nSee [the general documentation for more information](./#section/Response/Messages)',
+                                ),
+                                v.metadata({ examples: ['BrokenBusinessRule'] }),
+                              ),
+                            }),
+                          ),
+                        ),
+                      }),
+                    ),
+                    v.description(
+                      'a broken business rule indacateds that the given payload is not valide',
+                    ),
+                  ),
+                  v.partial(v.object({ content: v.partial(v.object({})) })),
+                ]),
+              ),
+            },
+          },
+          description: 'Bad Request',
+        },
+        '401': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                v.partial(
+                  v.object({
+                    message: v.pipe(
+                      v.string(),
+                      v.metadata({ examples: ['Authorization has been denied for this request.'] }),
+                    ),
+                  }),
+                ),
+              ),
+            },
+          },
+          description: 'Unauthorized',
+        },
+        '403': {
+          content: {
+            'application/json': {
+              schema: resolver(
+                v.partial(
+                  v.object({
+                    message: v.pipe(
+                      v.string(),
+                      v.metadata({
+                        examples: [
+                          'Insufficient rights for this request, reason \\"User doesn\'t have rechten to perform activity for the given Id.\\"',
+                        ],
+                      }),
+                    ),
+                  }),
+                ),
+              ),
+            },
+          },
+          description: 'Forbidden',
+        },
+        '404': { description: 'Not Found' },
+        '500': { description: 'Internal Server Error' },
+      },
+      summary: 'List of collective labor agreements (CLA)',
+      tags: ['Wage projection'],
+    }),
+    validator(
+      'query',
+      v.object({
+        filter: v.optional(
+          v.pipe(v.string(), v.metadata({ examples: ['cancellationPeriodTimeUnit.key eq 4'] })),
+        ),
+        orderBy: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.regex(/^-?\w+(,-?\w+)*$/)),
+            v.metadata({ examples: ['-companyName,address.houseNumber'] }),
+          ),
+        ),
+        pageNumber: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            '1',
+          ),
+          v.metadata({ examples: [2], default: 1 }),
+        ),
+        pageSize: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: -2147483648, maximum: 2147483647 }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+              v.minValue(-2147483648),
+              v.maxValue(2147483647),
+            ),
+            '250',
+          ),
+          v.metadata({ examples: [20], default: 250 }),
+        ),
+      }),
+    ),
+    validator(
+      'header',
+      v.object({
+        authorization: v.pipe(
+          v.pipe(v.string(), v.regex(/^Bearer\s[\w-]+$/)),
+          v.metadata({ examples: ['Bearer <TOKEN>'] }),
+        ),
+        accept: v.pipe(
+          v.string(),
+          v.metadata({ examples: ['application/json;version=2018-01-01'] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

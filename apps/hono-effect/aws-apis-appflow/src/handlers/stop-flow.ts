@@ -1,0 +1,38 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Schema } from 'effect'
+
+export const stopFlowHandler = new Hono().post(
+  '/stop-flow',
+  sValidator(
+    'header',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+        'x-amz-date': Schema.optionalKey(Schema.String),
+        'x-amz-algorithm': Schema.optionalKey(Schema.String),
+        'x-amz-credential': Schema.optionalKey(Schema.String),
+        'x-amz-security-token': Schema.optionalKey(Schema.String),
+        'x-amz-signature': Schema.optionalKey(Schema.String),
+        'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+      }),
+    ),
+  ),
+  sValidator(
+    'json',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        flowName: Schema.String.check(
+          Schema.isPattern(/[a-zA-Z0-9][\w!@#.-]+/),
+          Schema.makeFilter((input) => [...input].length <= 256, {
+            expected: 'a string of at most 256 characters',
+          }),
+        ).annotate({
+          description:
+            ' The specified name of the flow. Spaces are not allowed. Use underscores (_) or hyphens (-) only. ',
+        }),
+      }),
+    ),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

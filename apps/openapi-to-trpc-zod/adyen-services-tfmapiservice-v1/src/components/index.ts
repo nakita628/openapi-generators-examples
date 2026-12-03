@@ -1,0 +1,402 @@
+import * as z from 'zod'
+
+export const AddressSchema = z.strictObject({
+  city: z.string().exactOptional(),
+  countryCode: z.string().exactOptional(),
+  postalCode: z.string().exactOptional(),
+  stateOrProvince: z.string().exactOptional(),
+  streetAddress: z.string().exactOptional(),
+  streetAddress2: z.string().exactOptional(),
+})
+
+export type AddressSchema = z.infer<typeof AddressSchema>
+
+export const AssignTerminalsRequestSchema = z.strictObject({
+  companyAccount: z
+    .string()
+    .meta({
+      description:
+        'Your company account. To return terminals to the company inventory, specify only this parameter and the `terminals`.',
+    }),
+  merchantAccount: z
+    .string()
+    .meta({
+      description:
+        'Name of the merchant account. Specify this parameter to assign terminals to this merchant account or to a store under this merchant account.',
+    })
+    .exactOptional(),
+  merchantInventory: z
+    .boolean()
+    .meta({
+      description:
+        'Boolean that indicates if you are assigning the terminals to the merchant inventory. Do not use when assigning terminals to a store. Required when assigning the terminal to a merchant account.\n\n- Set this to **true** to assign the terminals to the merchant inventory. This also means that the terminals cannot be boarded.\n\n- Set this to **false** to assign the terminals to the merchant account as in-store terminals. This makes the terminals ready to be boarded and to process payments through the specified merchant account.',
+    })
+    .exactOptional(),
+  store: z
+    .string()
+    .meta({ description: 'The store code of the store that you want to assign the terminals to.' })
+    .exactOptional(),
+  terminals: z
+    .array(z.string())
+    .meta({
+      description:
+        'Array containing a list of terminal IDs that you want to assign or reassign to the merchant account or store, or that you want to return to the company inventory.\n\nFor example, `["V400m-324689776","P400Plus-329127412"]`.',
+    }),
+})
+
+export type AssignTerminalsRequestSchema = z.infer<typeof AssignTerminalsRequestSchema>
+
+export const AssignTerminalsResponseSchema = z.strictObject({
+  results: z
+    .record(z.string(), z.string())
+    .meta({
+      description:
+        'Array that returns a list of the terminals, and for each terminal the result of assigning it to an account or store.\n\nThe results can be: \n\n - `Done`: The terminal has been assigned.\n\n - `AssignmentScheduled`: The terminal will be assigned asynschronously.\n\n - `RemoveConfigScheduled`: The terminal was previously assigned and boarded. Wait for the terminal to synchronize with the Adyen platform. For more information, refer to [Reassigning boarded terminals](https://docs.adyen.com/point-of-sale/managing-terminals/assign-terminals#reassign-boarded-terminals).\n\n - `Error`: There was an error when assigning the terminal. ',
+    }),
+})
+
+export type AssignTerminalsResponseSchema = z.infer<typeof AssignTerminalsResponseSchema>
+
+export const FindTerminalRequestSchema = z.strictObject({
+  terminal: z
+    .string()
+    .meta({
+      description:
+        'The unique terminal ID in the format `[Device model]-[Serial number]`. \n\nFor example, **V400m-324689776**.',
+    }),
+})
+
+export type FindTerminalRequestSchema = z.infer<typeof FindTerminalRequestSchema>
+
+export const FindTerminalResponseSchema = z.strictObject({
+  companyAccount: z
+    .string()
+    .meta({
+      description:
+        'The company account that the terminal is associated with. If this is the only account level shown in the response, the terminal is assigned to the inventory of the company account.',
+    }),
+  merchantAccount: z
+    .string()
+    .meta({
+      description:
+        "The merchant account that the terminal is associated with. If the response doesn't contain a `store` the terminal is assigned to this merchant account.",
+    })
+    .exactOptional(),
+  merchantInventory: z
+    .boolean()
+    .meta({
+      description:
+        'Boolean that indicates if the terminal is assigned to the merchant inventory. This is returned when the terminal is assigned to a merchant account.\n\n- If **true**, this indicates that the terminal is in the merchant inventory. This also means that the terminal cannot be boarded.\n\n- If **false**, this indicates that the terminal is assigned to the merchant account as an in-store terminal. This means that the terminal is ready to be boarded, or is already boarded.',
+    })
+    .exactOptional(),
+  store: z
+    .string()
+    .meta({ description: 'The store code of the store that the terminal is assigned to.' })
+    .exactOptional(),
+  terminal: z.string().meta({ description: 'The unique terminal ID.' }),
+})
+
+export type FindTerminalResponseSchema = z.infer<typeof FindTerminalResponseSchema>
+
+export const GetStoresUnderAccountRequestSchema = z.strictObject({
+  companyAccount: z
+    .string()
+    .meta({
+      description:
+        'The company account. If you only specify this parameter, the response includes the stores of all merchant accounts that are associated with the company account.',
+    }),
+  merchantAccount: z
+    .string()
+    .meta({
+      description:
+        'The merchant account. With this parameter, the response only includes the stores of the specified merchant account.',
+    })
+    .exactOptional(),
+})
+
+export type GetStoresUnderAccountRequestSchema = z.infer<typeof GetStoresUnderAccountRequestSchema>
+
+export const StoreSchema = z.strictObject({
+  address: AddressSchema.meta({ description: 'The address of the store.' }).exactOptional(),
+  description: z.string().meta({ description: 'The description of the store.' }).exactOptional(),
+  inStoreTerminals: z
+    .array(z.string())
+    .meta({ description: 'The list of terminals assigned to the store.' })
+    .exactOptional(),
+  merchantAccountCode: z
+    .string()
+    .meta({ description: 'The code of the merchant account.' })
+    .exactOptional(),
+  status: z
+    .string()
+    .meta({
+      description:
+        'The status of the store:\n\n- `PreActive`: the store has been created, but not yet activated. \n\n- `Active`: the store has been activated. This means you can process payments for this store. \n\n- `Inactive`: the store is currently not active. \n\n- `InactiveWithModifications`: the store is currently not active, but payment modifications such as refunds are possible. \n\n- `Closed`: the store has been closed. ',
+    })
+    .exactOptional(),
+  store: z.string().meta({ description: 'The code of the store.' }),
+})
+
+export type StoreSchema = z.infer<typeof StoreSchema>
+
+export const GetStoresUnderAccountResponseSchema = z.strictObject({
+  stores: z
+    .array(StoreSchema)
+    .meta({
+      description:
+        'Array that returns a list of all stores for the specified merchant account, or for all merchant accounts under the company account.',
+    })
+    .exactOptional(),
+})
+
+export type GetStoresUnderAccountResponseSchema = z.infer<
+  typeof GetStoresUnderAccountResponseSchema
+>
+
+export const GetTerminalDetailsRequestSchema = z.strictObject({
+  terminal: z
+    .string()
+    .meta({
+      description:
+        'The unique terminal ID in the format `[Device model]-[Serial number]`. \n\nFor example, **V400m-324689776**.',
+    }),
+})
+
+export type GetTerminalDetailsRequestSchema = z.infer<typeof GetTerminalDetailsRequestSchema>
+
+export const GetTerminalDetailsResponseSchema = z.strictObject({
+  bluetoothIp: z
+    .string()
+    .meta({ description: 'The Bluetooth IP address of the terminal.' })
+    .exactOptional(),
+  bluetoothMac: z
+    .string()
+    .meta({ description: 'The Bluetooth MAC address of the terminal.' })
+    .exactOptional(),
+  companyAccount: z
+    .string()
+    .meta({
+      description:
+        'The company account that the terminal is associated with. If this is the only account level shown in the response, the terminal is assigned to the inventory of the company account.',
+    }),
+  country: z
+    .string()
+    .meta({ description: 'The country where the terminal is used.' })
+    .exactOptional(),
+  deviceModel: z.string().meta({ description: 'The model name of the terminal.' }).exactOptional(),
+  dhcpEnabled: z
+    .boolean()
+    .meta({
+      description:
+        'Indicates whether assigning IP addresses through a DHCP server is enabled on the terminal.',
+    })
+    .exactOptional(),
+  displayLabel: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'The label shown on the status bar of the display. This label (if any) is specified in your Customer Area.',
+    })
+    .exactOptional(),
+  ethernetIp: z
+    .string()
+    .nullable()
+    .meta({ description: "The terminal's IP address in your Ethernet network." })
+    .exactOptional(),
+  ethernetMac: z
+    .string()
+    .nullable()
+    .meta({ description: "The terminal's MAC address in your Ethernet network." })
+    .exactOptional(),
+  firmwareVersion: z
+    .string()
+    .meta({ description: 'The software release currently in use on the terminal.' })
+    .exactOptional(),
+  iccid: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'The integrated circuit card identifier (ICCID) of the SIM card in the terminal.',
+    })
+    .exactOptional(),
+  lastActivityDateTime: z.iso
+    .datetime({ offset: true })
+    .nullable()
+    .meta({
+      description:
+        'Date and time of the last activity on the terminal. Not included when the last activity was more than 14 days ago.',
+    })
+    .exactOptional(),
+  lastTransactionDateTime: z.iso
+    .datetime({ offset: true })
+    .nullable()
+    .meta({
+      description:
+        'Date and time of the last transaction on the terminal. Not included when the last transaction was more than 14 days ago.',
+    })
+    .exactOptional(),
+  linkNegotiation: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'The Ethernet link negotiation that the terminal uses: \n\n- `auto`: Auto-negotiation\n\n- `100full`: 100 Mbps full duplex',
+    })
+    .exactOptional(),
+  merchantAccount: z
+    .string()
+    .meta({
+      description:
+        "The merchant account that the terminal is associated with. If the response doesn't contain a `store` the terminal is assigned to this merchant account.",
+    })
+    .exactOptional(),
+  merchantInventory: z
+    .boolean()
+    .meta({
+      description:
+        'Boolean that indicates if the terminal is assigned to the merchant inventory. This is returned when the terminal is assigned to a merchant account.\n\n- If **true**, this indicates that the terminal is in the merchant inventory. This also means that the terminal cannot be boarded.\n\n- If **false**, this indicates that the terminal is assigned to the merchant account as an in-store terminal. This means that the terminal is ready to be boarded, or is already boarded.',
+    })
+    .exactOptional(),
+  permanentTerminalId: z
+    .string()
+    .meta({ description: 'The permanent terminal ID.' })
+    .exactOptional(),
+  serialNumber: z
+    .string()
+    .meta({ description: 'The serial number of the terminal.' })
+    .exactOptional(),
+  simStatus: z
+    .string()
+    .nullable()
+    .meta({
+      description:
+        'On a terminal that supports 3G or 4G connectivity, indicates the status of the SIM card in the terminal: ACTIVE or INVENTORY.',
+    })
+    .exactOptional(),
+  store: z
+    .string()
+    .meta({ description: 'The store code of the store that the terminal is assigned to.' })
+    .exactOptional(),
+  storeDetails: StoreSchema.meta({
+    description: 'The store that the terminal is assigned to.',
+  }).exactOptional(),
+  terminal: z.string().meta({ description: 'The unique terminal ID.' }),
+  terminalStatus: z
+    .enum([
+      'OnlineLast1Day',
+      'OnlineLast2Days',
+      'OnlineLast3Days',
+      'OnlineLast4Days',
+      'OnlineLast5Days',
+      'OnlineLast6Days',
+      'OnlineLast7Days',
+      'OnlineToday',
+      'ReAssignToInventoryPending',
+      'ReAssignToMerchantInventoryPending',
+      'ReAssignToStorePending',
+      'SwitchedOff',
+    ])
+    .meta({
+      description:
+        'The status of the terminal: \n\n- `OnlineToday`, `OnlineLast1Day`, `OnlineLast2Days` etcetera to `OnlineLast7Days`: Indicates when in the past week the terminal was last online. \n\n- `SwitchedOff`: Indicates it was more than a week ago that the terminal was last online. \n\n- `ReAssignToInventoryPending`, `ReAssignToStorePending`, `ReAssignToMerchantInventoryPending`: Indicates the terminal is scheduled to be reassigned.',
+    })
+    .exactOptional(),
+  wifiIp: z
+    .string()
+    .meta({ description: "The terminal's IP address in your Wi-Fi network." })
+    .exactOptional(),
+  wifiMac: z
+    .string()
+    .meta({ description: "The terminal's MAC address in your Wi-Fi network." })
+    .exactOptional(),
+})
+
+export type GetTerminalDetailsResponseSchema = z.infer<typeof GetTerminalDetailsResponseSchema>
+
+export const GetTerminalsUnderAccountRequestSchema = z.strictObject({
+  companyAccount: z
+    .string()
+    .meta({
+      description:
+        'Your company account. If you only specify this parameter, the response includes all terminals at all account levels.',
+    }),
+  merchantAccount: z
+    .string()
+    .meta({
+      description:
+        "The merchant account. This is required if you are retrieving the terminals assigned to a store.If you don't specify a `store` the response includes the terminals assigned to the specified merchant account and the terminals assigned to the stores under this merchant account.",
+    })
+    .exactOptional(),
+  store: z
+    .string()
+    .meta({
+      description:
+        'The store code of the store. With this parameter, the response only includes the terminals assigned to the specified store.',
+    })
+    .exactOptional(),
+})
+
+export type GetTerminalsUnderAccountRequestSchema = z.infer<
+  typeof GetTerminalsUnderAccountRequestSchema
+>
+
+export const MerchantAccountSchema = z.strictObject({
+  inStoreTerminals: z
+    .array(z.string())
+    .meta({
+      description:
+        'List of terminals assigned to this merchant account as in-store terminals. This means that the terminal is ready to be boarded, or is already boarded.',
+    })
+    .exactOptional(),
+  inventoryTerminals: z
+    .array(z.string())
+    .meta({ description: 'List of terminals assigned to the inventory of this merchant account.' })
+    .exactOptional(),
+  merchantAccount: z.string().meta({ description: 'The merchant account.' }),
+  stores: z
+    .array(StoreSchema)
+    .meta({ description: 'Array of stores under this merchant account.' })
+    .exactOptional(),
+})
+
+export type MerchantAccountSchema = z.infer<typeof MerchantAccountSchema>
+
+export const GetTerminalsUnderAccountResponseSchema = z.strictObject({
+  companyAccount: z.string().meta({ description: 'Your company account.' }),
+  inventoryTerminals: z
+    .array(z.string())
+    .meta({
+      description:
+        'Array that returns a list of all terminals that are in the inventory of the company account.',
+    })
+    .exactOptional(),
+  merchantAccounts: z
+    .array(MerchantAccountSchema)
+    .meta({
+      description:
+        'Array that returns a list of all merchant accounts belonging to the company account.',
+    })
+    .exactOptional(),
+})
+
+export type GetTerminalsUnderAccountResponseSchema = z.infer<
+  typeof GetTerminalsUnderAccountResponseSchema
+>
+
+export const ServiceErrorSchema = z.strictObject({
+  errorCode: z
+    .string()
+    .meta({ description: 'The error code mapped to the error message.' })
+    .exactOptional(),
+  errorType: z.string().meta({ description: 'The category of the error.' }).exactOptional(),
+  message: z.string().meta({ description: 'A short explanation of the issue.' }).exactOptional(),
+  pspReference: z
+    .string()
+    .meta({ description: 'The PSP reference of the payment.' })
+    .exactOptional(),
+  status: z.int32().meta({ description: 'The HTTP response status.' }).exactOptional(),
+})
+
+export type ServiceErrorSchema = z.infer<typeof ServiceErrorSchema>

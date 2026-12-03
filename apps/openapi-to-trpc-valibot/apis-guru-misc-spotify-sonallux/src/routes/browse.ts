@@ -1,0 +1,216 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as v from 'valibot'
+import {
+  CategoryObjectSchema,
+  PagingFeaturedPlaylistObjectSchema,
+  PagingObjectSchema,
+  PagingSimplifiedAlbumObjectSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const browseRouter = t.router({
+  getBrowseCategories: t.procedure
+    .input(
+      v.object({
+        country: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'A country: an [ISO 3166-1 alpha-2 country code](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). Provide this parameter if you want to narrow the list of returned categories to those relevant to a particular country. If omitted, the returned items will be globally relevant.\n',
+            ),
+            v.metadata({ examples: ['SE'] }),
+          ),
+        ),
+        locale: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'The desired language, consisting of an [ISO 639-1](http://en.wikipedia.org/wiki/ISO_639-1) language code and an [ISO 3166-1 alpha-2 country code](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2), joined by an underscore. For example: `es_MX`, meaning "Spanish (Mexico)". Provide this parameter if you want the category metadata returned in a particular language. <br/>\n_**Note**: if `locale` is not supplied, or if the specified language is not available, all strings will be returned in the Spotify default language (American English). The `locale` parameter, combined with the `country` parameter, may give odd results if not carefully matched. For example `country=SE&locale=de_DE` will return a list of categories relevant to Sweden but as German language strings._\n',
+            ),
+            v.metadata({ examples: ['sv_SE'] }),
+          ),
+        ),
+        limit: v.pipe(
+          v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(50)), 20),
+          v.description(
+            'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+          ),
+          v.metadata({ examples: [10] }),
+        ),
+        offset: v.pipe(
+          v.optional(v.pipe(v.number(), v.integer()), 0),
+          v.description(
+            'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+          ),
+          v.metadata({ examples: [5] }),
+        ),
+      }),
+    )
+    .output(
+      v.object({
+        categories: v.intersect([
+          PagingObjectSchema,
+          v.partial(v.object({ items: v.array(CategoryObjectSchema) })),
+        ]),
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getBrowseCategoriesCategoryId: t.procedure
+    .input(
+      v.object({
+        category_id: v.pipe(
+          v.string(),
+          v.description(
+            'The [Spotify category ID](/documentation/web-api/#spotify-uris-and-ids) for the category.\n',
+          ),
+          v.metadata({ examples: ['dinner'] }),
+        ),
+        country: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'A country: an [ISO 3166-1 alpha-2 country code](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). Provide this parameter to ensure that the category exists for a particular country.\n',
+            ),
+            v.metadata({ examples: ['SE'] }),
+          ),
+        ),
+        locale: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'The desired language, consisting of an [ISO 639-1](http://en.wikipedia.org/wiki/ISO_639-1) language code and an [ISO 3166-1 alpha-2 country code](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2), joined by an underscore. For example: `es_MX`, meaning &quot;Spanish (Mexico)&quot;. Provide this parameter if you want the category strings returned in a particular language.<br/> _**Note**: if `locale` is not supplied, or if the specified language is not available, the category strings returned will be in the Spotify default language (American English)._\n',
+            ),
+            v.metadata({ examples: ['sv_SE'] }),
+          ),
+        ),
+      }),
+    )
+    .output(CategoryObjectSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getBrowseCategoriesCategoryIdPlaylists: t.procedure
+    .input(
+      v.object({
+        category_id: v.pipe(
+          v.string(),
+          v.description(
+            'The [Spotify category ID](/documentation/web-api/#spotify-uris-and-ids) for the category.\n',
+          ),
+          v.metadata({ examples: ['dinner'] }),
+        ),
+        country: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'A country: an [ISO 3166-1 alpha-2 country code](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). Provide this parameter to ensure that the category exists for a particular country.\n',
+            ),
+            v.metadata({ examples: ['SE'] }),
+          ),
+        ),
+        limit: v.pipe(
+          v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(50)), 20),
+          v.description(
+            'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+          ),
+          v.metadata({ examples: [10] }),
+        ),
+        offset: v.pipe(
+          v.optional(v.pipe(v.number(), v.integer()), 0),
+          v.description(
+            'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+          ),
+          v.metadata({ examples: [5] }),
+        ),
+      }),
+    )
+    .output(PagingFeaturedPlaylistObjectSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getBrowseFeaturedPlaylists: t.procedure
+    .input(
+      v.object({
+        country: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'A country: an [ISO 3166-1 alpha-2 country code](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). Provide this parameter if you want the list of returned items to be relevant to a particular country. If omitted, the returned items will be relevant to all countries.\n',
+            ),
+            v.metadata({ examples: ['SE'] }),
+          ),
+        ),
+        locale: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'The desired language, consisting of a lowercase [ISO 639-1 language code](http://en.wikipedia.org/wiki/ISO_639-1) and an uppercase [ISO 3166-1 alpha-2 country code](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2), joined by an underscore. For example: `es_MX`, meaning "Spanish (Mexico)". Provide this parameter if you want the results returned in a particular language (where available). <br/>\n_**Note**: if `locale` is not supplied, or if the specified language is not available, all strings will be returned in the Spotify default language (American English). The `locale` parameter, combined with the `country` parameter, may give odd results if not carefully matched. For example `country=SE&locale=de_DE` will return a list of categories relevant to Sweden but as German language strings._\n',
+            ),
+            v.metadata({ examples: ['sv_SE'] }),
+          ),
+        ),
+        timestamp: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'A timestamp in [ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601): `yyyy-MM-ddTHH:mm:ss`. Use this parameter to specify the user\'s local time to get results tailored for that specific date and time in the day. If not provided, the response defaults to the current UTC time. Example: "2014-10-23T09:00:00" for a user whose local time is 9AM. If there were no featured playlists (or there is no data) at the specified time, the response will revert to the current UTC time.\n',
+            ),
+            v.metadata({ examples: ['2014-10-23T09:00:00'] }),
+          ),
+        ),
+        limit: v.pipe(
+          v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(50)), 20),
+          v.description(
+            'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+          ),
+          v.metadata({ examples: [10] }),
+        ),
+        offset: v.pipe(
+          v.optional(v.pipe(v.number(), v.integer()), 0),
+          v.description(
+            'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+          ),
+          v.metadata({ examples: [5] }),
+        ),
+      }),
+    )
+    .output(PagingFeaturedPlaylistObjectSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getBrowseNewReleases: t.procedure
+    .input(
+      v.object({
+        country: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'A country: an [ISO 3166-1 alpha-2 country code](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). Provide this parameter if you want the list of returned items to be relevant to a particular country. If omitted, the returned items will be relevant to all countries.\n',
+            ),
+            v.metadata({ examples: ['SE'] }),
+          ),
+        ),
+        limit: v.pipe(
+          v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(50)), 20),
+          v.description(
+            'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+          ),
+          v.metadata({ examples: [10] }),
+        ),
+        offset: v.pipe(
+          v.optional(v.pipe(v.number(), v.integer()), 0),
+          v.description(
+            'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+          ),
+          v.metadata({ examples: [5] }),
+        ),
+      }),
+    )
+    .output(v.object({ albums: PagingSimplifiedAlbumObjectSchema }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

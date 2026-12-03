@@ -1,0 +1,81 @@
+import { Elysia } from 'elysia'
+import {
+  AlarmSchema,
+  AlarmConfigurationSchema,
+  AlarmListSchema,
+  AlarmNameSchema,
+  AlarmStateInformationSchema,
+  AlarmStateInformationListSchema,
+  BooleanSchema,
+  DateTimeSchema,
+  DoesNotExistExceptionSchema,
+  ExternalAlarmStateSchema,
+  GetMaintenanceWindowExecutionTaskRequestSchema,
+  GetMaintenanceWindowExecutionTaskResultSchema,
+  InternalServerErrorSchema,
+  MaintenanceWindowExecutionIdSchema,
+  MaintenanceWindowExecutionStatusSchema,
+  MaintenanceWindowExecutionStatusDetailsSchema,
+  MaintenanceWindowExecutionTaskIdSchema,
+  MaintenanceWindowTaskArnSchema,
+  MaintenanceWindowTaskParameterValueSchema,
+  MaintenanceWindowTaskParameterValueExpressionSchema,
+  MaintenanceWindowTaskParameterValueListSchema,
+  MaintenanceWindowTaskParametersSchema,
+  MaintenanceWindowTaskParametersListSchema,
+  MaintenanceWindowTaskPrioritySchema,
+  MaintenanceWindowTaskTypeSchema,
+  MaxConcurrencySchema,
+  MaxErrorsSchema,
+  ServiceRoleSchema,
+} from '../../components/schemas'
+import { XAmzTargetAmazonssmGetmaintenancewindowexecutiontaskModel } from './model'
+
+export const xAmzTargetAmazonssmGetmaintenancewindowexecutiontask = new Elysia()
+  .model({
+    Alarm: AlarmSchema,
+    AlarmConfiguration: AlarmConfigurationSchema,
+    AlarmList: AlarmListSchema,
+    AlarmName: AlarmNameSchema,
+    AlarmStateInformation: AlarmStateInformationSchema,
+    AlarmStateInformationList: AlarmStateInformationListSchema,
+    Boolean: BooleanSchema,
+    DateTime: DateTimeSchema,
+    DoesNotExistException: DoesNotExistExceptionSchema,
+    ExternalAlarmState: ExternalAlarmStateSchema,
+    GetMaintenanceWindowExecutionTaskRequest: GetMaintenanceWindowExecutionTaskRequestSchema,
+    GetMaintenanceWindowExecutionTaskResult: GetMaintenanceWindowExecutionTaskResultSchema,
+    InternalServerError: InternalServerErrorSchema,
+    MaintenanceWindowExecutionId: MaintenanceWindowExecutionIdSchema,
+    MaintenanceWindowExecutionStatus: MaintenanceWindowExecutionStatusSchema,
+    MaintenanceWindowExecutionStatusDetails: MaintenanceWindowExecutionStatusDetailsSchema,
+    MaintenanceWindowExecutionTaskId: MaintenanceWindowExecutionTaskIdSchema,
+    MaintenanceWindowTaskArn: MaintenanceWindowTaskArnSchema,
+    MaintenanceWindowTaskParameterValue: MaintenanceWindowTaskParameterValueSchema,
+    MaintenanceWindowTaskParameterValueExpression:
+      MaintenanceWindowTaskParameterValueExpressionSchema,
+    MaintenanceWindowTaskParameterValueList: MaintenanceWindowTaskParameterValueListSchema,
+    MaintenanceWindowTaskParameters: MaintenanceWindowTaskParametersSchema,
+    MaintenanceWindowTaskParametersList: MaintenanceWindowTaskParametersListSchema,
+    MaintenanceWindowTaskPriority: MaintenanceWindowTaskPrioritySchema,
+    MaintenanceWindowTaskType: MaintenanceWindowTaskTypeSchema,
+    MaxConcurrency: MaxConcurrencySchema,
+    MaxErrors: MaxErrorsSchema,
+    ServiceRole: ServiceRoleSchema,
+  })
+  .post('/#X-Amz-Target=AmazonSSM.GetMaintenanceWindowExecutionTask', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers:
+      XAmzTargetAmazonssmGetmaintenancewindowexecutiontaskModel.GetMaintenanceWindowExecutionTaskHeaders,
+    body: 'GetMaintenanceWindowExecutionTaskRequest',
+    response: {
+      200: 'GetMaintenanceWindowExecutionTaskResult',
+      480: 'DoesNotExistException',
+      481: 'InternalServerError',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Retrieves the details about a specific task run as part of a maintenance window execution.',
+      operationId: 'GetMaintenanceWindowExecutionTask',
+    },
+  })

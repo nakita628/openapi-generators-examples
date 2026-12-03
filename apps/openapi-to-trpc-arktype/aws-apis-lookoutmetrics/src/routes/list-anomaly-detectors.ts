@@ -1,0 +1,14 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import { ListAnomalyDetectorsResponseSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const ListAnomalyDetectorsRouter = t.router({
+  postListAnomalyDetectors: t.procedure
+    .input(type({ 'MaxResults?': 'string', 'NextToken?': 'string' }))
+    .output(ListAnomalyDetectorsResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

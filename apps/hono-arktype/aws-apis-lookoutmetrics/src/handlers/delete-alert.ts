@@ -1,0 +1,29 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+
+export const deleteAlertHandler = new Hono().post(
+  '/DeleteAlert',
+  sValidator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+    }),
+  ),
+  sValidator(
+    'json',
+    type({
+      AlertArn: type('string')
+        .and(/arn:([a-z\d-]+):.*:.*:.*:.+/)
+        .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+        .describe('The ARN of the alert to delete.'),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

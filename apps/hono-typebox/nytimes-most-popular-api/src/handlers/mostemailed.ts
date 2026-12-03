@@ -1,0 +1,52 @@
+import { Hono } from 'hono'
+import { tbValidator } from '@hono/typebox-validator'
+import { Type } from 'typebox'
+
+export const mostemailedHandler = new Hono().get(
+  '/mostemailed/:section/:time-period.json',
+  tbValidator(
+    'param',
+    Type.Object({
+      section: Type.Union([
+        Type.Literal('Arts'),
+        Type.Literal('Automobiles'),
+        Type.Literal('Blogs'),
+        Type.Literal('Books'),
+        Type.Literal('Business Day'),
+        Type.Literal('Education'),
+        Type.Literal('Fashion & Style'),
+        Type.Literal('Food'),
+        Type.Literal('Health'),
+        Type.Literal('Job Market'),
+        Type.Literal('Magazine'),
+        Type.Literal('membercenter'),
+        Type.Literal('Movies'),
+        Type.Literal('Multimedia'),
+        Type.Literal('N.Y.%20%2F%20Region'),
+        Type.Literal('NYT Now'),
+        Type.Literal('Obituaries'),
+        Type.Literal('Open'),
+        Type.Literal('Opinion'),
+        Type.Literal('Public Editor'),
+        Type.Literal('Real Estate'),
+        Type.Literal('Science'),
+        Type.Literal('Sports'),
+        Type.Literal('Style'),
+        Type.Literal('Sunday Review'),
+        Type.Literal('T Magazine'),
+        Type.Literal('Technology'),
+        Type.Literal('The Upshot'),
+        Type.Literal('Theater'),
+        Type.Literal('Times Insider'),
+        Type.Literal('Today’s Paper'),
+        Type.Literal('Travel'),
+        Type.Literal('U.S.'),
+        Type.Literal('World'),
+        Type.Literal('Your Money'),
+        Type.Literal('all-sections'),
+      ]),
+      'time-period': Type.Union([Type.Literal('1'), Type.Literal('7'), Type.Literal('30')]),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

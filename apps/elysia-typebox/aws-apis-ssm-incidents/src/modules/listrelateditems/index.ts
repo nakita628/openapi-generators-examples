@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ArnSchema,
+  BooleanSchema,
+  GeneratedIdSchema,
+  InternalServerExceptionSchema,
+  ItemIdentifierSchema,
+  ItemTypeSchema,
+  ItemValueSchema,
+  ListRelatedItemsOutputSchema,
+  MetricDefinitionSchema,
+  NextTokenSchema,
+  PagerDutyIncidentDetailSchema,
+  PagerDutyIncidentDetailIdStringSchema,
+  PagerDutyIncidentDetailSecretIdStringSchema,
+  RelatedItemSchema,
+  RelatedItemListSchema,
+  RelatedItemTitleStringSchema,
+  ThrottlingExceptionSchema,
+  UrlSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { ListrelateditemsModel } from './model'
+
+export const listrelateditems = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Arn: ArnSchema,
+    Boolean: BooleanSchema,
+    GeneratedId: GeneratedIdSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ItemIdentifier: ItemIdentifierSchema,
+    ItemType: ItemTypeSchema,
+    ItemValue: ItemValueSchema,
+    ListRelatedItemsOutput: ListRelatedItemsOutputSchema,
+    MetricDefinition: MetricDefinitionSchema,
+    NextToken: NextTokenSchema,
+    PagerDutyIncidentDetail: PagerDutyIncidentDetailSchema,
+    PagerDutyIncidentDetailIdString: PagerDutyIncidentDetailIdStringSchema,
+    PagerDutyIncidentDetailSecretIdString: PagerDutyIncidentDetailSecretIdStringSchema,
+    RelatedItem: RelatedItemSchema,
+    RelatedItemList: RelatedItemListSchema,
+    RelatedItemTitleString: RelatedItemTitleStringSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Url: UrlSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/listRelatedItems', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: ListrelateditemsModel.ListRelatedItemsQuery,
+    headers: ListrelateditemsModel.ListRelatedItemsHeaders,
+    body: ListrelateditemsModel.ListRelatedItemsBody,
+    response: {
+      200: 'ListRelatedItemsOutput',
+      480: 'ThrottlingException',
+      481: 'AccessDeniedException',
+      482: 'ValidationException',
+      483: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description: 'List all related items for an incident record.',
+      operationId: 'ListRelatedItems',
+    },
+  })

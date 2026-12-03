@@ -99,10 +99,14 @@ export const AccountBusinessProfileSchema = type({
       '[The merchant category code for the account](/connect/setting-mcc). MCCs are used to classify businesses based on the goods or services they provide.',
     ),
   'minority_owned_business_designation?': type(
-    "'lgbtqi_owned_business' | 'minority_owned_business' | 'none_of_these_apply' | 'prefer_not_to_answer' | 'women_owned_business'[] | null",
-  ).describe(
-    'Whether the business is a minority-owned, women-owned, and/or LGBTQI+ -owned business.',
-  ),
+    type(
+      "'lgbtqi_owned_business' | 'minority_owned_business' | 'none_of_these_apply' | 'prefer_not_to_answer' | 'women_owned_business'",
+    ).array(),
+  )
+    .or('null')
+    .describe(
+      'Whether the business is a minority-owned, women-owned, and/or LGBTQI+ -owned business.',
+    ),
   'monthly_estimated_revenue?': AccountMonthlyEstimatedRevenueSchema,
   'name?': type(
     type('string').narrow(
@@ -2461,9 +2465,9 @@ export const MandateMultiUseSchema = type({
 export type MandateMultiUseSchema = typeof MandateMultiUseSchema.infer
 
 export const MandateAcssDebitSchema = type({
-  'default_for?': type("'invoice' | 'subscription'[]").describe(
-    'List of Stripe products where this mandate can be selected automatically.',
-  ),
+  'default_for?': type("'invoice' | 'subscription'")
+    .array()
+    .describe('List of Stripe products where this mandate can be selected automatically.'),
   'interval_description?': type(
     type('string').narrow(
       (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
@@ -4354,10 +4358,12 @@ export type DisputeEnhancedEligibilityMastercardComplianceSchema =
 
 export const DisputeEnhancedEligibilityVisaCompellingEvidence3Schema = type({
   required_actions: type(
-    "'missing_customer_identifiers' | 'missing_disputed_transaction_description' | 'missing_merchandise_or_services' | 'missing_prior_undisputed_transaction_description' | 'missing_prior_undisputed_transactions'[]",
-  ).describe(
-    'List of actions required to qualify dispute for Visa Compelling Evidence 3.0 evidence submission.',
-  ),
+    "'missing_customer_identifiers' | 'missing_disputed_transaction_description' | 'missing_merchandise_or_services' | 'missing_prior_undisputed_transaction_description' | 'missing_prior_undisputed_transactions'",
+  )
+    .array()
+    .describe(
+      'List of actions required to qualify dispute for Visa Compelling Evidence 3.0 evidence submission.',
+    ),
   status: type("'not_qualified' | 'qualified' | 'requires_action'").describe(
     'Visa Compelling Evidence 3.0 eligibility status.',
   ),
@@ -4623,10 +4629,14 @@ export const IssuingCardholderRequirementsSchema = type({
     'If `disabled_reason` is present, all cards will decline authorizations with `cardholder_verification_required` reason.',
   ),
   'past_due?': type(
-    "'company.tax_id' | 'individual.card_issuing.user_terms_acceptance.date' | 'individual.card_issuing.user_terms_acceptance.ip' | 'individual.dob.day' | 'individual.dob.month' | 'individual.dob.year' | 'individual.first_name' | 'individual.last_name' | 'individual.verification.document'[] | null",
-  ).describe(
-    'Array of fields that need to be collected in order to verify and re-enable the cardholder.',
-  ),
+    type(
+      "'company.tax_id' | 'individual.card_issuing.user_terms_acceptance.date' | 'individual.card_issuing.user_terms_acceptance.ip' | 'individual.dob.day' | 'individual.dob.month' | 'individual.dob.year' | 'individual.first_name' | 'individual.last_name' | 'individual.verification.document'",
+    ).array(),
+  )
+    .or('null')
+    .describe(
+      'Array of fields that need to be collected in order to verify and re-enable the cardholder.',
+    ),
 }).describe('')
 
 export type IssuingCardholderRequirementsSchema = typeof IssuingCardholderRequirementsSchema.infer
@@ -4948,9 +4958,11 @@ export const IssuingCardholderSpendingLimitSchema = type({
 export type IssuingCardholderSpendingLimitSchema = typeof IssuingCardholderSpendingLimitSchema.infer
 
 export const IssuingCardholderAuthorizationControlsSchema = type({
-  'allowed_card_presences?': type("'not_present' | 'present'[] | null").describe(
-    'Array of card presence statuses from which authorizations will be allowed. Possible options are `present`, `not_present`. All other statuses will be blocked. Cannot be set with `blocked_card_presences`. Provide an empty value to unset this control.',
-  ),
+  'allowed_card_presences?': type(type("'not_present' | 'present'").array())
+    .or('null')
+    .describe(
+      'Array of card presence statuses from which authorizations will be allowed. Possible options are `present`, `not_present`. All other statuses will be blocked. Cannot be set with `blocked_card_presences`. Provide an empty value to unset this control.',
+    ),
   'allowed_categories?': type(
     type(
       type.enumerated(
@@ -5267,9 +5279,11 @@ export const IssuingCardholderAuthorizationControlsSchema = type({
     .describe(
       'Array of strings containing representing countries from which authorizations will be allowed. Authorizations from merchants in all other countries will be declined. Country codes should be ISO 3166 alpha-2 country codes (e.g. `US`). Cannot be set with `blocked_merchant_countries`. Provide an empty value to unset this control.',
     ),
-  'blocked_card_presences?': type("'not_present' | 'present'[] | null").describe(
-    'Array of card presence statuses from which authorizations will be declined. Possible options are `present`, `not_present`. Cannot be set with `allowed_card_presences`. Provide an empty value to unset this control.',
-  ),
+  'blocked_card_presences?': type(type("'not_present' | 'present'").array())
+    .or('null')
+    .describe(
+      'Array of card presence statuses from which authorizations will be declined. Possible options are `present`, `not_present`. Cannot be set with `allowed_card_presences`. Provide an empty value to unset this control.',
+    ),
   'blocked_categories?': type(
     type(
       type.enumerated(
@@ -5643,9 +5657,11 @@ export const IssuingCardholderSchema = type({
     .describe(
       "The cardholder's phone number. This is required for all cardholders who will be creating EU cards. See the [3D Secure documentation](https://docs.stripe.com/issuing/3d-secure#when-is-3d-secure-applied) for more details.",
     ),
-  'preferred_locales?': type("'de' | 'en' | 'es' | 'fr' | 'it'[] | null").describe(
-    'The cardholder’s preferred locales (languages), ordered by preference. Locales can be `de`, `en`, `es`, `fr`, or `it`.\n This changes the language of the [3D Secure flow](https://docs.stripe.com/issuing/3d-secure) and one-time password messages sent to the cardholder.',
-  ),
+  'preferred_locales?': type(type("'de' | 'en' | 'es' | 'fr' | 'it'").array())
+    .or('null')
+    .describe(
+      'The cardholder’s preferred locales (languages), ordered by preference. Locales can be `de`, `en`, `es`, `fr`, or `it`.\n This changes the language of the [3D Secure flow](https://docs.stripe.com/issuing/3d-secure) and one-time password messages sent to the cardholder.',
+    ),
   requirements: IssuingCardholderRequirementsSchema,
   'spending_controls?': type(IssuingCardholderAuthorizationControlsSchema)
     .or('null')
@@ -5779,11 +5795,19 @@ export type IssuingPersonalizationDesignPreferencesSchema =
 
 export const IssuingPersonalizationDesignRejectionReasonsSchema = type({
   'card_logo?': type(
-    "'geographic_location' | 'inappropriate' | 'network_name' | 'non_binary_image' | 'non_fiat_currency' | 'other' | 'other_entity' | 'promotional_material'[] | null",
-  ).describe('The reason(s) the card logo was rejected.'),
+    type(
+      "'geographic_location' | 'inappropriate' | 'network_name' | 'non_binary_image' | 'non_fiat_currency' | 'other' | 'other_entity' | 'promotional_material'",
+    ).array(),
+  )
+    .or('null')
+    .describe('The reason(s) the card logo was rejected.'),
   'carrier_text?': type(
-    "'geographic_location' | 'inappropriate' | 'network_name' | 'non_fiat_currency' | 'other' | 'other_entity' | 'promotional_material'[] | null",
-  ).describe('The reason(s) the carrier text was rejected.'),
+    type(
+      "'geographic_location' | 'inappropriate' | 'network_name' | 'non_fiat_currency' | 'other' | 'other_entity' | 'promotional_material'",
+    ).array(),
+  )
+    .or('null')
+    .describe('The reason(s) the carrier text was rejected.'),
 }).describe('')
 
 export type IssuingPersonalizationDesignRejectionReasonsSchema =
@@ -6270,9 +6294,11 @@ export const IssuingCardSpendingLimitSchema = type({
 export type IssuingCardSpendingLimitSchema = typeof IssuingCardSpendingLimitSchema.infer
 
 export const IssuingCardAuthorizationControlsSchema = type({
-  'allowed_card_presences?': type("'not_present' | 'present'[] | null").describe(
-    'Array of card presence statuses from which authorizations will be allowed. Possible options are `present`, `not_present`. All other statuses will be blocked. Cannot be set with `blocked_card_presences`. Provide an empty value to unset this control.',
-  ),
+  'allowed_card_presences?': type(type("'not_present' | 'present'").array())
+    .or('null')
+    .describe(
+      'Array of card presence statuses from which authorizations will be allowed. Possible options are `present`, `not_present`. All other statuses will be blocked. Cannot be set with `blocked_card_presences`. Provide an empty value to unset this control.',
+    ),
   'allowed_categories?': type(
     type(
       type.enumerated(
@@ -6589,9 +6615,11 @@ export const IssuingCardAuthorizationControlsSchema = type({
     .describe(
       'Array of strings containing representing countries from which authorizations will be allowed. Authorizations from merchants in all other countries will be declined. Country codes should be ISO 3166 alpha-2 country codes (e.g. `US`). Cannot be set with `blocked_merchant_countries`. Provide an empty value to unset this control.',
     ),
-  'blocked_card_presences?': type("'not_present' | 'present'[] | null").describe(
-    'Array of card presence statuses from which authorizations will be declined. Possible options are `present`, `not_present`. Cannot be set with `allowed_card_presences`. Provide an empty value to unset this control.',
-  ),
+  'blocked_card_presences?': type(type("'not_present' | 'present'").array())
+    .or('null')
+    .describe(
+      'Array of card presence statuses from which authorizations will be declined. Possible options are `present`, `not_present`. Cannot be set with `allowed_card_presences`. Provide an empty value to unset this control.',
+    ),
   'blocked_categories?': type(
     type(
       type.enumerated(
@@ -10143,9 +10171,9 @@ export const PaymentMethodDetailsPaynowSchema = type({
 export type PaymentMethodDetailsPaynowSchema = typeof PaymentMethodDetailsPaynowSchema.infer
 
 export const PaypalSellerProtectionSchema = type({
-  'dispute_categories?': type("'fraudulent' | 'product_not_received'[] | null").describe(
-    'An array of conditions that are covered for the transaction, if applicable.',
-  ),
+  'dispute_categories?': type(type("'fraudulent' | 'product_not_received'").array())
+    .or('null')
+    .describe('An array of conditions that are covered for the transaction, if applicable.'),
   status: type("'eligible' | 'not_eligible' | 'partially_eligible'").describe(
     "Indicates whether the transaction is eligible for PayPal's seller protection.",
   ),
@@ -10882,8 +10910,10 @@ export const FundingInstructionsBankTransferFinancialAddressSchema = type({
   'sort_code?': FundingInstructionsBankTransferSortCodeRecordSchema,
   'spei?': FundingInstructionsBankTransferSpeiRecordSchema,
   'supported_networks?': type(
-    "'ach' | 'bacs' | 'chaps' | 'domestic_wire_us' | 'fps' | 'sepa' | 'spei' | 'swift' | 'zengin'[]",
-  ).describe('The payment networks supported by this FinancialAddress'),
+    "'ach' | 'bacs' | 'chaps' | 'domestic_wire_us' | 'fps' | 'sepa' | 'spei' | 'swift' | 'zengin'",
+  )
+    .array()
+    .describe('The payment networks supported by this FinancialAddress'),
   'swift?': FundingInstructionsBankTransferSwiftRecordSchema,
   type: type("'aba' | 'iban' | 'sort_code' | 'spei' | 'swift' | 'zengin'").describe(
     'The type of financial address',
@@ -11910,10 +11940,12 @@ export type PaymentMethodOptionsCustomerBalanceEuBankAccountSchema =
 export const PaymentMethodOptionsCustomerBalanceBankTransferSchema = type({
   'eu_bank_transfer?': PaymentMethodOptionsCustomerBalanceEuBankAccountSchema,
   'requested_address_types?': type(
-    "'aba' | 'iban' | 'sepa' | 'sort_code' | 'spei' | 'swift' | 'zengin'[]",
-  ).describe(
-    'List of address types that should be returned in the financial_addresses response. If not specified, all valid types will be returned.\n\nPermitted values include: `sort_code`, `zengin`, `iban`, or `spei`.',
-  ),
+    "'aba' | 'iban' | 'sepa' | 'sort_code' | 'spei' | 'swift' | 'zengin'",
+  )
+    .array()
+    .describe(
+      'List of address types that should be returned in the financial_addresses response. If not specified, all valid types will be returned.\n\nPermitted values include: `sort_code`, `zengin`, `iban`, or `spei`.',
+    ),
   'type?': type(
     "'eu_bank_transfer' | 'gb_bank_transfer' | 'jp_bank_transfer' | 'mx_bank_transfer' | 'us_bank_transfer' | null",
   ).describe(
@@ -12393,9 +12425,11 @@ export type PaymentMethodOptionsUpiSchema = typeof PaymentMethodOptionsUpiSchema
 
 export const PaymentFlowsPrivatePaymentMethodsFinancialConnectionsCommonLinkedAccountOptionsFiltersSchema =
   type({
-    'account_subcategories?': type("'checking' | 'savings'[]").describe(
-      'The account subcategories to use to filter for possible accounts to link. Valid subcategories are `checking` and `savings`.',
-    ),
+    'account_subcategories?': type("'checking' | 'savings'")
+      .array()
+      .describe(
+        'The account subcategories to use to filter for possible accounts to link. Valid subcategories are `checking` and `savings`.',
+      ),
   }).describe('')
 
 export type PaymentFlowsPrivatePaymentMethodsFinancialConnectionsCommonLinkedAccountOptionsFiltersSchema =
@@ -12404,12 +12438,14 @@ export type PaymentFlowsPrivatePaymentMethodsFinancialConnectionsCommonLinkedAcc
 export const LinkedAccountOptionsCommonSchema = type({
   'filters?':
     PaymentFlowsPrivatePaymentMethodsFinancialConnectionsCommonLinkedAccountOptionsFiltersSchema,
-  'permissions?': type("'balances' | 'ownership' | 'payment_method' | 'transactions'[]").describe(
-    'The list of permissions to request. The `payment_method` permission must be included.',
-  ),
-  'prefetch?': type("'balances' | 'ownership' | 'transactions'[] | null").describe(
-    'Data features requested to be retrieved upon account creation.',
-  ),
+  'permissions?': type("'balances' | 'ownership' | 'payment_method' | 'transactions'")
+    .array()
+    .describe(
+      'The list of permissions to request. The `payment_method` permission must be included.',
+    ),
+  'prefetch?': type(type("'balances' | 'ownership' | 'transactions'").array())
+    .or('null')
+    .describe('Data features requested to be retrieved upon account creation.'),
   'return_url?': type('string')
     .narrow((data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'))
     .describe(
@@ -14443,9 +14479,9 @@ export const SetupIntentPaymentMethodOptionsMandateOptionsAcssDebitSchema = type
   'custom_mandate_url?': type('string')
     .narrow((data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'))
     .describe('A URL for custom mandate text'),
-  'default_for?': type("'invoice' | 'subscription'[]").describe(
-    'List of Stripe products where this mandate can be selected automatically.',
-  ),
+  'default_for?': type("'invoice' | 'subscription'")
+    .array()
+    .describe('List of Stripe products where this mandate can be selected automatically.'),
   'interval_description?': type(
     type('string').narrow(
       (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
@@ -15697,7 +15733,7 @@ export const UsBankAccountNetworksSchema = type({
   )
     .or('null')
     .describe('The preferred network.'),
-  supported: type("'ach' | 'us_domestic_wire'[]").describe('All supported networks.'),
+  supported: type("'ach' | 'us_domestic_wire'").array().describe('All supported networks.'),
 }).describe('')
 
 export type UsBankAccountNetworksSchema = typeof UsBankAccountNetworksSchema.infer
@@ -17558,9 +17594,11 @@ export const InvoicePaymentMethodOptionsUpiSchema = type({
 export type InvoicePaymentMethodOptionsUpiSchema = typeof InvoicePaymentMethodOptionsUpiSchema.infer
 
 export const InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsFiltersSchema = type({
-  'account_subcategories?': type("'checking' | 'savings'[]").describe(
-    'The account subcategories to use to filter for possible accounts to link. Valid subcategories are `checking` and `savings`.',
-  ),
+  'account_subcategories?': type("'checking' | 'savings'")
+    .array()
+    .describe(
+      'The account subcategories to use to filter for possible accounts to link. Valid subcategories are `checking` and `savings`.',
+    ),
 }).describe('')
 
 export type InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsFiltersSchema =
@@ -17568,12 +17606,14 @@ export type InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsFiltersS
 
 export const InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsSchema = type({
   'filters?': InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsFiltersSchema,
-  'permissions?': type("'balances' | 'ownership' | 'payment_method' | 'transactions'[]").describe(
-    'The list of permissions to request. The `payment_method` permission must be included.',
-  ),
-  'prefetch?': type("'balances' | 'ownership' | 'transactions'[] | null").describe(
-    'Data features requested to be retrieved upon account creation.',
-  ),
+  'permissions?': type("'balances' | 'ownership' | 'payment_method' | 'transactions'")
+    .array()
+    .describe(
+      'The list of permissions to request. The `payment_method` permission must be included.',
+    ),
+  'prefetch?': type(type("'balances' | 'ownership' | 'transactions'").array())
+    .or('null')
+    .describe('Data features requested to be retrieved upon account creation.'),
 }).describe('')
 
 export type InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsSchema =
@@ -19031,8 +19071,12 @@ export type PersonRequirementsSchema = typeof PersonRequirementsSchema.infer
 
 export const PersonEthnicityDetailsSchema = type({
   'ethnicity?': type(
-    "'cuban' | 'hispanic_or_latino' | 'mexican' | 'not_hispanic_or_latino' | 'other_hispanic_or_latino' | 'prefer_not_to_answer' | 'puerto_rican'[] | null",
-  ).describe('The persons ethnicity'),
+    type(
+      "'cuban' | 'hispanic_or_latino' | 'mexican' | 'not_hispanic_or_latino' | 'other_hispanic_or_latino' | 'prefer_not_to_answer' | 'puerto_rican'",
+    ).array(),
+  )
+    .or('null')
+    .describe('The persons ethnicity'),
   'ethnicity_other?': type(
     type('string').narrow(
       (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
@@ -19611,11 +19655,11 @@ export const TransferScheduleSchema = type({
     .describe(
       "The day of the week funds will be paid out, of the style 'monday', 'tuesday', etc. Only shown if `interval` is weekly.",
     ),
-  'weekly_payout_days?': type(
-    "'friday' | 'monday' | 'thursday' | 'tuesday' | 'wednesday'[]",
-  ).describe(
-    'The days of the week when available funds are paid out, specified as an array, for example, [`monday`, `tuesday`]. Only shown if `interval` is weekly.',
-  ),
+  'weekly_payout_days?': type("'friday' | 'monday' | 'thursday' | 'tuesday' | 'wednesday'")
+    .array()
+    .describe(
+      'The days of the week when available funds are paid out, specified as an array, for example, [`monday`, `tuesday`]. Only shown if `interval` is weekly.',
+    ),
 }).describe('')
 
 export type TransferScheduleSchema = typeof TransferScheduleSchema.infer
@@ -20241,7 +20285,7 @@ export const AccountSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -20427,7 +20471,7 @@ export const AccountSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -20530,7 +20574,7 @@ export const AccountSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -21387,7 +21431,7 @@ export const AccountSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -24704,7 +24748,7 @@ export const AccountSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -25238,7 +25282,7 @@ export const AccountSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -28252,7 +28296,7 @@ export const AccountSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -29053,7 +29097,7 @@ export const BankAccountSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -29239,7 +29283,7 @@ export const BankAccountSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -29342,7 +29386,7 @@ export const BankAccountSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -30199,7 +30243,7 @@ export const BankAccountSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -33516,7 +33560,7 @@ export const BankAccountSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -34050,7 +34094,7 @@ export const BankAccountSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -37064,7 +37108,7 @@ export const BankAccountSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -37865,7 +37909,7 @@ export const CustomerSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -38051,7 +38095,7 @@ export const CustomerSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -38154,7 +38198,7 @@ export const CustomerSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -39011,7 +39055,7 @@ export const CustomerSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -42328,7 +42372,7 @@ export const CustomerSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -42862,7 +42906,7 @@ export const CustomerSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -45876,7 +45920,7 @@ export const CustomerSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -46677,7 +46721,7 @@ export const CardSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -46863,7 +46907,7 @@ export const CardSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -46966,7 +47010,7 @@ export const CardSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -47823,7 +47867,7 @@ export const CardSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -51140,7 +51184,7 @@ export const CardSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -51674,7 +51718,7 @@ export const CardSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -54688,7 +54732,7 @@ export const CardSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -55489,7 +55533,7 @@ export const DiscountSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -55675,7 +55719,7 @@ export const DiscountSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -55778,7 +55822,7 @@ export const DiscountSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -56635,7 +56679,7 @@ export const DiscountSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -59952,7 +59996,7 @@ export const DiscountSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -60486,7 +60530,7 @@ export const DiscountSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -63500,7 +63544,7 @@ export const DiscountSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -64301,7 +64345,7 @@ export const PromotionCodeSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -64487,7 +64531,7 @@ export const PromotionCodeSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -64590,7 +64634,7 @@ export const PromotionCodeSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -65447,7 +65491,7 @@ export const PromotionCodeSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -68764,7 +68808,7 @@ export const PromotionCodeSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -69298,7 +69342,7 @@ export const PromotionCodeSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -72312,7 +72356,7 @@ export const PromotionCodeSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -73113,7 +73157,7 @@ export const InvoiceSettingCustomerSettingSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -73299,7 +73343,7 @@ export const InvoiceSettingCustomerSettingSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -73402,7 +73446,7 @@ export const InvoiceSettingCustomerSettingSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -74259,7 +74303,7 @@ export const InvoiceSettingCustomerSettingSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -77576,7 +77620,7 @@ export const InvoiceSettingCustomerSettingSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -78110,7 +78154,7 @@ export const InvoiceSettingCustomerSettingSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -81124,7 +81168,7 @@ export const InvoiceSettingCustomerSettingSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -81925,7 +81969,7 @@ export const PaymentMethodSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -82111,7 +82155,7 @@ export const PaymentMethodSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -82214,7 +82258,7 @@ export const PaymentMethodSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -83071,7 +83115,7 @@ export const PaymentMethodSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -86388,7 +86432,7 @@ export const PaymentMethodSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -86922,7 +86966,7 @@ export const PaymentMethodSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -89936,7 +89980,7 @@ export const PaymentMethodSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -90737,7 +90781,7 @@ export const PaymentMethodCardSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -90923,7 +90967,7 @@ export const PaymentMethodCardSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -91026,7 +91070,7 @@ export const PaymentMethodCardSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -91883,7 +91927,7 @@ export const PaymentMethodCardSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -95200,7 +95244,7 @@ export const PaymentMethodCardSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -95734,7 +95778,7 @@ export const PaymentMethodCardSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -98748,7 +98792,7 @@ export const PaymentMethodCardSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -99549,7 +99593,7 @@ export const PaymentMethodCardGeneratedCardSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -99735,7 +99779,7 @@ export const PaymentMethodCardGeneratedCardSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -99838,7 +99882,7 @@ export const PaymentMethodCardGeneratedCardSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -100695,7 +100739,7 @@ export const PaymentMethodCardGeneratedCardSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -104012,7 +104056,7 @@ export const PaymentMethodCardGeneratedCardSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -104546,7 +104590,7 @@ export const PaymentMethodCardGeneratedCardSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -107560,7 +107604,7 @@ export const PaymentMethodCardGeneratedCardSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -108361,7 +108405,7 @@ export const SetupAttemptSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -108547,7 +108591,7 @@ export const SetupAttemptSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -108650,7 +108694,7 @@ export const SetupAttemptSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -109507,7 +109551,7 @@ export const SetupAttemptSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -112824,7 +112868,7 @@ export const SetupAttemptSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -113358,7 +113402,7 @@ export const SetupAttemptSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -116372,7 +116416,7 @@ export const SetupAttemptSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -117173,7 +117217,7 @@ export const SetupAttemptPaymentMethodDetailsSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -117359,7 +117403,7 @@ export const SetupAttemptPaymentMethodDetailsSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -117462,7 +117506,7 @@ export const SetupAttemptPaymentMethodDetailsSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -118319,7 +118363,7 @@ export const SetupAttemptPaymentMethodDetailsSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -121636,7 +121680,7 @@ export const SetupAttemptPaymentMethodDetailsSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -122170,7 +122214,7 @@ export const SetupAttemptPaymentMethodDetailsSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -125184,7 +125228,7 @@ export const SetupAttemptPaymentMethodDetailsSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -125986,7 +126030,7 @@ export const SetupAttemptPaymentMethodDetailsBancontactSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -126172,7 +126216,7 @@ export const SetupAttemptPaymentMethodDetailsBancontactSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -126275,7 +126319,7 @@ export const SetupAttemptPaymentMethodDetailsBancontactSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -127132,7 +127176,7 @@ export const SetupAttemptPaymentMethodDetailsBancontactSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -130449,7 +130493,7 @@ export const SetupAttemptPaymentMethodDetailsBancontactSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -130983,7 +131027,7 @@ export const SetupAttemptPaymentMethodDetailsBancontactSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -133997,7 +134041,7 @@ export const SetupAttemptPaymentMethodDetailsBancontactSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -134799,7 +134843,7 @@ export const MandateSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -134985,7 +135029,7 @@ export const MandateSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -135088,7 +135132,7 @@ export const MandateSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -135945,7 +135989,7 @@ export const MandateSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -139262,7 +139306,7 @@ export const MandateSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -139796,7 +139840,7 @@ export const MandateSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -142810,7 +142854,7 @@ export const MandateSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -143611,7 +143655,7 @@ export const SetupAttemptPaymentMethodDetailsCardPresentSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -143797,7 +143841,7 @@ export const SetupAttemptPaymentMethodDetailsCardPresentSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -143900,7 +143944,7 @@ export const SetupAttemptPaymentMethodDetailsCardPresentSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -144757,7 +144801,7 @@ export const SetupAttemptPaymentMethodDetailsCardPresentSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -148074,7 +148118,7 @@ export const SetupAttemptPaymentMethodDetailsCardPresentSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -148608,7 +148652,7 @@ export const SetupAttemptPaymentMethodDetailsCardPresentSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -151622,7 +151666,7 @@ export const SetupAttemptPaymentMethodDetailsCardPresentSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -152424,7 +152468,7 @@ export const SetupAttemptPaymentMethodDetailsIdealSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -152610,7 +152654,7 @@ export const SetupAttemptPaymentMethodDetailsIdealSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -152713,7 +152757,7 @@ export const SetupAttemptPaymentMethodDetailsIdealSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -153570,7 +153614,7 @@ export const SetupAttemptPaymentMethodDetailsIdealSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -156887,7 +156931,7 @@ export const SetupAttemptPaymentMethodDetailsIdealSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -157421,7 +157465,7 @@ export const SetupAttemptPaymentMethodDetailsIdealSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -160435,7 +160479,7 @@ export const SetupAttemptPaymentMethodDetailsIdealSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -161237,7 +161281,7 @@ export const SetupAttemptPaymentMethodDetailsSofortSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -161423,7 +161467,7 @@ export const SetupAttemptPaymentMethodDetailsSofortSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -161526,7 +161570,7 @@ export const SetupAttemptPaymentMethodDetailsSofortSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -162383,7 +162427,7 @@ export const SetupAttemptPaymentMethodDetailsSofortSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -165700,7 +165744,7 @@ export const SetupAttemptPaymentMethodDetailsSofortSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -166234,7 +166278,7 @@ export const SetupAttemptPaymentMethodDetailsSofortSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -169248,7 +169292,7 @@ export const SetupAttemptPaymentMethodDetailsSofortSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -170050,7 +170094,7 @@ export const ApiErrorsSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -170236,7 +170280,7 @@ export const ApiErrorsSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -170339,7 +170383,7 @@ export const ApiErrorsSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -171196,7 +171240,7 @@ export const ApiErrorsSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -174513,7 +174557,7 @@ export const ApiErrorsSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -175047,7 +175091,7 @@ export const ApiErrorsSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -178061,7 +178105,7 @@ export const ApiErrorsSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -178862,7 +178906,7 @@ export const PaymentIntentSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -179048,7 +179092,7 @@ export const PaymentIntentSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -179151,7 +179195,7 @@ export const PaymentIntentSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -180008,7 +180052,7 @@ export const PaymentIntentSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -183325,7 +183369,7 @@ export const PaymentIntentSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -183859,7 +183903,7 @@ export const PaymentIntentSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -186873,7 +186917,7 @@ export const PaymentIntentSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -187674,7 +187718,7 @@ export const ChargeSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -187860,7 +187904,7 @@ export const ChargeSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -187963,7 +188007,7 @@ export const ChargeSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -188820,7 +188864,7 @@ export const ChargeSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -192137,7 +192181,7 @@ export const ChargeSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -192671,7 +192715,7 @@ export const ChargeSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -195685,7 +195729,7 @@ export const ChargeSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -196486,7 +196530,7 @@ export const ApplicationFeeSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -196672,7 +196716,7 @@ export const ApplicationFeeSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -196775,7 +196819,7 @@ export const ApplicationFeeSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -197632,7 +197676,7 @@ export const ApplicationFeeSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -200949,7 +200993,7 @@ export const ApplicationFeeSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -201483,7 +201527,7 @@ export const ApplicationFeeSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -204497,7 +204541,7 @@ export const ApplicationFeeSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -205298,7 +205342,7 @@ export const BalanceTransactionSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -205484,7 +205528,7 @@ export const BalanceTransactionSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -205587,7 +205631,7 @@ export const BalanceTransactionSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -206444,7 +206488,7 @@ export const BalanceTransactionSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -209761,7 +209805,7 @@ export const BalanceTransactionSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -210295,7 +210339,7 @@ export const BalanceTransactionSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -213309,7 +213353,7 @@ export const BalanceTransactionSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -214110,7 +214154,7 @@ export const ConnectCollectionTransferSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -214296,7 +214340,7 @@ export const ConnectCollectionTransferSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -214399,7 +214443,7 @@ export const ConnectCollectionTransferSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -215256,7 +215300,7 @@ export const ConnectCollectionTransferSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -218573,7 +218617,7 @@ export const ConnectCollectionTransferSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -219107,7 +219151,7 @@ export const ConnectCollectionTransferSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -222121,7 +222165,7 @@ export const ConnectCollectionTransferSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -222922,7 +222966,7 @@ export const CustomerCashBalanceTransactionSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -223108,7 +223152,7 @@ export const CustomerCashBalanceTransactionSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -223211,7 +223255,7 @@ export const CustomerCashBalanceTransactionSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -224068,7 +224112,7 @@ export const CustomerCashBalanceTransactionSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -227385,7 +227429,7 @@ export const CustomerCashBalanceTransactionSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -227919,7 +227963,7 @@ export const CustomerCashBalanceTransactionSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -230933,7 +230977,7 @@ export const CustomerCashBalanceTransactionSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -231743,7 +231787,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceAdjustedForOve
           'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
         ],
         'available_payout_methods?': [
-          "'instant' | 'standard'[] | null",
+          [["'instant' | 'standard'", '[]'], '|', 'null'],
           '@',
           'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
         ],
@@ -231929,7 +231973,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceAdjustedForOve
         'external_accounts?': [
           {
             data: [
-              'BankAccountSchema | CardSchema[]',
+              ['BankAccountSchema | CardSchema', '[]'],
               '@',
               'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
             ],
@@ -232032,7 +232076,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceAdjustedForOve
             'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
           ),
         'available_payout_methods?': [
-          "'instant' | 'standard'[] | null",
+          [["'instant' | 'standard'", '[]'], '|', 'null'],
           '@',
           'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
         ],
@@ -232899,7 +232943,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceAdjustedForOve
           'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
         ],
         enhanced_eligibility_types: [
-          "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+          ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
           '@',
           'List of eligibility types that are included in `enhanced_evidence`.',
         ],
@@ -236223,7 +236267,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceAdjustedForOve
           .or('null')
           .describe('Payment method types that are excluded from this SetupIntent.'),
         'flow_directions?': [
-          "'inbound' | 'outbound'[] | null",
+          [["'inbound' | 'outbound'", '[]'], '|', 'null'],
           '@',
           'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
         ],
@@ -236759,7 +236803,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceAdjustedForOve
             'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
           ),
         'flow_directions?': [
-          "'inbound' | 'outbound'[] | null",
+          [["'inbound' | 'outbound'", '[]'], '|', 'null'],
           '@',
           'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
         ],
@@ -239787,7 +239831,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceAdjustedForOve
         'sources?': [
           {
             data: [
-              'BankAccountSchema | CardSchema | SourceSchema[]',
+              ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
               '@',
               'Details about each object.',
             ],
@@ -240606,7 +240650,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceAppliedToPayme
           'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
         ],
         'available_payout_methods?': [
-          "'instant' | 'standard'[] | null",
+          [["'instant' | 'standard'", '[]'], '|', 'null'],
           '@',
           'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
         ],
@@ -240792,7 +240836,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceAppliedToPayme
         'external_accounts?': [
           {
             data: [
-              'BankAccountSchema | CardSchema[]',
+              ['BankAccountSchema | CardSchema', '[]'],
               '@',
               'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
             ],
@@ -240895,7 +240939,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceAppliedToPayme
             'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
           ),
         'available_payout_methods?': [
-          "'instant' | 'standard'[] | null",
+          [["'instant' | 'standard'", '[]'], '|', 'null'],
           '@',
           'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
         ],
@@ -241762,7 +241806,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceAppliedToPayme
           'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
         ],
         enhanced_eligibility_types: [
-          "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+          ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
           '@',
           'List of eligibility types that are included in `enhanced_evidence`.',
         ],
@@ -245086,7 +245130,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceAppliedToPayme
           .or('null')
           .describe('Payment method types that are excluded from this SetupIntent.'),
         'flow_directions?': [
-          "'inbound' | 'outbound'[] | null",
+          [["'inbound' | 'outbound'", '[]'], '|', 'null'],
           '@',
           'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
         ],
@@ -245622,7 +245666,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceAppliedToPayme
             'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
           ),
         'flow_directions?': [
-          "'inbound' | 'outbound'[] | null",
+          [["'inbound' | 'outbound'", '[]'], '|', 'null'],
           '@',
           'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
         ],
@@ -248650,7 +248694,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceAppliedToPayme
         'sources?': [
           {
             data: [
-              'BankAccountSchema | CardSchema | SourceSchema[]',
+              ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
               '@',
               'Details about each object.',
             ],
@@ -249469,7 +249513,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceRefundedFromPa
           'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
         ],
         'available_payout_methods?': [
-          "'instant' | 'standard'[] | null",
+          [["'instant' | 'standard'", '[]'], '|', 'null'],
           '@',
           'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
         ],
@@ -249655,7 +249699,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceRefundedFromPa
         'external_accounts?': [
           {
             data: [
-              'BankAccountSchema | CardSchema[]',
+              ['BankAccountSchema | CardSchema', '[]'],
               '@',
               'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
             ],
@@ -249758,7 +249802,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceRefundedFromPa
             'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
           ),
         'available_payout_methods?': [
-          "'instant' | 'standard'[] | null",
+          [["'instant' | 'standard'", '[]'], '|', 'null'],
           '@',
           'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
         ],
@@ -250625,7 +250669,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceRefundedFromPa
           'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
         ],
         enhanced_eligibility_types: [
-          "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+          ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
           '@',
           'List of eligibility types that are included in `enhanced_evidence`.',
         ],
@@ -253949,7 +253993,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceRefundedFromPa
           .or('null')
           .describe('Payment method types that are excluded from this SetupIntent.'),
         'flow_directions?': [
-          "'inbound' | 'outbound'[] | null",
+          [["'inbound' | 'outbound'", '[]'], '|', 'null'],
           '@',
           'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
         ],
@@ -254485,7 +254529,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceRefundedFromPa
             'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
           ),
         'flow_directions?': [
-          "'inbound' | 'outbound'[] | null",
+          [["'inbound' | 'outbound'", '[]'], '|', 'null'],
           '@',
           'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
         ],
@@ -257513,7 +257557,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceRefundedFromPa
         'sources?': [
           {
             data: [
-              'BankAccountSchema | CardSchema | SourceSchema[]',
+              ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
               '@',
               'Details about each object.',
             ],
@@ -258324,7 +258368,7 @@ export const RefundSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -258510,7 +258554,7 @@ export const RefundSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -258613,7 +258657,7 @@ export const RefundSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -259470,7 +259514,7 @@ export const RefundSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -262787,7 +262831,7 @@ export const RefundSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -263321,7 +263365,7 @@ export const RefundSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -266335,7 +266379,7 @@ export const RefundSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -267136,7 +267180,7 @@ export const TransferReversalSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -267322,7 +267366,7 @@ export const TransferReversalSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -267425,7 +267469,7 @@ export const TransferReversalSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -268282,7 +268326,7 @@ export const TransferReversalSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -271599,7 +271643,7 @@ export const TransferReversalSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -272133,7 +272177,7 @@ export const TransferReversalSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -275147,7 +275191,7 @@ export const TransferReversalSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -275948,7 +275992,7 @@ export const TransferSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -276134,7 +276178,7 @@ export const TransferSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -276237,7 +276281,7 @@ export const TransferSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -277094,7 +277138,7 @@ export const TransferSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -280411,7 +280455,7 @@ export const TransferSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -280945,7 +280989,7 @@ export const TransferSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -283959,7 +284003,7 @@ export const TransferSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -284769,7 +284813,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceTransferredToB
           'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
         ],
         'available_payout_methods?': [
-          "'instant' | 'standard'[] | null",
+          [["'instant' | 'standard'", '[]'], '|', 'null'],
           '@',
           'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
         ],
@@ -284955,7 +284999,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceTransferredToB
         'external_accounts?': [
           {
             data: [
-              'BankAccountSchema | CardSchema[]',
+              ['BankAccountSchema | CardSchema', '[]'],
               '@',
               'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
             ],
@@ -285058,7 +285102,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceTransferredToB
             'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
           ),
         'available_payout_methods?': [
-          "'instant' | 'standard'[] | null",
+          [["'instant' | 'standard'", '[]'], '|', 'null'],
           '@',
           'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
         ],
@@ -285925,7 +285969,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceTransferredToB
           'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
         ],
         enhanced_eligibility_types: [
-          "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+          ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
           '@',
           'List of eligibility types that are included in `enhanced_evidence`.',
         ],
@@ -289249,7 +289293,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceTransferredToB
           .or('null')
           .describe('Payment method types that are excluded from this SetupIntent.'),
         'flow_directions?': [
-          "'inbound' | 'outbound'[] | null",
+          [["'inbound' | 'outbound'", '[]'], '|', 'null'],
           '@',
           'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
         ],
@@ -289785,7 +289829,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceTransferredToB
             'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
           ),
         'flow_directions?': [
-          "'inbound' | 'outbound'[] | null",
+          [["'inbound' | 'outbound'", '[]'], '|', 'null'],
           '@',
           'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
         ],
@@ -292813,7 +292857,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceTransferredToB
         'sources?': [
           {
             data: [
-              'BankAccountSchema | CardSchema | SourceSchema[]',
+              ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
               '@',
               'Details about each object.',
             ],
@@ -293632,7 +293676,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceUnappliedFromP
           'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
         ],
         'available_payout_methods?': [
-          "'instant' | 'standard'[] | null",
+          [["'instant' | 'standard'", '[]'], '|', 'null'],
           '@',
           'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
         ],
@@ -293818,7 +293862,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceUnappliedFromP
         'external_accounts?': [
           {
             data: [
-              'BankAccountSchema | CardSchema[]',
+              ['BankAccountSchema | CardSchema', '[]'],
               '@',
               'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
             ],
@@ -293921,7 +293965,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceUnappliedFromP
             'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
           ),
         'available_payout_methods?': [
-          "'instant' | 'standard'[] | null",
+          [["'instant' | 'standard'", '[]'], '|', 'null'],
           '@',
           'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
         ],
@@ -294788,7 +294832,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceUnappliedFromP
           'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
         ],
         enhanced_eligibility_types: [
-          "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+          ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
           '@',
           'List of eligibility types that are included in `enhanced_evidence`.',
         ],
@@ -298112,7 +298156,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceUnappliedFromP
           .or('null')
           .describe('Payment method types that are excluded from this SetupIntent.'),
         'flow_directions?': [
-          "'inbound' | 'outbound'[] | null",
+          [["'inbound' | 'outbound'", '[]'], '|', 'null'],
           '@',
           'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
         ],
@@ -298648,7 +298692,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceUnappliedFromP
             'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
           ),
         'flow_directions?': [
-          "'inbound' | 'outbound'[] | null",
+          [["'inbound' | 'outbound'", '[]'], '|', 'null'],
           '@',
           'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
         ],
@@ -301676,7 +301720,7 @@ export const CustomerBalanceResourceCashBalanceTransactionResourceUnappliedFromP
         'sources?': [
           {
             data: [
-              'BankAccountSchema | CardSchema | SourceSchema[]',
+              ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
               '@',
               'Details about each object.',
             ],
@@ -302487,7 +302531,7 @@ export const DisputeSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -302673,7 +302717,7 @@ export const DisputeSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -302776,7 +302820,7 @@ export const DisputeSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -303633,7 +303677,7 @@ export const DisputeSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -306950,7 +306994,7 @@ export const DisputeSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -307484,7 +307528,7 @@ export const DisputeSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -310498,7 +310542,7 @@ export const DisputeSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -311299,7 +311343,7 @@ export const FeeRefundSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -311485,7 +311529,7 @@ export const FeeRefundSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -311588,7 +311632,7 @@ export const FeeRefundSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -312445,7 +312489,7 @@ export const FeeRefundSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -315762,7 +315806,7 @@ export const FeeRefundSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -316296,7 +316340,7 @@ export const FeeRefundSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -319310,7 +319354,7 @@ export const FeeRefundSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -320111,7 +320155,7 @@ export const IssuingAuthorizationSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -320297,7 +320341,7 @@ export const IssuingAuthorizationSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -320400,7 +320444,7 @@ export const IssuingAuthorizationSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -321257,7 +321301,7 @@ export const IssuingAuthorizationSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -324574,7 +324618,7 @@ export const IssuingAuthorizationSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -325108,7 +325152,7 @@ export const IssuingAuthorizationSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -328122,7 +328166,7 @@ export const IssuingAuthorizationSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -328923,7 +328967,7 @@ export const IssuingTransactionSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -329109,7 +329153,7 @@ export const IssuingTransactionSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -329212,7 +329256,7 @@ export const IssuingTransactionSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -330069,7 +330113,7 @@ export const IssuingTransactionSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -333386,7 +333430,7 @@ export const IssuingTransactionSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -333920,7 +333964,7 @@ export const IssuingTransactionSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -336934,7 +336978,7 @@ export const IssuingTransactionSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -337735,7 +337779,7 @@ export const IssuingDisputeSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -337921,7 +337965,7 @@ export const IssuingDisputeSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -338024,7 +338068,7 @@ export const IssuingDisputeSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -338881,7 +338925,7 @@ export const IssuingDisputeSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -342198,7 +342242,7 @@ export const IssuingDisputeSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -342732,7 +342776,7 @@ export const IssuingDisputeSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -345746,7 +345790,7 @@ export const IssuingDisputeSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -346547,7 +346591,7 @@ export const PayoutSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -346733,7 +346777,7 @@ export const PayoutSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -346836,7 +346880,7 @@ export const PayoutSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -347693,7 +347737,7 @@ export const PayoutSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -351010,7 +351054,7 @@ export const PayoutSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -351544,7 +351588,7 @@ export const PayoutSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -354558,7 +354602,7 @@ export const PayoutSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -355359,7 +355403,7 @@ export const TopupSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -355545,7 +355589,7 @@ export const TopupSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -355648,7 +355692,7 @@ export const TopupSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -356505,7 +356549,7 @@ export const TopupSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -359822,7 +359866,7 @@ export const TopupSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -360356,7 +360400,7 @@ export const TopupSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -363370,7 +363414,7 @@ export const TopupSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -364171,7 +364215,7 @@ export const PaymentMethodDetailsSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -364357,7 +364401,7 @@ export const PaymentMethodDetailsSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -364460,7 +364504,7 @@ export const PaymentMethodDetailsSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -365317,7 +365361,7 @@ export const PaymentMethodDetailsSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -368634,7 +368678,7 @@ export const PaymentMethodDetailsSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -369168,7 +369212,7 @@ export const PaymentMethodDetailsSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -372182,7 +372226,7 @@ export const PaymentMethodDetailsSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -372983,7 +373027,7 @@ export const PaymentMethodDetailsBancontactSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -373169,7 +373213,7 @@ export const PaymentMethodDetailsBancontactSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -373272,7 +373316,7 @@ export const PaymentMethodDetailsBancontactSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -374129,7 +374173,7 @@ export const PaymentMethodDetailsBancontactSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -377446,7 +377490,7 @@ export const PaymentMethodDetailsBancontactSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -377980,7 +378024,7 @@ export const PaymentMethodDetailsBancontactSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -380994,7 +381038,7 @@ export const PaymentMethodDetailsBancontactSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -381795,7 +381839,7 @@ export const PaymentMethodDetailsCardSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -381981,7 +382025,7 @@ export const PaymentMethodDetailsCardSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -382084,7 +382128,7 @@ export const PaymentMethodDetailsCardSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -382941,7 +382985,7 @@ export const PaymentMethodDetailsCardSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -386258,7 +386302,7 @@ export const PaymentMethodDetailsCardSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -386792,7 +386836,7 @@ export const PaymentMethodDetailsCardSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -389806,7 +389850,7 @@ export const PaymentMethodDetailsCardSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -390607,7 +390651,7 @@ export const PaymentMethodDetailsIdealSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -390793,7 +390837,7 @@ export const PaymentMethodDetailsIdealSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -390896,7 +390940,7 @@ export const PaymentMethodDetailsIdealSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -391753,7 +391797,7 @@ export const PaymentMethodDetailsIdealSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -395070,7 +395114,7 @@ export const PaymentMethodDetailsIdealSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -395604,7 +395648,7 @@ export const PaymentMethodDetailsIdealSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -398618,7 +398662,7 @@ export const PaymentMethodDetailsIdealSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -399419,7 +399463,7 @@ export const PaymentMethodDetailsSofortSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -399605,7 +399649,7 @@ export const PaymentMethodDetailsSofortSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -399708,7 +399752,7 @@ export const PaymentMethodDetailsSofortSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -400565,7 +400609,7 @@ export const PaymentMethodDetailsSofortSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -403882,7 +403926,7 @@ export const PaymentMethodDetailsSofortSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -404416,7 +404460,7 @@ export const PaymentMethodDetailsSofortSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -407430,7 +407474,7 @@ export const PaymentMethodDetailsSofortSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -408231,7 +408275,7 @@ export const PaymentMethodDetailsUsBankAccountSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -408417,7 +408461,7 @@ export const PaymentMethodDetailsUsBankAccountSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -408520,7 +408564,7 @@ export const PaymentMethodDetailsUsBankAccountSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -409377,7 +409421,7 @@ export const PaymentMethodDetailsUsBankAccountSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -412694,7 +412738,7 @@ export const PaymentMethodDetailsUsBankAccountSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -413228,7 +413272,7 @@ export const PaymentMethodDetailsUsBankAccountSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -416242,7 +416286,7 @@ export const PaymentMethodDetailsUsBankAccountSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -417044,7 +417088,7 @@ export const ReviewSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -417230,7 +417274,7 @@ export const ReviewSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -417333,7 +417377,7 @@ export const ReviewSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -418190,7 +418234,7 @@ export const ReviewSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -421507,7 +421551,7 @@ export const ReviewSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -422041,7 +422085,7 @@ export const ReviewSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -425055,7 +425099,7 @@ export const ReviewSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -425856,7 +425900,7 @@ export const ChargeTransferDataSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -426042,7 +426086,7 @@ export const ChargeTransferDataSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -426145,7 +426189,7 @@ export const ChargeTransferDataSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -427002,7 +427046,7 @@ export const ChargeTransferDataSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -430319,7 +430363,7 @@ export const ChargeTransferDataSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -430853,7 +430897,7 @@ export const ChargeTransferDataSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -433867,7 +433911,7 @@ export const ChargeTransferDataSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -434668,7 +434712,7 @@ export const PaymentRecordSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -434854,7 +434898,7 @@ export const PaymentRecordSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -434957,7 +435001,7 @@ export const PaymentRecordSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -435814,7 +435858,7 @@ export const PaymentRecordSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -439131,7 +439175,7 @@ export const PaymentRecordSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -439665,7 +439709,7 @@ export const PaymentRecordSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -442679,7 +442723,7 @@ export const PaymentRecordSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -443480,7 +443524,7 @@ export const PaymentsPrimitivesPaymentRecordsResourcePaymentMethodDetailsSchema 
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -443666,7 +443710,7 @@ export const PaymentsPrimitivesPaymentRecordsResourcePaymentMethodDetailsSchema 
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -443769,7 +443813,7 @@ export const PaymentsPrimitivesPaymentRecordsResourcePaymentMethodDetailsSchema 
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -444626,7 +444670,7 @@ export const PaymentsPrimitivesPaymentRecordsResourcePaymentMethodDetailsSchema 
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -447943,7 +447987,7 @@ export const PaymentsPrimitivesPaymentRecordsResourcePaymentMethodDetailsSchema 
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -448477,7 +448521,7 @@ export const PaymentsPrimitivesPaymentRecordsResourcePaymentMethodDetailsSchema 
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -451491,7 +451535,7 @@ export const PaymentsPrimitivesPaymentRecordsResourcePaymentMethodDetailsSchema 
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -452293,7 +452337,7 @@ export const PaymentMethodDetailsPaymentRecordBancontactSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -452479,7 +452523,7 @@ export const PaymentMethodDetailsPaymentRecordBancontactSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -452582,7 +452626,7 @@ export const PaymentMethodDetailsPaymentRecordBancontactSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -453439,7 +453483,7 @@ export const PaymentMethodDetailsPaymentRecordBancontactSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -456756,7 +456800,7 @@ export const PaymentMethodDetailsPaymentRecordBancontactSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -457290,7 +457334,7 @@ export const PaymentMethodDetailsPaymentRecordBancontactSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -460304,7 +460348,7 @@ export const PaymentMethodDetailsPaymentRecordBancontactSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -461106,7 +461150,7 @@ export const PaymentMethodDetailsPaymentRecordIdealSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -461292,7 +461336,7 @@ export const PaymentMethodDetailsPaymentRecordIdealSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -461395,7 +461439,7 @@ export const PaymentMethodDetailsPaymentRecordIdealSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -462252,7 +462296,7 @@ export const PaymentMethodDetailsPaymentRecordIdealSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -465569,7 +465613,7 @@ export const PaymentMethodDetailsPaymentRecordIdealSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -466103,7 +466147,7 @@ export const PaymentMethodDetailsPaymentRecordIdealSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -469117,7 +469161,7 @@ export const PaymentMethodDetailsPaymentRecordIdealSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -469919,7 +469963,7 @@ export const PaymentMethodDetailsPaymentRecordSofortSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -470105,7 +470149,7 @@ export const PaymentMethodDetailsPaymentRecordSofortSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -470208,7 +470252,7 @@ export const PaymentMethodDetailsPaymentRecordSofortSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -471065,7 +471109,7 @@ export const PaymentMethodDetailsPaymentRecordSofortSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -474382,7 +474426,7 @@ export const PaymentMethodDetailsPaymentRecordSofortSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -474916,7 +474960,7 @@ export const PaymentMethodDetailsPaymentRecordSofortSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -477930,7 +477974,7 @@ export const PaymentMethodDetailsPaymentRecordSofortSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -478732,7 +478776,7 @@ export const PaymentMethodDetailsPaymentRecordUsBankAccountSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -478918,7 +478962,7 @@ export const PaymentMethodDetailsPaymentRecordUsBankAccountSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -479021,7 +479065,7 @@ export const PaymentMethodDetailsPaymentRecordUsBankAccountSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -479878,7 +479922,7 @@ export const PaymentMethodDetailsPaymentRecordUsBankAccountSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -483195,7 +483239,7 @@ export const PaymentMethodDetailsPaymentRecordUsBankAccountSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -483729,7 +483773,7 @@ export const PaymentMethodDetailsPaymentRecordUsBankAccountSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -486743,7 +486787,7 @@ export const PaymentMethodDetailsPaymentRecordUsBankAccountSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -487545,7 +487589,7 @@ export const TransferDataSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -487731,7 +487775,7 @@ export const TransferDataSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -487834,7 +487878,7 @@ export const TransferDataSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -488691,7 +488735,7 @@ export const TransferDataSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -492008,7 +492052,7 @@ export const TransferDataSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -492542,7 +492586,7 @@ export const TransferDataSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -495556,7 +495600,7 @@ export const TransferDataSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -496357,7 +496401,7 @@ export const SetupIntentSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -496543,7 +496587,7 @@ export const SetupIntentSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -496646,7 +496690,7 @@ export const SetupIntentSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -497503,7 +497547,7 @@ export const SetupIntentSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -500820,7 +500864,7 @@ export const SetupIntentSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -501354,7 +501398,7 @@ export const SetupIntentSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -504368,7 +504412,7 @@ export const SetupIntentSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -505169,7 +505213,7 @@ export const PaymentMethodSepaDebitSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -505355,7 +505399,7 @@ export const PaymentMethodSepaDebitSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -505458,7 +505502,7 @@ export const PaymentMethodSepaDebitSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -506315,7 +506359,7 @@ export const PaymentMethodSepaDebitSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -509632,7 +509676,7 @@ export const PaymentMethodSepaDebitSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -510166,7 +510210,7 @@ export const PaymentMethodSepaDebitSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -513180,7 +513224,7 @@ export const PaymentMethodSepaDebitSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -513981,7 +514025,7 @@ export const SepaDebitGeneratedFromSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -514167,7 +514211,7 @@ export const SepaDebitGeneratedFromSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -514270,7 +514314,7 @@ export const SepaDebitGeneratedFromSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -515127,7 +515171,7 @@ export const SepaDebitGeneratedFromSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -518444,7 +518488,7 @@ export const SepaDebitGeneratedFromSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -518978,7 +519022,7 @@ export const SepaDebitGeneratedFromSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -521992,7 +522036,7 @@ export const SepaDebitGeneratedFromSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -522793,7 +522837,7 @@ export const SubscriptionSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -522979,7 +523023,7 @@ export const SubscriptionSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -523082,7 +523126,7 @@ export const SubscriptionSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -523939,7 +523983,7 @@ export const SubscriptionSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -527256,7 +527300,7 @@ export const SubscriptionSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -527790,7 +527834,7 @@ export const SubscriptionSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -530804,7 +530848,7 @@ export const SubscriptionSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -531605,7 +531649,7 @@ export const SubscriptionAutomaticTaxSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -531791,7 +531835,7 @@ export const SubscriptionAutomaticTaxSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -531894,7 +531938,7 @@ export const SubscriptionAutomaticTaxSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -532751,7 +532795,7 @@ export const SubscriptionAutomaticTaxSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -536068,7 +536112,7 @@ export const SubscriptionAutomaticTaxSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -536602,7 +536646,7 @@ export const SubscriptionAutomaticTaxSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -539616,7 +539660,7 @@ export const SubscriptionAutomaticTaxSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -540417,7 +540461,7 @@ export const ConnectAccountReferenceSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -540603,7 +540647,7 @@ export const ConnectAccountReferenceSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -540706,7 +540750,7 @@ export const ConnectAccountReferenceSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -541563,7 +541607,7 @@ export const ConnectAccountReferenceSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -544880,7 +544924,7 @@ export const ConnectAccountReferenceSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -545414,7 +545458,7 @@ export const ConnectAccountReferenceSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -548428,7 +548472,7 @@ export const ConnectAccountReferenceSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -549229,7 +549273,7 @@ export const SubscriptionsResourceSubscriptionInvoiceSettingsSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -549415,7 +549459,7 @@ export const SubscriptionsResourceSubscriptionInvoiceSettingsSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -549518,7 +549562,7 @@ export const SubscriptionsResourceSubscriptionInvoiceSettingsSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -550375,7 +550419,7 @@ export const SubscriptionsResourceSubscriptionInvoiceSettingsSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -553692,7 +553736,7 @@ export const SubscriptionsResourceSubscriptionInvoiceSettingsSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -554226,7 +554270,7 @@ export const SubscriptionsResourceSubscriptionInvoiceSettingsSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -557240,7 +557284,7 @@ export const SubscriptionsResourceSubscriptionInvoiceSettingsSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -558042,7 +558086,7 @@ export const TaxIdSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -558228,7 +558272,7 @@ export const TaxIdSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -558331,7 +558375,7 @@ export const TaxIdSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -559188,7 +559232,7 @@ export const TaxIdSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -562505,7 +562549,7 @@ export const TaxIdSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -563039,7 +563083,7 @@ export const TaxIdSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -566053,7 +566097,7 @@ export const TaxIdSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -566854,7 +566898,7 @@ export const TaxIDsOwnerSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -567040,7 +567084,7 @@ export const TaxIDsOwnerSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -567143,7 +567187,7 @@ export const TaxIDsOwnerSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -568000,7 +568044,7 @@ export const TaxIDsOwnerSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -571317,7 +571361,7 @@ export const TaxIDsOwnerSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -571851,7 +571895,7 @@ export const TaxIDsOwnerSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -574865,7 +574909,7 @@ export const TaxIDsOwnerSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -575666,7 +575710,7 @@ export const SubscriptionItemSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -575852,7 +575896,7 @@ export const SubscriptionItemSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -575955,7 +575999,7 @@ export const SubscriptionItemSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -576812,7 +576856,7 @@ export const SubscriptionItemSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -580129,7 +580173,7 @@ export const SubscriptionItemSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -580663,7 +580707,7 @@ export const SubscriptionItemSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -583677,7 +583721,7 @@ export const SubscriptionItemSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -584478,7 +584522,7 @@ export const InvoiceSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -584664,7 +584708,7 @@ export const InvoiceSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -584767,7 +584811,7 @@ export const InvoiceSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -585624,7 +585668,7 @@ export const InvoiceSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -588941,7 +588985,7 @@ export const InvoiceSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -589475,7 +589519,7 @@ export const InvoiceSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -592489,7 +592533,7 @@ export const InvoiceSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -593290,7 +593334,7 @@ export const AutomaticTaxSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -593476,7 +593520,7 @@ export const AutomaticTaxSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -593579,7 +593623,7 @@ export const AutomaticTaxSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -594436,7 +594480,7 @@ export const AutomaticTaxSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -597753,7 +597797,7 @@ export const AutomaticTaxSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -598287,7 +598331,7 @@ export const AutomaticTaxSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -601301,7 +601345,7 @@ export const AutomaticTaxSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -602102,7 +602146,7 @@ export const DeletedDiscountSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -602288,7 +602332,7 @@ export const DeletedDiscountSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -602391,7 +602435,7 @@ export const DeletedDiscountSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -603248,7 +603292,7 @@ export const DeletedDiscountSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -606565,7 +606609,7 @@ export const DeletedDiscountSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -607099,7 +607143,7 @@ export const DeletedDiscountSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -610113,7 +610157,7 @@ export const DeletedDiscountSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -610914,7 +610958,7 @@ export const InvoicesResourceFromInvoiceSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -611100,7 +611144,7 @@ export const InvoicesResourceFromInvoiceSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -611203,7 +611247,7 @@ export const InvoicesResourceFromInvoiceSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -612060,7 +612104,7 @@ export const InvoicesResourceFromInvoiceSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -615377,7 +615421,7 @@ export const InvoicesResourceFromInvoiceSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -615911,7 +615955,7 @@ export const InvoicesResourceFromInvoiceSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -618925,7 +618969,7 @@ export const InvoicesResourceFromInvoiceSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -619726,7 +619770,7 @@ export const LineItemSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -619912,7 +619956,7 @@ export const LineItemSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -620015,7 +620059,7 @@ export const LineItemSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -620872,7 +620916,7 @@ export const LineItemSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -624189,7 +624233,7 @@ export const LineItemSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -624723,7 +624767,7 @@ export const LineItemSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -627737,7 +627781,7 @@ export const LineItemSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -628538,7 +628582,7 @@ export const DiscountsResourceDiscountAmountSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -628724,7 +628768,7 @@ export const DiscountsResourceDiscountAmountSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -628827,7 +628871,7 @@ export const DiscountsResourceDiscountAmountSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -629684,7 +629728,7 @@ export const DiscountsResourceDiscountAmountSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -633001,7 +633045,7 @@ export const DiscountsResourceDiscountAmountSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -633535,7 +633579,7 @@ export const DiscountsResourceDiscountAmountSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -636549,7 +636593,7 @@ export const DiscountsResourceDiscountAmountSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -637351,7 +637395,7 @@ export const InvoicesResourcePretaxCreditAmountSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -637537,7 +637581,7 @@ export const InvoicesResourcePretaxCreditAmountSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -637640,7 +637684,7 @@ export const InvoicesResourcePretaxCreditAmountSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -638497,7 +638541,7 @@ export const InvoicesResourcePretaxCreditAmountSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -641814,7 +641858,7 @@ export const InvoicesResourcePretaxCreditAmountSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -642348,7 +642392,7 @@ export const InvoicesResourcePretaxCreditAmountSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -645362,7 +645406,7 @@ export const InvoicesResourcePretaxCreditAmountSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -646164,7 +646208,7 @@ export const BillingCreditBalanceTransactionSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -646350,7 +646394,7 @@ export const BillingCreditBalanceTransactionSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -646453,7 +646497,7 @@ export const BillingCreditBalanceTransactionSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -647310,7 +647354,7 @@ export const BillingCreditBalanceTransactionSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -650627,7 +650671,7 @@ export const BillingCreditBalanceTransactionSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -651161,7 +651205,7 @@ export const BillingCreditBalanceTransactionSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -654175,7 +654219,7 @@ export const BillingCreditBalanceTransactionSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -654977,7 +655021,7 @@ export const BillingCreditGrantsResourceBalanceCreditSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -655163,7 +655207,7 @@ export const BillingCreditGrantsResourceBalanceCreditSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -655266,7 +655310,7 @@ export const BillingCreditGrantsResourceBalanceCreditSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -656123,7 +656167,7 @@ export const BillingCreditGrantsResourceBalanceCreditSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -659440,7 +659484,7 @@ export const BillingCreditGrantsResourceBalanceCreditSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -659974,7 +660018,7 @@ export const BillingCreditGrantsResourceBalanceCreditSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -662988,7 +663032,7 @@ export const BillingCreditGrantsResourceBalanceCreditSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -663790,7 +663834,7 @@ export const BillingCreditGrantsResourceBalanceCreditsApplicationInvoiceVoidedSc
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -663976,7 +664020,7 @@ export const BillingCreditGrantsResourceBalanceCreditsApplicationInvoiceVoidedSc
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -664079,7 +664123,7 @@ export const BillingCreditGrantsResourceBalanceCreditsApplicationInvoiceVoidedSc
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -664936,7 +664980,7 @@ export const BillingCreditGrantsResourceBalanceCreditsApplicationInvoiceVoidedSc
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -668253,7 +668297,7 @@ export const BillingCreditGrantsResourceBalanceCreditsApplicationInvoiceVoidedSc
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -668787,7 +668831,7 @@ export const BillingCreditGrantsResourceBalanceCreditsApplicationInvoiceVoidedSc
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -671801,7 +671845,7 @@ export const BillingCreditGrantsResourceBalanceCreditsApplicationInvoiceVoidedSc
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -672603,7 +672647,7 @@ export const BillingCreditGrantSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -672789,7 +672833,7 @@ export const BillingCreditGrantSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -672892,7 +672936,7 @@ export const BillingCreditGrantSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -673749,7 +673793,7 @@ export const BillingCreditGrantSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -677066,7 +677110,7 @@ export const BillingCreditGrantSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -677600,7 +677644,7 @@ export const BillingCreditGrantSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -680614,7 +680658,7 @@ export const BillingCreditGrantSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -681415,7 +681459,7 @@ export const BillingCreditGrantsResourceBalanceDebitSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -681601,7 +681645,7 @@ export const BillingCreditGrantsResourceBalanceDebitSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -681704,7 +681748,7 @@ export const BillingCreditGrantsResourceBalanceDebitSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -682561,7 +682605,7 @@ export const BillingCreditGrantsResourceBalanceDebitSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -685878,7 +685922,7 @@ export const BillingCreditGrantsResourceBalanceDebitSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -686412,7 +686456,7 @@ export const BillingCreditGrantsResourceBalanceDebitSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -689426,7 +689470,7 @@ export const BillingCreditGrantsResourceBalanceDebitSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -690228,7 +690272,7 @@ export const BillingCreditGrantsResourceBalanceCreditsAppliedSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -690414,7 +690458,7 @@ export const BillingCreditGrantsResourceBalanceCreditsAppliedSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -690517,7 +690561,7 @@ export const BillingCreditGrantsResourceBalanceCreditsAppliedSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -691374,7 +691418,7 @@ export const BillingCreditGrantsResourceBalanceCreditsAppliedSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -694691,7 +694735,7 @@ export const BillingCreditGrantsResourceBalanceCreditsAppliedSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -695225,7 +695269,7 @@ export const BillingCreditGrantsResourceBalanceCreditsAppliedSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -698239,7 +698283,7 @@ export const BillingCreditGrantsResourceBalanceCreditsAppliedSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -699041,7 +699085,7 @@ export const BillingBillResourceInvoicingParentsInvoiceParentSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -699227,7 +699271,7 @@ export const BillingBillResourceInvoicingParentsInvoiceParentSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -699330,7 +699374,7 @@ export const BillingBillResourceInvoicingParentsInvoiceParentSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -700187,7 +700231,7 @@ export const BillingBillResourceInvoicingParentsInvoiceParentSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -703504,7 +703548,7 @@ export const BillingBillResourceInvoicingParentsInvoiceParentSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -704038,7 +704082,7 @@ export const BillingBillResourceInvoicingParentsInvoiceParentSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -707052,7 +707096,7 @@ export const BillingBillResourceInvoicingParentsInvoiceParentSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -707854,7 +707898,7 @@ export const BillingBillResourceInvoicingParentsInvoiceSubscriptionParentSchema 
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -708040,7 +708084,7 @@ export const BillingBillResourceInvoicingParentsInvoiceSubscriptionParentSchema 
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -708143,7 +708187,7 @@ export const BillingBillResourceInvoicingParentsInvoiceSubscriptionParentSchema 
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -709000,7 +709044,7 @@ export const BillingBillResourceInvoicingParentsInvoiceSubscriptionParentSchema 
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -712317,7 +712361,7 @@ export const BillingBillResourceInvoicingParentsInvoiceSubscriptionParentSchema 
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -712851,7 +712895,7 @@ export const BillingBillResourceInvoicingParentsInvoiceSubscriptionParentSchema 
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -715865,7 +715909,7 @@ export const BillingBillResourceInvoicingParentsInvoiceSubscriptionParentSchema 
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -716667,7 +716711,7 @@ export const InvoicePaymentSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -716853,7 +716897,7 @@ export const InvoicePaymentSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -716956,7 +717000,7 @@ export const InvoicePaymentSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -717813,7 +717857,7 @@ export const InvoicePaymentSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -721130,7 +721174,7 @@ export const InvoicePaymentSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -721664,7 +721708,7 @@ export const InvoicePaymentSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -724678,7 +724722,7 @@ export const InvoicePaymentSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -725479,7 +725523,7 @@ export const InvoicesPaymentsInvoicePaymentAssociatedPaymentSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -725665,7 +725709,7 @@ export const InvoicesPaymentsInvoicePaymentAssociatedPaymentSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -725768,7 +725812,7 @@ export const InvoicesPaymentsInvoicePaymentAssociatedPaymentSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -726625,7 +726669,7 @@ export const InvoicesPaymentsInvoicePaymentAssociatedPaymentSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -729942,7 +729986,7 @@ export const InvoicesPaymentsInvoicePaymentAssociatedPaymentSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -730476,7 +730520,7 @@ export const InvoicesPaymentsInvoicePaymentAssociatedPaymentSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -733490,7 +733534,7 @@ export const InvoicesPaymentsInvoicePaymentAssociatedPaymentSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -734292,7 +734336,7 @@ export const SubscriptionsResourcePendingUpdateSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -734478,7 +734522,7 @@ export const SubscriptionsResourcePendingUpdateSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -734581,7 +734625,7 @@ export const SubscriptionsResourcePendingUpdateSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -735438,7 +735482,7 @@ export const SubscriptionsResourcePendingUpdateSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -738755,7 +738799,7 @@ export const SubscriptionsResourcePendingUpdateSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -739289,7 +739333,7 @@ export const SubscriptionsResourcePendingUpdateSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -742303,7 +742347,7 @@ export const SubscriptionsResourcePendingUpdateSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -743105,7 +743149,7 @@ export const SubscriptionScheduleSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -743291,7 +743335,7 @@ export const SubscriptionScheduleSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -743394,7 +743438,7 @@ export const SubscriptionScheduleSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -744251,7 +744295,7 @@ export const SubscriptionScheduleSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -747568,7 +747612,7 @@ export const SubscriptionScheduleSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -748102,7 +748146,7 @@ export const SubscriptionScheduleSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -751116,7 +751160,7 @@ export const SubscriptionScheduleSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -751917,7 +751961,7 @@ export const SubscriptionSchedulesResourceDefaultSettingsSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -752103,7 +752147,7 @@ export const SubscriptionSchedulesResourceDefaultSettingsSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -752206,7 +752250,7 @@ export const SubscriptionSchedulesResourceDefaultSettingsSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -753063,7 +753107,7 @@ export const SubscriptionSchedulesResourceDefaultSettingsSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -756380,7 +756424,7 @@ export const SubscriptionSchedulesResourceDefaultSettingsSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -756914,7 +756958,7 @@ export const SubscriptionSchedulesResourceDefaultSettingsSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -759928,7 +759972,7 @@ export const SubscriptionSchedulesResourceDefaultSettingsSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -760730,7 +760774,7 @@ export const SubscriptionSchedulesResourceDefaultSettingsAutomaticTaxSchema = sc
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -760916,7 +760960,7 @@ export const SubscriptionSchedulesResourceDefaultSettingsAutomaticTaxSchema = sc
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -761019,7 +761063,7 @@ export const SubscriptionSchedulesResourceDefaultSettingsAutomaticTaxSchema = sc
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -761876,7 +761920,7 @@ export const SubscriptionSchedulesResourceDefaultSettingsAutomaticTaxSchema = sc
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -765193,7 +765237,7 @@ export const SubscriptionSchedulesResourceDefaultSettingsAutomaticTaxSchema = sc
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -765727,7 +765771,7 @@ export const SubscriptionSchedulesResourceDefaultSettingsAutomaticTaxSchema = sc
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -768741,7 +768785,7 @@ export const SubscriptionSchedulesResourceDefaultSettingsAutomaticTaxSchema = sc
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -769543,7 +769587,7 @@ export const InvoiceSettingSubscriptionScheduleSettingSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -769729,7 +769773,7 @@ export const InvoiceSettingSubscriptionScheduleSettingSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -769832,7 +769876,7 @@ export const InvoiceSettingSubscriptionScheduleSettingSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -770689,7 +770733,7 @@ export const InvoiceSettingSubscriptionScheduleSettingSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -774006,7 +774050,7 @@ export const InvoiceSettingSubscriptionScheduleSettingSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -774540,7 +774584,7 @@ export const InvoiceSettingSubscriptionScheduleSettingSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -777554,7 +777598,7 @@ export const InvoiceSettingSubscriptionScheduleSettingSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -778356,7 +778400,7 @@ export const SubscriptionTransferDataSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -778542,7 +778586,7 @@ export const SubscriptionTransferDataSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -778645,7 +778689,7 @@ export const SubscriptionTransferDataSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -779502,7 +779546,7 @@ export const SubscriptionTransferDataSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -782819,7 +782863,7 @@ export const SubscriptionTransferDataSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -783353,7 +783397,7 @@ export const SubscriptionTransferDataSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -786367,7 +786411,7 @@ export const SubscriptionTransferDataSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -787168,7 +787212,7 @@ export const SubscriptionSchedulePhaseConfigurationSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -787354,7 +787398,7 @@ export const SubscriptionSchedulePhaseConfigurationSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -787457,7 +787501,7 @@ export const SubscriptionSchedulePhaseConfigurationSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -788314,7 +788358,7 @@ export const SubscriptionSchedulePhaseConfigurationSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -791631,7 +791675,7 @@ export const SubscriptionSchedulePhaseConfigurationSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -792165,7 +792209,7 @@ export const SubscriptionSchedulePhaseConfigurationSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -795179,7 +795223,7 @@ export const SubscriptionSchedulePhaseConfigurationSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -795981,7 +796025,7 @@ export const SubscriptionScheduleAddInvoiceItemSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -796167,7 +796211,7 @@ export const SubscriptionScheduleAddInvoiceItemSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -796270,7 +796314,7 @@ export const SubscriptionScheduleAddInvoiceItemSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -797127,7 +797171,7 @@ export const SubscriptionScheduleAddInvoiceItemSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -800444,7 +800488,7 @@ export const SubscriptionScheduleAddInvoiceItemSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -800978,7 +801022,7 @@ export const SubscriptionScheduleAddInvoiceItemSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -803992,7 +804036,7 @@ export const SubscriptionScheduleAddInvoiceItemSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -804794,7 +804838,7 @@ export const DiscountsResourceStackableDiscountWithDiscountEndSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -804980,7 +805024,7 @@ export const DiscountsResourceStackableDiscountWithDiscountEndSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -805083,7 +805127,7 @@ export const DiscountsResourceStackableDiscountWithDiscountEndSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -805940,7 +805984,7 @@ export const DiscountsResourceStackableDiscountWithDiscountEndSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -809257,7 +809301,7 @@ export const DiscountsResourceStackableDiscountWithDiscountEndSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -809791,7 +809835,7 @@ export const DiscountsResourceStackableDiscountWithDiscountEndSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -812805,7 +812849,7 @@ export const DiscountsResourceStackableDiscountWithDiscountEndSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -813607,7 +813651,7 @@ export const SchedulesPhaseAutomaticTaxSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -813793,7 +813837,7 @@ export const SchedulesPhaseAutomaticTaxSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -813896,7 +813940,7 @@ export const SchedulesPhaseAutomaticTaxSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -814753,7 +814797,7 @@ export const SchedulesPhaseAutomaticTaxSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -818070,7 +818114,7 @@ export const SchedulesPhaseAutomaticTaxSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -818604,7 +818648,7 @@ export const SchedulesPhaseAutomaticTaxSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -821618,7 +821662,7 @@ export const SchedulesPhaseAutomaticTaxSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -822419,7 +822463,7 @@ export const StackableDiscountWithDiscountSettingsAndDiscountEndSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -822605,7 +822649,7 @@ export const StackableDiscountWithDiscountSettingsAndDiscountEndSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -822708,7 +822752,7 @@ export const StackableDiscountWithDiscountSettingsAndDiscountEndSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -823565,7 +823609,7 @@ export const StackableDiscountWithDiscountSettingsAndDiscountEndSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -826882,7 +826926,7 @@ export const StackableDiscountWithDiscountSettingsAndDiscountEndSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -827416,7 +827460,7 @@ export const StackableDiscountWithDiscountSettingsAndDiscountEndSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -830430,7 +830474,7 @@ export const StackableDiscountWithDiscountSettingsAndDiscountEndSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -831232,7 +831276,7 @@ export const InvoiceSettingSubscriptionSchedulePhaseSettingSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -831418,7 +831462,7 @@ export const InvoiceSettingSubscriptionSchedulePhaseSettingSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -831521,7 +831565,7 @@ export const InvoiceSettingSubscriptionSchedulePhaseSettingSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -832378,7 +832422,7 @@ export const InvoiceSettingSubscriptionSchedulePhaseSettingSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -835695,7 +835739,7 @@ export const InvoiceSettingSubscriptionSchedulePhaseSettingSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -836229,7 +836273,7 @@ export const InvoiceSettingSubscriptionSchedulePhaseSettingSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -839243,7 +839287,7 @@ export const InvoiceSettingSubscriptionSchedulePhaseSettingSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -840045,7 +840089,7 @@ export const SubscriptionScheduleConfigurationItemSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -840231,7 +840275,7 @@ export const SubscriptionScheduleConfigurationItemSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -840334,7 +840378,7 @@ export const SubscriptionScheduleConfigurationItemSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -841191,7 +841235,7 @@ export const SubscriptionScheduleConfigurationItemSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -844508,7 +844552,7 @@ export const SubscriptionScheduleConfigurationItemSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -845042,7 +845086,7 @@ export const SubscriptionScheduleConfigurationItemSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -848056,7 +848100,7 @@ export const SubscriptionScheduleConfigurationItemSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -848858,7 +848902,7 @@ export const StackableDiscountWithDiscountSettingsSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -849044,7 +849088,7 @@ export const StackableDiscountWithDiscountSettingsSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -849147,7 +849191,7 @@ export const StackableDiscountWithDiscountSettingsSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -850004,7 +850048,7 @@ export const StackableDiscountWithDiscountSettingsSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -853321,7 +853365,7 @@ export const StackableDiscountWithDiscountSettingsSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -853855,7 +853899,7 @@ export const StackableDiscountWithDiscountSettingsSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -856869,7 +856913,7 @@ export const StackableDiscountWithDiscountSettingsSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -857671,7 +857715,7 @@ export const AccountSettingsSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -857857,7 +857901,7 @@ export const AccountSettingsSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -857960,7 +858004,7 @@ export const AccountSettingsSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -858817,7 +858861,7 @@ export const AccountSettingsSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -862134,7 +862178,7 @@ export const AccountSettingsSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -862668,7 +862712,7 @@ export const AccountSettingsSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -865682,7 +865726,7 @@ export const AccountSettingsSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -866483,7 +866527,7 @@ export const AccountInvoicesSettingsSchema = scope({
         'This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.',
       ],
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -866669,7 +866713,7 @@ export const AccountInvoicesSettingsSchema = scope({
       'external_accounts?': [
         {
           data: [
-            'BankAccountSchema | CardSchema[]',
+            ['BankAccountSchema | CardSchema', '[]'],
             '@',
             'The list contains all external accounts that have been attached to the Stripe account. These may be bank accounts or cards.',
           ],
@@ -866772,7 +866816,7 @@ export const AccountInvoicesSettingsSchema = scope({
           'The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.',
         ),
       'available_payout_methods?': [
-        "'instant' | 'standard'[] | null",
+        [["'instant' | 'standard'", '[]'], '|', 'null'],
         '@',
         'A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.',
       ],
@@ -867629,7 +867673,7 @@ export const AccountInvoicesSettingsSchema = scope({
         'Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).',
       ],
       enhanced_eligibility_types: [
-        "'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'[]",
+        ["'mastercard_compliance' | 'visa_compelling_evidence_3' | 'visa_compliance'", '[]'],
         '@',
         'List of eligibility types that are included in `enhanced_evidence`.',
       ],
@@ -870946,7 +870990,7 @@ export const AccountInvoicesSettingsSchema = scope({
         .or('null')
         .describe('Payment method types that are excluded from this SetupIntent.'),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -871480,7 +871524,7 @@ export const AccountInvoicesSettingsSchema = scope({
           'The value of [customer_account](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-customer_account) on the SetupIntent at the time of this confirmation.',
         ),
       'flow_directions?': [
-        "'inbound' | 'outbound'[] | null",
+        [["'inbound' | 'outbound'", '[]'], '|', 'null'],
         '@',
         'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
       ],
@@ -874494,7 +874538,7 @@ export const AccountInvoicesSettingsSchema = scope({
       'sources?': [
         {
           data: [
-            'BankAccountSchema | CardSchema | SourceSchema[]',
+            ['BankAccountSchema | CardSchema | SourceSchema', '[]'],
             '@',
             'Details about each object.',
           ],
@@ -875619,11 +875663,11 @@ export const BalanceSettingsResourcePayoutScheduleSchema = type({
   'monthly_payout_days?': type('number.integer[]').describe(
     'The day of the month funds will be paid out. Only shown if `interval` is monthly. Payouts scheduled between the 29th and 31st of the month are sent on the last day of shorter months.',
   ),
-  'weekly_payout_days?': type(
-    "'friday' | 'monday' | 'thursday' | 'tuesday' | 'wednesday'[]",
-  ).describe(
-    'The days of the week when available funds are paid out, specified as an array, for example, [`monday`, `tuesday`]. Only shown if `interval` is weekly.',
-  ),
+  'weekly_payout_days?': type("'friday' | 'monday' | 'thursday' | 'tuesday' | 'wednesday'")
+    .array()
+    .describe(
+      'The days of the week when available funds are paid out, specified as an array, for example, [`monday`, `tuesday`]. Only shown if `interval` is weekly.',
+    ),
 }).describe('')
 
 export type BalanceSettingsResourcePayoutScheduleSchema =
@@ -875848,10 +875892,12 @@ export type BankConnectionsResourceBalanceRefreshSchema =
 
 export const BankConnectionsResourceLinkAccountSessionFiltersSchema = type({
   'account_subcategories?': type(
-    "'checking' | 'credit_card' | 'line_of_credit' | 'mortgage' | 'savings'[] | null",
-  ).describe(
-    'Restricts the Session to subcategories of accounts that can be linked. Valid subcategories are: `checking`, `savings`, `mortgage`, `line_of_credit`, `credit_card`.',
-  ),
+    type("'checking' | 'credit_card' | 'line_of_credit' | 'mortgage' | 'savings'").array(),
+  )
+    .or('null')
+    .describe(
+      'Restricts the Session to subcategories of accounts that can be linked. Valid subcategories are: `checking`, `savings`, `mortgage`, `line_of_credit`, `credit_card`.',
+    ),
   'country?': type(
     type('string').narrow(
       (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
@@ -876257,11 +876303,11 @@ export const PortalBusinessProfileSchema = type({
 export type PortalBusinessProfileSchema = typeof PortalBusinessProfileSchema.infer
 
 export const PortalCustomerUpdateSchema = type({
-  allowed_updates: type(
-    "'address' | 'email' | 'name' | 'phone' | 'shipping' | 'tax_id'[]",
-  ).describe(
-    'The types of customer updates that are supported. When empty, customers are not updateable.',
-  ),
+  allowed_updates: type("'address' | 'email' | 'name' | 'phone' | 'shipping' | 'tax_id'")
+    .array()
+    .describe(
+      'The types of customer updates that are supported. When empty, customers are not updateable.',
+    ),
   enabled: type('boolean').describe('Whether the feature is enabled.'),
 }).describe('')
 
@@ -876302,8 +876348,10 @@ export const PortalSubscriptionCancellationReasonSchema = type({
     .or('null')
     .describe('The IDs of custom feedback options configured for this cancellation reason.'),
   options: type(
-    "'customer_service' | 'low_quality' | 'missing_features' | 'other' | 'switched_service' | 'too_complex' | 'too_expensive' | 'unused'[]",
-  ).describe('Which cancellation reasons will be given as options to the customer.'),
+    "'customer_service' | 'low_quality' | 'missing_features' | 'other' | 'switched_service' | 'too_complex' | 'too_expensive' | 'unused'",
+  )
+    .array()
+    .describe('Which cancellation reasons will be given as options to the customer.'),
 }).describe('')
 
 export type PortalSubscriptionCancellationReasonSchema =
@@ -876374,9 +876422,11 @@ export const PortalSubscriptionUpdateSchema = type({
   'billing_cycle_anchor?': type("'now' | 'unchanged' | null").describe(
     "Determines the value to use for the billing cycle anchor on subscription updates. Valid values are `now` or `unchanged`, and the default value is `unchanged`. Setting the value to `now` resets the subscription's billing cycle anchor to the current time (in UTC). For more information, see the billing cycle [documentation](https://docs.stripe.com/billing/subscriptions/billing-cycle).",
   ),
-  default_allowed_updates: type("'price' | 'promotion_code' | 'quantity'[]").describe(
-    'The types of subscription updates that are supported for items listed in the `products` attribute. When empty, subscriptions are not updateable.',
-  ),
+  default_allowed_updates: type("'price' | 'promotion_code' | 'quantity'")
+    .array()
+    .describe(
+      'The types of subscription updates that are supported for items listed in the `products` attribute. When empty, subscriptions are not updateable.',
+    ),
   enabled: type('boolean').describe('Whether the feature is enabled.'),
   'products?': type(type(PortalSubscriptionUpdateProductSchema).array())
     .or('null')
@@ -877990,11 +878040,11 @@ export type PaymentLinksResourcePaymentIntentDataSchema =
   typeof PaymentLinksResourcePaymentIntentDataSchema.infer
 
 export const PaymentLinksResourceCardRestrictionsSchema = type({
-  brands_blocked: type(
-    "'american_express' | 'discover_global_network' | 'mastercard' | 'visa'[]",
-  ).describe(
-    "The card brands to block. If a customer enters or selects a card belonging to a blocked brand, they can't complete the payment.",
-  ),
+  brands_blocked: type("'american_express' | 'discover_global_network' | 'mastercard' | 'visa'")
+    .array()
+    .describe(
+      "The card brands to block. If a customer enters or selects a card belonging to a blocked brand, they can't complete the payment.",
+    ),
 }).describe('')
 
 export type PaymentLinksResourceCardRestrictionsSchema =
@@ -878596,9 +878646,11 @@ export const CheckoutAcssDebitMandateOptionsSchema = type({
   'custom_mandate_url?': type('string')
     .narrow((data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'))
     .describe('A URL for custom mandate text'),
-  'default_for?': type("'invoice' | 'subscription'[]").describe(
-    'List of Stripe products where this mandate can be selected automatically. Returned when the Session is in `setup` mode.',
-  ),
+  'default_for?': type("'invoice' | 'subscription'")
+    .array()
+    .describe(
+      'List of Stripe products where this mandate can be selected automatically. Returned when the Session is in `setup` mode.',
+    ),
   'interval_description?': type(
     type('string').narrow(
       (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
@@ -878772,14 +878824,16 @@ export type CheckoutCardInstallmentsOptionsSchema =
   typeof CheckoutCardInstallmentsOptionsSchema.infer
 
 export const PaymentPagesPrivateCardPaymentMethodOptionsResourceRestrictionsSchema = type({
-  'brands_blocked?': type(
-    "'american_express' | 'discover_global_network' | 'mastercard' | 'visa'[]",
-  ).describe(
-    "The card brands to block. If a customer enters or selects a card belonging to a blocked brand, they can't complete the payment.",
-  ),
-  'funding_types_blocked?': type("'credit' | 'debit' | 'prepaid'[]").describe(
-    'Card funding types to block for this Checkout Session. Supported values are `credit`, `debit`, and `prepaid`.',
-  ),
+  'brands_blocked?': type("'american_express' | 'discover_global_network' | 'mastercard' | 'visa'")
+    .array()
+    .describe(
+      "The card brands to block. If a customer enters or selects a card belonging to a blocked brand, they can't complete the payment.",
+    ),
+  'funding_types_blocked?': type("'credit' | 'debit' | 'prepaid'")
+    .array()
+    .describe(
+      'Card funding types to block for this Checkout Session. Supported values are `credit`, `debit`, and `prepaid`.',
+    ),
 }).describe('')
 
 export type PaymentPagesPrivateCardPaymentMethodOptionsResourceRestrictionsSchema =
@@ -878839,10 +878893,12 @@ export type CheckoutCashappPaymentMethodOptionsSchema =
 export const CheckoutCustomerBalanceBankTransferPaymentMethodOptionsSchema = type({
   'eu_bank_transfer?': PaymentMethodOptionsCustomerBalanceEuBankAccountSchema,
   'requested_address_types?': type(
-    "'aba' | 'iban' | 'sepa' | 'sort_code' | 'spei' | 'swift' | 'zengin'[]",
-  ).describe(
-    'List of address types that should be returned in the financial_addresses response. If not specified, all valid types will be returned.\n\nPermitted values include: `sort_code`, `zengin`, `iban`, or `spei`.',
-  ),
+    "'aba' | 'iban' | 'sepa' | 'sort_code' | 'spei' | 'swift' | 'zengin'",
+  )
+    .array()
+    .describe(
+      'List of address types that should be returned in the financial_addresses response. If not specified, all valid types will be returned.\n\nPermitted values include: `sort_code`, `zengin`, `iban`, or `spei`.',
+    ),
   'type?': type(
     "'eu_bank_transfer' | 'gb_bank_transfer' | 'jp_bank_transfer' | 'mx_bank_transfer' | 'us_bank_transfer' | null",
   ).describe(
@@ -879292,9 +879348,11 @@ export type CheckoutUpiPaymentMethodOptionsSchema =
   typeof CheckoutUpiPaymentMethodOptionsSchema.infer
 
 export const CheckoutFinancialConnectionsPaymentMethodOptionsFiltersSchema = type({
-  'account_subcategories?': type("'checking' | 'savings'[]").describe(
-    'The account subcategories to use to filter for possible accounts to link. Valid subcategories are `checking` and `savings`.',
-  ),
+  'account_subcategories?': type("'checking' | 'savings'")
+    .array()
+    .describe(
+      'The account subcategories to use to filter for possible accounts to link. Valid subcategories are `checking` and `savings`.',
+    ),
 }).describe('')
 
 export type CheckoutFinancialConnectionsPaymentMethodOptionsFiltersSchema =
@@ -879302,12 +879360,14 @@ export type CheckoutFinancialConnectionsPaymentMethodOptionsFiltersSchema =
 
 export const CheckoutFinancialConnectionsPaymentMethodOptionsSchema = type({
   'filters?': CheckoutFinancialConnectionsPaymentMethodOptionsFiltersSchema,
-  'permissions?': type("'balances' | 'ownership' | 'payment_method' | 'transactions'[]").describe(
-    'The list of permissions to request. The `payment_method` permission must be included.',
-  ),
-  'prefetch?': type("'balances' | 'ownership' | 'transactions'[] | null").describe(
-    'Data features requested to be retrieved upon account creation.',
-  ),
+  'permissions?': type("'balances' | 'ownership' | 'payment_method' | 'transactions'")
+    .array()
+    .describe(
+      'The list of permissions to request. The `payment_method` permission must be included.',
+    ),
+  'prefetch?': type(type("'balances' | 'ownership' | 'transactions'").array())
+    .or('null')
+    .describe('Data features requested to be retrieved upon account creation.'),
   'return_url?': type('string')
     .narrow((data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'))
     .describe(
@@ -879429,9 +879489,11 @@ export type PaymentPagesCheckoutSessionPhoneNumberCollectionSchema =
   typeof PaymentPagesCheckoutSessionPhoneNumberCollectionSchema.infer
 
 export const PaymentPagesCheckoutSessionSavedPaymentMethodOptionsSchema = type({
-  'allow_redisplay_filters?': type("'always' | 'limited' | 'unspecified'[] | null").describe(
-    'Uses the `allow_redisplay` value of each saved payment method to filter the set presented to a returning customer. By default, only saved payment methods with ’allow_redisplay: ‘always’ are shown in Checkout.',
-  ),
+  'allow_redisplay_filters?': type(type("'always' | 'limited' | 'unspecified'").array())
+    .or('null')
+    .describe(
+      'Uses the `allow_redisplay` value of each saved payment method to filter the set presented to a returning customer. By default, only saved payment methods with ’allow_redisplay: ‘always’ are shown in Checkout.',
+    ),
   'payment_method_remove?': type("'disabled' | 'enabled' | null").describe(
     'Enable customers to choose if they wish to remove their saved payment methods. Disabled by default.',
   ),
@@ -881614,10 +881676,12 @@ export type CustomerSessionResourceComponentsResourceCustomerPortalSchema =
 
 export const CustomerSessionResourceComponentsResourceCustomerSheetResourceFeaturesSchema = type({
   'payment_method_allow_redisplay_filters?': type(
-    "'always' | 'limited' | 'unspecified'[] | null",
-  ).describe(
-    'A list of [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) values that controls which saved payment methods the customer sheet displays by filtering to only show payment methods with an `allow_redisplay` value that is present in this list.\n\nIf not specified, defaults to ["always"]. In order to display all saved payment methods, specify ["always", "limited", "unspecified"].',
-  ),
+    type("'always' | 'limited' | 'unspecified'").array(),
+  )
+    .or('null')
+    .describe(
+      'A list of [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) values that controls which saved payment methods the customer sheet displays by filtering to only show payment methods with an `allow_redisplay` value that is present in this list.\n\nIf not specified, defaults to ["always"]. In order to display all saved payment methods, specify ["always", "limited", "unspecified"].',
+    ),
   'payment_method_remove?': type("'disabled' | 'enabled' | null").describe(
     'Controls whether the customer sheet displays the option to remove a saved payment method."\n\nAllowing buyers to remove their saved payment methods impacts subscriptions that depend on that payment method. Removing the payment method detaches the [`customer` object](https://docs.stripe.com/api/payment_methods/object#payment_method_object-customer) from that [PaymentMethod](https://docs.stripe.com/api/payment_methods).',
   ),
@@ -881641,10 +881705,12 @@ export type CustomerSessionResourceComponentsResourceCustomerSheetSchema =
 export const CustomerSessionResourceComponentsResourceMobilePaymentElementResourceFeaturesSchema =
   type({
     'payment_method_allow_redisplay_filters?': type(
-      "'always' | 'limited' | 'unspecified'[] | null",
-    ).describe(
-      'A list of [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) values that controls which saved payment methods the mobile payment element displays by filtering to only show payment methods with an `allow_redisplay` value that is present in this list.\n\nIf not specified, defaults to ["always"]. In order to display all saved payment methods, specify ["always", "limited", "unspecified"].',
-    ),
+      type("'always' | 'limited' | 'unspecified'").array(),
+    )
+      .or('null')
+      .describe(
+        'A list of [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) values that controls which saved payment methods the mobile payment element displays by filtering to only show payment methods with an `allow_redisplay` value that is present in this list.\n\nIf not specified, defaults to ["always"]. In order to display all saved payment methods, specify ["always", "limited", "unspecified"].',
+      ),
     'payment_method_redisplay?': type("'disabled' | 'enabled' | null").describe(
       'Controls whether or not the mobile payment element shows saved payment methods.',
     ),
@@ -881679,9 +881745,11 @@ export type CustomerSessionResourceComponentsResourceMobilePaymentElementSchema 
   typeof CustomerSessionResourceComponentsResourceMobilePaymentElementSchema.infer
 
 export const CustomerSessionResourceComponentsResourcePaymentElementResourceFeaturesSchema = type({
-  payment_method_allow_redisplay_filters: type("'always' | 'limited' | 'unspecified'[]").describe(
-    'A list of [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) values that controls which saved payment methods the Payment Element displays by filtering to only show payment methods with an `allow_redisplay` value that is present in this list.\n\nIf not specified, defaults to ["always"]. In order to display all saved payment methods, specify ["always", "limited", "unspecified"].',
-  ),
+  payment_method_allow_redisplay_filters: type("'always' | 'limited' | 'unspecified'")
+    .array()
+    .describe(
+      'A list of [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) values that controls which saved payment methods the Payment Element displays by filtering to only show payment methods with an `allow_redisplay` value that is present in this list.\n\nIf not specified, defaults to ["always"]. In order to display all saved payment methods, specify ["always", "limited", "unspecified"].',
+    ),
   payment_method_redisplay: type("'disabled' | 'enabled'").describe(
     'Controls whether or not the Payment Element shows saved payment methods. This parameter defaults to `disabled`.',
   ),
@@ -882316,9 +882384,9 @@ export const FinancialConnectionsAccountSchema = type({
   'ownership_refresh?': type(BankConnectionsResourceOwnershipRefreshSchema)
     .or('null')
     .describe('The state of the most recent attempt to refresh the account owners.'),
-  'permissions?': type(
-    "'balances' | 'ownership' | 'payment_method' | 'transactions'[] | null",
-  ).describe('The list of permissions granted by this account.'),
+  'permissions?': type(type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array())
+    .or('null')
+    .describe('The list of permissions granted by this account.'),
   status: type("'active' | 'disconnected' | 'inactive'").describe(
     'The status of the link to the account.',
   ),
@@ -882331,9 +882399,11 @@ export const FinancialConnectionsAccountSchema = type({
   'subscriptions?': type("'transactions'[] | null").describe(
     'The list of data refresh subscriptions requested on this account.',
   ),
-  supported_payment_method_types: type("'link' | 'us_bank_account'[]").describe(
-    'The [PaymentMethod type](https://docs.stripe.com/api/payment_methods/object#payment_method_object-type)(s) that can be created from this account.',
-  ),
+  supported_payment_method_types: type("'link' | 'us_bank_account'")
+    .array()
+    .describe(
+      'The [PaymentMethod type](https://docs.stripe.com/api/payment_methods/object#payment_method_object-type)(s) that can be created from this account.',
+    ),
   'transaction_refresh?': type(BankConnectionsResourceTransactionRefreshSchema)
     .or('null')
     .describe('The state of the most recent attempt to refresh the account transactions.'),
@@ -882414,12 +882484,12 @@ export const FinancialConnectionsSessionSchema = type({
   object: type("'financial_connections.session'").describe(
     "String representing the object's type. Objects of the same type share the same value.",
   ),
-  permissions: type("'balances' | 'ownership' | 'payment_method' | 'transactions'[]").describe(
-    'Permissions requested for accounts collected during this session.',
-  ),
-  'prefetch?': type("'balances' | 'ownership' | 'transactions'[] | null").describe(
-    'Data features requested to be retrieved upon account creation.',
-  ),
+  permissions: type("'balances' | 'ownership' | 'payment_method' | 'transactions'")
+    .array()
+    .describe('Permissions requested for accounts collected during this session.'),
+  'prefetch?': type(type("'balances' | 'ownership' | 'transactions'").array())
+    .or('null')
+    .describe('Data features requested to be retrieved upon account creation.'),
   'return_url?': type('string')
     .narrow((data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'))
     .describe(
@@ -882589,8 +882659,10 @@ export const ForwardingRequestSchema = type({
       'The PaymentMethod to insert into the forwarded request. Forwarding previously consumed PaymentMethods is allowed.',
     ),
   replacements: type(
-    "'card_cvc' | 'card_expiry' | 'card_number' | 'cardholder_name' | 'request_signature'[]",
-  ).describe('The field kinds to be replaced in the forwarded request.'),
+    "'card_cvc' | 'card_expiry' | 'card_number' | 'cardholder_name' | 'request_signature'",
+  )
+    .array()
+    .describe('The field kinds to be replaced in the forwarded request.'),
   'request_context?': type(ForwardedRequestContextSchema)
     .or('null')
     .describe("Context about the request from Stripe's servers to the destination endpoint."),
@@ -882926,9 +882998,11 @@ export const GelatoRelatedPersonSchema = type({
 export type GelatoRelatedPersonSchema = typeof GelatoRelatedPersonSchema.infer
 
 export const GelatoReportDocumentOptionsSchema = type({
-  'allowed_types?': type("'driving_license' | 'id_card' | 'passport'[]").describe(
-    'Array of strings of allowed identity document types. If the provided identity document isn’t one of the allowed types, the verification check will fail with a document_type_not_allowed error code.',
-  ),
+  'allowed_types?': type("'driving_license' | 'id_card' | 'passport'")
+    .array()
+    .describe(
+      'Array of strings of allowed identity document types. If the provided identity document isn’t one of the allowed types, the verification check will fail with a document_type_not_allowed error code.',
+    ),
   'require_id_number?': type('boolean').describe(
     'Collect an ID number and perform an [ID number check](https://docs.stripe.com/identity/verification-checks?type=id-number) with the document’s extracted name and date of birth.',
   ),
@@ -882991,9 +883065,11 @@ export const GelatoSelfieReportSchema = type({
 export type GelatoSelfieReportSchema = typeof GelatoSelfieReportSchema.infer
 
 export const GelatoSessionDocumentOptionsSchema = type({
-  'allowed_types?': type("'driving_license' | 'id_card' | 'passport'[]").describe(
-    'Array of strings of allowed identity document types. If the provided identity document isn’t one of the allowed types, the verification check will fail with a document_type_not_allowed error code.',
-  ),
+  'allowed_types?': type("'driving_license' | 'id_card' | 'passport'")
+    .array()
+    .describe(
+      'Array of strings of allowed identity document types. If the provided identity document isn’t one of the allowed types, the verification check will fail with a document_type_not_allowed error code.',
+    ),
   'require_id_number?': type('boolean').describe(
     'Collect an ID number and perform an [ID number check](https://docs.stripe.com/identity/verification-checks?type=id-number) with the document’s extracted name and date of birth.',
   ),
@@ -883971,9 +884047,11 @@ export const InvoiceitemSchema = type({
     .describe(
       'The discounts which apply to the invoice item. Item discounts are applied before invoice discounts. Use `expand[]=discounts` to expand each discount.',
     ),
-  'frozen_fields?': type("'discounts' | 'pricing' | 'quantity'[]").describe(
-    "Array of field names that can't be modified. Attempting to update a frozen field returns an error.",
-  ),
+  'frozen_fields?': type("'discounts' | 'pricing' | 'quantity'")
+    .array()
+    .describe(
+      "Array of field names that can't be modified. Attempting to update a frozen field returns an error.",
+    ),
   id: type('string')
     .narrow((data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'))
     .describe('Unique identifier for the object.'),
@@ -902785,9 +902863,9 @@ export type TreasuryFinancialAccountsResourceAbaRecordSchema =
 
 export const TreasuryFinancialAccountsResourceFinancialAddressSchema = type({
   'aba?': TreasuryFinancialAccountsResourceAbaRecordSchema,
-  'supported_networks?': type("'ach' | 'rtp' | 'us_domestic_wire'[]").describe(
-    'The list of networks that the address supports',
-  ),
+  'supported_networks?': type("'ach' | 'rtp' | 'us_domestic_wire'")
+    .array()
+    .describe('The list of networks that the address supports'),
   type: type("'aba'").describe('The type of financial address'),
 }).describe(
   'FinancialAddresses contain identifying information that resolves to a FinancialAccount.',
@@ -902809,9 +902887,9 @@ export type TreasuryFinancialAccountsResourcePlatformRestrictionsSchema =
   typeof TreasuryFinancialAccountsResourcePlatformRestrictionsSchema.infer
 
 export const TreasuryFinancialAccountsResourceClosedStatusDetailsSchema = type({
-  reasons: type("'account_rejected' | 'closed_by_platform' | 'other'[]").describe(
-    'The array that contains reasons for a FinancialAccount closure.',
-  ),
+  reasons: type("'account_rejected' | 'closed_by_platform' | 'other'")
+    .array()
+    .describe('The array that contains reasons for a FinancialAccount closure.'),
 }).describe('')
 
 export type TreasuryFinancialAccountsResourceClosedStatusDetailsSchema =
@@ -902828,8 +902906,10 @@ export type TreasuryFinancialAccountsResourceStatusDetailsSchema =
 
 export const TreasuryFinancialAccountSchema = type({
   'active_features?': type(
-    "'card_issuing' | 'deposit_insurance' | 'financial_addresses.aba' | 'financial_addresses.aba.forwarding' | 'inbound_transfers.ach' | 'intra_stripe_flows' | 'outbound_payments.ach' | 'outbound_payments.us_domestic_wire' | 'outbound_transfers.ach' | 'outbound_transfers.us_domestic_wire' | 'remote_deposit_capture'[]",
-  ).describe('The array of paths to active Features in the Features hash.'),
+    "'card_issuing' | 'deposit_insurance' | 'financial_addresses.aba' | 'financial_addresses.aba.forwarding' | 'inbound_transfers.ach' | 'intra_stripe_flows' | 'outbound_payments.ach' | 'outbound_payments.us_domestic_wire' | 'outbound_transfers.ach' | 'outbound_transfers.us_domestic_wire' | 'remote_deposit_capture'",
+  )
+    .array()
+    .describe('The array of paths to active Features in the Features hash.'),
   balance: TreasuryFinancialAccountsResourceBalanceSchema,
   country: type('string')
     .narrow((data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'))
@@ -902872,14 +902952,18 @@ export const TreasuryFinancialAccountSchema = type({
     "String representing the object's type. Objects of the same type share the same value.",
   ),
   'pending_features?': type(
-    "'card_issuing' | 'deposit_insurance' | 'financial_addresses.aba' | 'financial_addresses.aba.forwarding' | 'inbound_transfers.ach' | 'intra_stripe_flows' | 'outbound_payments.ach' | 'outbound_payments.us_domestic_wire' | 'outbound_transfers.ach' | 'outbound_transfers.us_domestic_wire' | 'remote_deposit_capture'[]",
-  ).describe('The array of paths to pending Features in the Features hash.'),
+    "'card_issuing' | 'deposit_insurance' | 'financial_addresses.aba' | 'financial_addresses.aba.forwarding' | 'inbound_transfers.ach' | 'intra_stripe_flows' | 'outbound_payments.ach' | 'outbound_payments.us_domestic_wire' | 'outbound_transfers.ach' | 'outbound_transfers.us_domestic_wire' | 'remote_deposit_capture'",
+  )
+    .array()
+    .describe('The array of paths to pending Features in the Features hash.'),
   'platform_restrictions?': type(TreasuryFinancialAccountsResourcePlatformRestrictionsSchema)
     .or('null')
     .describe('The set of functionalities that the platform can restrict on the FinancialAccount.'),
   'restricted_features?': type(
-    "'card_issuing' | 'deposit_insurance' | 'financial_addresses.aba' | 'financial_addresses.aba.forwarding' | 'inbound_transfers.ach' | 'intra_stripe_flows' | 'outbound_payments.ach' | 'outbound_payments.us_domestic_wire' | 'outbound_transfers.ach' | 'outbound_transfers.us_domestic_wire' | 'remote_deposit_capture'[]",
-  ).describe('The array of paths to restricted Features in the Features hash.'),
+    "'card_issuing' | 'deposit_insurance' | 'financial_addresses.aba' | 'financial_addresses.aba.forwarding' | 'inbound_transfers.ach' | 'intra_stripe_flows' | 'outbound_payments.ach' | 'outbound_payments.us_domestic_wire' | 'outbound_transfers.ach' | 'outbound_transfers.us_domestic_wire' | 'remote_deposit_capture'",
+  )
+    .array()
+    .describe('The array of paths to restricted Features in the Features hash.'),
   status: type("'closed' | 'open'").describe('Status of this FinancialAccount.'),
   status_details: TreasuryFinancialAccountsResourceStatusDetailsSchema,
   supported_currencies: type('string[]').describe(

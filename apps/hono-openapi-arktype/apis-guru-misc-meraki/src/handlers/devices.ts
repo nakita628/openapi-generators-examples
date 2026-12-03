@@ -1,0 +1,890 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+
+export const devicesHandler = new Hono()
+  .get(
+    '/devices/:serial/camera/analytics/live',
+    describeRoute({
+      description: 'Returns live state from camera of analytics zones',
+      operationId: 'getDeviceCameraAnalyticsLive',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: { ts: '2018-08-15T18:32:38.123Z', zones: { '0': { person: 0 } } },
+                },
+              },
+              schema: resolver(type({})),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Returns live state from camera of analytics zones',
+      tags: ['MV Sense'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/devices/:serial/camera/analytics/overview',
+    describeRoute({
+      description: 'Returns an overview of aggregate analytics data for a timespan',
+      operationId: 'getDeviceCameraAnalyticsOverview',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: [
+                    {
+                      averageCount: 5,
+                      endTs: '2018-08-15T18:33:38.123Z',
+                      entrances: 254,
+                      startTs: '2018-08-15T18:32:38.123Z',
+                      zoneId: 0,
+                    },
+                  ],
+                },
+              },
+              schema: resolver(type(type({})).array()),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Returns an overview of aggregate analytics data for a timespan',
+      tags: ['MV Sense'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    validator(
+      'query',
+      type({
+        't0?': 'string',
+        't1?': 'string',
+        'timespan?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+              ? Number(data)
+              : Number.NaN
+            return Number.isFinite(value) ? value : ctx.error('a number')
+          })
+          .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38)),
+        'objectType?': "'person' | 'vehicle'",
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/devices/:serial/camera/analytics/recent',
+    describeRoute({
+      description: 'Returns most recent record for analytics zones',
+      operationId: 'getDeviceCameraAnalyticsRecent',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: [
+                    {
+                      averageCount: 2.54,
+                      endTs: '2018-08-15T18:33:38.123Z',
+                      entrances: 10,
+                      startTs: '2018-08-15T18:32:38.123Z',
+                      zoneId: 0,
+                    },
+                  ],
+                },
+              },
+              schema: resolver(type(type({})).array()),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Returns most recent record for analytics zones',
+      tags: ['MV Sense'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    validator('query', type({ 'objectType?': "'person' | 'vehicle'" })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/devices/:serial/camera/analytics/zones',
+    describeRoute({
+      description: 'Returns all configured analytic zones for this camera',
+      operationId: 'getDeviceCameraAnalyticsZones',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: [
+                    {
+                      id: '0',
+                      label: 'Full Frame',
+                      regionOfInterest: { x0: '0.00', x1: '1.00', y0: '0.00', y1: '1.00' },
+                      type: 'occupancy',
+                    },
+                  ],
+                },
+              },
+              schema: resolver(type(type({})).array()),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Returns all configured analytic zones for this camera',
+      tags: ['MV Sense'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/devices/:serial/camera/analytics/zones/:zoneId/history',
+    describeRoute({
+      description: 'Return historical records for analytic zones',
+      operationId: 'getDeviceCameraAnalyticsZoneHistory',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: [
+                    {
+                      averageCount: 1.5,
+                      endTs: '2018-08-15T18:33:38.123Z',
+                      entrances: 5,
+                      startTs: '2018-08-15T18:32:38.123Z',
+                    },
+                  ],
+                },
+              },
+              schema: resolver(type(type({})).array()),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Return historical records for analytic zones',
+      tags: ['MV Sense'],
+    }),
+    validator('param', type({ serial: 'string', zoneId: 'string' })),
+    validator(
+      'query',
+      type({
+        't0?': 'string',
+        't1?': 'string',
+        'timespan?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+              ? Number(data)
+              : Number.NaN
+            return Number.isFinite(value) ? value : ctx.error('a number')
+          })
+          .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38)),
+        'resolution?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'objectType?': "'person' | 'vehicle'",
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/devices/:serial/camera/qualityAndRetentionSettings',
+    describeRoute({
+      description: 'Returns quality and retention settings for the given camera',
+      operationId: 'getDeviceCameraQualityAndRetentionSettings',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: {
+                    audioRecordingEnabled: false,
+                    motionBasedRetentionEnabled: false,
+                    motionDetectorVersion: 2,
+                    profileId: '1234',
+                    quality: 'Standard',
+                    resolution: '1280x720',
+                    restrictedBandwidthModeEnabled: false,
+                  },
+                },
+              },
+              schema: resolver(type({})),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Returns quality and retention settings for the given camera',
+      tags: ['Cameras'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/devices/:serial/camera/qualityAndRetentionSettings',
+    describeRoute({
+      description: 'Update quality and retention settings for the given camera',
+      operationId: 'updateDeviceCameraQualityAndRetentionSettings',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: {
+                    audioRecordingEnabled: false,
+                    motionBasedRetentionEnabled: false,
+                    motionDetectorVersion: 2,
+                    profileId: '1234',
+                    quality: 'Standard',
+                    resolution: '1280x720',
+                    restrictedBandwidthModeEnabled: false,
+                  },
+                },
+              },
+              schema: resolver(type({})),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Update quality and retention settings for the given camera',
+      tags: ['Cameras'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    validator(
+      'json',
+      type({
+        'audioRecordingEnabled?': type('boolean').describe(
+          'Boolean indicating if audio recording is enabled(true) or disabled(false) on the camera',
+        ),
+        'motionBasedRetentionEnabled?': type('boolean').describe(
+          'Boolean indicating if motion-based retention is enabled(true) or disabled(false) on the camera',
+        ),
+        'motionDetectorVersion?': type('1 | 2').describe(
+          'The version of the motion detector that will be used by the camera. Only applies to Gen 2 cameras. Defaults to v2.',
+        ),
+        'profileId?': type('string').describe(
+          "The ID of a quality and retention profile to assign to the camera. The profile's settings will override all of the per-camera quality and retention settings. If the value of this parameter is null, any existing profile will be unassigned from the camera.",
+        ),
+        'quality?': type("'Enhanced' | 'High' | 'Standard'").describe(
+          "Quality of the camera. Can be one of 'Standard', 'High' or 'Enhanced'. Not all qualities are supported by every camera model.",
+        ),
+        'resolution?': type("'1080x1080' | '1280x720' | '1920x1080' | '2058x2058'").describe(
+          "Resolution of the camera. Can be one of '1280x720', '1920x1080', '1080x1080' or '2058x2058'. Not all resolutions are supported by every camera model.",
+        ),
+        'restrictedBandwidthModeEnabled?': type('boolean').describe(
+          'Boolean indicating if restricted bandwidth is enabled(true) or disabled(false) on the camera. This setting does not apply to MV2 cameras.',
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/devices/:serial/camera/video/settings',
+    describeRoute({
+      description: 'Returns video settings for the given camera',
+      operationId: 'getDeviceCameraVideoSettings',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: { externalRtspEnabled: true, rtspUrl: 'rtsp://10.0.0.1:9000/live' },
+                },
+              },
+              schema: resolver(type({})),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Returns video settings for the given camera',
+      tags: ['Cameras'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/devices/:serial/camera/video/settings',
+    describeRoute({
+      description: 'Update video settings for the given camera',
+      operationId: 'updateDeviceCameraVideoSettings',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: { externalRtspEnabled: true, rtspUrl: 'rtsp://10.0.0.1:9000/live' },
+                },
+              },
+              schema: resolver(type({})),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Update video settings for the given camera',
+      tags: ['Cameras'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    validator(
+      'json',
+      type({
+        'externalRtspEnabled?': type('boolean').describe(
+          'Boolean indicating if external rtsp stream is exposed',
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/devices/:serial/cellularGateway/settings',
+    describeRoute({
+      description: 'Show the LAN Settings of a MG',
+      operationId: 'getDeviceCellularGatewaySettings',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: {
+                    deviceLanIp: '192.168.0.33',
+                    deviceName: 'name of the MG',
+                    deviceSubnet: '192.168.0.32/27',
+                    fixedIpAssignments: [
+                      { ip: '192.168.0.10', mac: '0b:00:00:00:00:ac', name: 'server 1' },
+                      { ip: '192.168.0.20', mac: '0b:00:00:00:00:ab', name: 'server 2' },
+                    ],
+                    reservedIpRanges: [
+                      { comment: 'A reserved IP range', end: '192.168.1.1', start: '192.168.1.0' },
+                    ],
+                  },
+                },
+              },
+              schema: resolver(type({})),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Show the LAN Settings of a MG',
+      tags: ['MG LAN settings'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/devices/:serial/cellularGateway/settings',
+    describeRoute({
+      description: 'Update the LAN Settings for a single MG.',
+      operationId: 'updateDeviceCellularGatewaySettings',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: {
+                    deviceLanIp: '192.168.0.33',
+                    deviceName: 'name of the MG',
+                    deviceSubnet: '192.168.0.32/27',
+                    fixedIpAssignments: [
+                      { ip: '192.168.0.10', mac: '0b:00:00:00:00:ac', name: 'server 1' },
+                      { ip: '192.168.0.20', mac: '0b:00:00:00:00:ab', name: 'server 2' },
+                    ],
+                    reservedIpRanges: [
+                      { comment: 'A reserved IP range', end: '192.168.1.1', start: '192.168.1.0' },
+                    ],
+                  },
+                },
+              },
+              schema: resolver(type({})),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Update the LAN Settings for a single MG.',
+      tags: ['MG LAN settings'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    validator(
+      'json',
+      type({
+        'fixedIpAssignments?': type(
+          type({
+            ip: type('string').describe(
+              'The IP address you want to assign to a specific server or device',
+            ),
+            mac: type('string').describe(
+              'The MAC address of the server or device that hosts the internal resource that you wish to receive the specified IP address',
+            ),
+            'name?': type('string').describe('A descriptive name of the assignment'),
+          }),
+        )
+          .array()
+          .describe('list of all fixed IP assignments for a single MG'),
+        'reservedIpRanges?': type(
+          type({
+            comment: type('string').describe('Comment explaining the reserved IP range'),
+            end: type('string').describe('Ending IP included in the reserved range of IPs'),
+            start: type('string').describe('Starting IP included in the reserved range of IPs'),
+          }),
+        )
+          .array()
+          .describe('list of all reserved IP ranges for a single MG'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/devices/:serial/cellularGateway/settings/portForwardingRules',
+    describeRoute({
+      description: 'Returns the port forwarding rules for a single MG.',
+      operationId: 'getDeviceCellularGatewaySettingsPortForwardingRules',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: {
+                    rules: [
+                      {
+                        access: 'any',
+                        lanIp: '172.31.128.5',
+                        localPort: '4',
+                        name: 'test',
+                        protocol: 'tcp',
+                        publicPort: '11-12',
+                        uplink: 'both',
+                      },
+                      {
+                        access: 'restricted',
+                        allowedIps: ['10.10.10.10', '10.10.10.11'],
+                        lanIp: '172.31.128.5',
+                        localPort: '5',
+                        name: 'test 2',
+                        protocol: 'tcp',
+                        publicPort: '99',
+                        uplink: 'both',
+                      },
+                    ],
+                  },
+                },
+              },
+              schema: resolver(type({})),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Returns the port forwarding rules for a single MG.',
+      tags: ['MG port forwarding rules'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/devices/:serial/cellularGateway/settings/portForwardingRules',
+    describeRoute({
+      description: 'Updates the port forwarding rules for a single MG.',
+      operationId: 'updateDeviceCellularGatewaySettingsPortForwardingRules',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: {
+                    rules: [
+                      {
+                        access: 'any',
+                        lanIp: '172.31.128.5',
+                        localPort: '4',
+                        name: 'test',
+                        protocol: 'tcp',
+                        publicPort: '11-12',
+                        uplink: 'both',
+                      },
+                      {
+                        access: 'restricted',
+                        allowedIps: ['10.10.10.10', '10.10.10.11'],
+                        lanIp: '172.31.128.5',
+                        localPort: '5',
+                        name: 'test 2',
+                        protocol: 'tcp',
+                        publicPort: '99',
+                        uplink: 'both',
+                      },
+                    ],
+                  },
+                },
+              },
+              schema: resolver(type({})),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Updates the port forwarding rules for a single MG.',
+      tags: ['MG port forwarding rules'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    validator(
+      'json',
+      type({
+        'rules?': type(
+          type({
+            access: type('string').describe(
+              '`any` or `restricted`. Specify the right to make inbound connections on the specified ports or port ranges. If `restricted`, a list of allowed IPs is mandatory.',
+            ),
+            'allowedIps?': type('string[]').describe(
+              'An array of ranges of WAN IP addresses that are allowed to make inbound connections on the specified ports or port ranges.',
+            ),
+            lanIp: type('string').describe(
+              'The IP address of the server or device that hosts the internal resource that you wish to make available on the WAN',
+            ),
+            localPort: type('string').describe(
+              'A port or port ranges that will receive the forwarded traffic from the WAN',
+            ),
+            'name?': type('string').describe('A descriptive name for the rule'),
+            protocol: type('string').describe('TCP or UDP'),
+            publicPort: type('string').describe(
+              'A port or port ranges that will be forwarded to the host on the LAN',
+            ),
+          }),
+        )
+          .array()
+          .describe('An array of port forwarding params'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/devices/:serial/clients',
+    describeRoute({
+      description:
+        'List the clients of a device, up to a maximum of a month ago. The usage of each client is returned in kilobytes. If the device is a switch, the switchport is returned; otherwise the switchport field is null.',
+      operationId: 'getDeviceClients',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: [
+                    {
+                      description: "Miles's phone",
+                      dhcpHostname: 'MilesPhone',
+                      id: 'k74272e',
+                      ip: '1.2.3.4',
+                      mac: '22:33:44:55:66:77',
+                      mdnsName: "Miles's phone",
+                      switchport: null,
+                      usage: { recv: 61, sent: 138 },
+                      user: 'milesmeraki',
+                      vlan: 255,
+                    },
+                  ],
+                },
+              },
+              schema: resolver(type(type({})).array()),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'List the clients of a device, up to a maximum of a month ago',
+      tags: ['Clients'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    validator(
+      'query',
+      type({
+        't0?': 'string',
+        'timespan?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+              ? Number(data)
+              : Number.NaN
+            return Number.isFinite(value) ? value : ctx.error('a number')
+          })
+          .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/devices/:serial/switch/ports/cycle',
+    describeRoute({
+      description: 'Cycle a set of switch ports',
+      operationId: 'cycleDeviceSwitchPorts',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: {
+                    ports: ['1', '2-5', '1_MA-MOD-8X10G_1', '1_MA-MOD-8X10G_2-1_MA-MOD-8X10G_8'],
+                  },
+                },
+              },
+              schema: resolver(type({})),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Cycle a set of switch ports',
+      tags: ['Devices'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    validator(
+      'json',
+      type({
+        ports: type('string[]').describe(
+          'List of switch ports. Example: [1, 2-5, 1_MA-MOD-8X10G_1, 1_MA-MOD-8X10G_2-1_MA-MOD-8X10G_8]',
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/devices/:serial/switchPortStatuses',
+    describeRoute({
+      description: 'Return the status for all the ports of a switch',
+      operationId: 'getDeviceSwitchPortStatuses',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: [
+                    {
+                      cdp: {
+                        address: '10.0,0.1',
+                        capabilities: 'Switch',
+                        deviceId: '0c8ddbddee:ff',
+                        managementAddress: '10.0.0.100',
+                        nativeVlan: 1,
+                        platform: 'MS350-24X',
+                        portId: 'Port 20',
+                        systemName: '',
+                        version: '1',
+                        vtpManagementDomain: '',
+                      },
+                      clientCount: 10,
+                      duplex: 'full',
+                      enabled: true,
+                      errors: ['PoE overload', 'Very high proportion of CRC errors'],
+                      isUplink: false,
+                      lldp: {
+                        chassisId: '0c:8d:db:dd:ee:ff',
+                        managementAddress: '10.0.0.100',
+                        managementVlan: 1,
+                        portDescription: 'Port 20',
+                        portId: '20',
+                        portVlan: 1,
+                        systemCapabilities: 'switch',
+                        systemDescription: 'MS350-24X Cloud Managed PoE Switch',
+                        systemName: 'MS350-24X - Test',
+                      },
+                      portId: '1',
+                      powerUsageInWh: 55.9,
+                      securePort: {
+                        active: true,
+                        authenticationStatus: 'Authentication in progress',
+                        configOverrides: {
+                          allowedVlans: 'all',
+                          type: 'trunk',
+                          vlan: 12,
+                          voiceVlan: 34,
+                        },
+                        enabled: true,
+                      },
+                      speed: '10 Gbps',
+                      status: 'Connected',
+                      trafficInKbps: { recv: 1, sent: 1.2, total: 2.2 },
+                      usageInKb: { recv: 17859, sent: 23008, total: 40867 },
+                      warnings: [
+                        'SecureConnect authentication in progress',
+                        'PoE port was denied power',
+                        'High proportion of CRC errors',
+                      ],
+                    },
+                  ],
+                },
+              },
+              schema: resolver(type(type({})).array()),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Return the status for all the ports of a switch',
+      tags: ['Switch ports'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    validator(
+      'query',
+      type({
+        't0?': 'string',
+        'timespan?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+              ? Number(data)
+              : Number.NaN
+            return Number.isFinite(value) ? value : ctx.error('a number')
+          })
+          .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/devices/:serial/switchPortStatuses/packets',
+    describeRoute({
+      description: 'Return the packet counters for all the ports of a switch',
+      operationId: 'getDeviceSwitchPortStatusesPackets',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: [
+                    {
+                      packets: [
+                        {
+                          desc: 'Total',
+                          ratePerSec: { recv: 0, sent: 1, total: 1 },
+                          recv: 7946,
+                          sent: 104135,
+                          total: 112081,
+                        },
+                        {
+                          desc: 'Broadcast',
+                          ratePerSec: { recv: 0, sent: 0, total: 0 },
+                          recv: 514,
+                          sent: 30370,
+                          total: 30884,
+                        },
+                        {
+                          desc: 'Multicast',
+                          ratePerSec: { recv: 0, sent: 0, total: 0 },
+                          recv: 771,
+                          sent: 66849,
+                          total: 67620,
+                        },
+                        {
+                          desc: 'CRC align errors',
+                          ratePerSec: { recv: 0, sent: 0, total: 0 },
+                          recv: 0,
+                          sent: 0,
+                          total: 0,
+                        },
+                      ],
+                      portId: '1',
+                    },
+                  ],
+                },
+              },
+              schema: resolver(type(type({})).array()),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Return the packet counters for all the ports of a switch',
+      tags: ['Switch ports'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    validator(
+      'query',
+      type({
+        't0?': 'string',
+        'timespan?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+              ? Number(data)
+              : Number.NaN
+            return Number.isFinite(value) ? value : ctx.error('a number')
+          })
+          .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/devices/:serial/wireless/bluetooth/settings',
+    describeRoute({
+      description: 'Update the bluetooth settings for a wireless device',
+      operationId: 'updateDeviceWirelessBluetoothSettings',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value: { major: 13, minor: 125, uuid: '00000000-0000-0000-000-000000000000' },
+                },
+              },
+              schema: resolver(
+                type({
+                  'major?': type('number.integer').describe(
+                    "Desired major value of the beacon. If the value is set to null it will reset to Dashboard's automatically generated value.",
+                  ),
+                  'minor?': type('number.integer').describe(
+                    "Desired minor value of the beacon. If the value is set to null it will reset to Dashboard's automatically generated value.",
+                  ),
+                  'uuid?': type('string').describe(
+                    "Desired UUID of the beacon. If the value is set to null it will reset to Dashboard's automatically generated value.",
+                  ),
+                }),
+              ),
+            },
+          },
+          description: 'Successful operation',
+        },
+      },
+      summary: 'Update the bluetooth settings for a wireless device',
+      tags: ['Bluetooth settings'],
+    }),
+    validator('param', type({ serial: 'string' })),
+    validator(
+      'json',
+      type({
+        'major?': type('number.integer').describe(
+          "Desired major value of the beacon. If the value is set to null it will reset to Dashboard's automatically generated value.",
+        ),
+        'minor?': type('number.integer').describe(
+          "Desired minor value of the beacon. If the value is set to null it will reset to Dashboard's automatically generated value.",
+        ),
+        'uuid?': type('string').describe(
+          "Desired UUID of the beacon. If the value is set to null it will reset to Dashboard's automatically generated value.",
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

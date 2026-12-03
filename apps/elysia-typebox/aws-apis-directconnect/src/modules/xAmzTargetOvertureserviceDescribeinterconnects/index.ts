@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AwsDeviceSchema,
+  AwsDeviceV2Schema,
+  AwsLogicalDeviceIdSchema,
+  BandwidthSchema,
+  DescribeInterconnectsRequestSchema,
+  DirectConnectClientExceptionSchema,
+  DirectConnectServerExceptionSchema,
+  HasLogicalRedundancySchema,
+  InterconnectSchema,
+  InterconnectIdSchema,
+  InterconnectListSchema,
+  InterconnectNameSchema,
+  InterconnectStateSchema,
+  InterconnectsSchema,
+  JumboFrameCapableSchema,
+  LagIdSchema,
+  LoaIssueTimeSchema,
+  LocationCodeSchema,
+  ProviderNameSchema,
+  RegionSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+} from '../../components/schemas'
+import { XAmzTargetOvertureserviceDescribeinterconnectsModel } from './model'
+
+export const xAmzTargetOvertureserviceDescribeinterconnects = new Elysia()
+  .model({
+    AwsDevice: AwsDeviceSchema,
+    AwsDeviceV2: AwsDeviceV2Schema,
+    AwsLogicalDeviceId: AwsLogicalDeviceIdSchema,
+    Bandwidth: BandwidthSchema,
+    DescribeInterconnectsRequest: DescribeInterconnectsRequestSchema,
+    DirectConnectClientException: DirectConnectClientExceptionSchema,
+    DirectConnectServerException: DirectConnectServerExceptionSchema,
+    HasLogicalRedundancy: HasLogicalRedundancySchema,
+    Interconnect: InterconnectSchema,
+    InterconnectId: InterconnectIdSchema,
+    InterconnectList: InterconnectListSchema,
+    InterconnectName: InterconnectNameSchema,
+    InterconnectState: InterconnectStateSchema,
+    Interconnects: InterconnectsSchema,
+    JumboFrameCapable: JumboFrameCapableSchema,
+    LagId: LagIdSchema,
+    LoaIssueTime: LoaIssueTimeSchema,
+    LocationCode: LocationCodeSchema,
+    ProviderName: ProviderNameSchema,
+    Region: RegionSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+  })
+  .post('/#X-Amz-Target=OvertureService.DescribeInterconnects', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetOvertureserviceDescribeinterconnectsModel.DescribeInterconnectsHeaders,
+    body: 'DescribeInterconnectsRequest',
+    response: {
+      200: 'Interconnects',
+      480: 'DirectConnectServerException',
+      481: 'DirectConnectClientException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Lists the interconnects owned by the Amazon Web Services account or only the specified interconnect.',
+      operationId: 'DescribeInterconnects',
+    },
+  })

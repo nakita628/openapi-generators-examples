@@ -1,0 +1,68 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ConflictExceptionSchema,
+  CreationTimeSchema,
+  DestinationNameSchema,
+  DeviceCreationFileSchema,
+  DeviceCreationFileListSchema,
+  ImportTaskArnSchema,
+  ImportTaskIdSchema,
+  ImportTaskStatusSchema,
+  ImportedWirelessDeviceCountSchema,
+  InternalServerExceptionSchema,
+  ListWirelessDeviceImportTasksResponseSchema,
+  NextTokenSchema,
+  ResourceNotFoundExceptionSchema,
+  RoleSchema,
+  SidewalkGetStartImportInfoSchema,
+  StatusReasonSchema,
+  ThrottlingExceptionSchema,
+  ValidationExceptionSchema,
+  WirelessDeviceImportTaskSchema,
+  WirelessDeviceImportTaskListSchema,
+} from '../../components/schemas'
+import { WirelessDeviceImportTasksModel } from './model'
+
+export const wirelessDeviceImportTasks = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ConflictException: ConflictExceptionSchema,
+    CreationTime: CreationTimeSchema,
+    DestinationName: DestinationNameSchema,
+    DeviceCreationFile: DeviceCreationFileSchema,
+    DeviceCreationFileList: DeviceCreationFileListSchema,
+    ImportTaskArn: ImportTaskArnSchema,
+    ImportTaskId: ImportTaskIdSchema,
+    ImportTaskStatus: ImportTaskStatusSchema,
+    ImportedWirelessDeviceCount: ImportedWirelessDeviceCountSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ListWirelessDeviceImportTasksResponse: ListWirelessDeviceImportTasksResponseSchema,
+    NextToken: NextTokenSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Role: RoleSchema,
+    SidewalkGetStartImportInfo: SidewalkGetStartImportInfoSchema,
+    StatusReason: StatusReasonSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+    WirelessDeviceImportTask: WirelessDeviceImportTaskSchema,
+    WirelessDeviceImportTaskList: WirelessDeviceImportTaskListSchema,
+  })
+  .get('/wireless_device_import_tasks', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: WirelessDeviceImportTasksModel.ListWirelessDeviceImportTasksQuery,
+    headers: WirelessDeviceImportTasksModel.ListWirelessDeviceImportTasksHeaders,
+    response: {
+      200: 'ListWirelessDeviceImportTasksResponse',
+      480: 'ValidationException',
+      481: 'AccessDeniedException',
+      482: 'ResourceNotFoundException',
+      483: 'InternalServerException',
+      484: 'ConflictException',
+      485: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description: 'List wireless devices that have been added to an import task.',
+      operationId: 'ListWirelessDeviceImportTasks',
+    },
+  })

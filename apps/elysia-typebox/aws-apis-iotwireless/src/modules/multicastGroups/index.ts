@@ -1,0 +1,337 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AssociateWirelessDeviceWithMulticastGroupResponseSchema,
+  CancelMulticastGroupSessionResponseSchema,
+  ConflictExceptionSchema,
+  CreateMulticastGroupResponseSchema,
+  CreatedAtSchema,
+  DeleteMulticastGroupResponseSchema,
+  DescriptionSchema,
+  DisassociateWirelessDeviceFromMulticastGroupResponseSchema,
+  DlClassSchema,
+  DlDrSchema,
+  DlFreqSchema,
+  FPortSchema,
+  GetMulticastGroupResponseSchema,
+  GetMulticastGroupSessionResponseSchema,
+  InternalServerExceptionSchema,
+  ListMulticastGroupsResponseSchema,
+  LoRaWANMulticastGetSchema,
+  LoRaWANMulticastMetadataSchema,
+  LoRaWANMulticastSessionSchema,
+  MulticastGroupSchema,
+  MulticastGroupArnSchema,
+  MulticastGroupIdSchema,
+  MulticastGroupListSchema,
+  MulticastGroupMessageIdSchema,
+  MulticastGroupNameSchema,
+  MulticastGroupStatusSchema,
+  NextTokenSchema,
+  NumberOfDevicesInGroupSchema,
+  NumberOfDevicesRequestedSchema,
+  PingSlotPeriodSchema,
+  ResourceNotFoundExceptionSchema,
+  SendDataToMulticastGroupResponseSchema,
+  SessionStartTimeTimestampSchema,
+  SessionTimeoutSchema,
+  StartBulkAssociateWirelessDeviceWithMulticastGroupResponseSchema,
+  StartBulkDisassociateWirelessDeviceFromMulticastGroupResponseSchema,
+  StartMulticastGroupSessionResponseSchema,
+  SupportedRfRegionSchema,
+  TagSchema,
+  TagKeySchema,
+  TagValueSchema,
+  ThrottlingExceptionSchema,
+  UpdateMulticastGroupResponseSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { MulticastGroupsModel } from './model'
+
+export const multicastGroups = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AssociateWirelessDeviceWithMulticastGroupResponse:
+      AssociateWirelessDeviceWithMulticastGroupResponseSchema,
+    CancelMulticastGroupSessionResponse: CancelMulticastGroupSessionResponseSchema,
+    ConflictException: ConflictExceptionSchema,
+    CreateMulticastGroupResponse: CreateMulticastGroupResponseSchema,
+    CreatedAt: CreatedAtSchema,
+    DeleteMulticastGroupResponse: DeleteMulticastGroupResponseSchema,
+    Description: DescriptionSchema,
+    DisassociateWirelessDeviceFromMulticastGroupResponse:
+      DisassociateWirelessDeviceFromMulticastGroupResponseSchema,
+    DlClass: DlClassSchema,
+    DlDr: DlDrSchema,
+    DlFreq: DlFreqSchema,
+    FPort: FPortSchema,
+    GetMulticastGroupResponse: GetMulticastGroupResponseSchema,
+    GetMulticastGroupSessionResponse: GetMulticastGroupSessionResponseSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ListMulticastGroupsResponse: ListMulticastGroupsResponseSchema,
+    LoRaWANMulticastGet: LoRaWANMulticastGetSchema,
+    LoRaWANMulticastMetadata: LoRaWANMulticastMetadataSchema,
+    LoRaWANMulticastSession: LoRaWANMulticastSessionSchema,
+    MulticastGroup: MulticastGroupSchema,
+    MulticastGroupArn: MulticastGroupArnSchema,
+    MulticastGroupId: MulticastGroupIdSchema,
+    MulticastGroupList: MulticastGroupListSchema,
+    MulticastGroupMessageId: MulticastGroupMessageIdSchema,
+    MulticastGroupName: MulticastGroupNameSchema,
+    MulticastGroupStatus: MulticastGroupStatusSchema,
+    NextToken: NextTokenSchema,
+    NumberOfDevicesInGroup: NumberOfDevicesInGroupSchema,
+    NumberOfDevicesRequested: NumberOfDevicesRequestedSchema,
+    PingSlotPeriod: PingSlotPeriodSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    SendDataToMulticastGroupResponse: SendDataToMulticastGroupResponseSchema,
+    SessionStartTimeTimestamp: SessionStartTimeTimestampSchema,
+    SessionTimeout: SessionTimeoutSchema,
+    StartBulkAssociateWirelessDeviceWithMulticastGroupResponse:
+      StartBulkAssociateWirelessDeviceWithMulticastGroupResponseSchema,
+    StartBulkDisassociateWirelessDeviceFromMulticastGroupResponse:
+      StartBulkDisassociateWirelessDeviceFromMulticastGroupResponseSchema,
+    StartMulticastGroupSessionResponse: StartMulticastGroupSessionResponseSchema,
+    SupportedRfRegion: SupportedRfRegionSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagValue: TagValueSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    UpdateMulticastGroupResponse: UpdateMulticastGroupResponseSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .put('/multicast-groups/:Id/wireless-device', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: MulticastGroupsModel.AssociateWirelessDeviceWithMulticastGroupParams,
+    headers: MulticastGroupsModel.AssociateWirelessDeviceWithMulticastGroupHeaders,
+    body: MulticastGroupsModel.AssociateWirelessDeviceWithMulticastGroupBody,
+    response: {
+      204: 'AssociateWirelessDeviceWithMulticastGroupResponse',
+      480: 'ValidationException',
+      481: 'AccessDeniedException',
+      482: 'ResourceNotFoundException',
+      483: 'ConflictException',
+      484: 'ThrottlingException',
+      485: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description: 'Associates a wireless device with a multicast group.',
+      operationId: 'AssociateWirelessDeviceWithMulticastGroup',
+    },
+  })
+  .get('/multicast-groups/:Id/session', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: MulticastGroupsModel.GetMulticastGroupSessionParams,
+    headers: MulticastGroupsModel.GetMulticastGroupSessionHeaders,
+    response: {
+      200: 'GetMulticastGroupSessionResponse',
+      480: 'ValidationException',
+      481: 'ResourceNotFoundException',
+      482: 'AccessDeniedException',
+      483: 'InternalServerException',
+      484: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description: 'Gets information about a multicast group session.',
+      operationId: 'GetMulticastGroupSession',
+    },
+  })
+  .put('/multicast-groups/:Id/session', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: MulticastGroupsModel.StartMulticastGroupSessionParams,
+    headers: MulticastGroupsModel.StartMulticastGroupSessionHeaders,
+    body: MulticastGroupsModel.StartMulticastGroupSessionBody,
+    response: {
+      204: 'StartMulticastGroupSessionResponse',
+      480: 'ValidationException',
+      481: 'ResourceNotFoundException',
+      482: 'AccessDeniedException',
+      483: 'ConflictException',
+      484: 'InternalServerException',
+      485: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description: 'Starts a multicast group session.',
+      operationId: 'StartMulticastGroupSession',
+    },
+  })
+  .delete('/multicast-groups/:Id/session', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: MulticastGroupsModel.CancelMulticastGroupSessionParams,
+    headers: MulticastGroupsModel.CancelMulticastGroupSessionHeaders,
+    response: {
+      204: 'CancelMulticastGroupSessionResponse',
+      480: 'ValidationException',
+      481: 'ResourceNotFoundException',
+      482: 'AccessDeniedException',
+      483: 'ConflictException',
+      484: 'InternalServerException',
+      485: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description: 'Cancels an existing multicast group session.',
+      operationId: 'CancelMulticastGroupSession',
+    },
+  })
+  .get('/multicast-groups', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: MulticastGroupsModel.ListMulticastGroupsQuery,
+    headers: MulticastGroupsModel.ListMulticastGroupsHeaders,
+    response: {
+      200: 'ListMulticastGroupsResponse',
+      480: 'ValidationException',
+      481: 'AccessDeniedException',
+      482: 'InternalServerException',
+      483: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description: 'Lists the multicast groups registered to your AWS account.',
+      operationId: 'ListMulticastGroups',
+    },
+  })
+  .post('/multicast-groups', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: MulticastGroupsModel.CreateMulticastGroupHeaders,
+    body: MulticastGroupsModel.CreateMulticastGroupBody,
+    response: {
+      201: 'CreateMulticastGroupResponse',
+      480: 'ValidationException',
+      481: 'ResourceNotFoundException',
+      482: 'AccessDeniedException',
+      483: 'ConflictException',
+      484: 'InternalServerException',
+      485: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description: 'Creates a multicast group.',
+      operationId: 'CreateMulticastGroup',
+    },
+  })
+  .get('/multicast-groups/:Id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: MulticastGroupsModel.GetMulticastGroupParams,
+    headers: MulticastGroupsModel.GetMulticastGroupHeaders,
+    response: {
+      200: 'GetMulticastGroupResponse',
+      480: 'ValidationException',
+      481: 'ResourceNotFoundException',
+      482: 'AccessDeniedException',
+      483: 'InternalServerException',
+      484: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description: 'Gets information about a multicast group.',
+      operationId: 'GetMulticastGroup',
+    },
+  })
+  .delete('/multicast-groups/:Id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: MulticastGroupsModel.DeleteMulticastGroupParams,
+    headers: MulticastGroupsModel.DeleteMulticastGroupHeaders,
+    response: {
+      204: 'DeleteMulticastGroupResponse',
+      480: 'ValidationException',
+      481: 'ResourceNotFoundException',
+      482: 'AccessDeniedException',
+      483: 'ConflictException',
+      484: 'InternalServerException',
+      485: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description: 'Deletes a multicast group if it is not in use by a fuota task.',
+      operationId: 'DeleteMulticastGroup',
+    },
+  })
+  .patch('/multicast-groups/:Id', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: MulticastGroupsModel.UpdateMulticastGroupParams,
+    headers: MulticastGroupsModel.UpdateMulticastGroupHeaders,
+    body: MulticastGroupsModel.UpdateMulticastGroupBody,
+    response: {
+      204: 'UpdateMulticastGroupResponse',
+      480: 'ValidationException',
+      481: 'ResourceNotFoundException',
+      482: 'AccessDeniedException',
+      483: 'ConflictException',
+      484: 'InternalServerException',
+      485: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description: 'Updates properties of a multicast group session.',
+      operationId: 'UpdateMulticastGroup',
+    },
+  })
+  .delete('/multicast-groups/:Id/wireless-devices/:WirelessDeviceId', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: MulticastGroupsModel.DisassociateWirelessDeviceFromMulticastGroupParams,
+    headers: MulticastGroupsModel.DisassociateWirelessDeviceFromMulticastGroupHeaders,
+    response: {
+      204: 'DisassociateWirelessDeviceFromMulticastGroupResponse',
+      480: 'ValidationException',
+      481: 'AccessDeniedException',
+      482: 'ResourceNotFoundException',
+      483: 'ThrottlingException',
+      484: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description: 'Disassociates a wireless device from a multicast group.',
+      operationId: 'DisassociateWirelessDeviceFromMulticastGroup',
+    },
+  })
+  .post('/multicast-groups/:Id/data', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: MulticastGroupsModel.SendDataToMulticastGroupParams,
+    headers: MulticastGroupsModel.SendDataToMulticastGroupHeaders,
+    body: MulticastGroupsModel.SendDataToMulticastGroupBody,
+    response: {
+      201: 'SendDataToMulticastGroupResponse',
+      480: 'ValidationException',
+      481: 'ResourceNotFoundException',
+      482: 'AccessDeniedException',
+      483: 'ConflictException',
+      484: 'InternalServerException',
+      485: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description: 'Sends the specified data to a multicast group.',
+      operationId: 'SendDataToMulticastGroup',
+    },
+  })
+  .post('/multicast-groups/:Id/bulk', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: MulticastGroupsModel.StartBulkDisassociateWirelessDeviceFromMulticastGroupParams,
+    headers: MulticastGroupsModel.StartBulkDisassociateWirelessDeviceFromMulticastGroupHeaders,
+    body: MulticastGroupsModel.StartBulkDisassociateWirelessDeviceFromMulticastGroupBody,
+    response: {
+      204: 'StartBulkDisassociateWirelessDeviceFromMulticastGroupResponse',
+      480: 'ValidationException',
+      481: 'ResourceNotFoundException',
+      482: 'AccessDeniedException',
+      483: 'InternalServerException',
+      484: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Starts a bulk disassociatin of all qualifying wireless devices from a multicast group.',
+      operationId: 'StartBulkDisassociateWirelessDeviceFromMulticastGroup',
+    },
+  })
+  .patch('/multicast-groups/:Id/bulk', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: MulticastGroupsModel.StartBulkAssociateWirelessDeviceWithMulticastGroupParams,
+    headers: MulticastGroupsModel.StartBulkAssociateWirelessDeviceWithMulticastGroupHeaders,
+    body: MulticastGroupsModel.StartBulkAssociateWirelessDeviceWithMulticastGroupBody,
+    response: {
+      204: 'StartBulkAssociateWirelessDeviceWithMulticastGroupResponse',
+      480: 'ValidationException',
+      481: 'ResourceNotFoundException',
+      482: 'AccessDeniedException',
+      483: 'InternalServerException',
+      484: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Starts a bulk association of all qualifying wireless devices with a multicast group.',
+      operationId: 'StartBulkAssociateWirelessDeviceWithMulticastGroup',
+    },
+  })

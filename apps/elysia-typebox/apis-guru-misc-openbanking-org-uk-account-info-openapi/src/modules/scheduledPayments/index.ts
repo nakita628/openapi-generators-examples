@@ -1,0 +1,76 @@
+import { Elysia, t } from 'elysia'
+import {
+  AccountIdSchema,
+  ActiveOrHistoricCurrencyCode1Schema,
+  DebtorReferenceSchema,
+  ISODateTimeSchema,
+  Identification1Schema,
+  LinksSchema,
+  MetaSchema,
+  Name0Schema,
+  OBActiveCurrencyAndAmountSimpleTypeSchema,
+  OBActiveOrHistoricCurrencyAndAmount1Schema,
+  OBBranchAndFinancialInstitutionIdentification51Schema,
+  OBCashAccount51Schema,
+  OBError1Schema,
+  OBErrorResponse1Schema,
+  OBExternalAccountIdentification4CodeSchema,
+  OBExternalFinancialInstitutionIdentification4CodeSchema,
+  OBExternalScheduleType1CodeSchema,
+  OBReadScheduledPayment3Schema,
+  OBScheduledPayment3Schema,
+  ReferenceSchema,
+  ScheduledPaymentDateTimeSchema,
+  ScheduledPaymentIdSchema,
+  SecondaryIdentificationSchema,
+} from '../../components/schemas'
+import { ScheduledPaymentsModel } from './model'
+
+export const scheduledPayments = new Elysia()
+  .model({
+    AccountId: AccountIdSchema,
+    ActiveOrHistoricCurrencyCode1: ActiveOrHistoricCurrencyCode1Schema,
+    DebtorReference: DebtorReferenceSchema,
+    ISODateTime: ISODateTimeSchema,
+    Identification1: Identification1Schema,
+    Links: LinksSchema,
+    Meta: MetaSchema,
+    Name0: Name0Schema,
+    OBActiveCurrencyAndAmountSimpleType: OBActiveCurrencyAndAmountSimpleTypeSchema,
+    OBActiveOrHistoricCurrencyAndAmount1: OBActiveOrHistoricCurrencyAndAmount1Schema,
+    OBBranchAndFinancialInstitutionIdentification51:
+      OBBranchAndFinancialInstitutionIdentification51Schema,
+    OBCashAccount51: OBCashAccount51Schema,
+    OBError1: OBError1Schema,
+    OBErrorResponse1: OBErrorResponse1Schema,
+    OBExternalAccountIdentification4Code: OBExternalAccountIdentification4CodeSchema,
+    OBExternalFinancialInstitutionIdentification4Code:
+      OBExternalFinancialInstitutionIdentification4CodeSchema,
+    OBExternalScheduleType1Code: OBExternalScheduleType1CodeSchema,
+    OBReadScheduledPayment3: OBReadScheduledPayment3Schema,
+    OBScheduledPayment3: OBScheduledPayment3Schema,
+    Reference: ReferenceSchema,
+    ScheduledPaymentDateTime: ScheduledPaymentDateTimeSchema,
+    ScheduledPaymentId: ScheduledPaymentIdSchema,
+    SecondaryIdentification: SecondaryIdentificationSchema,
+  })
+  .get('/scheduled-payments', ({ headers }) => { throw new Error('Not implemented') }, {
+    headers: ScheduledPaymentsModel.GetScheduledPaymentsHeaders,
+    response: {
+      200: 'OBReadScheduledPayment3',
+      400: 'OBErrorResponse1',
+      401: t.Void(),
+      403: 'OBErrorResponse1',
+      404: t.Void(),
+      405: t.Void(),
+      406: t.Void(),
+      429: t.Void(),
+      500: 'OBErrorResponse1',
+    },
+    detail: {
+      tags: ['Scheduled Payments'],
+      summary: 'Get Scheduled Payments',
+      operationId: 'GetScheduledPayments',
+      security: [{ PSUOAuth2Security: ['accounts'] }],
+    },
+  })

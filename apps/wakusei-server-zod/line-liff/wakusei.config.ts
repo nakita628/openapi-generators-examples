@@ -1,3 +1,5 @@
 import { defineConfig } from 'wakusei'
 
-export default defineConfig({ input: '../../../openapi/line-liff.yaml', output: '.', mode: 'server', schema: 'zod' })
+// LIFF server API 1.0.0, official OpenAPI spec:
+// https://github.com/line/line-openapi/blob/967498a4e192914679ad0571d5845b29aa9755de/liff.yml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/line/line-openapi/main/liff.yml', output: '.', mode: 'server', schema: 'zod' })

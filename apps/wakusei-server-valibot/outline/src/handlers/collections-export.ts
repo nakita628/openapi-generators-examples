@@ -1,0 +1,28 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import { FileOperationSchema } from '../components'
+
+export const postCollectionsExport = os
+  .route({
+    method: 'POST',
+    path: '/collections.export',
+    tags: ['Collections'],
+    summary: 'Export a collection',
+    description:
+      'Triggers a bulk export of the collection in markdown format and their attachments. If documents are nested then they will be nested in folders inside the zip file. The endpoint returns a `FileOperation` that can be queried to track the progress of the export and get the url for the final file.',
+  })
+  .input(
+    v.object({
+      format: v.optional(v.picklist(['outline-markdown', 'json', 'html', 'okf'])),
+      id: v.pipe(
+        v.string(),
+        v.regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      ),
+    }),
+  )
+  .output(
+    v.partial(v.object({ data: v.partial(v.object({ fileOperation: FileOperationSchema })) })),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

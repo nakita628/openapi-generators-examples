@@ -1,0 +1,13 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { InputConvertWeightSchema, OutputNumberSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const ConvertWeightRouter = t.router({
+  postConvertWeight: t.procedure
+    .input(InputConvertWeightSchema)
+    .output(OutputNumberSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

@@ -1,0 +1,99 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  ApiResponseSchema,
+  ApiKeySchemaSchema,
+  ApiKeySchema,
+  ApiKeyDeleteResponseSchema,
+  ApiKeysResponseSchema,
+} from '../components'
+
+export const keysHandler = new Hono()
+  .get(
+    '/keys',
+    describeRoute({
+      tags: ['keys'],
+      summary: 'Retrieve (metadata about) all keys.',
+      operationId: 'getKeys',
+      responses: {
+        '200': {
+          description: 'List of all keys',
+          content: { 'application/json': { schema: resolver(ApiKeysResponseSchema) } },
+        },
+      },
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/keys',
+    describeRoute({
+      tags: ['keys'],
+      summary: 'Create an API Key',
+      description:
+        'Create an API Key with fine-grain access control. You can restrict access on both a per-collection and per-action level. The generated key is returned only during creation. You want to store this key carefully in a secure place.',
+      operationId: 'createKey',
+      responses: {
+        '201': {
+          description: 'Created API key',
+          content: { 'application/json': { schema: resolver(ApiKeySchema) } },
+        },
+        '400': {
+          description: 'Bad request, see error message for details',
+          content: { 'application/json': { schema: resolver(ApiResponseSchema) } },
+        },
+        '409': {
+          description: 'API key generation conflict',
+          content: { 'application/json': { schema: resolver(ApiResponseSchema) } },
+        },
+      },
+    }),
+    validator('json', ApiKeySchemaSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/keys/:keyId',
+    describeRoute({
+      tags: ['keys'],
+      summary: 'Retrieve (metadata about) a key',
+      description:
+        'Retrieve (metadata about) a key. Only the key prefix is returned when you retrieve a key. Due to security reasons, only the create endpoint returns the full API key.',
+      operationId: 'getKey',
+      responses: {
+        '200': {
+          description: 'The key referenced by the ID',
+          content: { 'application/json': { schema: resolver(ApiKeySchema) } },
+        },
+        '404': {
+          description: 'The key was not found',
+          content: { 'application/json': { schema: resolver(ApiResponseSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ keyId: z.coerce.bigint().pipe(z.int64()) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/keys/:keyId',
+    describeRoute({
+      tags: ['keys'],
+      summary: 'Delete an API key given its ID.',
+      operationId: 'deleteKey',
+      responses: {
+        '200': {
+          description: 'The key referenced by the ID',
+          content: { 'application/json': { schema: resolver(ApiKeyDeleteResponseSchema) } },
+        },
+        '400': {
+          description: 'Bad request, see error message for details',
+          content: { 'application/json': { schema: resolver(ApiResponseSchema) } },
+        },
+        '404': {
+          description: 'Key not found',
+          content: { 'application/json': { schema: resolver(ApiResponseSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ keyId: z.coerce.bigint().pipe(z.int64()) })),
+    (c) => { throw new Error('Not implemented') },
+  )

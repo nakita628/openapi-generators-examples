@@ -1,0 +1,166 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const CategoriesJsonModel = {
+  listCategoriesQuery: t.Object({
+    include_subcategories: t.Optional(
+      t
+        .Transform(t.Union([t.Literal('true'), t.Literal(true)]))
+        .Decode((v): true => (typeof v === 'string' ? JSON.parse(v) : v))
+        .Encode((v) => v),
+    ),
+  }),
+  listCategoriesResponse200: t.Object(
+    {
+      category_list: t.Object(
+        {
+          can_create_category: t.Boolean(),
+          can_create_topic: t.Boolean(),
+          categories: t.Array(
+            t.Object(
+              {
+                can_edit: t.Boolean(),
+                color: t.String(),
+                default_list_filter: t.String(),
+                default_top_period: t.String(),
+                default_view: t.Union([t.String(), t.Null()]),
+                description: t.Union([t.String(), t.Null()]),
+                description_excerpt: t.Union([t.String(), t.Null()]),
+                description_text: t.Union([t.String(), t.Null()]),
+                has_children: t.Boolean(),
+                id: t.Integer({ maximum: 9007199254740991 }),
+                is_uncategorized: t.Optional(t.Boolean()),
+                minimum_required_tags: t.Integer({ maximum: 9007199254740991 }),
+                name: t.String(),
+                navigate_to_first_post_after_read: t.Boolean(),
+                notification_level: t.Integer({ maximum: 9007199254740991 }),
+                num_featured_topics: t.Integer({ maximum: 9007199254740991 }),
+                permission: t.Integer({ maximum: 9007199254740991 }),
+                position: t.Integer({ maximum: 9007199254740991 }),
+                post_count: t.Integer({ maximum: 9007199254740991 }),
+                read_restricted: t.Boolean(),
+                show_subcategory_list: t.Boolean(),
+                slug: t.String(),
+                sort_ascending: t.Union([t.String(), t.Null()]),
+                sort_order: t.Union([t.String(), t.Null()]),
+                subcategory_ids: t.Array(t.Unknown()),
+                subcategory_list: t.Optional(t.Union([t.Array(t.Unknown()), t.Null()])),
+                subcategory_list_style: t.String(),
+                text_color: t.String(),
+                topic_count: t.Integer({ maximum: 9007199254740991 }),
+                topic_template: t.Union([t.String(), t.Null()]),
+                topic_url: t.Union([t.String(), t.Null()]),
+                topics_all_time: t.Integer({ maximum: 9007199254740991 }),
+                topics_day: t.Integer({ maximum: 9007199254740991 }),
+                topics_month: t.Integer({ maximum: 9007199254740991 }),
+                topics_week: t.Integer({ maximum: 9007199254740991 }),
+                topics_year: t.Integer({ maximum: 9007199254740991 }),
+                uploaded_background: t.Union([t.String(), t.Null()]),
+                uploaded_logo: t.Union([t.String(), t.Null()]),
+                uploaded_logo_dark: t.Union([t.String(), t.Null()]),
+              },
+              { additionalProperties: false },
+            ),
+          ),
+        },
+        { additionalProperties: false },
+      ),
+    },
+    { additionalProperties: false },
+  ),
+  createCategoryBody: t.Object(
+    {
+      allow_badges: t.Optional(t.Boolean()),
+      color: t.Optional(t.String({ examples: ['49d9e9'] })),
+      form_template_ids: t.Optional(t.Array(t.Unknown())),
+      name: t.String(),
+      parent_category_id: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      permissions: t.Optional(
+        t.Object({
+          everyone: t.Optional(t.Integer({ maximum: 9007199254740991, examples: [1] })),
+          staff: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+        }),
+      ),
+      search_priority: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      slug: t.Optional(t.String()),
+      text_color: t.Optional(t.String({ examples: ['f0fcfd'] })),
+      topic_featured_links_allowed: t.Optional(t.Boolean()),
+    },
+    { additionalProperties: false },
+  ),
+  createCategoryResponse200: t.Object(
+    {
+      category: t.Object(
+        {
+          all_topics_wiki: t.Boolean(),
+          allow_badges: t.Boolean(),
+          allow_global_tags: t.Optional(t.Boolean()),
+          allow_unlimited_owner_edits_on_first_post: t.Boolean(),
+          allowed_tag_groups: t.Optional(t.Array(t.Unknown())),
+          allowed_tags: t.Optional(t.Array(t.Unknown())),
+          auto_close_based_on_last_post: t.Boolean(),
+          auto_close_hours: t.Union([t.String(), t.Null()]),
+          available_groups: t.Array(t.Unknown()),
+          can_delete: t.Boolean(),
+          can_edit: t.Boolean(),
+          color: t.String(),
+          custom_fields: t.Object({}, { additionalProperties: false }),
+          default_list_filter: t.String(),
+          default_slow_mode_seconds: t.Union([t.String(), t.Null()]),
+          default_top_period: t.String(),
+          default_view: t.Union([t.String(), t.Null()]),
+          description: t.Union([t.String(), t.Null()]),
+          description_excerpt: t.Union([t.String(), t.Null()]),
+          description_text: t.Union([t.String(), t.Null()]),
+          email_in: t.Union([t.String(), t.Null()]),
+          email_in_allow_strangers: t.Boolean(),
+          form_template_ids: t.Optional(t.Array(t.Unknown())),
+          group_permissions: t.Array(
+            t.Object(
+              { group_name: t.String(), permission_type: t.Integer({ maximum: 9007199254740991 }) },
+              { additionalProperties: false },
+            ),
+          ),
+          has_children: t.Union([t.String(), t.Null()]),
+          id: t.Integer({ maximum: 9007199254740991 }),
+          mailinglist_mirror: t.Boolean(),
+          minimum_required_tags: t.Integer({ maximum: 9007199254740991 }),
+          name: t.String(),
+          navigate_to_first_post_after_read: t.Boolean(),
+          notification_level: t.Integer({ maximum: 9007199254740991 }),
+          num_featured_topics: t.Integer({ maximum: 9007199254740991 }),
+          permission: t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          position: t.Integer({ maximum: 9007199254740991 }),
+          post_count: t.Integer({ maximum: 9007199254740991 }),
+          read_only_banner: t.Union([t.String(), t.Null()]),
+          read_restricted: t.Boolean(),
+          required_tag_groups: t.Array(
+            t.Object(
+              { min_count: t.Integer({ maximum: 9007199254740991 }), name: t.String() },
+              { additionalProperties: false },
+            ),
+          ),
+          search_priority: t.Integer({ maximum: 9007199254740991 }),
+          show_subcategory_list: t.Boolean(),
+          slug: t.String(),
+          sort_ascending: t.Union([t.String(), t.Null()]),
+          sort_order: t.Union([t.String(), t.Null()]),
+          subcategory_list_style: t.String(),
+          text_color: t.String(),
+          topic_count: t.Integer({ maximum: 9007199254740991 }),
+          topic_featured_link_allowed: t.Boolean(),
+          topic_template: t.Union([t.String(), t.Null()]),
+          topic_url: t.Union([t.String(), t.Null()]),
+          uploaded_background: t.Union([t.String(), t.Null()]),
+          uploaded_logo: t.Union([t.String(), t.Null()]),
+          uploaded_logo_dark: t.Union([t.String(), t.Null()]),
+        },
+        { additionalProperties: false },
+      ),
+    },
+    { additionalProperties: false },
+  ),
+} as const
+
+export type CategoriesJsonModel = {
+  [k in keyof typeof CategoriesJsonModel]: UnwrapSchema<(typeof CategoriesJsonModel)[k]>
+}

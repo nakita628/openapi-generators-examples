@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  CallRateLimitExceededExceptionSchema,
+  ClientExceptionSchema,
+  DateTimeSchema,
+  ForbiddenExceptionSchema,
+  GetWorkflowStepExecutionResponseSchema,
+  ImageBuildVersionArnSchema,
+  InvalidRequestExceptionSchema,
+  NonEmptyStringSchema,
+  ServiceExceptionSchema,
+  ServiceUnavailableExceptionSchema,
+  WorkflowBuildVersionArnSchema,
+  WorkflowExecutionIdSchema,
+  WorkflowStepActionSchema,
+  WorkflowStepDescriptionSchema,
+  WorkflowStepExecutionIdSchema,
+  WorkflowStepExecutionRollbackStatusSchema,
+  WorkflowStepExecutionStatusSchema,
+  WorkflowStepInputsSchema,
+  WorkflowStepMessageSchema,
+  WorkflowStepNameSchema,
+  WorkflowStepOutputsSchema,
+  WorkflowStepTimeoutSecondsIntegerSchema,
+} from '../../components/schemas'
+import { GetworkflowstepexecutionStepexecutionidModel } from './model'
+
+export const getworkflowstepexecutionStepexecutionid = new Elysia()
+  .model({
+    CallRateLimitExceededException: CallRateLimitExceededExceptionSchema,
+    ClientException: ClientExceptionSchema,
+    DateTime: DateTimeSchema,
+    ForbiddenException: ForbiddenExceptionSchema,
+    GetWorkflowStepExecutionResponse: GetWorkflowStepExecutionResponseSchema,
+    ImageBuildVersionArn: ImageBuildVersionArnSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    ServiceException: ServiceExceptionSchema,
+    ServiceUnavailableException: ServiceUnavailableExceptionSchema,
+    WorkflowBuildVersionArn: WorkflowBuildVersionArnSchema,
+    WorkflowExecutionId: WorkflowExecutionIdSchema,
+    WorkflowStepAction: WorkflowStepActionSchema,
+    WorkflowStepDescription: WorkflowStepDescriptionSchema,
+    WorkflowStepExecutionId: WorkflowStepExecutionIdSchema,
+    WorkflowStepExecutionRollbackStatus: WorkflowStepExecutionRollbackStatusSchema,
+    WorkflowStepExecutionStatus: WorkflowStepExecutionStatusSchema,
+    WorkflowStepInputs: WorkflowStepInputsSchema,
+    WorkflowStepMessage: WorkflowStepMessageSchema,
+    WorkflowStepName: WorkflowStepNameSchema,
+    WorkflowStepOutputs: WorkflowStepOutputsSchema,
+    WorkflowStepTimeoutSecondsInteger: WorkflowStepTimeoutSecondsIntegerSchema,
+  })
+  .get('/GetWorkflowStepExecution#stepExecutionId', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: GetworkflowstepexecutionStepexecutionidModel.GetWorkflowStepExecutionQuery,
+    headers: GetworkflowstepexecutionStepexecutionidModel.GetWorkflowStepExecutionHeaders,
+    response: {
+      200: 'GetWorkflowStepExecutionResponse',
+      480: 'ServiceException',
+      481: 'ClientException',
+      482: 'ServiceUnavailableException',
+      483: 'InvalidRequestException',
+      484: 'ForbiddenException',
+      485: 'CallRateLimitExceededException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Get the runtime information that was logged for a specific runtime instance of the workflow step.',
+      operationId: 'GetWorkflowStepExecution',
+    },
+  })

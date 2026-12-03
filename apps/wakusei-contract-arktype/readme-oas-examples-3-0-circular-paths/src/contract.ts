@@ -1,0 +1,28 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import { OffsetSchema, SalesLineSchema } from './components'
+
+export const contract = {
+  getAnything: oc
+    .route({ method: 'GET', path: '/anything' })
+    .output(
+      type({
+        'dateTime?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'offsetAfter?': OffsetSchema,
+        'offsetBefore?': OffsetSchema,
+      }),
+    ),
+  postAnything: oc
+    .route({ method: 'POST', path: '/anything' })
+    .input(type({ 'circular?': OffsetSchema })),
+  putAnything: oc
+    .route({
+      method: 'PUT',
+      path: '/anything',
+      description:
+        'This operation is different because it has a circular ref array as a parameter and in its response, but not its request body.',
+    })
+    .output(type(SalesLineSchema).array()),
+}

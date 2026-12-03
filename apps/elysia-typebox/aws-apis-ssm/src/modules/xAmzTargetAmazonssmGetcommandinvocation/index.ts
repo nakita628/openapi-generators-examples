@@ -1,0 +1,72 @@
+import { Elysia } from 'elysia'
+import {
+  CloudWatchLogGroupNameSchema,
+  CloudWatchOutputConfigSchema,
+  CloudWatchOutputEnabledSchema,
+  CommandIdSchema,
+  CommandInvocationStatusSchema,
+  CommandPluginNameSchema,
+  CommentSchema,
+  DocumentNameSchema,
+  DocumentVersionSchema,
+  GetCommandInvocationRequestSchema,
+  GetCommandInvocationResultSchema,
+  InstanceIdSchema,
+  InternalServerErrorSchema,
+  InvalidCommandIdSchema,
+  InvalidInstanceIdSchema,
+  InvalidPluginNameSchema,
+  InvocationDoesNotExistSchema,
+  ResponseCodeSchema,
+  StandardErrorContentSchema,
+  StandardOutputContentSchema,
+  StatusDetailsSchema,
+  StringDateTimeSchema,
+  UrlSchema,
+} from '../../components/schemas'
+import { XAmzTargetAmazonssmGetcommandinvocationModel } from './model'
+
+export const xAmzTargetAmazonssmGetcommandinvocation = new Elysia()
+  .model({
+    CloudWatchLogGroupName: CloudWatchLogGroupNameSchema,
+    CloudWatchOutputConfig: CloudWatchOutputConfigSchema,
+    CloudWatchOutputEnabled: CloudWatchOutputEnabledSchema,
+    CommandId: CommandIdSchema,
+    CommandInvocationStatus: CommandInvocationStatusSchema,
+    CommandPluginName: CommandPluginNameSchema,
+    Comment: CommentSchema,
+    DocumentName: DocumentNameSchema,
+    DocumentVersion: DocumentVersionSchema,
+    GetCommandInvocationRequest: GetCommandInvocationRequestSchema,
+    GetCommandInvocationResult: GetCommandInvocationResultSchema,
+    InstanceId: InstanceIdSchema,
+    InternalServerError: InternalServerErrorSchema,
+    InvalidCommandId: InvalidCommandIdSchema,
+    InvalidInstanceId: InvalidInstanceIdSchema,
+    InvalidPluginName: InvalidPluginNameSchema,
+    InvocationDoesNotExist: InvocationDoesNotExistSchema,
+    ResponseCode: ResponseCodeSchema,
+    StandardErrorContent: StandardErrorContentSchema,
+    StandardOutputContent: StandardOutputContentSchema,
+    StatusDetails: StatusDetailsSchema,
+    StringDateTime: StringDateTimeSchema,
+    Url: UrlSchema,
+  })
+  .post('/#X-Amz-Target=AmazonSSM.GetCommandInvocation', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAmazonssmGetcommandinvocationModel.GetCommandInvocationHeaders,
+    body: 'GetCommandInvocationRequest',
+    response: {
+      200: 'GetCommandInvocationResult',
+      480: 'InternalServerError',
+      481: 'InvalidCommandId',
+      482: 'InvalidInstanceId',
+      483: 'InvalidPluginName',
+      484: 'InvocationDoesNotExist',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Returns detailed information about command execution for an invocation or plugin.</p> <p> <code>GetCommandInvocation</code> only gives the execution status of a plugin in a document. To get the command execution status on a specific managed node, use <a>ListCommandInvocations</a>. To get the command execution status across managed nodes, use <a>ListCommands</a>.</p>',
+      operationId: 'GetCommandInvocation',
+    },
+  })

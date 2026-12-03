@@ -1,0 +1,290 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Schema } from 'effect'
+
+export const authHandler = new Hono()
+  .post(
+    '/auth/customer/emailpass/verification/confirm',
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          token: Schema.String.annotate({
+            description: "The verification token sent to the customer's email address.",
+          }),
+        }).annotate({ description: "The details required to verify the customer's email." }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/auth/customer/providers', (c) => { throw new Error('Not implemented') })
+  .post(
+    '/auth/customer/:auth_provider',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          auth_provider: Schema.String.annotate({ jsonSchemaExamples: ['emailpass'] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({}).annotate({
+          description:
+            "The input data necessary for authentication. \nFor example, for email-pass authentication, pass `email` and `password` properties. \nFor the Google and GitHub authentication providers, you can pass `callback_url` to indicate the URL in the frontend that the customer should be redirected to after completing their authentication. This will override the provider's `callbackUrl` configurations in `medusa-config.ts`.\n",
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/auth/customer/:auth_provider/callback',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          auth_provider: Schema.String.annotate({ jsonSchemaExamples: ['google'] }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/auth/customer/:auth_provider/register',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          auth_provider: Schema.String.annotate({ jsonSchemaExamples: ['emailpass'] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({}).annotate({
+          description:
+            'The input data necessary for authentication. For example, for email-pass authentication, pass `email` and `password` properties.',
+          jsonSchemaExamples: [{ email: 'customer@gmail.com', password: 'supersecret' }],
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/auth/customer/:auth_provider/reset-password',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          auth_provider: Schema.String.annotate({ jsonSchemaExamples: ['emailpass'] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          identifier: Schema.String.annotate({
+            description:
+              "The customer's identifier for the selected auth provider. For example, for the `emailpass` auth provider, the value is the customer's email.",
+            jsonSchemaExamples: ['customer@gmail.com'],
+          }),
+          metadata: Schema.optionalKey(
+            Schema.Struct({}).annotate({
+              description:
+                'Optional metadata to include with the reset password token generation request.',
+            }),
+          ),
+        }).annotate({
+          description: 'The input data necessary to generate a reset password token.',
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/auth/customer/:auth_provider/update',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          auth_provider: Schema.String.annotate({ jsonSchemaExamples: ['emailpass'] }),
+        }),
+      ),
+    ),
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({}).annotate({
+          description:
+            'The input data necessary for authentication with the specified auth provider. For example, for email-pass authentication, pass `email` and `password` properties.',
+          jsonSchemaExamples: [{ email: 'customer@gmail.com', password: 'supersecret' }],
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/auth/mfa/challenges/:id/verify',
+    sValidator('param', Schema.toStandardSchemaV1(Schema.Struct({ id: Schema.String }))),
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          method: Schema.String.annotate({
+            description:
+              'The MFA method used to verify the challenge (for example, `totp` or `recovery-code`).',
+          }),
+          code: Schema.String.annotate({
+            description: 'The verification code generated by the chosen MFA method.',
+          }),
+        }).annotate({ description: 'The details required to verify the MFA challenge.' }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/auth/mfa/factors', (c) => { throw new Error('Not implemented') })
+  .post(
+    '/auth/mfa/factors',
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          provider: Schema.String.annotate({
+            description:
+              'The ID of the MFA provider to enroll the factor with (for example, `totp`).',
+          }),
+          label: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'A human-readable label to identify the factor (for example, the name of the authenticator app or device).',
+            }),
+          ),
+          issuer: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'The issuer name shown in authenticator apps for this factor. Defaults to the application name when omitted.',
+            }),
+          ),
+          metadata: Schema.optionalKey(
+            Schema.Struct({}).annotate({
+              description: 'Additional provider-specific data to associate with the factor.',
+            }),
+          ),
+        }).annotate({ description: 'The details of the MFA factor to enroll.' }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/auth/mfa/factors/:id',
+    sValidator('param', Schema.toStandardSchemaV1(Schema.Struct({ id: Schema.String }))),
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          method: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'The MFA method used to authorize disabling the factor (for example, `recovery-code`).',
+            }),
+          ),
+          code: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'The verification code associated with the provided `method`, used to confirm the disable action.',
+            }),
+          ),
+        }).annotate({ description: 'The details required to disable the MFA factor.' }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/auth/mfa/factors/:id/verify',
+    sValidator('param', Schema.toStandardSchemaV1(Schema.Struct({ id: Schema.String }))),
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          code: Schema.String.annotate({
+            description:
+              'The verification code generated by the MFA factor (for example, the current TOTP code from the authenticator app).',
+          }),
+        }).annotate({ description: 'The details required to verify and enable the MFA factor.' }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/auth/mfa/recovery-codes',
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          count: Schema.optionalKey(
+            Schema.Number.annotate({
+              description:
+                "The number of recovery codes to generate. Must be between 1 and 50. Defaults to the provider's configured value when omitted.",
+            }),
+          ),
+        }).annotate({ description: 'The options to use when generating recovery codes.' }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post('/auth/session', (c) => { throw new Error('Not implemented') })
+  .delete('/auth/session', (c) => { throw new Error('Not implemented') })
+  .post('/auth/token/refresh', (c) => { throw new Error('Not implemented') })
+  .post(
+    '/auth/verification/confirm',
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          code: Schema.String.annotate({
+            description:
+              'The token, OTP, or any other code that was sent to the customer for verification.',
+          }),
+          code_provider: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                'The provider to use for verification. This is optional. When not provided, the default `token` provider is used.',
+            }),
+          ),
+        }).annotate({ description: 'The verification details' }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/auth/verification/request',
+    sValidator(
+      'json',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          entity_id: Schema.String.annotate({
+            description: 'The identifier of the user or customer. For example, an email address.',
+          }),
+          entity_type: Schema.String.annotate({
+            description:
+              'The type of identity being verified. For example, "email" or "phone_number".',
+          }),
+          code_provider: Schema.String.annotate({
+            description:
+              'The provider to use to create the verification token or code. By default, Medusa provides a `token` provider that generates a random token. You can also implement your own provider to generate a code or OTP.',
+          }),
+          metadata: Schema.optionalKey(
+            Schema.Struct({}).annotate({
+              description:
+                'Custom key-value pairs that can be passed to the verification request. This is optional and can be used to store additional information related to the verification request.',
+            }),
+          ),
+        }).annotate({ description: 'The verification request details' }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

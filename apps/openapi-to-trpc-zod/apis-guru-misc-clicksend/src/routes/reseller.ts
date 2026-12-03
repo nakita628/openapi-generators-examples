@@ -1,0 +1,148 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+
+const t = initTRPC.create()
+
+export const resellerRouter = t.router({
+  getReseller: t.procedure.query(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  putReseller: t.procedure
+    .input(
+      z
+        .object({
+          allow_public_signups: z.number().meta({ description: 'Allow public signups.' }),
+          colour_navigation: z.string().meta({ description: 'Colour navigation.' }),
+          company_name: z.string().meta({ description: 'Company name.' }),
+          default_margin: z.number().meta({ description: 'Default margin.' }),
+          default_margin_numbers: z.number().meta({ description: 'Default margin numbers.' }),
+          logo_url_dark: z.string().meta({ description: 'Logo URL (dark)' }),
+          logo_url_light: z.string().meta({ description: 'Logo URL (light)' }),
+          subdomain: z.string().meta({ description: 'Subdomain.' }),
+          trial_balance: z.number().meta({ description: 'Trial balance.' }),
+        })
+        .meta({
+          examples: [
+            {
+              allow_public_signups: 1,
+              colour_navigation: '#9999FF',
+              company_name: 'MyCompany',
+              default_margin: 100,
+              default_margin_numbers: 150,
+              logo_url_dark: 'http://yourdomain.com/dark',
+              logo_url_light: 'http://yourdomain.com/light',
+              subdomain: 'subdomain',
+              trial_balance: 50,
+            },
+          ],
+        }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getResellerAccounts: t.procedure.query(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  postResellerAccounts: t.procedure
+    .input(
+      z
+        .object({
+          account_name: z.string().meta({ description: 'Your delivery to value.' }),
+          country: z.string().meta({ description: 'Client country.' }),
+          password: z.string().meta({ description: 'Your password.' }),
+          user_email: z.string().meta({ description: 'Your email.' }),
+          user_first_name: z.string().meta({ description: 'Your first name.' }),
+          user_last_name: z.string().meta({ description: 'Your last name.' }),
+          user_phone: z.string().meta({ description: 'Your phone number in E.164 format.' }),
+          username: z.string().meta({ description: 'Your username.' }),
+        })
+        .meta({
+          examples: [
+            {
+              account_name: 'The Awesome Company',
+              country: 'US',
+              password: 'pass',
+              user_email: 'johndoe2@awesome.com',
+              user_first_name: 'John',
+              user_last_name: 'Doe',
+              user_phone: '518-481-1002',
+              username: 'johndoe2',
+            },
+          ],
+        }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postResellerAccountsPublic: t.procedure
+    .input(
+      z
+        .object({
+          account_name: z.string().meta({ description: 'Your delivery to value.' }),
+          country: z.string().meta({ description: 'Client country.' }),
+          password: z.string().meta({ description: 'Your password.' }),
+          reseller_user_id: z.number().meta({ description: 'Reseller User ID.' }),
+          user_email: z.string().meta({ description: 'Your email.' }),
+          user_first_name: z.string().meta({ description: 'Your first name.' }),
+          user_last_name: z.string().meta({ description: 'Your last name.' }),
+          user_phone: z.string().meta({ description: 'Your phone number in E.164 format.' }),
+          username: z.string().meta({ description: 'Your username.' }),
+        })
+        .meta({
+          examples: [
+            {
+              account_name: 'The Awesome Company',
+              country: 'AU',
+              password: 'pass',
+              reseller_user_id: 1,
+              user_email: 'johnis@awesome.com',
+              user_first_name: 'John',
+              user_last_name: 'Awesome',
+              user_phone: '+61261063270',
+              username: 'john_awesome',
+            },
+          ],
+        }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getResellerAccountsClientUserId: t.procedure
+    .input(z.object({ client_user_id: z.number() }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putResellerAccountsClientUserId: t.procedure
+    .input(
+      z.object({
+        client_user_id: z.number(),
+        account_name: z.string().meta({ description: 'Your delivery to value.' }),
+        country: z.string().meta({ description: 'Client country.' }),
+        password: z.string().meta({ description: 'Your password.' }),
+        user_email: z.string().meta({ description: 'Your email.' }),
+        user_first_name: z.string().meta({ description: 'Your first name.' }),
+        user_last_name: z.string().meta({ description: 'Your last name.' }),
+        user_phone: z.string().meta({ description: 'Your phone number in E.164 format.' }),
+        username: z.string().meta({ description: 'Your username.' }),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putResellerTransferCredit: t.procedure
+    .input(
+      z
+        .object({
+          balance: z.number().meta({ description: 'Your amount.' }),
+          client_user_id: z.string().meta({ description: 'Your client user id.' }),
+          currency: z.string().meta({ description: 'Your currency.' }),
+        })
+        .meta({ examples: [{ balance: 12, client_user_id: 60, currency: 'USD' }] }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getResellerSubdomain: t.procedure.input(z.object({ subdomain: z.string() })).query(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+})

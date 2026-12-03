@@ -1,0 +1,73 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  InvalidInputExceptionSchema,
+  InternalServiceExceptionSchema,
+  EntityNotFoundExceptionSchema,
+  OperationTimeoutExceptionSchema,
+  GlueEncryptionExceptionSchema,
+  FederationSourceExceptionSchema,
+  FederationSourceRetryableExceptionSchema,
+  GetPartitionResponseSchema,
+  GetPartitionRequestSchema,
+} from '../components'
+
+export const xAmzTargetAwsGlueGetPartitionHandler = new Hono().post(
+  '/#X-Amz-Target=AWSGlue.GetPartition',
+  describeRoute({
+    operationId: 'GetPartition',
+    description: 'Retrieves information about a specified partition.',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(GetPartitionResponseSchema) } },
+      },
+      '480': {
+        description: 'EntityNotFoundException',
+        content: { 'application/json': { schema: resolver(EntityNotFoundExceptionSchema) } },
+      },
+      '481': {
+        description: 'InvalidInputException',
+        content: { 'application/json': { schema: resolver(InvalidInputExceptionSchema) } },
+      },
+      '482': {
+        description: 'InternalServiceException',
+        content: { 'application/json': { schema: resolver(InternalServiceExceptionSchema) } },
+      },
+      '483': {
+        description: 'OperationTimeoutException',
+        content: { 'application/json': { schema: resolver(OperationTimeoutExceptionSchema) } },
+      },
+      '484': {
+        description: 'GlueEncryptionException',
+        content: { 'application/json': { schema: resolver(GlueEncryptionExceptionSchema) } },
+      },
+      '485': {
+        description: 'FederationSourceException',
+        content: { 'application/json': { schema: resolver(FederationSourceExceptionSchema) } },
+      },
+      '486': {
+        description: 'FederationSourceRetryableException',
+        content: {
+          'application/json': { schema: resolver(FederationSourceRetryableExceptionSchema) },
+        },
+      },
+    },
+  }),
+  validator(
+    'header',
+    z.object({
+      'x-amz-content-sha256': z.string().exactOptional(),
+      'x-amz-date': z.string().exactOptional(),
+      'x-amz-algorithm': z.string().exactOptional(),
+      'x-amz-credential': z.string().exactOptional(),
+      'x-amz-security-token': z.string().exactOptional(),
+      'x-amz-signature': z.string().exactOptional(),
+      'x-amz-signedheaders': z.string().exactOptional(),
+      'x-amz-target': z.literal('AWSGlue.GetPartition'),
+    }),
+  ),
+  validator('json', GetPartitionRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

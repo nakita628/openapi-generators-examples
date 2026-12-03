@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccountSetupInProgressExceptionSchema,
+  InvalidInputExceptionSchema,
+  IsoDateSchema,
+  NonEmptyStringSchema,
+  NotFoundExceptionSchema,
+  OperationSchema,
+  OperationFailureExceptionSchema,
+  OperationListSchema,
+  OperationStatusSchema,
+  OperationTypeSchema,
+  RegionNameSchema,
+  ResourceLocationSchema,
+  ResourceNameSchema,
+  ResourceTypeSchema,
+  ServiceExceptionSchema,
+  StopInstanceRequestSchema,
+  StopInstanceResultSchema,
+  UnauthenticatedExceptionSchema,
+  BooleanSchema,
+  StringSchema,
+} from '../../components/schemas'
+import { XAmzTargetLightsail20161128StopinstanceModel } from './model'
+
+export const xAmzTargetLightsail20161128Stopinstance = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccountSetupInProgressException: AccountSetupInProgressExceptionSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    IsoDate: IsoDateSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    Operation: OperationSchema,
+    OperationFailureException: OperationFailureExceptionSchema,
+    OperationList: OperationListSchema,
+    OperationStatus: OperationStatusSchema,
+    OperationType: OperationTypeSchema,
+    RegionName: RegionNameSchema,
+    ResourceLocation: ResourceLocationSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceType: ResourceTypeSchema,
+    ServiceException: ServiceExceptionSchema,
+    StopInstanceRequest: StopInstanceRequestSchema,
+    StopInstanceResult: StopInstanceResultSchema,
+    UnauthenticatedException: UnauthenticatedExceptionSchema,
+    Boolean: BooleanSchema,
+    String: StringSchema,
+  })
+  .post('/#X-Amz-Target=Lightsail_20161128.StopInstance', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetLightsail20161128StopinstanceModel.StopInstanceHeaders,
+    body: 'StopInstanceRequest',
+    response: {
+      200: 'StopInstanceResult',
+      480: 'ServiceException',
+      481: 'InvalidInputException',
+      482: 'NotFoundException',
+      483: 'OperationFailureException',
+      484: 'AccessDeniedException',
+      485: 'AccountSetupInProgressException',
+      486: 'UnauthenticatedException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Stops a specific Amazon Lightsail instance that is currently running.</p> <note> <p>When you start a stopped instance, Lightsail assigns a new public IP address to the instance. To use the same IP address after stopping and starting an instance, create a static IP address and attach it to the instance. For more information, see the <a href="https://lightsail.aws.amazon.com/ls/docs/en_us/articles/lightsail-create-static-ip">Amazon Lightsail Developer Guide</a>.</p> </note> <p>The <code>stop instance</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>instance name</code>. For more information, see the <a href="https://lightsail.aws.amazon.com/ls/docs/en_us/articles/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>',
+      operationId: 'StopInstance',
+    },
+  })

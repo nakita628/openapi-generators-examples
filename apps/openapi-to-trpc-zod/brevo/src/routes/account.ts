@@ -1,0 +1,192 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+
+const t = initTRPC.create()
+
+export const accountRouter = t.router({
+  getAccount: t.procedure
+    .output(
+      z.intersection(
+        z.intersection(
+          z.object({
+            organization_id: z
+              .string()
+              .meta({
+                description: 'Unique identifier for the organization',
+                examples: ['5fa2b8c123456789abcdef01'],
+              }),
+            user_id: z
+              .int()
+              .meta({ description: 'Unique identifier for the user', examples: [1234567] }),
+            enterprise: z
+              .boolean()
+              .meta({
+                description: 'Indicates if the account has enterprise features',
+                examples: [false],
+              }),
+            companyName: z
+              .string()
+              .meta({ description: 'Name of the company', examples: ['Acme Marketing Corp'] }),
+            email: z
+              .email()
+              .meta({ description: 'Login Email', examples: ['michael.davis@example.com'] }),
+            firstName: z.string().meta({ description: 'First Name', examples: ['Michael'] }),
+            lastName: z.string().meta({ description: 'Last Name', examples: ['Davis'] }),
+          }),
+          z.object({
+            address: z
+              .object({
+                city: z.string().meta({ description: 'City information', examples: ['New York'] }),
+                country: z
+                  .string()
+                  .meta({ description: 'Country information', examples: ['United States'] }),
+                street: z
+                  .string()
+                  .meta({ description: 'Street information', examples: ['456 Business Ave'] }),
+                zipCode: z
+                  .string()
+                  .meta({ description: 'Zip Code information', examples: ['10001'] }),
+              })
+              .meta({ description: 'Address informations' })
+              .exactOptional(),
+          }),
+        ),
+        z.object({
+          marketingAutomation: z
+            .object({
+              enabled: z
+                .boolean()
+                .meta({
+                  description:
+                    'Status of Marketing Automation Plateform activation\nfor your account (true=enabled, false=disabled)',
+                  examples: [false],
+                }),
+              key: z
+                .string()
+                .meta({
+                  description: 'Marketing Automation Tracker ID',
+                  examples: ['ma8k2x9v4h7p3d6f1c5e8b2a'],
+                })
+                .exactOptional(),
+            })
+            .exactOptional(),
+          plan: z
+            .array(
+              z.object({
+                credits: z
+                  .float32()
+                  .meta({ description: 'Remaining credits of the user', examples: [250] }),
+                creditsType: z
+                  .literal('sendLimit')
+                  .meta({
+                    description:
+                      'This is the type of the credit, "Send Limit" is one\nof the possible types of credit of a user. "Send\nLimit" implies the total number of emails you can\nsend to the subscribers in your account.',
+                    examples: ['sendLimit'],
+                  }),
+                endDate: z
+                  .string()
+                  .meta({
+                    description:
+                      'Date of the period from which the plan will end\n(Unix timestamp format)',
+                    examples: ['1753826567'],
+                  })
+                  .exactOptional(),
+                startDate: z
+                  .string()
+                  .meta({
+                    description:
+                      'Date of the period from which the plan will start\n(Unix timestamp format)',
+                    examples: ['1751234567'],
+                  })
+                  .exactOptional(),
+                type: z
+                  .enum(['payAsYouGo', 'free', 'subscription', 'sms'])
+                  .meta({
+                    description: 'Displays the plan type of the user',
+                    examples: ['subscription'],
+                  }),
+              }),
+            )
+            .meta({ description: 'Information about your plans and credits' }),
+          planVerticals: z
+            .array(
+              z.object({
+                planCategory: z
+                  .enum(['Marketing', 'Chat', 'CRM'])
+                  .meta({ description: 'Category of the plan', examples: ['Marketing'] }),
+                planType: z
+                  .string()
+                  .meta({ description: 'Type of plan within the category', examples: ['free'] }),
+                name: z.string().meta({ description: 'Name of the plan', examples: ['Free'] }),
+                status: z
+                  .enum(['active', 'inactive'])
+                  .meta({ description: 'Current status of the plan', examples: ['active'] }),
+                startDate: z
+                  .string()
+                  .meta({
+                    description: 'Plan start date (Unix timestamp)',
+                    examples: ['1751234567'],
+                  })
+                  .exactOptional(),
+                endDate: z
+                  .string()
+                  .meta({ description: 'Plan end date (Unix timestamp)', examples: ['1753826567'] })
+                  .exactOptional(),
+                users: z
+                  .object({
+                    purchasedSeats: z
+                      .string()
+                      .meta({ description: 'Number of purchased user seats', examples: ['1'] }),
+                    usedSeats: z
+                      .string()
+                      .meta({ description: 'Number of used user seats', examples: ['1'] }),
+                  })
+                  .meta({ description: 'User seat information for the plan' })
+                  .exactOptional(),
+                credits: z
+                  .string()
+                  .meta({
+                    description:
+                      'Credits allocated for this plan category (optional, may not be present for all plan categories)',
+                    examples: ['250'],
+                  })
+                  .exactOptional(),
+              }),
+            )
+            .meta({ description: 'Detailed information about different plan categories' })
+            .exactOptional(),
+          relay: z
+            .object({
+              data: z
+                .object({
+                  port: z.int().meta({ description: 'Port used for SMTP Relay', examples: [587] }),
+                  relay: z
+                    .string()
+                    .meta({
+                      description: 'URL of the SMTP Relay',
+                      examples: ['smtp-relay.brevo.com'],
+                    }),
+                  userName: z
+                    .email()
+                    .meta({
+                      description: 'Email to use as login on transactional platform',
+                      examples: ['michael.davis@example.com'],
+                    }),
+                })
+                .meta({ description: 'Data regarding the transactional email account' }),
+              enabled: z
+                .boolean()
+                .meta({
+                  description:
+                    'Status of your transactional email Account\n(true=Enabled, false=Disabled)',
+                  examples: [true],
+                }),
+            })
+            .meta({ description: 'Information about your transactional email account' }),
+        }),
+      ),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

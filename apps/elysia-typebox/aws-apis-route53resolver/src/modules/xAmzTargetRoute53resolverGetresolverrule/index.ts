@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AccountIdSchema,
+  ArnSchema,
+  CreatorRequestIdSchema,
+  DomainNameSchema,
+  GetResolverRuleRequestSchema,
+  GetResolverRuleResponseSchema,
+  InternalServiceErrorExceptionSchema,
+  InvalidParameterExceptionSchema,
+  IpSchema,
+  Ipv6Schema,
+  NameSchema,
+  PortSchema,
+  ResolverRuleSchema,
+  ResolverRuleStatusSchema,
+  ResourceIdSchema,
+  ResourceNotFoundExceptionSchema,
+  Rfc3339TimeStringSchema,
+  RuleTypeOptionSchema,
+  ShareStatusSchema,
+  StatusMessageSchema,
+  TargetAddressSchema,
+  TargetListSchema,
+  ThrottlingExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetRoute53resolverGetresolverruleModel } from './model'
+
+export const xAmzTargetRoute53resolverGetresolverrule = new Elysia()
+  .model({
+    AccountId: AccountIdSchema,
+    Arn: ArnSchema,
+    CreatorRequestId: CreatorRequestIdSchema,
+    DomainName: DomainNameSchema,
+    GetResolverRuleRequest: GetResolverRuleRequestSchema,
+    GetResolverRuleResponse: GetResolverRuleResponseSchema,
+    InternalServiceErrorException: InternalServiceErrorExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    Ip: IpSchema,
+    Ipv6: Ipv6Schema,
+    Name: NameSchema,
+    Port: PortSchema,
+    ResolverRule: ResolverRuleSchema,
+    ResolverRuleStatus: ResolverRuleStatusSchema,
+    ResourceId: ResourceIdSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Rfc3339TimeString: Rfc3339TimeStringSchema,
+    RuleTypeOption: RuleTypeOptionSchema,
+    ShareStatus: ShareStatusSchema,
+    StatusMessage: StatusMessageSchema,
+    TargetAddress: TargetAddressSchema,
+    TargetList: TargetListSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+  })
+  .post('/#X-Amz-Target=Route53Resolver.GetResolverRule', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetRoute53resolverGetresolverruleModel.GetResolverRuleHeaders,
+    body: 'GetResolverRuleRequest',
+    response: {
+      200: 'GetResolverRuleResponse',
+      480: 'ResourceNotFoundException',
+      481: 'InvalidParameterException',
+      482: 'InternalServiceErrorException',
+      483: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Gets information about a specified Resolver rule, such as the domain name that the rule forwards DNS queries for and the ID of the outbound Resolver endpoint that the rule is associated with.',
+      operationId: 'GetResolverRule',
+    },
+  })

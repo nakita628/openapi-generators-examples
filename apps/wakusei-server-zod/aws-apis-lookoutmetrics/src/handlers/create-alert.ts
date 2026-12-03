@@ -1,0 +1,99 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import {
+  CreateAlertResponseSchema,
+  DimensionFilterListSchema,
+  LambdaConfigurationSchema,
+  MetricNameListSchema,
+  SNSConfigurationSchema,
+  TagValueSchema,
+} from '../components'
+
+export const postCreateAlert = os
+  .route({
+    method: 'POST',
+    path: '/CreateAlert',
+    description: 'Creates an alert for an anomaly detector.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      AlertName: z
+        .string()
+        .regex(/^[a-zA-Z0-9][a-zA-Z0-9\-_]*/)
+        .min(1)
+        .max(63)
+        .meta({ description: 'The name of the alert.' }),
+      AlertSensitivityThreshold: z
+        .int()
+        .min(0)
+        .max(100)
+        .meta({
+          description: 'An integer from 0 to 100 specifying the alert sensitivity threshold.',
+        })
+        .exactOptional(),
+      AlertDescription: z
+        .string()
+        .regex(/.*\S.*/)
+        .max(256)
+        .meta({ description: 'A description of the alert.' })
+        .exactOptional(),
+      AnomalyDetectorArn: z
+        .string()
+        .regex(/arn:([a-z\d-]+):.*:.*:.*:.+/)
+        .max(256)
+        .meta({ description: 'The ARN of the detector to which the alert is attached.' }),
+      Action: z
+        .object({
+          SNSConfiguration: z
+            .intersection(
+              SNSConfigurationSchema,
+              z.any().meta({ description: 'A configuration for an Amazon SNS channel.' }),
+            )
+            .exactOptional(),
+          LambdaConfiguration: z
+            .intersection(
+              LambdaConfigurationSchema,
+              z.any().meta({ description: 'A configuration for an AWS Lambda channel.' }),
+            )
+            .exactOptional(),
+        })
+        .meta({
+          description:
+            'A configuration that specifies the action to perform when anomalies are detected.',
+        }),
+      Tags: z
+        .record(z.string(), TagValueSchema)
+        .meta({
+          description:
+            'A list of <a href="https://docs.aws.amazon.com/lookoutmetrics/latest/dev/detectors-tags.html">tags</a> to apply to the alert.',
+        })
+        .exactOptional(),
+      AlertFilters: z
+        .object({
+          MetricList: z
+            .intersection(
+              MetricNameListSchema,
+              z
+                .any()
+                .meta({ description: 'The list of measures that you want to get alerts for.' }),
+            )
+            .exactOptional(),
+          DimensionFilterList: z
+            .intersection(
+              DimensionFilterListSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'The list of DimensionFilter objects that are used for dimension-based filtering.',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({ description: 'The configuration of the alert filters.' })
+        .exactOptional(),
+    }),
+  )
+  .output(CreateAlertResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

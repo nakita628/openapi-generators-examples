@@ -1,0 +1,77 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccountSetupInProgressExceptionSchema,
+  CloseInstancePublicPortsRequestSchema,
+  CloseInstancePublicPortsResultSchema,
+  InvalidInputExceptionSchema,
+  IsoDateSchema,
+  NetworkProtocolSchema,
+  NonEmptyStringSchema,
+  NotFoundExceptionSchema,
+  OperationSchema,
+  OperationFailureExceptionSchema,
+  OperationStatusSchema,
+  OperationTypeSchema,
+  PortSchema,
+  PortInfoSchema,
+  RegionNameSchema,
+  ResourceLocationSchema,
+  ResourceNameSchema,
+  ResourceTypeSchema,
+  ServiceExceptionSchema,
+  StringListSchema,
+  UnauthenticatedExceptionSchema,
+  BooleanSchema,
+  StringSchema,
+} from '../../components/schemas'
+import { XAmzTargetLightsail20161128CloseinstancepublicportsModel } from './model'
+
+export const xAmzTargetLightsail20161128Closeinstancepublicports = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccountSetupInProgressException: AccountSetupInProgressExceptionSchema,
+    CloseInstancePublicPortsRequest: CloseInstancePublicPortsRequestSchema,
+    CloseInstancePublicPortsResult: CloseInstancePublicPortsResultSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    IsoDate: IsoDateSchema,
+    NetworkProtocol: NetworkProtocolSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    Operation: OperationSchema,
+    OperationFailureException: OperationFailureExceptionSchema,
+    OperationStatus: OperationStatusSchema,
+    OperationType: OperationTypeSchema,
+    Port: PortSchema,
+    PortInfo: PortInfoSchema,
+    RegionName: RegionNameSchema,
+    ResourceLocation: ResourceLocationSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceType: ResourceTypeSchema,
+    ServiceException: ServiceExceptionSchema,
+    StringList: StringListSchema,
+    UnauthenticatedException: UnauthenticatedExceptionSchema,
+    Boolean: BooleanSchema,
+    String: StringSchema,
+  })
+  .post('/#X-Amz-Target=Lightsail_20161128.CloseInstancePublicPorts', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers:
+      XAmzTargetLightsail20161128CloseinstancepublicportsModel.CloseInstancePublicPortsHeaders,
+    body: 'CloseInstancePublicPortsRequest',
+    response: {
+      200: 'CloseInstancePublicPortsResult',
+      480: 'ServiceException',
+      481: 'InvalidInputException',
+      482: 'NotFoundException',
+      483: 'OperationFailureException',
+      484: 'AccessDeniedException',
+      485: 'AccountSetupInProgressException',
+      486: 'UnauthenticatedException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Closes ports for a specific Amazon Lightsail instance.</p> <p>The <code>CloseInstancePublicPorts</code> action supports tag-based access control via resource tags applied to the resource identified by <code>instanceName</code>. For more information, see the <a href="https://lightsail.aws.amazon.com/ls/docs/en_us/articles/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>',
+      operationId: 'CloseInstancePublicPorts',
+    },
+  })

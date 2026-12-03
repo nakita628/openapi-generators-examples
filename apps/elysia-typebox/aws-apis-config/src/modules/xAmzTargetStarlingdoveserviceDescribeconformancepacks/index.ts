@@ -1,0 +1,81 @@
+import { Elysia } from 'elysia'
+import {
+  ConformancePackArnSchema,
+  ConformancePackDetailSchema,
+  ConformancePackDetailListSchema,
+  ConformancePackIdSchema,
+  ConformancePackInputParameterSchema,
+  ConformancePackInputParametersSchema,
+  ConformancePackNameSchema,
+  ConformancePackNamesListSchema,
+  DateSchema,
+  DeliveryS3BucketSchema,
+  DeliveryS3KeyPrefixSchema,
+  DescribeConformancePacksRequestSchema,
+  DescribeConformancePacksResponseSchema,
+  InvalidLimitExceptionSchema,
+  InvalidNextTokenExceptionSchema,
+  InvalidParameterValueExceptionSchema,
+  NextTokenSchema,
+  NoSuchConformancePackExceptionSchema,
+  PageSizeLimitSchema,
+  ParameterNameSchema,
+  ParameterValueSchema,
+  SSMDocumentNameSchema,
+  SSMDocumentVersionSchema,
+  StringWithCharLimit256Schema,
+  TemplateSSMDocumentDetailsSchema,
+} from '../../components/schemas'
+import { XAmzTargetStarlingdoveserviceDescribeconformancepacksModel } from './model'
+
+export const xAmzTargetStarlingdoveserviceDescribeconformancepacks = new Elysia()
+  .model({
+    ConformancePackArn: ConformancePackArnSchema,
+    ConformancePackDetail: ConformancePackDetailSchema,
+    ConformancePackDetailList: ConformancePackDetailListSchema,
+    ConformancePackId: ConformancePackIdSchema,
+    ConformancePackInputParameter: ConformancePackInputParameterSchema,
+    ConformancePackInputParameters: ConformancePackInputParametersSchema,
+    ConformancePackName: ConformancePackNameSchema,
+    ConformancePackNamesList: ConformancePackNamesListSchema,
+    Date: DateSchema,
+    DeliveryS3Bucket: DeliveryS3BucketSchema,
+    DeliveryS3KeyPrefix: DeliveryS3KeyPrefixSchema,
+    DescribeConformancePacksRequest: DescribeConformancePacksRequestSchema,
+    DescribeConformancePacksResponse: DescribeConformancePacksResponseSchema,
+    InvalidLimitException: InvalidLimitExceptionSchema,
+    InvalidNextTokenException: InvalidNextTokenExceptionSchema,
+    InvalidParameterValueException: InvalidParameterValueExceptionSchema,
+    NextToken: NextTokenSchema,
+    NoSuchConformancePackException: NoSuchConformancePackExceptionSchema,
+    PageSizeLimit: PageSizeLimitSchema,
+    ParameterName: ParameterNameSchema,
+    ParameterValue: ParameterValueSchema,
+    SSMDocumentName: SSMDocumentNameSchema,
+    SSMDocumentVersion: SSMDocumentVersionSchema,
+    StringWithCharLimit256: StringWithCharLimit256Schema,
+    TemplateSSMDocumentDetails: TemplateSSMDocumentDetailsSchema,
+  })
+  .post(
+    '/#X-Amz-Target=StarlingDoveService.DescribeConformancePacks',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query:
+        XAmzTargetStarlingdoveserviceDescribeconformancepacksModel.DescribeConformancePacksQuery,
+      headers:
+        XAmzTargetStarlingdoveserviceDescribeconformancepacksModel.DescribeConformancePacksHeaders,
+      body: 'DescribeConformancePacksRequest',
+      response: {
+        200: 'DescribeConformancePacksResponse',
+        480: 'NoSuchConformancePackException',
+        481: 'InvalidLimitException',
+        482: 'InvalidNextTokenException',
+        483: 'InvalidParameterValueException',
+      },
+      detail: {
+        tags: [],
+        description: 'Returns a list of one or more conformance packs.',
+        operationId: 'DescribeConformancePacks',
+      },
+    },
+  )

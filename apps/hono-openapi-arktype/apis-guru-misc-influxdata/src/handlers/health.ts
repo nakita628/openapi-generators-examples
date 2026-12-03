@@ -1,0 +1,26 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import { HealthCheckSchema, ServerErrorResponse } from '../components'
+
+export const healthHandler = new Hono().get(
+  '/health',
+  describeRoute({
+    operationId: 'GetHealth',
+    responses: {
+      '200': {
+        content: { 'application/json': { schema: resolver(HealthCheckSchema) } },
+        description: 'The instance is healthy',
+      },
+      '503': {
+        content: { 'application/json': { schema: resolver(HealthCheckSchema) } },
+        description: 'The instance is unhealthy',
+      },
+      default: ServerErrorResponse,
+    },
+    summary: 'Get the health of an instance',
+    tags: ['Health'],
+  }),
+  validator('header', type({ 'zap-trace-span?': 'string' })),
+  (c) => { throw new Error('Not implemented') },
+)

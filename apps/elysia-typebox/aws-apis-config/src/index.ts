@@ -1,0 +1,192 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetStarlingdoveserviceBatchgetaggregateresourceconfig } from './modules/xAmzTargetStarlingdoveserviceBatchgetaggregateresourceconfig'
+import { xAmzTargetStarlingdoveserviceBatchgetresourceconfig } from './modules/xAmzTargetStarlingdoveserviceBatchgetresourceconfig'
+import { xAmzTargetStarlingdoveserviceDeleteaggregationauthorization } from './modules/xAmzTargetStarlingdoveserviceDeleteaggregationauthorization'
+import { xAmzTargetStarlingdoveserviceDeleteconfigrule } from './modules/xAmzTargetStarlingdoveserviceDeleteconfigrule'
+import { xAmzTargetStarlingdoveserviceDeleteconfigurationaggregator } from './modules/xAmzTargetStarlingdoveserviceDeleteconfigurationaggregator'
+import { xAmzTargetStarlingdoveserviceDeleteconfigurationrecorder } from './modules/xAmzTargetStarlingdoveserviceDeleteconfigurationrecorder'
+import { xAmzTargetStarlingdoveserviceDeleteconformancepack } from './modules/xAmzTargetStarlingdoveserviceDeleteconformancepack'
+import { xAmzTargetStarlingdoveserviceDeletedeliverychannel } from './modules/xAmzTargetStarlingdoveserviceDeletedeliverychannel'
+import { xAmzTargetStarlingdoveserviceDeleteevaluationresults } from './modules/xAmzTargetStarlingdoveserviceDeleteevaluationresults'
+import { xAmzTargetStarlingdoveserviceDeleteorganizationconfigrule } from './modules/xAmzTargetStarlingdoveserviceDeleteorganizationconfigrule'
+import { xAmzTargetStarlingdoveserviceDeleteorganizationconformancepack } from './modules/xAmzTargetStarlingdoveserviceDeleteorganizationconformancepack'
+import { xAmzTargetStarlingdoveserviceDeletependingaggregationrequest } from './modules/xAmzTargetStarlingdoveserviceDeletependingaggregationrequest'
+import { xAmzTargetStarlingdoveserviceDeleteremediationconfiguration } from './modules/xAmzTargetStarlingdoveserviceDeleteremediationconfiguration'
+import { xAmzTargetStarlingdoveserviceDeleteremediationexceptions } from './modules/xAmzTargetStarlingdoveserviceDeleteremediationexceptions'
+import { xAmzTargetStarlingdoveserviceDeleteresourceconfig } from './modules/xAmzTargetStarlingdoveserviceDeleteresourceconfig'
+import { xAmzTargetStarlingdoveserviceDeleteretentionconfiguration } from './modules/xAmzTargetStarlingdoveserviceDeleteretentionconfiguration'
+import { xAmzTargetStarlingdoveserviceDeletestoredquery } from './modules/xAmzTargetStarlingdoveserviceDeletestoredquery'
+import { xAmzTargetStarlingdoveserviceDeliverconfigsnapshot } from './modules/xAmzTargetStarlingdoveserviceDeliverconfigsnapshot'
+import { xAmzTargetStarlingdoveserviceDescribeaggregatecompliancebyconfigrules } from './modules/xAmzTargetStarlingdoveserviceDescribeaggregatecompliancebyconfigrules'
+import { xAmzTargetStarlingdoveserviceDescribeaggregatecompliancebyconformancepacks } from './modules/xAmzTargetStarlingdoveserviceDescribeaggregatecompliancebyconformancepacks'
+import { xAmzTargetStarlingdoveserviceDescribeaggregationauthorizations } from './modules/xAmzTargetStarlingdoveserviceDescribeaggregationauthorizations'
+import { xAmzTargetStarlingdoveserviceDescribecompliancebyconfigrule } from './modules/xAmzTargetStarlingdoveserviceDescribecompliancebyconfigrule'
+import { xAmzTargetStarlingdoveserviceDescribecompliancebyresource } from './modules/xAmzTargetStarlingdoveserviceDescribecompliancebyresource'
+import { xAmzTargetStarlingdoveserviceDescribeconfigruleevaluationstatus } from './modules/xAmzTargetStarlingdoveserviceDescribeconfigruleevaluationstatus'
+import { xAmzTargetStarlingdoveserviceDescribeconfigrules } from './modules/xAmzTargetStarlingdoveserviceDescribeconfigrules'
+import { xAmzTargetStarlingdoveserviceDescribeconfigurationaggregatorsourcesstatus } from './modules/xAmzTargetStarlingdoveserviceDescribeconfigurationaggregatorsourcesstatus'
+import { xAmzTargetStarlingdoveserviceDescribeconfigurationaggregators } from './modules/xAmzTargetStarlingdoveserviceDescribeconfigurationaggregators'
+import { xAmzTargetStarlingdoveserviceDescribeconfigurationrecorderstatus } from './modules/xAmzTargetStarlingdoveserviceDescribeconfigurationrecorderstatus'
+import { xAmzTargetStarlingdoveserviceDescribeconfigurationrecorders } from './modules/xAmzTargetStarlingdoveserviceDescribeconfigurationrecorders'
+import { xAmzTargetStarlingdoveserviceDescribeconformancepackcompliance } from './modules/xAmzTargetStarlingdoveserviceDescribeconformancepackcompliance'
+import { xAmzTargetStarlingdoveserviceDescribeconformancepackstatus } from './modules/xAmzTargetStarlingdoveserviceDescribeconformancepackstatus'
+import { xAmzTargetStarlingdoveserviceDescribeconformancepacks } from './modules/xAmzTargetStarlingdoveserviceDescribeconformancepacks'
+import { xAmzTargetStarlingdoveserviceDescribedeliverychannelstatus } from './modules/xAmzTargetStarlingdoveserviceDescribedeliverychannelstatus'
+import { xAmzTargetStarlingdoveserviceDescribedeliverychannels } from './modules/xAmzTargetStarlingdoveserviceDescribedeliverychannels'
+import { xAmzTargetStarlingdoveserviceDescribeorganizationconfigrulestatuses } from './modules/xAmzTargetStarlingdoveserviceDescribeorganizationconfigrulestatuses'
+import { xAmzTargetStarlingdoveserviceDescribeorganizationconfigrules } from './modules/xAmzTargetStarlingdoveserviceDescribeorganizationconfigrules'
+import { xAmzTargetStarlingdoveserviceDescribeorganizationconformancepackstatuses } from './modules/xAmzTargetStarlingdoveserviceDescribeorganizationconformancepackstatuses'
+import { xAmzTargetStarlingdoveserviceDescribeorganizationconformancepacks } from './modules/xAmzTargetStarlingdoveserviceDescribeorganizationconformancepacks'
+import { xAmzTargetStarlingdoveserviceDescribependingaggregationrequests } from './modules/xAmzTargetStarlingdoveserviceDescribependingaggregationrequests'
+import { xAmzTargetStarlingdoveserviceDescriberemediationconfigurations } from './modules/xAmzTargetStarlingdoveserviceDescriberemediationconfigurations'
+import { xAmzTargetStarlingdoveserviceDescriberemediationexceptions } from './modules/xAmzTargetStarlingdoveserviceDescriberemediationexceptions'
+import { xAmzTargetStarlingdoveserviceDescriberemediationexecutionstatus } from './modules/xAmzTargetStarlingdoveserviceDescriberemediationexecutionstatus'
+import { xAmzTargetStarlingdoveserviceDescriberetentionconfigurations } from './modules/xAmzTargetStarlingdoveserviceDescriberetentionconfigurations'
+import { xAmzTargetStarlingdoveserviceGetaggregatecompliancedetailsbyconfigrule } from './modules/xAmzTargetStarlingdoveserviceGetaggregatecompliancedetailsbyconfigrule'
+import { xAmzTargetStarlingdoveserviceGetaggregateconfigrulecompliancesummary } from './modules/xAmzTargetStarlingdoveserviceGetaggregateconfigrulecompliancesummary'
+import { xAmzTargetStarlingdoveserviceGetaggregateconformancepackcompliancesummary } from './modules/xAmzTargetStarlingdoveserviceGetaggregateconformancepackcompliancesummary'
+import { xAmzTargetStarlingdoveserviceGetaggregatediscoveredresourcecounts } from './modules/xAmzTargetStarlingdoveserviceGetaggregatediscoveredresourcecounts'
+import { xAmzTargetStarlingdoveserviceGetaggregateresourceconfig } from './modules/xAmzTargetStarlingdoveserviceGetaggregateresourceconfig'
+import { xAmzTargetStarlingdoveserviceGetcompliancedetailsbyconfigrule } from './modules/xAmzTargetStarlingdoveserviceGetcompliancedetailsbyconfigrule'
+import { xAmzTargetStarlingdoveserviceGetcompliancedetailsbyresource } from './modules/xAmzTargetStarlingdoveserviceGetcompliancedetailsbyresource'
+import { xAmzTargetStarlingdoveserviceGetcompliancesummarybyconfigrule } from './modules/xAmzTargetStarlingdoveserviceGetcompliancesummarybyconfigrule'
+import { xAmzTargetStarlingdoveserviceGetcompliancesummarybyresourcetype } from './modules/xAmzTargetStarlingdoveserviceGetcompliancesummarybyresourcetype'
+import { xAmzTargetStarlingdoveserviceGetconformancepackcompliancedetails } from './modules/xAmzTargetStarlingdoveserviceGetconformancepackcompliancedetails'
+import { xAmzTargetStarlingdoveserviceGetconformancepackcompliancesummary } from './modules/xAmzTargetStarlingdoveserviceGetconformancepackcompliancesummary'
+import { xAmzTargetStarlingdoveserviceGetcustomrulepolicy } from './modules/xAmzTargetStarlingdoveserviceGetcustomrulepolicy'
+import { xAmzTargetStarlingdoveserviceGetdiscoveredresourcecounts } from './modules/xAmzTargetStarlingdoveserviceGetdiscoveredresourcecounts'
+import { xAmzTargetStarlingdoveserviceGetorganizationconfigruledetailedstatus } from './modules/xAmzTargetStarlingdoveserviceGetorganizationconfigruledetailedstatus'
+import { xAmzTargetStarlingdoveserviceGetorganizationconformancepackdetailedstatus } from './modules/xAmzTargetStarlingdoveserviceGetorganizationconformancepackdetailedstatus'
+import { xAmzTargetStarlingdoveserviceGetorganizationcustomrulepolicy } from './modules/xAmzTargetStarlingdoveserviceGetorganizationcustomrulepolicy'
+import { xAmzTargetStarlingdoveserviceGetresourceconfighistory } from './modules/xAmzTargetStarlingdoveserviceGetresourceconfighistory'
+import { xAmzTargetStarlingdoveserviceGetresourceevaluationsummary } from './modules/xAmzTargetStarlingdoveserviceGetresourceevaluationsummary'
+import { xAmzTargetStarlingdoveserviceGetstoredquery } from './modules/xAmzTargetStarlingdoveserviceGetstoredquery'
+import { xAmzTargetStarlingdoveserviceListaggregatediscoveredresources } from './modules/xAmzTargetStarlingdoveserviceListaggregatediscoveredresources'
+import { xAmzTargetStarlingdoveserviceListconformancepackcompliancescores } from './modules/xAmzTargetStarlingdoveserviceListconformancepackcompliancescores'
+import { xAmzTargetStarlingdoveserviceListdiscoveredresources } from './modules/xAmzTargetStarlingdoveserviceListdiscoveredresources'
+import { xAmzTargetStarlingdoveserviceListresourceevaluations } from './modules/xAmzTargetStarlingdoveserviceListresourceevaluations'
+import { xAmzTargetStarlingdoveserviceListstoredqueries } from './modules/xAmzTargetStarlingdoveserviceListstoredqueries'
+import { xAmzTargetStarlingdoveserviceListtagsforresource } from './modules/xAmzTargetStarlingdoveserviceListtagsforresource'
+import { xAmzTargetStarlingdoveservicePutaggregationauthorization } from './modules/xAmzTargetStarlingdoveservicePutaggregationauthorization'
+import { xAmzTargetStarlingdoveservicePutconfigrule } from './modules/xAmzTargetStarlingdoveservicePutconfigrule'
+import { xAmzTargetStarlingdoveservicePutconfigurationaggregator } from './modules/xAmzTargetStarlingdoveservicePutconfigurationaggregator'
+import { xAmzTargetStarlingdoveservicePutconfigurationrecorder } from './modules/xAmzTargetStarlingdoveservicePutconfigurationrecorder'
+import { xAmzTargetStarlingdoveservicePutconformancepack } from './modules/xAmzTargetStarlingdoveservicePutconformancepack'
+import { xAmzTargetStarlingdoveservicePutdeliverychannel } from './modules/xAmzTargetStarlingdoveservicePutdeliverychannel'
+import { xAmzTargetStarlingdoveservicePutevaluations } from './modules/xAmzTargetStarlingdoveservicePutevaluations'
+import { xAmzTargetStarlingdoveservicePutexternalevaluation } from './modules/xAmzTargetStarlingdoveservicePutexternalevaluation'
+import { xAmzTargetStarlingdoveservicePutorganizationconfigrule } from './modules/xAmzTargetStarlingdoveservicePutorganizationconfigrule'
+import { xAmzTargetStarlingdoveservicePutorganizationconformancepack } from './modules/xAmzTargetStarlingdoveservicePutorganizationconformancepack'
+import { xAmzTargetStarlingdoveservicePutremediationconfigurations } from './modules/xAmzTargetStarlingdoveservicePutremediationconfigurations'
+import { xAmzTargetStarlingdoveservicePutremediationexceptions } from './modules/xAmzTargetStarlingdoveservicePutremediationexceptions'
+import { xAmzTargetStarlingdoveservicePutresourceconfig } from './modules/xAmzTargetStarlingdoveservicePutresourceconfig'
+import { xAmzTargetStarlingdoveservicePutretentionconfiguration } from './modules/xAmzTargetStarlingdoveservicePutretentionconfiguration'
+import { xAmzTargetStarlingdoveservicePutstoredquery } from './modules/xAmzTargetStarlingdoveservicePutstoredquery'
+import { xAmzTargetStarlingdoveserviceSelectaggregateresourceconfig } from './modules/xAmzTargetStarlingdoveserviceSelectaggregateresourceconfig'
+import { xAmzTargetStarlingdoveserviceSelectresourceconfig } from './modules/xAmzTargetStarlingdoveserviceSelectresourceconfig'
+import { xAmzTargetStarlingdoveserviceStartconfigrulesevaluation } from './modules/xAmzTargetStarlingdoveserviceStartconfigrulesevaluation'
+import { xAmzTargetStarlingdoveserviceStartconfigurationrecorder } from './modules/xAmzTargetStarlingdoveserviceStartconfigurationrecorder'
+import { xAmzTargetStarlingdoveserviceStartremediationexecution } from './modules/xAmzTargetStarlingdoveserviceStartremediationexecution'
+import { xAmzTargetStarlingdoveserviceStartresourceevaluation } from './modules/xAmzTargetStarlingdoveserviceStartresourceevaluation'
+import { xAmzTargetStarlingdoveserviceStopconfigurationrecorder } from './modules/xAmzTargetStarlingdoveserviceStopconfigurationrecorder'
+import { xAmzTargetStarlingdoveserviceTagresource } from './modules/xAmzTargetStarlingdoveserviceTagresource'
+import { xAmzTargetStarlingdoveserviceUntagresource } from './modules/xAmzTargetStarlingdoveserviceUntagresource'
+
+export const app = new Elysia()
+  .use(xAmzTargetStarlingdoveserviceBatchgetaggregateresourceconfig)
+  .use(xAmzTargetStarlingdoveserviceBatchgetresourceconfig)
+  .use(xAmzTargetStarlingdoveserviceDeleteaggregationauthorization)
+  .use(xAmzTargetStarlingdoveserviceDeleteconfigrule)
+  .use(xAmzTargetStarlingdoveserviceDeleteconfigurationaggregator)
+  .use(xAmzTargetStarlingdoveserviceDeleteconfigurationrecorder)
+  .use(xAmzTargetStarlingdoveserviceDeleteconformancepack)
+  .use(xAmzTargetStarlingdoveserviceDeletedeliverychannel)
+  .use(xAmzTargetStarlingdoveserviceDeleteevaluationresults)
+  .use(xAmzTargetStarlingdoveserviceDeleteorganizationconfigrule)
+  .use(xAmzTargetStarlingdoveserviceDeleteorganizationconformancepack)
+  .use(xAmzTargetStarlingdoveserviceDeletependingaggregationrequest)
+  .use(xAmzTargetStarlingdoveserviceDeleteremediationconfiguration)
+  .use(xAmzTargetStarlingdoveserviceDeleteremediationexceptions)
+  .use(xAmzTargetStarlingdoveserviceDeleteresourceconfig)
+  .use(xAmzTargetStarlingdoveserviceDeleteretentionconfiguration)
+  .use(xAmzTargetStarlingdoveserviceDeletestoredquery)
+  .use(xAmzTargetStarlingdoveserviceDeliverconfigsnapshot)
+  .use(xAmzTargetStarlingdoveserviceDescribeaggregatecompliancebyconfigrules)
+  .use(xAmzTargetStarlingdoveserviceDescribeaggregatecompliancebyconformancepacks)
+  .use(xAmzTargetStarlingdoveserviceDescribeaggregationauthorizations)
+  .use(xAmzTargetStarlingdoveserviceDescribecompliancebyconfigrule)
+  .use(xAmzTargetStarlingdoveserviceDescribecompliancebyresource)
+  .use(xAmzTargetStarlingdoveserviceDescribeconfigruleevaluationstatus)
+  .use(xAmzTargetStarlingdoveserviceDescribeconfigrules)
+  .use(xAmzTargetStarlingdoveserviceDescribeconfigurationaggregatorsourcesstatus)
+  .use(xAmzTargetStarlingdoveserviceDescribeconfigurationaggregators)
+  .use(xAmzTargetStarlingdoveserviceDescribeconfigurationrecorderstatus)
+  .use(xAmzTargetStarlingdoveserviceDescribeconfigurationrecorders)
+  .use(xAmzTargetStarlingdoveserviceDescribeconformancepackcompliance)
+  .use(xAmzTargetStarlingdoveserviceDescribeconformancepackstatus)
+  .use(xAmzTargetStarlingdoveserviceDescribeconformancepacks)
+  .use(xAmzTargetStarlingdoveserviceDescribedeliverychannelstatus)
+  .use(xAmzTargetStarlingdoveserviceDescribedeliverychannels)
+  .use(xAmzTargetStarlingdoveserviceDescribeorganizationconfigrulestatuses)
+  .use(xAmzTargetStarlingdoveserviceDescribeorganizationconfigrules)
+  .use(xAmzTargetStarlingdoveserviceDescribeorganizationconformancepackstatuses)
+  .use(xAmzTargetStarlingdoveserviceDescribeorganizationconformancepacks)
+  .use(xAmzTargetStarlingdoveserviceDescribependingaggregationrequests)
+  .use(xAmzTargetStarlingdoveserviceDescriberemediationconfigurations)
+  .use(xAmzTargetStarlingdoveserviceDescriberemediationexceptions)
+  .use(xAmzTargetStarlingdoveserviceDescriberemediationexecutionstatus)
+  .use(xAmzTargetStarlingdoveserviceDescriberetentionconfigurations)
+  .use(xAmzTargetStarlingdoveserviceGetaggregatecompliancedetailsbyconfigrule)
+  .use(xAmzTargetStarlingdoveserviceGetaggregateconfigrulecompliancesummary)
+  .use(xAmzTargetStarlingdoveserviceGetaggregateconformancepackcompliancesummary)
+  .use(xAmzTargetStarlingdoveserviceGetaggregatediscoveredresourcecounts)
+  .use(xAmzTargetStarlingdoveserviceGetaggregateresourceconfig)
+  .use(xAmzTargetStarlingdoveserviceGetcompliancedetailsbyconfigrule)
+  .use(xAmzTargetStarlingdoveserviceGetcompliancedetailsbyresource)
+  .use(xAmzTargetStarlingdoveserviceGetcompliancesummarybyconfigrule)
+  .use(xAmzTargetStarlingdoveserviceGetcompliancesummarybyresourcetype)
+  .use(xAmzTargetStarlingdoveserviceGetconformancepackcompliancedetails)
+  .use(xAmzTargetStarlingdoveserviceGetconformancepackcompliancesummary)
+  .use(xAmzTargetStarlingdoveserviceGetcustomrulepolicy)
+  .use(xAmzTargetStarlingdoveserviceGetdiscoveredresourcecounts)
+  .use(xAmzTargetStarlingdoveserviceGetorganizationconfigruledetailedstatus)
+  .use(xAmzTargetStarlingdoveserviceGetorganizationconformancepackdetailedstatus)
+  .use(xAmzTargetStarlingdoveserviceGetorganizationcustomrulepolicy)
+  .use(xAmzTargetStarlingdoveserviceGetresourceconfighistory)
+  .use(xAmzTargetStarlingdoveserviceGetresourceevaluationsummary)
+  .use(xAmzTargetStarlingdoveserviceGetstoredquery)
+  .use(xAmzTargetStarlingdoveserviceListaggregatediscoveredresources)
+  .use(xAmzTargetStarlingdoveserviceListconformancepackcompliancescores)
+  .use(xAmzTargetStarlingdoveserviceListdiscoveredresources)
+  .use(xAmzTargetStarlingdoveserviceListresourceevaluations)
+  .use(xAmzTargetStarlingdoveserviceListstoredqueries)
+  .use(xAmzTargetStarlingdoveserviceListtagsforresource)
+  .use(xAmzTargetStarlingdoveservicePutaggregationauthorization)
+  .use(xAmzTargetStarlingdoveservicePutconfigrule)
+  .use(xAmzTargetStarlingdoveservicePutconfigurationaggregator)
+  .use(xAmzTargetStarlingdoveservicePutconfigurationrecorder)
+  .use(xAmzTargetStarlingdoveservicePutconformancepack)
+  .use(xAmzTargetStarlingdoveservicePutdeliverychannel)
+  .use(xAmzTargetStarlingdoveservicePutevaluations)
+  .use(xAmzTargetStarlingdoveservicePutexternalevaluation)
+  .use(xAmzTargetStarlingdoveservicePutorganizationconfigrule)
+  .use(xAmzTargetStarlingdoveservicePutorganizationconformancepack)
+  .use(xAmzTargetStarlingdoveservicePutremediationconfigurations)
+  .use(xAmzTargetStarlingdoveservicePutremediationexceptions)
+  .use(xAmzTargetStarlingdoveservicePutresourceconfig)
+  .use(xAmzTargetStarlingdoveservicePutretentionconfiguration)
+  .use(xAmzTargetStarlingdoveservicePutstoredquery)
+  .use(xAmzTargetStarlingdoveserviceSelectaggregateresourceconfig)
+  .use(xAmzTargetStarlingdoveserviceSelectresourceconfig)
+  .use(xAmzTargetStarlingdoveserviceStartconfigrulesevaluation)
+  .use(xAmzTargetStarlingdoveserviceStartconfigurationrecorder)
+  .use(xAmzTargetStarlingdoveserviceStartremediationexecution)
+  .use(xAmzTargetStarlingdoveserviceStartresourceevaluation)
+  .use(xAmzTargetStarlingdoveserviceStopconfigurationrecorder)
+  .use(xAmzTargetStarlingdoveserviceTagresource)
+  .use(xAmzTargetStarlingdoveserviceUntagresource)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

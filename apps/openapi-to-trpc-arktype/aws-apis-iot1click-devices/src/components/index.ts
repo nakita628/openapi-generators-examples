@@ -1,0 +1,328 @@
+import { type } from 'arktype'
+
+export const StringMin12Max40Schema = type('string')
+  .narrow((data, ctx) => [...data].length >= 12 || ctx.mustBe('at least 12 characters'))
+  .narrow((data, ctx) => [...data].length <= 40 || ctx.mustBe('at most 40 characters'))
+
+export type StringMin12Max40Schema = typeof StringMin12Max40Schema.infer
+
+export const IntegerSchema = type('number.integer')
+
+export type IntegerSchema = typeof IntegerSchema.infer
+
+export const ClaimDevicesByClaimCodeResponseSchema = type({
+  'ClaimCode?': type(StringMin12Max40Schema).and(
+    type('unknown').describe('The claim code provided by the device manufacturer.'),
+  ),
+  'Total?': type(IntegerSchema).and(
+    type('unknown').describe(
+      'The total number of devices associated with the claim code that has been processed in\n the claim request.',
+    ),
+  ),
+})
+
+export type ClaimDevicesByClaimCodeResponseSchema =
+  typeof ClaimDevicesByClaimCodeResponseSchema.infer
+
+export const InvalidRequestExceptionSchema = type('unknown')
+
+export type InvalidRequestExceptionSchema = typeof InvalidRequestExceptionSchema.infer
+
+export const InternalFailureExceptionSchema = type('unknown')
+
+export type InternalFailureExceptionSchema = typeof InternalFailureExceptionSchema.infer
+
+export const ForbiddenExceptionSchema = type('unknown')
+
+export type ForbiddenExceptionSchema = typeof ForbiddenExceptionSchema.infer
+
+export const StringSchema = type('string')
+
+export type StringSchema = typeof StringSchema.infer
+
+export const DeviceAttributesSchema = type({ '[string]': StringSchema }).describe(
+  '\n DeviceAttributes is a string-to-string map specified by the user.',
+)
+
+export type DeviceAttributesSchema = typeof DeviceAttributesSchema.infer
+
+export const BooleanSchema = type('boolean')
+
+export type BooleanSchema = typeof BooleanSchema.infer
+
+export const DoubleMin0Max100Schema = type('number')
+
+export type DoubleMin0Max100Schema = typeof DoubleMin0Max100Schema.infer
+
+export const MapOfStringSchema = type({ '[string]': StringSchema })
+
+export type MapOfStringSchema = typeof MapOfStringSchema.infer
+
+export const DeviceDescriptionSchema = type({
+  'Arn?': type(StringSchema).and(type('unknown').describe('The ARN of the device.')),
+  'Attributes?': type(DeviceAttributesSchema).and(
+    type('unknown').describe(
+      'An array of zero or more elements of DeviceAttribute objects providing\n user specified device attributes.',
+    ),
+  ),
+  'DeviceId?': type(StringSchema).and(
+    type('unknown').describe('The unique identifier of the device.'),
+  ),
+  'Enabled?': type(BooleanSchema).and(
+    type('unknown').describe('A Boolean value indicating whether or not the device is enabled.'),
+  ),
+  'RemainingLife?': type(DoubleMin0Max100Schema).and(
+    type('unknown').describe(
+      'A value between 0 and 1 inclusive, representing the fraction of life remaining for the\n device.',
+    ),
+  ),
+  'Type?': type(StringSchema).and(
+    type('unknown').describe('The type of the device, such as "button".'),
+  ),
+  'Tags?': type(MapOfStringSchema).and(
+    type('unknown').describe('The tags currently associated with the AWS IoT 1-Click device.'),
+  ),
+})
+
+export type DeviceDescriptionSchema = typeof DeviceDescriptionSchema.infer
+
+export const DescribeDeviceResponseSchema = type({
+  'DeviceDescription?': type(DeviceDescriptionSchema).and(
+    type('unknown').describe('Device details.'),
+  ),
+})
+
+export type DescribeDeviceResponseSchema = typeof DescribeDeviceResponseSchema.infer
+
+export const ResourceNotFoundExceptionSchema = type('unknown')
+
+export type ResourceNotFoundExceptionSchema = typeof ResourceNotFoundExceptionSchema.infer
+
+export const FinalizeDeviceClaimResponseSchema = type({
+  'State?': type(StringSchema).and(type('unknown').describe("The device's final claim state.")),
+})
+
+export type FinalizeDeviceClaimResponseSchema = typeof FinalizeDeviceClaimResponseSchema.infer
+
+export const PreconditionFailedExceptionSchema = type('unknown')
+
+export type PreconditionFailedExceptionSchema = typeof PreconditionFailedExceptionSchema.infer
+
+export const ResourceConflictExceptionSchema = type('unknown')
+
+export type ResourceConflictExceptionSchema = typeof ResourceConflictExceptionSchema.infer
+
+export const DeviceMethodSchema = type({
+  'DeviceType?': type(StringSchema).and(
+    type('unknown').describe('The type of the device, such as "button".'),
+  ),
+  'MethodName?': type(StringSchema).and(
+    type('unknown').describe('The name of the method applicable to the deviceType.'),
+  ),
+})
+
+export type DeviceMethodSchema = typeof DeviceMethodSchema.infer
+
+export const ListOfDeviceMethodSchema = type(DeviceMethodSchema).array()
+
+export type ListOfDeviceMethodSchema = typeof ListOfDeviceMethodSchema.infer
+
+export const GetDeviceMethodsResponseSchema = type({
+  'DeviceMethods?': type(ListOfDeviceMethodSchema).and(
+    type('unknown').describe('List of available device APIs.'),
+  ),
+})
+
+export type GetDeviceMethodsResponseSchema = typeof GetDeviceMethodsResponseSchema.infer
+
+export const InitiateDeviceClaimResponseSchema = type({
+  'State?': type(StringSchema).and(type('unknown').describe("The device's final claim state.")),
+})
+
+export type InitiateDeviceClaimResponseSchema = typeof InitiateDeviceClaimResponseSchema.infer
+
+export const InvokeDeviceMethodResponseSchema = type({
+  'DeviceMethodResponse?': type(StringSchema).and(
+    type('unknown').describe('A JSON encoded string containing the device method response.'),
+  ),
+})
+
+export type InvokeDeviceMethodResponseSchema = typeof InvokeDeviceMethodResponseSchema.infer
+
+export const RangeNotSatisfiableExceptionSchema = type('unknown')
+
+export type RangeNotSatisfiableExceptionSchema = typeof RangeNotSatisfiableExceptionSchema.infer
+
+export const AttributesSchema = type({})
+
+export type AttributesSchema = typeof AttributesSchema.infer
+
+export const DeviceSchema = type({
+  'Attributes?': type(AttributesSchema).and(
+    type('unknown').describe(
+      'The user specified attributes associated with the device for an event.',
+    ),
+  ),
+  'DeviceId?': type(StringSchema).and(
+    type('unknown').describe('The unique identifier of the device.'),
+  ),
+  'Type?': type(StringSchema).and(type('unknown').describe('The device type, such as "button".')),
+})
+
+export type DeviceSchema = typeof DeviceSchema.infer
+
+export const DeviceEventSchema = type({
+  'Device?': type(DeviceSchema).and(
+    type('unknown').describe('An object representing the device associated with the event.'),
+  ),
+  'StdEvent?': type(StringSchema).and(
+    type('unknown').describe(
+      'A serialized JSON object representing the device-type specific event.',
+    ),
+  ),
+})
+
+export type DeviceEventSchema = typeof DeviceEventSchema.infer
+
+export const ListOfDeviceEventSchema = type(DeviceEventSchema).array()
+
+export type ListOfDeviceEventSchema = typeof ListOfDeviceEventSchema.infer
+
+export const ListDeviceEventsResponseSchema = type({
+  'Events?': type(ListOfDeviceEventSchema).and(
+    type('unknown').describe(
+      'An array of zero or more elements describing the event(s) associated with the\n device.',
+    ),
+  ),
+  'NextToken?': type(StringSchema).and(
+    type('unknown').describe('The token to retrieve the next set of results.'),
+  ),
+})
+
+export type ListDeviceEventsResponseSchema = typeof ListDeviceEventsResponseSchema.infer
+
+export const ListOfDeviceDescriptionSchema = type(DeviceDescriptionSchema).array()
+
+export type ListOfDeviceDescriptionSchema = typeof ListOfDeviceDescriptionSchema.infer
+
+export const ListDevicesResponseSchema = type({
+  'Devices?': type(ListOfDeviceDescriptionSchema).and(
+    type('unknown').describe('A list of devices.'),
+  ),
+  'NextToken?': type(StringSchema).and(
+    type('unknown').describe('The token to retrieve the next set of results.'),
+  ),
+})
+
+export type ListDevicesResponseSchema = typeof ListDevicesResponseSchema.infer
+
+export const ListTagsForResourceResponseSchema = type({
+  'Tags?': type(MapOfStringSchema).and(
+    type('unknown').describe(
+      '<p>A collection of key/value pairs defining the resource tags. For example, {\n "tags": {"key1": "value1", "key2": "value2"} }. For more information, see <a href="https://aws.amazon.com/answers/account-management/aws-tagging-strategies/">AWS\n Tagging Strategies</a>.</p><p>\n \n </p>',
+    ),
+  ),
+})
+
+export type ListTagsForResourceResponseSchema = typeof ListTagsForResourceResponseSchema.infer
+
+export const UnclaimDeviceResponseSchema = type({
+  'State?': type(StringSchema).and(type('unknown').describe("The device's final claim state.")),
+})
+
+export type UnclaimDeviceResponseSchema = typeof UnclaimDeviceResponseSchema.infer
+
+export const UpdateDeviceStateResponseSchema = type({})
+
+export type UpdateDeviceStateResponseSchema = typeof UpdateDeviceStateResponseSchema.infer
+
+export const ClaimDevicesByClaimCodeRequestSchema = type({})
+
+export type ClaimDevicesByClaimCodeRequestSchema = typeof ClaimDevicesByClaimCodeRequestSchema.infer
+
+export const DescribeDeviceRequestSchema = type({})
+
+export type DescribeDeviceRequestSchema = typeof DescribeDeviceRequestSchema.infer
+
+export const FinalizeDeviceClaimRequestSchema = type({
+  'Tags?': type(MapOfStringSchema).and(
+    type('unknown').describe(
+      '<p>A collection of key/value pairs defining the resource tags. For example, {\n "tags": {"key1": "value1", "key2": "value2"} }. For more information, see <a href="https://aws.amazon.com/answers/account-management/aws-tagging-strategies/">AWS\n Tagging Strategies</a>.</p><p>\n \n </p>',
+    ),
+  ),
+})
+
+export type FinalizeDeviceClaimRequestSchema = typeof FinalizeDeviceClaimRequestSchema.infer
+
+export const GetDeviceMethodsRequestSchema = type({})
+
+export type GetDeviceMethodsRequestSchema = typeof GetDeviceMethodsRequestSchema.infer
+
+export const InitiateDeviceClaimRequestSchema = type({})
+
+export type InitiateDeviceClaimRequestSchema = typeof InitiateDeviceClaimRequestSchema.infer
+
+export const InvokeDeviceMethodRequestSchema = type({
+  'DeviceMethod?': type(DeviceMethodSchema).and(
+    type('unknown').describe('The device method to invoke.'),
+  ),
+  'DeviceMethodParameters?': type(StringSchema).and(
+    type('unknown').describe(
+      'A JSON encoded string containing the device method request parameters.',
+    ),
+  ),
+})
+
+export type InvokeDeviceMethodRequestSchema = typeof InvokeDeviceMethodRequestSchema.infer
+
+export const TimestampIso8601Schema = type(
+  /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+)
+
+export type TimestampIso8601Schema = typeof TimestampIso8601Schema.infer
+
+export const MaxResultsSchema = type('number.integer >= 1 & number.integer <= 250')
+
+export type MaxResultsSchema = typeof MaxResultsSchema.infer
+
+export const ListDeviceEventsRequestSchema = type({})
+
+export type ListDeviceEventsRequestSchema = typeof ListDeviceEventsRequestSchema.infer
+
+export const ListDevicesRequestSchema = type({})
+
+export type ListDevicesRequestSchema = typeof ListDevicesRequestSchema.infer
+
+export const ListTagsForResourceRequestSchema = type({})
+
+export type ListTagsForResourceRequestSchema = typeof ListTagsForResourceRequestSchema.infer
+
+export const TagResourceRequestSchema = type({
+  Tags: type(MapOfStringSchema).and(
+    type('unknown').describe(
+      '<p>A collection of key/value pairs defining the resource tags. For example, {\n "tags": {"key1": "value1", "key2": "value2"} }. For more information, see <a href="https://aws.amazon.com/answers/account-management/aws-tagging-strategies/">AWS\n Tagging Strategies</a>.</p><p>\n \n </p>',
+    ),
+  ),
+})
+
+export type TagResourceRequestSchema = typeof TagResourceRequestSchema.infer
+
+export const UnclaimDeviceRequestSchema = type({})
+
+export type UnclaimDeviceRequestSchema = typeof UnclaimDeviceRequestSchema.infer
+
+export const ListOfStringSchema = type(StringSchema).array()
+
+export type ListOfStringSchema = typeof ListOfStringSchema.infer
+
+export const UntagResourceRequestSchema = type({})
+
+export type UntagResourceRequestSchema = typeof UntagResourceRequestSchema.infer
+
+export const UpdateDeviceStateRequestSchema = type({
+  'Enabled?': type(BooleanSchema).and(
+    type('unknown').describe('If true, the device is enabled. If false, the device is\n disabled.'),
+  ),
+})
+
+export type UpdateDeviceStateRequestSchema = typeof UpdateDeviceStateRequestSchema.infer

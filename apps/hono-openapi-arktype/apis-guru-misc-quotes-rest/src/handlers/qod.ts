@@ -1,0 +1,124 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import { QuoteResponseSchema } from '../components'
+
+export const qodHandler = new Hono()
+  .get(
+    '/qod',
+    describeRoute({
+      description:
+        'Gets `Quote of the Day`. Optional `category` param determines the category of returned quote of the day\n',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value:
+                    '{\n    "success": {\n        "total": 1\n    },\n    "contents": {\n        "quotes": [\n            {\n                "quote": "Do not worry if you have built your castles in the air. They are where they should be. Now put the foundations under them.",\n                "length": "122",\n                "author": "Henry David Thoreau",\n                "tags": [\n                    "dreams",\n                    "inspire",\n                    "worry"\n                ],\n                "category": "inspire",\n                "date": "2016-11-21",\n                "title": "Inspiring Quote of the day",\n                "background": "https://theysaidso.com/img/bgs/man_on_the_mountain.jpg",\n                "id": "mYpH8syTM8rf8KFORoAJmQeF"\n            }\n        ]\n    }\n}',
+                },
+              },
+              schema: resolver(QuoteResponseSchema),
+            },
+            'application/xml': {
+              examples: {
+                response: {
+                  value:
+                    '<?xml version="1.0"?> <response>\n  <success>\n    <total>1</total>\n  </success>\n  <contents>\n    <quotes>\n      <quote>Sometimes you climb out of bed in the morning and you think, I\'m not going to make it, but you laugh inside &#x2014; remembering all the times you\'ve felt that way.</quote>\n      <length>164</length>\n      <author>Charles Bukowski</author>\n      <tags>depression</tags>\n      <tags>inspire</tags>\n      <tags>tso-life</tags>\n      <category>inspire</category>\n      <date>2016-11-23</date>\n      <title>Inspiring Quote of the day</title>\n      <background>https://theysaidso.com/img/bgs/man_on_the_mountain.jpg</background>\n      <id>k7rTMtmveYHUN2ImwxNhhAeF</id>\n    </quotes>\n  </contents>\n</response>',
+                },
+              },
+            },
+          },
+          description: '200  response',
+        },
+        '400': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value:
+                    '{\n  "error": {\n    "code": 400,\n    "message": "Bad Request: QOD category not supported for this category and language combination"\n  }\n}               ',
+                },
+              },
+            },
+          },
+          description: '400  response',
+        },
+      },
+      security: [{ 'X-TheySaidSo-Api-Secret': [] }],
+      tags: ['Quote of the day'],
+    }),
+    validator('query', type({ 'category?': 'string', 'language?': 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/qod/categories',
+    describeRoute({
+      description: 'Gets a list of `Quote of the Day` Categories.\n',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value:
+                    '{\n    "success": {\n        "total": 8\n    },\n    "contents": {\n        "categories": {\n            "inspire": "Inspiring Quote of the day",\n            "management": "Management Quote of the day",\n            "sports": "Sports Quote of the day",\n            "life": "Quote of the day about life",\n            "funny": "Funny Quote of the day",\n            "love": "Quote of the day about Love",\n            "art": "Art quote of the day ",\n            "students": "Quote of the day for students"\n        },\n        "copyright": "2013-15 http://theysaidso.com"\n    }\n}   ',
+                },
+              },
+            },
+          },
+          description: '200  response',
+        },
+        '400': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value:
+                    '{\n  "error": {\n    "code": 400,\n    "message": "No QOD categories defined for this language."\n  }\n}                            ',
+                },
+              },
+            },
+          },
+          description: '400  response',
+        },
+      },
+      security: [{ 'X-TheySaidSo-Api-Secret': [] }],
+      tags: ['Quote of the day'],
+    }),
+    validator(
+      'query',
+      type({
+        'language?': 'string',
+        'detailed?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/qod/languages',
+    describeRoute({
+      description: 'Gets a list of supported languages for `Quote of the Day`. \n',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              examples: {
+                response: {
+                  value:
+                    '{\n  "success": {\n    "total": 2\n  },\n  "contents": {\n    "languages": [\n      "en",\n      "fr",\n      "ta"\n    ]\n  },\n  "baseurl": "https://theysaidso.com",\n  "copyright": "2019-22 https://theysaidso.com"\n}',
+                },
+              },
+            },
+          },
+          description: '200  response',
+        },
+      },
+      security: [{ 'X-TheySaidSo-Api-Secret': [] }],
+      tags: ['Quote of the day'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )

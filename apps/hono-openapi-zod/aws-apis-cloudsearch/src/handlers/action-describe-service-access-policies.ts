@@ -1,0 +1,117 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  BaseExceptionSchema,
+  InternalExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  DescribeServiceAccessPoliciesResponseSchema,
+} from '../components'
+
+export const actionDescribeServiceAccessPoliciesHandler = new Hono()
+  .get(
+    '/#Action=DescribeServiceAccessPolicies',
+    describeRoute({
+      operationId: 'GET_DescribeServiceAccessPolicies',
+      description:
+        'Gets information about the access policies that control access to the domain\'s document and search endpoints. By default, shows the configuration with any pending changes. Set the <code>Deployed</code> option to <code>true</code> to show the active configuration and exclude pending changes. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-access.html" target="_blank">Configuring Access for a Search Domain</a> in the <i>Amazon CloudSearch Developer Guide</i>.',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'text/xml': { schema: resolver(DescribeServiceAccessPoliciesResponseSchema) },
+          },
+        },
+        '480': {
+          description: 'BaseException',
+          content: { 'text/xml': { schema: resolver(BaseExceptionSchema) } },
+        },
+        '481': {
+          description: 'InternalException',
+          content: { 'text/xml': { schema: resolver(InternalExceptionSchema) } },
+        },
+        '482': {
+          description: 'ResourceNotFoundException',
+          content: { 'text/xml': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      z.object({
+        DomainName: z
+          .string()
+          .regex(/[a-z][a-z0-9\-]+/)
+          .min(3)
+          .max(28)
+          .meta({
+            description:
+              'A string that represents the name of a domain. Domain names are unique across the domains owned by an account within an AWS region. Domain names start with a letter or number and can contain the following characters: a-z (lowercase), 0-9, and - (hyphen).',
+          }),
+        Deployed: z.stringbool().exactOptional(),
+        Action: z.literal('DescribeServiceAccessPolicies'),
+        Version: z.literal('2013-01-01'),
+      }),
+    ),
+    validator(
+      'header',
+      z.object({
+        'x-amz-content-sha256': z.string().exactOptional(),
+        'x-amz-date': z.string().exactOptional(),
+        'x-amz-algorithm': z.string().exactOptional(),
+        'x-amz-credential': z.string().exactOptional(),
+        'x-amz-security-token': z.string().exactOptional(),
+        'x-amz-signature': z.string().exactOptional(),
+        'x-amz-signedheaders': z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=DescribeServiceAccessPolicies',
+    describeRoute({
+      operationId: 'POST_DescribeServiceAccessPolicies',
+      description:
+        'Gets information about the access policies that control access to the domain\'s document and search endpoints. By default, shows the configuration with any pending changes. Set the <code>Deployed</code> option to <code>true</code> to show the active configuration and exclude pending changes. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-access.html" target="_blank">Configuring Access for a Search Domain</a> in the <i>Amazon CloudSearch Developer Guide</i>.',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'text/xml': { schema: resolver(DescribeServiceAccessPoliciesResponseSchema) },
+          },
+        },
+        '480': {
+          description: 'BaseException',
+          content: { 'text/xml': { schema: resolver(BaseExceptionSchema) } },
+        },
+        '481': {
+          description: 'InternalException',
+          content: { 'text/xml': { schema: resolver(InternalExceptionSchema) } },
+        },
+        '482': {
+          description: 'ResourceNotFoundException',
+          content: { 'text/xml': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      z.object({
+        Action: z.literal('DescribeServiceAccessPolicies'),
+        Version: z.literal('2013-01-01'),
+      }),
+    ),
+    validator(
+      'header',
+      z.object({
+        'x-amz-content-sha256': z.string().exactOptional(),
+        'x-amz-date': z.string().exactOptional(),
+        'x-amz-algorithm': z.string().exactOptional(),
+        'x-amz-credential': z.string().exactOptional(),
+        'x-amz-security-token': z.string().exactOptional(),
+        'x-amz-signature': z.string().exactOptional(),
+        'x-amz-signedheaders': z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

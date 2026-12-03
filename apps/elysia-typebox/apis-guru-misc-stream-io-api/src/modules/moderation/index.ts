@@ -1,0 +1,182 @@
+import { Elysia } from 'elysia'
+import {
+  APIErrorSchema,
+  ActionSchema,
+  AttachmentSchema,
+  AutomodDetailsSchema,
+  BanRequestSchema,
+  ChannelConfigWithInfoSchema,
+  ChannelMemberSchema,
+  ChannelMuteSchema,
+  ChannelResponseSchema,
+  CommandSchema,
+  DeviceSchema,
+  FieldSchema,
+  FlagSchema,
+  FlagDetailsSchema,
+  FlagMessageDetailsSchema,
+  FlagRequestSchema,
+  FlagResponseSchema,
+  ImageDataSchema,
+  ImagesSchema,
+  LabelThresholdsSchema,
+  MessageSchema,
+  MessageFlagSchema,
+  MessageModerationResultSchema,
+  ModerationResponseSchema,
+  MuteChannelRequestSchema,
+  MuteChannelResponseSchema,
+  MuteUserRequestSchema,
+  MuteUserResponseSchema,
+  OwnUserSchema,
+  PushNotificationSettingsSchema,
+  PushNotificationSettingsRequestSchema,
+  QueryMessageFlagsRequestSchema,
+  QueryMessageFlagsResponseSchema,
+  ReactionSchema,
+  ResponseSchema,
+  ThresholdsSchema,
+  UnmuteChannelRequestSchema,
+  UnmuteResponseSchema,
+  UnmuteUserRequestSchema,
+  UserMuteSchema,
+  UserObjectSchema,
+  UserObjectRequestSchema,
+} from '../../components/schemas'
+import { ModerationModel } from './model'
+
+export const moderation = new Elysia()
+  .model({
+    APIError: APIErrorSchema,
+    Action: ActionSchema,
+    Attachment: AttachmentSchema,
+    AutomodDetails: AutomodDetailsSchema,
+    BanRequest: BanRequestSchema,
+    ChannelConfigWithInfo: ChannelConfigWithInfoSchema,
+    ChannelMember: ChannelMemberSchema,
+    ChannelMute: ChannelMuteSchema,
+    ChannelResponse: ChannelResponseSchema,
+    Command: CommandSchema,
+    Device: DeviceSchema,
+    Field: FieldSchema,
+    Flag: FlagSchema,
+    FlagDetails: FlagDetailsSchema,
+    FlagMessageDetails: FlagMessageDetailsSchema,
+    FlagRequest: FlagRequestSchema,
+    FlagResponse: FlagResponseSchema,
+    ImageData: ImageDataSchema,
+    Images: ImagesSchema,
+    LabelThresholds: LabelThresholdsSchema,
+    Message: MessageSchema,
+    MessageFlag: MessageFlagSchema,
+    MessageModerationResult: MessageModerationResultSchema,
+    ModerationResponse: ModerationResponseSchema,
+    MuteChannelRequest: MuteChannelRequestSchema,
+    MuteChannelResponse: MuteChannelResponseSchema,
+    MuteUserRequest: MuteUserRequestSchema,
+    MuteUserResponse: MuteUserResponseSchema,
+    OwnUser: OwnUserSchema,
+    PushNotificationSettings: PushNotificationSettingsSchema,
+    PushNotificationSettingsRequest: PushNotificationSettingsRequestSchema,
+    QueryMessageFlagsRequest: QueryMessageFlagsRequestSchema,
+    QueryMessageFlagsResponse: QueryMessageFlagsResponseSchema,
+    Reaction: ReactionSchema,
+    Response: ResponseSchema,
+    Thresholds: ThresholdsSchema,
+    UnmuteChannelRequest: UnmuteChannelRequestSchema,
+    UnmuteResponse: UnmuteResponseSchema,
+    UnmuteUserRequest: UnmuteUserRequestSchema,
+    UserMute: UserMuteSchema,
+    UserObject: UserObjectSchema,
+    UserObjectRequest: UserObjectRequestSchema,
+  })
+  .post('/moderation/ban', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'BanRequest',
+    response: { 201: 'Response', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Users', 'Moderation'],
+      summary: 'Ban user',
+      description: 'Restricts user activity either in specific channel or globally',
+      operationId: 'Ban',
+    },
+  })
+  .delete('/moderation/ban', ({ query }) => { throw new Error('Not implemented') }, {
+    query: ModerationModel.UnbanQuery,
+    response: { 200: 'Response', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Users', 'Moderation'],
+      summary: 'Unban user',
+      description: 'Removes previously applied ban',
+      operationId: 'Unban',
+    },
+  })
+  .post('/moderation/flag', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'FlagRequest',
+    response: { 201: 'FlagResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Moderation', 'Messages', 'Users'],
+      summary: 'Flag',
+      description: 'Reports message or user for review by moderators',
+      operationId: 'Flag',
+    },
+  })
+  .get('/moderation/flags/message', ({ query }) => { throw new Error('Not implemented') }, {
+    query: ModerationModel.QueryMessageFlagsQuery,
+    response: { 200: 'QueryMessageFlagsResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Messages', 'Moderation'],
+      summary: 'Query Message Flags',
+      description: 'Find and filter message flags',
+      operationId: 'QueryMessageFlags',
+    },
+  })
+  .post('/moderation/mute', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'MuteUserRequest',
+    response: { 201: 'MuteUserResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Users', 'Moderation'],
+      summary: 'Mute user',
+      description: 'Mutes one or several users',
+      operationId: 'MuteUser',
+    },
+  })
+  .post('/moderation/mute/channel', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'MuteChannelRequest',
+    response: { 201: 'MuteChannelResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Channels'],
+      summary: 'Mute channel',
+      description: 'Mutes channel for user',
+      operationId: 'MuteChannel',
+    },
+  })
+  .post('/moderation/unflag', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'FlagRequest',
+    response: { 201: 'FlagResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Moderation', 'Messages', 'Users'],
+      summary: 'Unflag',
+      description: 'Removes previously created user or message flag',
+      operationId: 'Unflag',
+    },
+  })
+  .post('/moderation/unmute', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'UnmuteUserRequest',
+    response: { 201: 'UnmuteResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Users', 'Moderation'],
+      summary: 'Unmute user',
+      description: 'Unmutes previously muted user',
+      operationId: 'UnmuteUser',
+    },
+  })
+  .post('/moderation/unmute/channel', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'UnmuteChannelRequest',
+    response: { 201: 'UnmuteResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Channels'],
+      summary: 'Unmute channel',
+      description: 'Unmutes channel for user',
+      operationId: 'UnmuteChannel',
+    },
+  })

@@ -1,0 +1,152 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Effect, Schema } from 'effect'
+import {
+  BucketSchema,
+  BucketsSchema,
+  LabelResponseSchema,
+  LabelsResponseSchema,
+  PatchRetentionRulesSchema,
+  PostBucketRequestSchema,
+  ResourceMemberSchema,
+  ResourceMembersSchema,
+  ResourceOwnerSchema,
+  ResourceOwnersSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const bucketsRouter = t.router({
+  getBuckets: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          offset: Schema.optionalKey(
+            Schema.Number.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
+          ),
+          limit: Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(1),
+            Schema.isLessThanOrEqualTo(100),
+          ).pipe(Schema.withDecodingDefault(Effect.succeed(20))),
+          after: Schema.optionalKey(Schema.String),
+          org: Schema.optionalKey(Schema.String),
+          orgID: Schema.optionalKey(Schema.String),
+          name: Schema.optionalKey(Schema.String),
+          id: Schema.optionalKey(Schema.String),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(BucketsSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postBuckets: t.procedure
+    .input(Schema.toStandardSchemaV1(PostBucketRequestSchema))
+    .output(Schema.toStandardSchemaV1(BucketSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getBucketsBucketID: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ bucketID: Schema.String })))
+    .output(Schema.toStandardSchemaV1(BucketSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteBucketsBucketID: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ bucketID: Schema.String })))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchBucketsBucketID: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          bucketID: Schema.String,
+          description: Schema.optionalKey(Schema.String),
+          name: Schema.optionalKey(Schema.String),
+          retentionRules: Schema.optionalKey(PatchRetentionRulesSchema),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(BucketSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getBucketsBucketIDLabels: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ bucketID: Schema.String })))
+    .output(Schema.toStandardSchemaV1(LabelsResponseSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postBucketsBucketIDLabels: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({ bucketID: Schema.String, labelID: Schema.optionalKey(Schema.String) }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(LabelResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteBucketsBucketIDLabelsLabelID: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(Schema.Struct({ bucketID: Schema.String, labelID: Schema.String })),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getBucketsBucketIDMembers: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ bucketID: Schema.String })))
+    .output(Schema.toStandardSchemaV1(ResourceMembersSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postBucketsBucketIDMembers: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          bucketID: Schema.String,
+          id: Schema.String,
+          name: Schema.optionalKey(Schema.String),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(ResourceMemberSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteBucketsBucketIDMembersUserID: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(Schema.Struct({ userID: Schema.String, bucketID: Schema.String })),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getBucketsBucketIDOwners: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ bucketID: Schema.String })))
+    .output(Schema.toStandardSchemaV1(ResourceOwnersSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postBucketsBucketIDOwners: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          bucketID: Schema.String,
+          id: Schema.String,
+          name: Schema.optionalKey(Schema.String),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(ResourceOwnerSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteBucketsBucketIDOwnersUserID: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(Schema.Struct({ userID: Schema.String, bucketID: Schema.String })),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

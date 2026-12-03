@@ -1,0 +1,145 @@
+import { type } from 'arktype'
+
+export const OptionOneNoDiscSchema = type({ discrim: 'string', 'optionone?': 'number' })
+
+export type OptionOneNoDiscSchema = typeof OptionOneNoDiscSchema.infer
+
+export const OptionTwoNoDiscSchema = type({ discrim: 'string', 'optiontwo?': 'string' })
+
+export type OptionTwoNoDiscSchema = typeof OptionTwoNoDiscSchema.infer
+
+export const OptionThreeNoDiscSchema = type({ discrim: 'string', 'optionthree?': 'string' })
+
+export type OptionThreeNoDiscSchema = typeof OptionThreeNoDiscSchema.infer
+
+export const PetSchema = type({ pet_type: 'string' })
+
+export type PetSchema = typeof PetSchema.infer
+
+export const DogSchema = type(PetSchema).and(
+  type({ 'bark?': 'boolean', 'breed?': "'Dingo' | 'Husky' | 'Retriever' | 'Shepherd'" }),
+)
+
+export type DogSchema = typeof DogSchema.infer
+
+export const CatSchema = type(PetSchema).and(
+  type({ 'hunts?': 'boolean', 'age?': 'number.integer' }),
+)
+
+export type CatSchema = typeof CatSchema.infer
+
+export const Object1Schema = type({ 'a?': 'string', 'b?': 'string' })
+
+export type Object1Schema = typeof Object1Schema.infer
+
+export const Object2Schema = type({ 'c?': 'string', 'd?': 'string' })
+
+export type Object2Schema = typeof Object2Schema.infer
+
+export const String1Schema = type('string')
+
+export type String1Schema = typeof String1Schema.infer
+
+export const String2Schema = type('string')
+
+export type String2Schema = typeof String2Schema.infer
+
+export const PetNoDiscSchema = type({ pet_type: 'string' })
+
+export type PetNoDiscSchema = typeof PetNoDiscSchema.infer
+
+export const DogNoDiscSchema = type(PetNoDiscSchema).and(
+  type({ 'bark?': 'boolean', 'breed?': "'Dingo' | 'Husky' | 'Retriever' | 'Shepherd'" }),
+)
+
+export type DogNoDiscSchema = typeof DogNoDiscSchema.infer
+
+export const CatNoDiscSchema = type(PetNoDiscSchema).and(
+  type({ 'hunts?': 'boolean', 'age?': 'number.integer' }),
+)
+
+export type CatNoDiscSchema = typeof CatNoDiscSchema.infer
+
+export const GcsImportSchema = type({ 'gcs_bucket?': 'string', 'gcs_prefix?': 'string' })
+
+export type GcsImportSchema = typeof GcsImportSchema.infer
+
+export const S3ImportSchema = type({ 's3_bucket?': 'string', 's3_prefix?': 'string' })
+
+export type S3ImportSchema = typeof S3ImportSchema.infer
+
+export const BaseWebhookEventSchema = type({
+  event_type: type("'application_approved' | 'application_denied'").describe(
+    'Type of the webhook event.',
+  ),
+  event_id: type('string').describe('ID of the event.'),
+})
+
+export type BaseWebhookEventSchema = typeof BaseWebhookEventSchema.infer
+
+export const BaseBuyerWebhookEventSchema = type(BaseWebhookEventSchema).and(
+  type({ buyer_id: type('string').describe('ID of the buyer the event corresponds to.') }),
+)
+
+export type BaseBuyerWebhookEventSchema = typeof BaseBuyerWebhookEventSchema.infer
+
+export const BasePurchaseWebhookEventSchema = type(BaseBuyerWebhookEventSchema).and(
+  type({ 'order_id?': type('string').describe('Provided Partner Order ID.') }),
+)
+
+export type BasePurchaseWebhookEventSchema = typeof BasePurchaseWebhookEventSchema.infer
+
+export const ApplicationApprovedEventSchema = BasePurchaseWebhookEventSchema.describe(
+  'Emitted when an application is underwritten and approved.',
+)
+
+export type ApplicationApprovedEventSchema = typeof ApplicationApprovedEventSchema.infer
+
+export const ApplicationDeniedEventSchema = BasePurchaseWebhookEventSchema.describe(
+  'Emitted when an application is underwritten and denied.',
+)
+
+export type ApplicationDeniedEventSchema = typeof ApplicationDeniedEventSchema.infer
+
+export const BaseVehicleSchema = type({
+  'vehicleType?': type('string').describe('The type of vehicle.'),
+  'idealTerrain?': type('string').describe('A road, river, air... Where does this vehicle thrive?'),
+  'powerSource?': type('string').describe('How is the vehicle powered.'),
+  'topSpeed?': type('number.integer').describe(
+    'The top speed in kilometers per hour rounded to the nearest integer.',
+  ),
+  'range?': type('number.integer').describe('The 95th percentile range of a trip in kilometers.'),
+}).describe(
+  'Vehicle (from [Redocly example](https://redocly.com/docs/resources/discriminator#when-to-use-the-openapi-discriminator))',
+)
+
+export type BaseVehicleSchema = typeof BaseVehicleSchema.infer
+
+export const ElectricVehicleSchema = type(BaseVehicleSchema).and(
+  type({
+    'chargeSpeed?': type('number.integer').describe('In range kilometers per hour.'),
+    'chargeAmps?': type('number.integer').describe('Amps recommended for charging.'),
+    'chargeVoltage?': type('number.integer').describe('Voltage recommended for charging.'),
+  }).describe('Electric Vehicle'),
+)
+
+export type ElectricVehicleSchema = typeof ElectricVehicleSchema.infer
+
+export const FueledVehicleSchema = type(BaseVehicleSchema).and(
+  type({
+    'tankCapacity?': type('number').describe('Capacity of the fuel tank in gallons.'),
+    'milesPerGallon?': type('number').describe('Miles per gallon on the highway.'),
+  }),
+)
+
+export type FueledVehicleSchema = typeof FueledVehicleSchema.infer
+
+export const PedaledVehicleSchema = type(BaseVehicleSchema).and(
+  type({
+    'handlebars?': type("'flat' | 'riser' | 'bullhorn' | 'drop' | 'aero' | 'cruiser'").describe(
+      'Type of handlebars',
+    ),
+  }).describe('Pedaled Vehicle'),
+)
+
+export type PedaledVehicleSchema = typeof PedaledVehicleSchema.infer

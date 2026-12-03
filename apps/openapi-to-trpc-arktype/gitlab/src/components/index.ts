@@ -21822,7 +21822,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = type({
     'Maximum number of `upsertUserBudgetCapOverrides` and `upsertFlatUserCap` GraphQL mutation calls per day per user. Default: `20000`. Set to `0` to disable the rate limit.',
   ),
   'subscriptions_payment_form_per_hour_limit?': type('number.integer | null').describe(
-    'Maximum number of payment form requests per hour per authenticated user, or per IP address during identity verification. Default: `20`. Set to `0` to disable the rate limit.',
+    'Maximum number of payment form requests per hour per authenticated user, or per IP address during identity verification. Default: `35`. Set to `0` to disable the rate limit.',
   ),
   'subscriptions_validate_payment_method_per_hour_limit?': type('number.integer | null').describe(
     'Maximum number of payment method validation requests per hour per authenticated user, or per IP address during identity verification. Default: `10`. Set to `0` to disable the rate limit.',
@@ -36655,7 +36655,7 @@ export type PutApiV4ApplicationPlanLimitsRequestSchema =
 
 export const PostApiV4AdminMigrationsTimestampMarkRequestSchema = type({
   'database?': type(
-    "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+    "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
   ).describe('Database name for which the migration is skipped.'),
 })
 
@@ -36872,7 +36872,7 @@ export type PutApiV4BroadcastMessagesIdRequestSchema =
 
 export const PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = type({
   'database?': type(
-    "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+    "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
   ).describe('Name of the database.'),
 })
 
@@ -36881,7 +36881,7 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema =
 
 export const PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = type({
   'database?': type(
-    "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+    "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
   ).describe('Name of the database.'),
 })
 
@@ -36890,7 +36890,7 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema =
 
 export const PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = type({
   'database?': type(
-    "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+    "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
   ).describe('Name of the database.'),
 })
 
@@ -36899,7 +36899,7 @@ export type PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema =
 
 export const PutApiV4AdminBatchedBackgroundMigrationsIdPauseRequestSchema = type({
   'database?': type(
-    "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+    "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
   ).describe('Name of the database.'),
 })
 

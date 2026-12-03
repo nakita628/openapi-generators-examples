@@ -1,0 +1,66 @@
+import { Elysia } from 'elysia'
+import {
+  BlobIdDoesNotExistExceptionSchema,
+  BlobIdRequiredExceptionSchema,
+  EncryptionIntegrityChecksFailedExceptionSchema,
+  EncryptionKeyAccessDeniedExceptionSchema,
+  EncryptionKeyDisabledExceptionSchema,
+  EncryptionKeyNotFoundExceptionSchema,
+  EncryptionKeyUnavailableExceptionSchema,
+  FileTooLargeExceptionSchema,
+  GetBlobInputSchema,
+  GetBlobOutputSchema,
+  InvalidBlobIdExceptionSchema,
+  InvalidRepositoryNameExceptionSchema,
+  ObjectIdSchema,
+  RepositoryDoesNotExistExceptionSchema,
+  RepositoryNameSchema,
+  RepositoryNameRequiredExceptionSchema,
+  BlobSchema,
+} from '../../components/schemas'
+import { XAmzTargetCodecommit20150413GetblobModel } from './model'
+
+export const xAmzTargetCodecommit20150413Getblob = new Elysia()
+  .model({
+    BlobIdDoesNotExistException: BlobIdDoesNotExistExceptionSchema,
+    BlobIdRequiredException: BlobIdRequiredExceptionSchema,
+    EncryptionIntegrityChecksFailedException: EncryptionIntegrityChecksFailedExceptionSchema,
+    EncryptionKeyAccessDeniedException: EncryptionKeyAccessDeniedExceptionSchema,
+    EncryptionKeyDisabledException: EncryptionKeyDisabledExceptionSchema,
+    EncryptionKeyNotFoundException: EncryptionKeyNotFoundExceptionSchema,
+    EncryptionKeyUnavailableException: EncryptionKeyUnavailableExceptionSchema,
+    FileTooLargeException: FileTooLargeExceptionSchema,
+    GetBlobInput: GetBlobInputSchema,
+    GetBlobOutput: GetBlobOutputSchema,
+    InvalidBlobIdException: InvalidBlobIdExceptionSchema,
+    InvalidRepositoryNameException: InvalidRepositoryNameExceptionSchema,
+    ObjectId: ObjectIdSchema,
+    RepositoryDoesNotExistException: RepositoryDoesNotExistExceptionSchema,
+    RepositoryName: RepositoryNameSchema,
+    RepositoryNameRequiredException: RepositoryNameRequiredExceptionSchema,
+    Blob: BlobSchema,
+  })
+  .post('/#X-Amz-Target=CodeCommit_20150413.GetBlob', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetCodecommit20150413GetblobModel.GetBlobHeaders,
+    body: 'GetBlobInput',
+    response: {
+      200: 'GetBlobOutput',
+      480: 'RepositoryNameRequiredException',
+      481: 'InvalidRepositoryNameException',
+      482: 'RepositoryDoesNotExistException',
+      483: 'BlobIdRequiredException',
+      484: 'InvalidBlobIdException',
+      485: 'BlobIdDoesNotExistException',
+      486: 'EncryptionIntegrityChecksFailedException',
+      487: 'EncryptionKeyAccessDeniedException',
+      488: 'EncryptionKeyDisabledException',
+      489: 'EncryptionKeyNotFoundException',
+      490: 'EncryptionKeyUnavailableException',
+      491: 'FileTooLargeException',
+    },
+    detail: {
+      tags: [],
+      description: 'Returns the base-64 encoded content of an individual blob in a repository.',
+      operationId: 'GetBlob',
+    },
+  })

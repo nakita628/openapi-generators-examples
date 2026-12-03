@@ -1,0 +1,13 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { CreateTableInputSchema, CreateTableOutputSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetDynamoDB20120810CreateTableRouter = t.router({
+  postXAmzTargetDynamoDB20120810CreateTable: t.procedure
+    .input(CreateTableInputSchema)
+    .output(CreateTableOutputSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

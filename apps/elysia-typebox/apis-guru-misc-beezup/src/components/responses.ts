@@ -1,0 +1,57 @@
+import { t } from 'elysia'
+import {
+  BeezUPCommonErrorResponseMessageSchema,
+  ErrorResponseMessageSchema,
+  GenerateBatchOrderInvoiceErrorResponseItemSchema,
+  LinksImportationGetImportationMonitoringLinkSchema,
+} from './schemas'
+
+export const _304NotModifiedResponseSchema = t.Void()
+
+export const _412PreConditionFailedResponseSchema = t.Void()
+
+export const BadRequestResponseResponseSchema = BeezUPCommonErrorResponseMessageSchema
+
+export const GeneralErrorResponseSchema = BeezUPCommonErrorResponseMessageSchema
+
+export const StoreNotFoundResponseResponseSchema = BeezUPCommonErrorResponseMessageSchema
+
+export const GenerateBatchOrderInvoiceErrorResponseResponseSchema = t.Array(
+  GenerateBatchOrderInvoiceErrorResponseItemSchema,
+)
+
+export const ImportAlreadyInProgressResponseSchema = ImportAlreadyInProgressResponseSchema
+
+export const ImportStartedResponseSchema = LinksImportationGetImportationMonitoringLinkSchema
+
+export const OrderGenerateForbiddenResponseResponseSchema = ErrorResponseMessageSchema
+
+export const OrderGenerateTooManyRequestsResponseResponseSchema = ErrorResponseMessageSchema
+
+export const OrderInvoiceConflictResponseResponseSchema = ErrorResponseMessageSchema
+
+export const OrderInvoiceDesignSettingsNotFoundResponseResponseSchema = ErrorResponseMessageSchema
+
+export const OrderInvoiceGeneralSettingsNotFoundResponseResponseSchema = ErrorResponseMessageSchema
+
+export const OrderInvoiceNotFoundResponseSchema = ErrorResponseMessageSchema
+
+export const OrderNotFoundResponseResponseSchema = ErrorResponseMessageSchema
+
+export const OrderSubscriptionTargetNotAvailableResponseResponseSchema = ErrorResponseMessageSchema
+
+export const OwnerIdNotAuthorizedResponseResponseSchema = ErrorResponseMessageSchema
+
+export const ProcessingResponseResponseSchema = t.Void()
+
+export const RetryRejectedResponseResponseSchema = ErrorResponseMessageSchema
+
+export const SaveOrderInvoiceDesignSettingsBadRequestResponseResponseSchema =
+  ErrorResponseMessageSchema
+
+export const SaveOrderInvoiceGeneralSettingsBadRequestResponseResponseSchema =
+  ErrorResponseMessageSchema
+
+export const SubscriptionAlreadyExistsResponseResponseSchema = ErrorResponseMessageSchema
+
+export const SubscriptionNotFoundResponseResponseSchema = ErrorResponseMessageSchema

@@ -1,0 +1,153 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Schema, SchemaTransformation } from 'effect'
+
+export const activityLogsHandler = new Hono()
+  .get(
+    '/activity_logs',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .check(Schema.isInt())
+              .annotate({ jsonSchemaExamples: [1] }),
+          ),
+          per_page: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .check(Schema.isInt())
+              .annotate({ jsonSchemaExamples: [20] }),
+          ),
+          from_date: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ).annotate({ jsonSchemaExamples: ['2022-08-09'] }),
+          ),
+          to_date: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(
+                /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+              ),
+            ).annotate({ jsonSchemaExamples: ['2022-08-09'] }),
+          ),
+          'activity_types[]': Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ).annotate({
+              jsonSchemaExamples: [['billable_metric.created', 'billable_metric.updated']],
+            }),
+          ),
+          'activity_sources[]': Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.Literals(['api', 'front', 'system']))),
+            ).annotate({ jsonSchemaExamples: [['api', 'front']] }),
+          ),
+          'user_emails[]': Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ).annotate({ jsonSchemaExamples: [['dinesh@piedpiper.example']] }),
+          ),
+          external_customer_id: Schema.optionalKey(
+            Schema.String.annotate({
+              jsonSchemaExamples: ['5eb02857-a71e-4ea2-bcf9-57d3a41bc6ba'],
+            }),
+          ),
+          external_subscription_id: Schema.optionalKey(
+            Schema.String.annotate({
+              jsonSchemaExamples: ['5eb02857-a71e-4ea2-bcf9-57d3a41bc6ba'],
+            }),
+          ),
+          'resource_ids[]': Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String.check(Schema.isUUID()))),
+            ).annotate({
+              jsonSchemaExamples: [
+                ['5eb02857-a71e-4ea2-bcf9-57d3a41bc6ba', '1a901a90-1a90-1a90-1a90-1a901a901a90'],
+              ],
+            }),
+          ),
+          'resource_types[]': Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(Schema.Array(Schema.String)),
+            ).annotate({ jsonSchemaExamples: [['BillableMetric', 'Invoice']] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/activity_logs/:activity_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          activity_id: Schema.String.check(Schema.isUUID()).annotate({
+            jsonSchemaExamples: ['bdc0eda6-ea52-4f72-a46a-94f47a89b546'],
+          }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

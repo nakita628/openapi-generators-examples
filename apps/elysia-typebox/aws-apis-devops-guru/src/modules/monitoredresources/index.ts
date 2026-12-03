@@ -1,0 +1,72 @@
+import { Elysia } from 'elysia'
+import {
+  AppBoundaryKeySchema,
+  CloudFormationCollectionSchema,
+  InternalServerExceptionSchema,
+  ListMonitoredResourcesResponseSchema,
+  MonitoredResourceIdentifierSchema,
+  MonitoredResourceIdentifiersSchema,
+  MonitoredResourceNameSchema,
+  ResourceCollectionSchema,
+  ResourceNotFoundExceptionSchema,
+  ResourcePermissionSchema,
+  ResourceTypeSchema,
+  ResourceTypeFilterSchema,
+  ResourceTypeFiltersSchema,
+  StackNameSchema,
+  StackNamesSchema,
+  TagCollectionSchema,
+  TagCollectionsSchema,
+  TagValueSchema,
+  TagValuesSchema,
+  ThrottlingExceptionSchema,
+  TimestampSchema,
+  UuidNextTokenSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { MonitoredresourcesModel } from './model'
+
+export const monitoredresources = new Elysia()
+  .model({
+    AppBoundaryKey: AppBoundaryKeySchema,
+    CloudFormationCollection: CloudFormationCollectionSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ListMonitoredResourcesResponse: ListMonitoredResourcesResponseSchema,
+    MonitoredResourceIdentifier: MonitoredResourceIdentifierSchema,
+    MonitoredResourceIdentifiers: MonitoredResourceIdentifiersSchema,
+    MonitoredResourceName: MonitoredResourceNameSchema,
+    ResourceCollection: ResourceCollectionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ResourcePermission: ResourcePermissionSchema,
+    ResourceType: ResourceTypeSchema,
+    ResourceTypeFilter: ResourceTypeFilterSchema,
+    ResourceTypeFilters: ResourceTypeFiltersSchema,
+    StackName: StackNameSchema,
+    StackNames: StackNamesSchema,
+    TagCollection: TagCollectionSchema,
+    TagCollections: TagCollectionsSchema,
+    TagValue: TagValueSchema,
+    TagValues: TagValuesSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Timestamp: TimestampSchema,
+    UuidNextToken: UuidNextTokenSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/monitoredResources', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: MonitoredresourcesModel.ListMonitoredResourcesQuery,
+    headers: MonitoredresourcesModel.ListMonitoredResourcesHeaders,
+    body: MonitoredresourcesModel.ListMonitoredResourcesBody,
+    response: {
+      200: 'ListMonitoredResourcesResponse',
+      480: 'ResourceNotFoundException',
+      481: 'InternalServerException',
+      482: 'ThrottlingException',
+      483: 'ValidationException',
+    },
+    detail: {
+      tags: [],
+      description:
+        ' Returns the list of all log groups that are being monitored and tagged by DevOps Guru. ',
+      operationId: 'ListMonitoredResources',
+    },
+  })

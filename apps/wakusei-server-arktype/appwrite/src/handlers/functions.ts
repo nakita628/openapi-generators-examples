@@ -1,0 +1,689 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import {
+  DeploymentListSchema,
+  DeploymentSchema,
+  ExecutionListSchema,
+  ExecutionSchema,
+  FunctionListSchema,
+  FunctionSchema,
+  RuntimeListSchema,
+  SpecificationListSchema,
+  VariableListSchema,
+  VariableSchema,
+} from '../components'
+
+export const getFunctions = os
+  .route({
+    method: 'GET',
+    path: '/functions',
+    tags: ['functions'],
+    summary: 'List functions',
+    description:
+      "Get a list of all the project's functions. You can use the query params to filter your results.",
+    successDescription: 'Functions List',
+  })
+  .input(
+    type({
+      'queries?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+      'search?': type('string'),
+    }),
+  )
+  .output(FunctionListSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postFunctions = os
+  .route({
+    method: 'POST',
+    path: '/functions',
+    tags: ['functions'],
+    summary: 'Create function',
+    description:
+      'Create a new function. You can pass a list of [permissions](https://appwrite.io/docs/permissions) to allow different project users or team with access to execute the function using the client API.',
+    successStatus: 201,
+    successDescription: 'Function',
+  })
+  .input(
+    type({
+      functionId: type('string').describe(
+        "Function ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.",
+      ),
+      name: type('string').describe('Function name. Max length: 128 chars.'),
+      runtime: type
+        .enumerated(
+          'node-14.5',
+          'node-16.0',
+          'node-18.0',
+          'node-19.0',
+          'node-20.0',
+          'node-21.0',
+          'node-22',
+          'php-8.0',
+          'php-8.1',
+          'php-8.2',
+          'php-8.3',
+          'ruby-3.0',
+          'ruby-3.1',
+          'ruby-3.2',
+          'ruby-3.3',
+          'python-3.8',
+          'python-3.9',
+          'python-3.10',
+          'python-3.11',
+          'python-3.12',
+          'python-ml-3.11',
+          'python-ml-3.12',
+          'deno-1.21',
+          'deno-1.24',
+          'deno-1.35',
+          'deno-1.40',
+          'deno-1.46',
+          'deno-2.0',
+          'dart-2.15',
+          'dart-2.16',
+          'dart-2.17',
+          'dart-2.18',
+          'dart-2.19',
+          'dart-3.0',
+          'dart-3.1',
+          'dart-3.3',
+          'dart-3.5',
+          'dart-3.8',
+          'dotnet-6.0',
+          'dotnet-7.0',
+          'dotnet-8.0',
+          'java-8.0',
+          'java-11.0',
+          'java-17.0',
+          'java-18.0',
+          'java-21.0',
+          'java-22',
+          'swift-5.5',
+          'swift-5.8',
+          'swift-5.9',
+          'swift-5.10',
+          'kotlin-1.6',
+          'kotlin-1.8',
+          'kotlin-1.9',
+          'kotlin-2.0',
+          'cpp-17',
+          'cpp-20',
+          'bun-1.0',
+          'bun-1.1',
+          'go-1.23',
+          'static-1',
+          'flutter-3.24',
+          'flutter-3.27',
+          'flutter-3.29',
+          'flutter-3.32',
+        )
+        .describe('Execution runtime.'),
+      'execute?': type('string[]').describe(
+        'An array of role strings with execution permissions. By default no user is granted with any execute permissions. [learn more about roles](https://appwrite.io/docs/permissions#permission-roles). Maximum of 100 roles are allowed, each 64 characters long.',
+      ),
+      'events?': type('string[]').describe('Events list. Maximum of 100 events are allowed.'),
+      'schedule?': type('string').describe('Schedule CRON syntax.'),
+      'timeout?': type('number.integer').describe('Function maximum execution time in seconds.'),
+      'enabled?': type('boolean').describe(
+        "Is function enabled? When set to 'disabled', users cannot access the function but Server SDKs with and API key can still access the function. No data is lost when this is toggled.",
+      ),
+      'logging?': type('boolean').describe(
+        'When disabled, executions will exclude logs and errors, and will be slightly faster.',
+      ),
+      'entrypoint?': type('string').describe(
+        'Entrypoint File. This path is relative to the "providerRootDirectory".',
+      ),
+      'commands?': type('string').describe('Build Commands.'),
+      'scopes?': type('string[]').describe(
+        'List of scopes allowed for API key auto-generated for every execution. Maximum of 100 scopes are allowed.',
+      ),
+      'installationId?': type('string').describe(
+        'Appwrite Installation ID for VCS (Version Control System) deployment.',
+      ),
+      'providerRepositoryId?': type('string').describe(
+        'Repository ID of the repo linked to the function.',
+      ),
+      'providerBranch?': type('string').describe(
+        'Production branch for the repo linked to the function.',
+      ),
+      'providerSilentMode?': type('boolean').describe(
+        'Is the VCS (Version Control System) connection in silent mode for the repo linked to the function? In silent mode, comments will not be made on commits and pull requests.',
+      ),
+      'providerRootDirectory?': type('string').describe(
+        'Path to function code in the linked repo.',
+      ),
+      'specification?': type('string').describe(
+        'Runtime specification for the function and builds.',
+      ),
+    }),
+  )
+  .output(FunctionSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFunctionsRuntimes = os
+  .route({
+    method: 'GET',
+    path: '/functions/runtimes',
+    tags: ['functions'],
+    summary: 'List runtimes',
+    description: 'Get a list of all runtimes that are currently active on your instance.',
+    successDescription: 'Runtimes List',
+  })
+  .output(RuntimeListSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFunctionsSpecifications = os
+  .route({
+    method: 'GET',
+    path: '/functions/specifications',
+    tags: ['functions'],
+    summary: 'List specifications',
+    description: 'List allowed function specifications for this instance.',
+    successDescription: 'Specifications List',
+  })
+  .output(SpecificationListSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFunctionsFunctionId = os
+  .route({
+    method: 'GET',
+    path: '/functions/{functionId}',
+    tags: ['functions'],
+    summary: 'Get function',
+    description: 'Get a function by its unique ID.',
+    successDescription: 'Function',
+  })
+  .input(type({ functionId: type('string') }))
+  .output(FunctionSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putFunctionsFunctionId = os
+  .route({
+    method: 'PUT',
+    path: '/functions/{functionId}',
+    tags: ['functions'],
+    summary: 'Update function',
+    description: 'Update function by its unique ID.',
+    successDescription: 'Function',
+  })
+  .input(
+    type({
+      functionId: type('string'),
+      name: type('string').describe('Function name. Max length: 128 chars.'),
+      'runtime?': type
+        .enumerated(
+          'node-14.5',
+          'node-16.0',
+          'node-18.0',
+          'node-19.0',
+          'node-20.0',
+          'node-21.0',
+          'node-22',
+          'php-8.0',
+          'php-8.1',
+          'php-8.2',
+          'php-8.3',
+          'ruby-3.0',
+          'ruby-3.1',
+          'ruby-3.2',
+          'ruby-3.3',
+          'python-3.8',
+          'python-3.9',
+          'python-3.10',
+          'python-3.11',
+          'python-3.12',
+          'python-ml-3.11',
+          'python-ml-3.12',
+          'deno-1.21',
+          'deno-1.24',
+          'deno-1.35',
+          'deno-1.40',
+          'deno-1.46',
+          'deno-2.0',
+          'dart-2.15',
+          'dart-2.16',
+          'dart-2.17',
+          'dart-2.18',
+          'dart-2.19',
+          'dart-3.0',
+          'dart-3.1',
+          'dart-3.3',
+          'dart-3.5',
+          'dart-3.8',
+          'dotnet-6.0',
+          'dotnet-7.0',
+          'dotnet-8.0',
+          'java-8.0',
+          'java-11.0',
+          'java-17.0',
+          'java-18.0',
+          'java-21.0',
+          'java-22',
+          'swift-5.5',
+          'swift-5.8',
+          'swift-5.9',
+          'swift-5.10',
+          'kotlin-1.6',
+          'kotlin-1.8',
+          'kotlin-1.9',
+          'kotlin-2.0',
+          'cpp-17',
+          'cpp-20',
+          'bun-1.0',
+          'bun-1.1',
+          'go-1.23',
+          'static-1',
+          'flutter-3.24',
+          'flutter-3.27',
+          'flutter-3.29',
+          'flutter-3.32',
+        )
+        .describe('Execution runtime.'),
+      'execute?': type('string[]').describe(
+        'An array of role strings with execution permissions. By default no user is granted with any execute permissions. [learn more about roles](https://appwrite.io/docs/permissions#permission-roles). Maximum of 100 roles are allowed, each 64 characters long.',
+      ),
+      'events?': type('string[]').describe('Events list. Maximum of 100 events are allowed.'),
+      'schedule?': type('string').describe('Schedule CRON syntax.'),
+      'timeout?': type('number.integer').describe('Maximum execution time in seconds.'),
+      'enabled?': type('boolean').describe(
+        "Is function enabled? When set to 'disabled', users cannot access the function but Server SDKs with and API key can still access the function. No data is lost when this is toggled.",
+      ),
+      'logging?': type('boolean').describe(
+        'When disabled, executions will exclude logs and errors, and will be slightly faster.',
+      ),
+      'entrypoint?': type('string').describe(
+        'Entrypoint File. This path is relative to the "providerRootDirectory".',
+      ),
+      'commands?': type('string').describe('Build Commands.'),
+      'scopes?': type('string[]').describe(
+        'List of scopes allowed for API Key auto-generated for every execution. Maximum of 100 scopes are allowed.',
+      ),
+      'installationId?': type('string').describe(
+        'Appwrite Installation ID for VCS (Version Controle System) deployment.',
+      ),
+      'providerRepositoryId?': type('string').describe(
+        'Repository ID of the repo linked to the function',
+      ),
+      'providerBranch?': type('string').describe(
+        'Production branch for the repo linked to the function',
+      ),
+      'providerSilentMode?': type('boolean').describe(
+        'Is the VCS (Version Control System) connection in silent mode for the repo linked to the function? In silent mode, comments will not be made on commits and pull requests.',
+      ),
+      'providerRootDirectory?': type('string').describe(
+        'Path to function code in the linked repo.',
+      ),
+      'specification?': type('string').describe(
+        'Runtime specification for the function and builds.',
+      ),
+    }),
+  )
+  .output(FunctionSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteFunctionsFunctionId = os
+  .route({
+    method: 'DELETE',
+    path: '/functions/{functionId}',
+    tags: ['functions'],
+    summary: 'Delete function',
+    description: 'Delete a function by its unique ID.',
+    successStatus: 204,
+    successDescription: 'No content',
+  })
+  .input(type({ functionId: type('string') }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchFunctionsFunctionIdDeployment = os
+  .route({
+    method: 'PATCH',
+    path: '/functions/{functionId}/deployment',
+    tags: ['functions'],
+    summary: "Update function's deployment",
+    description:
+      'Update the function active deployment. Use this endpoint to switch the code deployment that should be used when visitor opens your function.',
+    successDescription: 'Function',
+  })
+  .input(
+    type({ functionId: type('string'), deploymentId: type('string').describe('Deployment ID.') }),
+  )
+  .output(FunctionSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFunctionsFunctionIdDeployments = os
+  .route({
+    method: 'GET',
+    path: '/functions/{functionId}/deployments',
+    tags: ['functions'],
+    summary: 'List deployments',
+    description:
+      "Get a list of all the function's code deployments. You can use the query params to filter your results.",
+    successDescription: 'Deployments List',
+  })
+  .input(
+    type({
+      functionId: type('string'),
+      'queries?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+      'search?': type('string'),
+    }),
+  )
+  .output(DeploymentListSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postFunctionsFunctionIdDeployments = os
+  .route({
+    method: 'POST',
+    path: '/functions/{functionId}/deployments',
+    tags: ['functions'],
+    summary: 'Create deployment',
+    description:
+      'Create a new function code deployment. Use this endpoint to upload a new version of your code function. To execute your newly uploaded code, you\'ll need to update the function\'s deployment to use your new deployment UID.\n\nThis endpoint accepts a tar.gz file compressed with your code. Make sure to include any dependencies your code has within the compressed file. You can learn more about code packaging in the [Appwrite Cloud Functions tutorial](https://appwrite.io/docs/functions).\n\nUse the "command" param to set the entrypoint used to execute your code.',
+    successStatus: 202,
+    successDescription: 'Deployment',
+  })
+  .input(type({ functionId: type('string') }))
+  .output(DeploymentSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postFunctionsFunctionIdDeploymentsDuplicate = os
+  .route({
+    method: 'POST',
+    path: '/functions/{functionId}/deployments/duplicate',
+    tags: ['functions'],
+    summary: 'Create duplicate deployment',
+    description:
+      "Create a new build for an existing function deployment. This endpoint allows you to rebuild a deployment with the updated function configuration, including its entrypoint and build commands if they have been modified. The build process will be queued and executed asynchronously. The original deployment's code will be preserved and used for the new build.",
+    successStatus: 202,
+    successDescription: 'Deployment',
+  })
+  .input(
+    type({
+      functionId: type('string'),
+      deploymentId: type('string').describe('Deployment ID.'),
+      'buildId?': type('string').describe('Build unique ID.'),
+    }),
+  )
+  .output(DeploymentSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postFunctionsFunctionIdDeploymentsTemplate = os
+  .route({
+    method: 'POST',
+    path: '/functions/{functionId}/deployments/template',
+    tags: ['functions'],
+    summary: 'Create template deployment',
+    description:
+      'Create a deployment based on a template.\n\nUse this endpoint with combination of [listTemplates](https://appwrite.io/docs/server/functions#listTemplates) to find the template details.',
+    successStatus: 202,
+    successDescription: 'Deployment',
+  })
+  .input(
+    type({
+      functionId: type('string'),
+      repository: type('string').describe('Repository name of the template.'),
+      owner: type('string').describe('The name of the owner of the template.'),
+      rootDirectory: type('string').describe('Path to function code in the template repo.'),
+      version: type('string').describe(
+        'Version (tag) for the repo linked to the function template.',
+      ),
+      'activate?': type('boolean').describe(
+        'Automatically activate the deployment when it is finished building.',
+      ),
+    }),
+  )
+  .output(DeploymentSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postFunctionsFunctionIdDeploymentsVcs = os
+  .route({
+    method: 'POST',
+    path: '/functions/{functionId}/deployments/vcs',
+    tags: ['functions'],
+    summary: 'Create VCS deployment',
+    description:
+      'Create a deployment when a function is connected to VCS.\n\nThis endpoint lets you create deployment from a branch, commit, or a tag.',
+    successStatus: 202,
+    successDescription: 'Deployment',
+  })
+  .input(
+    type({
+      functionId: type('string'),
+      type: type("'branch' | 'commit'").describe(
+        'Type of reference passed. Allowed values are: branch, commit',
+      ),
+      reference: type('string').describe(
+        'VCS reference to create deployment from. Depending on type this can be: branch name, commit hash',
+      ),
+      'activate?': type('boolean').describe(
+        'Automatically activate the deployment when it is finished building.',
+      ),
+    }),
+  )
+  .output(DeploymentSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFunctionsFunctionIdDeploymentsDeploymentId = os
+  .route({
+    method: 'GET',
+    path: '/functions/{functionId}/deployments/{deploymentId}',
+    tags: ['functions'],
+    summary: 'Get deployment',
+    description: 'Get a function deployment by its unique ID.',
+    successDescription: 'Deployment',
+  })
+  .input(type({ functionId: type('string'), deploymentId: type('string') }))
+  .output(DeploymentSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteFunctionsFunctionIdDeploymentsDeploymentId = os
+  .route({
+    method: 'DELETE',
+    path: '/functions/{functionId}/deployments/{deploymentId}',
+    tags: ['functions'],
+    summary: 'Delete deployment',
+    description: 'Delete a code deployment by its unique ID.',
+    successStatus: 204,
+    successDescription: 'No content',
+  })
+  .input(type({ functionId: type('string'), deploymentId: type('string') }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFunctionsFunctionIdDeploymentsDeploymentIdDownload = os
+  .route({
+    method: 'GET',
+    path: '/functions/{functionId}/deployments/{deploymentId}/download',
+    tags: ['functions'],
+    summary: 'Get deployment download',
+    description:
+      "Get a function deployment content by its unique ID. The endpoint response return with a 'Content-Disposition: attachment' header that tells the browser to start downloading the file to user downloads directory.",
+    successDescription: 'File',
+  })
+  .input(
+    type({
+      functionId: type('string'),
+      deploymentId: type('string'),
+      'type?': type("'source' | 'output'"),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchFunctionsFunctionIdDeploymentsDeploymentIdStatus = os
+  .route({
+    method: 'PATCH',
+    path: '/functions/{functionId}/deployments/{deploymentId}/status',
+    tags: ['functions'],
+    summary: 'Update deployment status',
+    description:
+      "Cancel an ongoing function deployment build. If the build is already in progress, it will be stopped and marked as canceled. If the build hasn't started yet, it will be marked as canceled without executing. You cannot cancel builds that have already completed (status 'ready') or failed. The response includes the final build status and details.",
+    successDescription: 'Deployment',
+  })
+  .input(type({ functionId: type('string'), deploymentId: type('string') }))
+  .output(DeploymentSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFunctionsFunctionIdExecutions = os
+  .route({
+    method: 'GET',
+    path: '/functions/{functionId}/executions',
+    tags: ['functions'],
+    summary: 'List executions',
+    description:
+      'Get a list of all the current user function execution logs. You can use the query params to filter your results.',
+    successDescription: 'Executions List',
+  })
+  .input(
+    type({
+      functionId: type('string'),
+      'queries?': type('unknown')
+        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+        .to('string[]'),
+    }),
+  )
+  .output(ExecutionListSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postFunctionsFunctionIdExecutions = os
+  .route({
+    method: 'POST',
+    path: '/functions/{functionId}/executions',
+    tags: ['functions'],
+    summary: 'Create execution',
+    description:
+      'Trigger a function execution. The returned object will return you the current execution status. You can ping the `Get Execution` endpoint to get updates on the current execution status. Once this endpoint is called, your function execution process will start asynchronously.',
+    successStatus: 201,
+    successDescription: 'Execution',
+  })
+  .input(
+    type({
+      functionId: type('string'),
+      'body?': type('string').describe('HTTP body of execution. Default value is empty string.'),
+      'async?': type('boolean').describe('Execute code in the background. Default value is false.'),
+      'path?': type('string').describe(
+        'HTTP path of execution. Path can include query params. Default value is /',
+      ),
+      'method?': type("'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'OPTIONS'").describe(
+        'HTTP method of execution. Default value is GET.',
+      ),
+      'headers?': type('string').describe('HTTP headers of execution. Defaults to empty.'),
+      'scheduledAt?': type('string').describe(
+        'Scheduled execution time in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. DateTime value must be in future with precision in minutes.',
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFunctionsFunctionIdExecutionsExecutionId = os
+  .route({
+    method: 'GET',
+    path: '/functions/{functionId}/executions/{executionId}',
+    tags: ['functions'],
+    summary: 'Get execution',
+    description: 'Get a function execution log by its unique ID.',
+    successDescription: 'Execution',
+  })
+  .input(type({ functionId: type('string'), executionId: type('string') }))
+  .output(ExecutionSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteFunctionsFunctionIdExecutionsExecutionId = os
+  .route({
+    method: 'DELETE',
+    path: '/functions/{functionId}/executions/{executionId}',
+    tags: ['functions'],
+    summary: 'Delete execution',
+    description: 'Delete a function execution by its unique ID.',
+    successStatus: 204,
+    successDescription: 'No content',
+  })
+  .input(type({ functionId: type('string'), executionId: type('string') }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFunctionsFunctionIdVariables = os
+  .route({
+    method: 'GET',
+    path: '/functions/{functionId}/variables',
+    tags: ['functions'],
+    summary: 'List variables',
+    description: 'Get a list of all variables of a specific function.',
+    successDescription: 'Variables List',
+  })
+  .input(type({ functionId: type('string') }))
+  .output(VariableListSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postFunctionsFunctionIdVariables = os
+  .route({
+    method: 'POST',
+    path: '/functions/{functionId}/variables',
+    tags: ['functions'],
+    summary: 'Create variable',
+    description:
+      'Create a new function environment variable. These variables can be accessed in the function at runtime as environment variables.',
+    successStatus: 201,
+    successDescription: 'Variable',
+  })
+  .input(
+    type({
+      functionId: type('string'),
+      key: type('string').describe('Variable key. Max length: 255 chars.'),
+      value: type('string').describe('Variable value. Max length: 8192 chars.'),
+      'secret?': type('boolean').describe(
+        'Secret variables can be updated or deleted, but only functions can read them during build and runtime.',
+      ),
+    }),
+  )
+  .output(VariableSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFunctionsFunctionIdVariablesVariableId = os
+  .route({
+    method: 'GET',
+    path: '/functions/{functionId}/variables/{variableId}',
+    tags: ['functions'],
+    summary: 'Get variable',
+    description: 'Get a variable by its unique ID.',
+    successDescription: 'Variable',
+  })
+  .input(type({ functionId: type('string'), variableId: type('string') }))
+  .output(VariableSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putFunctionsFunctionIdVariablesVariableId = os
+  .route({
+    method: 'PUT',
+    path: '/functions/{functionId}/variables/{variableId}',
+    tags: ['functions'],
+    summary: 'Update variable',
+    description: 'Update variable by its unique ID.',
+    successDescription: 'Variable',
+  })
+  .input(
+    type({
+      functionId: type('string'),
+      variableId: type('string'),
+      key: type('string').describe('Variable key. Max length: 255 chars.'),
+      'value?': type('string').describe('Variable value. Max length: 8192 chars.'),
+      'secret?': type('boolean').describe(
+        'Secret variables can be updated or deleted, but only functions can read them during build and runtime.',
+      ),
+    }),
+  )
+  .output(VariableSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteFunctionsFunctionIdVariablesVariableId = os
+  .route({
+    method: 'DELETE',
+    path: '/functions/{functionId}/variables/{variableId}',
+    tags: ['functions'],
+    summary: 'Delete variable',
+    description: 'Delete a variable by its unique ID.',
+    successStatus: 204,
+    successDescription: 'No content',
+  })
+  .input(type({ functionId: type('string'), variableId: type('string') }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -1,0 +1,64 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+import { PublicObjectSearchRequestSchema } from '../components'
+
+export const crmHandler = new Hono()
+  .get(
+    '/crm/objects/2026-09/:objectType',
+    sValidator('param', type({ objectType: 'string' })),
+    sValidator(
+      'query',
+      type({
+        'after?': 'string',
+        'archived?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'associations?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'properties?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'propertiesWithHistory?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/crm/objects/2026-09/:objectType/search',
+    sValidator('param', type({ objectType: 'string' })),
+    sValidator('json', PublicObjectSearchRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/crm/objects/2026-09/:objectType/:objectId',
+    sValidator('param', type({ objectId: 'string', objectType: 'string' })),
+    sValidator(
+      'query',
+      type({
+        'archived?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'associations?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'idProperty?': 'string',
+        'properties?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+        'propertiesWithHistory?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

@@ -1,0 +1,94 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  ResourceContentionFaultSchema,
+  XmlStringMaxLen511Schema,
+  DetachLoadBalancerTargetGroupsResultTypeSchema,
+} from '../components'
+
+export const actionDetachLoadBalancerTargetGroupsHandler = new Hono()
+  .get(
+    '/#Action=DetachLoadBalancerTargetGroups',
+    describeRoute({
+      operationId: 'GET_DetachLoadBalancerTargetGroups',
+      description:
+        '<note> <p>This API operation is superseded by <a>DetachTrafficSources</a>, which can detach multiple traffic sources types. We recommend using <code>DetachTrafficSources</code> to simplify how you manage traffic sources. However, we continue to support <code>DetachLoadBalancerTargetGroups</code>. You can use both the original <code>DetachLoadBalancerTargetGroups</code> API operation and <code>DetachTrafficSources</code> on the same Auto Scaling group.</p> </note> <p>Detaches one or more target groups from the specified Auto Scaling group.</p> <p>When you detach a target group, it enters the <code>Removing</code> state while deregistering the instances in the group. When all instances are deregistered, then you can no longer describe the target group using the <a>DescribeLoadBalancerTargetGroups</a> API call. The instances remain running.</p> <note> <p>You can use this operation to detach target groups that were attached by using <a>AttachLoadBalancerTargetGroups</a>, but not for target groups that were attached by using <a>AttachTrafficSources</a>.</p> </note>',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'text/xml': { schema: resolver(DetachLoadBalancerTargetGroupsResultTypeSchema) },
+          },
+        },
+        '480': {
+          description: 'ResourceContentionFault',
+          content: { 'text/xml': { schema: resolver(ResourceContentionFaultSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      type({
+        AutoScalingGroupName: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 255 || ctx.mustBe('at most 255 characters')),
+        TargetGroupARNs: type('unknown').pipe(
+          (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+          type(XmlStringMaxLen511Schema).array(),
+        ),
+        Action: "'DetachLoadBalancerTargetGroups'",
+        Version: "'2011-01-01'",
+      }),
+    ),
+    validator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=DetachLoadBalancerTargetGroups',
+    describeRoute({
+      operationId: 'POST_DetachLoadBalancerTargetGroups',
+      description:
+        '<note> <p>This API operation is superseded by <a>DetachTrafficSources</a>, which can detach multiple traffic sources types. We recommend using <code>DetachTrafficSources</code> to simplify how you manage traffic sources. However, we continue to support <code>DetachLoadBalancerTargetGroups</code>. You can use both the original <code>DetachLoadBalancerTargetGroups</code> API operation and <code>DetachTrafficSources</code> on the same Auto Scaling group.</p> </note> <p>Detaches one or more target groups from the specified Auto Scaling group.</p> <p>When you detach a target group, it enters the <code>Removing</code> state while deregistering the instances in the group. When all instances are deregistered, then you can no longer describe the target group using the <a>DescribeLoadBalancerTargetGroups</a> API call. The instances remain running.</p> <note> <p>You can use this operation to detach target groups that were attached by using <a>AttachLoadBalancerTargetGroups</a>, but not for target groups that were attached by using <a>AttachTrafficSources</a>.</p> </note>',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'text/xml': { schema: resolver(DetachLoadBalancerTargetGroupsResultTypeSchema) },
+          },
+        },
+        '480': {
+          description: 'ResourceContentionFault',
+          content: { 'text/xml': { schema: resolver(ResourceContentionFaultSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      type({ Action: "'DetachLoadBalancerTargetGroups'", Version: "'2011-01-01'" }),
+    ),
+    validator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

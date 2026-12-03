@@ -1,0 +1,11749 @@
+import { oc } from '@orpc/contract'
+import * as z from 'zod'
+import {
+  AccessTokenSchema,
+  ActionArtifactSchema,
+  ActionArtifactsResponseSchema,
+  ActionRunnerSchema,
+  ActionRunnersResponseSchema,
+  ActionTaskResponseSchema,
+  ActionVariableSchema,
+  ActionWorkflowJobSchema,
+  ActionWorkflowJobsResponseSchema,
+  ActionWorkflowResponseSchema,
+  ActionWorkflowRunSchema,
+  ActionWorkflowRunsResponseSchema,
+  ActionWorkflowSchema,
+  ActivitySchema,
+  AnnotatedTagSchema,
+  AttachmentSchema,
+  BadgeSchema,
+  BranchProtectionMergeQueueOptionSchema,
+  BranchProtectionSchema,
+  BranchSchema,
+  ChangeFileOperationSchema,
+  ChangedFileSchema,
+  CodeSearchResultsSchema,
+  CombinedStatusSchema,
+  CommentSchema,
+  CommitDateOptionsSchema,
+  CommitSchema,
+  CommitStatusSchema,
+  CommitStatusStateSchema,
+  CompareSchema,
+  ContentsExtResponseSchema,
+  ContentsResponseSchema,
+  CreateEmailOptionSchema,
+  CreateGPGKeyOptionSchema,
+  CreateHookOptionConfigSchema,
+  CreateHookOptionSchema,
+  CreateKeyOptionSchema,
+  CreateOAuth2ApplicationOptionsSchema,
+  CreateOrgOptionSchema,
+  CreateProjectOptionSchema,
+  CreatePullReviewCommentSchema,
+  CreateRepoOptionSchema,
+  CreateUserOptionSchema,
+  CronSchema,
+  CurrentAccessTokenSchema,
+  DeleteEmailOptionSchema,
+  DeployKeySchema,
+  EmailSchema,
+  ExternalTrackerSchema,
+  ExternalWikiSchema,
+  FileDeleteResponseSchema,
+  FileResponseSchema,
+  FilesResponseSchema,
+  GPGKeySchema,
+  GeneralAPISettingsSchema,
+  GeneralAttachmentSettingsSchema,
+  GeneralRepoSettingsSchema,
+  GeneralUISettingsSchema,
+  GitBlobResponseSchema,
+  GitHookSchema,
+  GitTreeResponseSchema,
+  GitignoreTemplateInfoSchema,
+  HookDeliverySchema,
+  HookSchema,
+  IdentitySchema,
+  InternalTrackerSchema,
+  IssueConfigSchema,
+  IssueConfigValidationSchema,
+  IssueDeadlineSchema,
+  IssueSchema,
+  IssueTemplateSchema,
+  LabelSchema,
+  LabelTemplateSchema,
+  LicenseTemplateInfoSchema,
+  LicensesTemplateListEntrySchema,
+  MakeLatestSchema,
+  MarkdownOptionSchema,
+  MarkupOptionSchema,
+  MergeQueueEntrySchema,
+  MergeUpstreamResponseSchema,
+  MigrateRepoOptionsSchema,
+  MilestoneSchema,
+  NewIssuePinsAllowedSchema,
+  NoteSchema,
+  NotificationCountSchema,
+  NotificationThreadSchema,
+  OAuth2ApplicationSchema,
+  ObjectFormatNameSchema,
+  OrganizationPermissionsSchema,
+  OrganizationSchema,
+  PackageFileSchema,
+  PackageSchema,
+  ProjectColumnSchema,
+  ProjectSchema,
+  ProjectWorkflowActionsSchema,
+  ProjectWorkflowFiltersSchema,
+  ProjectWorkflowSchema,
+  PublicKeySchema,
+  PullRequestSchema,
+  PullReviewCommentSchema,
+  PullReviewSchema,
+  PushMirrorSchema,
+  ReactionSchema,
+  ReferenceSchema,
+  ReleaseSchema,
+  RepoCollaboratorPermissionSchema,
+  RepoWritePermissionSchema,
+  RepositorySchema,
+  ReviewStateTypeSchema,
+  RunDetailsSchema,
+  SearchResultsSchema,
+  SecretSchema,
+  ServerVersionSchema,
+  StateTypeSchema,
+  StopWatchSchema,
+  TagProtectionSchema,
+  TagSchema,
+  TeamSchema,
+  TeamVisibilitySchema,
+  TimelineCommentSchema,
+  TopicListResponseSchema,
+  TopicNameSchema,
+  TrackedTimeSchema,
+  UpdateUserAvatarOptionSchema,
+  UserHeatmapDataSchema,
+  UserSchema,
+  UserSettingsOptionsSchema,
+  UserSettingsSchema,
+  UserTypeStringSchema,
+  VisibilityStringSchema,
+  WatchInfoSchema,
+  WikiCommitListSchema,
+  WikiPageMetaDataSchema,
+  WikiPageSchema,
+} from './components'
+
+export const contract = {
+  getAdminActionsJobs: oc
+    .route({
+      method: 'GET',
+      path: '/admin/actions/jobs',
+      tags: ['admin'],
+      summary: 'Lists all jobs',
+      successDescription: 'WorkflowJobsList',
+    })
+    .input(
+      z.object({
+        status: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        sort: z.string().exactOptional(),
+        order: z.string().exactOptional(),
+      }),
+    )
+    .output(ActionWorkflowJobsResponseSchema),
+  getAdminActionsRunners: oc
+    .route({
+      method: 'GET',
+      path: '/admin/actions/runners',
+      tags: ['admin'],
+      summary: 'Get all runners',
+      successDescription: 'RunnerList',
+    })
+    .input(z.object({ disabled: z.stringbool().exactOptional() }))
+    .output(ActionRunnersResponseSchema),
+  postAdminActionsRunnersRegistrationToken: oc.route({
+    method: 'POST',
+    path: '/admin/actions/runners/registration-token',
+    tags: ['admin'],
+    summary: 'Get a global actions runner registration token',
+    successDescription: 'RegistrationToken is response related to registration token',
+  }),
+  getAdminActionsRunnersRunnerId: oc
+    .route({
+      method: 'GET',
+      path: '/admin/actions/runners/{runner_id}',
+      tags: ['admin'],
+      summary: 'Get a global runner',
+      successDescription: 'Runner',
+    })
+    .input(z.object({ runner_id: z.string() }))
+    .output(ActionRunnerSchema),
+  deleteAdminActionsRunnersRunnerId: oc
+    .route({
+      method: 'DELETE',
+      path: '/admin/actions/runners/{runner_id}',
+      tags: ['admin'],
+      summary: 'Delete a global runner',
+      successStatus: 204,
+      successDescription: 'runner has been deleted',
+    })
+    .input(z.object({ runner_id: z.string() })),
+  patchAdminActionsRunnersRunnerId: oc
+    .route({
+      method: 'PATCH',
+      path: '/admin/actions/runners/{runner_id}',
+      tags: ['admin'],
+      summary: 'Update a global runner',
+      successDescription: 'Runner',
+    })
+    .input(z.object({ runner_id: z.string(), disabled: z.boolean() }))
+    .output(ActionRunnerSchema),
+  getAdminActionsRuns: oc
+    .route({
+      method: 'GET',
+      path: '/admin/actions/runs',
+      tags: ['admin'],
+      summary: 'Lists all runs',
+      successDescription: 'WorkflowRunsList',
+    })
+    .input(
+      z.object({
+        event: z.string().exactOptional(),
+        branch: z.string().exactOptional(),
+        status: z.string().exactOptional(),
+        actor: z.string().exactOptional(),
+        head_sha: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(ActionWorkflowRunsResponseSchema),
+  getAdminActionsVariables: oc
+    .route({
+      method: 'GET',
+      path: '/admin/actions/variables',
+      tags: ['admin'],
+      summary: 'Get the instance-level variables list',
+      successDescription: 'VariableList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ActionVariableSchema)),
+  getAdminActionsVariablesVariablename: oc
+    .route({
+      method: 'GET',
+      path: '/admin/actions/variables/{variablename}',
+      tags: ['admin'],
+      summary: 'Get an instance-level variable',
+      successDescription: 'ActionVariable',
+    })
+    .input(z.object({ variablename: z.string() }))
+    .output(ActionVariableSchema),
+  postAdminActionsVariablesVariablename: oc
+    .route({
+      method: 'POST',
+      path: '/admin/actions/variables/{variablename}',
+      tags: ['admin'],
+      summary: 'Create an instance-level variable',
+      successStatus: 201,
+      successDescription: 'successfully created the instance-level variable',
+    })
+    .input(
+      z.object({
+        variablename: z.string(),
+        description: z
+          .string()
+          .meta({ description: 'Description of the variable to create' })
+          .exactOptional(),
+        value: z.string().meta({ description: 'Value of the variable to create' }),
+      }),
+    ),
+  putAdminActionsVariablesVariablename: oc
+    .route({
+      method: 'PUT',
+      path: '/admin/actions/variables/{variablename}',
+      tags: ['admin'],
+      summary: 'Update an instance-level variable',
+      successStatus: 204,
+      successDescription: 'response when updating an instance-level variable',
+    })
+    .input(
+      z.object({
+        variablename: z.string(),
+        description: z
+          .string()
+          .meta({ description: 'Description of the variable to update' })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({
+            description:
+              "New name for the variable. If the field is empty, the variable name won't be updated.",
+          })
+          .exactOptional(),
+        value: z.string().meta({ description: 'Value of the variable to update' }),
+      }),
+    ),
+  deleteAdminActionsVariablesVariablename: oc
+    .route({
+      method: 'DELETE',
+      path: '/admin/actions/variables/{variablename}',
+      tags: ['admin'],
+      summary: 'Delete an instance-level variable',
+      successStatus: 204,
+      successDescription: 'response when deleting an instance-level variable',
+    })
+    .input(z.object({ variablename: z.string() })),
+  getAdminCron: oc
+    .route({
+      method: 'GET',
+      path: '/admin/cron',
+      tags: ['admin'],
+      summary: 'List cron tasks',
+      successDescription: 'CronList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(CronSchema)),
+  postAdminCronTask: oc
+    .route({
+      method: 'POST',
+      path: '/admin/cron/{task}',
+      tags: ['admin'],
+      summary: 'Run cron task',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ task: z.string() })),
+  getAdminEmails: oc
+    .route({
+      method: 'GET',
+      path: '/admin/emails',
+      tags: ['admin'],
+      summary: 'List all emails',
+      successDescription: 'EmailList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(EmailSchema)),
+  getAdminEmailsSearch: oc
+    .route({
+      method: 'GET',
+      path: '/admin/emails/search',
+      tags: ['admin'],
+      summary: 'Search all emails',
+      successDescription: 'EmailList',
+    })
+    .input(
+      z.object({
+        q: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(EmailSchema)),
+  getAdminHooks: oc
+    .route({
+      method: 'GET',
+      path: '/admin/hooks',
+      tags: ['admin'],
+      summary: "List system's webhooks",
+      successDescription: 'HookList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        type: z.enum(['system', 'default', 'all']).default('system').exactOptional(),
+      }),
+    )
+    .output(z.array(HookSchema)),
+  postAdminHooks: oc
+    .route({
+      method: 'POST',
+      path: '/admin/hooks',
+      tags: ['admin'],
+      summary: 'Create a hook',
+      successStatus: 201,
+      successDescription: 'Hook',
+    })
+    .input(CreateHookOptionSchema)
+    .output(HookSchema),
+  getAdminHooksId: oc
+    .route({
+      method: 'GET',
+      path: '/admin/hooks/{id}',
+      tags: ['admin'],
+      summary: 'Get a hook',
+      successDescription: 'Hook',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(HookSchema),
+  deleteAdminHooksId: oc
+    .route({
+      method: 'DELETE',
+      path: '/admin/hooks/{id}',
+      tags: ['admin'],
+      summary: 'Delete a hook',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()) })),
+  patchAdminHooksId: oc
+    .route({
+      method: 'PATCH',
+      path: '/admin/hooks/{id}',
+      tags: ['admin'],
+      summary: 'Update a hook',
+      successDescription: 'Hook',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        active: z
+          .boolean()
+          .meta({ description: 'Whether the webhook is active and will be triggered' })
+          .exactOptional(),
+        authorization_header: z
+          .string()
+          .meta({
+            description:
+              'Authorization header to include in webhook requests, omitted keeps the current value unless the url changes',
+          })
+          .exactOptional(),
+        branch_filter: z
+          .string()
+          .meta({
+            description:
+              'Branch filter pattern to determine which branches trigger the webhook, omitted keeps the current value',
+          })
+          .exactOptional(),
+        config: z
+          .record(z.string(), z.string())
+          .meta({ description: 'Configuration settings for the webhook' })
+          .exactOptional(),
+        events: z
+          .array(z.string())
+          .meta({
+            description:
+              'List of events that trigger this webhook, omitted or empty keeps the current events',
+          })
+          .exactOptional(),
+        name: z.string().meta({ description: 'Optional human-readable name' }).exactOptional(),
+      }),
+    )
+    .output(HookSchema),
+  getAdminOrgs: oc
+    .route({
+      method: 'GET',
+      path: '/admin/orgs',
+      tags: ['admin'],
+      summary: 'List all organizations',
+      successDescription: 'OrganizationList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(OrganizationSchema)),
+  getAdminPackages: oc
+    .route({
+      method: 'GET',
+      path: '/admin/packages',
+      tags: ['admin'],
+      summary: 'List all packages',
+      successDescription: 'PackageList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        type: z
+          .enum([
+            'alpine',
+            'arch',
+            'cargo',
+            'chef',
+            'composer',
+            'conan',
+            'conda',
+            'container',
+            'cran',
+            'debian',
+            'generic',
+            'go',
+            'helm',
+            'maven',
+            'npm',
+            'nuget',
+            'pub',
+            'pypi',
+            'rpm',
+            'rubygems',
+            'swift',
+            'terraform',
+            'terraform-module',
+            'vagrant',
+          ])
+          .exactOptional(),
+        q: z.string().exactOptional(),
+      }),
+    )
+    .output(z.array(PackageSchema)),
+  getAdminUsers: oc
+    .route({
+      method: 'GET',
+      path: '/admin/users',
+      tags: ['admin'],
+      summary: 'Search users according filter conditions',
+      successDescription: 'UserList',
+    })
+    .input(
+      z.object({
+        source_id: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        login_name: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        sort: z.string().exactOptional(),
+        order: z.string().exactOptional(),
+        q: z.string().exactOptional(),
+        visibility: z.string().exactOptional(),
+        is_active: z.stringbool().exactOptional(),
+        is_admin: z.stringbool().exactOptional(),
+        is_restricted: z.stringbool().exactOptional(),
+        is_2fa_enabled: z.stringbool().exactOptional(),
+        is_prohibit_login: z.stringbool().exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema)),
+  postAdminUsers: oc
+    .route({
+      method: 'POST',
+      path: '/admin/users',
+      tags: ['admin'],
+      summary: 'Create a user',
+      successStatus: 201,
+      successDescription: 'User',
+    })
+    .input(CreateUserOptionSchema)
+    .output(UserSchema),
+  deleteAdminUsersUsername: oc
+    .route({
+      method: 'DELETE',
+      path: '/admin/users/{username}',
+      tags: ['admin'],
+      summary: 'Delete a user',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ username: z.string(), purge: z.stringbool().exactOptional() })),
+  patchAdminUsersUsername: oc
+    .route({
+      method: 'PATCH',
+      path: '/admin/users/{username}',
+      tags: ['admin'],
+      summary: 'Edit an existing user',
+      successDescription: 'User',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        active: z
+          .boolean()
+          .meta({ description: 'Whether the user account is active' })
+          .exactOptional(),
+        admin: z
+          .boolean()
+          .meta({ description: 'Whether the user has administrator privileges' })
+          .exactOptional(),
+        allow_create_organization: z
+          .boolean()
+          .meta({ description: 'Whether the user can create organizations' })
+          .exactOptional(),
+        allow_git_hook: z
+          .boolean()
+          .meta({ description: 'Whether the user can use Git hooks' })
+          .exactOptional(),
+        allow_import_local: z
+          .boolean()
+          .meta({ description: 'Whether the user can import local repositories' })
+          .exactOptional(),
+        description: z
+          .string()
+          .meta({ description: "The user's personal description or bio" })
+          .exactOptional(),
+        email: z.email().meta({ description: 'The email address of the user' }).exactOptional(),
+        full_name: z
+          .string()
+          .meta({ description: 'The full display name of the user' })
+          .exactOptional(),
+        location: z
+          .string()
+          .meta({ description: "The user's location or address" })
+          .exactOptional(),
+        login_name: z
+          .string()
+          .meta({
+            description:
+              'identifier of the user, provided by the external authenticator (if configured)',
+          })
+          .exactOptional(),
+        max_repo_creation: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({ description: 'Maximum number of repositories the user can create' })
+          .exactOptional(),
+        must_change_password: z
+          .boolean()
+          .meta({ description: 'Whether the user must change password on next login' })
+          .exactOptional(),
+        password: z
+          .string()
+          .meta({ description: 'The plain text password for the user' })
+          .exactOptional(),
+        prohibit_login: z
+          .boolean()
+          .meta({ description: 'Whether the user is prohibited from logging in' })
+          .exactOptional(),
+        restricted: z
+          .boolean()
+          .meta({ description: 'Whether the user has restricted access privileges' })
+          .exactOptional(),
+        source_id: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({ description: 'The authentication source ID to associate with the user' }),
+        type: UserTypeStringSchema.meta({ description: 'The user type' }).exactOptional(),
+        visibility: VisibilityStringSchema.meta({
+          description: 'User visibility level: public, limited, or private',
+        }).exactOptional(),
+        website: z
+          .string()
+          .meta({ description: "The user's personal website URL" })
+          .exactOptional(),
+      }),
+    )
+    .output(UserSchema),
+  getAdminUsersUsernameBadges: oc
+    .route({
+      method: 'GET',
+      path: '/admin/users/{username}/badges',
+      tags: ['admin'],
+      summary: "List a user's badges",
+      successDescription: 'BadgeList',
+    })
+    .input(z.object({ username: z.string() }))
+    .output(z.array(BadgeSchema)),
+  postAdminUsersUsernameBadges: oc
+    .route({
+      method: 'POST',
+      path: '/admin/users/{username}/badges',
+      tags: ['admin'],
+      summary: 'Add a badge to a user',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        badge_slugs: z
+          .array(z.string())
+          .meta({ examples: [['badge1', 'badge2']] })
+          .exactOptional(),
+      }),
+    ),
+  deleteAdminUsersUsernameBadges: oc
+    .route({
+      method: 'DELETE',
+      path: '/admin/users/{username}/badges',
+      tags: ['admin'],
+      summary: 'Remove a badge from a user',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        badge_slugs: z
+          .array(z.string())
+          .meta({ examples: [['badge1', 'badge2']] })
+          .exactOptional(),
+      }),
+    ),
+  postAdminUsersUsernameKeys: oc
+    .route({
+      method: 'POST',
+      path: '/admin/users/{username}/keys',
+      tags: ['admin'],
+      summary: 'Add a public key on behalf of a user',
+      successStatus: 201,
+      successDescription: 'PublicKey',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        key: z.string().meta({ description: 'An armored SSH key to add' }),
+        read_only: z
+          .boolean()
+          .meta({ description: 'Describe if the key has only read access or read/write' })
+          .exactOptional(),
+        title: z.string().meta({ description: 'Title of the key to add' }),
+      }),
+    )
+    .output(PublicKeySchema),
+  deleteAdminUsersUsernameKeysId: oc
+    .route({
+      method: 'DELETE',
+      path: '/admin/users/{username}/keys/{id}',
+      tags: ['admin'],
+      summary: "Delete a user's public key",
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ username: z.string(), id: z.coerce.bigint().pipe(z.int64()) })),
+  postAdminUsersUsernameOrgs: oc
+    .route({
+      method: 'POST',
+      path: '/admin/users/{username}/orgs',
+      tags: ['admin'],
+      summary: 'Create an organization',
+      successStatus: 201,
+      successDescription: 'Organization',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        description: z
+          .string()
+          .meta({ description: 'The description of the organization' })
+          .exactOptional(),
+        email: z
+          .string()
+          .meta({ description: 'The email address of the organization' })
+          .exactOptional(),
+        full_name: z
+          .string()
+          .meta({ description: 'The full display name of the organization' })
+          .exactOptional(),
+        location: z
+          .string()
+          .meta({ description: 'The location of the organization' })
+          .exactOptional(),
+        repo_admin_change_team_access: z
+          .boolean()
+          .meta({ description: 'Whether repository administrators can change team access' })
+          .exactOptional(),
+        visibility: VisibilityStringSchema.meta({
+          description: 'possible values are `public` (default), `limited` or `private`',
+        }).exactOptional(),
+        website: z
+          .string()
+          .meta({ description: 'The website URL of the organization' })
+          .exactOptional(),
+      }),
+    )
+    .output(OrganizationSchema),
+  postAdminUsersUsernameRename: oc
+    .route({
+      method: 'POST',
+      path: '/admin/users/{username}/rename',
+      tags: ['admin'],
+      summary: 'Rename a user',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        new_username: z
+          .string()
+          .meta({
+            description:
+              'New username for this user. This name cannot be in use yet by any other user.',
+          }),
+      }),
+    ),
+  postAdminUsersUsernameRepos: oc
+    .route({
+      method: 'POST',
+      path: '/admin/users/{username}/repos',
+      tags: ['admin'],
+      summary: 'Create a repository on behalf of a user',
+      successStatus: 201,
+      successDescription: 'Repository',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        auto_init: z
+          .boolean()
+          .meta({ description: 'Whether the repository should be auto-initialized?' })
+          .exactOptional(),
+        default_branch: z
+          .string()
+          .meta({
+            description: 'DefaultBranch of the repository (used when initializes and in template)',
+          })
+          .exactOptional(),
+        description: z
+          .string()
+          .meta({ description: 'Description of the repository to create' })
+          .exactOptional(),
+        gitignores: z.string().meta({ description: 'Gitignores to use' }).exactOptional(),
+        issue_labels: z.string().meta({ description: 'Label-Set to use' }).exactOptional(),
+        license: z.string().meta({ description: 'License to use' }).exactOptional(),
+        name: z.string().meta({ description: 'Name of the repository to create' }),
+        object_format_name: ObjectFormatNameSchema.meta({
+          description:
+            'ObjectFormatName of the underlying git repository, empty string for default (sha1)',
+        }).exactOptional(),
+        private: z
+          .boolean()
+          .meta({ description: 'Whether the repository is private' })
+          .exactOptional(),
+        readme: z
+          .string()
+          .meta({ description: 'Readme of the repository to create' })
+          .exactOptional(),
+        template: z
+          .boolean()
+          .meta({ description: 'Whether the repository is template' })
+          .exactOptional(),
+        trust_model: z
+          .enum(['default', 'collaborator', 'committer', 'collaboratorcommitter'])
+          .meta({ description: 'TrustModel of the repository' })
+          .exactOptional(),
+      }),
+    )
+    .output(RepositorySchema),
+  getGitignoreTemplates: oc
+    .route({
+      method: 'GET',
+      path: '/gitignore/templates',
+      tags: ['miscellaneous'],
+      summary: 'Returns a list of all gitignore templates',
+      successDescription: 'GitignoreTemplateList',
+    })
+    .output(z.array(z.string())),
+  getGitignoreTemplatesName: oc
+    .route({
+      method: 'GET',
+      path: '/gitignore/templates/{name}',
+      tags: ['miscellaneous'],
+      summary: 'Returns information about a gitignore template',
+      successDescription: 'GitignoreTemplateInfo',
+    })
+    .input(z.object({ name: z.string() }))
+    .output(GitignoreTemplateInfoSchema),
+  getLabelTemplates: oc
+    .route({
+      method: 'GET',
+      path: '/label/templates',
+      tags: ['miscellaneous'],
+      summary: 'Returns a list of all label templates',
+      successDescription: 'LabelTemplateList',
+    })
+    .output(z.array(z.string())),
+  getLabelTemplatesName: oc
+    .route({
+      method: 'GET',
+      path: '/label/templates/{name}',
+      tags: ['miscellaneous'],
+      summary: 'Returns all labels in a template',
+      successDescription: 'LabelTemplateInfo',
+    })
+    .input(z.object({ name: z.string() }))
+    .output(z.array(LabelTemplateSchema)),
+  getLicenses: oc
+    .route({
+      method: 'GET',
+      path: '/licenses',
+      tags: ['miscellaneous'],
+      summary: 'Returns a list of all license templates',
+      successDescription: 'LicenseTemplateList',
+    })
+    .output(z.array(LicensesTemplateListEntrySchema)),
+  getLicensesName: oc
+    .route({
+      method: 'GET',
+      path: '/licenses/{name}',
+      tags: ['miscellaneous'],
+      summary: 'Returns information about a license template',
+      successDescription: 'LicenseTemplateInfo',
+    })
+    .input(z.object({ name: z.string() }))
+    .output(LicenseTemplateInfoSchema),
+  postMarkdown: oc
+    .route({
+      method: 'POST',
+      path: '/markdown',
+      tags: ['miscellaneous'],
+      summary: 'Render a markdown document as HTML',
+      successDescription: 'MarkdownRender is a rendered markdown document',
+    })
+    .input(MarkdownOptionSchema)
+    .output(z.string()),
+  postMarkdownRaw: oc
+    .route({
+      method: 'POST',
+      path: '/markdown/raw',
+      tags: ['miscellaneous'],
+      summary: 'Render raw markdown as HTML',
+      successDescription: 'MarkdownRender is a rendered markdown document',
+    })
+    .output(z.string()),
+  postMarkup: oc
+    .route({
+      method: 'POST',
+      path: '/markup',
+      tags: ['miscellaneous'],
+      summary: 'Render a markup document as HTML',
+      successDescription: 'MarkupRender is a rendered markup document',
+    })
+    .input(MarkupOptionSchema)
+    .output(z.string()),
+  getNotifications: oc
+    .route({
+      method: 'GET',
+      path: '/notifications',
+      tags: ['notification'],
+      summary: "List users's notification threads",
+      successDescription: 'NotificationThreadList',
+    })
+    .input(
+      z.object({
+        all: z.stringbool().exactOptional(),
+        'status-types': z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        'subject-type': z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.enum(['issue', 'pull', 'commit', 'repository'])),
+          )
+          .exactOptional(),
+        since: z.iso.datetime({ offset: true }).exactOptional(),
+        before: z.iso.datetime({ offset: true }).exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(NotificationThreadSchema)),
+  putNotifications: oc
+    .route({
+      method: 'PUT',
+      path: '/notifications',
+      tags: ['notification'],
+      summary: 'Mark notification threads as read, pinned or unread',
+      successStatus: 205,
+      successDescription: 'NotificationThreadList',
+    })
+    .input(
+      z.object({
+        last_read_at: z.iso.datetime({ offset: true }).exactOptional(),
+        all: z.string().exactOptional(),
+        'status-types': z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        'to-status': z.string().exactOptional(),
+      }),
+    )
+    .output(z.array(NotificationThreadSchema)),
+  getNotificationsNew: oc
+    .route({
+      method: 'GET',
+      path: '/notifications/new',
+      tags: ['notification'],
+      summary: 'Check if unread notifications exist',
+      successDescription: 'Number of unread notifications',
+    })
+    .output(NotificationCountSchema),
+  getNotificationsThreadsId: oc
+    .route({
+      method: 'GET',
+      path: '/notifications/threads/{id}',
+      tags: ['notification'],
+      summary: 'Get notification thread by ID',
+      successDescription: 'NotificationThread',
+    })
+    .input(z.object({ id: z.string() }))
+    .output(NotificationThreadSchema),
+  patchNotificationsThreadsId: oc
+    .route({
+      method: 'PATCH',
+      path: '/notifications/threads/{id}',
+      tags: ['notification'],
+      summary: 'Mark notification thread as read by ID',
+      successStatus: 205,
+      successDescription: 'NotificationThread',
+    })
+    .input(z.object({ id: z.string(), 'to-status': z.string().default('read').exactOptional() }))
+    .output(NotificationThreadSchema),
+  postOrgOrgRepos: oc
+    .route({
+      method: 'POST',
+      path: '/org/{org}/repos',
+      tags: ['organization'],
+      summary: 'Create a repository in an organization',
+      deprecated: true,
+      successStatus: 201,
+      successDescription: 'Repository',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        auto_init: z
+          .boolean()
+          .meta({ description: 'Whether the repository should be auto-initialized?' })
+          .exactOptional(),
+        default_branch: z
+          .string()
+          .meta({
+            description: 'DefaultBranch of the repository (used when initializes and in template)',
+          })
+          .exactOptional(),
+        description: z
+          .string()
+          .meta({ description: 'Description of the repository to create' })
+          .exactOptional(),
+        gitignores: z.string().meta({ description: 'Gitignores to use' }).exactOptional(),
+        issue_labels: z.string().meta({ description: 'Label-Set to use' }).exactOptional(),
+        license: z.string().meta({ description: 'License to use' }).exactOptional(),
+        name: z.string().meta({ description: 'Name of the repository to create' }),
+        object_format_name: ObjectFormatNameSchema.meta({
+          description:
+            'ObjectFormatName of the underlying git repository, empty string for default (sha1)',
+        }).exactOptional(),
+        private: z
+          .boolean()
+          .meta({ description: 'Whether the repository is private' })
+          .exactOptional(),
+        readme: z
+          .string()
+          .meta({ description: 'Readme of the repository to create' })
+          .exactOptional(),
+        template: z
+          .boolean()
+          .meta({ description: 'Whether the repository is template' })
+          .exactOptional(),
+        trust_model: z
+          .enum(['default', 'collaborator', 'committer', 'collaboratorcommitter'])
+          .meta({ description: 'TrustModel of the repository' })
+          .exactOptional(),
+      }),
+    )
+    .output(RepositorySchema),
+  getOrgs: oc
+    .route({
+      method: 'GET',
+      path: '/orgs',
+      tags: ['organization'],
+      summary: 'Get list of organizations',
+      successDescription: 'OrganizationList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(OrganizationSchema)),
+  postOrgs: oc
+    .route({
+      method: 'POST',
+      path: '/orgs',
+      tags: ['organization'],
+      summary: 'Create an organization',
+      successStatus: 201,
+      successDescription: 'Organization',
+    })
+    .input(CreateOrgOptionSchema)
+    .output(OrganizationSchema),
+  getOrgsOrg: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}',
+      tags: ['organization'],
+      summary: 'Get an organization',
+      successDescription: 'Organization',
+    })
+    .input(z.object({ org: z.string() }))
+    .output(OrganizationSchema),
+  deleteOrgsOrg: oc
+    .route({
+      method: 'DELETE',
+      path: '/orgs/{org}',
+      tags: ['organization'],
+      summary: 'Delete an organization',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ org: z.string() })),
+  patchOrgsOrg: oc
+    .route({
+      method: 'PATCH',
+      path: '/orgs/{org}',
+      tags: ['organization'],
+      summary: 'Edit an organization',
+      successDescription: 'Organization',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        description: z
+          .string()
+          .meta({ description: 'The description of the organization' })
+          .exactOptional(),
+        email: z
+          .string()
+          .meta({ description: 'The email address of the organization; use empty string to clear' })
+          .exactOptional(),
+        full_name: z
+          .string()
+          .meta({ description: 'The full display name of the organization' })
+          .exactOptional(),
+        location: z
+          .string()
+          .meta({ description: 'The location of the organization' })
+          .exactOptional(),
+        repo_admin_change_team_access: z
+          .boolean()
+          .meta({ description: 'Whether repository administrators can change team access' })
+          .exactOptional(),
+        visibility: VisibilityStringSchema.meta({
+          description: 'possible values are `public`, `limited` or `private`',
+        }).exactOptional(),
+        website: z
+          .string()
+          .meta({ description: 'The website URL of the organization' })
+          .exactOptional(),
+      }),
+    )
+    .output(OrganizationSchema),
+  getOrgsOrgActionsJobs: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/actions/jobs',
+      tags: ['organization'],
+      summary: 'Get org-level workflow jobs',
+      successDescription: 'WorkflowJobsList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        status: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(ActionWorkflowJobsResponseSchema),
+  getOrgsOrgActionsRunners: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/actions/runners',
+      tags: ['organization'],
+      summary: 'Get org-level runners',
+      successDescription: 'RunnerList',
+    })
+    .input(z.object({ org: z.string(), disabled: z.stringbool().exactOptional() }))
+    .output(ActionRunnersResponseSchema),
+  postOrgsOrgActionsRunnersRegistrationToken: oc
+    .route({
+      method: 'POST',
+      path: '/orgs/{org}/actions/runners/registration-token',
+      tags: ['organization'],
+      summary: "Get an organization's actions runner registration token",
+      successDescription: 'RegistrationToken is response related to registration token',
+    })
+    .input(z.object({ org: z.string() })),
+  getOrgsOrgActionsRunnersRunnerId: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/actions/runners/{runner_id}',
+      tags: ['organization'],
+      summary: 'Get an org-level runner',
+      successDescription: 'Runner',
+    })
+    .input(z.object({ org: z.string(), runner_id: z.string() }))
+    .output(ActionRunnerSchema),
+  deleteOrgsOrgActionsRunnersRunnerId: oc
+    .route({
+      method: 'DELETE',
+      path: '/orgs/{org}/actions/runners/{runner_id}',
+      tags: ['organization'],
+      summary: 'Delete an org-level runner',
+      successStatus: 204,
+      successDescription: 'runner has been deleted',
+    })
+    .input(z.object({ org: z.string(), runner_id: z.string() })),
+  patchOrgsOrgActionsRunnersRunnerId: oc
+    .route({
+      method: 'PATCH',
+      path: '/orgs/{org}/actions/runners/{runner_id}',
+      tags: ['organization'],
+      summary: 'Update an org-level runner',
+      successDescription: 'Runner',
+    })
+    .input(z.object({ org: z.string(), runner_id: z.string(), disabled: z.boolean() }))
+    .output(ActionRunnerSchema),
+  getOrgsOrgActionsRuns: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/actions/runs',
+      tags: ['organization'],
+      summary: 'Get org-level workflow runs',
+      successDescription: 'WorkflowRunsList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        event: z.string().exactOptional(),
+        branch: z.string().exactOptional(),
+        status: z.string().exactOptional(),
+        actor: z.string().exactOptional(),
+        head_sha: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(ActionWorkflowRunsResponseSchema),
+  getOrgsOrgActionsSecrets: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/actions/secrets',
+      tags: ['organization'],
+      summary: "List an organization's actions secrets",
+      successDescription: 'SecretList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(SecretSchema)),
+  putOrgsOrgActionsSecretsSecretname: oc
+    .route({
+      method: 'PUT',
+      path: '/orgs/{org}/actions/secrets/{secretname}',
+      tags: ['organization'],
+      summary: 'Create or Update a secret value in an organization',
+      successStatus: 201,
+      successDescription: 'response when creating a secret',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        secretname: z.string(),
+        data: z.string().meta({ description: 'Data of the secret to update' }),
+        description: z
+          .string()
+          .meta({ description: 'Description of the secret to update' })
+          .exactOptional(),
+      }),
+    ),
+  deleteOrgsOrgActionsSecretsSecretname: oc
+    .route({
+      method: 'DELETE',
+      path: '/orgs/{org}/actions/secrets/{secretname}',
+      tags: ['organization'],
+      summary: 'Delete a secret in an organization',
+      successStatus: 204,
+      successDescription: 'delete one secret of the organization',
+    })
+    .input(z.object({ org: z.string(), secretname: z.string() })),
+  getOrgsOrgActionsVariables: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/actions/variables',
+      tags: ['organization'],
+      summary: 'Get an org-level variables list',
+      successDescription: 'VariableList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ActionVariableSchema)),
+  getOrgsOrgActionsVariablesVariablename: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/actions/variables/{variablename}',
+      tags: ['organization'],
+      summary: 'Get an org-level variable',
+      successDescription: 'ActionVariable',
+    })
+    .input(z.object({ org: z.string(), variablename: z.string() }))
+    .output(ActionVariableSchema),
+  postOrgsOrgActionsVariablesVariablename: oc
+    .route({
+      method: 'POST',
+      path: '/orgs/{org}/actions/variables/{variablename}',
+      tags: ['organization'],
+      summary: 'Create an org-level variable',
+      successStatus: 201,
+      successDescription: 'successfully created the org-level variable',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        variablename: z.string(),
+        description: z
+          .string()
+          .meta({ description: 'Description of the variable to create' })
+          .exactOptional(),
+        value: z.string().meta({ description: 'Value of the variable to create' }),
+      }),
+    ),
+  putOrgsOrgActionsVariablesVariablename: oc
+    .route({
+      method: 'PUT',
+      path: '/orgs/{org}/actions/variables/{variablename}',
+      tags: ['organization'],
+      summary: 'Update an org-level variable',
+      successStatus: 201,
+      successDescription: 'response when updating an org-level variable',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        variablename: z.string(),
+        description: z
+          .string()
+          .meta({ description: 'Description of the variable to update' })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({
+            description:
+              "New name for the variable. If the field is empty, the variable name won't be updated.",
+          })
+          .exactOptional(),
+        value: z.string().meta({ description: 'Value of the variable to update' }),
+      }),
+    ),
+  deleteOrgsOrgActionsVariablesVariablename: oc
+    .route({
+      method: 'DELETE',
+      path: '/orgs/{org}/actions/variables/{variablename}',
+      tags: ['organization'],
+      summary: 'Delete an org-level variable',
+      successDescription: 'ActionVariable',
+    })
+    .input(z.object({ org: z.string(), variablename: z.string() }))
+    .output(ActionVariableSchema),
+  getOrgsOrgActivitiesFeeds: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/activities/feeds',
+      tags: ['organization'],
+      summary: "List an organization's activity feeds",
+      successDescription: 'ActivityFeedsList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        date: z.iso.date().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ActivitySchema)),
+  postOrgsOrgAvatar: oc
+    .route({
+      method: 'POST',
+      path: '/orgs/{org}/avatar',
+      tags: ['organization'],
+      summary: 'Update Avatar',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        image: z.string().meta({ description: 'image must be base64 encoded' }).exactOptional(),
+      }),
+    ),
+  deleteOrgsOrgAvatar: oc
+    .route({
+      method: 'DELETE',
+      path: '/orgs/{org}/avatar',
+      tags: ['organization'],
+      summary: 'Delete Avatar',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ org: z.string() })),
+  getOrgsOrgBlocks: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/blocks',
+      tags: ['organization'],
+      summary: 'List users blocked by the organization',
+      successDescription: 'UserList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema)),
+  getOrgsOrgBlocksUsername: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/blocks/{username}',
+      tags: ['organization'],
+      summary: 'Check if a user is blocked by the organization',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ org: z.string(), username: z.string() })),
+  putOrgsOrgBlocksUsername: oc
+    .route({
+      method: 'PUT',
+      path: '/orgs/{org}/blocks/{username}',
+      tags: ['organization'],
+      summary: 'Block a user',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ org: z.string(), username: z.string(), note: z.string().exactOptional() })),
+  deleteOrgsOrgBlocksUsername: oc
+    .route({
+      method: 'DELETE',
+      path: '/orgs/{org}/blocks/{username}',
+      tags: ['organization'],
+      summary: 'Unblock a user',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ org: z.string(), username: z.string() })),
+  getOrgsOrgHooks: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/hooks',
+      tags: ['organization'],
+      summary: "List an organization's webhooks",
+      successDescription: 'HookList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(HookSchema)),
+  postOrgsOrgHooks: oc
+    .route({
+      method: 'POST',
+      path: '/orgs/{org}/hooks',
+      tags: ['organization'],
+      summary: 'Create a hook',
+      successStatus: 201,
+      successDescription: 'Hook',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        active: z
+          .boolean()
+          .default(false)
+          .meta({ description: 'Whether the webhook should be active upon creation' })
+          .exactOptional(),
+        authorization_header: z
+          .string()
+          .meta({ description: 'Authorization header to include in webhook requests' })
+          .exactOptional(),
+        branch_filter: z
+          .string()
+          .meta({
+            description: 'Branch filter pattern to determine which branches trigger the webhook',
+          })
+          .exactOptional(),
+        config: CreateHookOptionConfigSchema,
+        events: z
+          .array(z.string())
+          .meta({ description: 'List of events that will trigger this webhook' })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({ description: 'Optional human-readable name for the webhook' })
+          .exactOptional(),
+        type: z
+          .enum([
+            'dingtalk',
+            'discord',
+            'gitea',
+            'gogs',
+            'msteams',
+            'slack',
+            'telegram',
+            'feishu',
+            'wechatwork',
+            'packagist',
+          ])
+          .meta({ description: 'The type of the webhook to create' }),
+      }),
+    )
+    .output(HookSchema),
+  getOrgsOrgHooksId: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/hooks/{id}',
+      tags: ['organization'],
+      summary: 'Get a hook',
+      successDescription: 'Hook',
+    })
+    .input(z.object({ org: z.string(), id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(HookSchema),
+  deleteOrgsOrgHooksId: oc
+    .route({
+      method: 'DELETE',
+      path: '/orgs/{org}/hooks/{id}',
+      tags: ['organization'],
+      summary: 'Delete a hook',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ org: z.string(), id: z.coerce.bigint().pipe(z.int64()) })),
+  patchOrgsOrgHooksId: oc
+    .route({
+      method: 'PATCH',
+      path: '/orgs/{org}/hooks/{id}',
+      tags: ['organization'],
+      summary: 'Update a hook',
+      successDescription: 'Hook',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        active: z
+          .boolean()
+          .meta({ description: 'Whether the webhook is active and will be triggered' })
+          .exactOptional(),
+        authorization_header: z
+          .string()
+          .meta({
+            description:
+              'Authorization header to include in webhook requests, omitted keeps the current value unless the url changes',
+          })
+          .exactOptional(),
+        branch_filter: z
+          .string()
+          .meta({
+            description:
+              'Branch filter pattern to determine which branches trigger the webhook, omitted keeps the current value',
+          })
+          .exactOptional(),
+        config: z
+          .record(z.string(), z.string())
+          .meta({ description: 'Configuration settings for the webhook' })
+          .exactOptional(),
+        events: z
+          .array(z.string())
+          .meta({
+            description:
+              'List of events that trigger this webhook, omitted or empty keeps the current events',
+          })
+          .exactOptional(),
+        name: z.string().meta({ description: 'Optional human-readable name' }).exactOptional(),
+      }),
+    )
+    .output(HookSchema),
+  getOrgsOrgLabels: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/labels',
+      tags: ['organization'],
+      summary: "List an organization's labels",
+      successDescription: 'LabelList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(LabelSchema)),
+  postOrgsOrgLabels: oc
+    .route({
+      method: 'POST',
+      path: '/orgs/{org}/labels',
+      tags: ['organization'],
+      summary: 'Create a label for an organization',
+      successStatus: 201,
+      successDescription: 'Label',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        color: z.string().meta({ examples: ['#00aabb'] }),
+        description: z
+          .string()
+          .meta({
+            description: "Description provides additional context about the label's purpose",
+          })
+          .exactOptional(),
+        exclusive: z
+          .boolean()
+          .meta({ examples: [false] })
+          .exactOptional(),
+        is_archived: z
+          .boolean()
+          .meta({ examples: [false] })
+          .exactOptional(),
+        name: z.string().meta({ description: 'Name is the display name for the new label' }),
+      }),
+    )
+    .output(LabelSchema),
+  getOrgsOrgLabelsId: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/labels/{id}',
+      tags: ['organization'],
+      summary: 'Get a single label',
+      successDescription: 'Label',
+    })
+    .input(z.object({ org: z.string(), id: z.string() }))
+    .output(LabelSchema),
+  deleteOrgsOrgLabelsId: oc
+    .route({
+      method: 'DELETE',
+      path: '/orgs/{org}/labels/{id}',
+      tags: ['organization'],
+      summary: 'Delete a label',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ org: z.string(), id: z.string() })),
+  patchOrgsOrgLabelsId: oc
+    .route({
+      method: 'PATCH',
+      path: '/orgs/{org}/labels/{id}',
+      tags: ['organization'],
+      summary: 'Update a label',
+      successDescription: 'Label',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.string(),
+        color: z
+          .string()
+          .meta({ examples: ['#00aabb'] })
+          .exactOptional(),
+        description: z
+          .string()
+          .meta({
+            description: "Description provides additional context about the label's purpose",
+          })
+          .exactOptional(),
+        exclusive: z
+          .boolean()
+          .meta({ examples: [false] })
+          .exactOptional(),
+        is_archived: z
+          .boolean()
+          .meta({ examples: [false] })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({ description: 'Name is the new display name for the label' })
+          .exactOptional(),
+      }),
+    )
+    .output(LabelSchema),
+  getOrgsOrgMembers: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/members',
+      tags: ['organization'],
+      summary: "List an organization's members",
+      successDescription: 'UserList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema)),
+  getOrgsOrgMembersUsername: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/members/{username}',
+      tags: ['organization'],
+      summary: 'Check if a user is a member of an organization',
+      successStatus: 204,
+      successDescription: 'user is a member',
+    })
+    .input(z.object({ org: z.string(), username: z.string() })),
+  deleteOrgsOrgMembersUsername: oc
+    .route({
+      method: 'DELETE',
+      path: '/orgs/{org}/members/{username}',
+      tags: ['organization'],
+      summary: 'Remove a member from an organization',
+      successStatus: 204,
+      successDescription: 'member removed',
+    })
+    .input(z.object({ org: z.string(), username: z.string() })),
+  getOrgsOrgProjects: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/projects',
+      tags: ['organization'],
+      summary: "List an organization's projects",
+      successDescription: 'ProjectList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        state: z.enum(['open', 'closed', 'all']).default('open').exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ProjectSchema)),
+  postOrgsOrgProjects: oc
+    .route({
+      method: 'POST',
+      path: '/orgs/{org}/projects',
+      tags: ['organization'],
+      summary: 'Create a project owned by an organization',
+      successStatus: 201,
+      successDescription: 'Project',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        card_type: z
+          .string()
+          .meta({ description: 'Card type: "text_only" or "images_and_text"' })
+          .exactOptional(),
+        description: z.string().exactOptional(),
+        template_type: z
+          .string()
+          .meta({ description: 'Template type: "none", "basic_kanban" or "bug_triage"' })
+          .exactOptional(),
+        title: z.string(),
+      }),
+    )
+    .output(ProjectSchema),
+  getOrgsOrgProjectsId: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/projects/{id}',
+      tags: ['organization'],
+      summary: 'Get a project',
+      successDescription: 'Project',
+    })
+    .input(z.object({ org: z.string(), id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(ProjectSchema),
+  deleteOrgsOrgProjectsId: oc
+    .route({
+      method: 'DELETE',
+      path: '/orgs/{org}/projects/{id}',
+      tags: ['organization'],
+      summary: 'Delete a project',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ org: z.string(), id: z.coerce.bigint().pipe(z.int64()) })),
+  patchOrgsOrgProjectsId: oc
+    .route({
+      method: 'PATCH',
+      path: '/orgs/{org}/projects/{id}',
+      tags: ['organization'],
+      summary: 'Edit a project',
+      successDescription: 'Project',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        card_type: z
+          .string()
+          .meta({ description: 'Card type: "text_only" or "images_and_text"' })
+          .exactOptional(),
+        description: z.string().exactOptional(),
+        state: StateTypeSchema.exactOptional(),
+        title: z.string().exactOptional(),
+      }),
+    )
+    .output(ProjectSchema),
+  getOrgsOrgProjectsIdColumns: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/projects/{id}/columns',
+      tags: ['organization'],
+      summary: "List a project's columns",
+      successDescription: 'ProjectColumnList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ProjectColumnSchema)),
+  postOrgsOrgProjectsIdColumns: oc
+    .route({
+      method: 'POST',
+      path: '/orgs/{org}/projects/{id}/columns',
+      tags: ['organization'],
+      summary: 'Create a column in a project',
+      successStatus: 201,
+      successDescription: 'ProjectColumn',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        color: z
+          .string()
+          .meta({ description: 'Column color in 6-digit hex format, e.g. #FF0000' })
+          .exactOptional(),
+        title: z.string(),
+      }),
+    )
+    .output(ProjectColumnSchema),
+  postOrgsOrgProjectsIdColumnsMove: oc
+    .route({
+      method: 'POST',
+      path: '/orgs/{org}/projects/{id}/columns/move',
+      tags: ['organization'],
+      summary: "Reorder a project's columns",
+      description:
+        'Reorders every column of the project at once. The body lists all column IDs in their new order.',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_ids: z
+          .array(
+            z
+              .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+              .transform((val) => BigInt(val))
+              .pipe(z.int64()),
+          )
+          .meta({
+            description: 'Every column ID of the project, in the desired left-to-right order',
+          }),
+      }),
+    ),
+  getOrgsOrgProjectsIdColumnsColumnId: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/projects/{id}/columns/{column_id}',
+      tags: ['organization'],
+      summary: 'Get a project column',
+      successDescription: 'ProjectColumn',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    )
+    .output(ProjectColumnSchema),
+  deleteOrgsOrgProjectsIdColumnsColumnId: oc
+    .route({
+      method: 'DELETE',
+      path: '/orgs/{org}/projects/{id}/columns/{column_id}',
+      tags: ['organization'],
+      summary: 'Delete a project column',
+      description:
+        'The default column cannot be deleted while it is still the column new issues land in.',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  patchOrgsOrgProjectsIdColumnsColumnId: oc
+    .route({
+      method: 'PATCH',
+      path: '/orgs/{org}/projects/{id}/columns/{column_id}',
+      tags: ['organization'],
+      summary: 'Edit a project column',
+      successDescription: 'ProjectColumn',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+        color: z
+          .string()
+          .meta({ description: 'Column color in 6-digit hex format, e.g. #FF0000' })
+          .exactOptional(),
+        sorting: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({ description: 'Position of the column within the project, between -128 and 127' })
+          .exactOptional(),
+        title: z.string().exactOptional(),
+      }),
+    )
+    .output(ProjectColumnSchema),
+  postOrgsOrgProjectsIdColumnsColumnIdDefault: oc
+    .route({
+      method: 'POST',
+      path: '/orgs/{org}/projects/{id}/columns/{column_id}/default',
+      tags: ['organization'],
+      summary: "Set a project's default column",
+      description: 'The default column is where newly assigned issues land.',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  getOrgsOrgProjectsIdColumnsColumnIdIssues: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/projects/{id}/columns/{column_id}/issues',
+      tags: ['organization'],
+      summary: 'List the issues in a project column',
+      successDescription: 'IssueList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(IssueSchema)),
+  postOrgsOrgProjectsIdColumnsColumnIdIssuesIssueId: oc
+    .route({
+      method: 'POST',
+      path: '/orgs/{org}/projects/{id}/columns/{column_id}/issues/{issue_id}',
+      tags: ['organization'],
+      summary: 'Add an issue to a project column',
+      description:
+        'Assigns the issue to the project if it is not a member yet, then places it in the column.',
+      successStatus: 201,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+        issue_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  deleteOrgsOrgProjectsIdColumnsColumnIdIssuesIssueId: oc
+    .route({
+      method: 'DELETE',
+      path: '/orgs/{org}/projects/{id}/columns/{column_id}/issues/{issue_id}',
+      tags: ['organization'],
+      summary: 'Remove an issue from a project column',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+        issue_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  postOrgsOrgProjectsIdIssuesIssueIdMove: oc
+    .route({
+      method: 'POST',
+      path: '/orgs/{org}/projects/{id}/issues/{issue_id}/move',
+      tags: ['organization'],
+      summary: "Move an issue between a project's columns",
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        issue_id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({ description: 'Target column to move the issue into' }),
+        sorting: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({
+            description:
+              'Position within the column, ascending. Omit to append. Negative values sort above\nthe rest, equal values are ordered newest first.',
+          })
+          .exactOptional(),
+      }),
+    ),
+  getOrgsOrgProjectsIdWorkflows: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/projects/{id}/workflows',
+      tags: ['organization'],
+      summary: "List a project's workflows",
+      successDescription: 'ProjectWorkflowList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ProjectWorkflowSchema)),
+  postOrgsOrgProjectsIdWorkflows: oc
+    .route({
+      method: 'POST',
+      path: '/orgs/{org}/projects/{id}/workflows',
+      tags: ['organization'],
+      summary: 'Create a project workflow',
+      successStatus: 201,
+      successDescription: 'ProjectWorkflow',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        actions: ProjectWorkflowActionsSchema.exactOptional(),
+        enabled: z.boolean().meta({ description: 'defaults to true' }).exactOptional(),
+        event: z.string(),
+        filters: ProjectWorkflowFiltersSchema.exactOptional(),
+      }),
+    )
+    .output(ProjectWorkflowSchema),
+  getOrgsOrgProjectsIdWorkflowsWorkflowId: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/projects/{id}/workflows/{workflow_id}',
+      tags: ['organization'],
+      summary: 'Get a project workflow',
+      successDescription: 'ProjectWorkflow',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        workflow_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    )
+    .output(ProjectWorkflowSchema),
+  deleteOrgsOrgProjectsIdWorkflowsWorkflowId: oc
+    .route({
+      method: 'DELETE',
+      path: '/orgs/{org}/projects/{id}/workflows/{workflow_id}',
+      tags: ['organization'],
+      summary: 'Delete a project workflow',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        workflow_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  patchOrgsOrgProjectsIdWorkflowsWorkflowId: oc
+    .route({
+      method: 'PATCH',
+      path: '/orgs/{org}/projects/{id}/workflows/{workflow_id}',
+      tags: ['organization'],
+      summary: 'Edit a project workflow',
+      successDescription: 'ProjectWorkflow',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        workflow_id: z.coerce.bigint().pipe(z.int64()),
+        actions: ProjectWorkflowActionsSchema.exactOptional(),
+        enabled: z.boolean().exactOptional(),
+        filters: ProjectWorkflowFiltersSchema.exactOptional(),
+      }),
+    )
+    .output(ProjectWorkflowSchema),
+  getOrgsOrgPublicMembers: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/public_members',
+      tags: ['organization'],
+      summary: "List an organization's public members",
+      successDescription: 'UserList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema)),
+  getOrgsOrgPublicMembersUsername: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/public_members/{username}',
+      tags: ['organization'],
+      summary: 'Check if a user is a public member of an organization',
+      successStatus: 204,
+      successDescription: 'user is a public member',
+    })
+    .input(z.object({ org: z.string(), username: z.string() })),
+  putOrgsOrgPublicMembersUsername: oc
+    .route({
+      method: 'PUT',
+      path: '/orgs/{org}/public_members/{username}',
+      tags: ['organization'],
+      summary: "Publicize a user's membership",
+      successStatus: 204,
+      successDescription: 'membership publicized',
+    })
+    .input(z.object({ org: z.string(), username: z.string() })),
+  deleteOrgsOrgPublicMembersUsername: oc
+    .route({
+      method: 'DELETE',
+      path: '/orgs/{org}/public_members/{username}',
+      tags: ['organization'],
+      summary: "Conceal a user's membership",
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ org: z.string(), username: z.string() })),
+  postOrgsOrgRename: oc
+    .route({
+      method: 'POST',
+      path: '/orgs/{org}/rename',
+      tags: ['organization'],
+      summary: 'Rename an organization',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        new_name: z
+          .string()
+          .meta({
+            description:
+              'New username for this org. This name cannot be in use yet by any other user.',
+          }),
+      }),
+    ),
+  getOrgsOrgRepos: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/repos',
+      tags: ['organization'],
+      summary: "List an organization's repos",
+      successDescription: 'RepositoryList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(RepositorySchema)),
+  postOrgsOrgRepos: oc
+    .route({
+      method: 'POST',
+      path: '/orgs/{org}/repos',
+      tags: ['organization'],
+      summary: 'Create a repository in an organization',
+      successStatus: 201,
+      successDescription: 'Repository',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        auto_init: z
+          .boolean()
+          .meta({ description: 'Whether the repository should be auto-initialized?' })
+          .exactOptional(),
+        default_branch: z
+          .string()
+          .meta({
+            description: 'DefaultBranch of the repository (used when initializes and in template)',
+          })
+          .exactOptional(),
+        description: z
+          .string()
+          .meta({ description: 'Description of the repository to create' })
+          .exactOptional(),
+        gitignores: z.string().meta({ description: 'Gitignores to use' }).exactOptional(),
+        issue_labels: z.string().meta({ description: 'Label-Set to use' }).exactOptional(),
+        license: z.string().meta({ description: 'License to use' }).exactOptional(),
+        name: z.string().meta({ description: 'Name of the repository to create' }),
+        object_format_name: ObjectFormatNameSchema.meta({
+          description:
+            'ObjectFormatName of the underlying git repository, empty string for default (sha1)',
+        }).exactOptional(),
+        private: z
+          .boolean()
+          .meta({ description: 'Whether the repository is private' })
+          .exactOptional(),
+        readme: z
+          .string()
+          .meta({ description: 'Readme of the repository to create' })
+          .exactOptional(),
+        template: z
+          .boolean()
+          .meta({ description: 'Whether the repository is template' })
+          .exactOptional(),
+        trust_model: z
+          .enum(['default', 'collaborator', 'committer', 'collaboratorcommitter'])
+          .meta({ description: 'TrustModel of the repository' })
+          .exactOptional(),
+      }),
+    )
+    .output(RepositorySchema),
+  deleteOrgsOrgRepos: oc
+    .route({
+      method: 'DELETE',
+      path: '/orgs/{org}/repos',
+      tags: ['organization'],
+      summary: 'Delete all repositories in an organization',
+      successStatus: 202,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ org: z.string() })),
+  getOrgsOrgTeams: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/teams',
+      tags: ['organization'],
+      summary: "List an organization's teams",
+      successDescription: 'TeamList',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(TeamSchema)),
+  postOrgsOrgTeams: oc
+    .route({
+      method: 'POST',
+      path: '/orgs/{org}/teams',
+      tags: ['organization'],
+      summary: 'Create a team',
+      successStatus: 201,
+      successDescription: 'Team',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        can_create_org_repo: z
+          .boolean()
+          .meta({ description: 'Whether the team can create repositories in the organization' })
+          .exactOptional(),
+        description: z
+          .string()
+          .meta({ description: 'The description of the team' })
+          .exactOptional(),
+        includes_all_repositories: z
+          .boolean()
+          .meta({
+            description: 'Whether the team has access to all repositories in the organization',
+          })
+          .exactOptional(),
+        name: z.string(),
+        permission: RepoWritePermissionSchema.meta({
+          description: 'All units have this permission (read/write/admin)',
+        }).exactOptional(),
+        units: z
+          .array(z.string())
+          .meta({
+            description:
+              'Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions.',
+            examples: [
+              [
+                'repo.actions',
+                'repo.packages',
+                'repo.code',
+                'repo.issues',
+                'repo.ext_issues',
+                'repo.wiki',
+                'repo.pulls',
+                'repo.releases',
+                'repo.projects',
+                'repo.ext_wiki',
+              ],
+            ],
+            deprecated: true,
+          })
+          .exactOptional(),
+        units_map: z
+          .record(z.string(), z.string())
+          .meta({
+            examples: [
+              {
+                'repo.actions': 'read',
+                'repo.code': 'read',
+                'repo.ext_issues': 'none',
+                'repo.ext_wiki': 'none',
+                'repo.issues': 'write',
+                'repo.packages': 'read',
+                'repo.projects': 'none',
+                'repo.pulls': 'owner',
+                'repo.releases': 'none',
+                'repo.wiki': 'admin',
+              },
+            ],
+          })
+          .exactOptional(),
+        visibility: TeamVisibilitySchema.meta({
+          description:
+            'Team visibility within the organization. Defaults to the instance\'s default team visibility, "private" unless configured.',
+        }).exactOptional(),
+      }),
+    )
+    .output(TeamSchema),
+  getOrgsOrgTeamsSearch: oc
+    .route({
+      method: 'GET',
+      path: '/orgs/{org}/teams/search',
+      tags: ['organization'],
+      summary: 'Search for teams within an organization',
+      successDescription: 'SearchResults of a successful search',
+    })
+    .input(
+      z.object({
+        org: z.string(),
+        q: z.string().exactOptional(),
+        include_desc: z.stringbool().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(
+      z.object({ data: z.array(TeamSchema).exactOptional(), ok: z.boolean().exactOptional() }),
+    ),
+  getPackagesOwner: oc
+    .route({
+      method: 'GET',
+      path: '/packages/{owner}',
+      tags: ['package'],
+      summary: 'Gets all packages of an owner',
+      successDescription: 'PackageList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        type: z
+          .enum([
+            'alpine',
+            'arch',
+            'cargo',
+            'chef',
+            'composer',
+            'conan',
+            'conda',
+            'container',
+            'cran',
+            'debian',
+            'generic',
+            'go',
+            'helm',
+            'maven',
+            'npm',
+            'nuget',
+            'pub',
+            'pypi',
+            'rpm',
+            'rubygems',
+            'swift',
+            'terraform',
+            'terraform-module',
+            'vagrant',
+          ])
+          .exactOptional(),
+        q: z.string().exactOptional(),
+      }),
+    )
+    .output(z.array(PackageSchema)),
+  getPackagesOwnerTypeName: oc
+    .route({
+      method: 'GET',
+      path: '/packages/{owner}/{type}/{name}',
+      tags: ['package'],
+      summary: 'Gets all versions of a package',
+      successDescription: 'PackageList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        type: z.string(),
+        name: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(PackageSchema)),
+  deletePackagesOwnerTypeName: oc
+    .route({
+      method: 'DELETE',
+      path: '/packages/{owner}/{type}/{name}',
+      tags: ['package'],
+      summary: 'Delete a package',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), type: z.string(), name: z.string() })),
+  getPackagesOwnerTypeNameLatest: oc
+    .route({
+      method: 'GET',
+      path: '/packages/{owner}/{type}/{name}/-/latest',
+      tags: ['package'],
+      summary: 'Gets the latest version of a package',
+      successDescription: 'Package',
+    })
+    .input(z.object({ owner: z.string(), type: z.string(), name: z.string() }))
+    .output(PackageSchema),
+  postPackagesOwnerTypeNameLinkRepoName: oc
+    .route({
+      method: 'POST',
+      path: '/packages/{owner}/{type}/{name}/-/link/{repo_name}',
+      tags: ['package'],
+      summary: 'Link a package to a repository',
+      successStatus: 201,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), type: z.string(), name: z.string(), repo_name: z.string() }),
+    ),
+  postPackagesOwnerTypeNameUnlink: oc
+    .route({
+      method: 'POST',
+      path: '/packages/{owner}/{type}/{name}/-/unlink',
+      tags: ['package'],
+      summary: 'Unlink a package from a repository',
+      successStatus: 201,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), type: z.string(), name: z.string() })),
+  getPackagesOwnerTypeNameVersion: oc
+    .route({
+      method: 'GET',
+      path: '/packages/{owner}/{type}/{name}/{version}',
+      tags: ['package'],
+      summary: 'Gets a package',
+      successDescription: 'Package',
+    })
+    .input(z.object({ owner: z.string(), type: z.string(), name: z.string(), version: z.string() }))
+    .output(PackageSchema),
+  deletePackagesOwnerTypeNameVersion: oc
+    .route({
+      method: 'DELETE',
+      path: '/packages/{owner}/{type}/{name}/{version}',
+      tags: ['package'],
+      summary: 'Delete a package version',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), type: z.string(), name: z.string(), version: z.string() }),
+    ),
+  getPackagesOwnerTypeNameVersionFiles: oc
+    .route({
+      method: 'GET',
+      path: '/packages/{owner}/{type}/{name}/{version}/files',
+      tags: ['package'],
+      summary: 'Gets all files of a package',
+      successDescription: 'PackageFileList',
+    })
+    .input(z.object({ owner: z.string(), type: z.string(), name: z.string(), version: z.string() }))
+    .output(z.array(PackageFileSchema)),
+  getReposIssuesSearch: oc
+    .route({
+      method: 'GET',
+      path: '/repos/issues/search',
+      tags: ['issue'],
+      summary: 'Search for issues across the repositories that the user has access to',
+      successDescription: 'IssueList',
+    })
+    .input(
+      z.object({
+        state: z.enum(['open', 'closed', 'all']).default('open').exactOptional(),
+        labels: z.string().exactOptional(),
+        milestones: z.string().exactOptional(),
+        q: z.string().exactOptional(),
+        type: z.enum(['issues', 'pulls']).exactOptional(),
+        since: z.iso.datetime({ offset: true }).exactOptional(),
+        before: z.iso.datetime({ offset: true }).exactOptional(),
+        assigned: z.stringbool().default(false).exactOptional(),
+        created: z.stringbool().default(false).exactOptional(),
+        mentioned: z.stringbool().default(false).exactOptional(),
+        review_requested: z.stringbool().default(false).exactOptional(),
+        reviewed: z.stringbool().default(false).exactOptional(),
+        owner: z.string().exactOptional(),
+        created_by: z.string().exactOptional(),
+        team: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int().min(1),
+          )
+          .default(1)
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int().min(0),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(IssueSchema)),
+  postReposMigrate: oc
+    .route({
+      method: 'POST',
+      path: '/repos/migrate',
+      tags: ['repository'],
+      summary: 'Migrate a remote git repository',
+      successStatus: 201,
+      successDescription: 'Repository',
+    })
+    .input(MigrateRepoOptionsSchema)
+    .output(RepositorySchema),
+  getReposSearch: oc
+    .route({
+      method: 'GET',
+      path: '/repos/search',
+      tags: ['repository'],
+      summary: 'Search for repositories',
+      successDescription: 'SearchResults',
+    })
+    .input(
+      z.object({
+        q: z.string().exactOptional(),
+        topic: z.stringbool().exactOptional(),
+        includeDesc: z.stringbool().exactOptional(),
+        uid: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        priority_owner_id: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        team_id: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        starredBy: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        private: z.stringbool().exactOptional(),
+        is_private: z.stringbool().exactOptional(),
+        template: z.stringbool().exactOptional(),
+        archived: z.stringbool().exactOptional(),
+        mode: z.string().exactOptional(),
+        exclusive: z.stringbool().exactOptional(),
+        sort: z.string().exactOptional(),
+        order: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(SearchResultsSchema),
+  getReposOwnerRepo: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}',
+      tags: ['repository'],
+      summary: 'Get a repository',
+      successDescription: 'Repository',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(RepositorySchema),
+  deleteReposOwnerRepo: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}',
+      tags: ['repository'],
+      summary: 'Delete a repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() })),
+  patchReposOwnerRepo: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}',
+      tags: ['repository'],
+      summary: "Edit a repository's properties. Only fields that are set will be changed.",
+      successDescription: 'Repository',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        allow_fast_forward_only_merge: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to allow fast-forward-only merging pull requests, or `false` to prevent fast-forward-only merging.',
+          })
+          .exactOptional(),
+        allow_manual_merge: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to allow mark pr as merged manually, or `false` to prevent it.',
+          })
+          .exactOptional(),
+        allow_merge_commits: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to allow merging pull requests with a merge commit, or `false` to prevent merging pull requests with merge commits.',
+          })
+          .exactOptional(),
+        allow_merge_update: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to allow updating pull request branch by merge, or `false` to prevent it.',
+          })
+          .exactOptional(),
+        allow_rebase: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to allow rebase-merging pull requests, or `false` to prevent rebase-merging.',
+          })
+          .exactOptional(),
+        allow_rebase_explicit: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to allow rebase with explicit merge commits (--no-ff), or `false` to prevent rebase with explicit merge commits.',
+          })
+          .exactOptional(),
+        allow_rebase_update: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to allow updating pull request branch by rebase, or `false` to prevent it.',
+          })
+          .exactOptional(),
+        allow_squash_merge: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to allow squash-merging pull requests, or `false` to prevent squash-merging.',
+          })
+          .exactOptional(),
+        archived: z
+          .boolean()
+          .meta({ description: 'set to `true` to archive this repository.' })
+          .exactOptional(),
+        autodetect_manual_merge: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to enable AutodetectManualMerge, or `false` to prevent it. Note: In some special cases, misjudgments can occur.',
+          })
+          .exactOptional(),
+        default_allow_maintainer_edit: z
+          .boolean()
+          .meta({ description: 'set to `true` to allow edits from maintainers by default' })
+          .exactOptional(),
+        default_branch: z
+          .string()
+          .meta({ description: 'sets the default branch for this repository.' })
+          .exactOptional(),
+        default_delete_branch_after_merge: z
+          .boolean()
+          .meta({ description: 'set to `true` to delete pr branch after merge by default' })
+          .exactOptional(),
+        default_merge_style: z
+          .string()
+          .meta({
+            description:
+              'set to a merge style to be used by this repository: "merge", "rebase", "rebase-merge", "squash", or "fast-forward-only".',
+          })
+          .exactOptional(),
+        default_update_style: z
+          .string()
+          .meta({
+            description:
+              'set to an update style to be used by this repository: "merge" or "rebase".',
+          })
+          .exactOptional(),
+        description: z
+          .string()
+          .meta({ description: 'a short description of the repository.' })
+          .exactOptional(),
+        enable_prune: z
+          .boolean()
+          .meta({
+            description: 'enable prune - remove obsolete remote-tracking references when mirroring',
+          })
+          .exactOptional(),
+        external_tracker: ExternalTrackerSchema.exactOptional(),
+        external_wiki: ExternalWikiSchema.exactOptional(),
+        has_actions: z
+          .boolean()
+          .meta({
+            description: 'either `true` to enable actions unit, or `false` to disable them.',
+          })
+          .exactOptional(),
+        has_code: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to enable code for this repository or `false` to disable it.',
+          })
+          .exactOptional(),
+        has_issues: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to enable issues for this repository or `false` to disable them.',
+          })
+          .exactOptional(),
+        has_packages: z
+          .boolean()
+          .meta({
+            description: 'either `true` to enable packages unit, or `false` to disable them.',
+          })
+          .exactOptional(),
+        has_projects: z
+          .boolean()
+          .meta({
+            description: 'either `true` to enable project unit, or `false` to disable them.',
+          })
+          .exactOptional(),
+        has_pull_requests: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to allow pull requests, or `false` to prevent pull request.',
+          })
+          .exactOptional(),
+        has_releases: z
+          .boolean()
+          .meta({
+            description: 'either `true` to enable releases unit, or `false` to disable them.',
+          })
+          .exactOptional(),
+        has_wiki: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to enable the wiki for this repository or `false` to disable it.',
+          })
+          .exactOptional(),
+        ignore_whitespace_conflicts: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to ignore whitespace for conflicts, or `false` to not ignore whitespace.',
+          })
+          .exactOptional(),
+        internal_tracker: InternalTrackerSchema.exactOptional(),
+        mirror_interval: z
+          .string()
+          .meta({ description: 'set to a string like `8h30m0s` to set the mirror interval time' })
+          .exactOptional(),
+        mirror_password: z
+          .string()
+          .meta({ description: 'authentication password for the remote repository (mirrors)' })
+          .exactOptional(),
+        mirror_token: z
+          .string()
+          .meta({ description: 'authentication token for the remote repository (mirrors)' })
+          .exactOptional(),
+        mirror_username: z
+          .string()
+          .meta({ description: 'authentication username for the remote repository (mirrors)' })
+          .exactOptional(),
+        name: z.string().meta({ description: 'name of the repository' }).exactOptional(),
+        private: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to make the repository private or `false` to make it public.\nNote: you will get a 422 error if the organization restricts changing repository visibility to organization\nowners and a non-owner tries to change the value of private.',
+          })
+          .exactOptional(),
+        projects_mode: z
+          .string()
+          .meta({
+            description:
+              '`repo` to only allow repo-level projects, `owner` to only allow owner projects, `all` to allow both.',
+          })
+          .exactOptional(),
+        pull_requests_creation_restriction: z
+          .string()
+          .meta({
+            description:
+              'who is allowed to create pull requests: "reader" (default, any user with read access), "member" (must be a collaborator with read access) or "writer" (must be a collaborator with write access).',
+          })
+          .exactOptional(),
+        squash_merge_commit_message: z
+          .string()
+          .meta({
+            description:
+              'set the default squash merge commit message body: "PR_BODY", "COMMIT_MESSAGES", or "BLANK".',
+          })
+          .exactOptional(),
+        template: z
+          .boolean()
+          .meta({
+            description:
+              'either `true` to make this repository a template or `false` to make it a normal repository',
+          })
+          .exactOptional(),
+        website: z
+          .string()
+          .meta({ description: 'a URL with more information about the repository.' })
+          .exactOptional(),
+      }),
+    )
+    .output(RepositorySchema),
+  getReposOwnerRepoActionsArtifacts: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/artifacts',
+      tags: ['repository'],
+      summary: 'Lists all artifacts for a repository',
+      successDescription: 'ArtifactsList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), name: z.string().exactOptional() }))
+    .output(ActionArtifactsResponseSchema),
+  getReposOwnerRepoActionsArtifactsArtifactId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/artifacts/{artifact_id}',
+      tags: ['repository'],
+      summary: 'Gets a specific artifact for a workflow run',
+      successDescription: 'Artifact',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), artifact_id: z.string() }))
+    .output(ActionArtifactSchema),
+  deleteReposOwnerRepoActionsArtifactsArtifactId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/actions/artifacts/{artifact_id}',
+      tags: ['repository'],
+      summary: 'Deletes a specific artifact for a workflow run',
+      successStatus: 204,
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), artifact_id: z.string() })),
+  getReposOwnerRepoActionsArtifactsArtifactIdZip: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/artifacts/{artifact_id}/zip',
+      tags: ['repository'],
+      summary: 'Downloads a specific artifact for a workflow run redirects to blob url',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), artifact_id: z.string() })),
+  getReposOwnerRepoActionsJobs: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/jobs',
+      tags: ['repository'],
+      summary: 'Lists all jobs for a repository',
+      successDescription: 'WorkflowJobsList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        status: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        sort: z.string().exactOptional(),
+        order: z.string().exactOptional(),
+      }),
+    )
+    .output(ActionWorkflowJobsResponseSchema),
+  getReposOwnerRepoActionsJobsJobId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/jobs/{job_id}',
+      tags: ['repository'],
+      summary: 'Gets a specific workflow job for a workflow run',
+      successDescription: 'WorkflowJob',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), job_id: z.string() }))
+    .output(ActionWorkflowJobSchema),
+  getReposOwnerRepoActionsJobsJobIdLogs: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/jobs/{job_id}/logs',
+      tags: ['repository'],
+      summary: 'Downloads the job logs for a workflow run',
+      successDescription: 'output blob content',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        job_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  getReposOwnerRepoActionsRunners: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/runners',
+      tags: ['repository'],
+      summary: 'Get repo-level runners',
+      successDescription: 'RunnerList',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), disabled: z.stringbool().exactOptional() }),
+    )
+    .output(ActionRunnersResponseSchema),
+  postReposOwnerRepoActionsRunnersRegistrationToken: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/actions/runners/registration-token',
+      tags: ['repository'],
+      summary: "Get a repository's actions runner registration token",
+      successDescription: 'RegistrationToken is response related to registration token',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() })),
+  getReposOwnerRepoActionsRunnersRunnerId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/runners/{runner_id}',
+      tags: ['repository'],
+      summary: 'Get a repo-level runner',
+      successDescription: 'Runner',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), runner_id: z.string() }))
+    .output(ActionRunnerSchema),
+  deleteReposOwnerRepoActionsRunnersRunnerId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/actions/runners/{runner_id}',
+      tags: ['repository'],
+      summary: 'Delete a repo-level runner',
+      successStatus: 204,
+      successDescription: 'runner has been deleted',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), runner_id: z.string() })),
+  patchReposOwnerRepoActionsRunnersRunnerId: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/actions/runners/{runner_id}',
+      tags: ['repository'],
+      summary: 'Update a repo-level runner',
+      successDescription: 'Runner',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        runner_id: z.string(),
+        disabled: z.boolean(),
+      }),
+    )
+    .output(ActionRunnerSchema),
+  getReposOwnerRepoActionsRuns: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/runs',
+      tags: ['repository'],
+      summary: 'Lists all runs for a repository run',
+      successDescription: 'WorkflowRunsList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        event: z.string().exactOptional(),
+        branch: z.string().exactOptional(),
+        status: z.string().exactOptional(),
+        actor: z.string().exactOptional(),
+        head_sha: z.string().exactOptional(),
+        exclude_pull_requests: z.stringbool().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(ActionWorkflowRunsResponseSchema),
+  getReposOwnerRepoActionsRunsRun: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/runs/{run}',
+      tags: ['repository'],
+      summary: 'Gets a specific workflow run',
+      successDescription: 'WorkflowRun',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        run: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(ActionWorkflowRunSchema),
+  deleteReposOwnerRepoActionsRunsRun: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/actions/runs/{run}',
+      tags: ['repository'],
+      summary: 'Delete a workflow run',
+      successStatus: 204,
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        run: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  postReposOwnerRepoActionsRunsRunApprove: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/actions/runs/{run}/approve',
+      tags: ['repository'],
+      summary: 'Approve a workflow run that requires approval',
+      successDescription: 'WorkflowRun',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        run: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(ActionWorkflowRunSchema),
+  getReposOwnerRepoActionsRunsRunArtifacts: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/runs/{run}/artifacts',
+      tags: ['repository'],
+      summary: 'Lists all artifacts for a repository run',
+      successDescription: 'ArtifactsList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        run: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        name: z.string().exactOptional(),
+      }),
+    )
+    .output(ActionArtifactsResponseSchema),
+  getReposOwnerRepoActionsRunsRunAttemptsAttempt: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/runs/{run}/attempts/{attempt}',
+      tags: ['repository'],
+      summary: 'Gets a specific workflow run attempt',
+      successDescription: 'WorkflowRun',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        run: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        attempt: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(ActionWorkflowRunSchema),
+  getReposOwnerRepoActionsRunsRunAttemptsAttemptJobs: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/runs/{run}/attempts/{attempt}/jobs',
+      tags: ['repository'],
+      summary: 'Lists all jobs for a workflow run attempt',
+      successDescription: 'WorkflowJobsList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        run: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        attempt: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        status: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(ActionWorkflowJobsResponseSchema),
+  postReposOwnerRepoActionsRunsRunCancel: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/actions/runs/{run}/cancel',
+      tags: ['repository'],
+      summary: 'Cancel a workflow run and its jobs',
+      successDescription: 'WorkflowRun',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        run: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(ActionWorkflowRunSchema),
+  postReposOwnerRepoActionsRunsRunForceCancel: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/actions/runs/{run}/force-cancel',
+      tags: ['repository'],
+      summary: 'Force-cancel a workflow run',
+      description:
+        'Cancels a workflow run without waiting for its runners to acknowledge the cancellation.\nThe jobs are marked cancelled at once and anything a runner reports for them afterwards is discarded.\nOnly use this endpoint when the workflow run does not respond to `POST /repos/{owner}/{repo}/actions/runs/{run}/cancel`.\n',
+      successDescription: 'WorkflowRun',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        run: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(ActionWorkflowRunSchema),
+  getReposOwnerRepoActionsRunsRunJobs: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/runs/{run}/jobs',
+      tags: ['repository'],
+      summary: 'Lists all jobs for a workflow run',
+      successDescription: 'WorkflowJobsList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        run: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        status: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        sort: z.string().exactOptional(),
+        order: z.string().exactOptional(),
+      }),
+    )
+    .output(ActionWorkflowJobsResponseSchema),
+  postReposOwnerRepoActionsRunsRunJobsJobIdRerun: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/actions/runs/{run}/jobs/{job_id}/rerun',
+      tags: ['repository'],
+      summary: 'Reruns a specific workflow job in a run',
+      successStatus: 201,
+      successDescription: 'WorkflowJob',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        run: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        job_id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(ActionWorkflowJobSchema),
+  getReposOwnerRepoActionsRunsRunLogs: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/runs/{run}/logs',
+      tags: ['repository'],
+      summary: 'Download workflow run logs as archive',
+      successDescription: 'Logs archive',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        run: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  postReposOwnerRepoActionsRunsRunRerun: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/actions/runs/{run}/rerun',
+      tags: ['repository'],
+      summary: 'Reruns an entire workflow run',
+      successStatus: 201,
+      successDescription: 'WorkflowRun',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        run: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(ActionWorkflowRunSchema),
+  postReposOwnerRepoActionsRunsRunRerunFailedJobs: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/actions/runs/{run}/rerun-failed-jobs',
+      tags: ['repository'],
+      summary: 'Reruns all failed jobs in a workflow run',
+      successStatus: 201,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        run: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  getReposOwnerRepoActionsSecrets: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/secrets',
+      tags: ['repository'],
+      summary: "List a repo's actions secrets",
+      successDescription: 'SecretList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(SecretSchema)),
+  putReposOwnerRepoActionsSecretsSecretname: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/actions/secrets/{secretname}',
+      tags: ['repository'],
+      summary: 'Create or Update a secret value in a repository',
+      successStatus: 201,
+      successDescription: 'response when creating a secret',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        secretname: z.string(),
+        data: z.string().meta({ description: 'Data of the secret to update' }),
+        description: z
+          .string()
+          .meta({ description: 'Description of the secret to update' })
+          .exactOptional(),
+      }),
+    ),
+  deleteReposOwnerRepoActionsSecretsSecretname: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/actions/secrets/{secretname}',
+      tags: ['repository'],
+      summary: 'Delete a secret in a repository',
+      successStatus: 204,
+      successDescription: 'delete one secret of the repository',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), secretname: z.string() })),
+  getReposOwnerRepoActionsTasks: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/tasks',
+      tags: ['repository'],
+      summary: "List a repository's action tasks",
+      successDescription: 'TasksList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(ActionTaskResponseSchema),
+  getReposOwnerRepoActionsVariables: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/variables',
+      tags: ['repository'],
+      summary: 'Get repo-level variables list',
+      successDescription: 'VariableList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ActionVariableSchema)),
+  getReposOwnerRepoActionsVariablesVariablename: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/variables/{variablename}',
+      tags: ['repository'],
+      summary: 'Get a repo-level variable',
+      successDescription: 'ActionVariable',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), variablename: z.string() }))
+    .output(ActionVariableSchema),
+  postReposOwnerRepoActionsVariablesVariablename: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/actions/variables/{variablename}',
+      tags: ['repository'],
+      summary: 'Create a repo-level variable',
+      successStatus: 201,
+      successDescription: 'response when creating a repo-level variable',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        variablename: z.string(),
+        description: z
+          .string()
+          .meta({ description: 'Description of the variable to create' })
+          .exactOptional(),
+        value: z.string().meta({ description: 'Value of the variable to create' }),
+      }),
+    ),
+  putReposOwnerRepoActionsVariablesVariablename: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/actions/variables/{variablename}',
+      tags: ['repository'],
+      summary: 'Update a repo-level variable',
+      successStatus: 201,
+      successDescription: 'response when updating a repo-level variable',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        variablename: z.string(),
+        description: z
+          .string()
+          .meta({ description: 'Description of the variable to update' })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({
+            description:
+              "New name for the variable. If the field is empty, the variable name won't be updated.",
+          })
+          .exactOptional(),
+        value: z.string().meta({ description: 'Value of the variable to update' }),
+      }),
+    ),
+  deleteReposOwnerRepoActionsVariablesVariablename: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/actions/variables/{variablename}',
+      tags: ['repository'],
+      summary: 'Delete a repo-level variable',
+      successDescription: 'ActionVariable',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), variablename: z.string() }))
+    .output(ActionVariableSchema),
+  getReposOwnerRepoActionsWorkflows: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/workflows',
+      tags: ['repository'],
+      summary: 'List repository workflows',
+      successDescription: 'ActionWorkflowList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(ActionWorkflowResponseSchema),
+  getReposOwnerRepoActionsWorkflowsWorkflowId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/workflows/{workflow_id}',
+      tags: ['repository'],
+      summary: 'Get a workflow',
+      successDescription: 'ActionWorkflow',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), workflow_id: z.string() }))
+    .output(ActionWorkflowSchema),
+  putReposOwnerRepoActionsWorkflowsWorkflowIdDisable: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/actions/workflows/{workflow_id}/disable',
+      tags: ['repository'],
+      summary: 'Disable a workflow',
+      successStatus: 204,
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), workflow_id: z.string() })),
+  postReposOwnerRepoActionsWorkflowsWorkflowIdDispatches: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches',
+      tags: ['repository'],
+      summary: 'Create a workflow dispatch event',
+      successDescription: 'RunDetails',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        workflow_id: z.string(),
+        return_run_details: z.stringbool().exactOptional(),
+        scoped_workflow_source_repo_id: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        inputs: z.record(z.string(), z.string()).exactOptional(),
+        ref: z.string().meta({ examples: ['refs/heads/main'] }),
+      }),
+    )
+    .output(RunDetailsSchema),
+  putReposOwnerRepoActionsWorkflowsWorkflowIdEnable: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable',
+      tags: ['repository'],
+      summary: 'Enable a workflow',
+      successStatus: 204,
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), workflow_id: z.string() })),
+  getReposOwnerRepoActionsWorkflowsWorkflowIdRuns: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs',
+      tags: ['repository'],
+      summary: 'List runs for a workflow',
+      successDescription: 'WorkflowRunsList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        workflow_id: z.string(),
+        event: z.string().exactOptional(),
+        branch: z.string().exactOptional(),
+        status: z.string().exactOptional(),
+        actor: z.string().exactOptional(),
+        head_sha: z.string().exactOptional(),
+        exclude_pull_requests: z.stringbool().exactOptional(),
+        scoped_workflow_source_repo_id: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(ActionWorkflowRunsResponseSchema),
+  getReposOwnerRepoActivitiesFeeds: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/activities/feeds',
+      tags: ['repository'],
+      summary: "List a repository's activity feeds",
+      successDescription: 'ActivityFeedsList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        date: z.iso.date().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ActivitySchema)),
+  getReposOwnerRepoArchiveArchive: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/archive/{archive}',
+      tags: ['repository'],
+      summary: 'Get an archive of a repository',
+      successDescription: 'success',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        archive: z.string(),
+        path: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+      }),
+    ),
+  getReposOwnerRepoAssignees: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/assignees',
+      tags: ['repository'],
+      summary: 'Return all users that have write access and can be assigned to issues',
+      successDescription: 'UserList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(z.array(UserSchema)),
+  getReposOwnerRepoAssigneesAssignee: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/assignees/{assignee}',
+      tags: ['repository'],
+      summary: 'Check if a user can be assigned to issues in a repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), assignee: z.string() })),
+  postReposOwnerRepoAvatar: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/avatar',
+      tags: ['repository'],
+      summary: 'Update avatar',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        image: z.string().meta({ description: 'image must be base64 encoded' }).exactOptional(),
+      }),
+    ),
+  deleteReposOwnerRepoAvatar: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/avatar',
+      tags: ['repository'],
+      summary: 'Delete avatar',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() })),
+  getReposOwnerRepoBranchProtections: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/branch_protections',
+      tags: ['repository'],
+      summary: 'List branch protections for a repository',
+      successDescription: 'BranchProtectionList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(z.array(BranchProtectionSchema)),
+  postReposOwnerRepoBranchProtections: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/branch_protections',
+      tags: ['repository'],
+      summary: 'Create a branch protections for a repository',
+      successStatus: 201,
+      successDescription: 'BranchProtection',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        approvals_whitelist_teams: z.array(z.string()).exactOptional(),
+        approvals_whitelist_username: z.array(z.string()).exactOptional(),
+        block_admin_merge_override: z.boolean().exactOptional(),
+        block_on_codeowner_reviews: z.boolean().exactOptional(),
+        block_on_official_review_requests: z.boolean().exactOptional(),
+        block_on_outdated_branch: z.boolean().exactOptional(),
+        block_on_rejected_reviews: z.boolean().exactOptional(),
+        branch_name: z.string().exactOptional(),
+        bypass_allowlist_teams: z.array(z.string()).exactOptional(),
+        bypass_allowlist_usernames: z.array(z.string()).exactOptional(),
+        deletion_allowlist_teams: z.array(z.string()).exactOptional(),
+        deletion_allowlist_usernames: z.array(z.string()).exactOptional(),
+        dismiss_stale_approvals: z.boolean().exactOptional(),
+        enable_approvals_whitelist: z.boolean().exactOptional(),
+        enable_bypass_allowlist: z.boolean().exactOptional(),
+        enable_deletion: z.boolean().exactOptional(),
+        enable_deletion_allowlist: z.boolean().exactOptional(),
+        enable_force_push: z.boolean().exactOptional(),
+        enable_force_push_allowlist: z
+          .boolean()
+          .meta({
+            description:
+              'EnableForcePushAllowlist only takes effect when enable_force_push is true',
+          })
+          .exactOptional(),
+        enable_merge_whitelist: z.boolean().exactOptional(),
+        enable_push: z.boolean().exactOptional(),
+        enable_push_whitelist: z.boolean().exactOptional(),
+        enable_status_check: z.boolean().exactOptional(),
+        force_push_allowlist_deploy_keys: z.boolean().exactOptional(),
+        force_push_allowlist_teams: z.array(z.string()).exactOptional(),
+        force_push_allowlist_usernames: z.array(z.string()).exactOptional(),
+        ignore_stale_approvals: z.boolean().exactOptional(),
+        merge_queue: BranchProtectionMergeQueueOptionSchema.exactOptional(),
+        merge_whitelist_teams: z.array(z.string()).exactOptional(),
+        merge_whitelist_usernames: z.array(z.string()).exactOptional(),
+        priority: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .exactOptional(),
+        protected_file_patterns: z.string().exactOptional(),
+        push_whitelist_deploy_keys: z.boolean().exactOptional(),
+        push_whitelist_teams: z.array(z.string()).exactOptional(),
+        push_whitelist_usernames: z.array(z.string()).exactOptional(),
+        require_merge_queue: z.boolean().exactOptional(),
+        require_signed_commits: z.boolean().exactOptional(),
+        required_approvals: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .exactOptional(),
+        rule_name: z.string().exactOptional(),
+        status_check_contexts: z.array(z.string()).exactOptional(),
+        unprotected_file_patterns: z.string().exactOptional(),
+      }),
+    )
+    .output(BranchProtectionSchema),
+  postReposOwnerRepoBranchProtectionsPriority: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/branch_protections/priority',
+      tags: ['repository'],
+      summary: 'Update the priorities of branch protections for a repository.',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        ids: z
+          .array(
+            z
+              .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+              .transform((val) => BigInt(val))
+              .pipe(z.int64()),
+          )
+          .exactOptional(),
+      }),
+    ),
+  getReposOwnerRepoBranchProtectionsName: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/branch_protections/{name}',
+      tags: ['repository'],
+      summary: 'Get a specific branch protection for the repository',
+      successDescription: 'BranchProtection',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), name: z.string() }))
+    .output(BranchProtectionSchema),
+  deleteReposOwnerRepoBranchProtectionsName: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/branch_protections/{name}',
+      tags: ['repository'],
+      summary: 'Delete a specific branch protection for the repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), name: z.string() })),
+  patchReposOwnerRepoBranchProtectionsName: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/branch_protections/{name}',
+      tags: ['repository'],
+      summary:
+        'Edit a branch protections for a repository. Only fields that are set will be changed',
+      successDescription: 'BranchProtection',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        name: z.string(),
+        approvals_whitelist_teams: z.array(z.string()).exactOptional(),
+        approvals_whitelist_username: z.array(z.string()).exactOptional(),
+        block_admin_merge_override: z.boolean().exactOptional(),
+        block_on_codeowner_reviews: z.boolean().exactOptional(),
+        block_on_official_review_requests: z.boolean().exactOptional(),
+        block_on_outdated_branch: z.boolean().exactOptional(),
+        block_on_rejected_reviews: z.boolean().exactOptional(),
+        bypass_allowlist_teams: z.array(z.string()).exactOptional(),
+        bypass_allowlist_usernames: z.array(z.string()).exactOptional(),
+        deletion_allowlist_teams: z.array(z.string()).exactOptional(),
+        deletion_allowlist_usernames: z.array(z.string()).exactOptional(),
+        dismiss_stale_approvals: z.boolean().exactOptional(),
+        enable_approvals_whitelist: z.boolean().exactOptional(),
+        enable_bypass_allowlist: z.boolean().exactOptional(),
+        enable_deletion: z.boolean().exactOptional(),
+        enable_deletion_allowlist: z.boolean().exactOptional(),
+        enable_force_push: z.boolean().exactOptional(),
+        enable_force_push_allowlist: z.boolean().exactOptional(),
+        enable_merge_whitelist: z.boolean().exactOptional(),
+        enable_push: z.boolean().exactOptional(),
+        enable_push_whitelist: z.boolean().exactOptional(),
+        enable_status_check: z.boolean().exactOptional(),
+        force_push_allowlist_deploy_keys: z.boolean().exactOptional(),
+        force_push_allowlist_teams: z.array(z.string()).exactOptional(),
+        force_push_allowlist_usernames: z.array(z.string()).exactOptional(),
+        ignore_stale_approvals: z.boolean().exactOptional(),
+        merge_queue: BranchProtectionMergeQueueOptionSchema.exactOptional(),
+        merge_whitelist_teams: z.array(z.string()).exactOptional(),
+        merge_whitelist_usernames: z.array(z.string()).exactOptional(),
+        priority: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .exactOptional(),
+        protected_file_patterns: z.string().exactOptional(),
+        push_whitelist_deploy_keys: z.boolean().exactOptional(),
+        push_whitelist_teams: z.array(z.string()).exactOptional(),
+        push_whitelist_usernames: z.array(z.string()).exactOptional(),
+        require_merge_queue: z.boolean().exactOptional(),
+        require_signed_commits: z.boolean().exactOptional(),
+        required_approvals: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .exactOptional(),
+        status_check_contexts: z.array(z.string()).exactOptional(),
+        unprotected_file_patterns: z.string().exactOptional(),
+      }),
+    )
+    .output(BranchProtectionSchema),
+  getReposOwnerRepoBranches: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/branches',
+      tags: ['repository'],
+      summary: "List a repository's branches",
+      successDescription: 'BranchList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        q: z.string().exactOptional(),
+      }),
+    )
+    .output(z.array(BranchSchema)),
+  postReposOwnerRepoBranches: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/branches',
+      tags: ['repository'],
+      summary: 'Create a branch',
+      successStatus: 201,
+      successDescription: 'Branch',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        new_branch_name: z.string().meta({ description: 'Name of the branch to create' }),
+        old_branch_name: z
+          .string()
+          .meta({ description: 'Name of the old branch to create from' })
+          .exactOptional(),
+        old_ref_name: z
+          .string()
+          .meta({ description: 'Name of the old branch/tag/commit to create from' })
+          .exactOptional(),
+      }),
+    )
+    .output(BranchSchema),
+  getReposOwnerRepoBranchesBranch: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/branches/{branch}',
+      tags: ['repository'],
+      summary:
+        'Retrieve a specific branch from a repository, including its effective branch protection',
+      successDescription: 'Branch',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), branch: z.string() }))
+    .output(BranchSchema),
+  putReposOwnerRepoBranchesBranch: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/branches/{branch}',
+      tags: ['repository'],
+      summary: 'Update a branch reference to a new commit',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        branch: z.string(),
+        force: z
+          .boolean()
+          .meta({ description: 'Force update even if the change is not a fast-forward' })
+          .exactOptional(),
+        new_commit_id: z
+          .string()
+          .meta({ description: 'New commit SHA (or any ref) the branch should point to' }),
+        old_commit_id: z
+          .string()
+          .meta({
+            description:
+              'Expected old commit SHA of the branch; if provided it must match the current tip',
+          })
+          .exactOptional(),
+      }),
+    ),
+  deleteReposOwnerRepoBranchesBranch: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/branches/{branch}',
+      tags: ['repository'],
+      summary: 'Delete a specific branch from a repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), branch: z.string() })),
+  patchReposOwnerRepoBranchesBranch: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/branches/{branch}',
+      tags: ['repository'],
+      summary: 'Rename a branch',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        branch: z.string(),
+        name: z.string().meta({ description: 'New branch name' }),
+      }),
+    ),
+  getReposOwnerRepoCodeSearch: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/code/search',
+      tags: ['repository'],
+      summary: 'Search the code of a repository',
+      description:
+        'The files of the ref are searched with git grep, which returns at most 50 files. The result window is limited to 1000 files (page * limit).',
+      successDescription: 'CodeSearchResults',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        q: z.string(),
+        ref: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(CodeSearchResultsSchema),
+  getReposOwnerRepoCollaborators: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/collaborators',
+      tags: ['repository'],
+      summary: "List a repository's collaborators",
+      successDescription: 'UserList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema)),
+  getReposOwnerRepoCollaboratorsCollaborator: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/collaborators/{collaborator}',
+      tags: ['repository'],
+      summary: 'Check if a user is a collaborator of a repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), collaborator: z.string() })),
+  putReposOwnerRepoCollaboratorsCollaborator: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/collaborators/{collaborator}',
+      tags: ['repository'],
+      summary: 'Add or Update a collaborator to a repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        collaborator: z.string(),
+        permission: RepoWritePermissionSchema.meta({
+          description: 'Permission level to grant the collaborator',
+        }).exactOptional(),
+      }),
+    ),
+  deleteReposOwnerRepoCollaboratorsCollaborator: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/collaborators/{collaborator}',
+      tags: ['repository'],
+      summary: 'Delete a collaborator from a repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), collaborator: z.string() })),
+  getReposOwnerRepoCollaboratorsCollaboratorPermission: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/collaborators/{collaborator}/permission',
+      tags: ['repository'],
+      summary: 'Get repository permissions for a user',
+      successDescription: 'RepoCollaboratorPermission',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), collaborator: z.string() }))
+    .output(RepoCollaboratorPermissionSchema),
+  getReposOwnerRepoCommits: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/commits',
+      tags: ['repository'],
+      summary: 'Get a list of all commits from a repository',
+      successDescription: 'CommitList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        sha: z.string().exactOptional(),
+        path: z.string().exactOptional(),
+        since: z.iso.datetime({ offset: true }).exactOptional(),
+        until: z.iso.datetime({ offset: true }).exactOptional(),
+        stat: z.stringbool().exactOptional(),
+        verification: z.stringbool().exactOptional(),
+        files: z.stringbool().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        not: z.string().exactOptional(),
+      }),
+    )
+    .output(z.array(CommitSchema)),
+  getReposOwnerRepoCommitsRefStatus: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/commits/{ref}/status',
+      tags: ['repository'],
+      summary: "Get a commit's combined status, by branch/tag/commit reference",
+      successDescription: 'CombinedStatus',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        ref: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(CombinedStatusSchema),
+  getReposOwnerRepoCommitsRefStatuses: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/commits/{ref}/statuses',
+      tags: ['repository'],
+      summary: "Get a commit's statuses, by branch/tag/commit reference",
+      successDescription: 'CommitStatusList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        ref: z.string(),
+        sort: z
+          .enum(['oldest', 'recentupdate', 'leastupdate', 'leastindex', 'highestindex'])
+          .exactOptional(),
+        state: z.enum(['pending', 'success', 'error', 'failure', 'warning']).exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(CommitStatusSchema)),
+  getReposOwnerRepoCommitsShaPull: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/commits/{sha}/pull',
+      tags: ['repository'],
+      summary: 'Get the merged pull request of the commit',
+      successDescription: 'PullRequest',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), sha: z.string() }))
+    .output(PullRequestSchema),
+  getReposOwnerRepoCompareBasehead: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/compare/{basehead}',
+      tags: ['repository'],
+      summary: 'Get commit comparison information',
+      description:
+        'By default returns JSON commit comparison information. The raw diff or patch can be\nrequested with the `output` query parameter set to `diff` or `patch` respectively.\n',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        basehead: z.string(),
+        output: z.enum(['diff', 'patch']).exactOptional(),
+        verification: z.stringbool().exactOptional(),
+        files: z.stringbool().exactOptional(),
+      }),
+    )
+    .output(CompareSchema),
+  getReposOwnerRepoContents: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/contents',
+      tags: ['repository'],
+      summary: 'Gets the metadata of all the entries of the root dir.',
+      description:
+        'This API follows GitHub\'s design, and it is not easy to use. Recommend users to use our "contents-ext" API instead.',
+      successDescription: 'ContentsListResponse',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), ref: z.string().exactOptional() }))
+    .output(z.array(ContentsResponseSchema)),
+  postReposOwnerRepoContents: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/contents',
+      tags: ['repository'],
+      summary: 'Modify multiple files in a repository',
+      successStatus: 201,
+      successDescription: 'FilesResponse',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        author: IdentitySchema.exactOptional(),
+        branch: z
+          .string()
+          .meta({
+            description:
+              'branch (optional) is the base branch for the changes. If not supplied, the default branch is used',
+          })
+          .exactOptional(),
+        committer: IdentitySchema.exactOptional(),
+        dates: CommitDateOptionsSchema.exactOptional(),
+        files: z.array(ChangeFileOperationSchema).meta({ description: 'list of file operations' }),
+        force_push: z
+          .boolean()
+          .meta({
+            description:
+              'force_push (optional) will do a force-push if the new branch already exists',
+          })
+          .exactOptional(),
+        message: z
+          .string()
+          .meta({
+            description:
+              'message (optional) is the commit message of the changes. If not supplied, a default message will be used',
+          })
+          .exactOptional(),
+        new_branch: z
+          .string()
+          .meta({
+            description:
+              'new_branch (optional) will make a new branch from base branch for the changes. If not supplied, the changes will be committed to the base branch',
+          })
+          .exactOptional(),
+        signoff: z
+          .boolean()
+          .meta({
+            description:
+              'Add a Signed-off-by trailer by the committer at the end of the commit log message.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(FilesResponseSchema),
+  getReposOwnerRepoContentsExtFilepath: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/contents-ext/{filepath}',
+      tags: ['repository'],
+      summary:
+        'The extended "contents" API, to get file metadata and/or content, or list a directory.',
+      description:
+        'It guarantees that only one of the response fields is set if the request succeeds. Users can pass "includes=file_content" or "includes=lfs_metadata" to retrieve more fields. "includes=file_content" only works for single file, if you need to retrieve file contents in batch, use "file-contents" API after listing the directory.',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        filepath: z.string(),
+        ref: z.string().exactOptional(),
+        includes: z.string().exactOptional(),
+      }),
+    )
+    .output(ContentsExtResponseSchema),
+  getReposOwnerRepoContentsFilepath: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/contents/{filepath}',
+      tags: ['repository'],
+      summary:
+        'Gets the metadata and contents (if a file) of an entry in a repository, or a list of entries if a dir.',
+      description:
+        'This API follows GitHub\'s design, and it is not easy to use. Recommend users to use the "contents-ext" API instead.',
+      successDescription: 'ContentsResponse',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        filepath: z.string(),
+        ref: z.string().exactOptional(),
+      }),
+    )
+    .output(ContentsResponseSchema),
+  postReposOwnerRepoContentsFilepath: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/contents/{filepath}',
+      tags: ['repository'],
+      summary: 'Create a file in a repository',
+      successStatus: 201,
+      successDescription: 'FileResponse',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        filepath: z.string(),
+        author: IdentitySchema.exactOptional(),
+        branch: z
+          .string()
+          .meta({
+            description:
+              'branch (optional) is the base branch for the changes. If not supplied, the default branch is used',
+          })
+          .exactOptional(),
+        committer: IdentitySchema.exactOptional(),
+        content: z.string().meta({ description: 'content must be base64 encoded' }),
+        dates: CommitDateOptionsSchema.exactOptional(),
+        force_push: z
+          .boolean()
+          .meta({
+            description:
+              'force_push (optional) will do a force-push if the new branch already exists',
+          })
+          .exactOptional(),
+        message: z
+          .string()
+          .meta({
+            description:
+              'message (optional) is the commit message of the changes. If not supplied, a default message will be used',
+          })
+          .exactOptional(),
+        new_branch: z
+          .string()
+          .meta({
+            description:
+              'new_branch (optional) will make a new branch from base branch for the changes. If not supplied, the changes will be committed to the base branch',
+          })
+          .exactOptional(),
+        signoff: z
+          .boolean()
+          .meta({
+            description:
+              'Add a Signed-off-by trailer by the committer at the end of the commit log message.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(FileResponseSchema),
+  putReposOwnerRepoContentsFilepath: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/contents/{filepath}',
+      tags: ['repository'],
+      summary: 'Update a file in a repository if SHA is set, or create the file if SHA is not set',
+      successDescription: 'FileResponse',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        filepath: z.string(),
+        author: IdentitySchema.exactOptional(),
+        branch: z
+          .string()
+          .meta({
+            description:
+              'branch (optional) is the base branch for the changes. If not supplied, the default branch is used',
+          })
+          .exactOptional(),
+        committer: IdentitySchema.exactOptional(),
+        content: z.string().meta({ description: 'content must be base64 encoded' }),
+        dates: CommitDateOptionsSchema.exactOptional(),
+        force_push: z
+          .boolean()
+          .meta({
+            description:
+              'force_push (optional) will do a force-push if the new branch already exists',
+          })
+          .exactOptional(),
+        from_path: z
+          .string()
+          .meta({
+            description:
+              'from_path (optional) is the path of the original file which will be moved/renamed to the path in the URL',
+          })
+          .exactOptional(),
+        message: z
+          .string()
+          .meta({
+            description:
+              'message (optional) is the commit message of the changes. If not supplied, a default message will be used',
+          })
+          .exactOptional(),
+        new_branch: z
+          .string()
+          .meta({
+            description:
+              'new_branch (optional) will make a new branch from base branch for the changes. If not supplied, the changes will be committed to the base branch',
+          })
+          .exactOptional(),
+        sha: z
+          .string()
+          .meta({
+            description:
+              'the blob ID (SHA) for the file that already exists to update, or leave it empty to create a new file',
+          })
+          .exactOptional(),
+        signoff: z
+          .boolean()
+          .meta({
+            description:
+              'Add a Signed-off-by trailer by the committer at the end of the commit log message.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(FileResponseSchema),
+  deleteReposOwnerRepoContentsFilepath: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/contents/{filepath}',
+      tags: ['repository'],
+      summary: 'Delete a file in a repository',
+      successDescription: 'FileDeleteResponse',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        filepath: z.string(),
+        author: IdentitySchema.exactOptional(),
+        branch: z
+          .string()
+          .meta({
+            description:
+              'branch (optional) is the base branch for the changes. If not supplied, the default branch is used',
+          })
+          .exactOptional(),
+        committer: IdentitySchema.exactOptional(),
+        dates: CommitDateOptionsSchema.exactOptional(),
+        force_push: z
+          .boolean()
+          .meta({
+            description:
+              'force_push (optional) will do a force-push if the new branch already exists',
+          })
+          .exactOptional(),
+        message: z
+          .string()
+          .meta({
+            description:
+              'message (optional) is the commit message of the changes. If not supplied, a default message will be used',
+          })
+          .exactOptional(),
+        new_branch: z
+          .string()
+          .meta({
+            description:
+              'new_branch (optional) will make a new branch from base branch for the changes. If not supplied, the changes will be committed to the base branch',
+          })
+          .exactOptional(),
+        sha: z.string().meta({ description: 'the blob ID (SHA) for the file to delete' }),
+        signoff: z
+          .boolean()
+          .meta({
+            description:
+              'Add a Signed-off-by trailer by the committer at the end of the commit log message.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(FileDeleteResponseSchema),
+  postReposOwnerRepoDiffpatch: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/diffpatch',
+      tags: ['repository'],
+      summary: 'Apply diff patch to repository',
+      successDescription: 'FileResponse',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        author: IdentitySchema.exactOptional(),
+        branch: z
+          .string()
+          .meta({
+            description:
+              'branch (optional) is the base branch for the changes. If not supplied, the default branch is used',
+          })
+          .exactOptional(),
+        committer: IdentitySchema.exactOptional(),
+        content: z.string(),
+        dates: CommitDateOptionsSchema.exactOptional(),
+        force_push: z
+          .boolean()
+          .meta({
+            description:
+              'force_push (optional) will do a force-push if the new branch already exists',
+          })
+          .exactOptional(),
+        message: z
+          .string()
+          .meta({
+            description:
+              'message (optional) is the commit message of the changes. If not supplied, a default message will be used',
+          })
+          .exactOptional(),
+        new_branch: z
+          .string()
+          .meta({
+            description:
+              'new_branch (optional) will make a new branch from base branch for the changes. If not supplied, the changes will be committed to the base branch',
+          })
+          .exactOptional(),
+        signoff: z
+          .boolean()
+          .meta({
+            description:
+              'Add a Signed-off-by trailer by the committer at the end of the commit log message.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(FileResponseSchema),
+  getReposOwnerRepoEditorconfigFilepath: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/editorconfig/{filepath}',
+      tags: ['repository'],
+      summary: 'Get the EditorConfig definitions of a file in a repository',
+      successDescription: 'success',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        filepath: z.string(),
+        ref: z.string().exactOptional(),
+      }),
+    ),
+  getReposOwnerRepoFileContents: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/file-contents',
+      tags: ['repository'],
+      summary: 'Get the metadata and contents of requested files',
+      description:
+        'See the POST method. This GET method supports using JSON encoded request body in query parameter.',
+      successDescription: 'ContentsListResponse',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        ref: z.string().exactOptional(),
+        body: z.string(),
+      }),
+    )
+    .output(z.array(ContentsResponseSchema)),
+  postReposOwnerRepoFileContents: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/file-contents',
+      tags: ['repository'],
+      summary: 'Get the metadata and contents of requested files',
+      description:
+        'Uses automatic pagination based on default page size and max response size and returns the maximum allowed number of files. Files which could not be retrieved are null. Files which are too large are being returned with `encoding == null`, `content == null` and `size > 0`, they can be requested separately by using the `download_url`.',
+      successDescription: 'ContentsListResponse',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        ref: z.string().exactOptional(),
+        files: z
+          .array(z.string())
+          .meta({ description: 'Files is the list of file paths to retrieve' })
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ContentsResponseSchema)),
+  getReposOwnerRepoForks: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/forks',
+      tags: ['repository'],
+      summary: "List a repository's forks",
+      successDescription: 'RepositoryList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(RepositorySchema)),
+  postReposOwnerRepoForks: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/forks',
+      tags: ['repository'],
+      summary: 'Fork a repository',
+      successStatus: 202,
+      successDescription: 'Repository',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        name: z.string().meta({ description: 'name of the forked repository' }).exactOptional(),
+        organization: z
+          .string()
+          .meta({ description: 'organization name, if forking into an organization' })
+          .exactOptional(),
+      }),
+    )
+    .output(RepositorySchema),
+  getReposOwnerRepoGitBlobsSha: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/git/blobs/{sha}',
+      tags: ['repository'],
+      summary: 'Gets the blob of a repository.',
+      successDescription: 'GitBlobResponse',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), sha: z.string() }))
+    .output(GitBlobResponseSchema),
+  getReposOwnerRepoGitCommitsSha: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/git/commits/{sha}',
+      tags: ['repository'],
+      summary:
+        'Get a single commit from a repository, it has a GitHub-compatible alias "/repos/{owner}/{repo}/commits/{ref}"',
+      successDescription: 'Commit',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        sha: z.string(),
+        stat: z.stringbool().exactOptional(),
+        verification: z.stringbool().exactOptional(),
+        files: z.stringbool().exactOptional(),
+      }),
+    )
+    .output(CommitSchema),
+  getReposOwnerRepoGitCommitsShaDiffType: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/git/commits/{sha}.{diffType}',
+      tags: ['repository'],
+      summary: "Get a commit's diff or patch",
+      successDescription: 'APIString is a string response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        sha: z.string(),
+        diffType: z.enum(['diff', 'patch']),
+      }),
+    )
+    .output(z.string()),
+  getReposOwnerRepoGitNotesSha: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/git/notes/{sha}',
+      tags: ['repository'],
+      summary: 'Get a note corresponding to a single commit from a repository',
+      successDescription: 'Note',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        sha: z.string(),
+        verification: z.stringbool().exactOptional(),
+        files: z.stringbool().exactOptional(),
+      }),
+    )
+    .output(NoteSchema),
+  getReposOwnerRepoGitRefs: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/git/refs',
+      tags: ['repository'],
+      summary: "Get specified ref or filtered repository's refs",
+      successDescription: 'ReferenceList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(z.array(ReferenceSchema)),
+  getReposOwnerRepoGitRefsRef: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/git/refs/{ref}',
+      tags: ['repository'],
+      summary: "Get specified ref or filtered repository's refs",
+      successDescription: 'ReferenceList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), ref: z.string() }))
+    .output(z.array(ReferenceSchema)),
+  getReposOwnerRepoGitTagsSha: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/git/tags/{sha}',
+      tags: ['repository'],
+      summary: 'Gets the tag object of an annotated tag (not lightweight tags)',
+      successDescription: 'AnnotatedTag',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), sha: z.string() }))
+    .output(AnnotatedTagSchema),
+  getReposOwnerRepoGitTreesSha: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/git/trees/{sha}',
+      tags: ['repository'],
+      summary: 'Gets the tree of a repository.',
+      successDescription: 'GitTreeResponse',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        sha: z.string(),
+        recursive: z.stringbool().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        per_page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(GitTreeResponseSchema),
+  getReposOwnerRepoHooks: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/hooks',
+      tags: ['repository'],
+      summary: 'List the hooks in a repository',
+      successDescription: 'HookList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(HookSchema)),
+  postReposOwnerRepoHooks: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/hooks',
+      tags: ['repository'],
+      summary: 'Create a hook',
+      successStatus: 201,
+      successDescription: 'Hook',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        active: z
+          .boolean()
+          .default(false)
+          .meta({ description: 'Whether the webhook should be active upon creation' })
+          .exactOptional(),
+        authorization_header: z
+          .string()
+          .meta({ description: 'Authorization header to include in webhook requests' })
+          .exactOptional(),
+        branch_filter: z
+          .string()
+          .meta({
+            description: 'Branch filter pattern to determine which branches trigger the webhook',
+          })
+          .exactOptional(),
+        config: CreateHookOptionConfigSchema,
+        events: z
+          .array(z.string())
+          .meta({ description: 'List of events that will trigger this webhook' })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({ description: 'Optional human-readable name for the webhook' })
+          .exactOptional(),
+        type: z
+          .enum([
+            'dingtalk',
+            'discord',
+            'gitea',
+            'gogs',
+            'msteams',
+            'slack',
+            'telegram',
+            'feishu',
+            'wechatwork',
+            'packagist',
+          ])
+          .meta({ description: 'The type of the webhook to create' }),
+      }),
+    )
+    .output(HookSchema),
+  getReposOwnerRepoHooksGit: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/hooks/git',
+      tags: ['repository'],
+      summary: 'List the Git hooks in a repository',
+      successDescription: 'GitHookList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(z.array(GitHookSchema)),
+  getReposOwnerRepoHooksGitId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/hooks/git/{id}',
+      tags: ['repository'],
+      summary: 'Get a Git hook',
+      successDescription: 'GitHook',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), id: z.string() }))
+    .output(GitHookSchema),
+  deleteReposOwnerRepoHooksGitId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/hooks/git/{id}',
+      tags: ['repository'],
+      summary: 'Delete a Git hook in a repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), id: z.string() })),
+  patchReposOwnerRepoHooksGitId: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/hooks/git/{id}',
+      tags: ['repository'],
+      summary: 'Edit a Git hook in a repository',
+      successDescription: 'GitHook',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.string(),
+        content: z
+          .string()
+          .meta({ description: 'Content is the new script content for the hook' })
+          .exactOptional(),
+      }),
+    )
+    .output(GitHookSchema),
+  getReposOwnerRepoHooksId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/hooks/{id}',
+      tags: ['repository'],
+      summary: 'Get a hook',
+      successDescription: 'Hook',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(HookSchema),
+  deleteReposOwnerRepoHooksId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/hooks/{id}',
+      tags: ['repository'],
+      summary: 'Delete a hook in a repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), id: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  patchReposOwnerRepoHooksId: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/hooks/{id}',
+      tags: ['repository'],
+      summary: 'Edit a hook in a repository',
+      successDescription: 'Hook',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        active: z
+          .boolean()
+          .meta({ description: 'Whether the webhook is active and will be triggered' })
+          .exactOptional(),
+        authorization_header: z
+          .string()
+          .meta({
+            description:
+              'Authorization header to include in webhook requests, omitted keeps the current value unless the url changes',
+          })
+          .exactOptional(),
+        branch_filter: z
+          .string()
+          .meta({
+            description:
+              'Branch filter pattern to determine which branches trigger the webhook, omitted keeps the current value',
+          })
+          .exactOptional(),
+        config: z
+          .record(z.string(), z.string())
+          .meta({ description: 'Configuration settings for the webhook' })
+          .exactOptional(),
+        events: z
+          .array(z.string())
+          .meta({
+            description:
+              'List of events that trigger this webhook, omitted or empty keeps the current events',
+          })
+          .exactOptional(),
+        name: z.string().meta({ description: 'Optional human-readable name' }).exactOptional(),
+      }),
+    )
+    .output(HookSchema),
+  getReposOwnerRepoHooksIdDeliveries: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/hooks/{id}/deliveries',
+      tags: ['repository'],
+      summary: 'List the deliveries of a hook in a repository',
+      successDescription: 'HookDeliveryList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(HookDeliverySchema)),
+  getReposOwnerRepoHooksIdDeliveriesUuid: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/hooks/{id}/deliveries/{uuid}',
+      tags: ['repository'],
+      summary: 'Get a delivery of a hook in a repository',
+      successDescription: 'HookDelivery',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        uuid: z.string(),
+      }),
+    )
+    .output(HookDeliverySchema),
+  postReposOwnerRepoHooksIdTests: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/hooks/{id}/tests',
+      tags: ['repository'],
+      summary: 'Test a push webhook',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        ref: z.string().exactOptional(),
+      }),
+    ),
+  getReposOwnerRepoIssueConfig: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issue_config',
+      tags: ['repository'],
+      summary: 'Returns the issue config for a repo',
+      successDescription: 'RepoIssueConfig',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(IssueConfigSchema),
+  getReposOwnerRepoIssueConfigValidate: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issue_config/validate',
+      tags: ['repository'],
+      summary: 'Returns the validation information for a issue config',
+      successDescription: 'RepoIssueConfigValidation',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(IssueConfigValidationSchema),
+  getReposOwnerRepoIssueTemplates: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issue_templates',
+      tags: ['repository'],
+      summary: 'Get available issue templates for a repository',
+      successDescription: 'IssueTemplates',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(z.array(IssueTemplateSchema)),
+  getReposOwnerRepoIssues: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues',
+      tags: ['issue'],
+      summary: "List a repository's issues",
+      successDescription: 'IssueList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        state: z.enum(['closed', 'open', 'all']).exactOptional(),
+        labels: z.string().exactOptional(),
+        q: z.string().exactOptional(),
+        type: z.enum(['issues', 'pulls']).exactOptional(),
+        milestones: z.string().exactOptional(),
+        since: z.iso.datetime({ offset: true }).exactOptional(),
+        before: z.iso.datetime({ offset: true }).exactOptional(),
+        created_by: z.string().exactOptional(),
+        assigned_by: z.string().exactOptional(),
+        mentioned_by: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(IssueSchema)),
+  postReposOwnerRepoIssues: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/issues',
+      tags: ['issue'],
+      summary:
+        'Create an issue. If using deadline only the date will be taken into account, and time of day ignored.',
+      successStatus: 201,
+      successDescription: 'Issue',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        assignee: z.string().meta({ description: 'deprecated', deprecated: true }).exactOptional(),
+        assignees: z.array(z.string()).exactOptional(),
+        body: z.string().exactOptional(),
+        closed: z.boolean().exactOptional(),
+        due_date: z.iso.datetime({ offset: true }).exactOptional(),
+        labels: z
+          .array(
+            z
+              .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+              .transform((val) => BigInt(val))
+              .pipe(z.int64()),
+          )
+          .meta({ description: 'list of label ids' })
+          .exactOptional(),
+        milestone: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({ description: 'milestone id' })
+          .exactOptional(),
+        projects: z
+          .array(
+            z
+              .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+              .transform((val) => BigInt(val))
+              .pipe(z.int64()),
+          )
+          .meta({ description: 'list of project ids' })
+          .exactOptional(),
+        ref: z.string().exactOptional(),
+        title: z.string(),
+      }),
+    )
+    .output(IssueSchema),
+  getReposOwnerRepoIssuesComments: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/comments',
+      tags: ['issue'],
+      summary: 'List all comments in a repository',
+      successDescription: 'CommentList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        since: z.iso.datetime({ offset: true }).exactOptional(),
+        before: z.iso.datetime({ offset: true }).exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(CommentSchema)),
+  getReposOwnerRepoIssuesCommentsId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/comments/{id}',
+      tags: ['issue'],
+      summary: 'Get a comment',
+      successDescription: 'Comment',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(CommentSchema),
+  deleteReposOwnerRepoIssuesCommentsId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/comments/{id}',
+      tags: ['issue'],
+      summary: 'Delete a comment',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), id: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  patchReposOwnerRepoIssuesCommentsId: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/issues/comments/{id}',
+      tags: ['issue'],
+      summary: 'Edit a comment',
+      successDescription: 'Comment',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        body: z.string().meta({ description: 'Body is the updated comment text content' }),
+      }),
+    )
+    .output(CommentSchema),
+  getReposOwnerRepoIssuesCommentsIdAssets: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/comments/{id}/assets',
+      tags: ['issue'],
+      summary: "List comment's attachments",
+      successDescription: 'AttachmentList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(z.array(AttachmentSchema)),
+  postReposOwnerRepoIssuesCommentsIdAssets: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/issues/comments/{id}/assets',
+      tags: ['issue'],
+      summary: 'Create a comment attachment',
+      successStatus: 201,
+      successDescription: 'Attachment',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        name: z.string().exactOptional(),
+      }),
+    )
+    .output(AttachmentSchema),
+  getReposOwnerRepoIssuesCommentsIdAssetsAttachmentId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/comments/{id}/assets/{attachment_id}',
+      tags: ['issue'],
+      summary: 'Get a comment attachment',
+      successDescription: 'Attachment',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        attachment_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    )
+    .output(AttachmentSchema),
+  deleteReposOwnerRepoIssuesCommentsIdAssetsAttachmentId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/comments/{id}/assets/{attachment_id}',
+      tags: ['issue'],
+      summary: 'Delete a comment attachment',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        attachment_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  patchReposOwnerRepoIssuesCommentsIdAssetsAttachmentId: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/issues/comments/{id}/assets/{attachment_id}',
+      tags: ['issue'],
+      summary: 'Edit a comment attachment',
+      successStatus: 201,
+      successDescription: 'Attachment',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        attachment_id: z.coerce.bigint().pipe(z.int64()),
+        name: z
+          .string()
+          .meta({ description: 'Name is the new filename for the attachment' })
+          .exactOptional(),
+      }),
+    )
+    .output(AttachmentSchema),
+  getReposOwnerRepoIssuesCommentsIdReactions: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/comments/{id}/reactions',
+      tags: ['issue'],
+      summary: 'Get a list of reactions from a comment of an issue',
+      successDescription: 'ReactionList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(z.array(ReactionSchema)),
+  postReposOwnerRepoIssuesCommentsIdReactions: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/issues/comments/{id}/reactions',
+      tags: ['issue'],
+      summary: 'Add a reaction to a comment of an issue',
+      successDescription: 'Reaction',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        content: z
+          .string()
+          .meta({ description: 'The reaction content (e.g., emoji or reaction type)' })
+          .exactOptional(),
+      }),
+    )
+    .output(ReactionSchema),
+  deleteReposOwnerRepoIssuesCommentsIdReactions: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/comments/{id}/reactions',
+      tags: ['issue'],
+      summary: 'Remove a reaction from a comment of an issue',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        content: z
+          .string()
+          .meta({ description: 'The reaction content (e.g., emoji or reaction type)' })
+          .exactOptional(),
+      }),
+    ),
+  getReposOwnerRepoIssuesPinned: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/pinned',
+      tags: ['repository'],
+      summary: "List a repo's pinned issues",
+      successDescription: 'IssueList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(z.array(IssueSchema)),
+  getReposOwnerRepoIssuesIndex: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/{index}',
+      tags: ['issue'],
+      summary: 'Get an issue',
+      successDescription: 'Issue',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    )
+    .output(IssueSchema),
+  deleteReposOwnerRepoIssuesIndex: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/{index}',
+      tags: ['issue'],
+      summary: 'Delete an issue',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  patchReposOwnerRepoIssuesIndex: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/issues/{index}',
+      tags: ['issue'],
+      summary:
+        'Edit an issue. If using deadline only the date will be taken into account, and time of day ignored.',
+      description:
+        "Pass `content_version` to enable optimistic locking on body edits.\nIf the version doesn't match the current value, the request fails with 409 Conflict.\n",
+      successStatus: 201,
+      successDescription: 'Issue',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        assignee: z.string().meta({ description: 'deprecated', deprecated: true }).exactOptional(),
+        assignees: z.array(z.string()).exactOptional(),
+        body: z.string().exactOptional(),
+        content_version: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({
+            description:
+              'The current version of the issue content to detect conflicts during editing',
+          })
+          .exactOptional(),
+        due_date: z.iso
+          .datetime({ offset: true })
+          .meta({
+            description:
+              'Deadline is the updated due date for the issue, use null or empty string to remove the deadline',
+          })
+          .exactOptional(),
+        milestone: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .exactOptional(),
+        projects: z
+          .array(
+            z
+              .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+              .transform((val) => BigInt(val))
+              .pipe(z.int64()),
+          )
+          .meta({ description: 'list of project ids to set (replaces existing projects)' })
+          .exactOptional(),
+        ref: z.string().exactOptional(),
+        state: z.string().exactOptional(),
+        title: z.string().exactOptional(),
+        unset_due_date: z.boolean().exactOptional(),
+      }),
+    )
+    .output(IssueSchema),
+  getReposOwnerRepoIssuesIndexAssets: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/{index}/assets',
+      tags: ['issue'],
+      summary: "List issue's attachments",
+      successDescription: 'AttachmentList',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    )
+    .output(z.array(AttachmentSchema)),
+  postReposOwnerRepoIssuesIndexAssets: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/issues/{index}/assets',
+      tags: ['issue'],
+      summary: 'Create an issue attachment',
+      successStatus: 201,
+      successDescription: 'Attachment',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        name: z.string().exactOptional(),
+      }),
+    )
+    .output(AttachmentSchema),
+  getReposOwnerRepoIssuesIndexAssetsAttachmentId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/{index}/assets/{attachment_id}',
+      tags: ['issue'],
+      summary: 'Get an issue attachment',
+      successDescription: 'Attachment',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        attachment_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    )
+    .output(AttachmentSchema),
+  deleteReposOwnerRepoIssuesIndexAssetsAttachmentId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/{index}/assets/{attachment_id}',
+      tags: ['issue'],
+      summary: 'Delete an issue attachment',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        attachment_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  patchReposOwnerRepoIssuesIndexAssetsAttachmentId: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/issues/{index}/assets/{attachment_id}',
+      tags: ['issue'],
+      summary: 'Edit an issue attachment',
+      successStatus: 201,
+      successDescription: 'Attachment',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        attachment_id: z.coerce.bigint().pipe(z.int64()),
+        name: z
+          .string()
+          .meta({ description: 'Name is the new filename for the attachment' })
+          .exactOptional(),
+      }),
+    )
+    .output(AttachmentSchema),
+  postReposOwnerRepoIssuesIndexAssignees: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/issues/{index}/assignees',
+      tags: ['issue'],
+      summary: 'Add assignees to an issue',
+      successStatus: 201,
+      successDescription: 'Issue',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        assignees: z.array(z.string()).exactOptional(),
+      }),
+    )
+    .output(IssueSchema),
+  deleteReposOwnerRepoIssuesIndexAssignees: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/{index}/assignees',
+      tags: ['issue'],
+      summary: 'Remove assignees from an issue',
+      successDescription: 'Issue',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        assignees: z.array(z.string()).exactOptional(),
+      }),
+    )
+    .output(IssueSchema),
+  getReposOwnerRepoIssuesIndexAssigneesAssignee: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/{index}/assignees/{assignee}',
+      tags: ['issue'],
+      summary: 'Check if a user can be assigned to an issue',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        assignee: z.string(),
+      }),
+    ),
+  getReposOwnerRepoIssuesIndexBlocks: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/{index}/blocks',
+      tags: ['issue'],
+      summary: 'List issues that are blocked by this issue',
+      successDescription: 'IssueList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(IssueSchema)),
+  postReposOwnerRepoIssuesIndexBlocks: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/issues/{index}/blocks',
+      tags: ['issue'],
+      summary: 'Block the issue given in the body by the issue in path',
+      successStatus: 201,
+      successDescription: 'Issue',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), index: z.string() }))
+    .output(IssueSchema),
+  deleteReposOwnerRepoIssuesIndexBlocks: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/{index}/blocks',
+      tags: ['issue'],
+      summary: 'Unblock the issue given in the body by the issue in path',
+      successDescription: 'Issue',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), index: z.string() }))
+    .output(IssueSchema),
+  getReposOwnerRepoIssuesIndexComments: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/{index}/comments',
+      tags: ['issue'],
+      summary: 'List all comments on an issue',
+      successDescription: 'CommentList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        since: z.iso.datetime({ offset: true }).exactOptional(),
+        before: z.iso.datetime({ offset: true }).exactOptional(),
+      }),
+    )
+    .output(z.array(CommentSchema)),
+  postReposOwnerRepoIssuesIndexComments: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/issues/{index}/comments',
+      tags: ['issue'],
+      summary: 'Add a comment to an issue',
+      successStatus: 201,
+      successDescription: 'Comment',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        body: z.string().meta({ description: 'Body is the comment text content' }),
+      }),
+    )
+    .output(CommentSchema),
+  deleteReposOwnerRepoIssuesIndexCommentsId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/{index}/comments/{id}',
+      tags: ['issue'],
+      summary: 'Delete a comment',
+      deprecated: true,
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  patchReposOwnerRepoIssuesIndexCommentsId: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/issues/{index}/comments/{id}',
+      tags: ['issue'],
+      summary: 'Edit a comment',
+      deprecated: true,
+      successDescription: 'Comment',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        id: z.coerce.bigint().pipe(z.int64()),
+        body: z.string().meta({ description: 'Body is the updated comment text content' }),
+      }),
+    )
+    .output(CommentSchema),
+  postReposOwnerRepoIssuesIndexDeadline: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/issues/{index}/deadline',
+      tags: ['issue'],
+      summary:
+        'Set an issue deadline. If set to null, the deadline is deleted. If using deadline only the date will be taken into account, and time of day ignored.',
+      successStatus: 201,
+      successDescription: 'IssueDeadline',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        due_date: z.iso
+          .datetime({ offset: true })
+          .meta({
+            description:
+              'Deadline is the updated due date for the issue or pull request, use null or empty string to remove the deadline',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(IssueDeadlineSchema),
+  getReposOwnerRepoIssuesIndexDependencies: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/{index}/dependencies',
+      tags: ['issue'],
+      summary: "List an issue's dependencies, i.e all issues that block this issue.",
+      successDescription: 'IssueList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(IssueSchema)),
+  postReposOwnerRepoIssuesIndexDependencies: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/issues/{index}/dependencies',
+      tags: ['issue'],
+      summary: 'Make the issue in the url depend on the issue in the form.',
+      successStatus: 201,
+      successDescription: 'Issue',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), index: z.string() }))
+    .output(IssueSchema),
+  deleteReposOwnerRepoIssuesIndexDependencies: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/{index}/dependencies',
+      tags: ['issue'],
+      summary: 'Remove an issue dependency',
+      successDescription: 'Issue',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), index: z.string() }))
+    .output(IssueSchema),
+  getReposOwnerRepoIssuesIndexLabels: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/{index}/labels',
+      tags: ['issue'],
+      summary: "Get an issue's labels",
+      successDescription: 'LabelList',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    )
+    .output(z.array(LabelSchema)),
+  postReposOwnerRepoIssuesIndexLabels: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/issues/{index}/labels',
+      tags: ['issue'],
+      summary: 'Add a label to an issue',
+      successDescription: 'LabelList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        labels: z
+          .array(z.any())
+          .meta({
+            description:
+              'Labels can be a list of integers representing label IDs\nor a list of strings representing label names.\nIf a repository label and an organization label share a name,\nthe repository label is used.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(LabelSchema)),
+  putReposOwnerRepoIssuesIndexLabels: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/issues/{index}/labels',
+      tags: ['issue'],
+      summary: "Replace an issue's labels",
+      successDescription: 'LabelList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        labels: z
+          .array(z.any())
+          .meta({
+            description:
+              'Labels can be a list of integers representing label IDs\nor a list of strings representing label names.\nIf a repository label and an organization label share a name,\nthe repository label is used.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(LabelSchema)),
+  deleteReposOwnerRepoIssuesIndexLabels: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/{index}/labels',
+      tags: ['issue'],
+      summary: 'Remove all labels from an issue',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  deleteReposOwnerRepoIssuesIndexLabelsId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/{index}/labels/{id}',
+      tags: ['issue'],
+      summary: 'Remove a label from an issue',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  putReposOwnerRepoIssuesIndexLock: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/issues/{index}/lock',
+      tags: ['issue'],
+      summary: 'Lock an issue',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        lock_reason: z.string().exactOptional(),
+      }),
+    ),
+  deleteReposOwnerRepoIssuesIndexLock: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/{index}/lock',
+      tags: ['issue'],
+      summary: 'Unlock an issue',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  postReposOwnerRepoIssuesIndexPin: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/issues/{index}/pin',
+      tags: ['issue'],
+      summary: 'Pin an Issue',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  deleteReposOwnerRepoIssuesIndexPin: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/{index}/pin',
+      tags: ['issue'],
+      summary: 'Unpin an Issue',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  patchReposOwnerRepoIssuesIndexPinPosition: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/issues/{index}/pin/{position}',
+      tags: ['issue'],
+      summary: 'Moves the Pin to the given Position',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        position: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  getReposOwnerRepoIssuesIndexReactions: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/{index}/reactions',
+      tags: ['issue'],
+      summary: 'Get a list reactions of an issue',
+      successDescription: 'ReactionList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ReactionSchema)),
+  postReposOwnerRepoIssuesIndexReactions: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/issues/{index}/reactions',
+      tags: ['issue'],
+      summary: 'Add a reaction to an issue',
+      successDescription: 'Reaction',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        content: z
+          .string()
+          .meta({ description: 'The reaction content (e.g., emoji or reaction type)' })
+          .exactOptional(),
+      }),
+    )
+    .output(ReactionSchema),
+  deleteReposOwnerRepoIssuesIndexReactions: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/{index}/reactions',
+      tags: ['issue'],
+      summary: 'Remove a reaction from an issue',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        content: z
+          .string()
+          .meta({ description: 'The reaction content (e.g., emoji or reaction type)' })
+          .exactOptional(),
+      }),
+    ),
+  deleteReposOwnerRepoIssuesIndexStopwatchDelete: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/{index}/stopwatch/delete',
+      tags: ['issue'],
+      summary: "Delete an issue's existing stopwatch.",
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  postReposOwnerRepoIssuesIndexStopwatchStart: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/issues/{index}/stopwatch/start',
+      tags: ['issue'],
+      summary: 'Start stopwatch on an issue.',
+      successStatus: 201,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  postReposOwnerRepoIssuesIndexStopwatchStop: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/issues/{index}/stopwatch/stop',
+      tags: ['issue'],
+      summary: "Stop an issue's existing stopwatch.",
+      successStatus: 201,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  getReposOwnerRepoIssuesIndexSubscriptions: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/{index}/subscriptions',
+      tags: ['issue'],
+      summary: 'Get users who subscribed on an issue.',
+      successDescription: 'UserList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema)),
+  getReposOwnerRepoIssuesIndexSubscriptionsCheck: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/{index}/subscriptions/check',
+      tags: ['issue'],
+      summary: 'Check if user is subscribed to an issue',
+      successDescription: 'WatchInfo',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    )
+    .output(WatchInfoSchema),
+  putReposOwnerRepoIssuesIndexSubscriptionsUser: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/issues/{index}/subscriptions/{user}',
+      tags: ['issue'],
+      summary: 'Subscribe user to issue',
+      successDescription: 'Already subscribed',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        user: z.string(),
+      }),
+    ),
+  deleteReposOwnerRepoIssuesIndexSubscriptionsUser: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/{index}/subscriptions/{user}',
+      tags: ['issue'],
+      summary: 'Unsubscribe user from issue',
+      successDescription: 'Already unsubscribed',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        user: z.string(),
+      }),
+    ),
+  getReposOwnerRepoIssuesIndexTimeline: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/{index}/timeline',
+      tags: ['issue'],
+      summary: 'List all comments and events on an issue',
+      successDescription: 'TimelineList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        since: z.iso.datetime({ offset: true }).exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        before: z.iso.datetime({ offset: true }).exactOptional(),
+      }),
+    )
+    .output(z.array(TimelineCommentSchema)),
+  getReposOwnerRepoIssuesIndexTimes: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/issues/{index}/times',
+      tags: ['issue'],
+      summary: "List an issue's tracked times",
+      successDescription: 'TrackedTimeList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        user: z.string().exactOptional(),
+        since: z.iso.datetime({ offset: true }).exactOptional(),
+        before: z.iso.datetime({ offset: true }).exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(TrackedTimeSchema)),
+  postReposOwnerRepoIssuesIndexTimes: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/issues/{index}/times',
+      tags: ['issue'],
+      summary: 'Add tracked time to a issue',
+      successDescription: 'TrackedTime',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        created: z.iso.datetime({ offset: true }).exactOptional(),
+        time: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({ description: 'time in seconds' }),
+        user_name: z
+          .string()
+          .meta({
+            description: 'username of the user who spent the time working on the issue (optional)',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(TrackedTimeSchema),
+  deleteReposOwnerRepoIssuesIndexTimes: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/{index}/times',
+      tags: ['issue'],
+      summary: 'Reset a tracked time of an issue',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  deleteReposOwnerRepoIssuesIndexTimesId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/issues/{index}/times/{id}',
+      tags: ['issue'],
+      summary: 'Delete specific tracked time',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  getReposOwnerRepoKeys: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/keys',
+      tags: ['repository'],
+      summary: "List a repository's keys",
+      successDescription: 'DeployKeyList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        key_id: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        fingerprint: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(DeployKeySchema)),
+  postReposOwnerRepoKeys: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/keys',
+      tags: ['repository'],
+      summary: 'Add a key to a repository',
+      successStatus: 201,
+      successDescription: 'DeployKey',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        key: z.string().meta({ description: 'An armored SSH key to add' }),
+        read_only: z
+          .boolean()
+          .meta({ description: 'Describe if the key has only read access or read/write' })
+          .exactOptional(),
+        title: z.string().meta({ description: 'Title of the key to add' }),
+      }),
+    )
+    .output(DeployKeySchema),
+  postReposOwnerRepoKeysTokens: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/keys/tokens',
+      tags: ['repository'],
+      summary: 'Add a deploy token to a repository, it authenticates git over HTTPS',
+      successStatus: 201,
+      successDescription: 'DeployKey',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        read_only: z
+          .boolean()
+          .meta({ description: 'Describe if the token has only read access or read/write' })
+          .exactOptional(),
+        title: z.string().meta({ description: 'Title of the token to add' }),
+      }),
+    )
+    .output(DeployKeySchema),
+  getReposOwnerRepoKeysId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/keys/{id}',
+      tags: ['repository'],
+      summary: "Get a repository's key by id",
+      successDescription: 'DeployKey',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(DeployKeySchema),
+  deleteReposOwnerRepoKeysId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/keys/{id}',
+      tags: ['repository'],
+      summary: 'Delete a key from a repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), id: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  getReposOwnerRepoLabels: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/labels',
+      tags: ['issue'],
+      summary: "Get all of a repository's labels",
+      successDescription: 'LabelList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(LabelSchema)),
+  postReposOwnerRepoLabels: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/labels',
+      tags: ['issue'],
+      summary: 'Create a label',
+      successStatus: 201,
+      successDescription: 'Label',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        color: z.string().meta({ examples: ['#00aabb'] }),
+        description: z
+          .string()
+          .meta({
+            description: "Description provides additional context about the label's purpose",
+          })
+          .exactOptional(),
+        exclusive: z
+          .boolean()
+          .meta({ examples: [false] })
+          .exactOptional(),
+        is_archived: z
+          .boolean()
+          .meta({ examples: [false] })
+          .exactOptional(),
+        name: z.string().meta({ description: 'Name is the display name for the new label' }),
+      }),
+    )
+    .output(LabelSchema),
+  getReposOwnerRepoLabelsId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/labels/{id}',
+      tags: ['issue'],
+      summary: 'Get a single label',
+      successDescription: 'Label',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), id: z.string() }))
+    .output(LabelSchema),
+  deleteReposOwnerRepoLabelsId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/labels/{id}',
+      tags: ['issue'],
+      summary: 'Delete a label',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), id: z.string() })),
+  patchReposOwnerRepoLabelsId: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/labels/{id}',
+      tags: ['issue'],
+      summary: 'Update a label',
+      successDescription: 'Label',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.string(),
+        color: z
+          .string()
+          .meta({ examples: ['#00aabb'] })
+          .exactOptional(),
+        description: z
+          .string()
+          .meta({
+            description: "Description provides additional context about the label's purpose",
+          })
+          .exactOptional(),
+        exclusive: z
+          .boolean()
+          .meta({ examples: [false] })
+          .exactOptional(),
+        is_archived: z
+          .boolean()
+          .meta({ examples: [false] })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({ description: 'Name is the new display name for the label' })
+          .exactOptional(),
+      }),
+    )
+    .output(LabelSchema),
+  getReposOwnerRepoLanguages: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/languages',
+      tags: ['repository'],
+      summary: 'Get languages and number of bytes of code written',
+      successDescription: 'LanguageStatistics',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(
+      z.record(
+        z.string(),
+        z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64()),
+      ),
+    ),
+  getReposOwnerRepoLicenses: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/licenses',
+      tags: ['repository'],
+      summary: 'Get repo licenses',
+      successDescription: 'LicensesList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(z.array(z.string())),
+  getReposOwnerRepoMediaFilepath: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/media/{filepath}',
+      tags: ['repository'],
+      summary: "Get a file or it's LFS object from a repository",
+      successDescription: 'Returns raw file content.',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        filepath: z.string(),
+        ref: z.string().exactOptional(),
+      }),
+    ),
+  getReposOwnerRepoMergeQueueBranch: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/merge-queue/{branch}',
+      tags: ['repository'],
+      summary: 'List the merge queue of a branch in merge order',
+      successDescription: 'MergeQueueEntryList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        branch: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(MergeQueueEntrySchema)),
+  deleteReposOwnerRepoMergeQueueBranch: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/merge-queue/{branch}',
+      tags: ['repository'],
+      summary: 'Remove all pull requests from the merge queue of a branch',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), branch: z.string() })),
+  postReposOwnerRepoMergeUpstream: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/merge-upstream',
+      tags: ['repository'],
+      summary: 'Merge a branch from upstream',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        branch: z.string().exactOptional(),
+        ff_only: z.boolean().exactOptional(),
+      }),
+    )
+    .output(MergeUpstreamResponseSchema),
+  getReposOwnerRepoMilestones: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/milestones',
+      tags: ['issue'],
+      summary: "Get all of a repository's opened milestones",
+      successDescription: 'MilestoneList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        state: z.string().exactOptional(),
+        name: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(MilestoneSchema)),
+  postReposOwnerRepoMilestones: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/milestones',
+      tags: ['issue'],
+      summary: 'Create a milestone',
+      successStatus: 201,
+      successDescription: 'Milestone',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        description: z
+          .string()
+          .meta({ description: 'Description provides details about the milestone' })
+          .exactOptional(),
+        due_on: z.iso
+          .datetime({ offset: true })
+          .meta({ description: 'Deadline is the due date for the milestone' })
+          .exactOptional(),
+        state: StateTypeSchema.meta({
+          description: 'State indicates the initial state of the milestone',
+        }).exactOptional(),
+        title: z
+          .string()
+          .meta({ description: 'Title is the title of the new milestone' })
+          .exactOptional(),
+      }),
+    )
+    .output(MilestoneSchema),
+  getReposOwnerRepoMilestonesId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/milestones/{id}',
+      tags: ['issue'],
+      summary: 'Get a milestone',
+      successDescription: 'Milestone',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), id: z.string() }))
+    .output(MilestoneSchema),
+  deleteReposOwnerRepoMilestonesId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/milestones/{id}',
+      tags: ['issue'],
+      summary: 'Delete a milestone',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), id: z.string() })),
+  patchReposOwnerRepoMilestonesId: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/milestones/{id}',
+      tags: ['issue'],
+      summary: 'Update a milestone',
+      successDescription: 'Milestone',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.string(),
+        description: z
+          .string()
+          .meta({ description: 'Description provides updated details about the milestone' })
+          .exactOptional(),
+        due_on: z.iso
+          .datetime({ offset: true })
+          .meta({
+            description:
+              'Deadline is the due date for the milestone, use null or empty string to remove the deadline',
+          })
+          .exactOptional(),
+        state: StateTypeSchema.meta({
+          description: 'State indicates the updated state of the milestone',
+        }).exactOptional(),
+        title: z
+          .string()
+          .meta({ description: 'Title is the updated title of the milestone' })
+          .exactOptional(),
+      }),
+    )
+    .output(MilestoneSchema),
+  postReposOwnerRepoMirrorSync: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/mirror-sync',
+      tags: ['repository'],
+      summary: 'Sync a mirrored repository',
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() })),
+  getReposOwnerRepoNewPinAllowed: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/new_pin_allowed',
+      tags: ['repository'],
+      summary: 'Returns if new Issue Pins are allowed',
+      successDescription: 'RepoNewIssuePinsAllowed',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(NewIssuePinsAllowedSchema),
+  getReposOwnerRepoNotifications: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/notifications',
+      tags: ['notification'],
+      summary: "List users's notification threads on a specific repo",
+      successDescription: 'NotificationThreadList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        all: z.stringbool().exactOptional(),
+        'status-types': z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        'subject-type': z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.enum(['issue', 'pull', 'commit', 'repository'])),
+          )
+          .exactOptional(),
+        since: z.iso.datetime({ offset: true }).exactOptional(),
+        before: z.iso.datetime({ offset: true }).exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(NotificationThreadSchema)),
+  putReposOwnerRepoNotifications: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/notifications',
+      tags: ['notification'],
+      summary: 'Mark notification threads as read, pinned or unread on a specific repo',
+      successStatus: 205,
+      successDescription: 'NotificationThreadList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        all: z.string().exactOptional(),
+        'status-types': z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        'to-status': z.string().exactOptional(),
+        last_read_at: z.iso.datetime({ offset: true }).exactOptional(),
+      }),
+    )
+    .output(z.array(NotificationThreadSchema)),
+  getReposOwnerRepoProjects: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/projects',
+      tags: ['repository'],
+      summary: "List a repository's projects",
+      successDescription: 'ProjectList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        state: z.enum(['open', 'closed', 'all']).default('open').exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ProjectSchema)),
+  postReposOwnerRepoProjects: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/projects',
+      tags: ['repository'],
+      summary: 'Create a project owned by a repository',
+      successStatus: 201,
+      successDescription: 'Project',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        card_type: z
+          .string()
+          .meta({ description: 'Card type: "text_only" or "images_and_text"' })
+          .exactOptional(),
+        description: z.string().exactOptional(),
+        template_type: z
+          .string()
+          .meta({ description: 'Template type: "none", "basic_kanban" or "bug_triage"' })
+          .exactOptional(),
+        title: z.string(),
+      }),
+    )
+    .output(ProjectSchema),
+  getReposOwnerRepoProjectsId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/projects/{id}',
+      tags: ['repository'],
+      summary: 'Get a project',
+      successDescription: 'Project',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(ProjectSchema),
+  deleteReposOwnerRepoProjectsId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/projects/{id}',
+      tags: ['repository'],
+      summary: 'Delete a project',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), id: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  patchReposOwnerRepoProjectsId: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/projects/{id}',
+      tags: ['repository'],
+      summary: 'Edit a project',
+      successDescription: 'Project',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        card_type: z
+          .string()
+          .meta({ description: 'Card type: "text_only" or "images_and_text"' })
+          .exactOptional(),
+        description: z.string().exactOptional(),
+        state: StateTypeSchema.exactOptional(),
+        title: z.string().exactOptional(),
+      }),
+    )
+    .output(ProjectSchema),
+  getReposOwnerRepoProjectsIdColumns: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/projects/{id}/columns',
+      tags: ['repository'],
+      summary: "List a project's columns",
+      successDescription: 'ProjectColumnList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ProjectColumnSchema)),
+  postReposOwnerRepoProjectsIdColumns: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/projects/{id}/columns',
+      tags: ['repository'],
+      summary: 'Create a column in a project',
+      successStatus: 201,
+      successDescription: 'ProjectColumn',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        color: z
+          .string()
+          .meta({ description: 'Column color in 6-digit hex format, e.g. #FF0000' })
+          .exactOptional(),
+        title: z.string(),
+      }),
+    )
+    .output(ProjectColumnSchema),
+  postReposOwnerRepoProjectsIdColumnsMove: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/projects/{id}/columns/move',
+      tags: ['repository'],
+      summary: "Reorder a project's columns",
+      description:
+        'Reorders every column of the project at once. The body lists all column IDs in their new order.',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_ids: z
+          .array(
+            z
+              .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+              .transform((val) => BigInt(val))
+              .pipe(z.int64()),
+          )
+          .meta({
+            description: 'Every column ID of the project, in the desired left-to-right order',
+          }),
+      }),
+    ),
+  getReposOwnerRepoProjectsIdColumnsColumnId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/projects/{id}/columns/{column_id}',
+      tags: ['repository'],
+      summary: 'Get a project column',
+      successDescription: 'ProjectColumn',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    )
+    .output(ProjectColumnSchema),
+  deleteReposOwnerRepoProjectsIdColumnsColumnId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/projects/{id}/columns/{column_id}',
+      tags: ['repository'],
+      summary: 'Delete a project column',
+      description:
+        'The default column cannot be deleted while it is still the column new issues land in.',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  patchReposOwnerRepoProjectsIdColumnsColumnId: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/projects/{id}/columns/{column_id}',
+      tags: ['repository'],
+      summary: 'Edit a project column',
+      successDescription: 'ProjectColumn',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+        color: z
+          .string()
+          .meta({ description: 'Column color in 6-digit hex format, e.g. #FF0000' })
+          .exactOptional(),
+        sorting: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({ description: 'Position of the column within the project, between -128 and 127' })
+          .exactOptional(),
+        title: z.string().exactOptional(),
+      }),
+    )
+    .output(ProjectColumnSchema),
+  postReposOwnerRepoProjectsIdColumnsColumnIdDefault: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/projects/{id}/columns/{column_id}/default',
+      tags: ['repository'],
+      summary: "Set a project's default column",
+      description: 'The default column is where newly assigned issues land.',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  getReposOwnerRepoProjectsIdColumnsColumnIdIssues: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/projects/{id}/columns/{column_id}/issues',
+      tags: ['repository'],
+      summary: 'List the issues in a project column',
+      successDescription: 'IssueList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(IssueSchema)),
+  postReposOwnerRepoProjectsIdColumnsColumnIdIssuesIssueId: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/projects/{id}/columns/{column_id}/issues/{issue_id}',
+      tags: ['repository'],
+      summary: 'Add an issue to a project column',
+      description:
+        'Assigns the issue to the project if it is not a member yet, then places it in the column.',
+      successStatus: 201,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+        issue_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  deleteReposOwnerRepoProjectsIdColumnsColumnIdIssuesIssueId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/projects/{id}/columns/{column_id}/issues/{issue_id}',
+      tags: ['repository'],
+      summary: 'Remove an issue from a project column',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+        issue_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  postReposOwnerRepoProjectsIdIssuesIssueIdMove: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/projects/{id}/issues/{issue_id}/move',
+      tags: ['repository'],
+      summary: "Move an issue between a project's columns",
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        issue_id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({ description: 'Target column to move the issue into' }),
+        sorting: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({
+            description:
+              'Position within the column, ascending. Omit to append. Negative values sort above\nthe rest, equal values are ordered newest first.',
+          })
+          .exactOptional(),
+      }),
+    ),
+  getReposOwnerRepoProjectsIdWorkflows: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/projects/{id}/workflows',
+      tags: ['repository'],
+      summary: "List a project's workflows",
+      successDescription: 'ProjectWorkflowList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ProjectWorkflowSchema)),
+  postReposOwnerRepoProjectsIdWorkflows: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/projects/{id}/workflows',
+      tags: ['repository'],
+      summary: 'Create a project workflow',
+      successStatus: 201,
+      successDescription: 'ProjectWorkflow',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        actions: ProjectWorkflowActionsSchema.exactOptional(),
+        enabled: z.boolean().meta({ description: 'defaults to true' }).exactOptional(),
+        event: z.string(),
+        filters: ProjectWorkflowFiltersSchema.exactOptional(),
+      }),
+    )
+    .output(ProjectWorkflowSchema),
+  getReposOwnerRepoProjectsIdWorkflowsWorkflowId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/projects/{id}/workflows/{workflow_id}',
+      tags: ['repository'],
+      summary: 'Get a project workflow',
+      successDescription: 'ProjectWorkflow',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        workflow_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    )
+    .output(ProjectWorkflowSchema),
+  deleteReposOwnerRepoProjectsIdWorkflowsWorkflowId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/projects/{id}/workflows/{workflow_id}',
+      tags: ['repository'],
+      summary: 'Delete a project workflow',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        workflow_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  patchReposOwnerRepoProjectsIdWorkflowsWorkflowId: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/projects/{id}/workflows/{workflow_id}',
+      tags: ['repository'],
+      summary: 'Edit a project workflow',
+      successDescription: 'ProjectWorkflow',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        workflow_id: z.coerce.bigint().pipe(z.int64()),
+        actions: ProjectWorkflowActionsSchema.exactOptional(),
+        enabled: z.boolean().exactOptional(),
+        filters: ProjectWorkflowFiltersSchema.exactOptional(),
+      }),
+    )
+    .output(ProjectWorkflowSchema),
+  getReposOwnerRepoPulls: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/pulls',
+      tags: ['repository'],
+      summary: "List a repo's pull requests",
+      successDescription: 'PullRequestList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        base_branch: z.string().exactOptional(),
+        state: z.enum(['open', 'closed', 'all']).default('open').exactOptional(),
+        sort: z
+          .enum([
+            'oldest',
+            'recentupdate',
+            'recentclose',
+            'leastupdate',
+            'mostcomment',
+            'leastcomment',
+            'priority',
+          ])
+          .exactOptional(),
+        milestone: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        labels: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.coerce.bigint().pipe(z.int64())),
+          )
+          .exactOptional(),
+        poster: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int().min(1),
+          )
+          .default(1)
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int().min(0),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(PullRequestSchema)),
+  postReposOwnerRepoPulls: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/pulls',
+      tags: ['repository'],
+      summary: 'Create a pull request',
+      successStatus: 201,
+      successDescription: 'PullRequest',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        allow_maintainer_edit: z
+          .boolean()
+          .meta({ description: 'Whether maintainers can edit the pull request' })
+          .exactOptional(),
+        assignee: z.string().meta({ description: 'The primary assignee username' }).exactOptional(),
+        assignees: z
+          .array(z.string())
+          .meta({ description: 'The list of assignee usernames' })
+          .exactOptional(),
+        base: z
+          .string()
+          .meta({ description: 'The base branch for the pull request' })
+          .exactOptional(),
+        body: z
+          .string()
+          .meta({ description: 'The description body of the pull request' })
+          .exactOptional(),
+        due_date: z.iso.datetime({ offset: true }).exactOptional(),
+        head: z
+          .string()
+          .meta({
+            description:
+              "The head branch for the pull request, it could be a branch name on the base repository or\na form like `<username>:<branch>` which refers to the user's fork repository's branch.",
+          })
+          .exactOptional(),
+        labels: z
+          .array(
+            z
+              .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+              .transform((val) => BigInt(val))
+              .pipe(z.int64()),
+          )
+          .meta({ description: 'The list of label IDs to assign to the pull request' })
+          .exactOptional(),
+        milestone: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({ description: 'The milestone ID to assign to the pull request' })
+          .exactOptional(),
+        reviewers: z
+          .array(z.string())
+          .meta({ description: 'The list of reviewer usernames' })
+          .exactOptional(),
+        team_reviewers: z
+          .array(z.string())
+          .meta({ description: 'The list of team reviewer names' })
+          .exactOptional(),
+        title: z.string().meta({ description: 'The title of the pull request' }).exactOptional(),
+      }),
+    )
+    .output(PullRequestSchema),
+  postReposOwnerRepoPullsCommentsIdResolve: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/pulls/comments/{id}/resolve',
+      tags: ['repository'],
+      summary: 'Resolve a pull request review comment',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), id: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  postReposOwnerRepoPullsCommentsIdUnresolve: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/pulls/comments/{id}/unresolve',
+      tags: ['repository'],
+      summary: 'Unresolve a pull request review comment',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), id: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  getReposOwnerRepoPullsPinned: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/pulls/pinned',
+      tags: ['repository'],
+      summary: "List a repo's pinned pull requests",
+      successDescription: 'PullRequestList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(z.array(PullRequestSchema)),
+  getReposOwnerRepoPullsBaseHead: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/pulls/{base}/{head}',
+      tags: ['repository'],
+      summary: 'Get a pull request by base and head',
+      successDescription: 'PullRequest',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), base: z.string(), head: z.string() }))
+    .output(PullRequestSchema),
+  getReposOwnerRepoPullsIndex: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/pulls/{index}',
+      tags: ['repository'],
+      summary: 'Get a pull request',
+      successDescription: 'PullRequest',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    )
+    .output(PullRequestSchema),
+  patchReposOwnerRepoPullsIndex: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/pulls/{index}',
+      tags: ['repository'],
+      summary:
+        'Update a pull request. If using deadline only the date will be taken into account, and time of day ignored.',
+      successStatus: 201,
+      successDescription: 'PullRequest',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        allow_maintainer_edit: z
+          .boolean()
+          .meta({ description: 'Whether to allow maintainer edits' })
+          .exactOptional(),
+        assignee: z
+          .string()
+          .meta({ description: 'The new primary assignee username' })
+          .exactOptional(),
+        assignees: z
+          .array(z.string())
+          .meta({ description: 'The new list of assignee usernames' })
+          .exactOptional(),
+        base: z
+          .string()
+          .meta({ description: 'The new base branch for the pull request' })
+          .exactOptional(),
+        body: z
+          .string()
+          .meta({ description: 'The new description body for the pull request' })
+          .exactOptional(),
+        content_version: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({
+            description:
+              'The current version of the pull request content to detect conflicts during editing',
+          })
+          .exactOptional(),
+        due_date: z.iso
+          .datetime({ offset: true })
+          .meta({
+            description:
+              'Deadline is the updated due date for the pull request, use null or empty string to remove the deadline',
+          })
+          .exactOptional(),
+        labels: z
+          .array(
+            z
+              .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+              .transform((val) => BigInt(val))
+              .pipe(z.int64()),
+          )
+          .meta({ description: 'The new list of label IDs for the pull request' })
+          .exactOptional(),
+        milestone: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({ description: 'The new milestone ID for the pull request' })
+          .exactOptional(),
+        state: z
+          .string()
+          .meta({ description: 'The new state for the pull request' })
+          .exactOptional(),
+        title: z
+          .string()
+          .meta({ description: 'The new title for the pull request' })
+          .exactOptional(),
+        unset_due_date: z
+          .boolean()
+          .meta({ description: 'Whether to remove the current deadline' })
+          .exactOptional(),
+      }),
+    )
+    .output(PullRequestSchema),
+  getReposOwnerRepoPullsIndexDiffType: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/pulls/{index}.{diffType}',
+      tags: ['repository'],
+      summary: 'Get a pull request diff or patch',
+      successDescription: 'APIString is a string response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        diffType: z.enum(['diff', 'patch']),
+        binary: z.stringbool().exactOptional(),
+      }),
+    )
+    .output(z.string()),
+  postReposOwnerRepoPullsIndexCommentsIdReplies: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/pulls/{index}/comments/{id}/replies',
+      tags: ['repository'],
+      summary: 'Reply to a pull request review comment',
+      successStatus: 201,
+      successDescription: 'PullComment',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        id: z.coerce.bigint().pipe(z.int64()),
+        body: z.string().exactOptional(),
+      }),
+    )
+    .output(PullReviewCommentSchema),
+  getReposOwnerRepoPullsIndexCommits: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/pulls/{index}/commits',
+      tags: ['repository'],
+      summary: 'Get commits for a pull request',
+      successDescription: 'CommitList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        verification: z.stringbool().exactOptional(),
+        files: z.stringbool().exactOptional(),
+      }),
+    )
+    .output(z.array(CommitSchema)),
+  getReposOwnerRepoPullsIndexFiles: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/pulls/{index}/files',
+      tags: ['repository'],
+      summary: 'Get changed files for a pull request',
+      successDescription: 'ChangedFileList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        'skip-to': z.string().exactOptional(),
+        whitespace: z
+          .enum(['ignore-all', 'ignore-change', 'ignore-eol', 'show-all'])
+          .exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ChangedFileSchema)),
+  getReposOwnerRepoPullsIndexMerge: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/pulls/{index}/merge',
+      tags: ['repository'],
+      summary: 'Check if a pull request has been merged',
+      successStatus: 204,
+      successDescription: 'pull request has been merged',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  postReposOwnerRepoPullsIndexMerge: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/pulls/{index}/merge',
+      tags: ['repository'],
+      summary: 'Merge a pull request',
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        delete_branch_after_merge: z.boolean().exactOptional(),
+        do: z.enum([
+          'merge',
+          'rebase',
+          'rebase-merge',
+          'squash',
+          'fast-forward-only',
+          'manually-merged',
+        ]),
+        force_merge: z.boolean().exactOptional(),
+        head_commit_id: z.string().exactOptional(),
+        merge_commit_id: z.string().exactOptional(),
+        merge_message_field: z.string().exactOptional(),
+        merge_title_field: z.string().exactOptional(),
+        merge_when_checks_succeed: z
+          .boolean()
+          .meta({
+            description:
+              'Merge once branch protection requirements like required status checks and approvals are met. Other checks are not awaited.',
+          })
+          .exactOptional(),
+      }),
+    ),
+  deleteReposOwnerRepoPullsIndexMerge: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/pulls/{index}/merge',
+      tags: ['repository'],
+      summary: 'Cancel the scheduled auto merge for the given pull request',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  getReposOwnerRepoPullsIndexMergeQueue: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/pulls/{index}/merge-queue',
+      tags: ['repository'],
+      summary: 'Get the merge queue entry of a pull request',
+      successDescription: 'MergeQueueEntry',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    )
+    .output(MergeQueueEntrySchema),
+  postReposOwnerRepoPullsIndexMergeQueue: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/pulls/{index}/merge-queue',
+      tags: ['repository'],
+      summary: 'Add a pull request to the merge queue of its base branch',
+      successDescription: 'MergeQueueEntry',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        head_commit_id: z
+          .string()
+          .meta({ description: 'Only add the pull request if its head is still this commit' })
+          .exactOptional(),
+        jump: z
+          .boolean()
+          .meta({
+            description:
+              'Put the pull request at the front of the queue, even if already queued, requires repository admin',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(MergeQueueEntrySchema),
+  deleteReposOwnerRepoPullsIndexMergeQueue: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/pulls/{index}/merge-queue',
+      tags: ['repository'],
+      summary: 'Remove a pull request from the merge queue',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), index: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  postReposOwnerRepoPullsIndexRequestedReviewers: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/pulls/{index}/requested_reviewers',
+      tags: ['repository'],
+      summary: 'create review requests for a pull request',
+      successStatus: 201,
+      successDescription: 'PullReviewList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        reviewers: z.array(z.string()).exactOptional(),
+        team_reviewers: z.array(z.string()).exactOptional(),
+      }),
+    )
+    .output(z.array(PullReviewSchema)),
+  deleteReposOwnerRepoPullsIndexRequestedReviewers: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/pulls/{index}/requested_reviewers',
+      tags: ['repository'],
+      summary: 'cancel review requests for a pull request',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        reviewers: z.array(z.string()).exactOptional(),
+        team_reviewers: z.array(z.string()).exactOptional(),
+      }),
+    ),
+  getReposOwnerRepoPullsIndexReviews: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/pulls/{index}/reviews',
+      tags: ['repository'],
+      summary: 'List all reviews for a pull request',
+      successDescription: 'PullReviewList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(PullReviewSchema)),
+  postReposOwnerRepoPullsIndexReviews: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/pulls/{index}/reviews',
+      tags: ['repository'],
+      summary: 'Create a review to a pull request',
+      successDescription: 'PullReview',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        body: z.string().exactOptional(),
+        comments: z.array(CreatePullReviewCommentSchema).exactOptional(),
+        commit_id: z.string().exactOptional(),
+        event: ReviewStateTypeSchema.exactOptional(),
+      }),
+    )
+    .output(PullReviewSchema),
+  getReposOwnerRepoPullsIndexReviewsId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/pulls/{index}/reviews/{id}',
+      tags: ['repository'],
+      summary: 'Get a specific review for a pull request',
+      successDescription: 'PullReview',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    )
+    .output(PullReviewSchema),
+  postReposOwnerRepoPullsIndexReviewsId: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/pulls/{index}/reviews/{id}',
+      tags: ['repository'],
+      summary: 'Submit a pending review to a pull request',
+      successDescription: 'PullReview',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        id: z.coerce.bigint().pipe(z.int64()),
+        body: z.string().exactOptional(),
+        event: ReviewStateTypeSchema.exactOptional(),
+      }),
+    )
+    .output(PullReviewSchema),
+  putReposOwnerRepoPullsIndexReviewsId: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/pulls/{index}/reviews/{id}',
+      tags: ['repository'],
+      summary: 'Update the body of a submitted review',
+      successDescription: 'PullReview',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        id: z.coerce.bigint().pipe(z.int64()),
+        body: z.string(),
+      }),
+    )
+    .output(PullReviewSchema),
+  deleteReposOwnerRepoPullsIndexReviewsId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/pulls/{index}/reviews/{id}',
+      tags: ['repository'],
+      summary: 'Delete a specific review from a pull request',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  getReposOwnerRepoPullsIndexReviewsIdComments: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/pulls/{index}/reviews/{id}/comments',
+      tags: ['repository'],
+      summary: 'Get a specific review for a pull request',
+      successDescription: 'PullCommentList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    )
+    .output(z.array(PullReviewCommentSchema)),
+  postReposOwnerRepoPullsIndexReviewsIdDismissals: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/pulls/{index}/reviews/{id}/dismissals',
+      tags: ['repository'],
+      summary: 'Dismiss a review for a pull request',
+      successDescription: 'PullReview',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        id: z.coerce.bigint().pipe(z.int64()),
+        message: z.string().exactOptional(),
+        priors: z.boolean().exactOptional(),
+      }),
+    )
+    .output(PullReviewSchema),
+  postReposOwnerRepoPullsIndexReviewsIdUndismissals: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/pulls/{index}/reviews/{id}/undismissals',
+      tags: ['repository'],
+      summary: 'Cancel to dismiss a review for a pull request',
+      successDescription: 'PullReview',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    )
+    .output(PullReviewSchema),
+  postReposOwnerRepoPullsIndexUpdate: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/pulls/{index}/update',
+      tags: ['repository'],
+      summary: "Merge PR's baseBranch into headBranch",
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        index: z.coerce.bigint().pipe(z.int64()),
+        style: z.enum(['merge', 'rebase']).exactOptional(),
+      }),
+    ),
+  getReposOwnerRepoPushMirrors: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/push_mirrors',
+      tags: ['repository'],
+      summary: 'Get all push mirrors of the repository',
+      successDescription: 'PushMirrorList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(PushMirrorSchema)),
+  postReposOwnerRepoPushMirrors: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/push_mirrors',
+      tags: ['repository'],
+      summary: 'add a push mirror to the repository',
+      successDescription: 'PushMirror',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        interval: z
+          .string()
+          .meta({ description: 'The sync interval for automatic updates' })
+          .exactOptional(),
+        remote_address: z
+          .string()
+          .meta({ description: 'The remote repository URL to push to' })
+          .exactOptional(),
+        remote_password: z
+          .string()
+          .meta({ description: 'The password for authentication with the remote repository' })
+          .exactOptional(),
+        remote_username: z
+          .string()
+          .meta({ description: 'The username for authentication with the remote repository' })
+          .exactOptional(),
+        sync_on_commit: z
+          .boolean()
+          .meta({ description: 'Whether to sync on every commit' })
+          .exactOptional(),
+      }),
+    )
+    .output(PushMirrorSchema),
+  postReposOwnerRepoPushMirrorsSync: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/push_mirrors-sync',
+      tags: ['repository'],
+      summary: 'Sync all push mirrored repository',
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() })),
+  getReposOwnerRepoPushMirrorsName: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/push_mirrors/{name}',
+      tags: ['repository'],
+      summary: 'Get push mirror of the repository by remoteName',
+      successDescription: 'PushMirror',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), name: z.string() }))
+    .output(PushMirrorSchema),
+  deleteReposOwnerRepoPushMirrorsName: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/push_mirrors/{name}',
+      tags: ['repository'],
+      summary: 'deletes a push mirror from a repository by remoteName',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), name: z.string() })),
+  getReposOwnerRepoRawFilepath: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/raw/{filepath}',
+      tags: ['repository'],
+      summary: 'Get a file from a repository',
+      successDescription: 'Returns raw file content.',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        filepath: z.string(),
+        ref: z.string().exactOptional(),
+      }),
+    ),
+  getReposOwnerRepoReleases: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/releases',
+      tags: ['repository'],
+      summary: "List a repo's releases",
+      successDescription: 'ReleaseList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        draft: z.stringbool().exactOptional(),
+        'pre-release': z.stringbool().exactOptional(),
+        tag_filter: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ReleaseSchema)),
+  postReposOwnerRepoReleases: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/releases',
+      tags: ['repository'],
+      summary: 'Create a release',
+      successStatus: 201,
+      successDescription: 'Release',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        body: z.string().meta({ description: 'The release notes or description' }).exactOptional(),
+        draft: z
+          .boolean()
+          .meta({ description: 'Whether to create the release as a draft' })
+          .exactOptional(),
+        make_latest: MakeLatestSchema.meta({
+          description:
+            '"true" sets the release as the latest, "false" keeps the current latest, "legacy" returns to the newest stable release by date. If omitted, a newly published release becomes the latest only if it is the newest by date',
+        }).exactOptional(),
+        name: z.string().meta({ description: 'The display title of the release' }).exactOptional(),
+        prerelease: z
+          .boolean()
+          .meta({ description: 'Whether to mark the release as a prerelease' })
+          .exactOptional(),
+        tag_message: z
+          .string()
+          .meta({ description: 'The message for the git tag' })
+          .exactOptional(),
+        tag_name: z.string(),
+        target_commitish: z
+          .string()
+          .meta({ description: 'The target commitish for the release' })
+          .exactOptional(),
+      }),
+    )
+    .output(ReleaseSchema),
+  getReposOwnerRepoReleasesLatest: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/releases/latest',
+      tags: ['repository'],
+      summary:
+        'Gets the release set as latest, else the most recent non-prerelease, non-draft release of a repository by created_at',
+      successDescription: 'Release',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(ReleaseSchema),
+  getReposOwnerRepoReleasesTagsTag: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/releases/tags/{tag}',
+      tags: ['repository'],
+      summary: 'Get a release by tag name',
+      successDescription: 'Release',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), tag: z.string() }))
+    .output(ReleaseSchema),
+  deleteReposOwnerRepoReleasesTagsTag: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/releases/tags/{tag}',
+      tags: ['repository'],
+      summary: 'Delete a release by tag name',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), tag: z.string() })),
+  getReposOwnerRepoReleasesId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/releases/{id}',
+      tags: ['repository'],
+      summary: 'Get a release',
+      successDescription: 'Release',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(ReleaseSchema),
+  deleteReposOwnerRepoReleasesId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/releases/{id}',
+      tags: ['repository'],
+      summary: 'Delete a release',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({ owner: z.string(), repo: z.string(), id: z.coerce.bigint().pipe(z.int64()) }),
+    ),
+  patchReposOwnerRepoReleasesId: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/releases/{id}',
+      tags: ['repository'],
+      summary: 'Update a release',
+      successDescription: 'Release',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        body: z
+          .string()
+          .meta({ description: 'The new release notes or description' })
+          .exactOptional(),
+        draft: z
+          .boolean()
+          .meta({ description: 'Whether to change the draft status' })
+          .exactOptional(),
+        make_latest: MakeLatestSchema.meta({
+          description:
+            '"true" sets the release as the latest, "false" keeps the current latest, "legacy" returns to the newest stable release by date. If omitted, a newly published release becomes the latest only if it is the newest by date',
+        }).exactOptional(),
+        name: z
+          .string()
+          .meta({ description: 'The new display title of the release' })
+          .exactOptional(),
+        prerelease: z
+          .boolean()
+          .meta({ description: 'Whether to change the prerelease status' })
+          .exactOptional(),
+        tag_name: z.string().meta({ description: 'The new name of the git tag' }).exactOptional(),
+        target_commitish: z
+          .string()
+          .meta({ description: 'The new target commitish for the release' })
+          .exactOptional(),
+      }),
+    )
+    .output(ReleaseSchema),
+  getReposOwnerRepoReleasesIdAssets: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/releases/{id}/assets',
+      tags: ['repository'],
+      summary: "List release's attachments",
+      successDescription: 'AttachmentList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(z.array(AttachmentSchema)),
+  postReposOwnerRepoReleasesIdAssets: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/releases/{id}/assets',
+      tags: ['repository'],
+      summary: 'Create a release attachment',
+      successStatus: 201,
+      successDescription: 'Attachment',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        name: z.string().exactOptional(),
+      }),
+    )
+    .output(AttachmentSchema),
+  getReposOwnerRepoReleasesIdAssetsAttachmentId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/releases/{id}/assets/{attachment_id}',
+      tags: ['repository'],
+      summary: 'Get a release attachment',
+      successDescription: 'Attachment',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        attachment_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    )
+    .output(AttachmentSchema),
+  deleteReposOwnerRepoReleasesIdAssetsAttachmentId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/releases/{id}/assets/{attachment_id}',
+      tags: ['repository'],
+      summary: 'Delete a release attachment',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        attachment_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  patchReposOwnerRepoReleasesIdAssetsAttachmentId: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/releases/{id}/assets/{attachment_id}',
+      tags: ['repository'],
+      summary: 'Edit a release attachment',
+      successStatus: 201,
+      successDescription: 'Attachment',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.coerce.bigint().pipe(z.int64()),
+        attachment_id: z.coerce.bigint().pipe(z.int64()),
+        name: z
+          .string()
+          .meta({ description: 'Name is the new filename for the attachment' })
+          .exactOptional(),
+      }),
+    )
+    .output(AttachmentSchema),
+  getReposOwnerRepoReviewers: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/reviewers',
+      tags: ['repository'],
+      summary: 'Return all users that can be requested to review in this repo',
+      successDescription: 'UserList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(z.array(UserSchema)),
+  getReposOwnerRepoSigningKeyGpg: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/signing-key.gpg',
+      tags: ['repository'],
+      summary: 'Get signing-key.gpg for given repository',
+      successDescription: 'GPG armored public key',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() })),
+  getReposOwnerRepoSigningKeyPub: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/signing-key.pub',
+      tags: ['repository'],
+      summary: 'Get signing-key.pub for given repository',
+      successDescription: 'ssh public key',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() })),
+  getReposOwnerRepoStargazers: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/stargazers',
+      tags: ['repository'],
+      summary: "List a repo's stargazers",
+      successDescription: 'UserList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema)),
+  getReposOwnerRepoStatusesSha: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/statuses/{sha}',
+      tags: ['repository'],
+      summary: "Get a commit's statuses",
+      successDescription: 'CommitStatusList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        sha: z.string(),
+        sort: z
+          .enum(['oldest', 'recentupdate', 'leastupdate', 'leastindex', 'highestindex'])
+          .exactOptional(),
+        state: z.enum(['pending', 'success', 'error', 'failure', 'warning']).exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(CommitStatusSchema)),
+  postReposOwnerRepoStatusesSha: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/statuses/{sha}',
+      tags: ['repository'],
+      summary: 'Create a commit status',
+      successStatus: 201,
+      successDescription: 'CommitStatus',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        sha: z.string(),
+        context: z
+          .string()
+          .meta({ description: 'Context is the unique context identifier for the status' })
+          .exactOptional(),
+        description: z
+          .string()
+          .meta({ description: 'Description provides a brief description of the status' })
+          .exactOptional(),
+        state: CommitStatusStateSchema.meta({
+          description:
+            'State represents the status state to set (pending, running, success, error, failure, warning, skipped)',
+        }).exactOptional(),
+        target_url: z
+          .url()
+          .meta({ description: 'TargetURL is the URL to link to for more details' })
+          .exactOptional(),
+      }),
+    )
+    .output(CommitStatusSchema),
+  getReposOwnerRepoSubscribers: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/subscribers',
+      tags: ['repository'],
+      summary: "List a repo's watchers",
+      successDescription: 'UserList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema)),
+  getReposOwnerRepoSubscription: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/subscription',
+      tags: ['repository'],
+      summary: 'Check if the current user is watching a repo',
+      successDescription: 'WatchInfo',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(WatchInfoSchema),
+  putReposOwnerRepoSubscription: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/subscription',
+      tags: ['repository'],
+      summary: 'Watch a repo',
+      successDescription: 'WatchInfo',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(WatchInfoSchema),
+  deleteReposOwnerRepoSubscription: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/subscription',
+      tags: ['repository'],
+      summary: 'Unwatch a repo',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() })),
+  getReposOwnerRepoTagProtections: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/tag_protections',
+      tags: ['repository'],
+      summary: 'List tag protections for a repository',
+      successDescription: 'TagProtectionList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(z.array(TagProtectionSchema)),
+  postReposOwnerRepoTagProtections: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/tag_protections',
+      tags: ['repository'],
+      summary: 'Create a tag protections for a repository',
+      successStatus: 201,
+      successDescription: 'TagProtection',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        name_pattern: z
+          .string()
+          .meta({ description: 'The pattern to match tag names for protection' })
+          .exactOptional(),
+        whitelist_teams: z
+          .array(z.string())
+          .meta({ description: 'List of team names allowed to create/delete protected tags' })
+          .exactOptional(),
+        whitelist_usernames: z
+          .array(z.string())
+          .meta({ description: 'List of usernames allowed to create/delete protected tags' })
+          .exactOptional(),
+      }),
+    )
+    .output(TagProtectionSchema),
+  getReposOwnerRepoTagProtectionsId: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/tag_protections/{id}',
+      tags: ['repository'],
+      summary: 'Get a specific tag protection for the repository',
+      successDescription: 'TagProtection',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    )
+    .output(TagProtectionSchema),
+  deleteReposOwnerRepoTagProtectionsId: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/tag_protections/{id}',
+      tags: ['repository'],
+      summary: 'Delete a specific tag protection for the repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
+  patchReposOwnerRepoTagProtectionsId: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/tag_protections/{id}',
+      tags: ['repository'],
+      summary: 'Edit a tag protections for a repository. Only fields that are set will be changed',
+      successDescription: 'TagProtection',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        name_pattern: z
+          .string()
+          .meta({ description: 'The pattern to match tag names for protection' })
+          .exactOptional(),
+        whitelist_teams: z
+          .array(z.string())
+          .meta({ description: 'List of team names allowed to create/delete protected tags' })
+          .exactOptional(),
+        whitelist_usernames: z
+          .array(z.string())
+          .meta({ description: 'List of usernames allowed to create/delete protected tags' })
+          .exactOptional(),
+      }),
+    )
+    .output(TagProtectionSchema),
+  getReposOwnerRepoTags: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/tags',
+      tags: ['repository'],
+      summary: "List a repository's tags",
+      successDescription: 'TagList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(TagSchema)),
+  postReposOwnerRepoTags: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/tags',
+      tags: ['repository'],
+      summary: 'Create a new git tag in a repository',
+      successDescription: 'Tag',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        message: z
+          .string()
+          .meta({ description: 'The message to associate with the tag' })
+          .exactOptional(),
+        tag_name: z.string().meta({ description: 'The name of the tag to create' }),
+        target: z
+          .string()
+          .meta({ description: 'The target commit SHA or branch name for the tag' })
+          .exactOptional(),
+      }),
+    )
+    .output(TagSchema),
+  getReposOwnerRepoTagsTag: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/tags/{tag}',
+      tags: ['repository'],
+      summary: 'Get the tag of a repository by tag name',
+      successDescription: 'Tag',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), tag: z.string() }))
+    .output(TagSchema),
+  deleteReposOwnerRepoTagsTag: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/tags/{tag}',
+      tags: ['repository'],
+      summary: "Delete a repository's tag by name",
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), tag: z.string() })),
+  getReposOwnerRepoTeams: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/teams',
+      tags: ['repository'],
+      summary: "List a repository's teams",
+      successDescription: 'TeamList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(z.array(TeamSchema)),
+  getReposOwnerRepoTeamsTeam: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/teams/{team}',
+      tags: ['repository'],
+      summary: 'Check if a team is assigned to a repository',
+      successDescription: 'Team',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), team: z.string() }))
+    .output(TeamSchema),
+  putReposOwnerRepoTeamsTeam: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/teams/{team}',
+      tags: ['repository'],
+      summary: 'Add a team to a repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), team: z.string() })),
+  deleteReposOwnerRepoTeamsTeam: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/teams/{team}',
+      tags: ['repository'],
+      summary: 'Delete a team from a repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), team: z.string() })),
+  getReposOwnerRepoTimes: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/times',
+      tags: ['repository'],
+      summary: "List a repo's tracked times",
+      successDescription: 'TrackedTimeList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        user: z.string().exactOptional(),
+        since: z.iso.datetime({ offset: true }).exactOptional(),
+        before: z.iso.datetime({ offset: true }).exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(TrackedTimeSchema)),
+  getReposOwnerRepoTimesUser: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/times/{user}',
+      tags: ['repository'],
+      summary: "List a user's tracked times in a repo",
+      deprecated: true,
+      successDescription: 'TrackedTimeList',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), user: z.string() }))
+    .output(z.array(TrackedTimeSchema)),
+  getReposOwnerRepoTopics: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/topics',
+      tags: ['repository'],
+      summary: 'Get list of topics that a repository has',
+      successDescription: 'TopicNames',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(TopicNameSchema),
+  putReposOwnerRepoTopics: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/topics',
+      tags: ['repository'],
+      summary: 'Replace list of topics for a repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        topics: z.array(z.string()).meta({ description: 'list of topic names' }).exactOptional(),
+      }),
+    ),
+  putReposOwnerRepoTopicsTopic: oc
+    .route({
+      method: 'PUT',
+      path: '/repos/{owner}/{repo}/topics/{topic}',
+      tags: ['repository'],
+      summary: 'Add a topic to a repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), topic: z.string() })),
+  deleteReposOwnerRepoTopicsTopic: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/topics/{topic}',
+      tags: ['repository'],
+      summary: 'Delete a topic from a repository',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), topic: z.string() })),
+  postReposOwnerRepoTransfer: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/transfer',
+      tags: ['repository'],
+      summary: 'Transfer a repo ownership',
+      successStatus: 202,
+      successDescription: 'Repository',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        new_owner: z.string(),
+        team_ids: z
+          .array(
+            z
+              .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+              .transform((val) => BigInt(val))
+              .pipe(z.int64()),
+          )
+          .meta({
+            description:
+              'ID of the team or teams to add to the repository. Teams can only be added to organization-owned repositories.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(RepositorySchema),
+  postReposOwnerRepoTransferAccept: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/transfer/accept',
+      tags: ['repository'],
+      summary: 'Accept a repo transfer',
+      successStatus: 202,
+      successDescription: 'Repository',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(RepositorySchema),
+  postReposOwnerRepoTransferReject: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/transfer/reject',
+      tags: ['repository'],
+      summary: 'Reject a repo transfer',
+      successDescription: 'Repository',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() }))
+    .output(RepositorySchema),
+  postReposOwnerRepoWikiNew: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{owner}/{repo}/wiki/new',
+      tags: ['repository'],
+      summary: 'Create a wiki page',
+      successStatus: 201,
+      successDescription: 'WikiPage',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        content_base64: z
+          .string()
+          .meta({ description: 'content must be base64 encoded' })
+          .exactOptional(),
+        message: z
+          .string()
+          .meta({ description: 'optional commit message summarizing the change' })
+          .exactOptional(),
+        title: z
+          .string()
+          .meta({ description: 'page title. leave empty to keep unchanged' })
+          .exactOptional(),
+      }),
+    )
+    .output(WikiPageSchema),
+  getReposOwnerRepoWikiPagePageName: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/wiki/page/{pageName}',
+      tags: ['repository'],
+      summary: 'Get a wiki page',
+      successDescription: 'WikiPage',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), pageName: z.string() }))
+    .output(WikiPageSchema),
+  deleteReposOwnerRepoWikiPagePageName: oc
+    .route({
+      method: 'DELETE',
+      path: '/repos/{owner}/{repo}/wiki/page/{pageName}',
+      tags: ['repository'],
+      summary: 'Delete a wiki page',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string(), pageName: z.string() })),
+  patchReposOwnerRepoWikiPagePageName: oc
+    .route({
+      method: 'PATCH',
+      path: '/repos/{owner}/{repo}/wiki/page/{pageName}',
+      tags: ['repository'],
+      summary: 'Edit a wiki page',
+      successDescription: 'WikiPage',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        pageName: z.string(),
+        content_base64: z
+          .string()
+          .meta({ description: 'content must be base64 encoded' })
+          .exactOptional(),
+        message: z
+          .string()
+          .meta({ description: 'optional commit message summarizing the change' })
+          .exactOptional(),
+        title: z
+          .string()
+          .meta({ description: 'page title. leave empty to keep unchanged' })
+          .exactOptional(),
+      }),
+    )
+    .output(WikiPageSchema),
+  getReposOwnerRepoWikiPages: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/wiki/pages',
+      tags: ['repository'],
+      summary: 'Get all wiki pages',
+      successDescription: 'WikiPageList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(WikiPageMetaDataSchema)),
+  getReposOwnerRepoWikiRevisionsPageName: oc
+    .route({
+      method: 'GET',
+      path: '/repos/{owner}/{repo}/wiki/revisions/{pageName}',
+      tags: ['repository'],
+      summary: 'Get revisions of a wiki page',
+      successDescription: 'WikiCommitList',
+    })
+    .input(
+      z.object({
+        owner: z.string(),
+        repo: z.string(),
+        pageName: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(WikiCommitListSchema),
+  postReposTemplateOwnerTemplateRepoGenerate: oc
+    .route({
+      method: 'POST',
+      path: '/repos/{template_owner}/{template_repo}/generate',
+      tags: ['repository'],
+      summary: 'Create a repository using a template',
+      successStatus: 201,
+      successDescription: 'Repository',
+    })
+    .input(
+      z.object({
+        template_owner: z.string(),
+        template_repo: z.string(),
+        avatar: z
+          .boolean()
+          .meta({ description: 'include avatar of the template repo' })
+          .exactOptional(),
+        default_branch: z
+          .string()
+          .meta({ description: 'Default branch of the new repository' })
+          .exactOptional(),
+        description: z
+          .string()
+          .meta({ description: 'Description of the repository to create' })
+          .exactOptional(),
+        git_content: z
+          .boolean()
+          .meta({ description: 'include git content of default branch in template repo' })
+          .exactOptional(),
+        git_hooks: z
+          .boolean()
+          .meta({ description: 'include git hooks in template repo' })
+          .exactOptional(),
+        labels: z
+          .boolean()
+          .meta({ description: 'include labels in template repo' })
+          .exactOptional(),
+        name: z.string(),
+        owner: z
+          .string()
+          .meta({
+            description:
+              "the organization's name or individual user's name who will own the new repository",
+          }),
+        private: z
+          .boolean()
+          .meta({ description: 'Whether the repository is private' })
+          .exactOptional(),
+        protected_branch: z
+          .boolean()
+          .meta({ description: 'include protected branches in template repo' })
+          .exactOptional(),
+        topics: z
+          .boolean()
+          .meta({ description: 'include topics in template repo' })
+          .exactOptional(),
+        webhooks: z
+          .boolean()
+          .meta({ description: 'include webhooks in template repo' })
+          .exactOptional(),
+      }),
+    )
+    .output(RepositorySchema),
+  getRepositoriesId: oc
+    .route({
+      method: 'GET',
+      path: '/repositories/{id}',
+      tags: ['repository'],
+      summary: 'Get a repository by id',
+      successDescription: 'Repository',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(RepositorySchema),
+  getSearchCode: oc
+    .route({
+      method: 'GET',
+      path: '/search/code',
+      tags: ['repository'],
+      summary: 'Search the code of all repositories',
+      description:
+        'Authentication is required. The default branches are searched with the code indexer. Regular expressions are not supported. The result window is limited to 1000 files (page * limit).',
+      successDescription: 'CodeSearchResults',
+    })
+    .input(
+      z.object({
+        q: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(CodeSearchResultsSchema),
+  getSettingsApi: oc
+    .route({
+      method: 'GET',
+      path: '/settings/api',
+      tags: ['settings'],
+      summary: "Get instance's global settings for api",
+      successDescription: 'GeneralAPISettings',
+    })
+    .output(GeneralAPISettingsSchema),
+  getSettingsAttachment: oc
+    .route({
+      method: 'GET',
+      path: '/settings/attachment',
+      tags: ['settings'],
+      summary: "Get instance's global settings for Attachment",
+      successDescription: 'GeneralAttachmentSettings',
+    })
+    .output(GeneralAttachmentSettingsSchema),
+  getSettingsRepository: oc
+    .route({
+      method: 'GET',
+      path: '/settings/repository',
+      tags: ['settings'],
+      summary: "Get instance's global settings for repositories",
+      successDescription: 'GeneralRepoSettings',
+    })
+    .output(GeneralRepoSettingsSchema),
+  getSettingsUi: oc
+    .route({
+      method: 'GET',
+      path: '/settings/ui',
+      tags: ['settings'],
+      summary: "Get instance's global settings for ui",
+      successDescription: 'GeneralUISettings',
+    })
+    .output(GeneralUISettingsSchema),
+  getSigningKeyGpg: oc.route({
+    method: 'GET',
+    path: '/signing-key.gpg',
+    tags: ['miscellaneous'],
+    summary: 'Get default signing-key.gpg',
+    successDescription: 'GPG armored public key',
+  }),
+  getSigningKeyPub: oc.route({
+    method: 'GET',
+    path: '/signing-key.pub',
+    tags: ['miscellaneous'],
+    summary: 'Get default signing-key.pub',
+    successDescription: 'ssh public key',
+  }),
+  getTeamsId: oc
+    .route({
+      method: 'GET',
+      path: '/teams/{id}',
+      tags: ['organization'],
+      summary: 'Get a team',
+      successDescription: 'Team',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(TeamSchema),
+  deleteTeamsId: oc
+    .route({
+      method: 'DELETE',
+      path: '/teams/{id}',
+      tags: ['organization'],
+      summary: 'Delete a team',
+      successStatus: 204,
+      successDescription: 'team deleted',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()) })),
+  patchTeamsId: oc
+    .route({
+      method: 'PATCH',
+      path: '/teams/{id}',
+      tags: ['organization'],
+      summary: 'Edit a team',
+      successDescription: 'Team',
+    })
+    .input(
+      z.object({
+        id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+        can_create_org_repo: z
+          .boolean()
+          .meta({ description: 'Whether the team can create repositories in the organization' })
+          .exactOptional(),
+        description: z
+          .string()
+          .meta({ description: 'The description of the team' })
+          .exactOptional(),
+        includes_all_repositories: z
+          .boolean()
+          .meta({
+            description: 'Whether the team has access to all repositories in the organization',
+          })
+          .exactOptional(),
+        name: z.string(),
+        permission: RepoWritePermissionSchema.meta({
+          description: 'All units have this permission (read/write/admin)',
+        }).exactOptional(),
+        units: z
+          .array(z.string())
+          .meta({
+            description:
+              'Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions.',
+            examples: [
+              [
+                'repo.code',
+                'repo.issues',
+                'repo.ext_issues',
+                'repo.wiki',
+                'repo.pulls',
+                'repo.releases',
+                'repo.projects',
+                'repo.ext_wiki',
+              ],
+            ],
+            deprecated: true,
+          })
+          .exactOptional(),
+        units_map: z
+          .record(z.string(), z.string())
+          .meta({
+            examples: [
+              {
+                'repo.code': 'read',
+                'repo.ext_issues': 'none',
+                'repo.ext_wiki': 'none',
+                'repo.issues': 'write',
+                'repo.projects': 'none',
+                'repo.pulls': 'owner',
+                'repo.releases': 'none',
+                'repo.wiki': 'admin',
+              },
+            ],
+          })
+          .exactOptional(),
+        visibility: TeamVisibilitySchema.meta({
+          description:
+            'Team visibility within the organization. When omitted, visibility is\nleft unchanged.',
+        }).exactOptional(),
+      }),
+    )
+    .output(TeamSchema),
+  getTeamsIdActivitiesFeeds: oc
+    .route({
+      method: 'GET',
+      path: '/teams/{id}/activities/feeds',
+      tags: ['organization'],
+      summary: "List a team's activity feeds",
+      successDescription: 'ActivityFeedsList',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        date: z.iso.date().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ActivitySchema)),
+  getTeamsIdMembers: oc
+    .route({
+      method: 'GET',
+      path: '/teams/{id}/members',
+      tags: ['organization'],
+      summary: "List a team's members",
+      successDescription: 'UserList',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema)),
+  getTeamsIdMembersUsername: oc
+    .route({
+      method: 'GET',
+      path: '/teams/{id}/members/{username}',
+      tags: ['organization'],
+      summary: 'List a particular member of team',
+      successDescription: 'User',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()), username: z.string() }))
+    .output(UserSchema),
+  putTeamsIdMembersUsername: oc
+    .route({
+      method: 'PUT',
+      path: '/teams/{id}/members/{username}',
+      tags: ['organization'],
+      summary: 'Add a team member',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()), username: z.string() })),
+  deleteTeamsIdMembersUsername: oc
+    .route({
+      method: 'DELETE',
+      path: '/teams/{id}/members/{username}',
+      tags: ['organization'],
+      summary: 'Remove a team member',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()), username: z.string() })),
+  getTeamsIdRepos: oc
+    .route({
+      method: 'GET',
+      path: '/teams/{id}/repos',
+      tags: ['organization'],
+      summary: "List a team's repos",
+      successDescription: 'RepositoryList',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(RepositorySchema)),
+  getTeamsIdReposOrgRepo: oc
+    .route({
+      method: 'GET',
+      path: '/teams/{id}/repos/{org}/{repo}',
+      tags: ['organization'],
+      summary: 'List a particular repo of team',
+      successDescription: 'Repository',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()), org: z.string(), repo: z.string() }))
+    .output(RepositorySchema),
+  putTeamsIdReposOrgRepo: oc
+    .route({
+      method: 'PUT',
+      path: '/teams/{id}/repos/{org}/{repo}',
+      tags: ['organization'],
+      summary: 'Add a repository to a team',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()), org: z.string(), repo: z.string() })),
+  deleteTeamsIdReposOrgRepo: oc
+    .route({
+      method: 'DELETE',
+      path: '/teams/{id}/repos/{org}/{repo}',
+      tags: ['organization'],
+      summary: 'Remove a repository from a team',
+      description:
+        'This does not delete the repository, it only removes the repository from the team.',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()), org: z.string(), repo: z.string() })),
+  getToken: oc
+    .route({
+      method: 'GET',
+      path: '/token',
+      tags: ['miscellaneous'],
+      summary: 'Get the currently authenticated token',
+      successDescription: 'CurrentAccessToken represents the currently authenticated access token.',
+    })
+    .output(CurrentAccessTokenSchema),
+  deleteToken: oc.route({
+    method: 'DELETE',
+    path: '/token',
+    tags: ['miscellaneous'],
+    summary: 'Delete the currently authenticated token',
+    successStatus: 204,
+    successDescription: 'token deleted',
+  }),
+  getTopicsSearch: oc
+    .route({
+      method: 'GET',
+      path: '/topics/search',
+      tags: ['repository'],
+      summary: 'search topics via keyword',
+      successDescription: 'TopicListResponse',
+    })
+    .input(
+      z.object({
+        q: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(TopicListResponseSchema),
+  getUser: oc
+    .route({
+      method: 'GET',
+      path: '/user',
+      tags: ['user'],
+      summary: 'Get the authenticated user',
+      successDescription: 'User',
+    })
+    .output(UserSchema),
+  getUserActionsJobs: oc
+    .route({
+      method: 'GET',
+      path: '/user/actions/jobs',
+      tags: ['user'],
+      summary: 'Get workflow jobs',
+      successDescription: 'WorkflowJobsList',
+    })
+    .input(
+      z.object({
+        status: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        sort: z.string().exactOptional(),
+        order: z.string().exactOptional(),
+      }),
+    )
+    .output(ActionWorkflowJobsResponseSchema),
+  getUserActionsRunners: oc
+    .route({
+      method: 'GET',
+      path: '/user/actions/runners',
+      tags: ['user'],
+      summary: 'Get user-level runners',
+      successDescription: 'RunnerList',
+    })
+    .input(z.object({ disabled: z.stringbool().exactOptional() }))
+    .output(ActionRunnersResponseSchema),
+  postUserActionsRunnersRegistrationToken: oc.route({
+    method: 'POST',
+    path: '/user/actions/runners/registration-token',
+    tags: ['user'],
+    summary: "Get a user's actions runner registration token",
+    successDescription: 'RegistrationToken is response related to registration token',
+  }),
+  getUserActionsRunnersRunnerId: oc
+    .route({
+      method: 'GET',
+      path: '/user/actions/runners/{runner_id}',
+      tags: ['user'],
+      summary: 'Get a user-level runner',
+      successDescription: 'Runner',
+    })
+    .input(z.object({ runner_id: z.string() }))
+    .output(ActionRunnerSchema),
+  deleteUserActionsRunnersRunnerId: oc
+    .route({
+      method: 'DELETE',
+      path: '/user/actions/runners/{runner_id}',
+      tags: ['user'],
+      summary: 'Delete a user-level runner',
+      successStatus: 204,
+      successDescription: 'runner has been deleted',
+    })
+    .input(z.object({ runner_id: z.string() })),
+  patchUserActionsRunnersRunnerId: oc
+    .route({
+      method: 'PATCH',
+      path: '/user/actions/runners/{runner_id}',
+      tags: ['user'],
+      summary: 'Update a user-level runner',
+      successDescription: 'Runner',
+    })
+    .input(z.object({ runner_id: z.string(), disabled: z.boolean() }))
+    .output(ActionRunnerSchema),
+  getUserActionsRuns: oc
+    .route({
+      method: 'GET',
+      path: '/user/actions/runs',
+      tags: ['user'],
+      summary: 'Get workflow runs',
+      successDescription: 'WorkflowRunsList',
+    })
+    .input(
+      z.object({
+        event: z.string().exactOptional(),
+        branch: z.string().exactOptional(),
+        status: z.string().exactOptional(),
+        actor: z.string().exactOptional(),
+        head_sha: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(ActionWorkflowRunsResponseSchema),
+  putUserActionsSecretsSecretname: oc
+    .route({
+      method: 'PUT',
+      path: '/user/actions/secrets/{secretname}',
+      tags: ['user'],
+      summary: 'Create or Update a secret value in a user scope',
+      successStatus: 201,
+      successDescription: 'response when creating a secret',
+    })
+    .input(
+      z.object({
+        secretname: z.string(),
+        data: z.string().meta({ description: 'Data of the secret to update' }),
+        description: z
+          .string()
+          .meta({ description: 'Description of the secret to update' })
+          .exactOptional(),
+      }),
+    ),
+  deleteUserActionsSecretsSecretname: oc
+    .route({
+      method: 'DELETE',
+      path: '/user/actions/secrets/{secretname}',
+      tags: ['user'],
+      summary: 'Delete a secret in a user scope',
+      successStatus: 204,
+      successDescription: 'delete one secret of the user',
+    })
+    .input(z.object({ secretname: z.string() })),
+  getUserActionsVariables: oc
+    .route({
+      method: 'GET',
+      path: '/user/actions/variables',
+      tags: ['user'],
+      summary: 'Get the user-level list of variables which is created by current doer',
+      successDescription: 'VariableList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ActionVariableSchema)),
+  getUserActionsVariablesVariablename: oc
+    .route({
+      method: 'GET',
+      path: '/user/actions/variables/{variablename}',
+      tags: ['user'],
+      summary: 'Get a user-level variable which is created by current doer',
+      successDescription: 'ActionVariable',
+    })
+    .input(z.object({ variablename: z.string() }))
+    .output(ActionVariableSchema),
+  postUserActionsVariablesVariablename: oc
+    .route({
+      method: 'POST',
+      path: '/user/actions/variables/{variablename}',
+      tags: ['user'],
+      summary: 'Create a user-level variable',
+      successStatus: 201,
+      successDescription: 'successfully created the user-level variable',
+    })
+    .input(
+      z.object({
+        variablename: z.string(),
+        description: z
+          .string()
+          .meta({ description: 'Description of the variable to create' })
+          .exactOptional(),
+        value: z.string().meta({ description: 'Value of the variable to create' }),
+      }),
+    ),
+  putUserActionsVariablesVariablename: oc
+    .route({
+      method: 'PUT',
+      path: '/user/actions/variables/{variablename}',
+      tags: ['user'],
+      summary: 'Update a user-level variable which is created by current doer',
+      successStatus: 201,
+      successDescription: 'response when updating a variable',
+    })
+    .input(
+      z.object({
+        variablename: z.string(),
+        description: z
+          .string()
+          .meta({ description: 'Description of the variable to update' })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({
+            description:
+              "New name for the variable. If the field is empty, the variable name won't be updated.",
+          })
+          .exactOptional(),
+        value: z.string().meta({ description: 'Value of the variable to update' }),
+      }),
+    ),
+  deleteUserActionsVariablesVariablename: oc
+    .route({
+      method: 'DELETE',
+      path: '/user/actions/variables/{variablename}',
+      tags: ['user'],
+      summary: 'Delete a user-level variable which is created by current doer',
+      successStatus: 201,
+      successDescription: 'response when deleting a variable',
+    })
+    .input(z.object({ variablename: z.string() })),
+  getUserApplicationsOauth2: oc
+    .route({
+      method: 'GET',
+      path: '/user/applications/oauth2',
+      tags: ['user'],
+      summary: "List the authenticated user's oauth2 applications",
+      successDescription: 'OAuth2ApplicationList represents a list of OAuth2 applications.',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(OAuth2ApplicationSchema)),
+  postUserApplicationsOauth2: oc
+    .route({
+      method: 'POST',
+      path: '/user/applications/oauth2',
+      tags: ['user'],
+      summary: 'creates a new OAuth2 application',
+      successStatus: 201,
+      successDescription: 'OAuth2Application',
+    })
+    .input(CreateOAuth2ApplicationOptionsSchema)
+    .output(OAuth2ApplicationSchema),
+  getUserApplicationsOauth2Id: oc
+    .route({
+      method: 'GET',
+      path: '/user/applications/oauth2/{id}',
+      tags: ['user'],
+      summary: 'get an OAuth2 Application',
+      successDescription: 'OAuth2Application',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(OAuth2ApplicationSchema),
+  deleteUserApplicationsOauth2Id: oc
+    .route({
+      method: 'DELETE',
+      path: '/user/applications/oauth2/{id}',
+      tags: ['user'],
+      summary: 'delete an OAuth2 Application',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()) })),
+  patchUserApplicationsOauth2Id: oc
+    .route({
+      method: 'PATCH',
+      path: '/user/applications/oauth2/{id}',
+      tags: ['user'],
+      summary: 'update an OAuth2 Application, this includes regenerating the client secret',
+      successDescription: 'OAuth2Application',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        confidential_client: z
+          .boolean()
+          .meta({ description: 'Whether the client is confidential' })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({ description: 'The name of the OAuth2 application' })
+          .exactOptional(),
+        redirect_uris: z
+          .array(z.string())
+          .meta({ description: 'The list of allowed redirect URIs' })
+          .exactOptional(),
+        skip_secondary_authorization: z
+          .boolean()
+          .meta({ description: 'Whether to skip secondary authorization' })
+          .exactOptional(),
+      }),
+    )
+    .output(OAuth2ApplicationSchema),
+  postUserAvatar: oc
+    .route({
+      method: 'POST',
+      path: '/user/avatar',
+      tags: ['user'],
+      summary: 'Update Avatar',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(UpdateUserAvatarOptionSchema),
+  deleteUserAvatar: oc.route({
+    method: 'DELETE',
+    path: '/user/avatar',
+    tags: ['user'],
+    summary: 'Delete Avatar',
+    successStatus: 204,
+    successDescription: 'APIEmpty is an empty response',
+  }),
+  getUserBlocks: oc
+    .route({
+      method: 'GET',
+      path: '/user/blocks',
+      tags: ['user'],
+      summary: 'List users blocked by the authenticated user',
+      successDescription: 'UserList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema)),
+  getUserBlocksUsername: oc
+    .route({
+      method: 'GET',
+      path: '/user/blocks/{username}',
+      tags: ['user'],
+      summary: 'Check if a user is blocked by the authenticated user',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ username: z.string() })),
+  putUserBlocksUsername: oc
+    .route({
+      method: 'PUT',
+      path: '/user/blocks/{username}',
+      tags: ['user'],
+      summary: 'Block a user',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ username: z.string(), note: z.string().exactOptional() })),
+  deleteUserBlocksUsername: oc
+    .route({
+      method: 'DELETE',
+      path: '/user/blocks/{username}',
+      tags: ['user'],
+      summary: 'Unblock a user',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ username: z.string() })),
+  getUserEmails: oc
+    .route({
+      method: 'GET',
+      path: '/user/emails',
+      tags: ['user'],
+      summary: "List the authenticated user's email addresses",
+      successDescription: 'EmailList',
+    })
+    .output(z.array(EmailSchema)),
+  postUserEmails: oc
+    .route({
+      method: 'POST',
+      path: '/user/emails',
+      tags: ['user'],
+      summary: 'Add email addresses',
+      successStatus: 201,
+      successDescription: 'EmailList',
+    })
+    .input(CreateEmailOptionSchema)
+    .output(z.array(EmailSchema)),
+  deleteUserEmails: oc
+    .route({
+      method: 'DELETE',
+      path: '/user/emails',
+      tags: ['user'],
+      summary: 'Delete email addresses',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(DeleteEmailOptionSchema),
+  getUserFollowers: oc
+    .route({
+      method: 'GET',
+      path: '/user/followers',
+      tags: ['user'],
+      summary: "List the authenticated user's followers",
+      successDescription: 'UserList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema)),
+  getUserFollowing: oc
+    .route({
+      method: 'GET',
+      path: '/user/following',
+      tags: ['user'],
+      summary: 'List the users that the authenticated user is following',
+      successDescription: 'UserList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema)),
+  getUserFollowingUsername: oc
+    .route({
+      method: 'GET',
+      path: '/user/following/{username}',
+      tags: ['user'],
+      summary: 'Check whether a user is followed by the authenticated user',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ username: z.string() })),
+  putUserFollowingUsername: oc
+    .route({
+      method: 'PUT',
+      path: '/user/following/{username}',
+      tags: ['user'],
+      summary: 'Follow a user',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ username: z.string() })),
+  deleteUserFollowingUsername: oc
+    .route({
+      method: 'DELETE',
+      path: '/user/following/{username}',
+      tags: ['user'],
+      summary: 'Unfollow a user',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ username: z.string() })),
+  getUserGpgKeyToken: oc
+    .route({
+      method: 'GET',
+      path: '/user/gpg_key_token',
+      tags: ['user'],
+      summary: 'Get a Token to verify',
+      successDescription: 'APIString is a string response',
+    })
+    .output(z.string()),
+  postUserGpgKeyVerify: oc
+    .route({
+      method: 'POST',
+      path: '/user/gpg_key_verify',
+      tags: ['user'],
+      summary: 'Verify a GPG key',
+      successStatus: 201,
+      successDescription: 'GPGKey',
+    })
+    .output(GPGKeySchema),
+  getUserGpgKeys: oc
+    .route({
+      method: 'GET',
+      path: '/user/gpg_keys',
+      tags: ['user'],
+      summary: "List the authenticated user's GPG keys",
+      successDescription: 'GPGKeyList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(GPGKeySchema)),
+  postUserGpgKeys: oc
+    .route({
+      method: 'POST',
+      path: '/user/gpg_keys',
+      tags: ['user'],
+      summary: 'Create a GPG key',
+      successStatus: 201,
+      successDescription: 'GPGKey',
+    })
+    .input(CreateGPGKeyOptionSchema)
+    .output(GPGKeySchema),
+  getUserGpgKeysId: oc
+    .route({
+      method: 'GET',
+      path: '/user/gpg_keys/{id}',
+      tags: ['user'],
+      summary: 'Get a GPG key',
+      successDescription: 'GPGKey',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(GPGKeySchema),
+  deleteUserGpgKeysId: oc
+    .route({
+      method: 'DELETE',
+      path: '/user/gpg_keys/{id}',
+      tags: ['user'],
+      summary: 'Remove a GPG key',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()) })),
+  getUserHooks: oc
+    .route({
+      method: 'GET',
+      path: '/user/hooks',
+      tags: ['user'],
+      summary: "List the authenticated user's webhooks",
+      successDescription: 'HookList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(HookSchema)),
+  postUserHooks: oc
+    .route({
+      method: 'POST',
+      path: '/user/hooks',
+      tags: ['user'],
+      summary: 'Create a hook',
+      successStatus: 201,
+      successDescription: 'Hook',
+    })
+    .input(CreateHookOptionSchema)
+    .output(HookSchema),
+  getUserHooksId: oc
+    .route({
+      method: 'GET',
+      path: '/user/hooks/{id}',
+      tags: ['user'],
+      summary: 'Get a hook',
+      successDescription: 'Hook',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(HookSchema),
+  deleteUserHooksId: oc
+    .route({
+      method: 'DELETE',
+      path: '/user/hooks/{id}',
+      tags: ['user'],
+      summary: 'Delete a hook',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()) })),
+  patchUserHooksId: oc
+    .route({
+      method: 'PATCH',
+      path: '/user/hooks/{id}',
+      tags: ['user'],
+      summary: 'Update a hook',
+      successDescription: 'Hook',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        active: z
+          .boolean()
+          .meta({ description: 'Whether the webhook is active and will be triggered' })
+          .exactOptional(),
+        authorization_header: z
+          .string()
+          .meta({
+            description:
+              'Authorization header to include in webhook requests, omitted keeps the current value unless the url changes',
+          })
+          .exactOptional(),
+        branch_filter: z
+          .string()
+          .meta({
+            description:
+              'Branch filter pattern to determine which branches trigger the webhook, omitted keeps the current value',
+          })
+          .exactOptional(),
+        config: z
+          .record(z.string(), z.string())
+          .meta({ description: 'Configuration settings for the webhook' })
+          .exactOptional(),
+        events: z
+          .array(z.string())
+          .meta({
+            description:
+              'List of events that trigger this webhook, omitted or empty keeps the current events',
+          })
+          .exactOptional(),
+        name: z.string().meta({ description: 'Optional human-readable name' }).exactOptional(),
+      }),
+    )
+    .output(HookSchema),
+  getUserKeys: oc
+    .route({
+      method: 'GET',
+      path: '/user/keys',
+      tags: ['user'],
+      summary: "List the authenticated user's public keys",
+      successDescription: 'PublicKeyList',
+    })
+    .input(
+      z.object({
+        fingerprint: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(PublicKeySchema)),
+  postUserKeys: oc
+    .route({
+      method: 'POST',
+      path: '/user/keys',
+      tags: ['user'],
+      summary: 'Create a public key',
+      successStatus: 201,
+      successDescription: 'PublicKey',
+    })
+    .input(CreateKeyOptionSchema)
+    .output(PublicKeySchema),
+  getUserKeysId: oc
+    .route({
+      method: 'GET',
+      path: '/user/keys/{id}',
+      tags: ['user'],
+      summary: 'Get a public key',
+      successDescription: 'PublicKey',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(PublicKeySchema),
+  deleteUserKeysId: oc
+    .route({
+      method: 'DELETE',
+      path: '/user/keys/{id}',
+      tags: ['user'],
+      summary: 'Delete a public key',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()) })),
+  getUserOrgs: oc
+    .route({
+      method: 'GET',
+      path: '/user/orgs',
+      tags: ['organization'],
+      summary: "List the current user's organizations",
+      successDescription: 'OrganizationList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(OrganizationSchema)),
+  getUserProjects: oc
+    .route({
+      method: 'GET',
+      path: '/user/projects',
+      tags: ['user'],
+      summary: 'List your projects',
+      successDescription: 'ProjectList',
+    })
+    .input(
+      z.object({
+        state: z.enum(['open', 'closed', 'all']).default('open').exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ProjectSchema)),
+  postUserProjects: oc
+    .route({
+      method: 'POST',
+      path: '/user/projects',
+      tags: ['user'],
+      summary: 'Create a project owned by the authenticated user',
+      successStatus: 201,
+      successDescription: 'Project',
+    })
+    .input(CreateProjectOptionSchema)
+    .output(ProjectSchema),
+  getUserProjectsId: oc
+    .route({
+      method: 'GET',
+      path: '/user/projects/{id}',
+      tags: ['user'],
+      summary: 'Get a project',
+      successDescription: 'Project',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()) }))
+    .output(ProjectSchema),
+  deleteUserProjectsId: oc
+    .route({
+      method: 'DELETE',
+      path: '/user/projects/{id}',
+      tags: ['user'],
+      summary: 'Delete a project',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ id: z.coerce.bigint().pipe(z.int64()) })),
+  patchUserProjectsId: oc
+    .route({
+      method: 'PATCH',
+      path: '/user/projects/{id}',
+      tags: ['user'],
+      summary: 'Edit a project',
+      successDescription: 'Project',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        card_type: z
+          .string()
+          .meta({ description: 'Card type: "text_only" or "images_and_text"' })
+          .exactOptional(),
+        description: z.string().exactOptional(),
+        state: StateTypeSchema.exactOptional(),
+        title: z.string().exactOptional(),
+      }),
+    )
+    .output(ProjectSchema),
+  getUserProjectsIdColumns: oc
+    .route({
+      method: 'GET',
+      path: '/user/projects/{id}/columns',
+      tags: ['user'],
+      summary: "List a project's columns",
+      successDescription: 'ProjectColumnList',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ProjectColumnSchema)),
+  postUserProjectsIdColumns: oc
+    .route({
+      method: 'POST',
+      path: '/user/projects/{id}/columns',
+      tags: ['user'],
+      summary: 'Create a column in a project',
+      successStatus: 201,
+      successDescription: 'ProjectColumn',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        color: z
+          .string()
+          .meta({ description: 'Column color in 6-digit hex format, e.g. #FF0000' })
+          .exactOptional(),
+        title: z.string(),
+      }),
+    )
+    .output(ProjectColumnSchema),
+  postUserProjectsIdColumnsMove: oc
+    .route({
+      method: 'POST',
+      path: '/user/projects/{id}/columns/move',
+      tags: ['user'],
+      summary: "Reorder a project's columns",
+      description:
+        'Reorders every column of the project at once. The body lists all column IDs in their new order.',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_ids: z
+          .array(
+            z
+              .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+              .transform((val) => BigInt(val))
+              .pipe(z.int64()),
+          )
+          .meta({
+            description: 'Every column ID of the project, in the desired left-to-right order',
+          }),
+      }),
+    ),
+  getUserProjectsIdColumnsColumnId: oc
+    .route({
+      method: 'GET',
+      path: '/user/projects/{id}/columns/{column_id}',
+      tags: ['user'],
+      summary: 'Get a project column',
+      successDescription: 'ProjectColumn',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    )
+    .output(ProjectColumnSchema),
+  deleteUserProjectsIdColumnsColumnId: oc
+    .route({
+      method: 'DELETE',
+      path: '/user/projects/{id}/columns/{column_id}',
+      tags: ['user'],
+      summary: 'Delete a project column',
+      description:
+        'The default column cannot be deleted while it is still the column new issues land in.',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  patchUserProjectsIdColumnsColumnId: oc
+    .route({
+      method: 'PATCH',
+      path: '/user/projects/{id}/columns/{column_id}',
+      tags: ['user'],
+      summary: 'Edit a project column',
+      successDescription: 'ProjectColumn',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+        color: z
+          .string()
+          .meta({ description: 'Column color in 6-digit hex format, e.g. #FF0000' })
+          .exactOptional(),
+        sorting: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({ description: 'Position of the column within the project, between -128 and 127' })
+          .exactOptional(),
+        title: z.string().exactOptional(),
+      }),
+    )
+    .output(ProjectColumnSchema),
+  postUserProjectsIdColumnsColumnIdDefault: oc
+    .route({
+      method: 'POST',
+      path: '/user/projects/{id}/columns/{column_id}/default',
+      tags: ['user'],
+      summary: "Set a project's default column",
+      description: 'The default column is where newly assigned issues land.',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  getUserProjectsIdColumnsColumnIdIssues: oc
+    .route({
+      method: 'GET',
+      path: '/user/projects/{id}/columns/{column_id}/issues',
+      tags: ['user'],
+      summary: 'List the issues in a project column',
+      successDescription: 'IssueList',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(IssueSchema)),
+  postUserProjectsIdColumnsColumnIdIssuesIssueId: oc
+    .route({
+      method: 'POST',
+      path: '/user/projects/{id}/columns/{column_id}/issues/{issue_id}',
+      tags: ['user'],
+      summary: 'Add an issue to a project column',
+      description:
+        'Assigns the issue to the project if it is not a member yet, then places it in the column.',
+      successStatus: 201,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+        issue_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  deleteUserProjectsIdColumnsColumnIdIssuesIssueId: oc
+    .route({
+      method: 'DELETE',
+      path: '/user/projects/{id}/columns/{column_id}/issues/{issue_id}',
+      tags: ['user'],
+      summary: 'Remove an issue from a project column',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z.coerce.bigint().pipe(z.int64()),
+        issue_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  postUserProjectsIdIssuesIssueIdMove: oc
+    .route({
+      method: 'POST',
+      path: '/user/projects/{id}/issues/{issue_id}/move',
+      tags: ['user'],
+      summary: "Move an issue between a project's columns",
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        issue_id: z.coerce.bigint().pipe(z.int64()),
+        column_id: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({ description: 'Target column to move the issue into' }),
+        sorting: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({
+            description:
+              'Position within the column, ascending. Omit to append. Negative values sort above\nthe rest, equal values are ordered newest first.',
+          })
+          .exactOptional(),
+      }),
+    ),
+  getUserProjectsIdWorkflows: oc
+    .route({
+      method: 'GET',
+      path: '/user/projects/{id}/workflows',
+      tags: ['user'],
+      summary: "List a project's workflows",
+      successDescription: 'ProjectWorkflowList',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ProjectWorkflowSchema)),
+  postUserProjectsIdWorkflows: oc
+    .route({
+      method: 'POST',
+      path: '/user/projects/{id}/workflows',
+      tags: ['user'],
+      summary: 'Create a project workflow',
+      successStatus: 201,
+      successDescription: 'ProjectWorkflow',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        actions: ProjectWorkflowActionsSchema.exactOptional(),
+        enabled: z.boolean().meta({ description: 'defaults to true' }).exactOptional(),
+        event: z.string(),
+        filters: ProjectWorkflowFiltersSchema.exactOptional(),
+      }),
+    )
+    .output(ProjectWorkflowSchema),
+  getUserProjectsIdWorkflowsWorkflowId: oc
+    .route({
+      method: 'GET',
+      path: '/user/projects/{id}/workflows/{workflow_id}',
+      tags: ['user'],
+      summary: 'Get a project workflow',
+      successDescription: 'ProjectWorkflow',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        workflow_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    )
+    .output(ProjectWorkflowSchema),
+  deleteUserProjectsIdWorkflowsWorkflowId: oc
+    .route({
+      method: 'DELETE',
+      path: '/user/projects/{id}/workflows/{workflow_id}',
+      tags: ['user'],
+      summary: 'Delete a project workflow',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        workflow_id: z.coerce.bigint().pipe(z.int64()),
+      }),
+    ),
+  patchUserProjectsIdWorkflowsWorkflowId: oc
+    .route({
+      method: 'PATCH',
+      path: '/user/projects/{id}/workflows/{workflow_id}',
+      tags: ['user'],
+      summary: 'Edit a project workflow',
+      successDescription: 'ProjectWorkflow',
+    })
+    .input(
+      z.object({
+        id: z.coerce.bigint().pipe(z.int64()),
+        workflow_id: z.coerce.bigint().pipe(z.int64()),
+        actions: ProjectWorkflowActionsSchema.exactOptional(),
+        enabled: z.boolean().exactOptional(),
+        filters: ProjectWorkflowFiltersSchema.exactOptional(),
+      }),
+    )
+    .output(ProjectWorkflowSchema),
+  getUserRepos: oc
+    .route({
+      method: 'GET',
+      path: '/user/repos',
+      tags: ['user'],
+      summary: 'List the repos that the authenticated user owns',
+      successDescription: 'RepositoryList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(RepositorySchema)),
+  postUserRepos: oc
+    .route({
+      method: 'POST',
+      path: '/user/repos',
+      tags: ['user'],
+      summary: 'Create a repository',
+      successStatus: 201,
+      successDescription: 'Repository',
+    })
+    .input(CreateRepoOptionSchema)
+    .output(RepositorySchema),
+  getUserSettings: oc
+    .route({
+      method: 'GET',
+      path: '/user/settings',
+      tags: ['user'],
+      summary: 'Get user settings',
+      successDescription: 'UserSettings',
+    })
+    .output(UserSettingsSchema),
+  patchUserSettings: oc
+    .route({
+      method: 'PATCH',
+      path: '/user/settings',
+      tags: ['user'],
+      summary: 'Update user settings',
+      successDescription: 'UserSettings',
+    })
+    .input(UserSettingsOptionsSchema)
+    .output(UserSettingsSchema),
+  getUserStarred: oc
+    .route({
+      method: 'GET',
+      path: '/user/starred',
+      tags: ['user'],
+      summary: 'The repos that the authenticated user has starred',
+      successDescription: 'RepositoryList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(RepositorySchema)),
+  getUserStarredOwnerRepo: oc
+    .route({
+      method: 'GET',
+      path: '/user/starred/{owner}/{repo}',
+      tags: ['user'],
+      summary: 'Whether the authenticated is starring the repo',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() })),
+  putUserStarredOwnerRepo: oc
+    .route({
+      method: 'PUT',
+      path: '/user/starred/{owner}/{repo}',
+      tags: ['user'],
+      summary: 'Star the given repo',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() })),
+  deleteUserStarredOwnerRepo: oc
+    .route({
+      method: 'DELETE',
+      path: '/user/starred/{owner}/{repo}',
+      tags: ['user'],
+      summary: 'Unstar the given repo',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ owner: z.string(), repo: z.string() })),
+  getUserStopwatches: oc
+    .route({
+      method: 'GET',
+      path: '/user/stopwatches',
+      tags: ['user'],
+      summary: 'Get list of all existing stopwatches',
+      successDescription: 'StopWatchList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(StopWatchSchema)),
+  getUserSubscriptions: oc
+    .route({
+      method: 'GET',
+      path: '/user/subscriptions',
+      tags: ['user'],
+      summary: 'List repositories watched by the authenticated user',
+      successDescription: 'RepositoryList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(RepositorySchema)),
+  getUserTeams: oc
+    .route({
+      method: 'GET',
+      path: '/user/teams',
+      tags: ['user'],
+      summary: 'List all the teams a user belongs to',
+      successDescription: 'TeamList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(TeamSchema)),
+  getUserTimes: oc
+    .route({
+      method: 'GET',
+      path: '/user/times',
+      tags: ['user'],
+      summary: "List the current user's tracked times",
+      successDescription: 'TrackedTimeList',
+    })
+    .input(
+      z.object({
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        since: z.iso.datetime({ offset: true }).exactOptional(),
+        before: z.iso.datetime({ offset: true }).exactOptional(),
+      }),
+    )
+    .output(z.array(TrackedTimeSchema)),
+  getUsersSearch: oc
+    .route({
+      method: 'GET',
+      path: '/users/search',
+      tags: ['user'],
+      summary: 'Search for users',
+      successDescription: 'SearchResults of a successful search',
+    })
+    .input(
+      z.object({
+        q: z.string().exactOptional(),
+        uid: z.coerce.bigint().pipe(z.int64()).exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(
+      z.object({ data: z.array(UserSchema).exactOptional(), ok: z.boolean().exactOptional() }),
+    ),
+  getUsersUsername: oc
+    .route({
+      method: 'GET',
+      path: '/users/{username}',
+      tags: ['user'],
+      summary: 'Get a user',
+      successDescription: 'User',
+    })
+    .input(z.object({ username: z.string() }))
+    .output(UserSchema),
+  getUsersUsernameActivitiesFeeds: oc
+    .route({
+      method: 'GET',
+      path: '/users/{username}/activities/feeds',
+      tags: ['user'],
+      summary: "List a user's activity feeds",
+      successDescription: 'ActivityFeedsList',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        'only-performed-by': z.stringbool().exactOptional(),
+        date: z.iso.date().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ActivitySchema)),
+  getUsersUsernameFollowers: oc
+    .route({
+      method: 'GET',
+      path: '/users/{username}/followers',
+      tags: ['user'],
+      summary: "List the given user's followers",
+      successDescription: 'UserList',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema)),
+  getUsersUsernameFollowing: oc
+    .route({
+      method: 'GET',
+      path: '/users/{username}/following',
+      tags: ['user'],
+      summary: 'List the users that the given user is following',
+      successDescription: 'UserList',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema)),
+  getUsersUsernameFollowingTarget: oc
+    .route({
+      method: 'GET',
+      path: '/users/{username}/following/{target}',
+      tags: ['user'],
+      summary: 'Check if one user is following another user',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ username: z.string(), target: z.string() })),
+  getUsersUsernameGpgKeys: oc
+    .route({
+      method: 'GET',
+      path: '/users/{username}/gpg_keys',
+      tags: ['user'],
+      summary: "List the given user's GPG keys",
+      successDescription: 'GPGKeyList',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(GPGKeySchema)),
+  getUsersUsernameHeatmap: oc
+    .route({
+      method: 'GET',
+      path: '/users/{username}/heatmap',
+      tags: ['user'],
+      summary: "Get a user's heatmap",
+      successDescription: 'UserHeatmapData',
+    })
+    .input(z.object({ username: z.string() }))
+    .output(z.array(UserHeatmapDataSchema)),
+  getUsersUsernameKeys: oc
+    .route({
+      method: 'GET',
+      path: '/users/{username}/keys',
+      tags: ['user'],
+      summary: "List the given user's public keys",
+      successDescription: 'PublicKeyList',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        fingerprint: z.string().exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(PublicKeySchema)),
+  getUsersUsernameOrgs: oc
+    .route({
+      method: 'GET',
+      path: '/users/{username}/orgs',
+      tags: ['organization'],
+      summary: "List a user's organizations",
+      successDescription: 'OrganizationList',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(OrganizationSchema)),
+  getUsersUsernameOrgsOrgPermissions: oc
+    .route({
+      method: 'GET',
+      path: '/users/{username}/orgs/{org}/permissions',
+      tags: ['organization'],
+      summary: 'Get user permissions in organization',
+      successDescription: 'OrganizationPermissions',
+    })
+    .input(z.object({ username: z.string(), org: z.string() }))
+    .output(OrganizationPermissionsSchema),
+  getUsersUsernameProjects: oc
+    .route({
+      method: 'GET',
+      path: '/users/{username}/projects',
+      tags: ['user'],
+      summary: "List a user's projects",
+      successDescription: 'ProjectList',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        state: z.enum(['open', 'closed', 'all']).default('open').exactOptional(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(ProjectSchema)),
+  getUsersUsernameRepos: oc
+    .route({
+      method: 'GET',
+      path: '/users/{username}/repos',
+      tags: ['user'],
+      summary: 'List the repos owned by the given user',
+      successDescription: 'RepositoryList',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(RepositorySchema)),
+  getUsersUsernameStarred: oc
+    .route({
+      method: 'GET',
+      path: '/users/{username}/starred',
+      tags: ['user'],
+      summary: 'The repos that the given user has starred',
+      successDescription: 'RepositoryList',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(RepositorySchema)),
+  getUsersUsernameSubscriptions: oc
+    .route({
+      method: 'GET',
+      path: '/users/{username}/subscriptions',
+      tags: ['user'],
+      summary: 'List the repositories watched by a user',
+      successDescription: 'RepositoryList',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(RepositorySchema)),
+  getUsersUsernameTokens: oc
+    .route({
+      method: 'GET',
+      path: '/users/{username}/tokens',
+      tags: ['user'],
+      summary: "List the authenticated user's access tokens",
+      successDescription: 'AccessTokenList represents a list of API access token.',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        page: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(AccessTokenSchema)),
+  postUsersUsernameTokens: oc
+    .route({
+      method: 'POST',
+      path: '/users/{username}/tokens',
+      tags: ['user'],
+      summary: 'Create an access token',
+      successStatus: 201,
+      successDescription: 'AccessToken represents an API access token.',
+    })
+    .input(
+      z.object({
+        username: z.string(),
+        name: z.string(),
+        scopes: z
+          .array(z.string())
+          .meta({
+            examples: [
+              [
+                'all',
+                'read:activitypub',
+                'write:commitstatus',
+                'read:issue',
+                'write:misc',
+                'read:notification',
+                'read:organization',
+                'read:package',
+                'read:repository',
+                'read:user',
+              ],
+            ],
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(AccessTokenSchema),
+  deleteUsersUsernameTokensToken: oc
+    .route({
+      method: 'DELETE',
+      path: '/users/{username}/tokens/{token}',
+      tags: ['user'],
+      summary: 'delete an access token',
+      successStatus: 204,
+      successDescription: 'APIEmpty is an empty response',
+    })
+    .input(z.object({ username: z.string(), token: z.string() })),
+  getVersion: oc
+    .route({
+      method: 'GET',
+      path: '/version',
+      tags: ['miscellaneous'],
+      summary: 'Returns the version of the Gitea application',
+      successDescription: 'ServerVersion',
+    })
+    .output(ServerVersionSchema),
+}

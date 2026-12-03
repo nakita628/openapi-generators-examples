@@ -1,0 +1,73 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+import { StringSchema } from '../components'
+
+export const actionDescribeEventCategoriesHandler = new Hono()
+  .get(
+    '/#Action=DescribeEventCategories',
+    sValidator(
+      'query',
+      type({
+        'SourceType?': 'string',
+        'Filters?': type('unknown').pipe(
+          (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+          type(
+            type(
+              type({
+                Name: type(StringSchema).and(
+                  type('unknown').describe(
+                    'The name of the filter. Filter names are case-sensitive.',
+                  ),
+                ),
+                Values: type(
+                  type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type(type(StringSchema).and('unknown')).array(),
+                  ),
+                ).and(
+                  type('unknown').describe(
+                    'One or more filter values. Filter values are case-sensitive.',
+                  ),
+                ),
+              }).describe(
+                '<p>A filter name and value pair that is used to return a more specific list of results from a describe operation. Filters can be used to match a set of resources by specific criteria, such as IDs. The filters supported by a describe operation are documented with the describe operation.</p> <note> <p>Currently, wildcards are not supported in filters.</p> </note> <p>The following actions can be filtered:</p> <ul> <li> <p> <code>DescribeDBClusterBacktracks</code> </p> </li> <li> <p> <code>DescribeDBClusterEndpoints</code> </p> </li> <li> <p> <code>DescribeDBClusters</code> </p> </li> <li> <p> <code>DescribeDBInstances</code> </p> </li> <li> <p> <code>DescribePendingMaintenanceActions</code> </p> </li> </ul>',
+              ),
+            ).and('unknown'),
+          ).array(),
+        ),
+        Action: "'DescribeEventCategories'",
+        Version: "'2014-10-31'",
+      }),
+    ),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=DescribeEventCategories',
+    sValidator('query', type({ Action: "'DescribeEventCategories'", Version: "'2014-10-31'" })),
+    sValidator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

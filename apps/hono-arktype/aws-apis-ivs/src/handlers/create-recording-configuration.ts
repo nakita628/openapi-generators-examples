@@ -1,0 +1,63 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+import {
+  TagValueSchema,
+  S3DestinationConfigurationSchema,
+  RecordingModeSchema,
+  TargetIntervalSecondsSchema,
+} from '../components'
+
+export const createRecordingConfigurationHandler = new Hono().post(
+  '/CreateRecordingConfiguration',
+  sValidator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+    }),
+  ),
+  sValidator(
+    'json',
+    type({
+      destinationConfiguration: type({
+        's3?': type(S3DestinationConfigurationSchema).and(
+          type('unknown').describe(
+            'An S3 destination configuration where recorded videos will be stored.',
+          ),
+        ),
+      }).describe(
+        'A complex type that describes a location where recorded videos will be stored. Each member represents a type of destination configuration. For recording, you define one and only one type of destination configuration.',
+      ),
+      'name?': type('string')
+        .and(/^[a-zA-Z0-9-_]*$/)
+        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+        .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters'))
+        .describe('Recording-configuration name. The value does not need to be unique.'),
+      'recordingReconnectWindowSeconds?': type(
+        'number.integer >= 0 & number.integer <= 300',
+      ).describe(
+        'If a broadcast disconnects and then reconnects within the specified interval, the multiple streams will be considered a single broadcast and merged together. Default: 0.',
+      ),
+      'tags?': type({ '[string]': TagValueSchema }).describe(
+        'Array of 1-50 maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services Resources</a> for more information, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no service-specific constraints beyond what is documented there.',
+      ),
+      'thumbnailConfiguration?': type({
+        'recordingMode?': type(RecordingModeSchema).and(
+          type('unknown').describe('Thumbnail recording mode. Default: <code>INTERVAL</code>.'),
+        ),
+        'targetIntervalSeconds?': type(TargetIntervalSecondsSchema).and(
+          type('unknown').describe(
+            '<p>The targeted thumbnail-generation interval in seconds. This is configurable (and required) only if <code>recordingMode</code> is <code>INTERVAL</code>. Default: 60.</p> <p> <b>Important:</b> Setting a value for <code>targetIntervalSeconds</code> does not guarantee that thumbnails are generated at the specified interval. For thumbnails to be generated at the <code>targetIntervalSeconds</code> interval, the <code>IDR/Keyframe</code> value for the input video must be less than the <code>targetIntervalSeconds</code> value. See <a href="https://docs.aws.amazon.com/ivs/latest/userguide/streaming-config.html"> Amazon IVS Streaming Configuration</a> for information on setting <code>IDR/Keyframe</code> to the recommended value in video-encoder settings.</p>',
+          ),
+        ),
+      }).describe('An object representing a configuration of thumbnails for recorded video.'),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

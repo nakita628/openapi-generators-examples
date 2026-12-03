@@ -1,0 +1,66 @@
+import { Elysia } from 'elysia'
+import {
+  BooleanSchema,
+  DateTimeSchema,
+  InvalidNextTokenExceptionSchema,
+  InvalidParameterExceptionSchema,
+  ListPermissionVersionsResponseSchema,
+  MalformedArnExceptionSchema,
+  OperationNotPermittedExceptionSchema,
+  PermissionFeatureSetSchema,
+  PermissionTypeSchema,
+  ResourceSharePermissionListSchema,
+  ResourceSharePermissionSummarySchema,
+  ServerInternalExceptionSchema,
+  ServiceUnavailableExceptionSchema,
+  StringSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  UnknownResourceExceptionSchema,
+} from '../../components/schemas'
+import { ListpermissionversionsModel } from './model'
+
+export const listpermissionversions = new Elysia()
+  .model({
+    Boolean: BooleanSchema,
+    DateTime: DateTimeSchema,
+    InvalidNextTokenException: InvalidNextTokenExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    ListPermissionVersionsResponse: ListPermissionVersionsResponseSchema,
+    MalformedArnException: MalformedArnExceptionSchema,
+    OperationNotPermittedException: OperationNotPermittedExceptionSchema,
+    PermissionFeatureSet: PermissionFeatureSetSchema,
+    PermissionType: PermissionTypeSchema,
+    ResourceSharePermissionList: ResourceSharePermissionListSchema,
+    ResourceSharePermissionSummary: ResourceSharePermissionSummarySchema,
+    ServerInternalException: ServerInternalExceptionSchema,
+    ServiceUnavailableException: ServiceUnavailableExceptionSchema,
+    String: StringSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    UnknownResourceException: UnknownResourceExceptionSchema,
+  })
+  .post('/listpermissionversions', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: ListpermissionversionsModel.ListPermissionVersionsQuery,
+    headers: ListpermissionversionsModel.ListPermissionVersionsHeaders,
+    body: ListpermissionversionsModel.ListPermissionVersionsBody,
+    response: {
+      200: 'ListPermissionVersionsResponse',
+      480: 'MalformedArnException',
+      481: 'UnknownResourceException',
+      482: 'InvalidNextTokenException',
+      483: 'ServerInternalException',
+      484: 'ServiceUnavailableException',
+      485: 'OperationNotPermittedException',
+      486: 'InvalidParameterException',
+    },
+    detail: {
+      tags: [],
+      description: 'Lists the available versions of the specified RAM permission.',
+      operationId: 'ListPermissionVersions',
+    },
+  })

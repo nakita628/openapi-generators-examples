@@ -1,0 +1,318 @@
+import { Effect, Schema } from 'effect'
+
+export const PasswordLoginMethodSchema = Schema.Struct({}).annotate({
+  description: 'Username and password login (`POST /auth/login`). No settings yet.',
+})
+
+export type PasswordLoginMethodSchema = Schema.Schema.Type<typeof PasswordLoginMethodSchema>
+
+export const LoginMethodsSchema = Schema.Struct({
+  password: Schema.optionalKey(PasswordLoginMethodSchema),
+}).annotate({
+  description:
+    'Login methods this server accepts, keyed by method. A missing key means the method is not offered.\nKeys are optional on purpose: discovery is read by clients of any version against servers of any\nversion, so new methods are added as new optional keys. Clients ignore keys they do not know.\n',
+})
+
+export type LoginMethodsSchema = Schema.Schema.Type<typeof LoginMethodsSchema>
+
+export const ServerInfoSchema = Schema.Struct({
+  name: Schema.String.annotate({ description: 'Human-readable server product name.' }),
+  serverVersion: Schema.String.annotate({ description: 'Version of the running server build.' }),
+  specVersion: Schema.String.annotate({
+    description: 'Version of the OpenAPI document this server implements.',
+  }),
+  setupRequired: Schema.Boolean.annotate({
+    description: 'True until the first admin user has been created.',
+  }),
+  loginMethods: LoginMethodsSchema,
+}).annotate({
+  description: 'Public server description. Everything an add-server screen needs before login.',
+})
+
+export type ServerInfoSchema = Schema.Schema.Type<typeof ServerInfoSchema>
+
+export const ValidationErrorSchema = Schema.Struct({
+  field: Schema.String.annotate({
+    description:
+      'Name of the offending query parameter, path parameter, or body field (dotted for nested).',
+  }),
+  message: Schema.String.annotate({ description: 'Why the value was rejected.' }),
+}).annotate({ description: 'One field-level validation failure.' })
+
+export type ValidationErrorSchema = Schema.Schema.Type<typeof ValidationErrorSchema>
+
+export const ProblemSchema = Schema.Struct({
+  type: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'URI reference identifying the problem type. Omitted while the problem carries no semantics\nbeyond its HTTP status code, which RFC 9457 defines as `about:blank`. Problems with their\nown semantics get their own URI; switch on `code` instead.\n',
+    }),
+  ),
+  title: Schema.String.annotate({
+    description: 'Short human-readable summary, the same for all occurrences of this problem type.',
+  }),
+  status: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'HTTP status code of this response.',
+  }),
+  detail: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Human-readable explanation specific to this occurrence. Omitted unless the server marked the text as safe to show clients.',
+    }),
+  ),
+  code: Schema.Literals([
+    'validation',
+    'unauthorized',
+    'forbidden',
+    'insufficient_scope',
+    'not_found',
+    'method_not_allowed',
+    'setup_complete',
+    'password_managed_externally',
+    'payload_too_large',
+    'rate_limited',
+    'unavailable',
+    'internal',
+  ]).annotate({
+    description:
+      'Machine-readable error code, and the value clients switch on. New codes may be added.',
+  }),
+  referenceId: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Present on internal errors. Quote it when reporting a problem; it tags the server's log lines for this request.",
+    }),
+  ),
+  errors: Schema.optionalKey(
+    Schema.Array(ValidationErrorSchema).annotate({
+      description: 'Per-field failures. Present only when `code` is `validation`.',
+    }),
+  ),
+}).annotate({ description: 'RFC 9457 problem details, returned for every 4xx and 5xx response.' })
+
+export type ProblemSchema = Schema.Schema.Type<typeof ProblemSchema>
+
+export const CoreCapabilitySchema = Schema.Struct({
+  version: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'Module version. Bumped only on semantic change.',
+  }),
+}).annotate({ description: 'The mandatory core module.' })
+
+export type CoreCapabilitySchema = Schema.Schema.Type<typeof CoreCapabilitySchema>
+
+export const PasswordCapabilitySchema = Schema.Struct({
+  version: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'Module version. Bumped only on semantic change.',
+  }),
+}).annotate({
+  description: 'The password login module (login, first-admin setup, password change).',
+})
+
+export type PasswordCapabilitySchema = Schema.Schema.Type<typeof PasswordCapabilitySchema>
+
+export const GrantsCapabilitySchema = Schema.Struct({
+  version: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'Module version. Bumped only on semantic change.',
+  }),
+}).annotate({
+  description:
+    "The grants module (listing and revoking the user's own grants). Logout stays in core and needs no scope.",
+})
+
+export type GrantsCapabilitySchema = Schema.Schema.Type<typeof GrantsCapabilitySchema>
+
+export const CapabilitiesSchema = Schema.Struct({
+  core: Schema.optionalKey(CoreCapabilitySchema),
+  password: Schema.optionalKey(PasswordCapabilitySchema),
+  grants: Schema.optionalKey(GrantsCapabilitySchema),
+}).annotate({
+  description:
+    'Capability modules this server implements, keyed by module. Keys are optional; a missing key means the\nmodule is not implemented. New modules are added as new optional keys. These are server facts, not what\nthe calling grant may use.\n',
+})
+
+export type CapabilitiesSchema = Schema.Schema.Type<typeof CapabilitiesSchema>
+
+export const ScopeSchema = Schema.Literals(['all', 'read', 'password', 'grants']).annotate({
+  description:
+    'A permission scope. Scopes mirror capability modules; `x:write` includes `x`. `all` appears only on\ngrants and means every scope the user is entitled to, now and in future releases. New scopes may be added.\n',
+})
+
+export type ScopeSchema = Schema.Schema.Type<typeof ScopeSchema>
+
+export const GrantSchema = Schema.Struct({
+  id: Schema.String.annotate({ description: 'Grant id.' }),
+  name: Schema.String.annotate({ description: 'Label shown to the user.' }),
+  client: Schema.String.annotate({ description: 'Name of the client app that holds the grant.' }),
+  clientVersion: Schema.NullOr(Schema.String).annotate({
+    description: 'Version of the client app, when it sent one.',
+  }),
+  scopes: Schema.Array(ScopeSchema).annotate({ description: 'Scopes this grant carries.' }),
+  provider: Schema.String.annotate({
+    description:
+      'How the grant was created, for example `password` or `setup`. Free-form; new values may appear.',
+  }),
+  createdAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({ description: 'When the grant was created.' }),
+  lastUsedAt: Schema.NullOr(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ),
+  ).annotate({
+    description: 'When the grant was last used, at a coarse granularity. Null until first use.',
+  }),
+  lastUsedIp: Schema.NullOr(Schema.String).annotate({
+    description: 'Client IP of the last use. Null until first use.',
+  }),
+  current: Schema.Boolean.annotate({ description: 'True for the grant that made this request.' }),
+}).annotate({ description: 'A long-lived grant held by one client of one user.' })
+
+export type GrantSchema = Schema.Schema.Type<typeof GrantSchema>
+
+export const GrantListSchema = Schema.Struct({
+  items: Schema.Array(GrantSchema).annotate({
+    description: 'Grants on this page, by last use, most recent first; never-used grants last.',
+  }),
+  total: Schema.Number.check(Schema.isInt()).annotate({ description: 'Total number of grants.' }),
+  offset: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'Zero-based index of the first returned item.',
+  }),
+  limit: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'Maximum number of items in this page.',
+  }),
+}).annotate({ description: "A page of the caller's grants." })
+
+export type GrantListSchema = Schema.Schema.Type<typeof GrantListSchema>
+
+export const LogoutResponseSchema = Schema.Struct({
+  logoutUrl: Schema.NullOr(Schema.String).annotate({
+    description:
+      'Where to send the browser to finish logging out of an external provider. Null when there is nothing more to do.',
+  }),
+}).annotate({ description: 'Result of a logout.' })
+
+export type LogoutResponseSchema = Schema.Schema.Type<typeof LogoutResponseSchema>
+
+export const ScopeRequestSchema = Schema.String.check(
+  Schema.isPattern(/^[a-z][a-z-]*(:write)?$/),
+  Schema.makeFilter((input) => [...input].length <= 64, {
+    expected: 'a string of at most 64 characters',
+  }),
+).annotate({
+  description:
+    'A requested scope. Scopes the server does not know are dropped, not rejected, so newer clients keep working.',
+})
+
+export type ScopeRequestSchema = Schema.Schema.Type<typeof ScopeRequestSchema>
+
+export const CredentialsRequestSchema = Schema.Struct({
+  username: Schema.String.check(
+    Schema.makeFilter((input) => [...input].length >= 1, {
+      expected: 'a string of at least 1 character',
+    }),
+    Schema.makeFilter((input) => [...input].length <= 255, {
+      expected: 'a string of at most 255 characters',
+    }),
+  ).annotate({ description: 'Login name.' }),
+  password: Schema.String.check(
+    Schema.makeFilter((input) => [...input].length >= 1, {
+      expected: 'a string of at least 1 character',
+    }),
+    Schema.makeFilter((input) => [...input].length <= 1024, {
+      expected: 'a string of at most 1024 characters',
+    }),
+  ).annotate({ description: 'Password.' }),
+  client: Schema.String.check(
+    Schema.makeFilter((input) => [...input].length >= 1, {
+      expected: 'a string of at least 1 character',
+    }),
+    Schema.makeFilter((input) => [...input].length <= 64, {
+      expected: 'a string of at most 64 characters',
+    }),
+  ).annotate({ description: 'Name of the client app.' }),
+  clientVersion: Schema.optionalKey(
+    Schema.String.check(
+      Schema.makeFilter((input) => [...input].length <= 32, {
+        expected: 'a string of at most 32 characters',
+      }),
+    ).annotate({ description: 'Version of the client app.' }),
+  ),
+  name: Schema.optionalKey(
+    Schema.String.check(
+      Schema.makeFilter((input) => [...input].length >= 1, {
+        expected: 'a string of at least 1 character',
+      }),
+      Schema.makeFilter((input) => [...input].length <= 64, {
+        expected: 'a string of at most 64 characters',
+      }),
+    ).annotate({ description: 'Label for this grant. Defaults to `client`.' }),
+  ),
+  scopes: Schema.optionalKey(
+    Schema.Array(ScopeRequestSchema)
+      .check(Schema.isMaxLength(32))
+      .annotate({ description: 'Scopes the grant may hold. Omit for `all`.' }),
+  ),
+}).annotate({
+  description: 'Username, password and client description for a login or first-admin setup.',
+})
+
+export type CredentialsRequestSchema = Schema.Schema.Type<typeof CredentialsRequestSchema>
+
+export const AuthUserSchema = Schema.Struct({
+  id: Schema.String.annotate({ description: 'User id.' }),
+  userName: Schema.String.annotate({ description: 'Login name.' }),
+  name: Schema.String.annotate({ description: 'Display name.' }),
+  isAdmin: Schema.Boolean.annotate({ description: 'Whether the user is an administrator.' }),
+  passwordChangeable: Schema.Boolean.annotate({
+    description:
+      'Whether `POST /auth/password` can change this user\'s password. Clients hide "change password" when false.',
+  }),
+}).annotate({ description: 'The user a grant belongs to.' })
+
+export type AuthUserSchema = Schema.Schema.Type<typeof AuthUserSchema>
+
+export const GrantCreatedSchema = Schema.Struct({
+  secret: Schema.String.check(
+    Schema.makeFilter((input) => [...input].length <= 512, {
+      expected: 'a string of at most 512 characters',
+    }),
+  ).annotate({ description: 'Opaque grant secret. Send it as `Authorization: Bearer <secret>`.' }),
+  grant: GrantSchema.annotate({ description: 'The new grant.' }),
+  user: AuthUserSchema.annotate({ description: 'The user the grant belongs to.' }),
+}).annotate({
+  description:
+    'Returned by every login method. The secret is shown only here; store it and never parse it.',
+})
+
+export type GrantCreatedSchema = Schema.Schema.Type<typeof GrantCreatedSchema>
+
+export const PasswordChangeRequestSchema = Schema.Struct({
+  currentPassword: Schema.String.check(
+    Schema.makeFilter((input) => [...input].length >= 1, {
+      expected: 'a string of at least 1 character',
+    }),
+    Schema.makeFilter((input) => [...input].length <= 1024, {
+      expected: 'a string of at most 1024 characters',
+    }),
+  ).annotate({ description: 'The current password.' }),
+  newPassword: Schema.String.check(
+    Schema.makeFilter((input) => [...input].length >= 1, {
+      expected: 'a string of at least 1 character',
+    }),
+    Schema.makeFilter((input) => [...input].length <= 1024, {
+      expected: 'a string of at most 1024 characters',
+    }),
+  ).annotate({ description: 'The new password.' }),
+  revokeOtherGrants: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))).annotate(
+    {
+      description:
+        'Revoke every other grant of the user. The calling grant always survives. Default true.',
+    },
+  ),
+}).annotate({ description: "Change the caller's own password." })
+
+export type PasswordChangeRequestSchema = Schema.Schema.Type<typeof PasswordChangeRequestSchema>

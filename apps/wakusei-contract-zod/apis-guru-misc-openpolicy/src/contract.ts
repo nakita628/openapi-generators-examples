@@ -1,0 +1,278 @@
+import { oc } from '@orpc/contract'
+import * as z from 'zod'
+import {
+  _200ExplanationsSchema,
+  _200MetricsSchema,
+  _200ProvenanceSchema,
+  _200ResultSchema,
+  _200SingleResultSchema,
+} from './components'
+
+export const contract = {
+  post: oc
+    .route({
+      method: 'POST',
+      path: '/',
+      tags: ['Query API'],
+      summary: 'Execute a simple query',
+      description:
+        'This API queries the document at */data/system/main* by default (however, you can [configure OPA](https://www.openpolicyagent.org/docs/latest/configuration/) to use a different path to serve these queries). That document defines the response.\nFor example, use the following in `PUT /v1/policies/{path}`) to define a rule that will produce a value for the */data/system/main* document:\n\n  ```yaml\n  package system\n  main = msg {\n    msg := sprintf("hello, %v", input.user)\n  }\n  ```\n\nThe server will return a *not found* (404) response if */data/system/main* is undefined.',
+      successDescription: 'Success',
+    })
+    .input(z.object({ pretty: z.stringbool().exactOptional() })),
+  getHealth: oc
+    .route({
+      method: 'GET',
+      path: '/health',
+      tags: ['Health API'],
+      summary: 'Health',
+      description:
+        "This API endpoint verifies that the server is operational.\n\nThe response from the server is either 200 or 500:\n- **200** - OPA service is healthy. If `bundles` is true, then all configured bundles have been activated. If `plugins` is true, then all plugins are in an 'OK' state.\n- **500** - OPA service is *not* healthy. If `bundles` is true, at least one of configured bundles has not yet been activated. If `plugins` is true, at least one plugins is in a 'not OK' state.\n\n---\n**Note**\nThis check is only for initial bundle activation. Subsequent downloads will not affect the health check.\n\nUse the **status** endpoint (in the (management API)[management.html]) for more fine-grained bundle status monitoring.\n\n---",
+      successDescription: 'OPA service is healthy',
+    })
+    .input(
+      z.object({
+        bundles: z.stringbool().exactOptional(),
+        plugins: z.stringbool().exactOptional(),
+      }),
+    ),
+  postV0DataPath: oc
+    .route({
+      method: 'POST',
+      path: '/v0/data/{path}',
+      tags: ['Data API'],
+      summary: 'Get a document (with webhook)',
+      description:
+        'The example given here assumes you have created a policy (with `PUT /v1/policies/{path}`), such as:\n\n  ```yaml\n  package opa.examples\n  import input.example.flag\n  allow_request { flag == true }\n  ```\n\nThe server will return a *not found* (404) response if the requested document is missing or undefined.\n',
+      successDescription: 'Success',
+    })
+    .input(z.object({ path: z.string(), pretty: z.stringbool().exactOptional() }))
+    .output(
+      z.intersection(
+        z.intersection(z.intersection(_200ResultSchema, _200ProvenanceSchema), _200MetricsSchema),
+        _200ExplanationsSchema,
+      ),
+    ),
+  postV1Compile: oc
+    .route({
+      method: 'POST',
+      path: '/v1/compile',
+      tags: ['Compile API'],
+      summary: 'Compile',
+      description:
+        'This API endpoint allows you to partially evaluate Rego queries and obtain a simplified version of the policy. The example below assumes that OPA has been given the following policy (use `PUT /v1/policies/{path}`):\n\n```yaml\npackage example\nallow {\n  input.subject.clearance_level >= data.reports[_].clearance_level\n}\n```\nCompile API **request body** so that it contain the following fields:\n\n| Field | Type | Required | Description |\n| --- | --- | --- | --- |\n| `query` | `string` | Yes | The query to partially evaluate and compile. |\n| `input` | `any` | No | The input document to use during partial evaluation (default: undefined). |\n| `unknowns` | `array[string]` | No | The terms to treat as unknown during partial evaluation (default: `["input"]`]). |\n\nFor example:\n\n```json\n{\n  "query": "data.example.allow == true",\n  "input": {\n    "subject": {\n      "clearance_level": 4\n    }\n  },\n  "unknowns": [\n    "data.reports"\n    ]\n}\n```\n### Partial evaluation\nIn some cases, the result of partial valuation is a conclusive, unconditional answer. See [the guidance](https://www.openpolicyagent.org/docs/latest/rest-api/#unconditional-results-from-partial-evaluation) for details.',
+      successDescription: 'Success',
+    })
+    .input(
+      z.object({
+        pretty: z.stringbool().exactOptional(),
+        explain: z.string().exactOptional(),
+        metrics: z.stringbool().exactOptional(),
+        instrument: z.stringbool().exactOptional(),
+      }),
+    )
+    .output(
+      z.intersection(z.intersection(_200ResultSchema, _200MetricsSchema), _200ExplanationsSchema),
+    ),
+  getV1Config: oc
+    .route({
+      method: 'GET',
+      path: '/v1/config',
+      tags: ['Config API'],
+      summary: 'Get configurations',
+      description:
+        'This API endpoint responds with active configuration (result response)\n\n---\n**Note**\nThe `credentials` field in the `services` configuration and\n\nThe `private_key` and `key` fields in the `keys` configuration will be omitted from the API response\n\n---',
+      successDescription: 'Success',
+    })
+    .input(z.object({ pretty: z.stringbool().exactOptional() }))
+    .output(_200SingleResultSchema),
+  getV1DataPath: oc
+    .route({
+      method: 'GET',
+      path: '/v1/data/{path}',
+      tags: ['Data API'],
+      summary: 'Get a document',
+      description:
+        'This API endpoint returns the document specified by `path`.\n\nThe server will return a *bad request* (400) response if either:\n- The query requires an input document and you do not provide it\n- You provide the input document but the query has already defined it.',
+      successDescription: 'Success',
+    })
+    .input(
+      z.object({
+        path: z.string(),
+        input: z
+          .record(z.string(), z.any())
+          .meta({ examples: [{ input: { example: { flag: true } } }] })
+          .exactOptional(),
+        pretty: z.stringbool().exactOptional(),
+        provenance: z.stringbool().exactOptional(),
+        explain: z.string().exactOptional(),
+        metrics: z.stringbool().exactOptional(),
+        instrument: z.stringbool().exactOptional(),
+      }),
+    )
+    .output(
+      z.intersection(
+        z.intersection(z.intersection(_200ResultSchema, _200ProvenanceSchema), _200MetricsSchema),
+        _200ExplanationsSchema,
+      ),
+    ),
+  postV1DataPath: oc
+    .route({
+      method: 'POST',
+      path: '/v1/data/{path}',
+      tags: ['Data API'],
+      summary: 'Get a document (with input)',
+      description:
+        'The server will return a *bad request* (400) response if either:\n- The query requires an input document and you do not provide it\n- You provided an input document but the query has already defined it.\n\nIf `path` indexes into an array, the server will attempt to convert the array index to an integer. If the path element cannot be converted to an integer, a *not found* response (404) will be returned.',
+      successDescription: 'Success',
+    })
+    .input(
+      z.object({
+        path: z.string(),
+        pretty: z.stringbool().exactOptional(),
+        provenance: z.stringbool().exactOptional(),
+        explain: z.string().exactOptional(),
+        metrics: z.stringbool().exactOptional(),
+        instrument: z.stringbool().exactOptional(),
+      }),
+    )
+    .output(
+      z.intersection(
+        z.intersection(z.intersection(_200ResultSchema, _200ProvenanceSchema), _200MetricsSchema),
+        _200ExplanationsSchema,
+      ),
+    ),
+  putV1DataPath: oc
+    .route({
+      method: 'PUT',
+      path: '/v1/data/{path}',
+      tags: ['Data API'],
+      summary: 'Create or overwrite a document',
+      description:
+        'If the path does not refer to an existing document (for example *us-west/servers*), the server will attempt to create all the necessary containing documents.\n\nThis behavior is similar to the Unix command [mkdir -p](https://en.wikipedia.org/wiki/Mkdir#Options).',
+      successStatus: 204,
+      successDescription: 'Success',
+    })
+    .input(z.object({ path: z.string() })),
+  deleteV1DataPath: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/data/{path}',
+      tags: ['Data API'],
+      summary: 'Delete a document',
+      description: 'This API endpoint deletes an existing document from the server',
+      successStatus: 204,
+      successDescription: 'Success',
+    })
+    .input(z.object({ path: z.string() })),
+  patchV1DataPath: oc
+    .route({
+      method: 'PATCH',
+      path: '/v1/data/{path}',
+      tags: ['Data API'],
+      summary: 'Update a document',
+      description:
+        'This API endpoint updates an existing document on the server by describing the changes required (using [JSON patch operations](http://jsonpatch.com/))',
+      successStatus: 204,
+      successDescription: 'Success',
+    })
+    .input(z.object({ path: z.string() })),
+  getV1Policies: oc
+    .route({
+      method: 'GET',
+      path: '/v1/policies',
+      tags: ['Policy API'],
+      summary: 'List policies',
+      description:
+        'This API endpoint responds with a list of all policy modules on the server (result response)',
+      successDescription: 'Success',
+    })
+    .input(z.object({ pretty: z.stringbool().exactOptional() }))
+    .output(_200ResultSchema),
+  getV1PoliciesId: oc
+    .route({
+      method: 'GET',
+      path: '/v1/policies/{id}',
+      tags: ['Policy API'],
+      summary: 'Get a policy module',
+      description: 'This API endpoint returns the details of the specified policy module (`{id}`)',
+      successDescription: 'Success',
+    })
+    .input(z.object({ id: z.string(), pretty: z.stringbool().exactOptional() }))
+    .output(_200ResultSchema),
+  putV1PoliciesId: oc
+    .route({
+      method: 'PUT',
+      path: '/v1/policies/{id}',
+      tags: ['Policy API'],
+      summary: 'Create or update a policy module',
+      description:
+        "- If the policy module does not exist, it is created.\n- If the policy module already exists, it is replaced.\n\nIf the policy module isn't correctly defined, a *bad request* (400) response is returned.\n\n### Example policy module\n```yaml\npackage opa.examples\n\nimport data.servers\nimport data.networks\nimport data.ports\n\npublic_servers[server] {\n  some k, m\n  \tserver := servers[_]\n  \tserver.ports[_] == ports[k].id\n  \tports[k].networks[_] == networks[m].id\n  \tnetworks[m].public == true\n}\n```",
+      successDescription: 'Success',
+    })
+    .input(
+      z.object({
+        id: z.string(),
+        pretty: z.stringbool().exactOptional(),
+        metrics: z.stringbool().exactOptional(),
+      }),
+    )
+    .output(_200ResultSchema),
+  deleteV1PoliciesId: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/policies/{id}',
+      tags: ['Policy API'],
+      summary: 'Delete a policy module',
+      description: 'This API endpoint removes an existing policy module from the server',
+      successDescription: 'Success',
+    })
+    .input(z.object({ id: z.string(), pretty: z.stringbool().exactOptional() }))
+    .output(
+      z.intersection(
+        z.intersection(z.intersection(_200ResultSchema, _200ProvenanceSchema), _200MetricsSchema),
+        _200ExplanationsSchema,
+      ),
+    ),
+  getV1Query: oc
+    .route({
+      method: 'GET',
+      path: '/v1/query',
+      tags: ['Query API'],
+      summary: 'Execute an ad-hoc query (simple)',
+      description:
+        'This API endpoint returns bindings for the variables in the query.\n\nFor more complex JSON queries, use `POST /v1/query` instead.',
+      successDescription: 'Success',
+    })
+    .input(
+      z.object({
+        q: z.string(),
+        pretty: z.stringbool().exactOptional(),
+        explain: z.string().exactOptional(),
+        metrics: z.stringbool().exactOptional(),
+      }),
+    )
+    .output(
+      z.intersection(z.intersection(_200ResultSchema, _200MetricsSchema), _200ExplanationsSchema),
+    ),
+  postV1Query: oc
+    .route({
+      method: 'POST',
+      path: '/v1/query',
+      tags: ['Query API'],
+      summary: 'Execute an ad-hoc query (complex)',
+      description:
+        'This API endpoint returns bindings for the variables in the query.\n\nFor simpler JSON queries, you may use `GET /v1/query` instead.',
+      successDescription: 'Success',
+    })
+    .input(
+      z.object({
+        pretty: z.stringbool().exactOptional(),
+        explain: z.string().exactOptional(),
+        metrics: z.stringbool().exactOptional(),
+      }),
+    )
+    .output(
+      z.intersection(z.intersection(_200ResultSchema, _200MetricsSchema), _200ExplanationsSchema),
+    ),
+}

@@ -1,0 +1,144 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import {
+  BoxedIntSchema,
+  ComputeTypeSchema,
+  NonEmptyStringSchema,
+  S3BucketSchema,
+  S3KeySchema,
+  SourceLocationSchema,
+  SourceRepositorySchema,
+  SourceTypeSchema,
+  StringSchema,
+  TagSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const ActionCreateApplicationVersionRouter = t.router({
+  getActionCreateApplicationVersion: t.procedure
+    .input(
+      z.object({
+        ApplicationName: z.string().min(1).max(100),
+        VersionLabel: z.string().min(1).max(100),
+        Description: z.string().max(200).exactOptional(),
+        SourceBuildInformation: z
+          .object({
+            SourceType: z.intersection(
+              SourceTypeSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    '<p>The type of repository.</p> <ul> <li> <p> <code>Git</code> </p> </li> <li> <p> <code>Zip</code> </p> </li> </ul>',
+                }),
+            ),
+            SourceRepository: z.intersection(
+              SourceRepositorySchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    '<p>Location where the repository is stored.</p> <ul> <li> <p> <code>CodeCommit</code> </p> </li> <li> <p> <code>S3</code> </p> </li> </ul>',
+                }),
+            ),
+            SourceLocation: z.intersection(
+              SourceLocationSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    '<p>The location of the source code, as a formatted string, depending on the value of <code>SourceRepository</code> </p> <ul> <li> <p>For <code>CodeCommit</code>, the format is the repository name and commit ID, separated by a forward slash. For example, <code>my-git-repo/265cfa0cf6af46153527f55d6503ec030551f57a</code>.</p> </li> <li> <p>For <code>S3</code>, the format is the S3 bucket name and object key, separated by a forward slash. For example, <code>my-s3-bucket/Folders/my-source-file</code>.</p> </li> </ul>',
+                }),
+            ),
+          })
+          .meta({ description: 'Location of the source code for an application version.' })
+          .exactOptional(),
+        SourceBundle: z
+          .object({
+            S3Bucket: z
+              .intersection(
+                S3BucketSchema,
+                z.any().meta({ description: 'The Amazon S3 bucket where the data is located.' }),
+              )
+              .exactOptional(),
+            S3Key: z
+              .intersection(
+                S3KeySchema,
+                z.any().meta({ description: 'The Amazon S3 key where the data is located.' }),
+              )
+              .exactOptional(),
+          })
+          .meta({ description: 'The bucket and key of an item stored in Amazon S3.' })
+          .exactOptional(),
+        BuildConfiguration: z
+          .object({
+            ArtifactName: z
+              .intersection(
+                StringSchema,
+                z
+                  .any()
+                  .meta({
+                    description:
+                      'The name of the artifact of the CodeBuild build. If provided, Elastic Beanstalk stores the build artifact in the S3 location <i>S3-bucket</i>/resources/<i>application-name</i>/codebuild/codebuild-<i>version-label</i>-<i>artifact-name</i>.zip. If not provided, Elastic Beanstalk stores the build artifact in the S3 location <i>S3-bucket</i>/resources/<i>application-name</i>/codebuild/codebuild-<i>version-label</i>.zip. ',
+                  }),
+              )
+              .exactOptional(),
+            CodeBuildServiceRole: z.intersection(
+              NonEmptyStringSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role that enables AWS CodeBuild to interact with dependent AWS services on behalf of the AWS account.',
+                }),
+            ),
+            ComputeType: z
+              .intersection(
+                ComputeTypeSchema,
+                z
+                  .any()
+                  .meta({
+                    description:
+                      '<p>Information about the compute resources the build project will use.</p> <ul> <li> <p> <code>BUILD_GENERAL1_SMALL: Use up to 3 GB memory and 2 vCPUs for builds</code> </p> </li> <li> <p> <code>BUILD_GENERAL1_MEDIUM: Use up to 7 GB memory and 4 vCPUs for builds</code> </p> </li> <li> <p> <code>BUILD_GENERAL1_LARGE: Use up to 15 GB memory and 8 vCPUs for builds</code> </p> </li> </ul>',
+                  }),
+              )
+              .exactOptional(),
+            Image: z.intersection(
+              NonEmptyStringSchema,
+              z
+                .any()
+                .meta({ description: 'The ID of the Docker image to use for this build project.' }),
+            ),
+            TimeoutInMinutes: z
+              .intersection(
+                BoxedIntSchema,
+                z
+                  .any()
+                  .meta({
+                    description:
+                      'How long in minutes, from 5 to 480 (8 hours), for AWS CodeBuild to wait until timing out any related build that does not get marked as completed. The default is 60 minutes.',
+                  }),
+              )
+              .exactOptional(),
+          })
+          .meta({ description: 'Settings for an AWS CodeBuild build.' })
+          .exactOptional(),
+        AutoCreateApplication: z.boolean().exactOptional(),
+        Process: z.boolean().exactOptional(),
+        Tags: z.array(TagSchema).exactOptional(),
+        Action: z.literal('CreateApplicationVersion'),
+        Version: z.literal('2010-12-01'),
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postActionCreateApplicationVersion: t.procedure
+    .input(
+      z.object({ Action: z.literal('CreateApplicationVersion'), Version: z.literal('2010-12-01') }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

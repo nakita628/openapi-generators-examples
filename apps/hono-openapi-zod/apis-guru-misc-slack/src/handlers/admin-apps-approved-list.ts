@@ -1,0 +1,117 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import { DefsOkFalseSchema, DefsOkTrueSchema } from '../components'
+
+export const adminAppsApprovedListHandler = new Hono().get(
+  '/admin.apps.approved.list',
+  describeRoute({
+    description: 'List approved apps for an org or workspace.',
+    externalDocs: {
+      description: 'API method documentation',
+      url: 'https://api.slack.com/methods/admin.apps.approved.list',
+    },
+    operationId: 'admin_apps_approved_list',
+    responses: {
+      '200': {
+        content: {
+          'application/json': {
+            examples: {
+              response: {
+                value: {
+                  approved_apps: [
+                    {
+                      app: {
+                        additional_info: '',
+                        app_directory_url:
+                          'https://myteam.enterprise.slack.com/apps/A0W7UKG8E-my-test-app',
+                        app_homepage_url: 'https://www.slack.com',
+                        description: 'test app',
+                        help_url: 'https://www.slack.com',
+                        icons: {
+                          image_1024: 'https://3026743124446w96_2bd4ea1ad1f89a23c242_1024.png',
+                          image_128: 'https://30267341249446w6_2bd4ea1ad1f89a23c242_128.png',
+                          image_192: 'https://30267431249446w6_2bd4ea1ad1f89a23c242_192.png',
+                          image_32: 'https://302674312496446w_2bd4ea1ad1f89a23c242_32.png',
+                          image_36: 'https://302674312496446w_2bd4ea1ad1f89a23c242_36.png',
+                          image_48: 'https://302674312496446w_2bd4ea1ad1f89a23c242_48.png',
+                          image_512: 'https://30267431249446w6_2bd4ea1ad1f89a23c242_512.png',
+                          image_64: 'https://302674312496446w_2bd4ea1ad1f89a23c242_64.png',
+                          image_72: 'https://302674312496446w_2bd4ea1ad1f89a23c242_72.png',
+                          image_96: 'https://302674312496446w_2bd4ea1ad1f89a23c242_96.png',
+                          image_original:
+                            'https://302674446w12496_2bd4ea1ad1f89a23c242_original.png',
+                        },
+                        id: 'A0W7UKG8E',
+                        is_app_directory_approved: false,
+                        is_internal: false,
+                        name: 'My Test App',
+                        privacy_policy_url: 'https://www.slack.com',
+                      },
+                      date_updated: 1574296707,
+                      last_resolved_by: { actor_id: 'W0G82F4FD', actor_type: 'user' },
+                      scopes: [
+                        {
+                          description:
+                            'Add the ability for people to direct message or mention @my_test_app',
+                          is_sensitive: true,
+                          name: 'bot',
+                          token_type: 'bot',
+                        },
+                      ],
+                    },
+                  ],
+                  ok: true,
+                  response_metadata: { next_cursor: '' },
+                },
+              },
+            },
+            schema: resolver(
+              z
+                .looseObject({ ok: DefsOkTrueSchema })
+                .meta({
+                  description:
+                    'This method either only returns a brief _OK_ response or a verbose schema is not available for this method.',
+                }),
+            ),
+          },
+        },
+        description: 'Typical success response',
+      },
+      default: {
+        content: {
+          'application/json': {
+            examples: { response: { value: { error: 'invalid_auth', ok: false } } },
+            schema: resolver(
+              z
+                .looseObject({ ok: DefsOkFalseSchema })
+                .meta({
+                  description:
+                    'This method either only returns a brief _not OK_ response or a verbose schema is not available for this method.',
+                }),
+            ),
+          },
+        },
+        description: 'Typical error response',
+      },
+    },
+    security: [{ slackAuth: ['admin.apps:read'] }],
+    tags: ['admin.apps.approved', 'admin'],
+  }),
+  validator(
+    'query',
+    z.object({
+      token: z.string(),
+      limit: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        )
+        .exactOptional(),
+      cursor: z.string().exactOptional(),
+      team_id: z.string().exactOptional(),
+      enterprise_id: z.string().exactOptional(),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

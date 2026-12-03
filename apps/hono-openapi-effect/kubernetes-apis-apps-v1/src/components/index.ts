@@ -1,0 +1,6620 @@
+import { Effect, Schema, SchemaTransformation } from 'effect'
+
+export const IoK8sApimachineryPkgRuntimeRawExtensionSchema = Schema.Struct({})
+  .annotate({
+    description:
+      'RawExtension is used to hold extensions in external versions.\n\nTo use this, make a field which has RawExtension as its type in your external, versioned struct, and Object in your internal struct. You also need to register your various plugin types.\n\n// Internal package:\n\n\ttype MyAPIObject struct {\n\t\truntime.TypeMeta `json:""`\n\t\tMyPlugin runtime.Object `json:"myPlugin"`\n\t}\n\n\ttype PluginA struct {\n\t\tAOption string `json:"aOption"`\n\t}\n\n// External package:\n\n\ttype MyAPIObject struct {\n\t\truntime.TypeMeta `json:""`\n\t\tMyPlugin runtime.RawExtension `json:"myPlugin"`\n\t}\n\n\ttype PluginA struct {\n\t\tAOption string `json:"aOption"`\n\t}\n\n// On the wire, the JSON will look something like this:\n\n\t{\n\t\t"kind":"MyAPIObject",\n\t\t"apiVersion":"v1",\n\t\t"myPlugin": {\n\t\t\t"kind":"PluginA",\n\t\t\t"aOption":"foo",\n\t\t},\n\t}\n\nSo what happens? Decode first uses json or yaml to unmarshal the serialized data into your external MyAPIObject. That causes the raw JSON to be stored, but not unpacked. The next step is to copy (using pkg/conversion) into the internal struct. The runtime package\'s DefaultScheme has conversion functions installed which will unpack the JSON stored in RawExtension, turning it into the correct object type, and storing it in the Object. (TODO: In the case where the object is of an unknown type, a runtime.Unknown object will be created and stored.)',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.runtime.RawExtension' })
+
+export type IoK8sApimachineryPkgRuntimeRawExtension = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgRuntimeRawExtensionSchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1TimeSchema = Schema.String.check(
+  Schema.isPattern(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ),
+)
+  .annotate({
+    description:
+      'Time is a wrapper around time.Time which supports correct marshaling to YAML and JSON.  Wrappers are provided for many of the factory methods that the time package offers.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.Time' })
+
+export type IoK8sApimachineryPkgApisMetaV1Time = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1TimeSchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1FieldsV1Schema = Schema.Struct({})
+  .annotate({
+    description:
+      "FieldsV1 stores a set of fields in a data structure like a Trie, in JSON format.\n\nEach key is either a '.' representing the field itself, and will always map to an empty set, or a string representing a sub-field or item. The string will follow one of these four formats: 'f:<name>', where <name> is the name of a field in a struct, or key in a map 'v:<value>', where <value> is the exact json formatted value of a list item 'i:<index>', where <index> is position of a item in a list 'k:<keys>', where <keys> is a map of  a list item's key fields to their unique values If a key maps to an empty Fields value, the field that key represents is part of the set.\n\nThe exact format is defined in sigs.k8s.io/structured-merge-diff",
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.FieldsV1' })
+
+export type IoK8sApimachineryPkgApisMetaV1FieldsV1 = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1FieldsV1Schema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1ManagedFieldsEntrySchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the version of this resource that this field set applies to. The format is "group/version" just like the top-level APIVersion field. It is necessary to track the version of a field set because it cannot be automatically converted.',
+    }),
+  ),
+  fieldsType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'FieldsType is the discriminator for the different fields format and version. There is currently only one possible value: "FieldsV1"',
+    }),
+  ),
+  fieldsV1: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1FieldsV1Schema.annotate({
+      description:
+        'FieldsV1 holds the first JSON version format as described in the "FieldsV1" type.',
+    }),
+  ),
+  manager: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Manager is an identifier of the workflow managing these fields.',
+    }),
+  ),
+  operation: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Operation is the type of operation which lead to this ManagedFieldsEntry being created. The only valid values for this field are 'Apply' and 'Update'.",
+    }),
+  ),
+  subresource: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Subresource is the name of the subresource used to update that object, or empty string if the object was updated through the main resource. The value of this field is used to distinguish between managers, even if they share the same name. For example, a status update will be distinct from a regular update using the same manager name. Note that the APIVersion field is not related to the Subresource field and it always corresponds to the version of the main resource.',
+    }),
+  ),
+  time: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1TimeSchema.annotate({
+      description:
+        'Time is the timestamp of when the ManagedFields entry was added. The timestamp will also be updated if a field is added, the manager changes any of the owned fields value or removes a field. The timestamp does not update when a field is removed from the entry because another manager took it over.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'ManagedFieldsEntry is a workflow-id, a FieldSet and the group version of the resource that the fieldset applies to.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.ManagedFieldsEntry' })
+
+export type IoK8sApimachineryPkgApisMetaV1ManagedFieldsEntry = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1ManagedFieldsEntrySchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1OwnerReferenceSchema = Schema.Struct({
+  apiVersion: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'API version of the referent.',
+  }),
+  blockOwnerDeletion: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'If true, AND if the owner has the "foregroundDeletion" finalizer, then the owner cannot be deleted from the key-value store until this reference is removed. See https://kubernetes.io/docs/concepts/architecture/garbage-collection/#foreground-deletion for how the garbage collector interacts with this field and enforces the foreground deletion. Defaults to false. To set this field, a user needs "delete" permission of the owner, otherwise 422 (Unprocessable Entity) will be returned.',
+    }),
+  ),
+  controller: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'If true, this reference points to the managing controller.',
+    }),
+  ),
+  kind: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'Kind of the referent. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+  }),
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'Name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names',
+  }),
+  uid: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids',
+  }),
+})
+  .annotate({
+    description:
+      'OwnerReference contains enough information to let you identify an owning object. An owning object must be in the same namespace as the dependent, or be cluster-scoped, so there is no namespace field.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.OwnerReference' })
+
+export type IoK8sApimachineryPkgApisMetaV1OwnerReference = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1OwnerReferenceSchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1ObjectMetaSchema = Schema.Struct({
+  annotations: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.String).annotate({
+      description:
+        'Annotations is an unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations',
+    }),
+  ),
+  creationTimestamp: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1TimeSchema.annotate({
+      description:
+        'CreationTimestamp is a timestamp representing the server time when this object was created. It is not guaranteed to be set in happens-before order across separate operations. Clients may not set this value. It is represented in RFC3339 form and is in UTC.\n\nPopulated by the system. Read-only. Null for lists. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata',
+    }),
+  ),
+  deletionGracePeriodSeconds: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'Number of seconds allowed for this object to gracefully terminate before it will be removed from the system. Only set when deletionTimestamp is also set. May only be shortened. Read-only.',
+      }),
+  ),
+  deletionTimestamp: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1TimeSchema.annotate({
+      description:
+        'DeletionTimestamp is RFC 3339 date and time at which this resource will be deleted. This field is set by the server when a graceful deletion is requested by the user, and is not directly settable by a client. The resource is expected to be deleted (no longer visible from resource lists, and not reachable by name) after the time in this field, once the finalizers list is empty. As long as the finalizers list contains items, deletion is blocked. Once the deletionTimestamp is set, this value may not be unset or be set further into the future, although it may be shortened or the resource may be deleted prior to this time. For example, a user may request that a pod is deleted in 30 seconds. The Kubelet will react by sending a graceful termination signal to the containers in the pod. After that 30 seconds, the Kubelet will send a hard termination signal (SIGKILL) to the container and after cleanup, remove the pod from the API. In the presence of network partitions, this object may still exist after this timestamp, until an administrator or automated process can determine the resource is fully terminated. If not set, graceful deletion of the object has not been requested.\n\nPopulated by the system when a graceful deletion is requested. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata',
+    }),
+  ),
+  finalizers: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'Must be empty before the object is deleted from the registry. Each entry is an identifier for the responsible component that will remove the entry from the list. If the deletionTimestamp of the object is non-nil, entries in this list can only be removed. Finalizers may be processed and removed in any order.  Order is NOT enforced because it introduces significant risk of stuck finalizers. finalizers is a shared field, any actor with permission can reorder it. If the finalizer list is processed in order, then this can lead to a situation in which the component responsible for the first finalizer in the list is waiting for a signal (field value, external system, or other) produced by a component responsible for a finalizer later in the list, resulting in a deadlock. Without enforced ordering finalizers are free to order amongst themselves and are not vulnerable to ordering changes in the list.',
+    }),
+  ),
+  generateName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'GenerateName is an optional prefix, used by the server, to generate a unique name ONLY IF the Name field has not been provided. If this field is used, the name returned to the client will be different than the name passed. This value will also be combined with a unique suffix. The provided value has the same validation rules as the Name field, and may be truncated by the length of the suffix required to make the value unique on the server.\n\nIf this field is specified and the generated name exists, the server will return a 409.\n\nApplied only if Name is not specified. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#idempotency',
+    }),
+  ),
+  generation: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'A sequence number representing a specific generation of the desired state. Populated by the system. Read-only.',
+      }),
+  ),
+  labels: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.String).annotate({
+      description:
+        'Map of string keys and values that can be used to organize and categorize (scope and select) objects. May match selectors of replication controllers and services. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels',
+    }),
+  ),
+  managedFields: Schema.optionalKey(
+    Schema.Array(IoK8sApimachineryPkgApisMetaV1ManagedFieldsEntrySchema).annotate({
+      description:
+        "ManagedFields maps workflow-id and version to the set of fields that are managed by that workflow. This is mostly for internal housekeeping, and users typically shouldn't need to set or understand this field. A workflow can be the user's name, a controller's name, or the name of a specific apply path like \"ci-cd\". The set of fields is always in the version that the workflow used when modifying the object.",
+    }),
+  ),
+  name: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Name must be unique within a namespace. Is required when creating resources, although some resources may allow a client to request the generation of an appropriate name automatically. Name is primarily intended for creation idempotence and configuration definition. Cannot be updated. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names',
+    }),
+  ),
+  namespace: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Namespace defines the space within which each name must be unique. An empty namespace is equivalent to the "default" namespace, but "default" is the canonical representation. Not all objects are required to be scoped to a namespace - the value of this field for those objects will be empty.\n\nMust be a DNS_LABEL. Cannot be updated. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces',
+    }),
+  ),
+  ownerReferences: Schema.optionalKey(
+    Schema.Array(IoK8sApimachineryPkgApisMetaV1OwnerReferenceSchema).annotate({
+      description:
+        'List of objects depended by this object. If ALL objects in the list have been deleted, this object will be garbage collected. If this object is managed by a controller, then an entry in this list will point to this controller, with the controller field set to true. There cannot be more than one managing controller.',
+    }),
+  ),
+  resourceVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'An opaque value that represents the internal version of this object that can be used by clients to determine when objects have changed. May be used for optimistic concurrency, change detection, and the watch operation on a resource or set of resources. Clients must treat these values as opaque and passed unmodified back to the server. They may only be valid for a particular resource or set of resources.\n\nPopulated by the system. Read-only. Value must be treated as opaque by clients and . More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency',
+    }),
+  ),
+  selfLink: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Deprecated: selfLink is a legacy read-only field that is no longer populated by the system.',
+    }),
+  ),
+  uid: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'UID is the unique in time and space value for this object. It is typically generated by the server on successful creation of a resource and is not allowed to change on PUT operations.\n\nPopulated by the system. Read-only. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'ObjectMeta is metadata that all persisted resources must have, which includes all objects users must create.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta' })
+
+export type IoK8sApimachineryPkgApisMetaV1ObjectMeta = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1ObjectMetaSchema
+>
+
+export const IoK8sApiAppsV1ControllerRevisionSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources',
+    }),
+  ),
+  data: IoK8sApimachineryPkgRuntimeRawExtensionSchema.annotate({
+    description: 'data is the serialized representation of the state.',
+  }),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  metadata: IoK8sApimachineryPkgApisMetaV1ObjectMetaSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata',
+  }),
+  revision: Schema.Union([
+    Schema.BigInt,
+    Schema.Number.check(Schema.isInt()),
+    Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+  ])
+    .pipe(
+      Schema.decodeTo(
+        Schema.BigInt,
+        SchemaTransformation.transform({
+          decode: (input) => BigInt(input),
+          encode: (output) => output,
+        }),
+      ),
+    )
+    .check(
+      Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+    )
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0n)))
+    .annotate({ description: 'revision indicates the revision of the state represented by Data.' }),
+})
+  .annotate({
+    description:
+      'ControllerRevision implements an immutable snapshot of state data. Clients are responsible for serializing and deserializing the objects that contain their internal state. Once a ControllerRevision has been successfully created, it can not be updated. The API Server will fail validation of all requests that attempt to mutate the Data field. ControllerRevisions may, however, be deleted. Note that, due to its use by both the DaemonSet and StatefulSet controllers for update and rollback, this object is beta. However, it may be subject to name and representation changes in future releases, and clients should not depend on its stability. It is primarily for internal use by controllers.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.ControllerRevision' })
+
+export type IoK8sApiAppsV1ControllerRevision = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1ControllerRevisionSchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1ShardInfoSchema = Schema.Struct({
+  selector: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'selector is the shard selector string from the request, echoed back so clients can verify which shard they received and merge responses from multiple shards.',
+  }),
+})
+  .annotate({
+    description:
+      'ShardInfo describes the shard selector that was applied to produce a list response. Its presence on a list response indicates the list is a filtered subset.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.ShardInfo' })
+
+export type IoK8sApimachineryPkgApisMetaV1ShardInfo = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1ShardInfoSchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1ListMetaSchema = Schema.Struct({
+  continue: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'continue may be set if the user set a limit on the number of items returned, and indicates that the server has more data available. The value is opaque and may be used to issue another request to the endpoint that served this list to retrieve the next set of available objects. Continuing a consistent list may not be possible if the server configuration has changed or more than a few minutes have passed. The resourceVersion field returned when using this continue value will be identical to the value in the first response, unless you have received this token from an error message.',
+    }),
+  ),
+  remainingItemCount: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'remainingItemCount is the number of subsequent items in the list which are not included in this list response. If the list request contained label or field selectors, then the number of remaining items is unknown and the field will be left unset and omitted during serialization. If the list is complete (either because it is not chunking or because this is the last chunk), then there are no more remaining items and this field will be left unset and omitted during serialization. Servers older than v1.15 do not set this field. The intended use of the remainingItemCount is *estimating* the size of a collection. Clients should not rely on the remainingItemCount to be set or to be exact.',
+      }),
+  ),
+  resourceVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "String that identifies the server's internal version of this object that can be used by clients to determine when objects have changed. Value must be treated as opaque by clients and passed unmodified back to the server. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency",
+    }),
+  ),
+  selfLink: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Deprecated: selfLink is a legacy read-only field that is no longer populated by the system.',
+    }),
+  ),
+  shardInfo: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1ShardInfoSchema.annotate({
+      description:
+        'shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.\n\nThis is a beta field and is enabled by default via the ShardedListAndWatch feature gate.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'ListMeta describes metadata that synthetic resources must have, including lists and various status objects. A resource may have only one of {ObjectMeta, ListMeta}.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta' })
+
+export type IoK8sApimachineryPkgApisMetaV1ListMeta = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1ListMetaSchema
+>
+
+export const IoK8sApiAppsV1ControllerRevisionListSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources',
+    }),
+  ),
+  items: Schema.Array(IoK8sApiAppsV1ControllerRevisionSchema).annotate({
+    description: 'Items is the list of ControllerRevisions',
+  }),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  metadata: IoK8sApimachineryPkgApisMetaV1ListMetaSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata',
+  }),
+})
+  .annotate({
+    description:
+      'ControllerRevisionList is a resource containing a list of ControllerRevision objects.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.ControllerRevisionList' })
+
+export type IoK8sApiAppsV1ControllerRevisionList = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1ControllerRevisionListSchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1LabelSelectorRequirementSchema = Schema.Struct({
+  key: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'key is the label key that the selector applies to.',
+  }),
+  operator: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      "operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist.",
+  }),
+  values: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelectorRequirement' })
+
+export type IoK8sApimachineryPkgApisMetaV1LabelSelectorRequirement = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1LabelSelectorRequirementSchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1LabelSelectorSchema = Schema.Struct({
+  matchExpressions: Schema.optionalKey(
+    Schema.Array(IoK8sApimachineryPkgApisMetaV1LabelSelectorRequirementSchema).annotate({
+      description:
+        'matchExpressions is a list of label selector requirements. The requirements are ANDed.',
+    }),
+  ),
+  matchLabels: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.String).annotate({
+      description:
+        'matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'A label selector is a label query over a set of resources. The result of matchLabels and matchExpressions are ANDed. An empty label selector matches all objects. A null label selector matches no objects.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector' })
+
+export type IoK8sApimachineryPkgApisMetaV1LabelSelector = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1LabelSelectorSchema
+>
+
+export const IoK8sApiCoreV1NodeSelectorRequirementSchema = Schema.Struct({
+  key: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'key is the label key that the selector applies to.',
+  }),
+  operator: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      "operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.",
+  }),
+  values: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.NodeSelectorRequirement' })
+
+export type IoK8sApiCoreV1NodeSelectorRequirement = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1NodeSelectorRequirementSchema
+>
+
+export const IoK8sApiCoreV1NodeSelectorTermSchema = Schema.Struct({
+  matchExpressions: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1NodeSelectorRequirementSchema).annotate({
+      description: "matchExpressions is a list of node selector requirements by node's labels.",
+    }),
+  ),
+  matchFields: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1NodeSelectorRequirementSchema).annotate({
+      description: "matchFields is a list of node selector requirements by node's fields.",
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'A null or empty node selector term matches no objects. The requirements of them are ANDed. The TopologySelectorTerm type implements a subset of the NodeSelectorTerm.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.NodeSelectorTerm' })
+
+export type IoK8sApiCoreV1NodeSelectorTerm = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1NodeSelectorTermSchema
+>
+
+export const IoK8sApiCoreV1PreferredSchedulingTermSchema = Schema.Struct({
+  preference: IoK8sApiCoreV1NodeSelectorTermSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description: 'preference is a node selector term, associated with the corresponding weight.',
+  }),
+  weight: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({
+      description:
+        'weight is the weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.',
+    }),
+})
+  .annotate({
+    description:
+      "An empty preferred scheduling term matches all objects with implicit weight 0 (i.e. it's a no-op). A null preferred scheduling term matches no objects (i.e. is also a no-op).",
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PreferredSchedulingTerm' })
+
+export type IoK8sApiCoreV1PreferredSchedulingTerm = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PreferredSchedulingTermSchema
+>
+
+export const IoK8sApiCoreV1NodeSelectorSchema = Schema.Struct({
+  nodeSelectorTerms: Schema.Array(IoK8sApiCoreV1NodeSelectorTermSchema).annotate({
+    description:
+      'nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.',
+  }),
+})
+  .annotate({
+    description:
+      'A node selector represents the union of the results of one or more label queries over a set of nodes; that is, it represents the OR of the selectors represented by the node selector terms.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.NodeSelector' })
+
+export type IoK8sApiCoreV1NodeSelector = Schema.Schema.Type<typeof IoK8sApiCoreV1NodeSelectorSchema>
+
+export const IoK8sApiCoreV1NodeAffinitySchema = Schema.Struct({
+  preferredDuringSchedulingIgnoredDuringExecution: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1PreferredSchedulingTermSchema).annotate({
+      description:
+        'preferredDuringSchedulingIgnoredDuringExecution specifies that the scheduler will prefer to schedule pods to nodes that satisfy the affinity expressions specified by this field, but it may choose a node that violates one or more of the expressions. The node that is most preferred is the one with the greatest sum of weights, i.e. for each node that meets all of the scheduling requirements (resource request, requiredDuringScheduling affinity expressions, etc.), compute a sum by iterating through the elements of this field and adding "weight" to the sum if the node matches the corresponding matchExpressions; the node(s) with the highest sum are the most preferred.',
+    }),
+  ),
+  requiredDuringSchedulingIgnoredDuringExecution: Schema.optionalKey(
+    IoK8sApiCoreV1NodeSelectorSchema.annotate({
+      description:
+        'requiredDuringSchedulingIgnoredDuringExecution specifies that if the affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to an update), the system may or may not try to eventually evict the pod from its node.',
+    }),
+  ),
+})
+  .annotate({ description: 'Node affinity is a group of node affinity scheduling rules.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.NodeAffinity' })
+
+export type IoK8sApiCoreV1NodeAffinity = Schema.Schema.Type<typeof IoK8sApiCoreV1NodeAffinitySchema>
+
+export const IoK8sApiCoreV1PodAffinityTermSchema = Schema.Struct({
+  labelSelector: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1LabelSelectorSchema.annotate({
+      description:
+        "labelSelector is a label query over a set of resources, in this case pods. If it's null, this PodAffinityTerm matches with no Pods.",
+    }),
+  ),
+  matchLabelKeys: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        "matchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.",
+    }),
+  ),
+  mismatchLabelKeys: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        "mismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.",
+    }),
+  ),
+  namespaceSelector: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1LabelSelectorSchema.annotate({
+      description:
+        'namespaceSelector is a label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod\'s namespace". An empty selector ({}) matches all namespaces.',
+    }),
+  ),
+  namespaces: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod\'s namespace".',
+    }),
+  ),
+  topologyKey: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'topologyKey is the key of the node label that the system uses to denote such a topology domain. This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching the labelSelector in the specified namespaces, where co-located is defined as running on a node whose value of the label with key topologyKey matches that of any node on which any of the selected pods is running. Empty topologyKey is not allowed.',
+  }),
+})
+  .annotate({
+    description:
+      'Defines a set of pods (namely those matching the labelSelector relative to the given namespace(s)) that this pod should be co-located (affinity) or not co-located (anti-affinity) with, where co-located is defined as running on a node whose value of the label with key <topologyKey> matches that of any node on which a pod of the set of pods is running',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PodAffinityTerm' })
+
+export type IoK8sApiCoreV1PodAffinityTerm = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PodAffinityTermSchema
+>
+
+export const IoK8sApiCoreV1WeightedPodAffinityTermSchema = Schema.Struct({
+  podAffinityTerm: IoK8sApiCoreV1PodAffinityTermSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'podAffinityTerm is a pod affinity term, associated with the corresponding weight. required.',
+  }),
+  weight: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({
+      description:
+        'weight associated with matching the corresponding podAffinityTerm, in the range 1-100.',
+    }),
+})
+  .annotate({
+    description:
+      'The weights of all of the matched WeightedPodAffinityTerm fields are added per-node to find the most preferred node(s)',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.WeightedPodAffinityTerm' })
+
+export type IoK8sApiCoreV1WeightedPodAffinityTerm = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1WeightedPodAffinityTermSchema
+>
+
+export const IoK8sApiCoreV1PodAffinitySchema = Schema.Struct({
+  preferredDuringSchedulingIgnoredDuringExecution: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1WeightedPodAffinityTermSchema).annotate({
+      description:
+        'preferredDuringSchedulingIgnoredDuringExecution specifies that the scheduler will prefer to schedule pods to nodes that satisfy the affinity expressions specified by this field, but it may choose a node that violates one or more of the expressions. The node that is most preferred is the one with the greatest sum of weights, i.e. for each node that meets all of the scheduling requirements (resource request, requiredDuringScheduling affinity expressions, etc.), compute a sum by iterating through the elements of this field and adding "weight" to the sum if the node has pods which matches the corresponding podAffinityTerm; the node(s) with the highest sum are the most preferred.',
+    }),
+  ),
+  requiredDuringSchedulingIgnoredDuringExecution: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1PodAffinityTermSchema).annotate({
+      description:
+        'requiredDuringSchedulingIgnoredDuringExecution specifies that if the affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to a pod label update), the system may or may not try to eventually evict the pod from its node. When there are multiple elements, the lists of nodes corresponding to each podAffinityTerm are intersected, i.e. all terms must be satisfied.',
+    }),
+  ),
+})
+  .annotate({ description: 'Pod affinity is a group of inter pod affinity scheduling rules.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PodAffinity' })
+
+export type IoK8sApiCoreV1PodAffinity = Schema.Schema.Type<typeof IoK8sApiCoreV1PodAffinitySchema>
+
+export const IoK8sApiCoreV1PodAntiAffinitySchema = Schema.Struct({
+  preferredDuringSchedulingIgnoredDuringExecution: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1WeightedPodAffinityTermSchema).annotate({
+      description:
+        'preferredDuringSchedulingIgnoredDuringExecution specifies that the scheduler will prefer to schedule pods to nodes that satisfy the anti-affinity expressions specified by this field, but it may choose a node that violates one or more of the expressions. The node that is most preferred is the one with the greatest sum of weights, i.e. for each node that meets all of the scheduling requirements (resource request, requiredDuringScheduling anti-affinity expressions, etc.), compute a sum by iterating through the elements of this field and subtracting "weight" from the sum if the node has pods which matches the corresponding podAffinityTerm; the node(s) with the highest sum are the most preferred.',
+    }),
+  ),
+  requiredDuringSchedulingIgnoredDuringExecution: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1PodAffinityTermSchema).annotate({
+      description:
+        'requiredDuringSchedulingIgnoredDuringExecution specifies that if the anti-affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the anti-affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to a pod label update), the system may or may not try to eventually evict the pod from its node. When there are multiple elements, the lists of nodes corresponding to each podAffinityTerm are intersected, i.e. all terms must be satisfied.',
+    }),
+  ),
+})
+  .annotate({
+    description: 'Pod anti affinity is a group of inter pod anti affinity scheduling rules.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PodAntiAffinity' })
+
+export type IoK8sApiCoreV1PodAntiAffinity = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PodAntiAffinitySchema
+>
+
+export const IoK8sApiCoreV1AffinitySchema = Schema.Struct({
+  nodeAffinity: Schema.optionalKey(
+    IoK8sApiCoreV1NodeAffinitySchema.annotate({
+      description: 'nodeAffinity describes node affinity scheduling rules for the pod.',
+    }),
+  ),
+  podAffinity: Schema.optionalKey(
+    IoK8sApiCoreV1PodAffinitySchema.annotate({
+      description:
+        'podAffinity describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).',
+    }),
+  ),
+  podAntiAffinity: Schema.optionalKey(
+    IoK8sApiCoreV1PodAntiAffinitySchema.annotate({
+      description:
+        'podAntiAffinity describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).',
+    }),
+  ),
+})
+  .annotate({ description: 'Affinity is a group of affinity scheduling rules.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.Affinity' })
+
+export type IoK8sApiCoreV1Affinity = Schema.Schema.Type<typeof IoK8sApiCoreV1AffinitySchema>
+
+export const IoK8sApiCoreV1ConfigMapKeySelectorSchema = Schema.Struct({
+  key: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      "key is the key to select from the ConfigMap's Data field. Keys in the BinaryData field are not currently propagated to container env vars.",
+  }),
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names',
+  }),
+  optional: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'optional specifies whether the ConfigMap or its key must be defined',
+    }),
+  ),
+})
+  .annotate({ description: 'Selects a key from a ConfigMap.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ConfigMapKeySelector' })
+
+export type IoK8sApiCoreV1ConfigMapKeySelector = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ConfigMapKeySelectorSchema
+>
+
+export const IoK8sApiCoreV1ObjectFieldSelectorSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'apiVersion is the version of the schema the FieldPath is written in terms of, defaults to "v1".',
+    }),
+  ),
+  fieldPath: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'fieldPath is the path of the field to select in the specified API version.',
+  }),
+})
+  .annotate({ description: 'ObjectFieldSelector selects an APIVersioned field of an object.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ObjectFieldSelector' })
+
+export type IoK8sApiCoreV1ObjectFieldSelector = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ObjectFieldSelectorSchema
+>
+
+export const IoK8sApiCoreV1FileKeySelectorSchema = Schema.Struct({
+  key: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      "key is the key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except '='. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.",
+  }),
+  optional: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))).annotate({
+    description:
+      "optional specifies whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod's containers.\n\nIf optional is set to false and the specified key does not exist, an error will be returned during Pod creation.",
+  }),
+  path: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      "path is the path within the volume from which to select the file. Must be relative and may not contain the '..' path or start with '..'.",
+  }),
+  volumeName: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'volumeName is the name of the volume mount containing the env file.',
+  }),
+})
+  .annotate({ description: 'FileKeySelector selects a key of the env file.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.FileKeySelector' })
+
+export type IoK8sApiCoreV1FileKeySelector = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1FileKeySelectorSchema
+>
+
+export const IoK8sApimachineryPkgApiResourceQuantitySchema = Schema.Union([
+  Schema.String,
+  Schema.Number,
+])
+  .annotate({
+    description:
+      'Quantity is a fixed-point representation of a number. It provides convenient marshaling/unmarshaling in JSON and YAML, in addition to String() and AsInt64() accessors.\n\nThe serialization format is:\n\n- `<quantity>`: `<signedNumber><suffix>`\n\n- `<digit>`: `0 | 1 | ... | 9`\n\n- `<digits>`: `<digit> | <digit><digits>`\n\n- `<number>`: `<digits> | <digits>.<digits> | <digits>. | .<digits>`\n\n- `<sign>`: `"+" | "-"`\n\n- `<signedNumber>`: `<number> | <sign><number>`\n\n- `<signedDigits>`: `<digits> | <sign><digits>`\n\n- `<suffix>`: `<binarySI> | <decimalExponent> | <decimalSI>`\n\n- `<binarySI>`: `Ki | Mi | Gi | Ti | Pi | Ei`\n\n- `<decimalSI>`: `n | u | m | "" | k | M | G | T | P | E`\n\n- `<decimalExponent>`: `"e" <signedDigits> | "E" <signedDigits>`\n\nNote that `<suffix>` may be empty, from the `""` case in `<decimalSI>`. For `<binarySI>`, 1024 = 1Ki but 1000 = 1k; I didn\'t choose the capitalization. See http://physics.nist.gov/cuu/Units/binary.html.\n\nA decimal quantity is not capped at 2^63-1 in magnitude, and no quantity is limited to three decimal places: "18446744073709551616" keeps its value, and "1.2345" keeps its precision (String reports it as "1234500u"). Parsing does cap a binarySI quantity, silently, at 2^63-1: "8Ei" parses as 2^63-1. Parsing keeps at most 29 significant digits, enough for any int64 value at nano precision, and rounds any precision beyond this away from zero. Parsing also preserves a value only down to nano, rounding a finer non-zero value away from zero, so "0.9n" becomes "1n". Parsing saturates the exponent to [-2147483647, 2147483647] after accounting for any digits after the decimal point, so "0.01e2147483649" keeps its value but "1e4294967297" parses as 1e2147483647. The int64 accessors round and may overflow on top of that: see Value, MilliValue and ScaledValue.\n\nWhen a Quantity is parsed from a string, it will remember the type of suffix it had, and will use the same type again when it is serialized.\n\nBefore serializing, Quantity will be put in "canonical form". This means that Exponent/suffix will be adjusted up or down (with a corresponding increase or decrease in Mantissa) such that:\n\n- No precision is lost\n\n- No fractional digits will be emitted\n\n- The exponent (or suffix) is as large as possible.\n\nThe sign will be omitted unless the number is negative.\n\nExamples:\n\n- 1.5 will be serialized as "1500m"\n\n- 1.5Gi will be serialized as "1536Mi"\n\nNote that the quantity will NEVER be internally represented by a floating point number. That is the whole point of this exercise.\n\nNon-canonical values will still parse as long as they are well formed, but will be re-emitted in their canonical form. (So always use canonical form, or don\'t diff.)\n\nThis format is intended to make it difficult to use these numbers without writing some sort of special handling code in the hopes that that will cause implementors to also use a fixed point implementation.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.api.resource.Quantity' })
+
+export type IoK8sApimachineryPkgApiResourceQuantity = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApiResourceQuantitySchema
+>
+
+export const IoK8sApiCoreV1ResourceFieldSelectorSchema = Schema.Struct({
+  containerName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'containerName is the name of the container: required for volumes, optional for env vars',
+    }),
+  ),
+  divisor: Schema.optionalKey(
+    IoK8sApimachineryPkgApiResourceQuantitySchema.annotate({
+      description:
+        'divisor optionally indicates how the resource from the container should be scaled. If unset or 0, the resource is not scaled (divisor is treated as 1).',
+    }),
+  ),
+  resource: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'resource is the resource to select',
+  }),
+})
+  .annotate({
+    description:
+      'ResourceFieldSelector represents container resources (cpu, memory) and their output format',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ResourceFieldSelector' })
+
+export type IoK8sApiCoreV1ResourceFieldSelector = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ResourceFieldSelectorSchema
+>
+
+export const IoK8sApiCoreV1SecretKeySelectorSchema = Schema.Struct({
+  key: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'key is the key of the secret to select from.  Must be a valid secret key.',
+  }),
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names',
+  }),
+  optional: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'optional specifies whether the Secret or its key must be defined',
+    }),
+  ),
+})
+  .annotate({ description: 'SecretKeySelector selects a key of a Secret.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.SecretKeySelector' })
+
+export type IoK8sApiCoreV1SecretKeySelector = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1SecretKeySelectorSchema
+>
+
+export const IoK8sApiCoreV1EnvVarSourceSchema = Schema.Struct({
+  configMapKeyRef: Schema.optionalKey(
+    IoK8sApiCoreV1ConfigMapKeySelectorSchema.annotate({
+      description: 'configMapKeyRef selects a key of a ConfigMap.',
+    }),
+  ),
+  fieldRef: Schema.optionalKey(
+    IoK8sApiCoreV1ObjectFieldSelectorSchema.annotate({
+      description:
+        "fieldRef selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels['<KEY>']`, `metadata.annotations['<KEY>']`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.",
+    }),
+  ),
+  fileKeyRef: Schema.optionalKey(
+    IoK8sApiCoreV1FileKeySelectorSchema.annotate({
+      description:
+        'fileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.',
+    }),
+  ),
+  resourceFieldRef: Schema.optionalKey(
+    IoK8sApiCoreV1ResourceFieldSelectorSchema.annotate({
+      description:
+        'resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.',
+    }),
+  ),
+  secretKeyRef: Schema.optionalKey(
+    IoK8sApiCoreV1SecretKeySelectorSchema.annotate({
+      description: "secretKeyRef selects a key of a secret in the pod's namespace",
+    }),
+  ),
+})
+  .annotate({ description: 'EnvVarSource represents a source for the value of an EnvVar.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.EnvVarSource' })
+
+export type IoK8sApiCoreV1EnvVarSource = Schema.Schema.Type<typeof IoK8sApiCoreV1EnvVarSourceSchema>
+
+export const IoK8sApiCoreV1EnvVarSchema = Schema.Struct({
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      "name is the name of the environment variable. May consist of any printable ASCII characters except '='.",
+  }),
+  value: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'value is the value of the environment variable. Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to "".',
+    }),
+  ),
+  valueFrom: Schema.optionalKey(
+    IoK8sApiCoreV1EnvVarSourceSchema.annotate({
+      description:
+        "valueFrom is the source for the environment variable's value. Cannot be used if value is not empty.",
+    }),
+  ),
+})
+  .annotate({ description: 'EnvVar represents an environment variable present in a Container.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.EnvVar' })
+
+export type IoK8sApiCoreV1EnvVar = Schema.Schema.Type<typeof IoK8sApiCoreV1EnvVarSchema>
+
+export const IoK8sApiCoreV1ConfigMapEnvSourceSchema = Schema.Struct({
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names',
+  }),
+  optional: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'optional specifies whether the ConfigMap must be defined',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      "ConfigMapEnvSource selects a ConfigMap to populate the environment variables with.\n\nThe contents of the target ConfigMap's Data field will represent the key-value pairs as environment variables. Keys in the BinaryData field are not currently propagated to container env vars.",
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ConfigMapEnvSource' })
+
+export type IoK8sApiCoreV1ConfigMapEnvSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ConfigMapEnvSourceSchema
+>
+
+export const IoK8sApiCoreV1SecretEnvSourceSchema = Schema.Struct({
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names',
+  }),
+  optional: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'optional specifies whether the Secret must be defined',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      "SecretEnvSource selects a Secret to populate the environment variables with.\n\nThe contents of the target Secret's Data field will represent the key-value pairs as environment variables.",
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.SecretEnvSource' })
+
+export type IoK8sApiCoreV1SecretEnvSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1SecretEnvSourceSchema
+>
+
+export const IoK8sApiCoreV1EnvFromSourceSchema = Schema.Struct({
+  configMapRef: Schema.optionalKey(
+    IoK8sApiCoreV1ConfigMapEnvSourceSchema.annotate({
+      description: 'configMapRef is the ConfigMap to select from',
+    }),
+  ),
+  prefix: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "prefix is the text to prepend to the name of each environment variable. May consist of any printable ASCII characters except '='.",
+    }),
+  ),
+  secretRef: Schema.optionalKey(
+    IoK8sApiCoreV1SecretEnvSourceSchema.annotate({
+      description: 'secretRef is the Secret to select from',
+    }),
+  ),
+})
+  .annotate({
+    description: 'EnvFromSource represents the source of a set of ConfigMaps or Secrets',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.EnvFromSource' })
+
+export type IoK8sApiCoreV1EnvFromSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1EnvFromSourceSchema
+>
+
+export const IoK8sApiCoreV1ExecActionSchema = Schema.Struct({
+  command: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        "command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container's filesystem. The command is simply exec'd, it is not run inside a shell, so traditional shell instructions ('|', etc) won't work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy.",
+    }),
+  ),
+})
+  .annotate({ description: 'ExecAction describes a "run in container" action.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ExecAction' })
+
+export type IoK8sApiCoreV1ExecAction = Schema.Schema.Type<typeof IoK8sApiCoreV1ExecActionSchema>
+
+export const IoK8sApiCoreV1HTTPHeaderSchema = Schema.Struct({
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name is the header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.',
+  }),
+  value: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'value is the header field value',
+  }),
+})
+  .annotate({ description: 'HTTPHeader describes a custom header to be used in HTTP probes' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.HTTPHeader' })
+
+export type IoK8sApiCoreV1HTTPHeader = Schema.Schema.Type<typeof IoK8sApiCoreV1HTTPHeaderSchema>
+
+export const IoK8sApimachineryPkgUtilIntstrIntOrStringSchema = Schema.Union([
+  Schema.Number.check(Schema.isInt()),
+  Schema.String,
+])
+  .annotate({
+    description:
+      'IntOrString is a type that can hold an int32 or a string.  When used in JSON or YAML marshalling and unmarshalling, it produces or consumes the inner type.  This allows you to have, for example, a JSON field that can accept a name or number.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.util.intstr.IntOrString' })
+
+export type IoK8sApimachineryPkgUtilIntstrIntOrString = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgUtilIntstrIntOrStringSchema
+>
+
+export const IoK8sApiCoreV1HTTPGetActionSchema = Schema.Struct({
+  host: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'host is the host name to connect to, defaults to the pod IP. You probably want to set "Host" in httpHeaders instead.',
+    }),
+  ),
+  httpHeaders: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1HTTPHeaderSchema).annotate({
+      description:
+        'httpHeaders are the custom headers to set in the request. HTTP allows repeated headers.',
+    }),
+  ),
+  path: Schema.optionalKey(
+    Schema.String.annotate({ description: 'path is the path to access on the HTTP server.' }),
+  ),
+  port: IoK8sApimachineryPkgUtilIntstrIntOrStringSchema.annotate({
+    description:
+      'port is the name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.',
+  }),
+  protocol: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.',
+    }),
+  ),
+  scheme: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'scheme is the scheme to use for connecting to the host. Defaults to HTTP.',
+    }),
+  ),
+})
+  .annotate({ description: 'HTTPGetAction describes an action based on HTTP Get requests.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.HTTPGetAction' })
+
+export type IoK8sApiCoreV1HTTPGetAction = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1HTTPGetActionSchema
+>
+
+export const IoK8sApiCoreV1SleepActionSchema = Schema.Struct({
+  seconds: Schema.Union([
+    Schema.BigInt,
+    Schema.Number.check(Schema.isInt()),
+    Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+  ])
+    .pipe(
+      Schema.decodeTo(
+        Schema.BigInt,
+        SchemaTransformation.transform({
+          decode: (input) => BigInt(input),
+          encode: (output) => output,
+        }),
+      ),
+    )
+    .check(
+      Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+    )
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0n)))
+    .annotate({ description: 'seconds is the number of seconds to sleep.' }),
+})
+  .annotate({ description: 'SleepAction describes a "sleep" action.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.SleepAction' })
+
+export type IoK8sApiCoreV1SleepAction = Schema.Schema.Type<typeof IoK8sApiCoreV1SleepActionSchema>
+
+export const IoK8sApiCoreV1TCPSocketActionSchema = Schema.Struct({
+  host: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'host is the optional host name to connect to, defaults to the pod IP.',
+    }),
+  ),
+  port: IoK8sApimachineryPkgUtilIntstrIntOrStringSchema.annotate({
+    description:
+      'port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.',
+  }),
+})
+  .annotate({ description: 'TCPSocketAction describes an action based on opening a socket' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.TCPSocketAction' })
+
+export type IoK8sApiCoreV1TCPSocketAction = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1TCPSocketActionSchema
+>
+
+export const IoK8sApiCoreV1LifecycleHandlerSchema = Schema.Struct({
+  exec: Schema.optionalKey(
+    IoK8sApiCoreV1ExecActionSchema.annotate({
+      description: 'exec specifies a command to execute in the container.',
+    }),
+  ),
+  httpGet: Schema.optionalKey(
+    IoK8sApiCoreV1HTTPGetActionSchema.annotate({
+      description: 'httpGet specifies an HTTP GET request to perform.',
+    }),
+  ),
+  sleep: Schema.optionalKey(
+    IoK8sApiCoreV1SleepActionSchema.annotate({
+      description: 'sleep represents a duration that the container should sleep.',
+    }),
+  ),
+  tcpSocket: Schema.optionalKey(
+    IoK8sApiCoreV1TCPSocketActionSchema.annotate({
+      description:
+        'tcpSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified. Deprecated.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'LifecycleHandler defines a specific action that should be taken in a lifecycle hook. One and only one of the fields, except TCPSocket must be specified.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.LifecycleHandler' })
+
+export type IoK8sApiCoreV1LifecycleHandler = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1LifecycleHandlerSchema
+>
+
+export const IoK8sApiCoreV1LifecycleSchema = Schema.Struct({
+  postStart: Schema.optionalKey(
+    IoK8sApiCoreV1LifecycleHandlerSchema.annotate({
+      description:
+        'postStart is called immediately after a container is created. If the handler fails, the container is terminated and restarted according to its restart policy. Other management of the container blocks until the hook completes. More info: https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/#container-hooks',
+    }),
+  ),
+  preStop: Schema.optionalKey(
+    IoK8sApiCoreV1LifecycleHandlerSchema.annotate({
+      description:
+        "preStop is called immediately before a container is terminated due to an API request or management event such as liveness/startup probe failure, preemption, resource contention, etc. The handler is not called if the container crashes or exits. The Pod's termination grace period countdown begins before the PreStop hook is executed. Regardless of the outcome of the handler, the container will eventually terminate within the Pod's termination grace period (unless delayed by finalizers). Other management of the container blocks until the hook completes or until the termination grace period is reached. More info: https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/#container-hooks",
+    }),
+  ),
+  stopSignal: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'stopSignal defines which signal will be sent to a container when it is being stopped. If not specified, the default is defined by the container runtime in use. StopSignal can only be set for Pods with a non-empty .spec.os.name',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Lifecycle describes actions that the management system should take in response to container lifecycle events. For the PostStart and PreStop lifecycle handlers, management of the container blocks until the action is complete, unless the container process fails, in which case the handler is aborted.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.Lifecycle' })
+
+export type IoK8sApiCoreV1Lifecycle = Schema.Schema.Type<typeof IoK8sApiCoreV1LifecycleSchema>
+
+export const IoK8sApiCoreV1GRPCActionSchema = Schema.Struct({
+  mode: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'mode specifies the connection mode for the gRPC health probe. Set to "TLS" to use TLS without certificate verification. Set to "Plaintext" to use a plaintext (insecure) connection explicitly. If not specified, the probe uses a plaintext (insecure) connection.',
+    }),
+  ),
+  port: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({
+      description:
+        'port is the number of the gRPC service. Number must be in the range 1 to 65535.',
+    }),
+  service: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).\n\nIf this is not specified, the default behavior is defined by gRPC.',
+  }),
+})
+  .annotate({ description: 'GRPCAction specifies an action involving a GRPC service.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.GRPCAction' })
+
+export type IoK8sApiCoreV1GRPCAction = Schema.Schema.Type<typeof IoK8sApiCoreV1GRPCActionSchema>
+
+export const IoK8sApiCoreV1ProbeSchema = Schema.Struct({
+  exec: Schema.optionalKey(
+    IoK8sApiCoreV1ExecActionSchema.annotate({
+      description: 'exec specifies a command to execute in the container.',
+    }),
+  ),
+  failureThreshold: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'failureThreshold is the minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1.',
+    }),
+  ),
+  grpc: Schema.optionalKey(
+    IoK8sApiCoreV1GRPCActionSchema.annotate({
+      description: 'grpc specifies a GRPC HealthCheckRequest.',
+    }),
+  ),
+  httpGet: Schema.optionalKey(
+    IoK8sApiCoreV1HTTPGetActionSchema.annotate({
+      description: 'httpGet specifies an HTTP GET request to perform.',
+    }),
+  ),
+  initialDelaySeconds: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'initialDelaySeconds is the number of seconds after the container has started before liveness probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes',
+    }),
+  ),
+  periodSeconds: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'periodSeconds is how often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1.',
+    }),
+  ),
+  successThreshold: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'successThreshold is the minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.',
+    }),
+  ),
+  tcpSocket: Schema.optionalKey(
+    IoK8sApiCoreV1TCPSocketActionSchema.annotate({
+      description: 'tcpSocket specifies a connection to a TCP port.',
+    }),
+  ),
+  terminationGracePeriodSeconds: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          "terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod's terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.",
+      }),
+  ),
+  timeoutSeconds: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'timeoutSeconds is the number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Probe describes a health check to be performed against a container to determine whether it is alive or ready to receive traffic.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.Probe' })
+
+export type IoK8sApiCoreV1Probe = Schema.Schema.Type<typeof IoK8sApiCoreV1ProbeSchema>
+
+export const IoK8sApiCoreV1ContainerPortSchema = Schema.Struct({
+  containerPort: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({
+      description:
+        "containerPort is the number of port to expose on the pod's IP address. This must be a valid port number, 0 < x < 65536.",
+    }),
+  hostIP: Schema.optionalKey(
+    Schema.String.annotate({ description: 'hostIP is the host IP to bind the external port to.' }),
+  ),
+  hostPort: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'hostPort is the number of port to expose on the host. If specified, this must be a valid port number, 0 < x < 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.',
+    }),
+  ),
+  name: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'name is the name of the port. If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.',
+    }),
+  ),
+  protocol: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed('TCP'))).annotate({
+    description: 'protocol is the protocol for port. Must be UDP, TCP, or SCTP. Defaults to "TCP".',
+  }),
+})
+  .annotate({ description: 'ContainerPort represents a network port in a single container.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ContainerPort' })
+
+export type IoK8sApiCoreV1ContainerPort = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ContainerPortSchema
+>
+
+export const IoK8sApiCoreV1ContainerResizePolicySchema = Schema.Struct({
+  resourceName: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'resourceName is the name of the resource to which this resource resize policy applies. Supported values: cpu, memory.',
+  }),
+  restartPolicy: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'restartPolicy is the restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.',
+  }),
+})
+  .annotate({
+    description: 'ContainerResizePolicy represents resource resize policy for the container.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ContainerResizePolicy' })
+
+export type IoK8sApiCoreV1ContainerResizePolicy = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ContainerResizePolicySchema
+>
+
+export const IoK8sApiCoreV1ResourceClaimSchema = Schema.Struct({
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container.',
+  }),
+  request: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.',
+    }),
+  ),
+})
+  .annotate({ description: 'ResourceClaim references one entry in PodSpec.ResourceClaims.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ResourceClaim' })
+
+export type IoK8sApiCoreV1ResourceClaim = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ResourceClaimSchema
+>
+
+export const IoK8sApiCoreV1ResourceRequirementsSchema = Schema.Struct({
+  claims: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1ResourceClaimSchema).annotate({
+      description:
+        'claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.\n\nThis field is immutable. It can only be set for containers.',
+    }),
+  ),
+  limits: Schema.optionalKey(
+    Schema.Record(Schema.String, IoK8sApimachineryPkgApiResourceQuantitySchema).annotate({
+      description:
+        'limits describes the maximum amount of compute resources allowed. For kubelet cgroup enforcement: - cpu and memory: a limit of 0 is treated the same as an unspecified limit. If\n  neither the container nor the pod specifies a limit, the resource is not limited.\n- hugepages: an unspecified limit is treated the same as a limit of 0. More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/',
+    }),
+  ),
+  requests: Schema.optionalKey(
+    Schema.Record(Schema.String, IoK8sApimachineryPkgApiResourceQuantitySchema).annotate({
+      description:
+        'requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/',
+    }),
+  ),
+})
+  .annotate({ description: 'ResourceRequirements describes the compute resource requirements.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ResourceRequirements' })
+
+export type IoK8sApiCoreV1ResourceRequirements = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ResourceRequirementsSchema
+>
+
+export const IoK8sApiCoreV1ContainerRestartRuleOnExitCodesSchema = Schema.Struct({
+  operator: Schema.String.annotate({
+    description:
+      'operator represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the\n  set of specified values.\n- NotIn: the requirement is satisfied if the container exit code is\n  not in the set of specified values.',
+  }),
+  values: Schema.optionalKey(
+    Schema.Array(Schema.Number.check(Schema.isInt32())).annotate({
+      description:
+        'values specifies the set of values to check for container exit codes. At most 255 elements are allowed.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'ContainerRestartRuleOnExitCodes describes the condition for handling an exited container based on its exit codes.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ContainerRestartRuleOnExitCodes' })
+
+export type IoK8sApiCoreV1ContainerRestartRuleOnExitCodes = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ContainerRestartRuleOnExitCodesSchema
+>
+
+export const IoK8sApiCoreV1ContainerRestartRuleSchema = Schema.Struct({
+  action: Schema.String.annotate({
+    description:
+      'action specifies the action taken on a container exit if the requirements are satisfied. The only possible value is "Restart" to restart the container.',
+  }),
+  exitCodes: Schema.optionalKey(
+    IoK8sApiCoreV1ContainerRestartRuleOnExitCodesSchema.annotate({
+      description: 'exitCodes represents the exit codes to check on container exits.',
+    }),
+  ),
+})
+  .annotate({ description: 'ContainerRestartRule describes how a container exit is handled.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ContainerRestartRule' })
+
+export type IoK8sApiCoreV1ContainerRestartRule = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ContainerRestartRuleSchema
+>
+
+export const IoK8sApiCoreV1AppArmorProfileSchema = Schema.Struct({
+  localhostProfile: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'localhostProfile indicates a profile loaded on the node that should be used. The profile must be preconfigured on the node to work. Must match the loaded name of the profile. Must be set if and only if type is "Localhost".',
+    }),
+  ),
+  type: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      "type indicates which kind of AppArmor profile will be applied. Valid options are:\n  Localhost - a profile pre-loaded on the node.\n  RuntimeDefault - the container runtime's default profile.\n  Unconfined - no AppArmor enforcement.",
+  }),
+})
+  .annotate({ description: "AppArmorProfile defines a pod or container's AppArmor settings." })
+  .annotate({ identifier: 'io.k8s.api.core.v1.AppArmorProfile' })
+
+export type IoK8sApiCoreV1AppArmorProfile = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1AppArmorProfileSchema
+>
+
+export const IoK8sApiCoreV1CapabilitiesSchema = Schema.Struct({
+  add: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description: 'add lists the capabilities to add to the container.',
+    }),
+  ),
+  drop: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description: 'drop lists the capabilities to remove from the container.',
+    }),
+  ),
+})
+  .annotate({ description: 'Adds and removes POSIX capabilities from running containers.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.Capabilities' })
+
+export type IoK8sApiCoreV1Capabilities = Schema.Schema.Type<typeof IoK8sApiCoreV1CapabilitiesSchema>
+
+export const IoK8sApiCoreV1CgroupOptionsSchema = Schema.Struct({
+  mountMode: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'mountMode controls how the cgroup filesystem is mounted in the container. Valid values are "ReadOnly" and "ReadWrite". If not specified, the container runtime\'s default mount mode is used. The kubelet refuses to create a container with an unrecognized value. "ReadOnly" cannot be set when the container\'s privileged field is true. "ReadWrite" cannot be set when spec.hostNetwork is true and spec.hostUsers is false.',
+    }),
+  ),
+})
+  .annotate({ description: 'CgroupOptions defines options for cgroup filesystem access.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.CgroupOptions' })
+
+export type IoK8sApiCoreV1CgroupOptions = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1CgroupOptionsSchema
+>
+
+export const IoK8sApiCoreV1SELinuxOptionsSchema = Schema.Struct({
+  level: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'level is SELinux level label that applies to the container.',
+    }),
+  ),
+  role: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'role is a SELinux role label that applies to the container.',
+    }),
+  ),
+  type: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'type is a SELinux type label that applies to the container.',
+    }),
+  ),
+  user: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'user is a SELinux user label that applies to the container.',
+    }),
+  ),
+})
+  .annotate({ description: 'SELinuxOptions are the labels to be applied to the container' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.SELinuxOptions' })
+
+export type IoK8sApiCoreV1SELinuxOptions = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1SELinuxOptionsSchema
+>
+
+export const IoK8sApiCoreV1SecurityProfileOCIBaseSchema = Schema.Struct({
+  localhostProfile: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'localhostProfile indicates a base profile defined in a file on the node should be used. The profile must be preconfigured on the node to work. Must be a non-empty descending path, relative to the kubelet\'s configured seccomp profile location, of at most 4096 characters. Must be set if type is "Localhost". Must NOT be set for any other type.',
+    }),
+  ),
+  type: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'type indicates which kind of base profile will be applied. Valid options are:\n\nLocalhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used.',
+  }),
+})
+  .annotate({
+    description: 'SecurityProfileOCIBase specifies the base profile of an OCI security profile.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.SecurityProfileOCIBase' })
+
+export type IoK8sApiCoreV1SecurityProfileOCIBase = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1SecurityProfileOCIBaseSchema
+>
+
+export const IoK8sApiCoreV1SecurityProfileOCISchema = Schema.Struct({
+  baseProfile: Schema.optionalKey(
+    IoK8sApiCoreV1SecurityProfileOCIBaseSchema.annotate({
+      description:
+        'baseProfile optionally specifies the base profile that the container runtime merges with the OCI profile. The effective profile permits an operation only if both permit it. When omitted, the container runtime default profile is the base; a Localhost base profile takes its place.',
+    }),
+  ),
+  ref: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'ref is the OCI reference of the profile. It must be a digest-pinned reference in canonical form, registry/repository@<algorithm>:<digest>, with the registry spelled out (for example docker.io/library/profile, not profile or docker.io/profile). Tags are rejected. The digest algorithm must be sha256, sha384, or sha512. The maximum length is 1024 characters. Pull secrets are assembled in the same way as for the container image by looking up node credentials, service account image pull secrets, and pod spec image pull secrets.',
+  }),
+})
+  .annotate({
+    description:
+      'SecurityProfileOCI references a security profile stored as an artifact in an OCI registry, with an optional base profile.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.SecurityProfileOCI' })
+
+export type IoK8sApiCoreV1SecurityProfileOCI = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1SecurityProfileOCISchema
+>
+
+export const IoK8sApiCoreV1SeccompProfileSchema = Schema.Struct({
+  localhostProfile: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'localhostProfile indicates a profile defined in a file on the node should be used. The profile must be preconfigured on the node to work. Must be a descending path, relative to the kubelet\'s configured seccomp profile location. Must be set if type is "Localhost". Must NOT be set for any other type.',
+    }),
+  ),
+  oci: Schema.optionalKey(
+    IoK8sApiCoreV1SecurityProfileOCISchema.annotate({
+      description:
+        'oci specifies a seccomp profile stored as an artifact in an OCI registry. The container runtime merges the profile with a base profile, so the effective profile permits an operation only if both permit it. Must be set if type is "OCI". Must NOT be set for any other type. This is an alpha field and requires enabling the SecurityProfileOCI feature gate.',
+    }),
+  ),
+  type: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'type indicates which kind of seccomp profile will be applied. Valid options are:\n\nLocalhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied. OCI - a profile pulled from an OCI registry should be used, merged with a base profile (see oci.baseProfile). Privileged containers cannot use it, whether it is set on the container or inherited from the pod. This is an alpha value and requires enabling the SecurityProfileOCI feature gate.',
+  }),
+})
+  .annotate({
+    description:
+      "SeccompProfile defines a pod/container's seccomp profile settings. Only one profile source may be set.",
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.SeccompProfile' })
+
+export type IoK8sApiCoreV1SeccompProfile = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1SeccompProfileSchema
+>
+
+export const IoK8sApiCoreV1WindowsSecurityContextOptionsSchema = Schema.Struct({
+  gmsaCredentialSpec: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'gmsaCredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.',
+    }),
+  ),
+  gmsaCredentialSpecName: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'gmsaCredentialSpecName is the name of the GMSA credential spec to use.',
+    }),
+  ),
+  hostProcess: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "hostProcess determines if a container should be run as a 'Host Process' container. All of a Pod's containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.",
+    }),
+  ),
+  runAsUserName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'runAsUserName is the UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.',
+    }),
+  ),
+})
+  .annotate({
+    description: 'WindowsSecurityContextOptions contain Windows-specific options and credentials.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.WindowsSecurityContextOptions' })
+
+export type IoK8sApiCoreV1WindowsSecurityContextOptions = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1WindowsSecurityContextOptionsSchema
+>
+
+export const IoK8sApiCoreV1SecurityContextSchema = Schema.Struct({
+  allowPrivilegeEscalation: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'allowPrivilegeEscalation controls whether a process can gain more privileges than its parent process. This bool directly controls if the no_new_privs flag will be set on the container process. AllowPrivilegeEscalation is true always when the container is: 1) run as Privileged 2) has CAP_SYS_ADMIN Note that this field cannot be set when spec.os.name is windows.',
+    }),
+  ),
+  appArmorProfile: Schema.optionalKey(
+    IoK8sApiCoreV1AppArmorProfileSchema.annotate({
+      description:
+        "appArmorProfile is the AppArmor options to use by this container. If set, this profile overrides the pod's appArmorProfile. Note that this field cannot be set when spec.os.name is windows.",
+    }),
+  ),
+  capabilities: Schema.optionalKey(
+    IoK8sApiCoreV1CapabilitiesSchema.annotate({
+      description:
+        'capabilities is the capabilities to add/drop when running containers. Defaults to the default set of capabilities granted by the container runtime. Note that this field cannot be set when spec.os.name is windows.',
+    }),
+  ),
+  cgroupOptions: Schema.optionalKey(
+    IoK8sApiCoreV1CgroupOptionsSchema.annotate({
+      description:
+        'cgroupOptions holds the cgroup options for this container. If mountMode is specified, the scheduler only places the pod on a node whose status.declaredFeatures includes CgroupOptions. (Alpha) This field requires the CgroupOptions feature gate to be enabled. This field cannot be set for ephemeral containers or when spec.os.name is windows.',
+    }),
+  ),
+  privileged: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'privileged indicates whether to run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows.',
+    }),
+  ),
+  procMount: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'procMount denotes the type of proc mount to use for the containers. The default value is Default which uses the container runtime defaults for readonly paths and masked paths. Note that this field cannot be set when spec.os.name is windows.',
+    }),
+  ),
+  readOnlyRootFilesystem: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnlyRootFilesystem indicates whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows.',
+    }),
+  ),
+  runAsGroup: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'runAsGroup is the GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.',
+      }),
+  ),
+  runAsNonRoot: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'runAsNonRoot indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.',
+    }),
+  ),
+  runAsUser: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'runAsUser is the UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.',
+      }),
+  ),
+  seLinuxOptions: Schema.optionalKey(
+    IoK8sApiCoreV1SELinuxOptionsSchema.annotate({
+      description:
+        'seLinuxOptions is the SELinux context to be applied to the container. If unspecified, the container runtime will allocate a random SELinux context for each container.  May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.',
+    }),
+  ),
+  seccompProfile: Schema.optionalKey(
+    IoK8sApiCoreV1SeccompProfileSchema.annotate({
+      description:
+        'seccompProfile is the seccomp options to use by this container. If seccomp options are provided at both the pod & container level, the container options override the pod options. Note that this field cannot be set when spec.os.name is windows.',
+    }),
+  ),
+  windowsOptions: Schema.optionalKey(
+    IoK8sApiCoreV1WindowsSecurityContextOptionsSchema.annotate({
+      description:
+        'windowsOptions is the Windows specific settings applied to all containers. If unspecified, the options from the PodSecurityContext will be used. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is linux.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'SecurityContext holds security configuration that will be applied to a container. Some fields are present in both SecurityContext and PodSecurityContext.  When both are set, the values in SecurityContext take precedence.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.SecurityContext' })
+
+export type IoK8sApiCoreV1SecurityContext = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1SecurityContextSchema
+>
+
+export const IoK8sApiCoreV1VolumeDeviceSchema = Schema.Struct({
+  devicePath: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'devicePath is the path inside of the container that the device will be mapped to.',
+  }),
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'name must match the name of a persistentVolumeClaim in the pod',
+  }),
+})
+  .annotate({
+    description: 'volumeDevice describes a mapping of a raw block device within a container.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.VolumeDevice' })
+
+export type IoK8sApiCoreV1VolumeDevice = Schema.Schema.Type<typeof IoK8sApiCoreV1VolumeDeviceSchema>
+
+export const IoK8sApiCoreV1VolumeMountSchema = Schema.Struct({
+  bindMountOptions: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'bindMountOptions is the list of additional bind mount options to apply when mounting this volume into the container. Allowed values are noexec, nodev, and nosuid. These are Linux mount options and have no effect on Windows nodes. This field is not supported with image volumes. This is an alpha field and requires enabling the VolumeBindMountOptions feature gate.',
+    }),
+  ),
+  mountPath: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'mountPath is the path within the container at which the volume should be mounted.',
+  }),
+  mountPropagation: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'mountPropagation determines how mounts are propagated from the host to container and the other way around. When not set, MountPropagationNone is used. This field is beta in 1.10. When RecursiveReadOnly is set to IfPossible or to Enabled, MountPropagation must be None or unspecified (which defaults to None).',
+    }),
+  ),
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'name must match the Name of a Volume.',
+  }),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.',
+    }),
+  ),
+  recursiveReadOnly: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'recursiveReadOnly specifies whether read-only mounts should be handled recursively.\n\nIf ReadOnly is false, this field has no meaning and must be unspecified.\n\nIf ReadOnly is true, and this field is set to Disabled, the mount is not made recursively read-only.  If this field is set to IfPossible, the mount is made recursively read-only, if it is supported by the container runtime.  If this field is set to Enabled, the mount is made recursively read-only if it is supported by the container runtime, otherwise the pod will not be started and an error will be generated to indicate the reason.\n\nIf this field is set to IfPossible or Enabled, MountPropagation must be set to None (or be unspecified, which defaults to None).\n\nIf this field is not specified, it is treated as an equivalent of Disabled.',
+    }),
+  ),
+  subPath: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'subPath is the path within the volume from which the container\'s volume should be mounted. Defaults to "" (volume\'s root).',
+    }),
+  ),
+  subPathExpr: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "subPathExpr is the expanded path within the volume from which the container's volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container's environment. Defaults to \"\" (volume's root). SubPathExpr and SubPath are mutually exclusive.",
+    }),
+  ),
+})
+  .annotate({ description: 'VolumeMount describes a mounting of a Volume within a container.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.VolumeMount' })
+
+export type IoK8sApiCoreV1VolumeMount = Schema.Schema.Type<typeof IoK8sApiCoreV1VolumeMountSchema>
+
+export const IoK8sApiCoreV1ContainerSchema = Schema.Struct({
+  args: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'args are the arguments to the entrypoint. The container image\'s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container\'s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell',
+    }),
+  ),
+  command: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'command is the entrypoint array. Not executed within a shell. The container image\'s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container\'s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell',
+    }),
+  ),
+  env: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1EnvVarSchema).annotate({
+      description:
+        'env is the list of environment variables to set in the container. Cannot be updated.',
+    }),
+  ),
+  envFrom: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1EnvFromSourceSchema).annotate({
+      description:
+        "envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except '='. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.",
+    }),
+  ),
+  hostCgroupNamespace: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "hostCgroupNamespace specifies whether the container uses the host's cgroup namespace. If true, the container shares the cgroup namespace with the host, so cgroups other than the container's own cgroup are visible to the container. If false, a new cgroup namespace rooted at the container's own cgroup is created for the container. If unset, the container runtime selects the behavior. Must not be set to true when the pod uses user namespaces (spec.hostUsers is false). Must not be set to true with securityContext.cgroupOptions.mountMode set to ReadWrite, unless securityContext.privileged is true. Must not be set when spec.os.name is windows. The runtime handler must support cgroup namespaces, otherwise the container will fail to start. Cannot be updated.",
+    }),
+  ),
+  image: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'image is the container image name. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.',
+    }),
+  ),
+  imagePullPolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'imagePullPolicy is the image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images',
+    }),
+  ),
+  lifecycle: Schema.optionalKey(
+    IoK8sApiCoreV1LifecycleSchema.annotate({
+      description:
+        'lifecycle are the actions that the management system should take in response to container lifecycle events. Cannot be updated.',
+    }),
+  ),
+  livenessProbe: Schema.optionalKey(
+    IoK8sApiCoreV1ProbeSchema.annotate({
+      description:
+        'livenessProbe is the periodic probe of container liveness. Container will be restarted if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes',
+    }),
+  ),
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name of the container specified as a DNS_LABEL. Each container in a pod must have a unique name (DNS_LABEL). Cannot be updated.',
+  }),
+  ports: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1ContainerPortSchema).annotate({
+      description:
+        'ports is the list of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default "0.0.0.0" address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.',
+    }),
+  ),
+  readinessProbe: Schema.optionalKey(
+    IoK8sApiCoreV1ProbeSchema.annotate({
+      description:
+        'readinessProbe is the periodic probe of container service readiness. Container will be removed from service endpoints if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes',
+    }),
+  ),
+  resizePolicy: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1ContainerResizePolicySchema).annotate({
+      description:
+        'resizePolicy is the resize policy for the container. This field cannot be set on ephemeral containers.',
+    }),
+  ),
+  resources: IoK8sApiCoreV1ResourceRequirementsSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'resources is the compute Resources required by this container. Cannot be updated. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/',
+  }),
+  restartPolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'restartPolicy defines the restart behavior of individual containers in a pod. This overrides the pod-level restart policy. When this field is not specified, the restart behavior is defined by the Pod\'s restart policy and the container type. Additionally, setting the RestartPolicy as "Always" for the init container will have the following effect: this init container will be continually restarted on exit until all regular containers have terminated. Once all regular containers have completed, all init containers with restartPolicy "Always" will be shut down. This lifecycle differs from normal init containers and is often referred to as a "sidecar" container. Although this init container still starts in the init container sequence, it does not wait for the container to complete before proceeding to the next init container. Instead, the next init container starts immediately after this init container is started, or after any startupProbe has successfully completed.',
+    }),
+  ),
+  restartPolicyRules: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1ContainerRestartRuleSchema).annotate({
+      description:
+        "restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod's RestartPolicy.",
+    }),
+  ),
+  securityContext: Schema.optionalKey(
+    IoK8sApiCoreV1SecurityContextSchema.annotate({
+      description:
+        'securityContext defines the security options the container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext. More info: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/',
+    }),
+  ),
+  startupProbe: Schema.optionalKey(
+    IoK8sApiCoreV1ProbeSchema.annotate({
+      description:
+        "startupProbe indicates that the Pod has successfully initialized. If specified, no other probes are executed until this completes successfully. If this probe fails, the Pod will be restarted, just as if the livenessProbe failed. This can be used to provide different probe parameters at the beginning of a Pod's lifecycle, when it might take a long time to load data or warm a cache, than during steady-state operation. This cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes",
+    }),
+  ),
+  stdin: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.',
+    }),
+  ),
+  stdinOnce: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false',
+    }),
+  ),
+  terminationMessagePath: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "terminationMessagePath is the optional path at which the file to which the container's termination message will be written is mounted into the container's filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.",
+    }),
+  ),
+  terminationMessagePolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.',
+    }),
+  ),
+  tty: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "tty indicates whether this container should allocate a TTY for itself, also requires 'stdin' to be true. Default is false.",
+    }),
+  ),
+  volumeDevices: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1VolumeDeviceSchema).annotate({
+      description: 'volumeDevices is the list of block devices to be used by the container.',
+    }),
+  ),
+  volumeMounts: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1VolumeMountSchema).annotate({
+      description:
+        "volumeMounts are the pod volumes to mount into the container's filesystem. Cannot be updated.",
+    }),
+  ),
+  workingDir: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "workingDir is the Container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. Cannot be updated.",
+    }),
+  ),
+})
+  .annotate({ description: 'A single application container that you want to run within a pod.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.Container' })
+
+export type IoK8sApiCoreV1Container = Schema.Schema.Type<typeof IoK8sApiCoreV1ContainerSchema>
+
+export const IoK8sApiCoreV1PodDNSConfigOptionSchema = Schema.Struct({
+  name: Schema.optionalKey(
+    Schema.String.annotate({ description: "name is this DNS resolver option's name. Required." }),
+  ),
+  value: Schema.optionalKey(
+    Schema.String.annotate({ description: "value is this DNS resolver option's value." }),
+  ),
+})
+  .annotate({ description: 'PodDNSConfigOption defines DNS resolver options of a pod.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PodDNSConfigOption' })
+
+export type IoK8sApiCoreV1PodDNSConfigOption = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PodDNSConfigOptionSchema
+>
+
+export const IoK8sApiCoreV1PodDNSConfigSchema = Schema.Struct({
+  nameservers: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'nameservers is a list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.',
+    }),
+  ),
+  options: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1PodDNSConfigOptionSchema).annotate({
+      description:
+        'options is a list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.',
+    }),
+  ),
+  searches: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'searches is a list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'PodDNSConfig defines the DNS parameters of a pod in addition to those generated from DNSPolicy.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PodDNSConfig' })
+
+export type IoK8sApiCoreV1PodDNSConfig = Schema.Schema.Type<typeof IoK8sApiCoreV1PodDNSConfigSchema>
+
+export const IoK8sApiCoreV1EphemeralContainerSchema = Schema.Struct({
+  args: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'args are the arguments to the entrypoint. The image\'s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container\'s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell',
+    }),
+  ),
+  command: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'command is the entrypoint array. Not executed within a shell. The image\'s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container\'s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell',
+    }),
+  ),
+  env: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1EnvVarSchema).annotate({
+      description:
+        'env is the list of environment variables to set in the container. Cannot be updated.',
+    }),
+  ),
+  envFrom: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1EnvFromSourceSchema).annotate({
+      description:
+        "envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except '='. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.",
+    }),
+  ),
+  hostCgroupNamespace: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'hostCgroupNamespace is not allowed for ephemeral containers.',
+    }),
+  ),
+  image: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'image is the container image name. More info: https://kubernetes.io/docs/concepts/containers/images',
+    }),
+  ),
+  imagePullPolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'imagePullPolicy is the image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images',
+    }),
+  ),
+  lifecycle: Schema.optionalKey(
+    IoK8sApiCoreV1LifecycleSchema.annotate({
+      description: 'lifecycle is not allowed for ephemeral containers.',
+    }),
+  ),
+  livenessProbe: Schema.optionalKey(
+    IoK8sApiCoreV1ProbeSchema.annotate({
+      description: 'livenessProbe is not allowed for ephemeral containers.',
+    }),
+  ),
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name of the ephemeral container specified as a DNS_LABEL. This name must be unique among all containers, init containers and ephemeral containers.',
+  }),
+  ports: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1ContainerPortSchema).annotate({
+      description: 'ports are not allowed for ephemeral containers.',
+    }),
+  ),
+  readinessProbe: Schema.optionalKey(
+    IoK8sApiCoreV1ProbeSchema.annotate({
+      description: 'readinessProbe is not allowed for ephemeral containers.',
+    }),
+  ),
+  resizePolicy: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1ContainerResizePolicySchema).annotate({
+      description: 'resizePolicy is the resources resize policy for the container.',
+    }),
+  ),
+  resources: IoK8sApiCoreV1ResourceRequirementsSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'resources are not allowed for ephemeral containers. Ephemeral containers use spare resources already allocated to the pod.',
+  }),
+  restartPolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'restartPolicy is the restart policy for the container to manage the restart behavior of each container within a pod. You cannot set this field on ephemeral containers.',
+    }),
+  ),
+  restartPolicyRules: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1ContainerRestartRuleSchema).annotate({
+      description:
+        'restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. You cannot set this field on ephemeral containers.',
+    }),
+  ),
+  securityContext: Schema.optionalKey(
+    IoK8sApiCoreV1SecurityContextSchema.annotate({
+      description:
+        'securityContext is optional: SecurityContext defines the security options the ephemeral container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext.',
+    }),
+  ),
+  startupProbe: Schema.optionalKey(
+    IoK8sApiCoreV1ProbeSchema.annotate({
+      description: 'startupProbe is not allowed for ephemeral containers.',
+    }),
+  ),
+  stdin: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.',
+    }),
+  ),
+  stdinOnce: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false',
+    }),
+  ),
+  targetContainerName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'targetContainerName if set, the name of the container from PodSpec that this ephemeral container targets. The ephemeral container will be run in the namespaces (IPC, PID, etc) of this container. If not set then the ephemeral container uses the namespaces configured in the Pod spec.\n\nThe container runtime must implement support for this feature. If the runtime does not support namespace targeting then the result of setting this field is undefined.',
+    }),
+  ),
+  terminationMessagePath: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "terminationMessagePath is the optional path at which the file to which the container's termination message will be written is mounted into the container's filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.",
+    }),
+  ),
+  terminationMessagePolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.',
+    }),
+  ),
+  tty: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "tty indicates whether this container should allocate a TTY for itself, also requires 'stdin' to be true. Default is false.",
+    }),
+  ),
+  volumeDevices: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1VolumeDeviceSchema).annotate({
+      description: 'volumeDevices is the list of block devices to be used by the container.',
+    }),
+  ),
+  volumeMounts: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1VolumeMountSchema).annotate({
+      description:
+        "volumeMounts are the pod volumes to mount into the container's filesystem. Subpath mounts are not allowed for ephemeral containers. Cannot be updated.",
+    }),
+  ),
+  workingDir: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "workingDir is the container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. Cannot be updated.",
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'An EphemeralContainer is a temporary container that you may add to an existing Pod for user-initiated activities such as debugging. Ephemeral containers have no resource or scheduling guarantees, and they will not be restarted when they exit or when a Pod is removed or restarted. The kubelet may evict a Pod if an ephemeral container causes the Pod to exceed its resource allocation.\n\nTo add an ephemeral container, use the ephemeralcontainers subresource of an existing Pod. Ephemeral containers may not be removed or restarted.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.EphemeralContainer' })
+
+export type IoK8sApiCoreV1EphemeralContainer = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1EphemeralContainerSchema
+>
+
+export const IoK8sApiCoreV1EvictionResponderSchema = Schema.Struct({
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name allows you to identify the responder responding to the Eviction.\n\nIt must be a valid domain-prefixed key (such as "acme.io/foo"). Domain names *.k8s.io and *.kubernetes.io are reserved. This field must be unique for each responder. This field is required.',
+  }),
+  priority: Schema.Number.check(Schema.isInt32()).annotate({
+    description:
+      'priority for this responder. Higher priorities are selected first by the evictionrequest-controller. If there are responders with the same priority, the responder whose domain name comes first in the alphabetical higher domain order, will be picked. This means that the top domain labels are compared alphabetically first, followed by the lower domain labels. The key is compared last.\n\nThe responder that is the managing controller of the pod should set the value of this field to 10000 to allow both for preemption or fallback registration by other responders.\n\nThe minimum value is 0 and the maximum value is 100000. The interval 0-999 is reserved for responders with *.k8s.io suffix. This field is required.',
+  }),
+})
+  .annotate({
+    description:
+      'EvictionResponder allows you to specify the responder reacting to an Eviction. Responders should observe and communicate through the Eviction Resource API to help with the graceful eviction of a target (e.g. termination of a pod).',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.EvictionResponder' })
+
+export type IoK8sApiCoreV1EvictionResponder = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1EvictionResponderSchema
+>
+
+export const IoK8sApiCoreV1HostAliasSchema = Schema.Struct({
+  hostnames: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({ description: 'hostnames for the above IP address.' }),
+  ),
+  ip: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'ip address of the host file entry.',
+  }),
+})
+  .annotate({
+    description:
+      "HostAlias holds the mapping between IP and hostnames that will be injected as an entry in the pod's hosts file.",
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.HostAlias' })
+
+export type IoK8sApiCoreV1HostAlias = Schema.Schema.Type<typeof IoK8sApiCoreV1HostAliasSchema>
+
+export const IoK8sApiCoreV1LocalObjectReferenceSchema = Schema.Struct({
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names',
+  }),
+})
+  .annotate({
+    description:
+      'LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.LocalObjectReference' })
+
+export type IoK8sApiCoreV1LocalObjectReference = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1LocalObjectReferenceSchema
+>
+
+export const IoK8sApiCoreV1PodOSSchema = Schema.Struct({
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name is the name of the operating system. The currently supported values are linux and windows. Additional value may be defined in future and can be one of: https://github.com/opencontainers/runtime-spec/blob/master/config.md#platform-specific-configuration Clients should expect to handle additional values and treat unrecognized values in this field as os: null',
+  }),
+})
+  .annotate({ description: 'PodOS defines the OS parameters of a pod.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PodOS' })
+
+export type IoK8sApiCoreV1PodOS = Schema.Schema.Type<typeof IoK8sApiCoreV1PodOSSchema>
+
+export const IoK8sApiCoreV1PodReadinessGateSchema = Schema.Struct({
+  conditionType: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      "conditionType refers to a condition in the pod's condition list with matching type.",
+  }),
+})
+  .annotate({ description: 'PodReadinessGate contains the reference to a pod condition' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PodReadinessGate' })
+
+export type IoK8sApiCoreV1PodReadinessGate = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PodReadinessGateSchema
+>
+
+export const IoK8sApiCoreV1PodResourceClaimSchema = Schema.Struct({
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.',
+  }),
+  resourceClaimName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'resourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.\n\nExactly one of ResourceClaimName and ResourceClaimTemplateName must be set.',
+    }),
+  ),
+  resourceClaimTemplateName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.\n\nThe template will be used to create a new ResourceClaim, which will be bound to this pod. When this pod is deleted, the ResourceClaim will also be deleted. The pod name and resource name, along with a generated component, will be used to form a unique name for the ResourceClaim, which will be recorded in pod.status.resourceClaimStatuses.\n\nWhen the DRAWorkloadResourceClaims feature gate is enabled and the pod belongs to a PodGroup that defines a PodGroupResourceClaim with the same Name and ResourceClaimTemplateName, this PodResourceClaim resolves to the ResourceClaim generated for the PodGroup. All pods in the group that define an equivalent PodResourceClaim matching the PodGroupResourceClaim's Name and ResourceClaimTemplateName share the same generated ResourceClaim. ResourceClaims generated for a PodGroup are owned by the PodGroup and their lifecycles are tied to the PodGroup instead of any individual pod.\n\nThis field is immutable and no changes will be made to the corresponding ResourceClaim by the control plane after creating the ResourceClaim.\n\nExactly one of ResourceClaimName and ResourceClaimTemplateName must be set.",
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'PodResourceClaim references exactly one ResourceClaim, either directly or by naming a ResourceClaimTemplate which is then turned into a ResourceClaim for the pod.\n\nIt adds a name to it that uniquely identifies the ResourceClaim inside the Pod. Containers that need access to the ResourceClaim reference it with this name.\n\nWhen the DRAWorkloadResourceClaims feature gate is enabled and this Pod belongs to a PodGroup, a PodResourceClaim is matched to a PodGroupResourceClaim if all of their fields are equal (Name, ResourceClaimName, and ResourceClaimTemplateName). A matched claim references a single ResourceClaim shared across all Pods in the PodGroup, reserved for the PodGroup in ResourceClaimStatus.ReservedFor rather than for individual Pods.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PodResourceClaim' })
+
+export type IoK8sApiCoreV1PodResourceClaim = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PodResourceClaimSchema
+>
+
+export const IoK8sApiCoreV1PodSchedulingGateSchema = Schema.Struct({
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'name of the scheduling gate. Each scheduling gate must have a unique name field.',
+  }),
+})
+  .annotate({ description: 'PodSchedulingGate is associated to a Pod to guard its scheduling.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PodSchedulingGate' })
+
+export type IoK8sApiCoreV1PodSchedulingGate = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PodSchedulingGateSchema
+>
+
+export const IoK8sApiCoreV1PodSchedulingGroupSchema = Schema.Struct({
+  podGroupName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'podGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'PodSchedulingGroup identifies the runtime scheduling group instance that a Pod belongs to. The scheduler uses this information to apply workload-aware scheduling semantics. Exactly one field must be specified.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PodSchedulingGroup' })
+
+export type IoK8sApiCoreV1PodSchedulingGroup = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PodSchedulingGroupSchema
+>
+
+export const IoK8sApiCoreV1SysctlSchema = Schema.Struct({
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'name of a property to set',
+  }),
+  value: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'value of a property to set',
+  }),
+})
+  .annotate({ description: 'Sysctl defines a kernel parameter to be set' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.Sysctl' })
+
+export type IoK8sApiCoreV1Sysctl = Schema.Schema.Type<typeof IoK8sApiCoreV1SysctlSchema>
+
+export const IoK8sApiCoreV1PodSecurityContextSchema = Schema.Struct({
+  appArmorProfile: Schema.optionalKey(
+    IoK8sApiCoreV1AppArmorProfileSchema.annotate({
+      description:
+        'appArmorProfile is the AppArmor options to use by the containers in this pod. Note that this field cannot be set when spec.os.name is windows.',
+    }),
+  ),
+  fsGroup: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          "fsGroup is a special supplemental group that applies to all containers in a pod. Some volume types allow the Kubelet to change the ownership of that volume to be owned by the pod:\n\n1. The owning GID will be the FSGroup 2. The setgid bit is set (new files created in the volume will be owned by FSGroup) 3. The permission bits are OR'd with rw-rw----\n\nIf unset, the Kubelet will not modify the ownership and permissions of any volume. Note that this field cannot be set when spec.os.name is windows.",
+      }),
+  ),
+  fsGroupChangePolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'fsGroupChangePolicy defines behavior of changing ownership and permission of the volume before being exposed inside Pod. This field will only apply to volume types which support fsGroup based ownership(and permissions). It will have no effect on ephemeral volume types such as: secret, configmaps and emptydir. Valid values are "OnRootMismatch" and "Always". If not specified, "Always" is used. Note that this field cannot be set when spec.os.name is windows.',
+    }),
+  ),
+  runAsGroup: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'runAsGroup is the GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence for that container. Note that this field cannot be set when spec.os.name is windows.',
+      }),
+  ),
+  runAsNonRoot: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'runAsNonRoot indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.',
+    }),
+  ),
+  runAsUser: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'runAsUser is the UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence for that container. Note that this field cannot be set when spec.os.name is windows.',
+      }),
+  ),
+  seLinuxChangePolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'seLinuxChangePolicy defines how the container\'s SELinux label is applied to all volumes used by the Pod. It has no effect on nodes that do not support SELinux or to volumes does not support SELinux. Valid values are "MountOption" and "Recursive".\n\n"Recursive" means relabeling of all files on all Pod volumes by the container runtime. This may be slow for large volumes, but allows mixing privileged and unprivileged Pods sharing the same volume on the same node.\n\n"MountOption" mounts all eligible Pod volumes with `-o context` mount option. This requires all Pods that share the same volume to use the same SELinux label. It is not possible to share the same volume among privileged and unprivileged Pods. Eligible volumes are in-tree FibreChannel and iSCSI volumes, and all CSI volumes whose CSI driver announces SELinux support by setting spec.seLinuxMount: true in their CSIDriver instance. Other volumes are always re-labelled recursively.\n\nIf not specified, "MountOption" is used.\n\nThis field affects only Pods that have SELinux label set, either in PodSecurityContext or in SecurityContext of all containers.\n\nAll Pods that use the same volume should use the same seLinuxChangePolicy, otherwise some pods can get stuck in ContainerCreating state. Note that this field cannot be set when spec.os.name is windows.',
+    }),
+  ),
+  seLinuxOptions: Schema.optionalKey(
+    IoK8sApiCoreV1SELinuxOptionsSchema.annotate({
+      description:
+        'seLinuxOptions is the SELinux context to be applied to all containers. If unspecified, the container runtime will allocate a random SELinux context for each container.  May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence for that container. Note that this field cannot be set when spec.os.name is windows.',
+    }),
+  ),
+  seccompProfile: Schema.optionalKey(
+    IoK8sApiCoreV1SeccompProfileSchema.annotate({
+      description:
+        'seccompProfile is the seccomp options to use by the containers in this pod. Note that this field cannot be set when spec.os.name is windows.',
+    }),
+  ),
+  supplementalGroups: Schema.optionalKey(
+    Schema.Array(
+      Schema.Union([
+        Schema.BigInt,
+        Schema.Number.check(Schema.isInt()),
+        Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+      ])
+        .pipe(
+          Schema.decodeTo(
+            Schema.BigInt,
+            SchemaTransformation.transform({
+              decode: (input) => BigInt(input),
+              encode: (output) => output,
+            }),
+          ),
+        )
+        .check(
+          Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+        ),
+    ).annotate({
+      description:
+        "supplementalGroups is a list of groups applied to the first process run in each container, in addition to the container's primary GID and fsGroup (if specified).  If the SupplementalGroupsPolicy feature is enabled, the supplementalGroupsPolicy field determines whether these are in addition to or instead of any group memberships defined in the container image. If unspecified, no additional groups are added, though group memberships defined in the container image may still be used, depending on the supplementalGroupsPolicy field. Note that this field cannot be set when spec.os.name is windows.",
+    }),
+  ),
+  supplementalGroupsPolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'supplementalGroupsPolicy defines how supplemental groups of the first container processes are calculated. Valid values are "Merge" and "Strict". If not specified, "Merge" is used. The container runtime must implement support for this feature. Note that this field cannot be set when spec.os.name is windows.',
+    }),
+  ),
+  sysctls: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1SysctlSchema).annotate({
+      description:
+        'sysctls hold a list of namespaced sysctls used for the pod. Pods with unsupported sysctls (by the container runtime) might fail to launch. Note that this field cannot be set when spec.os.name is windows.',
+    }),
+  ),
+  windowsOptions: Schema.optionalKey(
+    IoK8sApiCoreV1WindowsSecurityContextOptionsSchema.annotate({
+      description:
+        "windowsOptions is the Windows specific settings applied to all containers. If unspecified, the options within a container's SecurityContext will be used. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is linux.",
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'PodSecurityContext holds pod-level security attributes and common container settings. Some fields are also present in container.securityContext.  Field values of container.securityContext take precedence over field values of PodSecurityContext.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PodSecurityContext' })
+
+export type IoK8sApiCoreV1PodSecurityContext = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PodSecurityContextSchema
+>
+
+export const IoK8sApiCoreV1TolerationSchema = Schema.Struct({
+  effect: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.',
+    }),
+  ),
+  key: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys.',
+    }),
+  ),
+  operator: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "operator represents a key's relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).",
+    }),
+  ),
+  tolerationSeconds: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system.',
+      }),
+  ),
+  value: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'The pod this Toleration is attached to tolerates any taint that matches the triple <key,value,effect> using the matching operator <operator>.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.Toleration' })
+
+export type IoK8sApiCoreV1Toleration = Schema.Schema.Type<typeof IoK8sApiCoreV1TolerationSchema>
+
+export const IoK8sApiCoreV1TopologySpreadConstraintSchema = Schema.Struct({
+  labelSelector: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1LabelSelectorSchema.annotate({
+      description:
+        'labelSelector is used to find matching pods. Pods that match this label selector are counted to determine the number of pods in their corresponding topology domain.',
+    }),
+  ),
+  matchLabelKeys: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        "matchLabelKeys is a set of pod label keys to select the pods over which spreading will be calculated. The keys are used to lookup values from the incoming pod labels, those key-value labels are ANDed with labelSelector to select the group of existing pods over which spreading will be calculated for the incoming pod. The same key is forbidden to exist in both MatchLabelKeys and LabelSelector. MatchLabelKeys cannot be set when LabelSelector isn't set. Keys that don't exist in the incoming pod labels will be ignored. A null or empty list means only match against labelSelector.\n\nThis is a beta field and requires the MatchLabelKeysInPodTopologySpread feature gate to be enabled (enabled by default).",
+    }),
+  ),
+  maxSkew: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({
+      description:
+        "maxSkew describes the degree to which pods may be unevenly distributed. When `whenUnsatisfiable=DoNotSchedule`, it is the maximum permitted difference between the number of matching pods in the target topology and the global minimum. The global minimum is the minimum number of matching pods in an eligible domain or zero if the number of eligible domains is less than MinDomains. For example, in a 3-zone cluster, MaxSkew is set to 1, and pods with the same labelSelector spread as 2/2/1: In this case, the global minimum is 1. | zone1 | zone2 | zone3 | |  P P  |  P P  |   P   | - if MaxSkew is 1, incoming pod can only be scheduled to zone3 to become 2/2/2; scheduling it onto zone1(zone2) would make the ActualSkew(3-1) on zone1(zone2) violate MaxSkew(1). - if MaxSkew is 2, incoming pod can be scheduled onto any zone. When `whenUnsatisfiable=ScheduleAnyway`, it is used to give higher precedence to topologies that satisfy it. It's a required field. Default value is 1 and 0 is not allowed.",
+    }),
+  minDomains: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'minDomains indicates a minimum number of eligible domains. When the number of eligible domains with matching topology keys is less than minDomains, Pod Topology Spread treats "global minimum" as 0, and then the calculation of Skew is performed. And when the number of eligible domains with matching topology keys equals or greater than minDomains, this value has no effect on scheduling. As a result, when the number of eligible domains is less than minDomains, scheduler won\'t schedule more than maxSkew Pods to those domains. If value is nil, the constraint behaves as if MinDomains is equal to 1. Valid values are integers greater than 0. When value is not nil, WhenUnsatisfiable must be DoNotSchedule.\n\nFor example, in a 3-zone cluster, MaxSkew is set to 2, MinDomains is set to 5 and pods with the same labelSelector spread as 2/2/2: | zone1 | zone2 | zone3 | |  P P  |  P P  |  P P  | The number of domains is less than 5(MinDomains), so "global minimum" is treated as 0. In this situation, new pod with the same labelSelector cannot be scheduled, because computed skew will be 3(3 - 0) if new Pod is scheduled to any of the three zones, it will violate MaxSkew.',
+    }),
+  ),
+  nodeAffinityPolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "nodeAffinityPolicy indicates how we will treat Pod's nodeAffinity/nodeSelector when calculating pod topology spread skew. Options are: - Honor: only nodes matching nodeAffinity/nodeSelector are included in the calculations. - Ignore: nodeAffinity/nodeSelector are ignored. All nodes are included in the calculations.\n\nIf this value is nil, the behavior is equivalent to the Honor policy.",
+    }),
+  ),
+  nodeTaintsPolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'nodeTaintsPolicy indicates how we will treat node taints when calculating pod topology spread skew. Options are: - Honor: nodes without taints, along with tainted nodes for which the incoming pod has a toleration, are included. - Ignore: node taints are ignored. All nodes are included.\n\nIf this value is nil, the behavior is equivalent to the Ignore policy.',
+    }),
+  ),
+  topologyKey: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'topologyKey is the key of node labels. Nodes that have a label with this key and identical values are considered to be in the same topology. We consider each <key, value> as a "bucket", and try to put balanced number of pods into each bucket. We define a domain as a particular instance of a topology. Also, we define an eligible domain as a domain whose nodes meet the requirements of nodeAffinityPolicy and nodeTaintsPolicy. e.g. If TopologyKey is "kubernetes.io/hostname", each Node is a domain of that topology. And, if TopologyKey is "topology.kubernetes.io/zone", each zone is a domain of that topology. It\'s a required field.',
+  }),
+  whenUnsatisfiable: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'whenUnsatisfiable indicates how to deal with a pod if it doesn\'t satisfy the spread constraint. - DoNotSchedule (default) tells the scheduler not to schedule it. - ScheduleAnyway tells the scheduler to schedule the pod in any location,\n  but giving higher precedence to topologies that would help reduce the\n  skew.\nA constraint is considered "Unsatisfiable" for an incoming pod if and only if every possible node assignment for that pod would violate "MaxSkew" on some topology. For example, in a 3-zone cluster, MaxSkew is set to 1, and pods with the same labelSelector spread as 3/1/1: | zone1 | zone2 | zone3 | | P P P |   P   |   P   | If WhenUnsatisfiable is set to DoNotSchedule, incoming pod can only be scheduled to zone2(zone3) to become 3/2/1(3/1/2) as ActualSkew(2-1) on zone2(zone3) satisfies MaxSkew(1). In other words, the cluster can still be imbalanced, but scheduler won\'t make it *more* imbalanced. It\'s a required field.',
+  }),
+})
+  .annotate({
+    description:
+      'TopologySpreadConstraint specifies how to spread matching pods among the given topology.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.TopologySpreadConstraint' })
+
+export type IoK8sApiCoreV1TopologySpreadConstraint = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1TopologySpreadConstraintSchema
+>
+
+export const IoK8sApiCoreV1AWSElasticBlockStoreVolumeSourceSchema = Schema.Struct({
+  fsType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'fsType is the filesystem type of the volume that you want to mount. Tip: Ensure that the filesystem type is supported by the host operating system. Examples: "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore',
+    }),
+  ),
+  partition: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'partition is the partition in the volume that you want to mount. If omitted, the default is to mount by volume name. Examples: For volume /dev/sda1, you specify the partition as "1". Similarly, the volume partition for /dev/sda is "0" (or you can leave the property empty).',
+    }),
+  ),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly value true will force the readOnly setting in VolumeMounts. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore',
+    }),
+  ),
+  volumeID: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'volumeID is unique ID of the persistent disk resource in AWS (Amazon EBS volume). More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore',
+  }),
+})
+  .annotate({
+    description:
+      'Represents a Persistent Disk resource in AWS.\n\nAn AWS EBS disk must exist before mounting to a container. The disk must also be in the same AWS zone as the kubelet. An AWS EBS disk can only be mounted as read/write once. AWS EBS volumes support ownership management and SELinux relabeling.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.AWSElasticBlockStoreVolumeSource' })
+
+export type IoK8sApiCoreV1AWSElasticBlockStoreVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1AWSElasticBlockStoreVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1AzureDiskVolumeSourceSchema = Schema.Struct({
+  cachingMode: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed('ReadWrite'))).annotate(
+    { description: 'cachingMode is the Host Caching mode: None, Read Only, Read Write.' },
+  ),
+  diskName: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'diskName is the Name of the data disk in the blob storage',
+  }),
+  diskURI: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'diskURI is the URI of data disk in the blob storage',
+  }),
+  fsType: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed('ext4'))).annotate({
+    description:
+      'fsType is Filesystem type to mount. Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified.',
+  }),
+  kind: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed('Shared'))).annotate({
+    description:
+      'kind expected values are Shared: multiple blob disks per storage account  Dedicated: single blob disk per storage account  Managed: azure managed data disk (only in managed availability set). defaults to shared',
+  }),
+  readOnly: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))).annotate({
+    description:
+      'readOnly Defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts.',
+  }),
+})
+  .annotate({
+    description:
+      'AzureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.AzureDiskVolumeSource' })
+
+export type IoK8sApiCoreV1AzureDiskVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1AzureDiskVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1AzureFileVolumeSourceSchema = Schema.Struct({
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts.',
+    }),
+  ),
+  secretName: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'secretName is the  name of secret that contains Azure Storage Account Name and Key',
+  }),
+  shareName: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'shareName is the azure share Name',
+  }),
+})
+  .annotate({
+    description:
+      'AzureFile represents an Azure File Service mount on the host and bind mount to the pod.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.AzureFileVolumeSource' })
+
+export type IoK8sApiCoreV1AzureFileVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1AzureFileVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1CephFSVolumeSourceSchema = Schema.Struct({
+  monitors: Schema.Array(Schema.String).annotate({
+    description:
+      'monitors is Required: Monitors is a collection of Ceph monitors More info: https://examples.k8s.io/volumes/cephfs/README.md#how-to-use-it',
+  }),
+  path: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'path is Optional: Used as the mounted root, rather than the full Ceph tree, default is /',
+    }),
+  ),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly is Optional: Defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts. More info: https://examples.k8s.io/volumes/cephfs/README.md#how-to-use-it',
+    }),
+  ),
+  secretFile: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'secretFile is Optional: SecretFile is the path to key ring for User, default is /etc/ceph/user.secret More info: https://examples.k8s.io/volumes/cephfs/README.md#how-to-use-it',
+    }),
+  ),
+  secretRef: Schema.optionalKey(
+    IoK8sApiCoreV1LocalObjectReferenceSchema.annotate({
+      description:
+        'secretRef is Optional: SecretRef is reference to the authentication secret for User, default is empty. More info: https://examples.k8s.io/volumes/cephfs/README.md#how-to-use-it',
+    }),
+  ),
+  user: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'user is optional: User is the rados user name, default is admin More info: https://examples.k8s.io/volumes/cephfs/README.md#how-to-use-it',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Represents a Ceph Filesystem mount that lasts the lifetime of a pod Cephfs volumes do not support ownership management or SELinux relabeling.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.CephFSVolumeSource' })
+
+export type IoK8sApiCoreV1CephFSVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1CephFSVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1CinderVolumeSourceSchema = Schema.Struct({
+  fsType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'fsType is the filesystem type to mount. Must be a filesystem type supported by the host operating system. Examples: "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified. More info: https://examples.k8s.io/mysql-cinder-pd/README.md',
+    }),
+  ),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts. More info: https://examples.k8s.io/mysql-cinder-pd/README.md',
+    }),
+  ),
+  secretRef: Schema.optionalKey(
+    IoK8sApiCoreV1LocalObjectReferenceSchema.annotate({
+      description:
+        'secretRef is optional: points to a secret object containing parameters used to connect to OpenStack.',
+    }),
+  ),
+  volumeID: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'volumeID used to identify the volume in cinder. More info: https://examples.k8s.io/mysql-cinder-pd/README.md',
+  }),
+})
+  .annotate({
+    description:
+      'Represents a cinder volume resource in Openstack. A Cinder volume must exist before mounting to a container. The volume must also be in the same region as the kubelet. Cinder volumes support ownership management and SELinux relabeling.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.CinderVolumeSource' })
+
+export type IoK8sApiCoreV1CinderVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1CinderVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1KeyToPathSchema = Schema.Struct({
+  key: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'key is the key to project.',
+  }),
+  mode: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'mode is Optional: mode bits used to set permissions on this file. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.',
+    }),
+  ),
+  path: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      "path is the relative path of the file to map the key to. May not be an absolute path. May not contain the path element '..'. May not start with the string '..'.",
+  }),
+  user: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.',
+      }),
+  ),
+})
+  .annotate({ description: 'Maps a string key to a path within a volume.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.KeyToPath' })
+
+export type IoK8sApiCoreV1KeyToPath = Schema.Schema.Type<typeof IoK8sApiCoreV1KeyToPathSchema>
+
+export const IoK8sApiCoreV1ConfigMapVolumeSourceSchema = Schema.Struct({
+  defaultMode: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'defaultMode is optional: mode bits used to set permissions on created files by default. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. Defaults to 0644. Directories within the path are not affected by this setting. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.',
+    }),
+  ),
+  defaultUser: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.',
+      }),
+  ),
+  items: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1KeyToPathSchema).annotate({
+      description:
+        "items if unspecified, each key-value pair in the Data field of the referenced ConfigMap will be projected into the volume as a file whose name is the key and content is the value. If specified, the listed keys will be projected into the specified paths, and unlisted keys will not be present. If a key is specified which is not present in the ConfigMap, the volume setup will error unless it is marked optional. Paths must be relative and may not contain the '..' path or start with '..'.",
+    }),
+  ),
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names',
+  }),
+  optional: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'optional specify whether the ConfigMap or its keys must be defined',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      "Adapts a ConfigMap into a volume.\n\nThe contents of the target ConfigMap's Data field will be presented in a volume as files using the keys in the Data field as the file names, unless the items element is populated with specific mappings of keys to paths. ConfigMap volumes support ownership management and SELinux relabeling.",
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ConfigMapVolumeSource' })
+
+export type IoK8sApiCoreV1ConfigMapVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ConfigMapVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1CSIVolumeSourceSchema = Schema.Struct({
+  driver: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'driver is the name of the CSI driver that handles this volume. Consult with your admin for the correct name as registered in the cluster.',
+  }),
+  fsType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'fsType to mount. Ex. "ext4", "xfs", "ntfs". If not provided, the empty value is passed to the associated CSI driver which will determine the default filesystem to apply.',
+    }),
+  ),
+  nodePublishSecretRef: Schema.optionalKey(
+    IoK8sApiCoreV1LocalObjectReferenceSchema.annotate({
+      description:
+        'nodePublishSecretRef is a reference to the secret object containing sensitive information to pass to the CSI driver to complete the CSI NodePublishVolume and NodeUnpublishVolume calls. This field is optional, and  may be empty if no secret is required. If the secret object contains more than one secret, all secret references are passed.',
+    }),
+  ),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly specifies a read-only configuration for the volume. Defaults to false (read/write).',
+    }),
+  ),
+  volumeAttributes: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.String).annotate({
+      description:
+        "volumeAttributes stores driver-specific properties that are passed to the CSI driver. Consult your driver's documentation for supported values.",
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Represents a source location of a volume to mount, managed by an external CSI driver',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.CSIVolumeSource' })
+
+export type IoK8sApiCoreV1CSIVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1CSIVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1DownwardAPIVolumeFileSchema = Schema.Struct({
+  fieldRef: Schema.optionalKey(
+    IoK8sApiCoreV1ObjectFieldSelectorSchema.annotate({
+      description:
+        'fieldRef selects a field of the pod: only annotations, labels, name, namespace and uid are supported. Required.',
+    }),
+  ),
+  mode: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'mode is optional: mode bits used to set permissions on this file, must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.',
+    }),
+  ),
+  path: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      "path is  the relative path name of the file to be created. Must not be absolute or contain the '..' path. Must be utf-8 encoded. The first item of the relative path must not start with '..'",
+  }),
+  resourceFieldRef: Schema.optionalKey(
+    IoK8sApiCoreV1ResourceFieldSelectorSchema.annotate({
+      description:
+        'resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported.',
+    }),
+  ),
+  user: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.',
+      }),
+  ),
+})
+  .annotate({
+    description:
+      'DownwardAPIVolumeFile represents information to create the file containing the pod field',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.DownwardAPIVolumeFile' })
+
+export type IoK8sApiCoreV1DownwardAPIVolumeFile = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1DownwardAPIVolumeFileSchema
+>
+
+export const IoK8sApiCoreV1DownwardAPIVolumeSourceSchema = Schema.Struct({
+  defaultMode: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'defaultMode is mode bits to use on created files by default. Must be a Optional: mode bits used to set permissions on created files by default. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. Defaults to 0644. Directories within the path are not affected by this setting. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.',
+    }),
+  ),
+  defaultUser: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.',
+      }),
+  ),
+  items: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1DownwardAPIVolumeFileSchema).annotate({
+      description: 'items is a list of downward API volume file',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'DownwardAPIVolumeSource represents a volume containing downward API info. Downward API volumes support ownership management and SELinux relabeling.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.DownwardAPIVolumeSource' })
+
+export type IoK8sApiCoreV1DownwardAPIVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1DownwardAPIVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1EmptyDirVolumeSourceSchema = Schema.Struct({
+  medium: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'medium represents what type of storage medium should back this directory. The default is "" which means to use the node\'s default medium. Must be an empty string (default) or Memory. More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir',
+    }),
+  ),
+  mode: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'mode specifies the permission bits for the emptyDir directory, in numeric notation (e.g., 0755, 01777). Must be a value between 0000 and 01777. If not specified, defaults to 0777. This might be in conflict with other options that affect the file mode, like fsGroup. If fsGroup is specified, the fsGroup permissions will override the mode specified here. This field has no effect on Windows. This field is alpha and requires EmptyDirVolumeMode featuregate to be enabled.',
+    }),
+  ),
+  sizeLimit: Schema.optionalKey(
+    IoK8sApimachineryPkgApiResourceQuantitySchema.annotate({
+      description:
+        'sizeLimit is the total amount of local storage required for this EmptyDir volume. The size limit is also applicable for memory medium. The maximum usage on memory medium EmptyDir would be the minimum value between the SizeLimit specified here and the sum of memory limits of all containers in a pod. The default is nil which means that the limit is undefined. More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Represents an empty directory for a pod. Empty directory volumes support ownership management and SELinux relabeling.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.EmptyDirVolumeSource' })
+
+export type IoK8sApiCoreV1EmptyDirVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1EmptyDirVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1TypedLocalObjectReferenceSchema = Schema.Struct({
+  apiGroup: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'apiGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.',
+    }),
+  ),
+  kind: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'kind is the type of resource being referenced',
+  }),
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'name is the name of resource being referenced',
+  }),
+})
+  .annotate({
+    description:
+      'TypedLocalObjectReference contains enough information to let you locate the typed referenced object inside the same namespace.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.TypedLocalObjectReference' })
+
+export type IoK8sApiCoreV1TypedLocalObjectReference = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1TypedLocalObjectReferenceSchema
+>
+
+export const IoK8sApiCoreV1TypedObjectReferenceSchema = Schema.Struct({
+  apiGroup: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'apiGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.',
+    }),
+  ),
+  kind: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'kind is the type of resource being referenced',
+  }),
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'name is the name of resource being referenced',
+  }),
+  namespace: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.",
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'TypedObjectReference contains enough information to let you locate the typed referenced object',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.TypedObjectReference' })
+
+export type IoK8sApiCoreV1TypedObjectReference = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1TypedObjectReferenceSchema
+>
+
+export const IoK8sApiCoreV1VolumeResourceRequirementsSchema = Schema.Struct({
+  limits: Schema.optionalKey(
+    Schema.Record(Schema.String, IoK8sApimachineryPkgApiResourceQuantitySchema).annotate({
+      description:
+        'limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/',
+    }),
+  ),
+  requests: Schema.optionalKey(
+    Schema.Record(Schema.String, IoK8sApimachineryPkgApiResourceQuantitySchema).annotate({
+      description:
+        'requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'VolumeResourceRequirements describes the storage resource requirements for a volume.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.VolumeResourceRequirements' })
+
+export type IoK8sApiCoreV1VolumeResourceRequirements = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1VolumeResourceRequirementsSchema
+>
+
+export const IoK8sApiCoreV1PersistentVolumeClaimSpecSchema = Schema.Struct({
+  accessModes: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'accessModes contains the desired access modes the volume should have. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#access-modes-1',
+    }),
+  ),
+  dataSource: Schema.optionalKey(
+    IoK8sApiCoreV1TypedLocalObjectReferenceSchema.annotate({
+      description:
+        'dataSource field can be used to specify either: * An existing VolumeSnapshot object (snapshot.storage.k8s.io/VolumeSnapshot) * An existing PVC (PersistentVolumeClaim) If the provisioner or an external controller can support the specified data source, it will create a new volume based on the contents of the specified data source. dataSource contents will be copied to dataSourceRef, and dataSourceRef contents will be copied to dataSource when dataSourceRef.namespace is not specified. If the namespace is specified, then dataSourceRef will not be copied to dataSource.',
+    }),
+  ),
+  dataSourceRef: Schema.optionalKey(
+    IoK8sApiCoreV1TypedObjectReferenceSchema.annotate({
+      description:
+        "dataSourceRef specifies the object from which to populate the volume with data, if a non-empty volume is desired. This may be any object from a non-empty API group (non core object) or a PersistentVolumeClaim object. When this field is specified, volume binding will only succeed if the type of the specified object matches some installed volume populator or dynamic provisioner. This field will replace the functionality of the dataSource field and as such if both fields are non-empty, they must have the same value. For backwards compatibility, when namespace isn't specified in dataSourceRef, both fields (dataSource and dataSourceRef) will be set to the same value automatically if one of them is empty and the other is non-empty. When namespace is specified in dataSourceRef, dataSource isn't set to the same value and must be empty. There are three important differences between dataSource and dataSourceRef: * While dataSource only allows two specific types of objects, dataSourceRef\n  allows any non-core object, as well as PersistentVolumeClaim objects.\n* While dataSource ignores disallowed values (dropping them), dataSourceRef\n  preserves all values, and generates an error if a disallowed value is\n  specified.\n* While dataSource only allows local objects, dataSourceRef allows objects\n  in any namespaces.\n(Alpha) Using the namespace field of dataSourceRef requires the CrossNamespaceVolumeDataSource feature gate to be enabled.",
+    }),
+  ),
+  resources: IoK8sApiCoreV1VolumeResourceRequirementsSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'resources represents the minimum resources the volume should have. Users are allowed to specify resource requirements that are lower than previous value but must still be higher than capacity recorded in the status field of the claim. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#resources',
+  }),
+  selector: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1LabelSelectorSchema.annotate({
+      description: 'selector is a label query over volumes to consider for binding.',
+    }),
+  ),
+  storageClassName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'storageClassName is the name of the StorageClass required by the claim. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#class-1',
+    }),
+  ),
+  volumeAttributesClassName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'volumeAttributesClassName may be used to set the VolumeAttributesClass used by this claim. If specified, the CSI driver will create or update the volume with the attributes defined in the corresponding VolumeAttributesClass. This has a different purpose than storageClassName, it can be changed after the claim is created. An empty string or nil value indicates that no VolumeAttributesClass will be applied to the claim. If the claim enters an Infeasible error state, this field can be reset to its previous value (including nil) to cancel the modification. If the resource referred to by volumeAttributesClass does not exist, this PersistentVolumeClaim will be set to a Pending state, as reflected by the modifyVolumeStatus field, until such as a resource exists. More info: https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/',
+    }),
+  ),
+  volumeMode: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'volumeMode defines what type of volume is required by the claim. Value of Filesystem is implied when not included in claim spec.',
+    }),
+  ),
+  volumeName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'volumeName is the binding reference to the PersistentVolume backing this claim.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'PersistentVolumeClaimSpec describes the common attributes of storage devices and allows a Source for provider-specific attributes',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PersistentVolumeClaimSpec' })
+
+export type IoK8sApiCoreV1PersistentVolumeClaimSpec = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PersistentVolumeClaimSpecSchema
+>
+
+export const IoK8sApiCoreV1PersistentVolumeClaimTemplateSchema = Schema.Struct({
+  metadata: IoK8sApimachineryPkgApisMetaV1ObjectMetaSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'metadata may contain labels and annotations that will be copied into the PVC when creating it. No other fields are allowed and will be rejected during validation.',
+  }),
+  spec: IoK8sApiCoreV1PersistentVolumeClaimSpecSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'spec is the specification for the PersistentVolumeClaim. The entire content is copied unchanged into the PVC that gets created from this template. The same fields as in a PersistentVolumeClaim are also valid here.',
+  }),
+})
+  .annotate({
+    description:
+      'PersistentVolumeClaimTemplate is used to produce PersistentVolumeClaim objects as part of an EphemeralVolumeSource.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PersistentVolumeClaimTemplate' })
+
+export type IoK8sApiCoreV1PersistentVolumeClaimTemplate = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PersistentVolumeClaimTemplateSchema
+>
+
+export const IoK8sApiCoreV1EphemeralVolumeSourceSchema = Schema.Struct({
+  volumeClaimTemplate: IoK8sApiCoreV1PersistentVolumeClaimTemplateSchema.annotate({
+    description:
+      'volumeClaimTemplate will be used to create a stand-alone PVC to provision the volume. The pod in which this EphemeralVolumeSource is embedded will be the owner of the PVC, i.e. the PVC will be deleted together with the pod.  The name of the PVC will be `<pod name>-<volume name>` where `<volume name>` is the name from the `PodSpec.Volumes` array entry. Pod validation will reject the pod if the concatenated name is not valid for a PVC (for example, too long).\n\nAn existing PVC with that name that is not owned by the pod will *not* be used for the pod to avoid using an unrelated volume by mistake. Starting the pod is then blocked until the unrelated PVC is removed. If such a pre-created PVC is meant to be used by the pod, the PVC has to updated with an owner reference to the pod once the pod exists. Normally this should not be necessary, but it may be useful when manually reconstructing a broken cluster.\n\nThis field is read-only and no changes will be made by Kubernetes to the PVC after it has been created.\n\nRequired, must not be nil.',
+  }),
+})
+  .annotate({
+    description: 'Represents an ephemeral volume that is handled by a normal storage driver.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.EphemeralVolumeSource' })
+
+export type IoK8sApiCoreV1EphemeralVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1EphemeralVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1FCVolumeSourceSchema = Schema.Struct({
+  fsType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'fsType is the filesystem type to mount. Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified.',
+    }),
+  ),
+  lun: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description: 'lun is Optional: FC target lun number',
+    }),
+  ),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly is Optional: Defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts.',
+    }),
+  ),
+  targetWWNs: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description: 'targetWWNs is Optional: FC target worldwide names (WWNs)',
+    }),
+  ),
+  wwids: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'wwids Optional: FC volume world wide identifiers (wwids) Either wwids or combination of targetWWNs and lun must be set, but not both simultaneously.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Represents a Fibre Channel volume. Fibre Channel volumes can only be mounted as read/write once. Fibre Channel volumes support ownership management and SELinux relabeling.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.FCVolumeSource' })
+
+export type IoK8sApiCoreV1FCVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1FCVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1FlexVolumeSourceSchema = Schema.Struct({
+  driver: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'driver is the name of the driver to use for this volume.',
+  }),
+  fsType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'fsType is the filesystem type to mount. Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs", "ntfs". The default filesystem depends on FlexVolume script.',
+    }),
+  ),
+  options: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.String).annotate({
+      description: 'options is Optional: this field holds extra command options if any.',
+    }),
+  ),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly is Optional: defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts.',
+    }),
+  ),
+  secretRef: Schema.optionalKey(
+    IoK8sApiCoreV1LocalObjectReferenceSchema.annotate({
+      description:
+        'secretRef is Optional: secretRef is reference to the secret object containing sensitive information to pass to the plugin scripts. This may be empty if no secret object is specified. If the secret object contains more than one secret, all secrets are passed to the plugin scripts.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'FlexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.FlexVolumeSource' })
+
+export type IoK8sApiCoreV1FlexVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1FlexVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1FlockerVolumeSourceSchema = Schema.Struct({
+  datasetName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'datasetName is Name of the dataset stored as metadata -> name on the dataset for Flocker should be considered as deprecated',
+    }),
+  ),
+  datasetUUID: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'datasetUUID is the UUID of the dataset. This is unique identifier of a Flocker dataset',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Represents a Flocker volume mounted by the Flocker agent. One and only one of datasetName and datasetUUID should be set. Flocker volumes do not support ownership management or SELinux relabeling.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.FlockerVolumeSource' })
+
+export type IoK8sApiCoreV1FlockerVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1FlockerVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1GCEPersistentDiskVolumeSourceSchema = Schema.Struct({
+  fsType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'fsType is filesystem type of the volume that you want to mount. Tip: Ensure that the filesystem type is supported by the host operating system. Examples: "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk',
+    }),
+  ),
+  partition: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'partition is the partition in the volume that you want to mount. If omitted, the default is to mount by volume name. Examples: For volume /dev/sda1, you specify the partition as "1". Similarly, the volume partition for /dev/sda is "0" (or you can leave the property empty). More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk',
+    }),
+  ),
+  pdName: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'pdName is unique name of the PD resource in GCE. Used to identify the disk in GCE. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk',
+  }),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly here will force the ReadOnly setting in VolumeMounts. Defaults to false. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Represents a Persistent Disk resource in Google Compute Engine.\n\nA GCE PD must exist before mounting to a container. The disk must also be in the same GCE project and zone as the kubelet. A GCE PD can only be mounted as read/write once or read-only many times. GCE PDs support ownership management and SELinux relabeling.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.GCEPersistentDiskVolumeSource' })
+
+export type IoK8sApiCoreV1GCEPersistentDiskVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1GCEPersistentDiskVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1GitRepoVolumeSourceSchema = Schema.Struct({
+  directory: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "directory is the target directory name. Must not contain or start with '..'.  If '.' is supplied, the volume directory will be the git repository.  Otherwise, if specified, the volume will contain the git repository in the subdirectory with the given name.",
+    }),
+  ),
+  repository: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'repository is the URL',
+  }),
+  revision: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'revision is the commit hash for the specified revision.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      "Represents a volume that is populated with the contents of a git repository. Git repo volumes do not support ownership management. Git repo volumes support SELinux relabeling.\n\nDeprecated: GitRepo is deprecated. To provision a container with a git repo, mount an EmptyDir into an InitContainer that clones the repo using git, then mount the EmptyDir into the Pod's container.",
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.GitRepoVolumeSource' })
+
+export type IoK8sApiCoreV1GitRepoVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1GitRepoVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1GlusterfsVolumeSourceSchema = Schema.Struct({
+  endpoints: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'endpoints is the endpoint name that details Glusterfs topology.',
+  }),
+  path: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'path is the Glusterfs volume path. More info: https://examples.k8s.io/volumes/glusterfs/README.md#create-a-pod',
+  }),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly here will force the Glusterfs volume to be mounted with read-only permissions. Defaults to false. More info: https://examples.k8s.io/volumes/glusterfs/README.md#create-a-pod',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Represents a Glusterfs mount that lasts the lifetime of a pod. Glusterfs volumes do not support ownership management or SELinux relabeling.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.GlusterfsVolumeSource' })
+
+export type IoK8sApiCoreV1GlusterfsVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1GlusterfsVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1HostPathVolumeSourceSchema = Schema.Struct({
+  path: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'path of the directory on the host. If the path is a symlink, it will follow the link to the real path. More info: https://kubernetes.io/docs/concepts/storage/volumes#hostpath',
+  }),
+  type: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'type for HostPath Volume Defaults to "" More info: https://kubernetes.io/docs/concepts/storage/volumes#hostpath',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Represents a host path mapped into a pod. Host path volumes do not support ownership management or SELinux relabeling.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.HostPathVolumeSource' })
+
+export type IoK8sApiCoreV1HostPathVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1HostPathVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1ImageVolumeSourceSchema = Schema.Struct({
+  pullPolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "pullPolicy is the policy for pulling OCI objects. Possible values are: Always: the kubelet always attempts to pull the reference. Container creation will fail If the pull fails. Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn't present. IfNotPresent: the kubelet pulls if the reference isn't already present on disk. Container creation will fail if the reference isn't present and the pull fails. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise.",
+    }),
+  ),
+  reference: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'reference is required: Image or artifact reference to be used. Behaves in the same way as pod.spec.containers[*].image. Pull secrets will be assembled in the same way as for the container image by looking up node credentials, SA image pull secrets, and pod spec image pull secrets. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.',
+    }),
+  ),
+})
+  .annotate({ description: 'ImageVolumeSource represents a image volume resource.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ImageVolumeSource' })
+
+export type IoK8sApiCoreV1ImageVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ImageVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1ISCSIVolumeSourceSchema = Schema.Struct({
+  chapAuthDiscovery: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'chapAuthDiscovery defines whether support iSCSI Discovery CHAP authentication',
+    }),
+  ),
+  chapAuthSession: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'chapAuthSession defines whether support iSCSI Session CHAP authentication',
+    }),
+  ),
+  fsType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'fsType is the filesystem type of the volume that you want to mount. Tip: Ensure that the filesystem type is supported by the host operating system. Examples: "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified. More info: https://kubernetes.io/docs/concepts/storage/volumes#iscsi',
+    }),
+  ),
+  initiatorName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'initiatorName is the custom iSCSI Initiator Name. If initiatorName is specified with iscsiInterface simultaneously, new iSCSI interface <target portal>:<volume name> will be created for the connection.',
+    }),
+  ),
+  iqn: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'iqn is the target iSCSI Qualified Name.',
+  }),
+  iscsiInterface: Schema.String.pipe(
+    Schema.withDecodingDefault(Effect.succeed('default')),
+  ).annotate({
+    description:
+      "iscsiInterface is the interface Name that uses an iSCSI transport. Defaults to 'default' (tcp).",
+  }),
+  lun: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({ description: 'lun represents iSCSI Target Lun number.' }),
+  portals: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'portals is the iSCSI Target Portal List. The portal is either an IP or ip_addr:port if the port is other than default (typically TCP ports 860 and 3260).',
+    }),
+  ),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly here will force the ReadOnly setting in VolumeMounts. Defaults to false.',
+    }),
+  ),
+  secretRef: Schema.optionalKey(
+    IoK8sApiCoreV1LocalObjectReferenceSchema.annotate({
+      description: 'secretRef is the CHAP Secret for iSCSI target and initiator authentication',
+    }),
+  ),
+  targetPortal: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'targetPortal is iSCSI Target Portal. The Portal is either an IP or ip_addr:port if the port is other than default (typically TCP ports 860 and 3260).',
+  }),
+})
+  .annotate({
+    description:
+      'Represents an ISCSI disk. ISCSI volumes can only be mounted as read/write once. ISCSI volumes support ownership management and SELinux relabeling.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ISCSIVolumeSource' })
+
+export type IoK8sApiCoreV1ISCSIVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ISCSIVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1NFSVolumeSourceSchema = Schema.Struct({
+  path: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'path that is exported by the NFS server. More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs',
+  }),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly here will force the NFS export to be mounted with read-only permissions. Defaults to false. More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs',
+    }),
+  ),
+  server: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'server is the hostname or IP address of the NFS server. More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs',
+  }),
+})
+  .annotate({
+    description:
+      'Represents an NFS mount that lasts the lifetime of a pod. NFS volumes do not support ownership management or SELinux relabeling.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.NFSVolumeSource' })
+
+export type IoK8sApiCoreV1NFSVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1NFSVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1PersistentVolumeClaimVolumeSourceSchema = Schema.Struct({
+  claimName: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'claimName is the name of a PersistentVolumeClaim in the same namespace as the pod using this volume. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims',
+  }),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'readOnly Will force the ReadOnly setting in VolumeMounts. Default false.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      "PersistentVolumeClaimVolumeSource references the user's PVC in the same namespace. This volume finds the bound PV and mounts that volume for the pod. A PersistentVolumeClaimVolumeSource is, essentially, a wrapper around another type of volume that is owned by someone else (the system).",
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PersistentVolumeClaimVolumeSource' })
+
+export type IoK8sApiCoreV1PersistentVolumeClaimVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PersistentVolumeClaimVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1PhotonPersistentDiskVolumeSourceSchema = Schema.Struct({
+  fsType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'fsType is the filesystem type to mount. Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified.',
+    }),
+  ),
+  pdID: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'pdID is the ID that identifies Photon Controller persistent disk',
+  }),
+})
+  .annotate({ description: 'Represents a Photon Controller persistent disk resource.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PhotonPersistentDiskVolumeSource' })
+
+export type IoK8sApiCoreV1PhotonPersistentDiskVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PhotonPersistentDiskVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1PortworxVolumeSourceSchema = Schema.Struct({
+  fsType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'fsType represents the filesystem type to mount Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs". Implicitly inferred to be "ext4" if unspecified.',
+    }),
+  ),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts.',
+    }),
+  ),
+  volumeID: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'volumeID uniquely identifies a Portworx volume',
+  }),
+})
+  .annotate({ description: 'PortworxVolumeSource represents a Portworx volume resource.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PortworxVolumeSource' })
+
+export type IoK8sApiCoreV1PortworxVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PortworxVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1ClusterTrustBundleProjectionSchema = Schema.Struct({
+  labelSelector: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1LabelSelectorSchema.annotate({
+      description:
+        'labelSelector selects all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as "match nothing".  If set but empty, interpreted as "match everything".',
+    }),
+  ),
+  name: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'name selects a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.',
+    }),
+  ),
+  optional: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "optional indicates that if true, don't block pod startup if the referenced ClusterTrustBundle(s) aren't available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.",
+    }),
+  ),
+  path: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'path is the relative path from the volume root to write the bundle.',
+  }),
+  signerName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'signerName selects all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.',
+    }),
+  ),
+  user: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.',
+      }),
+  ),
+})
+  .annotate({
+    description:
+      'ClusterTrustBundleProjection describes how to select a set of ClusterTrustBundle objects and project their contents into the pod filesystem.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ClusterTrustBundleProjection' })
+
+export type IoK8sApiCoreV1ClusterTrustBundleProjection = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ClusterTrustBundleProjectionSchema
+>
+
+export const IoK8sApiCoreV1ConfigMapProjectionSchema = Schema.Struct({
+  items: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1KeyToPathSchema).annotate({
+      description:
+        "items if unspecified, each key-value pair in the Data field of the referenced ConfigMap will be projected into the volume as a file whose name is the key and content is the value. If specified, the listed keys will be projected into the specified paths, and unlisted keys will not be present. If a key is specified which is not present in the ConfigMap, the volume setup will error unless it is marked optional. Paths must be relative and may not contain the '..' path or start with '..'.",
+    }),
+  ),
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names',
+  }),
+  optional: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'optional specify whether the ConfigMap or its keys must be defined',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      "Adapts a ConfigMap into a projected volume.\n\nThe contents of the target ConfigMap's Data field will be presented in a projected volume as files using the keys in the Data field as the file names, unless the items element is populated with specific mappings of keys to paths. Note that this is identical to a configmap volume source without the default mode.",
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ConfigMapProjection' })
+
+export type IoK8sApiCoreV1ConfigMapProjection = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ConfigMapProjectionSchema
+>
+
+export const IoK8sApiCoreV1DownwardAPIProjectionSchema = Schema.Struct({
+  items: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1DownwardAPIVolumeFileSchema).annotate({
+      description: 'items is a list of DownwardAPIVolume file',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Represents downward API info for projecting into a projected volume. Note that this is identical to a downwardAPI volume source without the default mode.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.DownwardAPIProjection' })
+
+export type IoK8sApiCoreV1DownwardAPIProjection = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1DownwardAPIProjectionSchema
+>
+
+export const IoK8sApiCoreV1PodCertificateProjectionSchema = Schema.Struct({
+  certificateChainPath: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'certificateChainPath is the path to write the certificate chain at this path in the projected volume.\n\nMost applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.',
+    }),
+  ),
+  credentialBundlePath: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "credentialBundlePath is the path to write the credential bundle at in the projected volume.\n\nThe credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.\n\nThe remaining blocks are CERTIFICATE blocks, containing the issued certificate chain from the signer (leaf and any intermediates).\n\nUsing credentialBundlePath lets your Pod's application code make a single atomic read that retrieves a consistent key and certificate chain.  If you project them to separate files, your application code will need to additionally check that the leaf certificate was issued to the key.",
+    }),
+  ),
+  keyPath: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'keyPath is the path to write the key at in the projected volume.\n\nMost applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.',
+    }),
+  ),
+  keyType: Schema.String.annotate({
+    description:
+      'keyType is the type of keypair Kubelet will generate for the pod.\n\nValid values are "RSA3072", "RSA4096", "ECDSAP256", "ECDSAP384", "ECDSAP521", "ED25519", "MLDSA44", "MLDSA65", and "MLDSA87".\n\nMLDSA key types are only allowed when the PodCertificateMLDSA feature gate is enabled.',
+  }),
+  maxExpirationSeconds: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'maxExpirationSeconds is the maximum lifetime permitted for the certificate.\n\nKubelet copies this value verbatim into the PodCertificateRequests it generates for this projection.\n\nIf omitted, kube-apiserver will set it to 86400(24 hours). kube-apiserver will reject values shorter than 3600 (1 hour).  The maximum allowable value is 7862400 (91 days).\n\nThe signer implementation is then free to issue a certificate with any lifetime *shorter* than MaxExpirationSeconds, but no shorter than 3600 seconds (1 hour).  This constraint is enforced by kube-apiserver. `kubernetes.io` signers will never issue certificates with a lifetime longer than 24 hours.',
+    }),
+  ),
+  signerName: Schema.String.annotate({
+    description:
+      "signerName is the name of the signer. Kubelet's generated CSRs will be addressed to this signer.",
+  }),
+  user: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.',
+      }),
+  ),
+  userAnnotations: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.String).annotate({
+      description:
+        'userAnnotations allow pod authors to pass additional information to the signer implementation.  Kubernetes does not restrict or validate this metadata in any way.\n\nThese values are copied verbatim into the `spec.unverifiedUserAnnotations` field of the PodCertificateRequest objects that Kubelet creates.\n\nEntries are subject to the same validation as object metadata annotations, with the addition that all keys must be domain-prefixed. No restrictions are placed on values, except an overall size limitation on the entire field.\n\nSigners should document the keys and values they support. Signers should deny requests that contain keys they do not recognize.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'PodCertificateProjection provides a private key and X.509 certificate in the pod filesystem.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PodCertificateProjection' })
+
+export type IoK8sApiCoreV1PodCertificateProjection = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PodCertificateProjectionSchema
+>
+
+export const IoK8sApiCoreV1SecretProjectionSchema = Schema.Struct({
+  items: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1KeyToPathSchema).annotate({
+      description:
+        "items if unspecified, each key-value pair in the Data field of the referenced Secret will be projected into the volume as a file whose name is the key and content is the value. If specified, the listed keys will be projected into the specified paths, and unlisted keys will not be present. If a key is specified which is not present in the Secret, the volume setup will error unless it is marked optional. Paths must be relative and may not contain the '..' path or start with '..'.",
+    }),
+  ),
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names',
+  }),
+  optional: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'optional field specify whether the Secret or its key must be defined',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      "Adapts a secret into a projected volume.\n\nThe contents of the target Secret's Data field will be presented in a projected volume as files using the keys in the Data field as the file names. Note that this is identical to a secret volume source without the default mode.",
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.SecretProjection' })
+
+export type IoK8sApiCoreV1SecretProjection = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1SecretProjectionSchema
+>
+
+export const IoK8sApiCoreV1ServiceAccountTokenProjectionSchema = Schema.Struct({
+  audience: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'audience is the intended audience of the token. A recipient of a token must identify itself with an identifier specified in the audience of the token, and otherwise should reject the token. The audience defaults to the identifier of the apiserver.',
+    }),
+  ),
+  expirationSeconds: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'expirationSeconds is the requested duration of validity of the service account token. As the token approaches expiration, the kubelet volume plugin will proactively rotate the service account token. The kubelet will start trying to rotate the token if the token is older than 80 percent of its time to live or if the token is older than 24 hours.Defaults to 1 hour and must be at least 10 minutes.',
+      }),
+  ),
+  path: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'path is the path relative to the mount point of the file to project the token into.',
+  }),
+  user: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.',
+      }),
+  ),
+})
+  .annotate({
+    description:
+      'ServiceAccountTokenProjection represents a projected service account token volume. This projection can be used to insert a service account token into the pods runtime filesystem for use against APIs (Kubernetes API Server or otherwise).',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ServiceAccountTokenProjection' })
+
+export type IoK8sApiCoreV1ServiceAccountTokenProjection = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ServiceAccountTokenProjectionSchema
+>
+
+export const IoK8sApiCoreV1VolumeProjectionSchema = Schema.Struct({
+  clusterTrustBundle: Schema.optionalKey(
+    IoK8sApiCoreV1ClusterTrustBundleProjectionSchema.annotate({
+      description:
+        'clusterTrustBundle allows a pod to access the `.spec.trustBundle` field of ClusterTrustBundle objects in an auto-updating file.\n\nAlpha, gated by the ClusterTrustBundleProjection feature gate.\n\nClusterTrustBundle objects can either be selected by name, or by the combination of signer name and a label selector.\n\nKubelet performs aggressive normalization of the PEM contents written into the pod filesystem.  Esoteric PEM features such as inter-block comments and block headers are stripped.  Certificates are deduplicated. The ordering of certificates within the file is arbitrary, and Kubelet may change the order over time.',
+    }),
+  ),
+  configMap: Schema.optionalKey(
+    IoK8sApiCoreV1ConfigMapProjectionSchema.annotate({
+      description: 'configMap information about the configMap data to project',
+    }),
+  ),
+  downwardAPI: Schema.optionalKey(
+    IoK8sApiCoreV1DownwardAPIProjectionSchema.annotate({
+      description: 'downwardAPI information about the downwardAPI data to project',
+    }),
+  ),
+  podCertificate: Schema.optionalKey(
+    IoK8sApiCoreV1PodCertificateProjectionSchema.annotate({
+      description:
+        "podCertificate projects an auto-rotating credential bundle (private key and certificate chain) that the pod can use either as a TLS client or server.\n\nKubelet generates a private key and uses it to send a PodCertificateRequest to the named signer.  Once the signer approves the request and issues a certificate chain, Kubelet writes the key and certificate chain to the pod filesystem.  The pod does not start until certificates have been issued for each podCertificate projected volume source in its spec.\n\nKubelet will begin trying to rotate the certificate at the time indicated by the signer using the PodCertificateRequest.Status.BeginRefreshAt timestamp.\n\nKubelet can write a single file, indicated by the credentialBundlePath field, or separate files, indicated by the keyPath and certificateChainPath fields.\n\nThe credential bundle is a single file in PEM format.  The first PEM entry is the private key (in PKCS#8 format), and the remaining PEM entries are the certificate chain issued by the signer (typically, signers will return their certificate chain in leaf-to-root order).\n\nPrefer using the credential bundle format, since your application code can read it atomically.  If you use keyPath and certificateChainPath, your application must make two separate file reads. If these coincide with a certificate rotation, it is possible that the private key and leaf certificate you read may not correspond to each other.  Your application will need to check for this condition, and re-read until they are consistent.\n\nThe named signer controls chooses the format of the certificate it issues; consult the signer implementation's documentation to learn how to use the certificates it issues.",
+    }),
+  ),
+  secret: Schema.optionalKey(
+    IoK8sApiCoreV1SecretProjectionSchema.annotate({
+      description: 'secret information about the secret data to project',
+    }),
+  ),
+  serviceAccountToken: Schema.optionalKey(
+    IoK8sApiCoreV1ServiceAccountTokenProjectionSchema.annotate({
+      description:
+        'serviceAccountToken is information about the serviceAccountToken data to project',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Projection that may be projected along with other supported volume types. Exactly one of these fields must be set.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.VolumeProjection' })
+
+export type IoK8sApiCoreV1VolumeProjection = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1VolumeProjectionSchema
+>
+
+export const IoK8sApiCoreV1ProjectedVolumeSourceSchema = Schema.Struct({
+  defaultMode: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'defaultMode are the mode bits used to set permissions on created files by default. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. Directories within the path are not affected by this setting. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.',
+    }),
+  ),
+  defaultUser: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.',
+      }),
+  ),
+  sources: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1VolumeProjectionSchema).annotate({
+      description:
+        'sources is the list of volume projections. Each entry in this list handles one source.',
+    }),
+  ),
+})
+  .annotate({ description: 'Represents a projected volume source' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ProjectedVolumeSource' })
+
+export type IoK8sApiCoreV1ProjectedVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ProjectedVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1QuobyteVolumeSourceSchema = Schema.Struct({
+  group: Schema.optionalKey(
+    Schema.String.annotate({ description: 'group to map volume access to Default is no group' }),
+  ),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly here will force the Quobyte volume to be mounted with read-only permissions. Defaults to false.',
+    }),
+  ),
+  registry: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'registry represents a single or multiple Quobyte Registry services specified as a string as host:port pair (multiple entries are separated with commas) which acts as the central registry for volumes',
+  }),
+  tenant: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'tenant owning the given Quobyte volume in the Backend Used with dynamically provisioned Quobyte volumes, value is set by the plugin',
+    }),
+  ),
+  user: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'user to map volume access to Defaults to serivceaccount user',
+    }),
+  ),
+  volume: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'volume is a string that references an already created Quobyte volume by name.',
+  }),
+})
+  .annotate({
+    description:
+      'Represents a Quobyte mount that lasts the lifetime of a pod. Quobyte volumes do not support ownership management or SELinux relabeling.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.QuobyteVolumeSource' })
+
+export type IoK8sApiCoreV1QuobyteVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1QuobyteVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1RBDVolumeSourceSchema = Schema.Struct({
+  fsType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'fsType is the filesystem type of the volume that you want to mount. Tip: Ensure that the filesystem type is supported by the host operating system. Examples: "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified. More info: https://kubernetes.io/docs/concepts/storage/volumes#rbd',
+    }),
+  ),
+  image: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'image is the rados image name. More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it',
+  }),
+  keyring: Schema.String.pipe(
+    Schema.withDecodingDefault(Effect.succeed('/etc/ceph/keyring')),
+  ).annotate({
+    description:
+      'keyring is the path to key ring for RBDUser. Default is /etc/ceph/keyring. More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it',
+  }),
+  monitors: Schema.Array(Schema.String).annotate({
+    description:
+      'monitors is a collection of Ceph monitors. More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it',
+  }),
+  pool: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed('rbd'))).annotate({
+    description:
+      'pool is the rados pool name. Default is rbd. More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it',
+  }),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly here will force the ReadOnly setting in VolumeMounts. Defaults to false. More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it',
+    }),
+  ),
+  secretRef: Schema.optionalKey(
+    IoK8sApiCoreV1LocalObjectReferenceSchema.annotate({
+      description:
+        'secretRef is name of the authentication secret for RBDUser. If provided overrides keyring. Default is nil. More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it',
+    }),
+  ),
+  user: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed('admin'))).annotate({
+    description:
+      'user is the rados user name. Default is admin. More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it',
+  }),
+})
+  .annotate({
+    description:
+      'Represents a Rados Block Device mount that lasts the lifetime of a pod. RBD volumes support ownership management and SELinux relabeling.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.RBDVolumeSource' })
+
+export type IoK8sApiCoreV1RBDVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1RBDVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1ScaleIOVolumeSourceSchema = Schema.Struct({
+  fsType: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed('xfs'))).annotate({
+    description:
+      'fsType is the filesystem type to mount. Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs", "ntfs". Default is "xfs".',
+  }),
+  gateway: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'gateway is the host address of the ScaleIO API Gateway.',
+  }),
+  protectionDomain: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'protectionDomain is the name of the ScaleIO Protection Domain for the configured storage.',
+    }),
+  ),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly Defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts.',
+    }),
+  ),
+  secretRef: Schema.optionalKey(
+    IoK8sApiCoreV1LocalObjectReferenceSchema.annotate({
+      description:
+        'secretRef references to the secret for ScaleIO user and other sensitive information. If this is not provided, Login operation will fail.',
+    }),
+  ),
+  sslEnabled: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'sslEnabled Flag enable/disable SSL communication with Gateway, default false',
+    }),
+  ),
+  storageMode: Schema.String.pipe(
+    Schema.withDecodingDefault(Effect.succeed('ThinProvisioned')),
+  ).annotate({
+    description:
+      'storageMode indicates whether the storage for a volume should be ThickProvisioned or ThinProvisioned. Default is ThinProvisioned.',
+  }),
+  storagePool: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'storagePool is the ScaleIO Storage Pool associated with the protection domain.',
+    }),
+  ),
+  system: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'system is the name of the storage system as configured in ScaleIO.',
+  }),
+  volumeName: Schema.String.annotate({
+    description:
+      'volumeName is the name of a volume already created in the ScaleIO system that is associated with this volume source.',
+  }),
+})
+  .annotate({ description: 'ScaleIOVolumeSource represents a persistent ScaleIO volume' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ScaleIOVolumeSource' })
+
+export type IoK8sApiCoreV1ScaleIOVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ScaleIOVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1SecretVolumeSourceSchema = Schema.Struct({
+  defaultMode: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'defaultMode is Optional: mode bits used to set permissions on created files by default. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. Defaults to 0644. Directories within the path are not affected by this setting. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.',
+    }),
+  ),
+  defaultUser: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.',
+      }),
+  ),
+  items: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1KeyToPathSchema).annotate({
+      description:
+        "items If unspecified, each key-value pair in the Data field of the referenced Secret will be projected into the volume as a file whose name is the key and content is the value. If specified, the listed keys will be projected into the specified paths, and unlisted keys will not be present. If a key is specified which is not present in the Secret, the volume setup will error unless it is marked optional. Paths must be relative and may not contain the '..' path or start with '..'.",
+    }),
+  ),
+  optional: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'optional field specify whether the Secret or its keys must be defined',
+    }),
+  ),
+  secretName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "secretName is the name of the secret in the pod's namespace to use. More info: https://kubernetes.io/docs/concepts/storage/volumes#secret",
+    }),
+  ),
+})
+  .annotate({
+    description:
+      "Adapts a Secret into a volume.\n\nThe contents of the target Secret's Data field will be presented in a volume as files using the keys in the Data field as the file names. Secret volumes support ownership management and SELinux relabeling.",
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.SecretVolumeSource' })
+
+export type IoK8sApiCoreV1SecretVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1SecretVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1StorageOSVolumeSourceSchema = Schema.Struct({
+  fsType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'fsType is the filesystem type to mount. Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified.',
+    }),
+  ),
+  readOnly: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'readOnly defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts.',
+    }),
+  ),
+  secretRef: Schema.optionalKey(
+    IoK8sApiCoreV1LocalObjectReferenceSchema.annotate({
+      description:
+        'secretRef specifies the secret to use for obtaining the StorageOS API credentials.  If not specified, default values will be attempted.',
+    }),
+  ),
+  volumeName: Schema.String.annotate({
+    description:
+      'volumeName is the human-readable name of the StorageOS volume.  Volume names are only unique within a namespace.',
+  }),
+  volumeNamespace: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'volumeNamespace specifies the scope of the volume within StorageOS.  If no namespace is specified then the Pod\'s namespace will be used.  This allows the Kubernetes name scoping to be mirrored within StorageOS for tighter integration. Set VolumeName to any name to override the default behaviour. Set to "default" if you are not using namespaces within StorageOS. Namespaces that do not pre-exist within StorageOS will be created.',
+    }),
+  ),
+})
+  .annotate({ description: 'Represents a StorageOS persistent volume resource.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.StorageOSVolumeSource' })
+
+export type IoK8sApiCoreV1StorageOSVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1StorageOSVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1VsphereVirtualDiskVolumeSourceSchema = Schema.Struct({
+  fsType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'fsType is filesystem type to mount. Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified.',
+    }),
+  ),
+  storagePolicyID: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'storagePolicyID is the storage Policy Based Management (SPBM) profile ID associated with the StoragePolicyName.',
+    }),
+  ),
+  storagePolicyName: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'storagePolicyName is the storage Policy Based Management (SPBM) profile name.',
+    }),
+  ),
+  volumePath: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'volumePath is the path that identifies vSphere volume vmdk',
+  }),
+})
+  .annotate({ description: 'Represents a vSphere volume resource.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.VsphereVirtualDiskVolumeSource' })
+
+export type IoK8sApiCoreV1VsphereVirtualDiskVolumeSource = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1VsphereVirtualDiskVolumeSourceSchema
+>
+
+export const IoK8sApiCoreV1VolumeSchema = Schema.Struct({
+  awsElasticBlockStore: Schema.optionalKey(
+    IoK8sApiCoreV1AWSElasticBlockStoreVolumeSourceSchema.annotate({
+      description:
+        "awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet's host machine and then exposed to the pod.\n\nDeprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore",
+    }),
+  ),
+  azureDisk: Schema.optionalKey(
+    IoK8sApiCoreV1AzureDiskVolumeSourceSchema.annotate({
+      description:
+        'azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.\n\nDeprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver.',
+    }),
+  ),
+  azureFile: Schema.optionalKey(
+    IoK8sApiCoreV1AzureFileVolumeSourceSchema.annotate({
+      description:
+        'azureFile represents an Azure File Service mount on the host and bind mount to the pod.\n\nDeprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver.',
+    }),
+  ),
+  cephfs: Schema.optionalKey(
+    IoK8sApiCoreV1CephFSVolumeSourceSchema.annotate({
+      description:
+        "cephfs represents a Ceph FS mount on the host that shares a pod's lifetime.\n\nDeprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.",
+    }),
+  ),
+  cinder: Schema.optionalKey(
+    IoK8sApiCoreV1CinderVolumeSourceSchema.annotate({
+      description:
+        'cinder represents a cinder volume attached and mounted on kubelets host machine.\n\nDeprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md',
+    }),
+  ),
+  configMap: Schema.optionalKey(
+    IoK8sApiCoreV1ConfigMapVolumeSourceSchema.annotate({
+      description: 'configMap represents a configMap that should populate this volume',
+    }),
+  ),
+  csi: Schema.optionalKey(
+    IoK8sApiCoreV1CSIVolumeSourceSchema.annotate({
+      description:
+        'csi (Container Storage Interface) represents ephemeral storage that is handled by certain external CSI drivers.',
+    }),
+  ),
+  downwardAPI: Schema.optionalKey(
+    IoK8sApiCoreV1DownwardAPIVolumeSourceSchema.annotate({
+      description:
+        'downwardAPI represents downward API about the pod that should populate this volume',
+    }),
+  ),
+  emptyDir: Schema.optionalKey(
+    IoK8sApiCoreV1EmptyDirVolumeSourceSchema.annotate({
+      description:
+        "emptyDir represents a temporary directory that shares a pod's lifetime. More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir",
+    }),
+  ),
+  ephemeral: Schema.optionalKey(
+    IoK8sApiCoreV1EphemeralVolumeSourceSchema.annotate({
+      description:
+        "ephemeral represents a volume that is handled by a cluster storage driver. The volume's lifecycle is tied to the pod that defines it - it will be created before the pod starts, and deleted when the pod is removed.\n\nUse this if: a) the volume is only needed while the pod runs, b) features of normal volumes like restoring from snapshot or capacity\n   tracking are needed,\nc) the storage driver is specified through a storage class, and d) the storage driver supports dynamic volume provisioning through\n   a PersistentVolumeClaim (see EphemeralVolumeSource for more\n   information on the connection between this volume type\n   and PersistentVolumeClaim).\n\nUse PersistentVolumeClaim or one of the vendor-specific APIs for volumes that persist for longer than the lifecycle of an individual pod.\n\nUse CSI for light-weight local ephemeral volumes if the CSI driver is meant to be used that way - see the documentation of the driver for more information.\n\nA pod can use both types of ephemeral volumes and persistent volumes at the same time.",
+    }),
+  ),
+  fc: Schema.optionalKey(
+    IoK8sApiCoreV1FCVolumeSourceSchema.annotate({
+      description:
+        "fc represents a Fibre Channel resource that is attached to a kubelet's host machine and then exposed to the pod.",
+    }),
+  ),
+  flexVolume: Schema.optionalKey(
+    IoK8sApiCoreV1FlexVolumeSourceSchema.annotate({
+      description:
+        'flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin.\n\nDeprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.',
+    }),
+  ),
+  flocker: Schema.optionalKey(
+    IoK8sApiCoreV1FlockerVolumeSourceSchema.annotate({
+      description:
+        "flocker represents a Flocker volume attached to a kubelet's host machine. This depends on the Flocker control service being running.\n\nDeprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.",
+    }),
+  ),
+  gcePersistentDisk: Schema.optionalKey(
+    IoK8sApiCoreV1GCEPersistentDiskVolumeSourceSchema.annotate({
+      description:
+        "gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet's host machine and then exposed to the pod.\n\nDeprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk",
+    }),
+  ),
+  gitRepo: Schema.optionalKey(
+    IoK8sApiCoreV1GitRepoVolumeSourceSchema.annotate({
+      description:
+        "gitRepo represents a git repository at a particular revision.\n\nDeprecated: GitRepo is deprecated. To provision a container with a git repo, mount an EmptyDir into an InitContainer that clones the repo using git, then mount the EmptyDir into the Pod's container.",
+    }),
+  ),
+  glusterfs: Schema.optionalKey(
+    IoK8sApiCoreV1GlusterfsVolumeSourceSchema.annotate({
+      description:
+        "glusterfs represents a Glusterfs mount on the host that shares a pod's lifetime.\n\nDeprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported.",
+    }),
+  ),
+  hostPath: Schema.optionalKey(
+    IoK8sApiCoreV1HostPathVolumeSourceSchema.annotate({
+      description:
+        'hostPath represents a pre-existing file or directory on the host machine that is directly exposed to the container. This is generally used for system agents or other privileged things that are allowed to see the host machine. Most containers will NOT need this. More info: https://kubernetes.io/docs/concepts/storage/volumes#hostpath',
+    }),
+  ),
+  image: Schema.optionalKey(
+    IoK8sApiCoreV1ImageVolumeSourceSchema.annotate({
+      description:
+        "image represents an OCI object (a container image or artifact) pulled and mounted on the kubelet's host machine. The volume is resolved at pod startup depending on which PullPolicy value is provided:\n\n- Always: the kubelet always attempts to pull the reference. Container creation will fail If the pull fails. - Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn't present. - IfNotPresent: the kubelet pulls if the reference isn't already present on disk. Container creation will fail if the reference isn't present and the pull fails.\n\nThe volume gets re-resolved if the pod gets deleted and recreated, which means that new remote content will become available on pod recreation. A failure to resolve or pull the image during pod startup will block containers from starting and may add significant latency. Failures will be retried using normal volume backoff and will be reported on the pod reason and message. The types of objects that may be mounted by this volume are defined by the container runtime implementation on a host machine and at minimum must include all valid types supported by the container image field. The OCI object gets mounted in a single directory (spec.containers[*].volumeMounts.mountPath) by merging the manifest layers in the same way as for container images. The volume will be mounted read-only (ro). Sub path mounts for containers are not supported (spec.containers[*].volumeMounts.subpath) before 1.33. The field spec.securityContext.fsGroupChangePolicy has no effect on this volume type.",
+    }),
+  ),
+  iscsi: Schema.optionalKey(
+    IoK8sApiCoreV1ISCSIVolumeSourceSchema.annotate({
+      description:
+        "iscsi represents an ISCSI Disk resource that is attached to a kubelet's host machine and then exposed to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes/#iscsi",
+    }),
+  ),
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name of the volume. Must be a DNS_LABEL and unique within the pod. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names',
+  }),
+  nfs: Schema.optionalKey(
+    IoK8sApiCoreV1NFSVolumeSourceSchema.annotate({
+      description:
+        "nfs represents an NFS mount on the host that shares a pod's lifetime More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs",
+    }),
+  ),
+  persistentVolumeClaim: Schema.optionalKey(
+    IoK8sApiCoreV1PersistentVolumeClaimVolumeSourceSchema.annotate({
+      description:
+        'persistentVolumeClaim represents a reference to a PersistentVolumeClaim in the same namespace. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims',
+    }),
+  ),
+  photonPersistentDisk: Schema.optionalKey(
+    IoK8sApiCoreV1PhotonPersistentDiskVolumeSourceSchema.annotate({
+      description:
+        'photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine.\n\nDeprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.',
+    }),
+  ),
+  portworxVolume: Schema.optionalKey(
+    IoK8sApiCoreV1PortworxVolumeSourceSchema.annotate({
+      description:
+        'portworxVolume represents a portworx volume attached and mounted on kubelets host machine.\n\nDeprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.',
+    }),
+  ),
+  projected: Schema.optionalKey(
+    IoK8sApiCoreV1ProjectedVolumeSourceSchema.annotate({
+      description: 'projected items for all in one resources secrets, configmaps, and downward API',
+    }),
+  ),
+  quobyte: Schema.optionalKey(
+    IoK8sApiCoreV1QuobyteVolumeSourceSchema.annotate({
+      description:
+        "quobyte represents a Quobyte mount on the host that shares a pod's lifetime.\n\nDeprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.",
+    }),
+  ),
+  rbd: Schema.optionalKey(
+    IoK8sApiCoreV1RBDVolumeSourceSchema.annotate({
+      description:
+        "rbd represents a Rados Block Device mount on the host that shares a pod's lifetime.\n\nDeprecated: RBD is deprecated and the in-tree rbd type is no longer supported.",
+    }),
+  ),
+  scaleIO: Schema.optionalKey(
+    IoK8sApiCoreV1ScaleIOVolumeSourceSchema.annotate({
+      description:
+        'scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes.\n\nDeprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.',
+    }),
+  ),
+  secret: Schema.optionalKey(
+    IoK8sApiCoreV1SecretVolumeSourceSchema.annotate({
+      description:
+        'secret represents a secret that should populate this volume. More info: https://kubernetes.io/docs/concepts/storage/volumes#secret',
+    }),
+  ),
+  storageos: Schema.optionalKey(
+    IoK8sApiCoreV1StorageOSVolumeSourceSchema.annotate({
+      description:
+        'storageos represents a StorageOS volume attached and mounted on Kubernetes nodes.\n\nDeprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported.',
+    }),
+  ),
+  vsphereVolume: Schema.optionalKey(
+    IoK8sApiCoreV1VsphereVirtualDiskVolumeSourceSchema.annotate({
+      description:
+        'vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine.\n\nDeprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Volume represents a named volume in a pod that may be accessed by any container in the pod.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.Volume' })
+
+export type IoK8sApiCoreV1Volume = Schema.Schema.Type<typeof IoK8sApiCoreV1VolumeSchema>
+
+export const IoK8sApiCoreV1PodSpecSchema = Schema.Struct({
+  activeDeadlineSeconds: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'activeDeadlineSeconds is the optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer.',
+      }),
+  ),
+  affinity: Schema.optionalKey(
+    IoK8sApiCoreV1AffinitySchema.annotate({
+      description: "affinity specifies the pod's scheduling constraints",
+    }),
+  ),
+  automountServiceAccountToken: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'automountServiceAccountToken indicates whether a service account token should be automatically mounted.',
+    }),
+  ),
+  containers: Schema.Array(IoK8sApiCoreV1ContainerSchema).annotate({
+    description:
+      'containers is the list of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.',
+  }),
+  dnsConfig: Schema.optionalKey(
+    IoK8sApiCoreV1PodDNSConfigSchema.annotate({
+      description:
+        'dnsConfig specifies the DNS parameters of a pod. Parameters specified here will be merged to the generated DNS configuration based on DNSPolicy.',
+    }),
+  ),
+  dnsPolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "dnsPolicy sets the DNS policy for the pod. Defaults to \"ClusterFirst\". Valid values are 'ClusterFirstWithHostNet', 'ClusterFirst', 'Default' or 'None'. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to 'ClusterFirstWithHostNet'.",
+    }),
+  ),
+  enableServiceLinks: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "enableServiceLinks indicates whether information about services should be injected into pod's environment variables, matching the syntax of Docker links. Optional: Defaults to true.",
+    }),
+  ),
+  ephemeralContainers: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1EphemeralContainerSchema).annotate({
+      description:
+        "ephemeralContainers is the list of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod's ephemeralcontainers subresource.",
+    }),
+  ),
+  evictionResponders: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1EvictionResponderSchema).annotate({
+      description:
+        'evictionResponders reference responders that react to Evictions based on EvictionRequests. Responders should observe and communicate through the Eviction Resource API to help with the graceful termination of a pod. The responders are selected sequentially, according to their specified priority.\n\nResponders should periodically report on an eviction progress by updating the .status.responders[].heartbeatTime field of the Eviction object. If this field is not updated within the heartbeat deadline defined by the Eviction API (currently 20 minutes), the eviction is passed over to the next responder with a lower priority. If there is no other responder, the last default imperative-eviction.k8s.io/evictor responder with a priority of 100 will evict the pod using the imperative Eviction API (pods/<name>/eviction subresource).\n\nThe maximum length of the responders list is 10. Responders are not supported when the pod is part of a PodGroup (.spec.schedulingGroup is set). This field can only be set on creation and is immutable afterwards.',
+    }),
+  ),
+  hostAliases: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1HostAliasSchema).annotate({
+      description:
+        "hostAliases is an optional list of hosts and IPs that will be injected into the pod's hosts file if specified.",
+    }),
+  ),
+  hostIPC: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: "hostIPC uses the host's ipc namespace. Optional: Default to false.",
+    }),
+  ),
+  hostNetwork: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "hostNetwork indicates that the pod should use the host's network namespace. When using hostNetwork you should specify ports so the scheduler is aware. When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`, and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`. Default to false. When true, podNetwork may not be set: the pod has no network namespace of its own.",
+    }),
+  ),
+  hostPID: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: "hostPID uses the host's pid namespace. Optional: Default to false.",
+    }),
+  ),
+  hostUsers: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "hostUsers specifies whether to use the host's user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.",
+    }),
+  ),
+  hostname: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "hostname specifies the hostname of the Pod If not specified, the pod's hostname will be set to a system-defined value.",
+    }),
+  ),
+  hostnameOverride: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "hostnameOverride specifies an explicit override for the pod's hostname as perceived by the pod. This field only specifies the pod's hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod's hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.\n\nThis field must be a valid DNS subdomain as defined in RFC 1123 and contain at most 64 characters.",
+    }),
+  ),
+  imagePullSecrets: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1LocalObjectReferenceSchema).annotate({
+      description:
+        'imagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod',
+    }),
+  ),
+  initContainers: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1ContainerSchema).annotate({
+      description:
+        'initContainers is the list of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/',
+    }),
+  ),
+  nodeName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'nodeName indicates in which node this pod is scheduled. If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName. Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod. This field should not be used to express a desire for the pod to be scheduled on a specific node. https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename',
+    }),
+  ),
+  nodeSelector: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.String).annotate({
+      description:
+        "nodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node's labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/",
+    }),
+  ),
+  os: Schema.optionalKey(
+    IoK8sApiCoreV1PodOSSchema.annotate({
+      description:
+        'os specifies the OS of the containers in the pod. Some pod and container fields are restricted if this is set.\n\nIf the OS field is set to linux, the following fields must be unset: -securityContext.windowsOptions\n\nIf the OS field is set to windows, following fields must be unset: - spec.hostPID - spec.hostIPC - spec.hostUsers - spec.resources - spec.securityContext.appArmorProfile - spec.securityContext.seLinuxOptions - spec.securityContext.seccompProfile - spec.securityContext.fsGroup - spec.securityContext.fsGroupChangePolicy - spec.securityContext.sysctls - spec.shareProcessNamespace - spec.securityContext.runAsUser - spec.securityContext.runAsGroup - spec.securityContext.supplementalGroups - spec.securityContext.supplementalGroupsPolicy - spec.containers[*].securityContext.appArmorProfile - spec.containers[*].securityContext.seLinuxOptions - spec.containers[*].securityContext.seccompProfile - spec.containers[*].securityContext.capabilities - spec.containers[*].securityContext.readOnlyRootFilesystem - spec.containers[*].securityContext.privileged - spec.containers[*].securityContext.allowPrivilegeEscalation - spec.containers[*].securityContext.procMount - spec.containers[*].securityContext.runAsUser - spec.containers[*].securityContext.runAsGroup - spec.containers[*].securityContext.cgroupOptions',
+    }),
+  ),
+  overhead: Schema.optionalKey(
+    Schema.Record(Schema.String, IoK8sApimachineryPkgApiResourceQuantitySchema).annotate({
+      description:
+        'overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md',
+    }),
+  ),
+  podNetwork: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'podNetwork selects whether a non-hostNetwork pod is attached to the pod network. "Default" attaches the pod to the pod network. "Isolated" gives the pod an isolated network namespace with only the loopback interface configured, not attached to the pod network. This field must be unset if hostNetwork is true. For non-hostNetwork pods, this behaves as if it was set to "Default" if it is not set. If a pod is "Isolated", hostPort and network-based probes and lifecycle handlers are not allowed. This field is immutable on Pods.',
+    }),
+  ),
+  preemptionPolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'preemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.',
+    }),
+  ),
+  priority: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'priority specifies the priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority.',
+    }),
+  ),
+  priorityClassName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'priorityClassName if specified, indicates the pod\'s priority. "system-node-critical" and "system-cluster-critical" are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default.',
+    }),
+  ),
+  readinessGates: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1PodReadinessGateSchema).annotate({
+      description:
+        'readinessGates if specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to "True" More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates',
+    }),
+  ),
+  resourceClaims: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1PodResourceClaimSchema).annotate({
+      description:
+        'resourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name. This field is immutable.',
+    }),
+  ),
+  resources: Schema.optionalKey(
+    IoK8sApiCoreV1ResourceRequirementsSchema.annotate({
+      description:
+        'resources is the total amount of CPU and Memory resources required by all containers in the pod. It supports specifying Requests and Limits for "cpu", "memory" and "hugepages-" resource names only. ResourceClaims are not supported.\n\nThis field enables fine-grained control over resource allocation for the entire pod, allowing resource sharing among containers in a pod.\n\nIf a limit is not specified at the pod level, the pod is limited by the aggregate of its container limits: - For cpu and memory, the aggregate is used only if every init and regular container\n  specifies a limit; otherwise the pod is not limited for that resource.\n- For hugepages, the container limits are summed and unspecified values are treated as 0.\n\nMore details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/',
+    }),
+  ),
+  restartPolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'restartPolicy is the restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy',
+    }),
+  ),
+  runtimeClassName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'runtimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the "legacy" RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class',
+    }),
+  ),
+  schedulerName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'schedulerName specifies the scheduler to dispatch the pod. If not specified, the pod will be dispatched by default scheduler.',
+    }),
+  ),
+  schedulingGates: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1PodSchedulingGateSchema).annotate({
+      description:
+        'schedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.\n\nSchedulingGates can only be set at pod creation time, and be removed only afterwards.',
+    }),
+  ),
+  schedulingGroup: Schema.optionalKey(
+    IoK8sApiCoreV1PodSchedulingGroupSchema.annotate({
+      description:
+        'schedulingGroup provides a reference to the immediate scheduling runtime grouping object that this Pod belongs to. This field is used by the scheduler to identify the group and apply the correct group scheduling policies. The association with a group also impacts other lifecycle aspects of a Pod that are relevant in a wider context of scheduling like preemption, resource attachment, etc. If not specified, the Pod is treated as a single unit in all of these aspects. The group object referenced by this field may not exist at the time the Pod is created. This field is immutable. The scheduler cannot distinguish PodGroup runtime instances that reuse the same namespace and name. Controllers should use a new PodGroup name for each runtime instance. Reusing a name for a PodGroup with different policies may result in Pod placement not conforming to the expected policies.',
+    }),
+  ),
+  securityContext: Schema.optionalKey(
+    IoK8sApiCoreV1PodSecurityContextSchema.annotate({
+      description:
+        'securityContext holds pod-level security attributes and common container settings. Optional: Defaults to empty.  See type description for default values of each field.',
+    }),
+  ),
+  serviceAccount: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'serviceAccount is a deprecated alias for ServiceAccountName.\n\nDeprecated: Use serviceAccountName instead.',
+    }),
+  ),
+  serviceAccountName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'serviceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/',
+    }),
+  ),
+  setHostnameAsFQDN: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "setHostnameAsFQDN if true the pod's hostname will be configured as the pod's FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\Tcpip\\\\Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.",
+    }),
+  ),
+  shareProcessNamespace: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'shareProcessNamespace indicates whether to share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false.',
+    }),
+  ),
+  subdomain: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'subdomain specifies the subdomain of the Pod. If specified, the fully qualified Pod hostname will be "<hostname>.<subdomain>.<pod namespace>.svc.<cluster domain>". If not specified, the pod will not have a domainname at all.',
+    }),
+  ),
+  terminationGracePeriodSeconds: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds.',
+      }),
+  ),
+  tolerations: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1TolerationSchema).annotate({
+      description: "tolerations specifies the pod's tolerations.",
+    }),
+  ),
+  topologySpreadConstraints: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1TopologySpreadConstraintSchema).annotate({
+      description:
+        'topologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.',
+    }),
+  ),
+  volumes: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1VolumeSchema).annotate({
+      description:
+        'volumes is the list of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes',
+    }),
+  ),
+})
+  .annotate({ description: 'PodSpec is a description of a pod.' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PodSpec' })
+
+export type IoK8sApiCoreV1PodSpec = Schema.Schema.Type<typeof IoK8sApiCoreV1PodSpecSchema>
+
+export const IoK8sApiCoreV1PodTemplateSpecSchema = Schema.Struct({
+  metadata: IoK8sApimachineryPkgApisMetaV1ObjectMetaSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      "metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata",
+  }),
+  spec: IoK8sApiCoreV1PodSpecSchema.pipe(Schema.withDecodingDefault(Effect.succeed({}))).annotate({
+    description:
+      'spec is the specification of the desired behavior of the pod. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status',
+  }),
+})
+  .annotate({
+    description:
+      'PodTemplateSpec describes the data a pod should have when created from a template',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PodTemplateSpec' })
+
+export type IoK8sApiCoreV1PodTemplateSpec = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PodTemplateSpecSchema
+>
+
+export const IoK8sApiAppsV1RollingUpdateDaemonSetSchema = Schema.Struct({
+  maxSurge: Schema.optionalKey(
+    IoK8sApimachineryPkgUtilIntstrIntOrStringSchema.annotate({
+      description:
+        'maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.',
+    }),
+  ),
+  maxUnavailable: Schema.optionalKey(
+    IoK8sApimachineryPkgUtilIntstrIntOrStringSchema.annotate({
+      description:
+        'maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.',
+    }),
+  ),
+})
+  .annotate({ description: 'Spec to control the desired behavior of daemon set rolling update.' })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.RollingUpdateDaemonSet' })
+
+export type IoK8sApiAppsV1RollingUpdateDaemonSet = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1RollingUpdateDaemonSetSchema
+>
+
+export const IoK8sApiAppsV1DaemonSetUpdateStrategySchema = Schema.Struct({
+  rollingUpdate: Schema.optionalKey(
+    IoK8sApiAppsV1RollingUpdateDaemonSetSchema.annotate({
+      description: 'rollingUpdate config params. Present only if type = "RollingUpdate".',
+    }),
+  ),
+  type: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'DaemonSetUpdateStrategy is a struct used to control the update strategy for a DaemonSet.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.DaemonSetUpdateStrategy' })
+
+export type IoK8sApiAppsV1DaemonSetUpdateStrategy = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1DaemonSetUpdateStrategySchema
+>
+
+export const IoK8sApiAppsV1DaemonSetSpecSchema = Schema.Struct({
+  minReadySeconds: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).',
+    }),
+  ),
+  revisionHistoryLimit: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.',
+    }),
+  ),
+  selector: IoK8sApimachineryPkgApisMetaV1LabelSelectorSchema.annotate({
+    description:
+      "selector is the label query to identify pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors",
+  }),
+  template: IoK8sApiCoreV1PodTemplateSpecSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'template describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template\'s node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template',
+  }),
+  updateStrategy: IoK8sApiAppsV1DaemonSetUpdateStrategySchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({ description: 'updateStrategy to replace existing DaemonSet pods with new pods.' }),
+})
+  .annotate({ description: 'DaemonSetSpec is the specification of a daemon set.' })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.DaemonSetSpec' })
+
+export type IoK8sApiAppsV1DaemonSetSpec = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1DaemonSetSpecSchema
+>
+
+export const IoK8sApiAppsV1DaemonSetConditionSchema = Schema.Struct({
+  lastTransitionTime: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1TimeSchema.annotate({
+      description:
+        'lastTransitionTime is the last time the condition transitioned from one status to another.',
+    }),
+  ),
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'message is a human readable string indicating details about the transition.',
+    }),
+  ),
+  reason: Schema.optionalKey(
+    Schema.String.annotate({ description: "reason for the condition's last transition." }),
+  ),
+  status: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'status of the condition, one of True, False, Unknown.',
+  }),
+  type: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'type of DaemonSet condition.',
+  }),
+})
+  .annotate({
+    description: 'DaemonSetCondition describes the state of a DaemonSet at a certain point.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.DaemonSetCondition' })
+
+export type IoK8sApiAppsV1DaemonSetCondition = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1DaemonSetConditionSchema
+>
+
+export const IoK8sApiAppsV1DaemonSetStatusSchema = Schema.Struct({
+  collisionCount: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.',
+    }),
+  ),
+  conditions: Schema.optionalKey(
+    Schema.Array(IoK8sApiAppsV1DaemonSetConditionSchema).annotate({
+      description:
+        "conditions lists the latest available observations of a DaemonSet's current state.",
+    }),
+  ),
+  currentNumberScheduled: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({
+      description:
+        'currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/',
+    }),
+  desiredNumberScheduled: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({
+      description:
+        'desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/',
+    }),
+  numberAvailable: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).',
+    }),
+  ),
+  numberMisscheduled: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({
+      description:
+        'numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/',
+    }),
+  numberReady: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({
+      description:
+        'numberReady is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running with a Ready Condition.',
+    }),
+  numberUnavailable: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).',
+    }),
+  ),
+  observedGeneration: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'observedGeneration is the most recent generation observed by the daemon set controller.',
+      }),
+  ),
+  updatedNumberScheduled: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'updatedNumberScheduled is the total number of nodes that are running updated daemon pod.',
+    }),
+  ),
+})
+  .annotate({ description: 'DaemonSetStatus represents the current status of a daemon set.' })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.DaemonSetStatus' })
+
+export type IoK8sApiAppsV1DaemonSetStatus = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1DaemonSetStatusSchema
+>
+
+export const IoK8sApiAppsV1DaemonSetSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources',
+    }),
+  ),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  metadata: IoK8sApimachineryPkgApisMetaV1ObjectMetaSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata',
+  }),
+  spec: IoK8sApiAppsV1DaemonSetSpecSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'spec defines the desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status',
+  }),
+  status: IoK8sApiAppsV1DaemonSetStatusSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'status is the current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status',
+  }),
+})
+  .annotate({ description: 'DaemonSet represents the configuration of a daemon set.' })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.DaemonSet' })
+
+export type IoK8sApiAppsV1DaemonSet = Schema.Schema.Type<typeof IoK8sApiAppsV1DaemonSetSchema>
+
+export const IoK8sApiAppsV1DaemonSetListSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources',
+    }),
+  ),
+  items: Schema.Array(IoK8sApiAppsV1DaemonSetSchema).annotate({
+    description: 'A list of daemon sets.',
+  }),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  metadata: IoK8sApimachineryPkgApisMetaV1ListMetaSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'Standard list metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata',
+  }),
+})
+  .annotate({ description: 'DaemonSetList is a collection of daemon sets.' })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.DaemonSetList' })
+
+export type IoK8sApiAppsV1DaemonSetList = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1DaemonSetListSchema
+>
+
+export const IoK8sApiSchedulingV1WorkloadPodGroupAllDisruptionModeSchema = Schema.Struct({})
+  .annotate({
+    description:
+      'WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.',
+  })
+  .annotate({ identifier: 'io.k8s.api.scheduling.v1.WorkloadPodGroupAllDisruptionMode' })
+
+export type IoK8sApiSchedulingV1WorkloadPodGroupAllDisruptionMode = Schema.Schema.Type<
+  typeof IoK8sApiSchedulingV1WorkloadPodGroupAllDisruptionModeSchema
+>
+
+export const IoK8sApiSchedulingV1WorkloadPodGroupSingleDisruptionModeSchema = Schema.Struct({})
+  .annotate({
+    description:
+      'WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.',
+  })
+  .annotate({ identifier: 'io.k8s.api.scheduling.v1.WorkloadPodGroupSingleDisruptionMode' })
+
+export type IoK8sApiSchedulingV1WorkloadPodGroupSingleDisruptionMode = Schema.Schema.Type<
+  typeof IoK8sApiSchedulingV1WorkloadPodGroupSingleDisruptionModeSchema
+>
+
+export const IoK8sApiSchedulingV1WorkloadPodGroupDisruptionModeSchema = Schema.Struct({
+  all: Schema.optionalKey(
+    IoK8sApiSchedulingV1WorkloadPodGroupAllDisruptionModeSchema.annotate({
+      description: 'all specifies that all pods in the group must be disrupted together.',
+    }),
+  ),
+  single: Schema.optionalKey(
+    IoK8sApiSchedulingV1WorkloadPodGroupSingleDisruptionModeSchema.annotate({
+      description: 'single specifies that pods can be disrupted independently from each other.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.',
+  })
+  .annotate({ identifier: 'io.k8s.api.scheduling.v1.WorkloadPodGroupDisruptionMode' })
+
+export type IoK8sApiSchedulingV1WorkloadPodGroupDisruptionMode = Schema.Schema.Type<
+  typeof IoK8sApiSchedulingV1WorkloadPodGroupDisruptionModeSchema
+>
+
+export const IoK8sApiSchedulingV1WorkloadPodGroupResourceClaimSchema = Schema.Struct({
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.',
+  }),
+  resourceClaimName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.',
+    }),
+  ),
+  resourceClaimTemplateName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.',
+  })
+  .annotate({ identifier: 'io.k8s.api.scheduling.v1.WorkloadPodGroupResourceClaim' })
+
+export type IoK8sApiSchedulingV1WorkloadPodGroupResourceClaim = Schema.Schema.Type<
+  typeof IoK8sApiSchedulingV1WorkloadPodGroupResourceClaimSchema
+>
+
+export const IoK8sApiSchedulingV1WorkloadTopologyConstraintSchema = Schema.Struct({
+  key: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'key specifies the key of the node label representing the topology domain. All pods within the PodGroup (or CompositePodGroup) must be colocated within the same domain instance. Different groups can land on different domain instances even if they derive from the same template. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup/CompositePodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"',
+  }),
+})
+  .annotate({
+    description:
+      'WorkloadTopologyConstraint defines a topology constraint for a group of pods managed by a workload controller.',
+  })
+  .annotate({ identifier: 'io.k8s.api.scheduling.v1.WorkloadTopologyConstraint' })
+
+export type IoK8sApiSchedulingV1WorkloadTopologyConstraint = Schema.Schema.Type<
+  typeof IoK8sApiSchedulingV1WorkloadTopologyConstraintSchema
+>
+
+export const IoK8sApiSchedulingV1WorkloadPodGroupSchedulingConstraintsSchema = Schema.Struct({
+  topology: Schema.optionalKey(
+    Schema.Array(IoK8sApiSchedulingV1WorkloadTopologyConstraintSchema).annotate({
+      description:
+        'topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.',
+  })
+  .annotate({ identifier: 'io.k8s.api.scheduling.v1.WorkloadPodGroupSchedulingConstraints' })
+
+export type IoK8sApiSchedulingV1WorkloadPodGroupSchedulingConstraints = Schema.Schema.Type<
+  typeof IoK8sApiSchedulingV1WorkloadPodGroupSchedulingConstraintsSchema
+>
+
+export const IoK8sApiSchedulingV1WorkloadPodGroupBasicSchedulingPolicySchema = Schema.Struct({})
+  .annotate({
+    description:
+      'WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.',
+  })
+  .annotate({ identifier: 'io.k8s.api.scheduling.v1.WorkloadPodGroupBasicSchedulingPolicy' })
+
+export type IoK8sApiSchedulingV1WorkloadPodGroupBasicSchedulingPolicy = Schema.Schema.Type<
+  typeof IoK8sApiSchedulingV1WorkloadPodGroupBasicSchedulingPolicySchema
+>
+
+export const IoK8sApiSchedulingV1WorkloadPodGroupGangSchedulingPolicySchema = Schema.Struct({
+  minCount: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.',
+  })
+  .annotate({ identifier: 'io.k8s.api.scheduling.v1.WorkloadPodGroupGangSchedulingPolicy' })
+
+export type IoK8sApiSchedulingV1WorkloadPodGroupGangSchedulingPolicy = Schema.Schema.Type<
+  typeof IoK8sApiSchedulingV1WorkloadPodGroupGangSchedulingPolicySchema
+>
+
+export const IoK8sApiSchedulingV1WorkloadPodGroupSchedulingPolicySchema = Schema.Struct({
+  basic: Schema.optionalKey(
+    IoK8sApiSchedulingV1WorkloadPodGroupBasicSchedulingPolicySchema.annotate({
+      description:
+        'basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.',
+    }),
+  ),
+  gang: Schema.optionalKey(
+    IoK8sApiSchedulingV1WorkloadPodGroupGangSchedulingPolicySchema.annotate({
+      description: 'gang specifies all-or-nothing scheduling semantics.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.',
+  })
+  .annotate({ identifier: 'io.k8s.api.scheduling.v1.WorkloadPodGroupSchedulingPolicy' })
+
+export type IoK8sApiSchedulingV1WorkloadPodGroupSchedulingPolicy = Schema.Schema.Type<
+  typeof IoK8sApiSchedulingV1WorkloadPodGroupSchedulingPolicySchema
+>
+
+export const IoK8sApiAppsV1DeploymentSchedulingConfigurationSchema = Schema.Struct({
+  disruptionMode: Schema.optionalKey(
+    IoK8sApiSchedulingV1WorkloadPodGroupDisruptionModeSchema.annotate({
+      description:
+        "disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.",
+    }),
+  ),
+  resourceClaims: Schema.optionalKey(
+    Schema.Array(IoK8sApiSchedulingV1WorkloadPodGroupResourceClaimSchema).annotate({
+      description:
+        "resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.",
+    }),
+  ),
+  schedulingConstraints: Schema.optionalKey(
+    IoK8sApiSchedulingV1WorkloadPodGroupSchedulingConstraintsSchema.annotate({
+      description:
+        "schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.",
+    }),
+  ),
+  schedulingPolicy: Schema.optionalKey(
+    IoK8sApiSchedulingV1WorkloadPodGroupSchedulingPolicySchema.annotate({
+      description:
+        'schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'DeploymentSchedulingConfiguration composes the reusable scheduling building blocks from scheduling.k8s.io for use on a Deployment.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.DeploymentSchedulingConfiguration' })
+
+export type IoK8sApiAppsV1DeploymentSchedulingConfiguration = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1DeploymentSchedulingConfigurationSchema
+>
+
+export const IoK8sApiAppsV1RollingUpdateDeploymentSchema = Schema.Struct({
+  maxSurge: Schema.optionalKey(
+    IoK8sApimachineryPkgUtilIntstrIntOrStringSchema.annotate({
+      description:
+        'maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.',
+    }),
+  ),
+  maxUnavailable: Schema.optionalKey(
+    IoK8sApimachineryPkgUtilIntstrIntOrStringSchema.annotate({
+      description:
+        'maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.',
+    }),
+  ),
+})
+  .annotate({ description: 'Spec to control the desired behavior of rolling update.' })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.RollingUpdateDeployment' })
+
+export type IoK8sApiAppsV1RollingUpdateDeployment = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1RollingUpdateDeploymentSchema
+>
+
+export const IoK8sApiAppsV1DeploymentStrategySchema = Schema.Struct({
+  rollingUpdate: Schema.optionalKey(
+    IoK8sApiAppsV1RollingUpdateDeploymentSchema.annotate({
+      description: 'rollingUpdate config params. Present only if type = RollingUpdate.',
+    }),
+  ),
+  type: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.',
+    }),
+  ),
+})
+  .annotate({
+    description: 'DeploymentStrategy describes how to replace existing pods with new ones.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.DeploymentStrategy' })
+
+export type IoK8sApiAppsV1DeploymentStrategy = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1DeploymentStrategySchema
+>
+
+export const IoK8sApiAppsV1DeploymentSpecSchema = Schema.Struct({
+  minReadySeconds: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).',
+    }),
+  ),
+  paused: Schema.optionalKey(
+    Schema.Boolean.annotate({ description: 'paused indicates that the deployment is paused.' }),
+  ),
+  progressDeadlineSeconds: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.',
+    }),
+  ),
+  replicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.',
+    }),
+  ),
+  revisionHistoryLimit: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.',
+    }),
+  ),
+  scheduling: Schema.optionalKey(
+    IoK8sApiAppsV1DeploymentSchedulingConfigurationSchema.annotate({
+      description:
+        'scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.\n\n- The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.',
+    }),
+  ),
+  selector: IoK8sApimachineryPkgApisMetaV1LabelSelectorSchema.annotate({
+    description:
+      "selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.",
+  }),
+  strategy: IoK8sApiAppsV1DeploymentStrategySchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({ description: 'strategy to use to replace existing Deployment pods with new ones.' }),
+  template: IoK8sApiCoreV1PodTemplateSpecSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".',
+  }),
+})
+  .annotate({
+    description: 'DeploymentSpec is the specification of the desired behavior of the Deployment.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.DeploymentSpec' })
+
+export type IoK8sApiAppsV1DeploymentSpec = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1DeploymentSpecSchema
+>
+
+export const IoK8sApiAppsV1DeploymentConditionSchema = Schema.Struct({
+  lastTransitionTime: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1TimeSchema.annotate({
+      description:
+        'lastTransitionTime is the last time the condition transitioned from one status to another.',
+    }),
+  ),
+  lastUpdateTime: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1TimeSchema.annotate({
+      description: 'lastUpdateTime is the last time this condition was updated.',
+    }),
+  ),
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'message is a human readable string indicating details about the transition.',
+    }),
+  ),
+  reason: Schema.optionalKey(
+    Schema.String.annotate({ description: "reason for the condition's last transition." }),
+  ),
+  status: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'status of the condition, one of True, False, Unknown.',
+  }),
+  type: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'type of deployment condition.',
+  }),
+})
+  .annotate({
+    description: 'DeploymentCondition describes the state of a deployment at a certain point.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.DeploymentCondition' })
+
+export type IoK8sApiAppsV1DeploymentCondition = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1DeploymentConditionSchema
+>
+
+export const IoK8sApiAppsV1DeploymentStatusSchema = Schema.Struct({
+  availableReplicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.',
+    }),
+  ),
+  collisionCount: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.',
+    }),
+  ),
+  conditions: Schema.optionalKey(
+    Schema.Array(IoK8sApiAppsV1DeploymentConditionSchema).annotate({
+      description:
+        "conditions lists the latest available observations of a deployment's current state.",
+    }),
+  ),
+  observedGeneration: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description: 'observedGeneration is the generation observed by the deployment controller.',
+      }),
+  ),
+  readyReplicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.',
+    }),
+  ),
+  replicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).',
+    }),
+  ),
+  terminatingReplicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.\n\nThis is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).',
+    }),
+  ),
+  unavailableReplicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.',
+    }),
+  ),
+  updatedReplicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.',
+    }),
+  ),
+})
+  .annotate({
+    description: 'DeploymentStatus is the most recently observed status of the Deployment.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.DeploymentStatus' })
+
+export type IoK8sApiAppsV1DeploymentStatus = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1DeploymentStatusSchema
+>
+
+export const IoK8sApiAppsV1DeploymentSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources',
+    }),
+  ),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  metadata: IoK8sApimachineryPkgApisMetaV1ObjectMetaSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata',
+  }),
+  spec: IoK8sApiAppsV1DeploymentSpecSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({ description: 'spec defines the desired behavior of the Deployment.' }),
+  status: IoK8sApiAppsV1DeploymentStatusSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({ description: 'status is the most recently observed status of the Deployment.' }),
+})
+  .annotate({ description: 'Deployment enables declarative updates for Pods and ReplicaSets.' })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.Deployment' })
+
+export type IoK8sApiAppsV1Deployment = Schema.Schema.Type<typeof IoK8sApiAppsV1DeploymentSchema>
+
+export const IoK8sApiAppsV1DeploymentListSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources',
+    }),
+  ),
+  items: Schema.Array(IoK8sApiAppsV1DeploymentSchema).annotate({
+    description: 'items is the list of Deployments.',
+  }),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  metadata: IoK8sApimachineryPkgApisMetaV1ListMetaSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({ description: 'metadata is the standard list metadata.' }),
+})
+  .annotate({ description: 'DeploymentList is a list of Deployments.' })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.DeploymentList' })
+
+export type IoK8sApiAppsV1DeploymentList = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1DeploymentListSchema
+>
+
+export const IoK8sApiAppsV1ReplicaSetSpecSchema = Schema.Struct({
+  minReadySeconds: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)',
+    }),
+  ),
+  replicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset',
+    }),
+  ),
+  selector: IoK8sApimachineryPkgApisMetaV1LabelSelectorSchema.annotate({
+    description:
+      "selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors",
+  }),
+  template: IoK8sApiCoreV1PodTemplateSpecSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template',
+  }),
+})
+  .annotate({ description: 'ReplicaSetSpec is the specification of a ReplicaSet.' })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.ReplicaSetSpec' })
+
+export type IoK8sApiAppsV1ReplicaSetSpec = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1ReplicaSetSpecSchema
+>
+
+export const IoK8sApiAppsV1ReplicaSetConditionSchema = Schema.Struct({
+  lastTransitionTime: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1TimeSchema.annotate({
+      description:
+        'lastTransitionTime is the last time the condition transitioned from one status to another.',
+    }),
+  ),
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'message is a human readable string indicating details about the transition.',
+    }),
+  ),
+  reason: Schema.optionalKey(
+    Schema.String.annotate({ description: "reason for the condition's last transition." }),
+  ),
+  status: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'status of the condition, one of True, False, Unknown.',
+  }),
+  type: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'type of replica set condition.',
+  }),
+})
+  .annotate({
+    description: 'ReplicaSetCondition describes the state of a replica set at a certain point.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.ReplicaSetCondition' })
+
+export type IoK8sApiAppsV1ReplicaSetCondition = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1ReplicaSetConditionSchema
+>
+
+export const IoK8sApiAppsV1ReplicaSetStatusSchema = Schema.Struct({
+  availableReplicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.',
+    }),
+  ),
+  conditions: Schema.optionalKey(
+    Schema.Array(IoK8sApiAppsV1ReplicaSetConditionSchema).annotate({
+      description:
+        "conditions lists the latest available observations of a ReplicaSet's current state.",
+    }),
+  ),
+  fullyLabeledReplicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.',
+    }),
+  ),
+  observedGeneration: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'observedGeneration reflects the generation of the most recently observed ReplicaSet.',
+      }),
+  ),
+  readyReplicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.',
+    }),
+  ),
+  replicas: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({
+      description:
+        'replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset',
+    }),
+  terminatingReplicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.\n\nThis is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).',
+    }),
+  ),
+})
+  .annotate({ description: 'ReplicaSetStatus represents the current status of a ReplicaSet.' })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.ReplicaSetStatus' })
+
+export type IoK8sApiAppsV1ReplicaSetStatus = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1ReplicaSetStatusSchema
+>
+
+export const IoK8sApiAppsV1ReplicaSetSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources',
+    }),
+  ),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  metadata: IoK8sApimachineryPkgApisMetaV1ObjectMetaSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'metadata is the standard object metadata. If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata',
+  }),
+  spec: IoK8sApiAppsV1ReplicaSetSpecSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status',
+  }),
+  status: IoK8sApiAppsV1ReplicaSetStatusSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status',
+  }),
+})
+  .annotate({
+    description:
+      'ReplicaSet ensures that a specified number of pod replicas are running at any given time.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.ReplicaSet' })
+
+export type IoK8sApiAppsV1ReplicaSet = Schema.Schema.Type<typeof IoK8sApiAppsV1ReplicaSetSchema>
+
+export const IoK8sApiAppsV1ReplicaSetListSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources',
+    }),
+  ),
+  items: Schema.Array(IoK8sApiAppsV1ReplicaSetSchema).annotate({
+    description:
+      'List of ReplicaSets. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset',
+  }),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  metadata: IoK8sApimachineryPkgApisMetaV1ListMetaSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'Standard list metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+  }),
+})
+  .annotate({ description: 'ReplicaSetList is a collection of ReplicaSets.' })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.ReplicaSetList' })
+
+export type IoK8sApiAppsV1ReplicaSetList = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1ReplicaSetListSchema
+>
+
+export const IoK8sApiAppsV1RollingUpdateStatefulSetStrategySchema = Schema.Struct({
+  maxUnavailable: Schema.optionalKey(
+    IoK8sApimachineryPkgUtilIntstrIntOrStringSchema.annotate({
+      description:
+        'maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.',
+    }),
+  ),
+  partition: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'RollingUpdateStatefulSetStrategy is used to communicate parameter for RollingUpdateStatefulSetStrategyType.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.RollingUpdateStatefulSetStrategy' })
+
+export type IoK8sApiAppsV1RollingUpdateStatefulSetStrategy = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1RollingUpdateStatefulSetStrategySchema
+>
+
+export const IoK8sApiAppsV1StatefulSetOrdinalsSchema = Schema.Struct({
+  start: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({
+      description:
+        "start is the number representing the first replica's index. It may be used to number replicas from an alternate index (eg: 1-indexed) over the default 0-indexed names, or to orchestrate progressive movement of replicas from one StatefulSet to another. If set, replica indices will be in the range:\n  [.spec.ordinals.start, .spec.ordinals.start + .spec.replicas).\nIf unset, defaults to 0. Replica indices will be in the range:\n  [0, .spec.replicas).",
+    }),
+})
+  .annotate({
+    description:
+      'StatefulSetOrdinals describes the policy used for replica ordinal assignment in this StatefulSet.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.StatefulSetOrdinals' })
+
+export type IoK8sApiAppsV1StatefulSetOrdinals = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1StatefulSetOrdinalsSchema
+>
+
+export const IoK8sApiAppsV1StatefulSetPersistentVolumeClaimRetentionPolicySchema = Schema.Struct({
+  whenDeleted: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.',
+    }),
+  ),
+  whenScaled: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'StatefulSetPersistentVolumeClaimRetentionPolicy describes the policy used for PVCs created from the StatefulSet VolumeClaimTemplates.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.StatefulSetPersistentVolumeClaimRetentionPolicy' })
+
+export type IoK8sApiAppsV1StatefulSetPersistentVolumeClaimRetentionPolicy = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1StatefulSetPersistentVolumeClaimRetentionPolicySchema
+>
+
+export const IoK8sApiAppsV1StatefulSetUpdateStrategySchema = Schema.Struct({
+  rollingUpdate: Schema.optionalKey(
+    IoK8sApiAppsV1RollingUpdateStatefulSetStrategySchema.annotate({
+      description:
+        'rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.',
+    }),
+  ),
+  type: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'StatefulSetUpdateStrategy indicates the strategy that the StatefulSet controller will use to perform updates. It includes any additional parameters necessary to perform the update for the indicated strategy.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.StatefulSetUpdateStrategy' })
+
+export type IoK8sApiAppsV1StatefulSetUpdateStrategy = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1StatefulSetUpdateStrategySchema
+>
+
+export const IoK8sApiCoreV1PersistentVolumeClaimConditionSchema = Schema.Struct({
+  lastProbeTime: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1TimeSchema.annotate({
+      description: 'lastProbeTime is the time we probed the condition.',
+    }),
+  ),
+  lastTransitionTime: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1TimeSchema.annotate({
+      description:
+        'lastTransitionTime is the time the condition transitioned from one status to another.',
+    }),
+  ),
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'message is the human-readable message indicating details about last transition.',
+    }),
+  ),
+  reason: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'reason is a unique, this should be a short, machine understandable string that gives the reason for condition\'s last transition. If it reports "Resizing" that means the underlying persistent volume is being resized.',
+    }),
+  ),
+  status: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-claim-v1/#:~:text=state%20of%20pvc-,conditions.status,-(string)%2C%20required',
+  }),
+  type: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'type is the type of the condition. More info: https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-claim-v1/#:~:text=set%20to%20%27ResizeStarted%27.-,PersistentVolumeClaimCondition,-contains%20details%20about',
+  }),
+})
+  .annotate({ description: 'PersistentVolumeClaimCondition contains details about state of pvc' })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PersistentVolumeClaimCondition' })
+
+export type IoK8sApiCoreV1PersistentVolumeClaimCondition = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PersistentVolumeClaimConditionSchema
+>
+
+export const IoK8sApiCoreV1VolumeHealthConditionSchema = Schema.Struct({
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'message is a human-readable description. Maximum permitted length of a message is 1024 bytes.',
+    }),
+  ),
+  reason: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'reason is a brief CamelCase machine-parseable reason. Together with status it forms the unique identity of a condition entry. Maximum permitted length of a reason is 256 bytes.',
+  }),
+  status: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'status is the machine-parseable health category. Possible values are: - "Unknown": the driver reported an unknown health status, or a status Kubernetes does not recognize. The volume must not be considered healthy. - "Inaccessible": the volume cannot be accessed. - "DataLoss": data loss has been detected on the volume. - "Degraded": the volume is functioning with reduced capability. - "Healthy": the volume is healthy.\n\nThis field allows additional enum values to be added to VolumeHealthStatusType via CSI spec change. A future version of a CSI driver may emit health conditions that Kubernetes components are not aware of.\n\nA writer which does not know how to handle incoming new VolumeHealthStatusType may classify the status as unknown.\n\nA reader which does not know how to handle new VolumeHealthStatusType MUST only use it for health reporting purposes.',
+  }),
+})
+  .annotate({
+    description:
+      'VolumeHealthCondition represents a health condition reported for a volume. Both pod and PVC reuse this type to report volume health in their status fields.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.VolumeHealthCondition' })
+
+export type IoK8sApiCoreV1VolumeHealthCondition = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1VolumeHealthConditionSchema
+>
+
+export const IoK8sApiCoreV1VolumeHealthStatusSchema = Schema.Struct({
+  healthConditions: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1VolumeHealthConditionSchema).annotate({
+      description:
+        'healthConditions is the set of health conditions reported by a CSI plugin. At most 16 conditions may be reported. An empty list means the CSI driver either does not support volume health or has not reported it yet. If the driver supports volume health and the volume is healthy, a Healthy condition is reported.',
+    }),
+  ),
+  lastTransitionTime: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1TimeSchema.annotate({
+      description:
+        'lastTransitionTime is when the current set of (status, reason) pairs first appeared. lastTransitionTime remains unchanged when only message associated with healthConditions change.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'VolumeHealthStatus contains health information for a volume reported by a CSI controller or node plugin.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.VolumeHealthStatus' })
+
+export type IoK8sApiCoreV1VolumeHealthStatus = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1VolumeHealthStatusSchema
+>
+
+export const IoK8sApiCoreV1ModifyVolumeStatusSchema = Schema.Struct({
+  status: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'status is the status of the ControllerModifyVolume operation. It can be in any of following states:\n - Pending\n   Pending indicates that the PersistentVolumeClaim cannot be modified due to unmet requirements, such as\n   the specified VolumeAttributesClass not existing.\n - InProgress\n   InProgress indicates that the volume is being modified.\n - Infeasible\n  Infeasible indicates that the request has been rejected as invalid by the CSI driver. To\n\t  resolve the error, a valid VolumeAttributesClass needs to be specified.\nNote: New statuses can be added in the future. Consumers should check for unknown statuses and fail appropriately.',
+  }),
+  targetVolumeAttributesClassName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'targetVolumeAttributesClassName is the name of the VolumeAttributesClass the PVC currently being reconciled',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'ModifyVolumeStatus represents the status object of ControllerModifyVolume operation',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.ModifyVolumeStatus' })
+
+export type IoK8sApiCoreV1ModifyVolumeStatus = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1ModifyVolumeStatusSchema
+>
+
+export const IoK8sApiCoreV1PersistentVolumeClaimStatusSchema = Schema.Struct({
+  accessModes: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'accessModes contains the actual access modes the volume backing the PVC has. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#access-modes-1',
+    }),
+  ),
+  allocatedResourceStatuses: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.String).annotate({
+      description:
+        'allocatedResourceStatuses stores status of resource being resized for the given PVC. Key names follow standard Kubernetes label syntax. Valid values are either:\n\t* Un-prefixed keys:\n\t\t- storage - the capacity of the volume.\n\t* Custom resources must use implementation-defined prefixed names such as "example.com/my-custom-resource"\nApart from above values - keys that are unprefixed or have kubernetes.io prefix are considered reserved and hence may not be used.\n\nClaimResourceStatus can be in any of following states:\n\t- ControllerResizeInProgress:\n\t\tState set when resize controller starts resizing the volume in control-plane.\n\t- ControllerResizeFailed:\n\t\tState set when resize has failed in resize controller with a terminal error.\n\t- NodeResizePending:\n\t\tState set when resize controller has finished resizing the volume but further resizing of\n\t\tvolume is needed on the node.\n\t- NodeResizeInProgress:\n\t\tState set when kubelet starts resizing the volume.\n\t- NodeResizeFailed:\n\t\tState set when resizing has failed in kubelet with a terminal error. Transient errors don\'t set\n\t\tNodeResizeFailed.\nFor example: if expanding a PVC for more capacity - this field can be one of the following states:\n\t- pvc.status.allocatedResourceStatus[\'storage\'] = "ControllerResizeInProgress"\n     - pvc.status.allocatedResourceStatus[\'storage\'] = "ControllerResizeFailed"\n     - pvc.status.allocatedResourceStatus[\'storage\'] = "NodeResizePending"\n     - pvc.status.allocatedResourceStatus[\'storage\'] = "NodeResizeInProgress"\n     - pvc.status.allocatedResourceStatus[\'storage\'] = "NodeResizeFailed"\nWhen this field is not set, it means that no resize operation is in progress for the given PVC.\n\nA controller that receives PVC update with previously unknown resourceName or ClaimResourceStatus should ignore the update for the purpose it was designed. For example - a controller that only is responsible for resizing capacity of the volume, should ignore PVC updates that change other valid resources associated with PVC.',
+    }),
+  ),
+  allocatedResources: Schema.optionalKey(
+    Schema.Record(Schema.String, IoK8sApimachineryPkgApiResourceQuantitySchema).annotate({
+      description:
+        'allocatedResources tracks the resources allocated to a PVC including its capacity. Key names follow standard Kubernetes label syntax. Valid values are either:\n\t* Un-prefixed keys:\n\t\t- storage - the capacity of the volume.\n\t* Custom resources must use implementation-defined prefixed names such as "example.com/my-custom-resource"\nApart from above values - keys that are unprefixed or have kubernetes.io prefix are considered reserved and hence may not be used.\n\nCapacity reported here may be larger than the actual capacity when a volume expansion operation is requested. For storage quota, the larger value from allocatedResources and PVC.spec.resources is used. If allocatedResources is not set, PVC.spec.resources alone is used for quota calculation. If a volume expansion capacity request is lowered, allocatedResources is only lowered if there are no expansion operations in progress and if the actual volume capacity is equal or lower than the requested capacity.\n\nA controller that receives PVC update with previously unknown resourceName should ignore the update for the purpose it was designed. For example - a controller that only is responsible for resizing capacity of the volume, should ignore PVC updates that change other valid resources associated with PVC.',
+    }),
+  ),
+  capacity: Schema.optionalKey(
+    Schema.Record(Schema.String, IoK8sApimachineryPkgApiResourceQuantitySchema).annotate({
+      description: 'capacity represents the actual resources of the underlying volume.',
+    }),
+  ),
+  conditions: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1PersistentVolumeClaimConditionSchema).annotate({
+      description:
+        "conditions is the current Condition of persistent volume claim. If underlying persistent volume is being resized then the Condition will be set to 'Resizing'.",
+    }),
+  ),
+  currentVolumeAttributesClassName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'currentVolumeAttributesClassName is the current name of the VolumeAttributesClass the PVC is using. When unset, there is no VolumeAttributeClass applied to this PersistentVolumeClaim',
+    }),
+  ),
+  healthStatus: Schema.optionalKey(
+    IoK8sApiCoreV1VolumeHealthStatusSchema.annotate({
+      description:
+        'healthStatus contains the latest controller-reported health information for the volume bound to this claim. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.',
+    }),
+  ),
+  modifyVolumeStatus: Schema.optionalKey(
+    IoK8sApiCoreV1ModifyVolumeStatusSchema.annotate({
+      description:
+        'ModifyVolumeStatus represents the status object of ControllerModifyVolume operation. When this is unset, there is no ModifyVolume operation being attempted.',
+    }),
+  ),
+  phase: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'phase represents the current phase of PersistentVolumeClaim.',
+    }),
+  ),
+})
+  .annotate({
+    description: 'PersistentVolumeClaimStatus is the current status of a persistent volume claim.',
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PersistentVolumeClaimStatus' })
+
+export type IoK8sApiCoreV1PersistentVolumeClaimStatus = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PersistentVolumeClaimStatusSchema
+>
+
+export const IoK8sApiCoreV1PersistentVolumeClaimSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources',
+    }),
+  ),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  metadata: IoK8sApimachineryPkgApisMetaV1ObjectMetaSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata',
+  }),
+  spec: IoK8sApiCoreV1PersistentVolumeClaimSpecSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'spec defines the desired characteristics of a volume requested by a pod author. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims',
+  }),
+  status: IoK8sApiCoreV1PersistentVolumeClaimStatusSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'status represents the current information/status of a persistent volume claim. Read-only. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims',
+  }),
+})
+  .annotate({
+    description: "PersistentVolumeClaim is a user's request for and claim to a persistent volume",
+  })
+  .annotate({ identifier: 'io.k8s.api.core.v1.PersistentVolumeClaim' })
+
+export type IoK8sApiCoreV1PersistentVolumeClaim = Schema.Schema.Type<
+  typeof IoK8sApiCoreV1PersistentVolumeClaimSchema
+>
+
+export const IoK8sApiAppsV1StatefulSetSpecSchema = Schema.Struct({
+  minReadySeconds: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)',
+    }),
+  ),
+  ordinals: Schema.optionalKey(
+    IoK8sApiAppsV1StatefulSetOrdinalsSchema.annotate({
+      description:
+        'ordinals controls the numbering of replica indices in a StatefulSet. The default ordinals behavior assigns a "0" index to the first replica and increments the index by one for each additional replica requested.',
+    }),
+  ),
+  persistentVolumeClaimRetentionPolicy: Schema.optionalKey(
+    IoK8sApiAppsV1StatefulSetPersistentVolumeClaimRetentionPolicySchema.annotate({
+      description:
+        'persistentVolumeClaimRetentionPolicy describes the lifecycle of persistent volume claims created from volumeClaimTemplates. By default, all persistent volume claims are created as needed and retained until manually deleted. This policy allows the lifecycle to be altered, for example by deleting persistent volume claims when their stateful set is deleted, or when their pod is scaled down.',
+    }),
+  ),
+  podManagementPolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'podManagementPolicy controls how pods are created during initial scale up, when replacing pods on nodes, or when scaling down. The default policy is `OrderedReady`, where pods are created in increasing order (pod-0, then pod-1, etc) and the controller will wait until each pod is ready before continuing. When scaling down, the pods are removed in the opposite order. The alternative policy is `Parallel` which will create pods in parallel to match the desired scale without waiting, and on scale down will delete all pods at once.',
+    }),
+  ),
+  replicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'replicas is the desired number of replicas of the given Template. These are replicas in the sense that they are instantiations of the same Template, but individual replicas also have a consistent identity. If unspecified, defaults to 1.',
+    }),
+  ),
+  revisionHistoryLimit: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        "revisionHistoryLimit is the maximum number of revisions that will be maintained in the StatefulSet's revision history. The revision history consists of all revisions not represented by a currently applied StatefulSetSpec version. The default value is 10.",
+    }),
+  ),
+  selector: IoK8sApimachineryPkgApisMetaV1LabelSelectorSchema.annotate({
+    description:
+      "selector is a label query over pods that should match the replica count. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors",
+  }),
+  serviceName: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'serviceName is the name of the service that governs this StatefulSet. This service must exist before the StatefulSet, and is responsible for the network identity of the set. Pods get DNS/hostnames that follow the pattern: pod-specific-string.serviceName.default.svc.cluster.local where "pod-specific-string" is managed by the StatefulSet controller.',
+  }),
+  template: IoK8sApiCoreV1PodTemplateSpecSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'template is the object that describes the pod that will be created if insufficient replicas are detected. Each pod stamped out by the StatefulSet will fulfill this Template, but have a unique identity from the rest of the StatefulSet. Each pod will be named with the format <statefulsetname>-<podindex>. For example, a pod in a StatefulSet named "web" with index number "3" would be named "web-3". The only allowed template.spec.restartPolicy value is "Always".',
+  }),
+  updateStrategy: IoK8sApiAppsV1StatefulSetUpdateStrategySchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'updateStrategy indicates the StatefulSetUpdateStrategy that will be employed to update Pods in the StatefulSet when a revision is made to Template.',
+  }),
+  volumeClaimTemplates: Schema.optionalKey(
+    Schema.Array(IoK8sApiCoreV1PersistentVolumeClaimSchema).annotate({
+      description:
+        'volumeClaimTemplates is a list of claims that pods are allowed to reference. The StatefulSet controller is responsible for mapping network identities to claims in a way that maintains the identity of a pod. Every claim in this list must have at least one matching (by name) volumeMount in one container in the template. A claim in this list takes precedence over any volumes in the template, with the same name.',
+    }),
+  ),
+})
+  .annotate({ description: 'A StatefulSetSpec is the specification of a StatefulSet.' })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.StatefulSetSpec' })
+
+export type IoK8sApiAppsV1StatefulSetSpec = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1StatefulSetSpecSchema
+>
+
+export const IoK8sApiAppsV1StatefulSetConditionSchema = Schema.Struct({
+  lastTransitionTime: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1TimeSchema.annotate({
+      description:
+        'lastTransitionTime is the last time the condition transitioned from one status to another.',
+    }),
+  ),
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'message is a human readable string indicating details about the transition.',
+    }),
+  ),
+  reason: Schema.optionalKey(
+    Schema.String.annotate({ description: "reason for the condition's last transition." }),
+  ),
+  status: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'status of the condition, one of True, False, Unknown.',
+  }),
+  type: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'type of statefulset condition.',
+  }),
+})
+  .annotate({
+    description: 'StatefulSetCondition describes the state of a statefulset at a certain point.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.StatefulSetCondition' })
+
+export type IoK8sApiAppsV1StatefulSetCondition = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1StatefulSetConditionSchema
+>
+
+export const IoK8sApiAppsV1StatefulSetStatusSchema = Schema.Struct({
+  availableReplicas: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({
+      description:
+        'availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.',
+    }),
+  collisionCount: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'collisionCount is the count of hash collisions for the StatefulSet. The StatefulSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.',
+    }),
+  ),
+  conditions: Schema.optionalKey(
+    Schema.Array(IoK8sApiAppsV1StatefulSetConditionSchema).annotate({
+      description:
+        "conditions lists the latest available observations of a StatefulSet's current state.",
+    }),
+  ),
+  currentReplicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'currentReplicas is the number of Pods created by the StatefulSet controller from the StatefulSet version indicated by currentRevision.',
+    }),
+  ),
+  currentRevision: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'currentRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [0,currentReplicas).',
+    }),
+  ),
+  observedGeneration: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          "observedGeneration is the most recent generation observed for this StatefulSet. It corresponds to the StatefulSet's generation, which is updated on mutation by the API Server.",
+      }),
+  ),
+  readyReplicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'readyReplicas is the number of pods created for this StatefulSet with a Ready Condition.',
+    }),
+  ),
+  replicas: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({
+      description: 'replicas is the number of Pods created by the StatefulSet controller.',
+    }),
+  updateRevision: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)',
+    }),
+  ),
+  updatedReplicas: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'updatedReplicas is the number of Pods created by the StatefulSet controller from the StatefulSet version indicated by updateRevision.',
+    }),
+  ),
+})
+  .annotate({ description: 'StatefulSetStatus represents the current state of a StatefulSet.' })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.StatefulSetStatus' })
+
+export type IoK8sApiAppsV1StatefulSetStatus = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1StatefulSetStatusSchema
+>
+
+export const IoK8sApiAppsV1StatefulSetSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources',
+    }),
+  ),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  metadata: IoK8sApimachineryPkgApisMetaV1ObjectMetaSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata',
+  }),
+  spec: IoK8sApiAppsV1StatefulSetSpecSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({ description: 'spec defines the desired identities of pods in this set.' }),
+  status: IoK8sApiAppsV1StatefulSetStatusSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.',
+  }),
+})
+  .annotate({
+    description:
+      'StatefulSet represents a set of pods with consistent identities. Identities are defined as:\n  - Network: A single stable DNS and hostname.\n  - Storage: As many VolumeClaims as requested.\n\nThe StatefulSet guarantees that a given network identity will always map to the same storage identity.',
+  })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.StatefulSet' })
+
+export type IoK8sApiAppsV1StatefulSet = Schema.Schema.Type<typeof IoK8sApiAppsV1StatefulSetSchema>
+
+export const IoK8sApiAppsV1StatefulSetListSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources',
+    }),
+  ),
+  items: Schema.Array(IoK8sApiAppsV1StatefulSetSchema).annotate({
+    description: 'Items is the list of stateful sets.',
+  }),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  metadata: IoK8sApimachineryPkgApisMetaV1ListMetaSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      "Standard list's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata",
+  }),
+})
+  .annotate({ description: 'StatefulSetList is a collection of StatefulSets.' })
+  .annotate({ identifier: 'io.k8s.api.apps.v1.StatefulSetList' })
+
+export type IoK8sApiAppsV1StatefulSetList = Schema.Schema.Type<
+  typeof IoK8sApiAppsV1StatefulSetListSchema
+>
+
+export const IoK8sApiAutoscalingV1ScaleSpecSchema = Schema.Struct({
+  replicas: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({
+      description: 'replicas is the desired number of instances for the scaled object.',
+    }),
+})
+  .annotate({ description: 'ScaleSpec describes the attributes of a scale subresource.' })
+  .annotate({ identifier: 'io.k8s.api.autoscaling.v1.ScaleSpec' })
+
+export type IoK8sApiAutoscalingV1ScaleSpec = Schema.Schema.Type<
+  typeof IoK8sApiAutoscalingV1ScaleSpecSchema
+>
+
+export const IoK8sApiAutoscalingV1ScaleStatusSchema = Schema.Struct({
+  replicas: Schema.Number.check(Schema.isInt32())
+    .pipe(Schema.withDecodingDefault(Effect.succeed(0)))
+    .annotate({
+      description: 'replicas is the actual number of observed instances of the scaled object.',
+    }),
+  selector: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'selector is the label query over pods that should match the replicas count. This is same as the label selector but in the string format to avoid introspection by clients. The string will be in the same format as the query-param syntax. More info about label selectors: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/',
+    }),
+  ),
+})
+  .annotate({ description: 'ScaleStatus represents the current status of a scale subresource.' })
+  .annotate({ identifier: 'io.k8s.api.autoscaling.v1.ScaleStatus' })
+
+export type IoK8sApiAutoscalingV1ScaleStatus = Schema.Schema.Type<
+  typeof IoK8sApiAutoscalingV1ScaleStatusSchema
+>
+
+export const IoK8sApiAutoscalingV1ScaleSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources',
+    }),
+  ),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  metadata: IoK8sApimachineryPkgApisMetaV1ObjectMetaSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'metadata is the standard object metadata; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata.',
+  }),
+  spec: IoK8sApiAutoscalingV1ScaleSpecSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'spec defines the behavior of the scale. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status.',
+  }),
+  status: IoK8sApiAutoscalingV1ScaleStatusSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'status is the current status of the scale. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status. Read-only.',
+  }),
+})
+  .annotate({ description: 'Scale represents a scaling request for a resource.' })
+  .annotate({ identifier: 'io.k8s.api.autoscaling.v1.Scale' })
+
+export type IoK8sApiAutoscalingV1Scale = Schema.Schema.Type<typeof IoK8sApiAutoscalingV1ScaleSchema>
+
+export const IoK8sApimachineryPkgApisMetaV1APIResourceSchema = Schema.Struct({
+  categories: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        "categories is a list of the grouped resources this resource belongs to (e.g. 'all')",
+    }),
+  ),
+  group: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'group is the preferred group of the resource.  Empty implies the group of the containing resource list. For subresources, this may have a different value, for example: Scale".',
+    }),
+  ),
+  kind: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: "kind is the kind for the resource (e.g. 'Foo' is the kind for a resource 'foo')",
+  }),
+  name: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'name is the plural name of the resource.',
+  }),
+  namespaced: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))).annotate({
+    description: 'namespaced indicates if a resource is namespaced or not.',
+  }),
+  shortNames: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description: 'shortNames is a list of suggested short names of the resource.',
+    }),
+  ),
+  singularName: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description:
+      'singularName is the singular name of the resource.  This allows clients to handle plural and singular opaquely. The singularName is more correct for reporting status on a single item and both singular and plural are allowed from the kubectl CLI interface.',
+  }),
+  storageVersionHash: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'The hash value of the storage version, the version this resource is converted to when written to the data store. Value must be treated as opaque by clients. Only equality comparison on the value is valid. This is an alpha feature and may change or be removed in the future. The field is populated by the apiserver only if the StorageVersionHash feature gate is enabled. This field will remain optional even if it graduates.',
+    }),
+  ),
+  verbs: Schema.Array(Schema.String).annotate({
+    description:
+      'verbs is a list of supported kube verbs (this includes get, list, watch, create, update, patch, delete, deletecollection, and proxy)',
+  }),
+  version: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'version is the preferred version of the resource.  Empty implies the version of the containing resource list For subresources, this may have a different value, for example: v1 (while inside a v1beta1 version of the core resource\'s group)".',
+    }),
+  ),
+})
+  .annotate({
+    description: 'APIResource specifies the name of a resource and whether it is namespaced.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.APIResource' })
+
+export type IoK8sApimachineryPkgApisMetaV1APIResource = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1APIResourceSchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1APIResourceListSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources',
+    }),
+  ),
+  groupVersion: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))).annotate({
+    description: 'groupVersion is the group and version this APIResourceList is for.',
+  }),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  resources: Schema.Array(IoK8sApimachineryPkgApisMetaV1APIResourceSchema).annotate({
+    description: 'resources contains the name of the resources and if they are namespaced.',
+  }),
+})
+  .annotate({
+    description:
+      'APIResourceList is a list of APIResource, it is used to expose the name of the resources supported in a specific group and version, and if the resource is namespaced.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.APIResourceList' })
+
+export type IoK8sApimachineryPkgApisMetaV1APIResourceList = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1APIResourceListSchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1PreconditionsSchema = Schema.Struct({
+  resourceVersion: Schema.optionalKey(
+    Schema.String.annotate({ description: 'Specifies the target ResourceVersion' }),
+  ),
+  uid: Schema.optionalKey(Schema.String.annotate({ description: 'Specifies the target UID.' })),
+})
+  .annotate({
+    description:
+      'Preconditions must be fulfilled before an operation (update, delete, etc.) is carried out.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.Preconditions' })
+
+export type IoK8sApimachineryPkgApisMetaV1Preconditions = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1PreconditionsSchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1DeleteOptionsSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources',
+    }),
+  ),
+  dryRun: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description:
+        'When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed',
+    }),
+  ),
+  gracePeriodSeconds: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'The duration in seconds before the object should be deleted. Value must be non-negative integer. The value zero indicates delete immediately. If this value is nil, the default grace period for the specified type will be used. Defaults to a per object value if not specified. zero means delete immediately.',
+      }),
+  ),
+  ignoreStoreReadErrorWithClusterBreakingPotential: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'if set to true, it will trigger an unsafe deletion of the resource in case the normal deletion flow fails with a corrupt object error. A resource is considered corrupt if it can not be retrieved from the underlying storage successfully because of a) its data can not be transformed e.g. decryption failure, or b) it fails to decode into an object. NOTE: unsafe deletion ignores finalizer constraints, skips precondition checks, and removes the object from the storage. WARNING: This may potentially break the cluster if the workload associated with the resource being unsafe-deleted relies on normal deletion flow. Use only if you REALLY know what you are doing. The default value is false, and the user must opt in to enable it',
+    }),
+  ),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  orphanDependents: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'Deprecated: please use the PropagationPolicy, this field will be deprecated in 1.7. Should the dependent objects be orphaned. If true/false, the "orphan" finalizer will be added to/removed from the object\'s finalizers list. Either this field or PropagationPolicy may be set, but not both.',
+    }),
+  ),
+  preconditions: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1PreconditionsSchema.annotate({
+      description:
+        'Must be fulfilled before a deletion is carried out. If not possible, a 409 Conflict status will be returned.',
+    }),
+  ),
+  propagationPolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Whether and how garbage collection will be performed. Either this field or OrphanDependents may be set, but not both. The default policy is decided by the existing finalizer set in the metadata.finalizers and the resource-specific default policy. Acceptable values are: 'Orphan' - orphan the dependents; 'Background' - allow the garbage collector to delete the dependents in the background; 'Foreground' - a cascading policy that deletes all dependents in the foreground.",
+    }),
+  ),
+})
+  .annotate({ description: 'DeleteOptions may be provided when deleting an API object.' })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.DeleteOptions' })
+
+export type IoK8sApimachineryPkgApisMetaV1DeleteOptions = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1DeleteOptionsSchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1PatchSchema = Schema.Struct({})
+  .annotate({
+    description:
+      'Patch is provided to give a concrete name and type to the Kubernetes PATCH request body.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.Patch' })
+
+export type IoK8sApimachineryPkgApisMetaV1Patch = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1PatchSchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1StatusCauseSchema = Schema.Struct({
+  field: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'The field of the resource that has caused this error, as named by its JSON serialization. May include dot and postfix notation for nested attributes. Arrays are zero-indexed.  Fields may appear more than once in an array of causes due to fields having multiple errors. Optional.\n\nExamples:\n  "name" - the field "name" on the current resource\n  "items[0].name" - the field "name" on the first array entry in "items"',
+    }),
+  ),
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'A human-readable description of the cause of the error.  This field may be presented as-is to a reader.',
+    }),
+  ),
+  reason: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'A machine-readable description of the cause of the error. If this value is empty there is no information available.',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'StatusCause provides more information about an api.Status failure, including cases when multiple errors are encountered.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.StatusCause' })
+
+export type IoK8sApimachineryPkgApisMetaV1StatusCause = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1StatusCauseSchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1StatusDetailsSchema = Schema.Struct({
+  causes: Schema.optionalKey(
+    Schema.Array(IoK8sApimachineryPkgApisMetaV1StatusCauseSchema).annotate({
+      description:
+        'The Causes array includes more details associated with the StatusReason failure. Not all StatusReasons may provide detailed causes.',
+    }),
+  ),
+  group: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The group attribute of the resource associated with the status StatusReason.',
+    }),
+  ),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'The kind attribute of the resource associated with the status StatusReason. On some operations may differ from the requested resource Kind. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  name: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'The name attribute of the resource associated with the status StatusReason (when there is a single name which can be described).',
+    }),
+  ),
+  retryAfterSeconds: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description:
+        'If specified, the time in seconds before the operation should be retried. Some errors may indicate the client must take an alternate action - for those errors this field may indicate how long to wait before taking the alternate action.',
+    }),
+  ),
+  uid: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'UID of the resource. (when there is a single resource which can be described). More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids',
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'StatusDetails is a set of additional properties that MAY be set by the server to provide additional information about a response. The Reason field of a Status object defines what attributes will be set. Clients must ignore fields that do not match the defined type of each attribute, and should assume that any attribute may be empty, invalid, or under defined.',
+  })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.StatusDetails' })
+
+export type IoK8sApimachineryPkgApisMetaV1StatusDetails = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1StatusDetailsSchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1StatusSchema = Schema.Struct({
+  apiVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources',
+    }),
+  ),
+  code: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description: 'Suggested HTTP return code for this status, 0 if not set.',
+    }),
+  ),
+  details: Schema.optionalKey(
+    IoK8sApimachineryPkgApisMetaV1StatusDetailsSchema.annotate({
+      description:
+        'Extended data associated with the reason.  Each reason may define its own extended details. This field is optional and the data returned is not guaranteed to conform to any schema except that defined by the reason type.',
+    }),
+  ),
+  kind: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+    }),
+  ),
+  message: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A human-readable description of the status of this operation.',
+    }),
+  ),
+  metadata: IoK8sApimachineryPkgApisMetaV1ListMetaSchema.pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ).annotate({
+    description:
+      'Standard list metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds',
+  }),
+  reason: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'A machine-readable description of why this operation is in the "Failure" status. If this value is empty there is no information available. A Reason clarifies an HTTP status code but does not override it.',
+    }),
+  ),
+  status: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Status of the operation. One of: "Success" or "Failure". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status',
+    }),
+  ),
+})
+  .annotate({ description: "Status is a return value for calls that don't return other objects." })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.Status' })
+
+export type IoK8sApimachineryPkgApisMetaV1Status = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1StatusSchema
+>
+
+export const IoK8sApimachineryPkgApisMetaV1WatchEventSchema = Schema.Struct({
+  object: IoK8sApimachineryPkgRuntimeRawExtensionSchema.annotate({
+    description:
+      'Object is:\n * If Type is Added or Modified: the new state of the object.\n * If Type is Deleted: the state of the object immediately before deletion.\n * If Type is Error: *Status is recommended; other types may make sense\n   depending on context.',
+  }),
+  type: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(''))),
+})
+  .annotate({ description: 'Event represents a single event to a watched resource.' })
+  .annotate({ identifier: 'io.k8s.apimachinery.pkg.apis.meta.v1.WatchEvent' })
+
+export type IoK8sApimachineryPkgApisMetaV1WatchEvent = Schema.Schema.Type<
+  typeof IoK8sApimachineryPkgApisMetaV1WatchEventSchema
+>
+
+export const BearerTokenSecurityScheme = {
+  description: 'Bearer Token authentication',
+  in: 'header',
+  name: 'authorization',
+  type: 'apiKey',
+}

@@ -1,0 +1,1944 @@
+import { resolver } from 'hono-openapi'
+import { Schema } from 'effect'
+
+export const AssociatedIdSchema = Schema.Struct({
+  id: Schema.String.annotate({
+    description: 'The unique identifier for the associated object. It is a string.',
+    jsonSchemaExamples: [null],
+  }),
+  type: Schema.String.annotate({
+    description: 'The type of association between the objects. It is a string.',
+    jsonSchemaExamples: ['deal_to_contact'],
+  }),
+})
+  .annotate({
+    description: 'Contains the id and type of an association',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'AssociatedId' })
+
+export type AssociatedId = Schema.Schema.Type<typeof AssociatedIdSchema>
+
+export const AssociationSpecSchema = Schema.Struct({
+  associationCategory: Schema.Literals([
+    'HUBSPOT_DEFINED',
+    'INTEGRATOR_DEFINED',
+    'USER_DEFINED',
+    'WORK',
+  ]).annotate({
+    description:
+      "A string that indicates the category of the association. Valid values include 'HUBSPOT_DEFINED', 'USER_DEFINED', 'INTEGRATOR_DEFINED', and 'WORK'.",
+    jsonSchemaExamples: [null],
+  }),
+  associationTypeId: Schema.Number.check(Schema.isInt32()).annotate({
+    description: 'An integer that represents the unique identifier for the type of association.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Defines the type, direction, and details of the relationship between two CRM objects.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'AssociationSpec' })
+
+export type AssociationSpec = Schema.Schema.Type<typeof AssociationSpecSchema>
+
+export const AssociationSpecWithLabelSchema = Schema.Struct({
+  category: Schema.Literals([
+    'HUBSPOT_DEFINED',
+    'INTEGRATOR_DEFINED',
+    'USER_DEFINED',
+    'WORK',
+  ]).annotate({
+    description:
+      "The category of the association, indicating its origin. Valid values include 'HUBSPOT_DEFINED', 'USER_DEFINED', 'INTEGRATOR_DEFINED', and 'WORK'.",
+    jsonSchemaExamples: [null],
+  }),
+  fromObjectTypeId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The type ID of the object from which the association originates.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  label: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A string label that provides a human-readable name for the association.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  toObjectTypeId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The type ID of the object to which the association is directed.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  typeId: Schema.Number.check(Schema.isInt32()).annotate({
+    description: 'An integer representing the unique identifier for the association type.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Defines the type, direction, and details of the relationship between two CRM objects.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'AssociationSpecWithLabel' })
+
+export type AssociationSpecWithLabel = Schema.Schema.Type<typeof AssociationSpecWithLabelSchema>
+
+export const SimplePublicObjectBatchInputSchema = Schema.Struct({
+  id: Schema.String.annotate({
+    description:
+      'The id to be updated. This can be the object id, or the unique property value of the idProperty property',
+    jsonSchemaExamples: [null],
+  }),
+  idProperty: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The name of a property whose values are unique for this object',
+      jsonSchemaExamples: ['my_unique_property_name'],
+    }),
+  ),
+  objectWriteTraceId: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'A string used to trace the write operations for the object, useful for debugging and tracking changes.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  properties: Schema.Record(
+    Schema.String,
+    Schema.String.annotate({ jsonSchemaExamples: [null] }),
+  ).annotate({
+    description:
+      "An object containing key-value pairs representing the properties of the CRM object. Each key is a property name, and the value is the property's value.",
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Contains an array of CRM object records to be processed in a batch operation, each defined by their ID and properties.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'SimplePublicObjectBatchInput' })
+
+export type SimplePublicObjectBatchInput = Schema.Schema.Type<
+  typeof SimplePublicObjectBatchInputSchema
+>
+
+export const BatchInputSimplePublicObjectBatchInputSchema = Schema.Struct({
+  inputs: Schema.Array(SimplePublicObjectBatchInputSchema).annotate({
+    description:
+      'An array of SimplePublicObjectBatchInput objects, each containing the data for a single object to be updated. This includes properties and optional identifiers for each object.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents a batch input component used to handle multiple simple public objects in a single API request. This component is typically used when performing batch operations to create, update, or delete multiple records simultaneously.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'BatchInputSimplePublicObjectBatchInput' })
+
+export type BatchInputSimplePublicObjectBatchInput = Schema.Schema.Type<
+  typeof BatchInputSimplePublicObjectBatchInputSchema
+>
+
+export const PublicObjectIdSchema = Schema.Struct({
+  id: Schema.String.annotate({
+    description: 'A string representing the unique identifier for the public object.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({ description: 'Contains the Id of a Public Object', jsonSchemaExamples: [null] })
+  .annotate({ identifier: 'PublicObjectId' })
+
+export type PublicObjectId = Schema.Schema.Type<typeof PublicObjectIdSchema>
+
+export const PublicAssociationsForObjectSchema = Schema.Struct({
+  to: PublicObjectIdSchema,
+  types: Schema.Array(AssociationSpecSchema).annotate({
+    description:
+      "An array of association specifications that define the types of relationships between the objects. Each item in the array is a reference to the 'AssociationSpec' schema, which includes details such as the association category and type ID.",
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents the associations for a specific object in HubSpot, detailing the types of associations and the related objects involved.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'PublicAssociationsForObject' })
+
+export type PublicAssociationsForObject = Schema.Schema.Type<
+  typeof PublicAssociationsForObjectSchema
+>
+
+export const SimplePublicObjectBatchInputForCreateSchema = Schema.Struct({
+  associations: Schema.Array(PublicAssociationsForObjectSchema).annotate({
+    description:
+      'An array of associations for the CRM object, where each association specifies the related object and the type of association.',
+    jsonSchemaExamples: [null],
+  }),
+  objectWriteTraceId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A string used to trace the write operation for debugging or logging purposes.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  properties: Schema.Record(
+    Schema.String,
+    Schema.String.annotate({ jsonSchemaExamples: [null] }),
+  ).annotate({
+    description:
+      "An object containing key-value pairs representing the properties of the CRM object. Each key is a property name, and the value is the property's value.",
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'An input object that contains a collection of objects to be created together in a batch.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'SimplePublicObjectBatchInputForCreate' })
+
+export type SimplePublicObjectBatchInputForCreate = Schema.Schema.Type<
+  typeof SimplePublicObjectBatchInputForCreateSchema
+>
+
+export const BatchInputSimplePublicObjectBatchInputForCreateSchema = Schema.Struct({
+  inputs: Schema.Array(SimplePublicObjectBatchInputForCreateSchema).annotate({
+    description:
+      'An array of SimplePublicObjectBatchInputForCreate objects, each containing the properties and associations required to create a new CRM object.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents a batch input for creating multiple simple public objects in a single request. This component is used to streamline the process of adding new objects to a HubSpot account by allowing multiple entries to be created at once.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'BatchInputSimplePublicObjectBatchInputForCreate' })
+
+export type BatchInputSimplePublicObjectBatchInputForCreate = Schema.Schema.Type<
+  typeof BatchInputSimplePublicObjectBatchInputForCreateSchema
+>
+
+export const SimplePublicObjectBatchInputUpsertSchema = Schema.Struct({
+  id: Schema.String.annotate({
+    description:
+      'A string representing the unique identifier for the object. This ID is used to determine if the object should be created or updated.',
+    jsonSchemaExamples: [null],
+  }),
+  idProperty: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The name of a property whose values are unique for this object',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  objectWriteTraceId: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'A string used to trace the write operations for the object, useful for debugging and tracking changes.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  properties: Schema.Record(
+    Schema.String,
+    Schema.String.annotate({ jsonSchemaExamples: [null] }),
+  ).annotate({
+    description:
+      "An object containing key-value pairs representing the properties of the CRM object. Each key is a property name, and the value is the property's value.",
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents an object used in batch upsert operations, containing an object’s unique identifier, its properties, and optionally the unique property name and a write trace ID.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'SimplePublicObjectBatchInputUpsert' })
+
+export type SimplePublicObjectBatchInputUpsert = Schema.Schema.Type<
+  typeof SimplePublicObjectBatchInputUpsertSchema
+>
+
+export const BatchInputSimplePublicObjectBatchInputUpsertSchema = Schema.Struct({
+  inputs: Schema.Array(SimplePublicObjectBatchInputUpsertSchema).annotate({
+    description:
+      'An array of SimplePublicObjectBatchInputUpsert objects, each containing the properties and identifiers needed for upserting CRM objects.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents a batch input operation for upserting simple public objects in HubSpot. This component is used to process multiple upsert operations in a single request, improving efficiency and performance.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'BatchInputSimplePublicObjectBatchInputUpsert' })
+
+export type BatchInputSimplePublicObjectBatchInputUpsert = Schema.Schema.Type<
+  typeof BatchInputSimplePublicObjectBatchInputUpsertSchema
+>
+
+export const SimplePublicObjectIdSchema = Schema.Struct({
+  id: Schema.String.annotate({
+    description:
+      'The unique identifier for the CRM object. It is a string that serves as a reference to the specific object in the system.',
+    jsonSchemaExamples: ['430001'],
+  }),
+})
+  .annotate({ description: 'Contains the Id of a Public Object', jsonSchemaExamples: [null] })
+  .annotate({ identifier: 'SimplePublicObjectId' })
+
+export type SimplePublicObjectId = Schema.Schema.Type<typeof SimplePublicObjectIdSchema>
+
+export const BatchInputSimplePublicObjectIdSchema = Schema.Struct({
+  inputs: Schema.Array(SimplePublicObjectIdSchema).annotate({
+    description:
+      'An array of SimplePublicObjectId objects, each representing a unique identifier for a public object to be included in the batch operation.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents a batch input payload containing a list of simple public object IDs. This component is used when performing batch operations on multiple objects within HubSpot.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'BatchInputSimplePublicObjectId' })
+
+export type BatchInputSimplePublicObjectId = Schema.Schema.Type<
+  typeof BatchInputSimplePublicObjectIdSchema
+>
+
+export const BatchReadInputSimplePublicObjectIdSchema = Schema.Struct({
+  idProperty: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'When using a custom unique value property to retrieve records, the name of the property. Do not include this parameter if retrieving by record ID.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  inputs: Schema.Array(SimplePublicObjectIdSchema).annotate({
+    description:
+      'An array of SimplePublicObjectId objects, each containing an ID of a CRM object to be read.',
+    jsonSchemaExamples: [null],
+  }),
+  properties: Schema.Array(Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
+    description:
+      'An array of strings representing the names of the properties to be returned in the response.',
+    jsonSchemaExamples: [null],
+  }),
+  propertiesWithHistory: Schema.Array(
+    Schema.String.annotate({ jsonSchemaExamples: [null] }),
+  ).annotate({
+    description:
+      'An array of strings representing the names of the properties for which the history of previous values should be returned.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Specifies the input for reading a batch of CRM objects, including arrays of object IDs, requested property names (with optional history), and an optional unique identifying property.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'BatchReadInputSimplePublicObjectId' })
+
+export type BatchReadInputSimplePublicObjectId = Schema.Schema.Type<
+  typeof BatchReadInputSimplePublicObjectIdSchema
+>
+
+export const ErrorDetailSchema = Schema.Struct({
+  code: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The status code associated with the error detail',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  context: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Array(Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
+        jsonSchemaExamples: [null],
+      }),
+    ).annotate({
+      description: 'Context about the error condition',
+      jsonSchemaExamples: ['{missingScopes=[scope1, scope2]}'],
+    }),
+  ),
+  in: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The name of the field or parameter in which the error was found.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  message: Schema.String.annotate({
+    description:
+      'A human readable message describing the error along with remediation steps where appropriate',
+    jsonSchemaExamples: [null],
+  }),
+  subCategory: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A specific category that contains more specific detail about the error',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Represents detailed information about an error that occurred in the API. This component is used to provide additional context and specifics about errors, typically as part of an error response.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'ErrorDetail' })
+
+export type ErrorDetail = Schema.Schema.Type<typeof ErrorDetailSchema>
+
+export const StandardErrorSchema = Schema.Struct({
+  category: Schema.String.annotate({
+    description: 'A string that categorizes the error.',
+    jsonSchemaExamples: [null],
+  }),
+  context: Schema.Record(
+    Schema.String,
+    Schema.Array(Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
+      jsonSchemaExamples: [null],
+    }),
+  ).annotate({
+    description:
+      'An object containing additional context about the error, where each key maps to an array of strings.',
+    jsonSchemaExamples: [null],
+  }),
+  errors: Schema.Array(ErrorDetailSchema).annotate({
+    description: 'An array of ErrorDetail objects providing further information about the error.',
+    jsonSchemaExamples: [null],
+  }),
+  id: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A string representing the unique identifier of the error.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  links: Schema.Record(
+    Schema.String,
+    Schema.String.annotate({ jsonSchemaExamples: [null] }),
+  ).annotate({
+    description:
+      'An object mapping link names to associated URIs that provide documentation or remediation steps related to the error.',
+    jsonSchemaExamples: [null],
+  }),
+  message: Schema.String.annotate({
+    description: 'A string containing a human-readable message describing the error.',
+    jsonSchemaExamples: [null],
+  }),
+  status: Schema.String.annotate({
+    description: 'A string indicating the status of the error.',
+    jsonSchemaExamples: [null],
+  }),
+  subCategory: Schema.optionalKey(
+    Schema.Struct({}).annotate({
+      description: 'An object that may contain more specific details about the error category.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Represents a standard error response in the HubSpot API, providing detailed information about an error that occurred during an API request.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'StandardError' })
+
+export type StandardError = Schema.Schema.Type<typeof StandardErrorSchema>
+
+export const PublicDefaultAssociationSchema = Schema.Struct({
+  associationSpec: AssociationSpecSchema,
+  from: PublicObjectIdSchema,
+  to: PublicObjectIdSchema,
+})
+  .annotate({
+    description:
+      'The PublicDefaultAssociation component represents the default association configuration between two objects in HubSpot. It is used to define how objects are related to each other within the platform.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'PublicDefaultAssociation' })
+
+export type PublicDefaultAssociation = Schema.Schema.Type<typeof PublicDefaultAssociationSchema>
+
+export const BatchResponsePublicDefaultAssociationSchema = Schema.Struct({
+  completedAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when the batch operation was completed, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  errors: Schema.optionalKey(
+    Schema.Array(StandardErrorSchema).annotate({
+      description:
+        'An array of errors encountered during the batch operation, each represented by a standard error object.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  links: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
+      description:
+        'A map of link names to associated URIs providing additional information about the batch operation.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  numErrors: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description: 'The total number of errors encountered during the batch operation.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  requestedAt: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({
+      description: 'The date and time when the batch operation was requested, in ISO 8601 format.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  results: Schema.Array(PublicDefaultAssociationSchema).annotate({
+    description:
+      'An array of results from the batch operation, each representing a public default association.',
+    jsonSchemaExamples: [null],
+  }),
+  startedAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when the batch operation started, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  status: Schema.Literals(['CANCELED', 'COMPLETE', 'PENDING', 'PROCESSING']).annotate({
+    description:
+      "The current status of the batch operation. Valid values include 'PENDING', 'PROCESSING', 'CANCELED', and 'COMPLETE'.",
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description: 'The response returned after performing a batch operation on associations.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'BatchResponsePublicDefaultAssociation' })
+
+export type BatchResponsePublicDefaultAssociation = Schema.Schema.Type<
+  typeof BatchResponsePublicDefaultAssociationSchema
+>
+
+export const ValueWithTimestampSchema = Schema.Struct({
+  sourceId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A string representing the unique identifier of the source.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  sourceLabel: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A string label that provides a human-readable name for the source.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  sourceType: Schema.String.annotate({
+    description: 'A string indicating the type of source from which the value was derived.',
+    jsonSchemaExamples: [null],
+  }),
+  timestamp: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when the value was recorded, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  updatedByUserId: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description: 'An integer representing the ID of the user who last updated the value.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  value: Schema.String.annotate({
+    description: 'The actual value of the property at the given timestamp. It is a string.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({ description: 'Property model that includes timestamp.', jsonSchemaExamples: [null] })
+  .annotate({ identifier: 'ValueWithTimestamp' })
+
+export type ValueWithTimestamp = Schema.Schema.Type<typeof ValueWithTimestampSchema>
+
+export const PublicObjectWarningSchema = Schema.Struct({
+  category: Schema.String.annotate({
+    description: 'A string indicating the category of the warning.',
+    jsonSchemaExamples: [null],
+  }),
+  context: Schema.Record(
+    Schema.String,
+    Schema.String.annotate({ jsonSchemaExamples: [null] }),
+  ).annotate({
+    description:
+      'An object providing additional context about the warning, with string properties.',
+    jsonSchemaExamples: [null],
+  }),
+  message: Schema.String.annotate({
+    description:
+      'A string containing the warning message that describes the issue or consideration.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents a warning message related to a public object in HubSpot, providing details about the nature and context of the warning.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'PublicObjectWarning' })
+
+export type PublicObjectWarning = Schema.Schema.Type<typeof PublicObjectWarningSchema>
+
+export const SimplePublicObjectSchema = Schema.Struct({
+  archived: Schema.Boolean.annotate({
+    description: 'A boolean indicating whether the object is archived.',
+    jsonSchemaExamples: [null],
+  }),
+  archivedAt: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({
+      description: 'The date and time when this object was archived, in ISO 8601 format.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  createdAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when this object was created, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  id: Schema.String.annotate({
+    description: 'The unique identifier for this object, represented as a string.',
+    jsonSchemaExamples: [null],
+  }),
+  objectWriteTraceId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A string used for tracing the write operations on this object.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  properties: Schema.Record(
+    Schema.String,
+    Schema.String.annotate({ jsonSchemaExamples: [null] }),
+  ).annotate({
+    description: 'A map of property names to their values, where each value is a string.',
+    jsonSchemaExamples: [null],
+  }),
+  propertiesWithHistory: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Array(ValueWithTimestampSchema).annotate({ jsonSchemaExamples: [null] }),
+    ).annotate({
+      description:
+        "A map of property names to arrays of historical values, each represented by a 'ValueWithTimestamp' object.",
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  updatedAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when this object was last updated, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  url: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The URL associated with this object, represented as a string.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  warnings: Schema.optionalKey(
+    Schema.Array(PublicObjectWarningSchema).annotate({
+      description:
+        "An array of warnings related to this object, each represented by a 'PublicObjectWarning' object.",
+      jsonSchemaExamples: [null],
+    }),
+  ),
+})
+  .annotate({ description: 'A simple public object.', jsonSchemaExamples: [null] })
+  .annotate({ identifier: 'SimplePublicObject' })
+
+export type SimplePublicObject = Schema.Schema.Type<typeof SimplePublicObjectSchema>
+
+export const BatchResponseSimplePublicObjectSchema = Schema.Struct({
+  completedAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when the batch operation was completed, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  links: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
+      description:
+        'A map of link names to associated URIs that provide additional information about the batch operation.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  requestedAt: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({
+      description: 'The date and time when the batch operation was requested, in ISO 8601 format.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  results: Schema.Array(SimplePublicObjectSchema).annotate({
+    description:
+      'An array of SimplePublicObject items representing the results of the batch operation.',
+    jsonSchemaExamples: [null],
+  }),
+  startedAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when the batch operation was started, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  status: Schema.Literals(['CANCELED', 'COMPLETE', 'PENDING', 'PROCESSING']).annotate({
+    description:
+      "The current status of the batch operation. Valid values include 'PENDING', 'PROCESSING', 'CANCELED', and 'COMPLETE'.",
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({ description: 'A public object batch response object', jsonSchemaExamples: [null] })
+  .annotate({ identifier: 'BatchResponseSimplePublicObject' })
+
+export type BatchResponseSimplePublicObject = Schema.Schema.Type<
+  typeof BatchResponseSimplePublicObjectSchema
+>
+
+export const BatchResponseSimplePublicObjectWithErrorsSchema = Schema.Struct({
+  completedAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when the batch operation was completed, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  errors: Schema.optionalKey(
+    Schema.Array(StandardErrorSchema).annotate({
+      description:
+        'An array of StandardError objects detailing any errors that occurred during the batch operation.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  links: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
+      description:
+        'A map of link names to associated URIs, providing additional information about the batch operation.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  numErrors: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description: 'The number of errors encountered during the batch operation.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  requestedAt: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({
+      description: 'The date and time when the batch operation was requested, in ISO 8601 format.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  results: Schema.Array(SimplePublicObjectSchema).annotate({
+    description:
+      'An array of SimplePublicObject items that represent the results of the batch operation.',
+    jsonSchemaExamples: [null],
+  }),
+  startedAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when the batch operation started, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  status: Schema.Literals(['CANCELED', 'COMPLETE', 'PENDING', 'PROCESSING']).annotate({
+    description:
+      "The current status of the batch operation. Valid values include 'PENDING', 'PROCESSING', 'CANCELED', and 'COMPLETE'.",
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents the result of a batch operation on CRM objects, including the processing status, batch results, timestamps, and a list of any errors encountered during the operation.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'BatchResponseSimplePublicObjectWithErrors' })
+
+export type BatchResponseSimplePublicObjectWithErrors = Schema.Schema.Type<
+  typeof BatchResponseSimplePublicObjectWithErrorsSchema
+>
+
+export const SimplePublicUpsertObjectSchema = Schema.Struct({
+  archived: Schema.Boolean.annotate({
+    description: 'A boolean indicating whether this object is archived.',
+    jsonSchemaExamples: [null],
+  }),
+  archivedAt: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({
+      description: 'The date and time when this object was archived, in ISO 8601 format.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  createdAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when this object was created, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  id: Schema.String.annotate({
+    description: 'The unique identifier for this object.',
+    jsonSchemaExamples: [null],
+  }),
+  new: Schema.Boolean.annotate({
+    description: 'A boolean indicating whether this object is newly created.',
+    jsonSchemaExamples: [null],
+  }),
+  objectWriteTraceId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A string used to trace the write operations for this object.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  properties: Schema.Record(
+    Schema.String,
+    Schema.String.annotate({ jsonSchemaExamples: [null] }),
+  ).annotate({
+    description: 'A map of property names to their values for this object.',
+    jsonSchemaExamples: [null],
+  }),
+  propertiesWithHistory: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Array(ValueWithTimestampSchema).annotate({ jsonSchemaExamples: [null] }),
+    ).annotate({
+      description:
+        'A map of property names to arrays of values with timestamps, showing the history of changes for each property.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  updatedAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when this object was last updated, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  url: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The URL for accessing this object.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  warnings: Schema.optionalKey(
+    Schema.Array(PublicObjectWarningSchema).annotate({
+      description:
+        'An array of warnings related to this object, each containing a category, message, and context.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+})
+  .annotate({
+    description: 'Represents a CRM object that has either been created or updated (upserted)',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'SimplePublicUpsertObject' })
+
+export type SimplePublicUpsertObject = Schema.Schema.Type<typeof SimplePublicUpsertObjectSchema>
+
+export const BatchResponseSimplePublicUpsertObjectSchema = Schema.Struct({
+  completedAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when the batch operation was completed, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  links: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
+      description:
+        'A map of link names to associated URIs, providing additional information or actions related to the batch operation.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  requestedAt: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({
+      description: 'The date and time when the batch operation was requested, in ISO 8601 format.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  results: Schema.Array(SimplePublicUpsertObjectSchema).annotate({
+    description:
+      'An array of SimplePublicUpsertObject items representing the results of the upsert operation.',
+    jsonSchemaExamples: [null],
+  }),
+  startedAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when the batch operation was started, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  status: Schema.Literals(['CANCELED', 'COMPLETE', 'PENDING', 'PROCESSING']).annotate({
+    description:
+      "The current status of the batch operation. Valid values include 'PENDING', 'PROCESSING', 'CANCELED', and 'COMPLETE'.",
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents the result of a batch upsert operation, including the operation’s status, timestamps, and a list of successfully created or updated objects.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'BatchResponseSimplePublicUpsertObject' })
+
+export type BatchResponseSimplePublicUpsertObject = Schema.Schema.Type<
+  typeof BatchResponseSimplePublicUpsertObjectSchema
+>
+
+export const BatchResponseSimplePublicUpsertObjectWithErrorsSchema = Schema.Struct({
+  completedAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when the batch operation was completed, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  errors: Schema.optionalKey(
+    Schema.Array(StandardErrorSchema).annotate({
+      description:
+        'An array of StandardError objects, detailing any errors that occurred during the batch operation.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  links: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
+      description:
+        'A map of link names to associated URIs, providing additional information or actions related to the batch operation.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  numErrors: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt32()).annotate({
+      description: 'The number of errors encountered during the batch operation.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  requestedAt: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({
+      description: 'The date and time when the batch operation was requested, in ISO 8601 format.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  results: Schema.Array(SimplePublicUpsertObjectSchema).annotate({
+    description:
+      'An array of SimplePublicUpsertObject items, representing the objects that were successfully upserted in the batch operation.',
+    jsonSchemaExamples: [null],
+  }),
+  startedAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when the batch operation started, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  status: Schema.Literals(['CANCELED', 'COMPLETE', 'PENDING', 'PROCESSING']).annotate({
+    description:
+      "The current status of the batch operation. Valid values include 'PENDING', 'PROCESSING', 'CANCELED', and 'COMPLETE'.",
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents the response from a batch upsert operation, including the status, timestamps, successfully processed objects, and any errors that occurred during processing.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'BatchResponseSimplePublicUpsertObjectWithErrors' })
+
+export type BatchResponseSimplePublicUpsertObjectWithErrors = Schema.Schema.Type<
+  typeof BatchResponseSimplePublicUpsertObjectWithErrorsSchema
+>
+
+export const NextPageSchema = Schema.Struct({
+  after: Schema.String.annotate({
+    description:
+      'A string token that acts as a cursor to indicate the position after the last successfully read resource, allowing the retrieval of the next page of results.',
+    jsonSchemaExamples: [null],
+  }),
+  link: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'A string URL that provides a direct link to the next page of results, enabling easy navigation.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Specifies the paging information needed to retrieve the next set of results in a paginated API response',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'NextPage' })
+
+export type NextPage = Schema.Schema.Type<typeof NextPageSchema>
+
+export const PreviousPageSchema = Schema.Struct({
+  before: Schema.String.annotate({
+    description:
+      'A string token that indicates the cursor position before the current page in the paginated results.',
+    jsonSchemaExamples: [null],
+  }),
+  link: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'A string URL that provides a direct link to access the previous page of results.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'specifies the paging information needed to retrieve the previous set of results in a paginated API response',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'PreviousPage' })
+
+export type PreviousPage = Schema.Schema.Type<typeof PreviousPageSchema>
+
+export const PagingSchema = Schema.Struct({
+  next: Schema.optionalKey(NextPageSchema),
+  prev: Schema.optionalKey(PreviousPageSchema),
+})
+  .annotate({
+    description:
+      'Represents the pagination information for navigating through a list of results in the API. It provides details on how to access the previous or next set of results.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'Paging' })
+
+export type Paging = Schema.Schema.Type<typeof PagingSchema>
+
+export const CollectionResponseAssociatedIdSchema = Schema.Struct({
+  paging: Schema.optionalKey(PagingSchema),
+  results: Schema.Array(AssociatedIdSchema).annotate({
+    description: "An array of associated IDs, each represented by an 'AssociatedId' object.",
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents a collection of associated IDs returned by an API request, including pagination details for navigating through the results.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'CollectionResponseAssociatedId' })
+
+export type CollectionResponseAssociatedId = Schema.Schema.Type<
+  typeof CollectionResponseAssociatedIdSchema
+>
+
+export const ForwardPagingSchema = Schema.Struct({ next: Schema.optionalKey(NextPageSchema) })
+  .annotate({
+    description:
+      'Paging information for forward-only pagination. Contains the next page reference when more results are available; omitted or empty on the last page.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'ForwardPaging' })
+
+export type ForwardPaging = Schema.Schema.Type<typeof ForwardPagingSchema>
+
+export const MultiAssociatedObjectWithLabelSchema = Schema.Struct({
+  associationTypes: Schema.Array(AssociationSpecWithLabelSchema).annotate({
+    description:
+      'An array of association specifications, each with a label, defining the types of associations between objects.',
+    jsonSchemaExamples: [null],
+  }),
+  toObjectId: Schema.String.annotate({
+    description:
+      'The unique identifier of the object to which associations are being made. It is a string.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents an object that is associated with multiple other objects, with optional context.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'MultiAssociatedObjectWithLabel' })
+
+export type MultiAssociatedObjectWithLabel = Schema.Schema.Type<
+  typeof MultiAssociatedObjectWithLabelSchema
+>
+
+export const CollectionResponseMultiAssociatedObjectWithLabelForwardPagingSchema = Schema.Struct({
+  paging: Schema.optionalKey(ForwardPagingSchema),
+  results: Schema.Array(MultiAssociatedObjectWithLabelSchema).annotate({
+    description:
+      'An array of objects, each representing an association with multiple labels. Each object includes details about the associated object and the types of associations.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents a paginated collection of objects that are associated with multiple labels, including the results and pagination details. This component is used when retrieving associated objects with specific labels in a forward-paging manner.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'CollectionResponseMultiAssociatedObjectWithLabelForwardPaging' })
+
+export type CollectionResponseMultiAssociatedObjectWithLabelForwardPaging = Schema.Schema.Type<
+  typeof CollectionResponseMultiAssociatedObjectWithLabelForwardPagingSchema
+>
+
+export const SimplePublicObjectWithAssociationsSchema = Schema.Struct({
+  archived: Schema.Boolean.annotate({
+    description: 'Indicates whether the object is archived. A boolean value.',
+    jsonSchemaExamples: [null],
+  }),
+  archivedAt: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({
+      description: 'The date and time when this object was archived, in ISO 8601 format.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  associations: Schema.optionalKey(
+    Schema.Record(Schema.String, CollectionResponseAssociatedIdSchema).annotate({
+      description: 'A map of associated object types to their associated IDs.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  createdAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when this object was created, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  id: Schema.String.annotate({
+    description: 'The unique identifier for this object.',
+    jsonSchemaExamples: [null],
+  }),
+  objectWriteTraceId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'An identifier used to trace the write operations for this object.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  properties: Schema.Record(
+    Schema.String,
+    Schema.String.annotate({ jsonSchemaExamples: [null] }),
+  ).annotate({
+    description: 'A map of property names to their current values for the object.',
+    jsonSchemaExamples: [null],
+  }),
+  propertiesWithHistory: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Array(ValueWithTimestampSchema).annotate({ jsonSchemaExamples: [null] }),
+    ).annotate({
+      description: 'A map of property names to their values along with historical timestamps.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  updatedAt: Schema.String.check(
+    Schema.isPattern(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ).annotate({
+    description: 'The date and time when this object was last updated, in ISO 8601 format.',
+    jsonSchemaExamples: [null],
+  }),
+  url: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The URL link to access this object.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  warnings: Schema.optionalKey(
+    Schema.Array(PublicObjectWarningSchema).annotate({
+      description:
+        'A list of warnings associated with this object, each containing a category, message, and context.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Represents a CRM object along with its properties, timestamps, and a set of associated object IDs grouped by association type.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'SimplePublicObjectWithAssociations' })
+
+export type SimplePublicObjectWithAssociations = Schema.Schema.Type<
+  typeof SimplePublicObjectWithAssociationsSchema
+>
+
+export const CollectionResponseSimplePublicObjectWithAssociationsForwardPagingSchema =
+  Schema.Struct({
+    paging: Schema.optionalKey(ForwardPagingSchema),
+    results: Schema.Array(SimplePublicObjectWithAssociationsSchema).annotate({
+      description:
+        'An array of SimplePublicObjectWithAssociations, each representing a CRM object along with its associated data.',
+      jsonSchemaExamples: [null],
+    }),
+  })
+    .annotate({
+      description:
+        'Represents a paginated collection response that includes simple public objects with their associations. This component is used to handle the results and pagination details when retrieving a list of objects from the API.',
+      jsonSchemaExamples: [null],
+    })
+    .annotate({ identifier: 'CollectionResponseSimplePublicObjectWithAssociationsForwardPaging' })
+
+export type CollectionResponseSimplePublicObjectWithAssociationsForwardPaging = Schema.Schema.Type<
+  typeof CollectionResponseSimplePublicObjectWithAssociationsForwardPagingSchema
+>
+
+export const CollectionResponseWithTotalSimplePublicObjectSchema = Schema.Struct({
+  paging: Schema.optionalKey(PagingSchema),
+  results: Schema.Array(SimplePublicObjectSchema).annotate({
+    description: 'An array of SimplePublicObject items that are included in the current response.',
+    jsonSchemaExamples: [null],
+  }),
+  total: Schema.Number.check(Schema.isInt32()).annotate({
+    description: 'The number of available results',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents a list of simple objects returned from an API request, along with the total count of objects available.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'CollectionResponseWithTotalSimplePublicObject' })
+
+export type CollectionResponseWithTotalSimplePublicObject = Schema.Schema.Type<
+  typeof CollectionResponseWithTotalSimplePublicObjectSchema
+>
+
+export const ErrorSchema = Schema.Struct({
+  category: Schema.String.annotate({
+    description: 'The error category',
+    jsonSchemaExamples: [null],
+  }),
+  context: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Array(Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
+        jsonSchemaExamples: [null],
+      }),
+    ).annotate({
+      description: 'Context about the error condition',
+      jsonSchemaExamples: ['{invalidPropertyName=[propertyValue], missingScopes=[scope1, scope2]}'],
+    }),
+  ),
+  correlationId: Schema.String.check(Schema.isUUID()).annotate({
+    description:
+      'A unique identifier for the request. Include this value with any error reports or support tickets',
+    jsonSchemaExamples: ['aeb5f871-7f07-4993-9211-075dc63e7cbf'],
+  }),
+  errors: Schema.optionalKey(
+    Schema.Array(ErrorDetailSchema).annotate({
+      description: 'further information about the error',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  links: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
+      description:
+        'A map of link names to associated URIs containing documentation about the error or recommended remediation steps',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  message: Schema.String.annotate({
+    description:
+      'A human readable message describing the error along with remediation steps where appropriate',
+    jsonSchemaExamples: ['An error occurred'],
+  }),
+  subCategory: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'A specific category that contains more specific detail about the error',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Represents an error response returned by the API when an operation fails. This component is used in various endpoints to provide detailed information about the error encountered.',
+    jsonSchemaExamples: [
+      {
+        message: 'Invalid input (details will vary based on the error)',
+        correlationId: 'aeb5f871-7f07-4993-9211-075dc63e7cbf',
+        category: 'VALIDATION_ERROR',
+        links: { 'knowledge-base': 'https://www.hubspot.com/products/service/knowledge-base' },
+      },
+    ],
+  })
+  .annotate({ identifier: 'Error' })
+
+export type Error = Schema.Schema.Type<typeof ErrorSchema>
+
+export const FilterSchema = Schema.Struct({
+  highValue: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The upper bound value for range-based filters. This is a string.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  operator: Schema.Literals([
+    'BETWEEN',
+    'CONTAINS_TOKEN',
+    'EQ',
+    'GT',
+    'GTE',
+    'HAS_PROPERTY',
+    'IN',
+    'LT',
+    'LTE',
+    'NEQ',
+    'NOT_CONTAINS_TOKEN',
+    'NOT_HAS_PROPERTY',
+    'NOT_IN',
+  ]).annotate({
+    description:
+      "The operator used to compare the property with the value(s). Valid operators include 'EQ', 'NEQ', 'LT', 'LTE', 'GT', 'GTE', 'BETWEEN', 'IN', 'NOT_IN', 'HAS_PROPERTY', 'NOT_HAS_PROPERTY', 'CONTAINS_TOKEN', and 'NOT_CONTAINS_TOKEN'.",
+    jsonSchemaExamples: [null],
+  }),
+  propertyName: Schema.String.annotate({
+    description: 'The name of the property to filter on. This is a string.',
+    jsonSchemaExamples: [null],
+  }),
+  value: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The specific value to compare against the property. This is a string.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  values: Schema.optionalKey(
+    Schema.Array(Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
+      description:
+        "An array of values to use in filters that support multiple values, such as 'IN' or 'NOT_IN'.",
+      jsonSchemaExamples: [null],
+    }),
+  ),
+})
+  .annotate({
+    description:
+      'Defines a single condition for searching CRM objects, specifying the property to filter on, the operator to use (such as equals, greater than, or contains), and the value(s) to compare against. ',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'Filter' })
+
+export type Filter = Schema.Schema.Type<typeof FilterSchema>
+
+export const FilterGroupSchema = Schema.Struct({
+  filters: Schema.Array(FilterSchema).annotate({
+    description:
+      'An array of Filter objects that define the criteria for the search. Each filter specifies a property, an operator, and a value or range of values to match against.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents a group of filters used to query data within HubSpot. This component is used to define criteria for filtering records in various API endpoints.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'FilterGroup' })
+
+export type FilterGroup = Schema.Schema.Type<typeof FilterGroupSchema>
+
+export const LabelsBetweenObjectPairSchema = Schema.Struct({
+  fromObjectId: Schema.String.annotate({
+    description: 'The unique identifier of the first object in the association. It is a string.',
+    jsonSchemaExamples: [null],
+  }),
+  fromObjectTypeId: Schema.String.annotate({
+    description: 'The type identifier of the first object in the association. It is a string.',
+    jsonSchemaExamples: [null],
+  }),
+  labels: Schema.Array(Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
+    description:
+      'An array of strings representing the labels assigned to the association between the two objects.',
+    jsonSchemaExamples: [null],
+  }),
+  toObjectId: Schema.String.annotate({
+    description: 'The unique identifier of the second object in the association. It is a string.',
+    jsonSchemaExamples: [null],
+  }),
+  toObjectTypeId: Schema.String.annotate({
+    description: 'The type identifier of the second object in the association. It is a string.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description: 'The relationship descriptors applicable between two object types.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'LabelsBetweenObjectPair' })
+
+export type LabelsBetweenObjectPair = Schema.Schema.Type<typeof LabelsBetweenObjectPairSchema>
+
+export const PublicGdprDeleteInputSchema = Schema.Struct({
+  idProperty: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'The name of a property whose values are unique for this object',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  objectId: Schema.String.annotate({
+    description:
+      'The unique identifier of the object to be deleted. This is a required field and is used to specify which contact should be permanently removed.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'An input that contains the information required to process a public GDPR data deletion request.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'PublicGdprDeleteInput' })
+
+export type PublicGdprDeleteInput = Schema.Schema.Type<typeof PublicGdprDeleteInputSchema>
+
+export const PublicMergeInputSchema = Schema.Struct({
+  objectIdToMerge: Schema.String.annotate({
+    description:
+      'The unique identifier of the object that will be merged into the primary object. It is a string.',
+    jsonSchemaExamples: [null],
+  }),
+  primaryObjectId: Schema.String.annotate({
+    description:
+      'The unique identifier of the primary object that will remain after the merge. It is a string.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({ description: 'Input data for merging two records.', jsonSchemaExamples: [null] })
+  .annotate({ identifier: 'PublicMergeInput' })
+
+export type PublicMergeInput = Schema.Schema.Type<typeof PublicMergeInputSchema>
+
+export const PublicObjectSearchRequestSchema = Schema.Struct({
+  after: Schema.String.annotate({
+    description:
+      'A string representing the paging cursor token for fetching the next set of results in a paginated response.',
+    jsonSchemaExamples: [null],
+  }),
+  filterGroups: Schema.Array(FilterGroupSchema).annotate({
+    description:
+      'An array of filter groups used to specify the search criteria. Each filter group contains a set of filters that define the conditions objects must meet to be included in the search results.',
+    jsonSchemaExamples: [null],
+  }),
+  limit: Schema.Number.check(Schema.isInt32()).annotate({
+    description: 'An integer specifying the maximum number of results to return per page.',
+    jsonSchemaExamples: [null],
+  }),
+  properties: Schema.Array(Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
+    description:
+      'An array of strings indicating which properties of the objects should be returned in the search results.',
+    jsonSchemaExamples: [null],
+  }),
+  query: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'A string representing a search query to filter the objects based on specific criteria.',
+      jsonSchemaExamples: [null],
+    }),
+  ),
+  sorts: Schema.Array(Schema.String.annotate({ jsonSchemaExamples: [null] })).annotate({
+    description:
+      'An array of strings specifying the properties by which the search results should be sorted.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({ description: 'Describes a search request', jsonSchemaExamples: [null] })
+  .annotate({ identifier: 'PublicObjectSearchRequest' })
+
+export type PublicObjectSearchRequest = Schema.Schema.Type<typeof PublicObjectSearchRequestSchema>
+
+export const SimplePublicObjectInputSchema = Schema.Struct({
+  properties: Schema.Record(
+    Schema.String,
+    Schema.String.annotate({ jsonSchemaExamples: [null] }),
+  ).annotate({
+    description:
+      'An object containing key-value pairs where keys are property names and values are the new property values. Each property value is a string.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Represents the input required to update a CRM object, containing an object with property names and their corresponding values.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'SimplePublicObjectInput' })
+
+export type SimplePublicObjectInput = Schema.Schema.Type<typeof SimplePublicObjectInputSchema>
+
+export const SimplePublicObjectInputForCreateSchema = Schema.Struct({
+  associations: Schema.Array(PublicAssociationsForObjectSchema).annotate({
+    description:
+      'An array of associations that define relationships between the object being created and other objects. Each association is represented by a PublicAssociationsForObject object.',
+    jsonSchemaExamples: [null],
+  }),
+  properties: Schema.Record(
+    Schema.String,
+    Schema.String.annotate({ jsonSchemaExamples: [null] }),
+  ).annotate({
+    description:
+      'An object containing key-value pairs where keys are property names and values are the corresponding property values for the CRM object. Each property is represented as a string.',
+    jsonSchemaExamples: [null],
+  }),
+})
+  .annotate({
+    description:
+      'Is the input object used to create a new CRM object, containing the properties to be set and optional associations to link the new record with other CRM objects.',
+    jsonSchemaExamples: [null],
+  })
+  .annotate({ identifier: 'SimplePublicObjectInputForCreate' })
+
+export type SimplePublicObjectInputForCreate = Schema.Schema.Type<
+  typeof SimplePublicObjectInputForCreateSchema
+>
+
+export const DeveloperHapikeySecurityScheme = { type: 'apiKey', name: 'hapikey', in: 'query' }
+export const Oauth2SecurityScheme = {
+  type: 'oauth2',
+  flows: {
+    authorizationCode: {
+      authorizationUrl: 'https://app.hubspot.com/oauth/authorize',
+      tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
+      scopes: {
+        'cpq.price_books.read': '',
+        'crm.objects.appointments.read': '',
+        'crm.objects.appointments.sensitive.read.v2': '',
+        'crm.objects.appointments.sensitive.write.v2': '',
+        'crm.objects.appointments.write': '',
+        'crm.objects.calls.read': '',
+        'crm.objects.calls.write': '',
+        'crm.objects.carts.read': '',
+        'crm.objects.carts.write': '',
+        'crm.objects.commercepayments.read': '',
+        'crm.objects.commercepayments.write': '',
+        'crm.objects.companies.highly_sensitive.read.v2': '',
+        'crm.objects.companies.highly_sensitive.write.v2': '',
+        'crm.objects.companies.read': '',
+        'crm.objects.companies.sensitive.read.v2': '',
+        'crm.objects.companies.sensitive.write.v2': '',
+        'crm.objects.companies.write': '',
+        'crm.objects.contacts.highly_sensitive.read.v2': '',
+        'crm.objects.contacts.highly_sensitive.write.v2': '',
+        'crm.objects.contacts.read': '',
+        'crm.objects.contacts.sensitive.read.v2': '',
+        'crm.objects.contacts.sensitive.write.v2': '',
+        'crm.objects.contacts.write': '',
+        'crm.objects.contracts.read': '',
+        'crm.objects.courses.read': '',
+        'crm.objects.courses.write': '',
+        'crm.objects.custom.highly_sensitive.read.v2': '',
+        'crm.objects.custom.highly_sensitive.write.v2': '',
+        'crm.objects.custom.read': '',
+        'crm.objects.custom.sensitive.read.v2': '',
+        'crm.objects.custom.sensitive.write.v2': '',
+        'crm.objects.custom.write': '',
+        'crm.objects.deals.highly_sensitive.read.v2': '',
+        'crm.objects.deals.highly_sensitive.write.v2': '',
+        'crm.objects.deals.read': '',
+        'crm.objects.deals.sensitive.read.v2': '',
+        'crm.objects.deals.sensitive.write.v2': '',
+        'crm.objects.deals.write': '',
+        'crm.objects.emails.read': '',
+        'crm.objects.emails.write': '',
+        'crm.objects.feedback_submissions.read': '',
+        'crm.objects.forecasts.read': '',
+        'crm.objects.goals.read': '',
+        'crm.objects.goals.write': '',
+        'crm.objects.invoices.read': '',
+        'crm.objects.invoices.write': '',
+        'crm.objects.leads.read': '',
+        'crm.objects.leads.write': '',
+        'crm.objects.line_items.read': '',
+        'crm.objects.line_items.write': '',
+        'crm.objects.listings.read': '',
+        'crm.objects.listings.write': '',
+        'crm.objects.meetings.read': '',
+        'crm.objects.meetings.write': '',
+        'crm.objects.notes.read': '',
+        'crm.objects.notes.write': '',
+        'crm.objects.orders.read': '',
+        'crm.objects.orders.write': '',
+        'crm.objects.partner-clients.read': '',
+        'crm.objects.partner-clients.write': '',
+        'crm.objects.partner-services.read': '',
+        'crm.objects.partner-services.write': '',
+        'crm.objects.products.read': '',
+        'crm.objects.products.write': '',
+        'crm.objects.projects.highly_sensitive.read': '',
+        'crm.objects.projects.highly_sensitive.write': '',
+        'crm.objects.projects.read': '',
+        'crm.objects.projects.sensitive.read': '',
+        'crm.objects.projects.sensitive.write': '',
+        'crm.objects.projects.write': '',
+        'crm.objects.quotes.read': '',
+        'crm.objects.quotes.write': '',
+        'crm.objects.services.read': '',
+        'crm.objects.services.write': '',
+        'crm.objects.subscriptions.read': '',
+        'crm.objects.subscriptions.write': '',
+        'crm.objects.tasks.read': '',
+        'crm.objects.tasks.write': '',
+        'crm.objects.tickets.highly_sensitive.read': '',
+        'crm.objects.tickets.highly_sensitive.write': '',
+        'crm.objects.tickets.read': '',
+        'crm.objects.tickets.sensitive.read': '',
+        'crm.objects.tickets.sensitive.write': '',
+        'crm.objects.tickets.write': '',
+        'crm.objects.users.read': '',
+        'crm.objects.users.write': '',
+        'e-commerce': '',
+        'media_bridge.read': '',
+        oauth: '',
+        'revenue.contracts.read': '',
+        'tickets.highly_sensitive.v2': '',
+        'tickets.sensitive.v2': '',
+      },
+    },
+  },
+  'x-hubspot-app-availability': {
+    'cpq.price_books.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.appointments.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.appointments.sensitive.read.v2': { portal: ['private'], developer: false },
+    'crm.objects.appointments.sensitive.write.v2': { portal: ['private'], developer: false },
+    'crm.objects.appointments.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.calls.read': { user: ['public', 'private'], developer: false },
+    'crm.objects.calls.write': { user: ['public', 'private'], developer: false },
+    'crm.objects.carts.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.carts.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.commercepayments.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.commercepayments.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.companies.highly_sensitive.read.v2': { portal: ['private'], developer: false },
+    'crm.objects.companies.highly_sensitive.write.v2': { portal: ['private'], developer: false },
+    'crm.objects.companies.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: true,
+    },
+    'crm.objects.companies.sensitive.read.v2': { portal: ['private'], developer: false },
+    'crm.objects.companies.sensitive.write.v2': { portal: ['private'], developer: false },
+    'crm.objects.companies.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.contacts.highly_sensitive.read.v2': { portal: ['private'], developer: false },
+    'crm.objects.contacts.highly_sensitive.write.v2': { portal: ['private'], developer: false },
+    'crm.objects.contacts.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: true,
+    },
+    'crm.objects.contacts.sensitive.read.v2': { portal: ['private'], developer: false },
+    'crm.objects.contacts.sensitive.write.v2': { portal: ['private'], developer: false },
+    'crm.objects.contacts.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.contracts.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.courses.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.courses.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.custom.highly_sensitive.read.v2': { portal: ['private'], developer: false },
+    'crm.objects.custom.highly_sensitive.write.v2': { portal: ['private'], developer: false },
+    'crm.objects.custom.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: true,
+    },
+    'crm.objects.custom.sensitive.read.v2': { portal: ['private'], developer: false },
+    'crm.objects.custom.sensitive.write.v2': { portal: ['private'], developer: false },
+    'crm.objects.custom.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: true,
+    },
+    'crm.objects.deals.highly_sensitive.read.v2': { portal: ['private'], developer: false },
+    'crm.objects.deals.highly_sensitive.write.v2': { portal: ['private'], developer: false },
+    'crm.objects.deals.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: true,
+    },
+    'crm.objects.deals.sensitive.read.v2': { portal: ['private'], developer: false },
+    'crm.objects.deals.sensitive.write.v2': { portal: ['private'], developer: false },
+    'crm.objects.deals.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.emails.read': { user: ['public', 'private'], developer: false },
+    'crm.objects.emails.write': { user: ['public', 'private'], developer: false },
+    'crm.objects.feedback_submissions.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.forecasts.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.goals.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.goals.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.invoices.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.invoices.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.leads.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.leads.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.line_items.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.line_items.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.listings.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.listings.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.meetings.read': { user: ['public', 'private'], developer: false },
+    'crm.objects.meetings.write': { user: ['public', 'private'], developer: false },
+    'crm.objects.notes.read': { user: ['public', 'private'], developer: false },
+    'crm.objects.notes.write': { user: ['public', 'private'], developer: false },
+    'crm.objects.orders.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.orders.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.partner-clients.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.partner-clients.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.partner-services.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.partner-services.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.products.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.products.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.projects.highly_sensitive.read': { portal: ['private'], developer: false },
+    'crm.objects.projects.highly_sensitive.write': { portal: ['private'], developer: false },
+    'crm.objects.projects.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.projects.sensitive.read': { portal: ['private'], developer: false },
+    'crm.objects.projects.sensitive.write': { portal: ['private'], developer: false },
+    'crm.objects.projects.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.quotes.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.quotes.write': { portal: ['public', 'private'], developer: false },
+    'crm.objects.services.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.services.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.subscriptions.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.subscriptions.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.tasks.read': { user: ['public', 'private'], developer: false },
+    'crm.objects.tasks.write': { user: ['public', 'private'], developer: false },
+    'crm.objects.tickets.highly_sensitive.read': { user: ['public', 'private'], developer: false },
+    'crm.objects.tickets.highly_sensitive.write': { user: ['public', 'private'], developer: false },
+    'crm.objects.tickets.read': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.tickets.sensitive.read': { user: ['public', 'private'], developer: false },
+    'crm.objects.tickets.sensitive.write': { user: ['public', 'private'], developer: false },
+    'crm.objects.tickets.write': {
+      portal: ['public', 'private'],
+      user: ['public', 'private'],
+      developer: false,
+    },
+    'crm.objects.users.read': { portal: ['public', 'private'], developer: false },
+    'crm.objects.users.write': { portal: ['public', 'private'], developer: false },
+    'e-commerce': { portal: ['public', 'private'], developer: false },
+    'media_bridge.read': { portal: ['public', 'private'], developer: false },
+    oauth: { portal: ['public', 'private'], user: ['public', 'private'], developer: false },
+    'revenue.contracts.read': { portal: ['public', 'private'], developer: false },
+    'tickets.highly_sensitive.v2': { portal: ['private'], developer: false },
+    'tickets.sensitive.v2': { portal: ['private'], developer: false },
+  },
+}
+
+export const ErrorResponse = {
+  description: 'An error occurred.',
+  content: { '*/*': { schema: resolver(Schema.toStandardSchemaV1(ErrorSchema)), example: null } },
+}

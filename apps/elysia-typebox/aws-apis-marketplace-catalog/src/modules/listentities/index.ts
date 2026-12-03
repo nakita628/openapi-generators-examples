@@ -1,0 +1,68 @@
+import { Elysia } from 'elysia'
+import {
+  ARNSchema,
+  AccessDeniedExceptionSchema,
+  DateTimeISO8601Schema,
+  EntityNameStringSchema,
+  EntitySummarySchema,
+  EntitySummaryListSchema,
+  EntityTypeSchema,
+  FilterSchema,
+  FilterNameSchema,
+  FilterValueContentSchema,
+  InternalServiceExceptionSchema,
+  ListEntitiesResponseSchema,
+  NextTokenSchema,
+  ResourceIdSchema,
+  ResourceNotFoundExceptionSchema,
+  SortBySchema,
+  SortOrderSchema,
+  ThrottlingExceptionSchema,
+  ValidationExceptionSchema,
+  ValueListSchema,
+  VisibilityValueSchema,
+} from '../../components/schemas'
+import { ListentitiesModel } from './model'
+
+export const listentities = new Elysia()
+  .model({
+    ARN: ARNSchema,
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    DateTimeISO8601: DateTimeISO8601Schema,
+    EntityNameString: EntityNameStringSchema,
+    EntitySummary: EntitySummarySchema,
+    EntitySummaryList: EntitySummaryListSchema,
+    EntityType: EntityTypeSchema,
+    Filter: FilterSchema,
+    FilterName: FilterNameSchema,
+    FilterValueContent: FilterValueContentSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    ListEntitiesResponse: ListEntitiesResponseSchema,
+    NextToken: NextTokenSchema,
+    ResourceId: ResourceIdSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    SortBy: SortBySchema,
+    SortOrder: SortOrderSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+    ValueList: ValueListSchema,
+    VisibilityValue: VisibilityValueSchema,
+  })
+  .post('/ListEntities', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: ListentitiesModel.ListEntitiesQuery,
+    headers: ListentitiesModel.ListEntitiesHeaders,
+    body: ListentitiesModel.ListEntitiesBody,
+    response: {
+      200: 'ListEntitiesResponse',
+      480: 'InternalServiceException',
+      481: 'AccessDeniedException',
+      482: 'ValidationException',
+      483: 'ResourceNotFoundException',
+      484: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description: 'Provides the list of entities of a given type.',
+      operationId: 'ListEntities',
+    },
+  })

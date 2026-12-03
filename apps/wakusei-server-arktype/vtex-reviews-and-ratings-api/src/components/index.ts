@@ -1,0 +1,28 @@
+import { type } from 'arktype'
+
+export const SaveMultipleReviewsRequestSchema = type({
+  approved: type('boolean').describe('If the review was approved (`true`) or not (`false`).'),
+  'id?': type('string').describe('Review ID.'),
+  productId: type('string').describe('Product ID.'),
+  rating: type('number').describe('Customer rating.'),
+  reviewerName: type('string').describe('Reviewer name.'),
+  text: type('string').describe("Review's text."),
+  title: type('string').describe("Review's title."),
+  verifiedPurchaser: type('boolean').describe(
+    'If the reviewer is a verified purchaser (`true`) or not (`false`).',
+  ),
+})
+
+export type SaveMultipleReviewsRequestSchema = typeof SaveMultipleReviewsRequestSchema.infer
+
+export const SaveReviewRequestSchema = type({
+  productId: type('string').describe('Product ID.'),
+  rating: type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+    'Customer rating.',
+  ),
+  reviewerName: type('string').describe('Reviewer name.'),
+  text: type('string').describe("Review's text."),
+  title: type('string').describe("Review's title."),
+})
+
+export type SaveReviewRequestSchema = typeof SaveReviewRequestSchema.infer

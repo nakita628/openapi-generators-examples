@@ -1,0 +1,58 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetAwsposeidonserviceV20151101Associateconfigurationitemstoapplication } from './modules/xAmzTargetAwsposeidonserviceV20151101Associateconfigurationitemstoapplication'
+import { xAmzTargetAwsposeidonserviceV20151101Batchdeleteimportdata } from './modules/xAmzTargetAwsposeidonserviceV20151101Batchdeleteimportdata'
+import { xAmzTargetAwsposeidonserviceV20151101Createapplication } from './modules/xAmzTargetAwsposeidonserviceV20151101Createapplication'
+import { xAmzTargetAwsposeidonserviceV20151101Createtags } from './modules/xAmzTargetAwsposeidonserviceV20151101Createtags'
+import { xAmzTargetAwsposeidonserviceV20151101Deleteapplications } from './modules/xAmzTargetAwsposeidonserviceV20151101Deleteapplications'
+import { xAmzTargetAwsposeidonserviceV20151101Deletetags } from './modules/xAmzTargetAwsposeidonserviceV20151101Deletetags'
+import { xAmzTargetAwsposeidonserviceV20151101Describeagents } from './modules/xAmzTargetAwsposeidonserviceV20151101Describeagents'
+import { xAmzTargetAwsposeidonserviceV20151101Describeconfigurations } from './modules/xAmzTargetAwsposeidonserviceV20151101Describeconfigurations'
+import { xAmzTargetAwsposeidonserviceV20151101Describecontinuousexports } from './modules/xAmzTargetAwsposeidonserviceV20151101Describecontinuousexports'
+import { xAmzTargetAwsposeidonserviceV20151101Describeexportconfigurations } from './modules/xAmzTargetAwsposeidonserviceV20151101Describeexportconfigurations'
+import { xAmzTargetAwsposeidonserviceV20151101Describeexporttasks } from './modules/xAmzTargetAwsposeidonserviceV20151101Describeexporttasks'
+import { xAmzTargetAwsposeidonserviceV20151101Describeimporttasks } from './modules/xAmzTargetAwsposeidonserviceV20151101Describeimporttasks'
+import { xAmzTargetAwsposeidonserviceV20151101Describetags } from './modules/xAmzTargetAwsposeidonserviceV20151101Describetags'
+import { xAmzTargetAwsposeidonserviceV20151101Disassociateconfigurationitemsfromapplication } from './modules/xAmzTargetAwsposeidonserviceV20151101Disassociateconfigurationitemsfromapplication'
+import { xAmzTargetAwsposeidonserviceV20151101Exportconfigurations } from './modules/xAmzTargetAwsposeidonserviceV20151101Exportconfigurations'
+import { xAmzTargetAwsposeidonserviceV20151101Getdiscoverysummary } from './modules/xAmzTargetAwsposeidonserviceV20151101Getdiscoverysummary'
+import { xAmzTargetAwsposeidonserviceV20151101Listconfigurations } from './modules/xAmzTargetAwsposeidonserviceV20151101Listconfigurations'
+import { xAmzTargetAwsposeidonserviceV20151101Listserverneighbors } from './modules/xAmzTargetAwsposeidonserviceV20151101Listserverneighbors'
+import { xAmzTargetAwsposeidonserviceV20151101Startcontinuousexport } from './modules/xAmzTargetAwsposeidonserviceV20151101Startcontinuousexport'
+import { xAmzTargetAwsposeidonserviceV20151101Startdatacollectionbyagentids } from './modules/xAmzTargetAwsposeidonserviceV20151101Startdatacollectionbyagentids'
+import { xAmzTargetAwsposeidonserviceV20151101Startexporttask } from './modules/xAmzTargetAwsposeidonserviceV20151101Startexporttask'
+import { xAmzTargetAwsposeidonserviceV20151101Startimporttask } from './modules/xAmzTargetAwsposeidonserviceV20151101Startimporttask'
+import { xAmzTargetAwsposeidonserviceV20151101Stopcontinuousexport } from './modules/xAmzTargetAwsposeidonserviceV20151101Stopcontinuousexport'
+import { xAmzTargetAwsposeidonserviceV20151101Stopdatacollectionbyagentids } from './modules/xAmzTargetAwsposeidonserviceV20151101Stopdatacollectionbyagentids'
+import { xAmzTargetAwsposeidonserviceV20151101Updateapplication } from './modules/xAmzTargetAwsposeidonserviceV20151101Updateapplication'
+
+export const app = new Elysia()
+  .use(xAmzTargetAwsposeidonserviceV20151101Associateconfigurationitemstoapplication)
+  .use(xAmzTargetAwsposeidonserviceV20151101Batchdeleteimportdata)
+  .use(xAmzTargetAwsposeidonserviceV20151101Createapplication)
+  .use(xAmzTargetAwsposeidonserviceV20151101Createtags)
+  .use(xAmzTargetAwsposeidonserviceV20151101Deleteapplications)
+  .use(xAmzTargetAwsposeidonserviceV20151101Deletetags)
+  .use(xAmzTargetAwsposeidonserviceV20151101Describeagents)
+  .use(xAmzTargetAwsposeidonserviceV20151101Describeconfigurations)
+  .use(xAmzTargetAwsposeidonserviceV20151101Describecontinuousexports)
+  .use(xAmzTargetAwsposeidonserviceV20151101Describeexportconfigurations)
+  .use(xAmzTargetAwsposeidonserviceV20151101Describeexporttasks)
+  .use(xAmzTargetAwsposeidonserviceV20151101Describeimporttasks)
+  .use(xAmzTargetAwsposeidonserviceV20151101Describetags)
+  .use(xAmzTargetAwsposeidonserviceV20151101Disassociateconfigurationitemsfromapplication)
+  .use(xAmzTargetAwsposeidonserviceV20151101Exportconfigurations)
+  .use(xAmzTargetAwsposeidonserviceV20151101Getdiscoverysummary)
+  .use(xAmzTargetAwsposeidonserviceV20151101Listconfigurations)
+  .use(xAmzTargetAwsposeidonserviceV20151101Listserverneighbors)
+  .use(xAmzTargetAwsposeidonserviceV20151101Startcontinuousexport)
+  .use(xAmzTargetAwsposeidonserviceV20151101Startdatacollectionbyagentids)
+  .use(xAmzTargetAwsposeidonserviceV20151101Startexporttask)
+  .use(xAmzTargetAwsposeidonserviceV20151101Startimporttask)
+  .use(xAmzTargetAwsposeidonserviceV20151101Stopcontinuousexport)
+  .use(xAmzTargetAwsposeidonserviceV20151101Stopdatacollectionbyagentids)
+  .use(xAmzTargetAwsposeidonserviceV20151101Updateapplication)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

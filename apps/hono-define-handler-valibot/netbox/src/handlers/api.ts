@@ -1,0 +1,6289 @@
+import { Hono } from 'hono'
+import {
+  getApiAuthenticationCheckIndexHandler,
+  getApiCircuitsCircuitGroupAssignmentsIndexHandler,
+  putApiCircuitsCircuitGroupAssignmentsIndexHandler,
+  postApiCircuitsCircuitGroupAssignmentsIndexHandler,
+  deleteApiCircuitsCircuitGroupAssignmentsIndexHandler,
+  patchApiCircuitsCircuitGroupAssignmentsIndexHandler,
+  getApiCircuitsCircuitGroupAssignmentsIdIndexHandler,
+  putApiCircuitsCircuitGroupAssignmentsIdIndexHandler,
+  deleteApiCircuitsCircuitGroupAssignmentsIdIndexHandler,
+  patchApiCircuitsCircuitGroupAssignmentsIdIndexHandler,
+  getApiCircuitsCircuitGroupsIndexHandler,
+  putApiCircuitsCircuitGroupsIndexHandler,
+  postApiCircuitsCircuitGroupsIndexHandler,
+  deleteApiCircuitsCircuitGroupsIndexHandler,
+  patchApiCircuitsCircuitGroupsIndexHandler,
+  getApiCircuitsCircuitGroupsIdIndexHandler,
+  putApiCircuitsCircuitGroupsIdIndexHandler,
+  deleteApiCircuitsCircuitGroupsIdIndexHandler,
+  patchApiCircuitsCircuitGroupsIdIndexHandler,
+  getApiCircuitsCircuitTerminationsIndexHandler,
+  putApiCircuitsCircuitTerminationsIndexHandler,
+  postApiCircuitsCircuitTerminationsIndexHandler,
+  deleteApiCircuitsCircuitTerminationsIndexHandler,
+  patchApiCircuitsCircuitTerminationsIndexHandler,
+  getApiCircuitsCircuitTerminationsIdIndexHandler,
+  putApiCircuitsCircuitTerminationsIdIndexHandler,
+  deleteApiCircuitsCircuitTerminationsIdIndexHandler,
+  patchApiCircuitsCircuitTerminationsIdIndexHandler,
+  getApiCircuitsCircuitTerminationsIdPathsIndexHandler,
+  getApiCircuitsCircuitTypesIndexHandler,
+  putApiCircuitsCircuitTypesIndexHandler,
+  postApiCircuitsCircuitTypesIndexHandler,
+  deleteApiCircuitsCircuitTypesIndexHandler,
+  patchApiCircuitsCircuitTypesIndexHandler,
+  getApiCircuitsCircuitTypesIdIndexHandler,
+  putApiCircuitsCircuitTypesIdIndexHandler,
+  deleteApiCircuitsCircuitTypesIdIndexHandler,
+  patchApiCircuitsCircuitTypesIdIndexHandler,
+  getApiCircuitsCircuitsIndexHandler,
+  putApiCircuitsCircuitsIndexHandler,
+  postApiCircuitsCircuitsIndexHandler,
+  deleteApiCircuitsCircuitsIndexHandler,
+  patchApiCircuitsCircuitsIndexHandler,
+  getApiCircuitsCircuitsIdIndexHandler,
+  putApiCircuitsCircuitsIdIndexHandler,
+  deleteApiCircuitsCircuitsIdIndexHandler,
+  patchApiCircuitsCircuitsIdIndexHandler,
+  getApiCircuitsProviderAccountsIndexHandler,
+  putApiCircuitsProviderAccountsIndexHandler,
+  postApiCircuitsProviderAccountsIndexHandler,
+  deleteApiCircuitsProviderAccountsIndexHandler,
+  patchApiCircuitsProviderAccountsIndexHandler,
+  getApiCircuitsProviderAccountsIdIndexHandler,
+  putApiCircuitsProviderAccountsIdIndexHandler,
+  deleteApiCircuitsProviderAccountsIdIndexHandler,
+  patchApiCircuitsProviderAccountsIdIndexHandler,
+  getApiCircuitsProviderNetworksIndexHandler,
+  putApiCircuitsProviderNetworksIndexHandler,
+  postApiCircuitsProviderNetworksIndexHandler,
+  deleteApiCircuitsProviderNetworksIndexHandler,
+  patchApiCircuitsProviderNetworksIndexHandler,
+  getApiCircuitsProviderNetworksIdIndexHandler,
+  putApiCircuitsProviderNetworksIdIndexHandler,
+  deleteApiCircuitsProviderNetworksIdIndexHandler,
+  patchApiCircuitsProviderNetworksIdIndexHandler,
+  getApiCircuitsProvidersIndexHandler,
+  putApiCircuitsProvidersIndexHandler,
+  postApiCircuitsProvidersIndexHandler,
+  deleteApiCircuitsProvidersIndexHandler,
+  patchApiCircuitsProvidersIndexHandler,
+  getApiCircuitsProvidersIdIndexHandler,
+  putApiCircuitsProvidersIdIndexHandler,
+  deleteApiCircuitsProvidersIdIndexHandler,
+  patchApiCircuitsProvidersIdIndexHandler,
+  getApiCircuitsVirtualCircuitTerminationsIndexHandler,
+  putApiCircuitsVirtualCircuitTerminationsIndexHandler,
+  postApiCircuitsVirtualCircuitTerminationsIndexHandler,
+  deleteApiCircuitsVirtualCircuitTerminationsIndexHandler,
+  patchApiCircuitsVirtualCircuitTerminationsIndexHandler,
+  getApiCircuitsVirtualCircuitTerminationsIdIndexHandler,
+  putApiCircuitsVirtualCircuitTerminationsIdIndexHandler,
+  deleteApiCircuitsVirtualCircuitTerminationsIdIndexHandler,
+  patchApiCircuitsVirtualCircuitTerminationsIdIndexHandler,
+  getApiCircuitsVirtualCircuitTerminationsIdPathsIndexHandler,
+  getApiCircuitsVirtualCircuitTypesIndexHandler,
+  putApiCircuitsVirtualCircuitTypesIndexHandler,
+  postApiCircuitsVirtualCircuitTypesIndexHandler,
+  deleteApiCircuitsVirtualCircuitTypesIndexHandler,
+  patchApiCircuitsVirtualCircuitTypesIndexHandler,
+  getApiCircuitsVirtualCircuitTypesIdIndexHandler,
+  putApiCircuitsVirtualCircuitTypesIdIndexHandler,
+  deleteApiCircuitsVirtualCircuitTypesIdIndexHandler,
+  patchApiCircuitsVirtualCircuitTypesIdIndexHandler,
+  getApiCircuitsVirtualCircuitsIndexHandler,
+  putApiCircuitsVirtualCircuitsIndexHandler,
+  postApiCircuitsVirtualCircuitsIndexHandler,
+  deleteApiCircuitsVirtualCircuitsIndexHandler,
+  patchApiCircuitsVirtualCircuitsIndexHandler,
+  getApiCircuitsVirtualCircuitsIdIndexHandler,
+  putApiCircuitsVirtualCircuitsIdIndexHandler,
+  deleteApiCircuitsVirtualCircuitsIdIndexHandler,
+  patchApiCircuitsVirtualCircuitsIdIndexHandler,
+  getApiCoreBackgroundQueuesIndexHandler,
+  getApiCoreBackgroundQueuesNameIndexHandler,
+  getApiCoreBackgroundTasksIndexHandler,
+  getApiCoreBackgroundTasksIdIndexHandler,
+  postApiCoreBackgroundTasksIdDeleteIndexHandler,
+  postApiCoreBackgroundTasksIdEnqueueIndexHandler,
+  postApiCoreBackgroundTasksIdRequeueIndexHandler,
+  postApiCoreBackgroundTasksIdStopIndexHandler,
+  getApiCoreBackgroundWorkersIndexHandler,
+  getApiCoreBackgroundWorkersNameIndexHandler,
+  getApiCoreDataFilesIndexHandler,
+  getApiCoreDataFilesIdIndexHandler,
+  getApiCoreDataSourcesIndexHandler,
+  putApiCoreDataSourcesIndexHandler,
+  postApiCoreDataSourcesIndexHandler,
+  deleteApiCoreDataSourcesIndexHandler,
+  patchApiCoreDataSourcesIndexHandler,
+  getApiCoreDataSourcesIdIndexHandler,
+  putApiCoreDataSourcesIdIndexHandler,
+  deleteApiCoreDataSourcesIdIndexHandler,
+  patchApiCoreDataSourcesIdIndexHandler,
+  postApiCoreDataSourcesIdSyncIndexHandler,
+  getApiCoreJobsIndexHandler,
+  getApiCoreJobsIdIndexHandler,
+  getApiCoreObjectChangesIndexHandler,
+  getApiCoreObjectChangesIdIndexHandler,
+  getApiCoreObjectTypesIndexHandler,
+  getApiCoreObjectTypesIdIndexHandler,
+  getApiDcimCableBundlesIndexHandler,
+  putApiDcimCableBundlesIndexHandler,
+  postApiDcimCableBundlesIndexHandler,
+  deleteApiDcimCableBundlesIndexHandler,
+  patchApiDcimCableBundlesIndexHandler,
+  getApiDcimCableBundlesIdIndexHandler,
+  putApiDcimCableBundlesIdIndexHandler,
+  deleteApiDcimCableBundlesIdIndexHandler,
+  patchApiDcimCableBundlesIdIndexHandler,
+  getApiDcimCableTerminationsIndexHandler,
+  getApiDcimCableTerminationsIdIndexHandler,
+  getApiDcimCablesIndexHandler,
+  putApiDcimCablesIndexHandler,
+  postApiDcimCablesIndexHandler,
+  deleteApiDcimCablesIndexHandler,
+  patchApiDcimCablesIndexHandler,
+  getApiDcimCablesIdIndexHandler,
+  putApiDcimCablesIdIndexHandler,
+  deleteApiDcimCablesIdIndexHandler,
+  patchApiDcimCablesIdIndexHandler,
+  getApiDcimConnectedDeviceIndexHandler,
+  getApiDcimConsolePortTemplatesIndexHandler,
+  putApiDcimConsolePortTemplatesIndexHandler,
+  postApiDcimConsolePortTemplatesIndexHandler,
+  deleteApiDcimConsolePortTemplatesIndexHandler,
+  patchApiDcimConsolePortTemplatesIndexHandler,
+  getApiDcimConsolePortTemplatesIdIndexHandler,
+  putApiDcimConsolePortTemplatesIdIndexHandler,
+  deleteApiDcimConsolePortTemplatesIdIndexHandler,
+  patchApiDcimConsolePortTemplatesIdIndexHandler,
+  getApiDcimConsolePortsIndexHandler,
+  putApiDcimConsolePortsIndexHandler,
+  postApiDcimConsolePortsIndexHandler,
+  deleteApiDcimConsolePortsIndexHandler,
+  patchApiDcimConsolePortsIndexHandler,
+  getApiDcimConsolePortsIdIndexHandler,
+  putApiDcimConsolePortsIdIndexHandler,
+  deleteApiDcimConsolePortsIdIndexHandler,
+  patchApiDcimConsolePortsIdIndexHandler,
+  getApiDcimConsolePortsIdTraceIndexHandler,
+  getApiDcimConsoleServerPortTemplatesIndexHandler,
+  putApiDcimConsoleServerPortTemplatesIndexHandler,
+  postApiDcimConsoleServerPortTemplatesIndexHandler,
+  deleteApiDcimConsoleServerPortTemplatesIndexHandler,
+  patchApiDcimConsoleServerPortTemplatesIndexHandler,
+  getApiDcimConsoleServerPortTemplatesIdIndexHandler,
+  putApiDcimConsoleServerPortTemplatesIdIndexHandler,
+  deleteApiDcimConsoleServerPortTemplatesIdIndexHandler,
+  patchApiDcimConsoleServerPortTemplatesIdIndexHandler,
+  getApiDcimConsoleServerPortsIndexHandler,
+  putApiDcimConsoleServerPortsIndexHandler,
+  postApiDcimConsoleServerPortsIndexHandler,
+  deleteApiDcimConsoleServerPortsIndexHandler,
+  patchApiDcimConsoleServerPortsIndexHandler,
+  getApiDcimConsoleServerPortsIdIndexHandler,
+  putApiDcimConsoleServerPortsIdIndexHandler,
+  deleteApiDcimConsoleServerPortsIdIndexHandler,
+  patchApiDcimConsoleServerPortsIdIndexHandler,
+  getApiDcimConsoleServerPortsIdTraceIndexHandler,
+  getApiDcimCoolingFeedsIndexHandler,
+  putApiDcimCoolingFeedsIndexHandler,
+  postApiDcimCoolingFeedsIndexHandler,
+  deleteApiDcimCoolingFeedsIndexHandler,
+  patchApiDcimCoolingFeedsIndexHandler,
+  getApiDcimCoolingFeedsIdIndexHandler,
+  putApiDcimCoolingFeedsIdIndexHandler,
+  deleteApiDcimCoolingFeedsIdIndexHandler,
+  patchApiDcimCoolingFeedsIdIndexHandler,
+  getApiDcimCoolingIntakeTemplatesIndexHandler,
+  putApiDcimCoolingIntakeTemplatesIndexHandler,
+  postApiDcimCoolingIntakeTemplatesIndexHandler,
+  deleteApiDcimCoolingIntakeTemplatesIndexHandler,
+  patchApiDcimCoolingIntakeTemplatesIndexHandler,
+  getApiDcimCoolingIntakeTemplatesIdIndexHandler,
+  putApiDcimCoolingIntakeTemplatesIdIndexHandler,
+  deleteApiDcimCoolingIntakeTemplatesIdIndexHandler,
+  patchApiDcimCoolingIntakeTemplatesIdIndexHandler,
+  getApiDcimCoolingIntakesIndexHandler,
+  putApiDcimCoolingIntakesIndexHandler,
+  postApiDcimCoolingIntakesIndexHandler,
+  deleteApiDcimCoolingIntakesIndexHandler,
+  patchApiDcimCoolingIntakesIndexHandler,
+  getApiDcimCoolingIntakesIdIndexHandler,
+  putApiDcimCoolingIntakesIdIndexHandler,
+  deleteApiDcimCoolingIntakesIdIndexHandler,
+  patchApiDcimCoolingIntakesIdIndexHandler,
+  getApiDcimCoolingOutflowTemplatesIndexHandler,
+  putApiDcimCoolingOutflowTemplatesIndexHandler,
+  postApiDcimCoolingOutflowTemplatesIndexHandler,
+  deleteApiDcimCoolingOutflowTemplatesIndexHandler,
+  patchApiDcimCoolingOutflowTemplatesIndexHandler,
+  getApiDcimCoolingOutflowTemplatesIdIndexHandler,
+  putApiDcimCoolingOutflowTemplatesIdIndexHandler,
+  deleteApiDcimCoolingOutflowTemplatesIdIndexHandler,
+  patchApiDcimCoolingOutflowTemplatesIdIndexHandler,
+  getApiDcimCoolingOutflowsIndexHandler,
+  putApiDcimCoolingOutflowsIndexHandler,
+  postApiDcimCoolingOutflowsIndexHandler,
+  deleteApiDcimCoolingOutflowsIndexHandler,
+  patchApiDcimCoolingOutflowsIndexHandler,
+  getApiDcimCoolingOutflowsIdIndexHandler,
+  putApiDcimCoolingOutflowsIdIndexHandler,
+  deleteApiDcimCoolingOutflowsIdIndexHandler,
+  patchApiDcimCoolingOutflowsIdIndexHandler,
+  getApiDcimCoolingSourcesIndexHandler,
+  putApiDcimCoolingSourcesIndexHandler,
+  postApiDcimCoolingSourcesIndexHandler,
+  deleteApiDcimCoolingSourcesIndexHandler,
+  patchApiDcimCoolingSourcesIndexHandler,
+  getApiDcimCoolingSourcesIdIndexHandler,
+  putApiDcimCoolingSourcesIdIndexHandler,
+  deleteApiDcimCoolingSourcesIdIndexHandler,
+  patchApiDcimCoolingSourcesIdIndexHandler,
+  getApiDcimDeviceBayTemplatesIndexHandler,
+  putApiDcimDeviceBayTemplatesIndexHandler,
+  postApiDcimDeviceBayTemplatesIndexHandler,
+  deleteApiDcimDeviceBayTemplatesIndexHandler,
+  patchApiDcimDeviceBayTemplatesIndexHandler,
+  getApiDcimDeviceBayTemplatesIdIndexHandler,
+  putApiDcimDeviceBayTemplatesIdIndexHandler,
+  deleteApiDcimDeviceBayTemplatesIdIndexHandler,
+  patchApiDcimDeviceBayTemplatesIdIndexHandler,
+  getApiDcimDeviceBaysIndexHandler,
+  putApiDcimDeviceBaysIndexHandler,
+  postApiDcimDeviceBaysIndexHandler,
+  deleteApiDcimDeviceBaysIndexHandler,
+  patchApiDcimDeviceBaysIndexHandler,
+  getApiDcimDeviceBaysIdIndexHandler,
+  putApiDcimDeviceBaysIdIndexHandler,
+  deleteApiDcimDeviceBaysIdIndexHandler,
+  patchApiDcimDeviceBaysIdIndexHandler,
+  getApiDcimDeviceRolesIndexHandler,
+  putApiDcimDeviceRolesIndexHandler,
+  postApiDcimDeviceRolesIndexHandler,
+  deleteApiDcimDeviceRolesIndexHandler,
+  patchApiDcimDeviceRolesIndexHandler,
+  getApiDcimDeviceRolesIdIndexHandler,
+  putApiDcimDeviceRolesIdIndexHandler,
+  deleteApiDcimDeviceRolesIdIndexHandler,
+  patchApiDcimDeviceRolesIdIndexHandler,
+  getApiDcimDeviceTypesIndexHandler,
+  putApiDcimDeviceTypesIndexHandler,
+  postApiDcimDeviceTypesIndexHandler,
+  deleteApiDcimDeviceTypesIndexHandler,
+  patchApiDcimDeviceTypesIndexHandler,
+  getApiDcimDeviceTypesIdIndexHandler,
+  putApiDcimDeviceTypesIdIndexHandler,
+  deleteApiDcimDeviceTypesIdIndexHandler,
+  patchApiDcimDeviceTypesIdIndexHandler,
+  getApiDcimDevicesIndexHandler,
+  putApiDcimDevicesIndexHandler,
+  postApiDcimDevicesIndexHandler,
+  deleteApiDcimDevicesIndexHandler,
+  patchApiDcimDevicesIndexHandler,
+  getApiDcimDevicesIdIndexHandler,
+  putApiDcimDevicesIdIndexHandler,
+  deleteApiDcimDevicesIdIndexHandler,
+  patchApiDcimDevicesIdIndexHandler,
+  postApiDcimDevicesIdRenderConfigIndexHandler,
+  getApiDcimFrontPortTemplatesIndexHandler,
+  putApiDcimFrontPortTemplatesIndexHandler,
+  postApiDcimFrontPortTemplatesIndexHandler,
+  deleteApiDcimFrontPortTemplatesIndexHandler,
+  patchApiDcimFrontPortTemplatesIndexHandler,
+  getApiDcimFrontPortTemplatesIdIndexHandler,
+  putApiDcimFrontPortTemplatesIdIndexHandler,
+  deleteApiDcimFrontPortTemplatesIdIndexHandler,
+  patchApiDcimFrontPortTemplatesIdIndexHandler,
+  getApiDcimFrontPortsIndexHandler,
+  putApiDcimFrontPortsIndexHandler,
+  postApiDcimFrontPortsIndexHandler,
+  deleteApiDcimFrontPortsIndexHandler,
+  patchApiDcimFrontPortsIndexHandler,
+  getApiDcimFrontPortsIdIndexHandler,
+  putApiDcimFrontPortsIdIndexHandler,
+  deleteApiDcimFrontPortsIdIndexHandler,
+  patchApiDcimFrontPortsIdIndexHandler,
+  getApiDcimFrontPortsIdPathsIndexHandler,
+  getApiDcimInterfaceTemplatesIndexHandler,
+  putApiDcimInterfaceTemplatesIndexHandler,
+  postApiDcimInterfaceTemplatesIndexHandler,
+  deleteApiDcimInterfaceTemplatesIndexHandler,
+  patchApiDcimInterfaceTemplatesIndexHandler,
+  getApiDcimInterfaceTemplatesIdIndexHandler,
+  putApiDcimInterfaceTemplatesIdIndexHandler,
+  deleteApiDcimInterfaceTemplatesIdIndexHandler,
+  patchApiDcimInterfaceTemplatesIdIndexHandler,
+  getApiDcimInterfacesIndexHandler,
+  putApiDcimInterfacesIndexHandler,
+  postApiDcimInterfacesIndexHandler,
+  deleteApiDcimInterfacesIndexHandler,
+  patchApiDcimInterfacesIndexHandler,
+  getApiDcimInterfacesIdIndexHandler,
+  putApiDcimInterfacesIdIndexHandler,
+  deleteApiDcimInterfacesIdIndexHandler,
+  patchApiDcimInterfacesIdIndexHandler,
+  getApiDcimInterfacesIdTraceIndexHandler,
+  getApiDcimInventoryItemRolesIndexHandler,
+  putApiDcimInventoryItemRolesIndexHandler,
+  postApiDcimInventoryItemRolesIndexHandler,
+  deleteApiDcimInventoryItemRolesIndexHandler,
+  patchApiDcimInventoryItemRolesIndexHandler,
+  getApiDcimInventoryItemRolesIdIndexHandler,
+  putApiDcimInventoryItemRolesIdIndexHandler,
+  deleteApiDcimInventoryItemRolesIdIndexHandler,
+  patchApiDcimInventoryItemRolesIdIndexHandler,
+  getApiDcimInventoryItemTemplatesIndexHandler,
+  putApiDcimInventoryItemTemplatesIndexHandler,
+  postApiDcimInventoryItemTemplatesIndexHandler,
+  deleteApiDcimInventoryItemTemplatesIndexHandler,
+  patchApiDcimInventoryItemTemplatesIndexHandler,
+  getApiDcimInventoryItemTemplatesIdIndexHandler,
+  putApiDcimInventoryItemTemplatesIdIndexHandler,
+  deleteApiDcimInventoryItemTemplatesIdIndexHandler,
+  patchApiDcimInventoryItemTemplatesIdIndexHandler,
+  getApiDcimInventoryItemsIndexHandler,
+  putApiDcimInventoryItemsIndexHandler,
+  postApiDcimInventoryItemsIndexHandler,
+  deleteApiDcimInventoryItemsIndexHandler,
+  patchApiDcimInventoryItemsIndexHandler,
+  getApiDcimInventoryItemsIdIndexHandler,
+  putApiDcimInventoryItemsIdIndexHandler,
+  deleteApiDcimInventoryItemsIdIndexHandler,
+  patchApiDcimInventoryItemsIdIndexHandler,
+  getApiDcimLocationsIndexHandler,
+  putApiDcimLocationsIndexHandler,
+  postApiDcimLocationsIndexHandler,
+  deleteApiDcimLocationsIndexHandler,
+  patchApiDcimLocationsIndexHandler,
+  getApiDcimLocationsIdIndexHandler,
+  putApiDcimLocationsIdIndexHandler,
+  deleteApiDcimLocationsIdIndexHandler,
+  patchApiDcimLocationsIdIndexHandler,
+  getApiDcimMacAddressesIndexHandler,
+  putApiDcimMacAddressesIndexHandler,
+  postApiDcimMacAddressesIndexHandler,
+  deleteApiDcimMacAddressesIndexHandler,
+  patchApiDcimMacAddressesIndexHandler,
+  getApiDcimMacAddressesIdIndexHandler,
+  putApiDcimMacAddressesIdIndexHandler,
+  deleteApiDcimMacAddressesIdIndexHandler,
+  patchApiDcimMacAddressesIdIndexHandler,
+  getApiDcimManufacturersIndexHandler,
+  putApiDcimManufacturersIndexHandler,
+  postApiDcimManufacturersIndexHandler,
+  deleteApiDcimManufacturersIndexHandler,
+  patchApiDcimManufacturersIndexHandler,
+  getApiDcimManufacturersIdIndexHandler,
+  putApiDcimManufacturersIdIndexHandler,
+  deleteApiDcimManufacturersIdIndexHandler,
+  patchApiDcimManufacturersIdIndexHandler,
+  getApiDcimModuleBayTemplatesIndexHandler,
+  putApiDcimModuleBayTemplatesIndexHandler,
+  postApiDcimModuleBayTemplatesIndexHandler,
+  deleteApiDcimModuleBayTemplatesIndexHandler,
+  patchApiDcimModuleBayTemplatesIndexHandler,
+  getApiDcimModuleBayTemplatesIdIndexHandler,
+  putApiDcimModuleBayTemplatesIdIndexHandler,
+  deleteApiDcimModuleBayTemplatesIdIndexHandler,
+  patchApiDcimModuleBayTemplatesIdIndexHandler,
+  getApiDcimModuleBayTypesIndexHandler,
+  putApiDcimModuleBayTypesIndexHandler,
+  postApiDcimModuleBayTypesIndexHandler,
+  deleteApiDcimModuleBayTypesIndexHandler,
+  patchApiDcimModuleBayTypesIndexHandler,
+  getApiDcimModuleBayTypesIdIndexHandler,
+  putApiDcimModuleBayTypesIdIndexHandler,
+  deleteApiDcimModuleBayTypesIdIndexHandler,
+  patchApiDcimModuleBayTypesIdIndexHandler,
+  getApiDcimModuleBaysIndexHandler,
+  putApiDcimModuleBaysIndexHandler,
+  postApiDcimModuleBaysIndexHandler,
+  deleteApiDcimModuleBaysIndexHandler,
+  patchApiDcimModuleBaysIndexHandler,
+  getApiDcimModuleBaysIdIndexHandler,
+  putApiDcimModuleBaysIdIndexHandler,
+  deleteApiDcimModuleBaysIdIndexHandler,
+  patchApiDcimModuleBaysIdIndexHandler,
+  getApiDcimModuleTypeProfilesIndexHandler,
+  putApiDcimModuleTypeProfilesIndexHandler,
+  postApiDcimModuleTypeProfilesIndexHandler,
+  deleteApiDcimModuleTypeProfilesIndexHandler,
+  patchApiDcimModuleTypeProfilesIndexHandler,
+  getApiDcimModuleTypeProfilesIdIndexHandler,
+  putApiDcimModuleTypeProfilesIdIndexHandler,
+  deleteApiDcimModuleTypeProfilesIdIndexHandler,
+  patchApiDcimModuleTypeProfilesIdIndexHandler,
+  getApiDcimModuleTypesIndexHandler,
+  putApiDcimModuleTypesIndexHandler,
+  postApiDcimModuleTypesIndexHandler,
+  deleteApiDcimModuleTypesIndexHandler,
+  patchApiDcimModuleTypesIndexHandler,
+  getApiDcimModuleTypesIdIndexHandler,
+  putApiDcimModuleTypesIdIndexHandler,
+  deleteApiDcimModuleTypesIdIndexHandler,
+  patchApiDcimModuleTypesIdIndexHandler,
+  getApiDcimModulesIndexHandler,
+  putApiDcimModulesIndexHandler,
+  postApiDcimModulesIndexHandler,
+  deleteApiDcimModulesIndexHandler,
+  patchApiDcimModulesIndexHandler,
+  getApiDcimModulesIdIndexHandler,
+  putApiDcimModulesIdIndexHandler,
+  deleteApiDcimModulesIdIndexHandler,
+  patchApiDcimModulesIdIndexHandler,
+  getApiDcimPlatformsIndexHandler,
+  putApiDcimPlatformsIndexHandler,
+  postApiDcimPlatformsIndexHandler,
+  deleteApiDcimPlatformsIndexHandler,
+  patchApiDcimPlatformsIndexHandler,
+  getApiDcimPlatformsIdIndexHandler,
+  putApiDcimPlatformsIdIndexHandler,
+  deleteApiDcimPlatformsIdIndexHandler,
+  patchApiDcimPlatformsIdIndexHandler,
+  getApiDcimPowerFeedsIndexHandler,
+  putApiDcimPowerFeedsIndexHandler,
+  postApiDcimPowerFeedsIndexHandler,
+  deleteApiDcimPowerFeedsIndexHandler,
+  patchApiDcimPowerFeedsIndexHandler,
+  getApiDcimPowerFeedsIdIndexHandler,
+  putApiDcimPowerFeedsIdIndexHandler,
+  deleteApiDcimPowerFeedsIdIndexHandler,
+  patchApiDcimPowerFeedsIdIndexHandler,
+  getApiDcimPowerFeedsIdTraceIndexHandler,
+  getApiDcimPowerOutletTemplatesIndexHandler,
+  putApiDcimPowerOutletTemplatesIndexHandler,
+  postApiDcimPowerOutletTemplatesIndexHandler,
+  deleteApiDcimPowerOutletTemplatesIndexHandler,
+  patchApiDcimPowerOutletTemplatesIndexHandler,
+  getApiDcimPowerOutletTemplatesIdIndexHandler,
+  putApiDcimPowerOutletTemplatesIdIndexHandler,
+  deleteApiDcimPowerOutletTemplatesIdIndexHandler,
+  patchApiDcimPowerOutletTemplatesIdIndexHandler,
+  getApiDcimPowerOutletsIndexHandler,
+  putApiDcimPowerOutletsIndexHandler,
+  postApiDcimPowerOutletsIndexHandler,
+  deleteApiDcimPowerOutletsIndexHandler,
+  patchApiDcimPowerOutletsIndexHandler,
+  getApiDcimPowerOutletsIdIndexHandler,
+  putApiDcimPowerOutletsIdIndexHandler,
+  deleteApiDcimPowerOutletsIdIndexHandler,
+  patchApiDcimPowerOutletsIdIndexHandler,
+  getApiDcimPowerOutletsIdTraceIndexHandler,
+  getApiDcimPowerPanelsIndexHandler,
+  putApiDcimPowerPanelsIndexHandler,
+  postApiDcimPowerPanelsIndexHandler,
+  deleteApiDcimPowerPanelsIndexHandler,
+  patchApiDcimPowerPanelsIndexHandler,
+  getApiDcimPowerPanelsIdIndexHandler,
+  putApiDcimPowerPanelsIdIndexHandler,
+  deleteApiDcimPowerPanelsIdIndexHandler,
+  patchApiDcimPowerPanelsIdIndexHandler,
+  getApiDcimPowerPortTemplatesIndexHandler,
+  putApiDcimPowerPortTemplatesIndexHandler,
+  postApiDcimPowerPortTemplatesIndexHandler,
+  deleteApiDcimPowerPortTemplatesIndexHandler,
+  patchApiDcimPowerPortTemplatesIndexHandler,
+  getApiDcimPowerPortTemplatesIdIndexHandler,
+  putApiDcimPowerPortTemplatesIdIndexHandler,
+  deleteApiDcimPowerPortTemplatesIdIndexHandler,
+  patchApiDcimPowerPortTemplatesIdIndexHandler,
+  getApiDcimPowerPortsIndexHandler,
+  putApiDcimPowerPortsIndexHandler,
+  postApiDcimPowerPortsIndexHandler,
+  deleteApiDcimPowerPortsIndexHandler,
+  patchApiDcimPowerPortsIndexHandler,
+  getApiDcimPowerPortsIdIndexHandler,
+  putApiDcimPowerPortsIdIndexHandler,
+  deleteApiDcimPowerPortsIdIndexHandler,
+  patchApiDcimPowerPortsIdIndexHandler,
+  getApiDcimPowerPortsIdTraceIndexHandler,
+  getApiDcimRackGroupsIndexHandler,
+  putApiDcimRackGroupsIndexHandler,
+  postApiDcimRackGroupsIndexHandler,
+  deleteApiDcimRackGroupsIndexHandler,
+  patchApiDcimRackGroupsIndexHandler,
+  getApiDcimRackGroupsIdIndexHandler,
+  putApiDcimRackGroupsIdIndexHandler,
+  deleteApiDcimRackGroupsIdIndexHandler,
+  patchApiDcimRackGroupsIdIndexHandler,
+  getApiDcimRackReservationsIndexHandler,
+  putApiDcimRackReservationsIndexHandler,
+  postApiDcimRackReservationsIndexHandler,
+  deleteApiDcimRackReservationsIndexHandler,
+  patchApiDcimRackReservationsIndexHandler,
+  getApiDcimRackReservationsIdIndexHandler,
+  putApiDcimRackReservationsIdIndexHandler,
+  deleteApiDcimRackReservationsIdIndexHandler,
+  patchApiDcimRackReservationsIdIndexHandler,
+  getApiDcimRackRolesIndexHandler,
+  putApiDcimRackRolesIndexHandler,
+  postApiDcimRackRolesIndexHandler,
+  deleteApiDcimRackRolesIndexHandler,
+  patchApiDcimRackRolesIndexHandler,
+  getApiDcimRackRolesIdIndexHandler,
+  putApiDcimRackRolesIdIndexHandler,
+  deleteApiDcimRackRolesIdIndexHandler,
+  patchApiDcimRackRolesIdIndexHandler,
+  getApiDcimRackTypesIndexHandler,
+  putApiDcimRackTypesIndexHandler,
+  postApiDcimRackTypesIndexHandler,
+  deleteApiDcimRackTypesIndexHandler,
+  patchApiDcimRackTypesIndexHandler,
+  getApiDcimRackTypesIdIndexHandler,
+  putApiDcimRackTypesIdIndexHandler,
+  deleteApiDcimRackTypesIdIndexHandler,
+  patchApiDcimRackTypesIdIndexHandler,
+  getApiDcimRacksIndexHandler,
+  putApiDcimRacksIndexHandler,
+  postApiDcimRacksIndexHandler,
+  deleteApiDcimRacksIndexHandler,
+  patchApiDcimRacksIndexHandler,
+  getApiDcimRacksIdIndexHandler,
+  putApiDcimRacksIdIndexHandler,
+  deleteApiDcimRacksIdIndexHandler,
+  patchApiDcimRacksIdIndexHandler,
+  getApiDcimRacksIdElevationIndexHandler,
+  getApiDcimRearPortTemplatesIndexHandler,
+  putApiDcimRearPortTemplatesIndexHandler,
+  postApiDcimRearPortTemplatesIndexHandler,
+  deleteApiDcimRearPortTemplatesIndexHandler,
+  patchApiDcimRearPortTemplatesIndexHandler,
+  getApiDcimRearPortTemplatesIdIndexHandler,
+  putApiDcimRearPortTemplatesIdIndexHandler,
+  deleteApiDcimRearPortTemplatesIdIndexHandler,
+  patchApiDcimRearPortTemplatesIdIndexHandler,
+  getApiDcimRearPortsIndexHandler,
+  putApiDcimRearPortsIndexHandler,
+  postApiDcimRearPortsIndexHandler,
+  deleteApiDcimRearPortsIndexHandler,
+  patchApiDcimRearPortsIndexHandler,
+  getApiDcimRearPortsIdIndexHandler,
+  putApiDcimRearPortsIdIndexHandler,
+  deleteApiDcimRearPortsIdIndexHandler,
+  patchApiDcimRearPortsIdIndexHandler,
+  getApiDcimRearPortsIdPathsIndexHandler,
+  getApiDcimRegionsIndexHandler,
+  putApiDcimRegionsIndexHandler,
+  postApiDcimRegionsIndexHandler,
+  deleteApiDcimRegionsIndexHandler,
+  patchApiDcimRegionsIndexHandler,
+  getApiDcimRegionsIdIndexHandler,
+  putApiDcimRegionsIdIndexHandler,
+  deleteApiDcimRegionsIdIndexHandler,
+  patchApiDcimRegionsIdIndexHandler,
+  getApiDcimSiteGroupsIndexHandler,
+  putApiDcimSiteGroupsIndexHandler,
+  postApiDcimSiteGroupsIndexHandler,
+  deleteApiDcimSiteGroupsIndexHandler,
+  patchApiDcimSiteGroupsIndexHandler,
+  getApiDcimSiteGroupsIdIndexHandler,
+  putApiDcimSiteGroupsIdIndexHandler,
+  deleteApiDcimSiteGroupsIdIndexHandler,
+  patchApiDcimSiteGroupsIdIndexHandler,
+  getApiDcimSitesIndexHandler,
+  putApiDcimSitesIndexHandler,
+  postApiDcimSitesIndexHandler,
+  deleteApiDcimSitesIndexHandler,
+  patchApiDcimSitesIndexHandler,
+  getApiDcimSitesIdIndexHandler,
+  putApiDcimSitesIdIndexHandler,
+  deleteApiDcimSitesIdIndexHandler,
+  patchApiDcimSitesIdIndexHandler,
+  getApiDcimVirtualChassisIndexHandler,
+  putApiDcimVirtualChassisIndexHandler,
+  postApiDcimVirtualChassisIndexHandler,
+  deleteApiDcimVirtualChassisIndexHandler,
+  patchApiDcimVirtualChassisIndexHandler,
+  getApiDcimVirtualChassisIdIndexHandler,
+  putApiDcimVirtualChassisIdIndexHandler,
+  deleteApiDcimVirtualChassisIdIndexHandler,
+  patchApiDcimVirtualChassisIdIndexHandler,
+  getApiDcimVirtualDeviceContextsIndexHandler,
+  putApiDcimVirtualDeviceContextsIndexHandler,
+  postApiDcimVirtualDeviceContextsIndexHandler,
+  deleteApiDcimVirtualDeviceContextsIndexHandler,
+  patchApiDcimVirtualDeviceContextsIndexHandler,
+  getApiDcimVirtualDeviceContextsIdIndexHandler,
+  putApiDcimVirtualDeviceContextsIdIndexHandler,
+  deleteApiDcimVirtualDeviceContextsIdIndexHandler,
+  patchApiDcimVirtualDeviceContextsIdIndexHandler,
+  getApiExtrasBookmarksIndexHandler,
+  putApiExtrasBookmarksIndexHandler,
+  postApiExtrasBookmarksIndexHandler,
+  deleteApiExtrasBookmarksIndexHandler,
+  patchApiExtrasBookmarksIndexHandler,
+  getApiExtrasBookmarksIdIndexHandler,
+  putApiExtrasBookmarksIdIndexHandler,
+  deleteApiExtrasBookmarksIdIndexHandler,
+  patchApiExtrasBookmarksIdIndexHandler,
+  getApiExtrasConfigContextProfilesIndexHandler,
+  putApiExtrasConfigContextProfilesIndexHandler,
+  postApiExtrasConfigContextProfilesIndexHandler,
+  deleteApiExtrasConfigContextProfilesIndexHandler,
+  patchApiExtrasConfigContextProfilesIndexHandler,
+  getApiExtrasConfigContextProfilesIdIndexHandler,
+  putApiExtrasConfigContextProfilesIdIndexHandler,
+  deleteApiExtrasConfigContextProfilesIdIndexHandler,
+  patchApiExtrasConfigContextProfilesIdIndexHandler,
+  postApiExtrasConfigContextProfilesIdSyncIndexHandler,
+  getApiExtrasConfigContextsIndexHandler,
+  putApiExtrasConfigContextsIndexHandler,
+  postApiExtrasConfigContextsIndexHandler,
+  deleteApiExtrasConfigContextsIndexHandler,
+  patchApiExtrasConfigContextsIndexHandler,
+  getApiExtrasConfigContextsIdIndexHandler,
+  putApiExtrasConfigContextsIdIndexHandler,
+  deleteApiExtrasConfigContextsIdIndexHandler,
+  patchApiExtrasConfigContextsIdIndexHandler,
+  postApiExtrasConfigContextsIdSyncIndexHandler,
+  getApiExtrasConfigTemplatesIndexHandler,
+  putApiExtrasConfigTemplatesIndexHandler,
+  postApiExtrasConfigTemplatesIndexHandler,
+  deleteApiExtrasConfigTemplatesIndexHandler,
+  patchApiExtrasConfigTemplatesIndexHandler,
+  getApiExtrasConfigTemplatesIdIndexHandler,
+  putApiExtrasConfigTemplatesIdIndexHandler,
+  deleteApiExtrasConfigTemplatesIdIndexHandler,
+  patchApiExtrasConfigTemplatesIdIndexHandler,
+  postApiExtrasConfigTemplatesIdRenderIndexHandler,
+  postApiExtrasConfigTemplatesIdSyncIndexHandler,
+  getApiExtrasCustomFieldChoiceSetsIndexHandler,
+  putApiExtrasCustomFieldChoiceSetsIndexHandler,
+  postApiExtrasCustomFieldChoiceSetsIndexHandler,
+  deleteApiExtrasCustomFieldChoiceSetsIndexHandler,
+  patchApiExtrasCustomFieldChoiceSetsIndexHandler,
+  getApiExtrasCustomFieldChoiceSetsIdIndexHandler,
+  putApiExtrasCustomFieldChoiceSetsIdIndexHandler,
+  deleteApiExtrasCustomFieldChoiceSetsIdIndexHandler,
+  patchApiExtrasCustomFieldChoiceSetsIdIndexHandler,
+  getApiExtrasCustomFieldChoiceSetsIdChoicesIndexHandler,
+  getApiExtrasCustomFieldsIndexHandler,
+  putApiExtrasCustomFieldsIndexHandler,
+  postApiExtrasCustomFieldsIndexHandler,
+  deleteApiExtrasCustomFieldsIndexHandler,
+  patchApiExtrasCustomFieldsIndexHandler,
+  getApiExtrasCustomFieldsIdIndexHandler,
+  putApiExtrasCustomFieldsIdIndexHandler,
+  deleteApiExtrasCustomFieldsIdIndexHandler,
+  patchApiExtrasCustomFieldsIdIndexHandler,
+  getApiExtrasCustomLinksIndexHandler,
+  putApiExtrasCustomLinksIndexHandler,
+  postApiExtrasCustomLinksIndexHandler,
+  deleteApiExtrasCustomLinksIndexHandler,
+  patchApiExtrasCustomLinksIndexHandler,
+  getApiExtrasCustomLinksIdIndexHandler,
+  putApiExtrasCustomLinksIdIndexHandler,
+  deleteApiExtrasCustomLinksIdIndexHandler,
+  patchApiExtrasCustomLinksIdIndexHandler,
+  getApiExtrasDashboardIndexHandler,
+  putApiExtrasDashboardIndexHandler,
+  deleteApiExtrasDashboardIndexHandler,
+  patchApiExtrasDashboardIndexHandler,
+  getApiExtrasEventRulesIndexHandler,
+  putApiExtrasEventRulesIndexHandler,
+  postApiExtrasEventRulesIndexHandler,
+  deleteApiExtrasEventRulesIndexHandler,
+  patchApiExtrasEventRulesIndexHandler,
+  getApiExtrasEventRulesIdIndexHandler,
+  putApiExtrasEventRulesIdIndexHandler,
+  deleteApiExtrasEventRulesIdIndexHandler,
+  patchApiExtrasEventRulesIdIndexHandler,
+  getApiExtrasExportTemplatesIndexHandler,
+  putApiExtrasExportTemplatesIndexHandler,
+  postApiExtrasExportTemplatesIndexHandler,
+  deleteApiExtrasExportTemplatesIndexHandler,
+  patchApiExtrasExportTemplatesIndexHandler,
+  getApiExtrasExportTemplatesIdIndexHandler,
+  putApiExtrasExportTemplatesIdIndexHandler,
+  deleteApiExtrasExportTemplatesIdIndexHandler,
+  patchApiExtrasExportTemplatesIdIndexHandler,
+  postApiExtrasExportTemplatesIdSyncIndexHandler,
+  getApiExtrasImageAttachmentsIndexHandler,
+  putApiExtrasImageAttachmentsIndexHandler,
+  postApiExtrasImageAttachmentsIndexHandler,
+  deleteApiExtrasImageAttachmentsIndexHandler,
+  patchApiExtrasImageAttachmentsIndexHandler,
+  getApiExtrasImageAttachmentsIdIndexHandler,
+  putApiExtrasImageAttachmentsIdIndexHandler,
+  deleteApiExtrasImageAttachmentsIdIndexHandler,
+  patchApiExtrasImageAttachmentsIdIndexHandler,
+  getApiExtrasJournalEntriesIndexHandler,
+  putApiExtrasJournalEntriesIndexHandler,
+  postApiExtrasJournalEntriesIndexHandler,
+  deleteApiExtrasJournalEntriesIndexHandler,
+  patchApiExtrasJournalEntriesIndexHandler,
+  getApiExtrasJournalEntriesIdIndexHandler,
+  putApiExtrasJournalEntriesIdIndexHandler,
+  deleteApiExtrasJournalEntriesIdIndexHandler,
+  patchApiExtrasJournalEntriesIdIndexHandler,
+  getApiExtrasNotificationGroupsIndexHandler,
+  putApiExtrasNotificationGroupsIndexHandler,
+  postApiExtrasNotificationGroupsIndexHandler,
+  deleteApiExtrasNotificationGroupsIndexHandler,
+  patchApiExtrasNotificationGroupsIndexHandler,
+  getApiExtrasNotificationGroupsIdIndexHandler,
+  putApiExtrasNotificationGroupsIdIndexHandler,
+  deleteApiExtrasNotificationGroupsIdIndexHandler,
+  patchApiExtrasNotificationGroupsIdIndexHandler,
+  getApiExtrasNotificationsIndexHandler,
+  putApiExtrasNotificationsIndexHandler,
+  postApiExtrasNotificationsIndexHandler,
+  deleteApiExtrasNotificationsIndexHandler,
+  patchApiExtrasNotificationsIndexHandler,
+  getApiExtrasNotificationsIdIndexHandler,
+  putApiExtrasNotificationsIdIndexHandler,
+  deleteApiExtrasNotificationsIdIndexHandler,
+  patchApiExtrasNotificationsIdIndexHandler,
+  getApiExtrasSavedFiltersIndexHandler,
+  putApiExtrasSavedFiltersIndexHandler,
+  postApiExtrasSavedFiltersIndexHandler,
+  deleteApiExtrasSavedFiltersIndexHandler,
+  patchApiExtrasSavedFiltersIndexHandler,
+  getApiExtrasSavedFiltersIdIndexHandler,
+  putApiExtrasSavedFiltersIdIndexHandler,
+  deleteApiExtrasSavedFiltersIdIndexHandler,
+  patchApiExtrasSavedFiltersIdIndexHandler,
+  getApiExtrasScriptsIndexHandler,
+  getApiExtrasScriptsIdIndexHandler,
+  postApiExtrasScriptsIdIndexHandler,
+  postApiExtrasScriptsUploadIndexHandler,
+  putApiExtrasScriptsUploadIdIndexHandler,
+  patchApiExtrasScriptsUploadIdIndexHandler,
+  getApiExtrasSubscriptionsIndexHandler,
+  putApiExtrasSubscriptionsIndexHandler,
+  postApiExtrasSubscriptionsIndexHandler,
+  deleteApiExtrasSubscriptionsIndexHandler,
+  patchApiExtrasSubscriptionsIndexHandler,
+  getApiExtrasSubscriptionsIdIndexHandler,
+  putApiExtrasSubscriptionsIdIndexHandler,
+  deleteApiExtrasSubscriptionsIdIndexHandler,
+  patchApiExtrasSubscriptionsIdIndexHandler,
+  getApiExtrasTableConfigsIndexHandler,
+  putApiExtrasTableConfigsIndexHandler,
+  postApiExtrasTableConfigsIndexHandler,
+  deleteApiExtrasTableConfigsIndexHandler,
+  patchApiExtrasTableConfigsIndexHandler,
+  getApiExtrasTableConfigsIdIndexHandler,
+  putApiExtrasTableConfigsIdIndexHandler,
+  deleteApiExtrasTableConfigsIdIndexHandler,
+  patchApiExtrasTableConfigsIdIndexHandler,
+  getApiExtrasTaggedObjectsIndexHandler,
+  getApiExtrasTaggedObjectsIdIndexHandler,
+  getApiExtrasTagsIndexHandler,
+  putApiExtrasTagsIndexHandler,
+  postApiExtrasTagsIndexHandler,
+  deleteApiExtrasTagsIndexHandler,
+  patchApiExtrasTagsIndexHandler,
+  getApiExtrasTagsIdIndexHandler,
+  putApiExtrasTagsIdIndexHandler,
+  deleteApiExtrasTagsIdIndexHandler,
+  patchApiExtrasTagsIdIndexHandler,
+  getApiExtrasWebhooksIndexHandler,
+  putApiExtrasWebhooksIndexHandler,
+  postApiExtrasWebhooksIndexHandler,
+  deleteApiExtrasWebhooksIndexHandler,
+  patchApiExtrasWebhooksIndexHandler,
+  getApiExtrasWebhooksIdIndexHandler,
+  putApiExtrasWebhooksIdIndexHandler,
+  deleteApiExtrasWebhooksIdIndexHandler,
+  patchApiExtrasWebhooksIdIndexHandler,
+  getApiIpamAggregatesIndexHandler,
+  putApiIpamAggregatesIndexHandler,
+  postApiIpamAggregatesIndexHandler,
+  deleteApiIpamAggregatesIndexHandler,
+  patchApiIpamAggregatesIndexHandler,
+  getApiIpamAggregatesIdIndexHandler,
+  putApiIpamAggregatesIdIndexHandler,
+  deleteApiIpamAggregatesIdIndexHandler,
+  patchApiIpamAggregatesIdIndexHandler,
+  getApiIpamAsnRangesIndexHandler,
+  putApiIpamAsnRangesIndexHandler,
+  postApiIpamAsnRangesIndexHandler,
+  deleteApiIpamAsnRangesIndexHandler,
+  patchApiIpamAsnRangesIndexHandler,
+  getApiIpamAsnRangesIdIndexHandler,
+  putApiIpamAsnRangesIdIndexHandler,
+  deleteApiIpamAsnRangesIdIndexHandler,
+  patchApiIpamAsnRangesIdIndexHandler,
+  getApiIpamAsnRangesIdAvailableAsnsIndexHandler,
+  postApiIpamAsnRangesIdAvailableAsnsIndexHandler,
+  getApiIpamAsnsIndexHandler,
+  putApiIpamAsnsIndexHandler,
+  postApiIpamAsnsIndexHandler,
+  deleteApiIpamAsnsIndexHandler,
+  patchApiIpamAsnsIndexHandler,
+  getApiIpamAsnsIdIndexHandler,
+  putApiIpamAsnsIdIndexHandler,
+  deleteApiIpamAsnsIdIndexHandler,
+  patchApiIpamAsnsIdIndexHandler,
+  getApiIpamFhrpGroupAssignmentsIndexHandler,
+  putApiIpamFhrpGroupAssignmentsIndexHandler,
+  postApiIpamFhrpGroupAssignmentsIndexHandler,
+  deleteApiIpamFhrpGroupAssignmentsIndexHandler,
+  patchApiIpamFhrpGroupAssignmentsIndexHandler,
+  getApiIpamFhrpGroupAssignmentsIdIndexHandler,
+  putApiIpamFhrpGroupAssignmentsIdIndexHandler,
+  deleteApiIpamFhrpGroupAssignmentsIdIndexHandler,
+  patchApiIpamFhrpGroupAssignmentsIdIndexHandler,
+  getApiIpamFhrpGroupsIndexHandler,
+  putApiIpamFhrpGroupsIndexHandler,
+  postApiIpamFhrpGroupsIndexHandler,
+  deleteApiIpamFhrpGroupsIndexHandler,
+  patchApiIpamFhrpGroupsIndexHandler,
+  getApiIpamFhrpGroupsIdIndexHandler,
+  putApiIpamFhrpGroupsIdIndexHandler,
+  deleteApiIpamFhrpGroupsIdIndexHandler,
+  patchApiIpamFhrpGroupsIdIndexHandler,
+  getApiIpamIpAddressesIndexHandler,
+  putApiIpamIpAddressesIndexHandler,
+  postApiIpamIpAddressesIndexHandler,
+  deleteApiIpamIpAddressesIndexHandler,
+  patchApiIpamIpAddressesIndexHandler,
+  getApiIpamIpAddressesIdIndexHandler,
+  putApiIpamIpAddressesIdIndexHandler,
+  deleteApiIpamIpAddressesIdIndexHandler,
+  patchApiIpamIpAddressesIdIndexHandler,
+  getApiIpamIpRangesIndexHandler,
+  putApiIpamIpRangesIndexHandler,
+  postApiIpamIpRangesIndexHandler,
+  deleteApiIpamIpRangesIndexHandler,
+  patchApiIpamIpRangesIndexHandler,
+  getApiIpamIpRangesIdIndexHandler,
+  putApiIpamIpRangesIdIndexHandler,
+  deleteApiIpamIpRangesIdIndexHandler,
+  patchApiIpamIpRangesIdIndexHandler,
+  getApiIpamIpRangesIdAvailableIpsIndexHandler,
+  postApiIpamIpRangesIdAvailableIpsIndexHandler,
+  getApiIpamPrefixesIndexHandler,
+  putApiIpamPrefixesIndexHandler,
+  postApiIpamPrefixesIndexHandler,
+  deleteApiIpamPrefixesIndexHandler,
+  patchApiIpamPrefixesIndexHandler,
+  getApiIpamPrefixesIdIndexHandler,
+  putApiIpamPrefixesIdIndexHandler,
+  deleteApiIpamPrefixesIdIndexHandler,
+  patchApiIpamPrefixesIdIndexHandler,
+  getApiIpamPrefixesIdAvailableIpsIndexHandler,
+  postApiIpamPrefixesIdAvailableIpsIndexHandler,
+  getApiIpamPrefixesIdAvailablePrefixesIndexHandler,
+  postApiIpamPrefixesIdAvailablePrefixesIndexHandler,
+  getApiIpamRirsIndexHandler,
+  putApiIpamRirsIndexHandler,
+  postApiIpamRirsIndexHandler,
+  deleteApiIpamRirsIndexHandler,
+  patchApiIpamRirsIndexHandler,
+  getApiIpamRirsIdIndexHandler,
+  putApiIpamRirsIdIndexHandler,
+  deleteApiIpamRirsIdIndexHandler,
+  patchApiIpamRirsIdIndexHandler,
+  getApiIpamRolesIndexHandler,
+  putApiIpamRolesIndexHandler,
+  postApiIpamRolesIndexHandler,
+  deleteApiIpamRolesIndexHandler,
+  patchApiIpamRolesIndexHandler,
+  getApiIpamRolesIdIndexHandler,
+  putApiIpamRolesIdIndexHandler,
+  deleteApiIpamRolesIdIndexHandler,
+  patchApiIpamRolesIdIndexHandler,
+  getApiIpamRouteTargetsIndexHandler,
+  putApiIpamRouteTargetsIndexHandler,
+  postApiIpamRouteTargetsIndexHandler,
+  deleteApiIpamRouteTargetsIndexHandler,
+  patchApiIpamRouteTargetsIndexHandler,
+  getApiIpamRouteTargetsIdIndexHandler,
+  putApiIpamRouteTargetsIdIndexHandler,
+  deleteApiIpamRouteTargetsIdIndexHandler,
+  patchApiIpamRouteTargetsIdIndexHandler,
+  getApiIpamServiceTemplatesIndexHandler,
+  putApiIpamServiceTemplatesIndexHandler,
+  postApiIpamServiceTemplatesIndexHandler,
+  deleteApiIpamServiceTemplatesIndexHandler,
+  patchApiIpamServiceTemplatesIndexHandler,
+  getApiIpamServiceTemplatesIdIndexHandler,
+  putApiIpamServiceTemplatesIdIndexHandler,
+  deleteApiIpamServiceTemplatesIdIndexHandler,
+  patchApiIpamServiceTemplatesIdIndexHandler,
+  getApiIpamServicesIndexHandler,
+  putApiIpamServicesIndexHandler,
+  postApiIpamServicesIndexHandler,
+  deleteApiIpamServicesIndexHandler,
+  patchApiIpamServicesIndexHandler,
+  getApiIpamServicesIdIndexHandler,
+  putApiIpamServicesIdIndexHandler,
+  deleteApiIpamServicesIdIndexHandler,
+  patchApiIpamServicesIdIndexHandler,
+  getApiIpamVlanGroupsIndexHandler,
+  putApiIpamVlanGroupsIndexHandler,
+  postApiIpamVlanGroupsIndexHandler,
+  deleteApiIpamVlanGroupsIndexHandler,
+  patchApiIpamVlanGroupsIndexHandler,
+  getApiIpamVlanGroupsIdIndexHandler,
+  putApiIpamVlanGroupsIdIndexHandler,
+  deleteApiIpamVlanGroupsIdIndexHandler,
+  patchApiIpamVlanGroupsIdIndexHandler,
+  getApiIpamVlanGroupsIdAvailableVlansIndexHandler,
+  postApiIpamVlanGroupsIdAvailableVlansIndexHandler,
+  getApiIpamVlanTranslationPoliciesIndexHandler,
+  putApiIpamVlanTranslationPoliciesIndexHandler,
+  postApiIpamVlanTranslationPoliciesIndexHandler,
+  deleteApiIpamVlanTranslationPoliciesIndexHandler,
+  patchApiIpamVlanTranslationPoliciesIndexHandler,
+  getApiIpamVlanTranslationPoliciesIdIndexHandler,
+  putApiIpamVlanTranslationPoliciesIdIndexHandler,
+  deleteApiIpamVlanTranslationPoliciesIdIndexHandler,
+  patchApiIpamVlanTranslationPoliciesIdIndexHandler,
+  getApiIpamVlanTranslationRulesIndexHandler,
+  putApiIpamVlanTranslationRulesIndexHandler,
+  postApiIpamVlanTranslationRulesIndexHandler,
+  deleteApiIpamVlanTranslationRulesIndexHandler,
+  patchApiIpamVlanTranslationRulesIndexHandler,
+  getApiIpamVlanTranslationRulesIdIndexHandler,
+  putApiIpamVlanTranslationRulesIdIndexHandler,
+  deleteApiIpamVlanTranslationRulesIdIndexHandler,
+  patchApiIpamVlanTranslationRulesIdIndexHandler,
+  getApiIpamVlansIndexHandler,
+  putApiIpamVlansIndexHandler,
+  postApiIpamVlansIndexHandler,
+  deleteApiIpamVlansIndexHandler,
+  patchApiIpamVlansIndexHandler,
+  getApiIpamVlansIdIndexHandler,
+  putApiIpamVlansIdIndexHandler,
+  deleteApiIpamVlansIdIndexHandler,
+  patchApiIpamVlansIdIndexHandler,
+  getApiIpamVrfsIndexHandler,
+  putApiIpamVrfsIndexHandler,
+  postApiIpamVrfsIndexHandler,
+  deleteApiIpamVrfsIndexHandler,
+  patchApiIpamVrfsIndexHandler,
+  getApiIpamVrfsIdIndexHandler,
+  putApiIpamVrfsIdIndexHandler,
+  deleteApiIpamVrfsIdIndexHandler,
+  patchApiIpamVrfsIdIndexHandler,
+  getApiSchemaIndexHandler,
+  getApiStatusIndexHandler,
+  getApiTenancyContactAssignmentsIndexHandler,
+  putApiTenancyContactAssignmentsIndexHandler,
+  postApiTenancyContactAssignmentsIndexHandler,
+  deleteApiTenancyContactAssignmentsIndexHandler,
+  patchApiTenancyContactAssignmentsIndexHandler,
+  getApiTenancyContactAssignmentsIdIndexHandler,
+  putApiTenancyContactAssignmentsIdIndexHandler,
+  deleteApiTenancyContactAssignmentsIdIndexHandler,
+  patchApiTenancyContactAssignmentsIdIndexHandler,
+  getApiTenancyContactGroupsIndexHandler,
+  putApiTenancyContactGroupsIndexHandler,
+  postApiTenancyContactGroupsIndexHandler,
+  deleteApiTenancyContactGroupsIndexHandler,
+  patchApiTenancyContactGroupsIndexHandler,
+  getApiTenancyContactGroupsIdIndexHandler,
+  putApiTenancyContactGroupsIdIndexHandler,
+  deleteApiTenancyContactGroupsIdIndexHandler,
+  patchApiTenancyContactGroupsIdIndexHandler,
+  getApiTenancyContactRolesIndexHandler,
+  putApiTenancyContactRolesIndexHandler,
+  postApiTenancyContactRolesIndexHandler,
+  deleteApiTenancyContactRolesIndexHandler,
+  patchApiTenancyContactRolesIndexHandler,
+  getApiTenancyContactRolesIdIndexHandler,
+  putApiTenancyContactRolesIdIndexHandler,
+  deleteApiTenancyContactRolesIdIndexHandler,
+  patchApiTenancyContactRolesIdIndexHandler,
+  getApiTenancyContactsIndexHandler,
+  putApiTenancyContactsIndexHandler,
+  postApiTenancyContactsIndexHandler,
+  deleteApiTenancyContactsIndexHandler,
+  patchApiTenancyContactsIndexHandler,
+  getApiTenancyContactsIdIndexHandler,
+  putApiTenancyContactsIdIndexHandler,
+  deleteApiTenancyContactsIdIndexHandler,
+  patchApiTenancyContactsIdIndexHandler,
+  getApiTenancyTenantGroupsIndexHandler,
+  putApiTenancyTenantGroupsIndexHandler,
+  postApiTenancyTenantGroupsIndexHandler,
+  deleteApiTenancyTenantGroupsIndexHandler,
+  patchApiTenancyTenantGroupsIndexHandler,
+  getApiTenancyTenantGroupsIdIndexHandler,
+  putApiTenancyTenantGroupsIdIndexHandler,
+  deleteApiTenancyTenantGroupsIdIndexHandler,
+  patchApiTenancyTenantGroupsIdIndexHandler,
+  getApiTenancyTenantsIndexHandler,
+  putApiTenancyTenantsIndexHandler,
+  postApiTenancyTenantsIndexHandler,
+  deleteApiTenancyTenantsIndexHandler,
+  patchApiTenancyTenantsIndexHandler,
+  getApiTenancyTenantsIdIndexHandler,
+  putApiTenancyTenantsIdIndexHandler,
+  deleteApiTenancyTenantsIdIndexHandler,
+  patchApiTenancyTenantsIdIndexHandler,
+  getApiUsersConfigIndexHandler,
+  getApiUsersGroupsIndexHandler,
+  putApiUsersGroupsIndexHandler,
+  postApiUsersGroupsIndexHandler,
+  deleteApiUsersGroupsIndexHandler,
+  patchApiUsersGroupsIndexHandler,
+  getApiUsersGroupsIdIndexHandler,
+  putApiUsersGroupsIdIndexHandler,
+  deleteApiUsersGroupsIdIndexHandler,
+  patchApiUsersGroupsIdIndexHandler,
+  getApiUsersOwnerGroupsIndexHandler,
+  putApiUsersOwnerGroupsIndexHandler,
+  postApiUsersOwnerGroupsIndexHandler,
+  deleteApiUsersOwnerGroupsIndexHandler,
+  patchApiUsersOwnerGroupsIndexHandler,
+  getApiUsersOwnerGroupsIdIndexHandler,
+  putApiUsersOwnerGroupsIdIndexHandler,
+  deleteApiUsersOwnerGroupsIdIndexHandler,
+  patchApiUsersOwnerGroupsIdIndexHandler,
+  getApiUsersOwnersIndexHandler,
+  putApiUsersOwnersIndexHandler,
+  postApiUsersOwnersIndexHandler,
+  deleteApiUsersOwnersIndexHandler,
+  patchApiUsersOwnersIndexHandler,
+  getApiUsersOwnersIdIndexHandler,
+  putApiUsersOwnersIdIndexHandler,
+  deleteApiUsersOwnersIdIndexHandler,
+  patchApiUsersOwnersIdIndexHandler,
+  getApiUsersPermissionsIndexHandler,
+  putApiUsersPermissionsIndexHandler,
+  postApiUsersPermissionsIndexHandler,
+  deleteApiUsersPermissionsIndexHandler,
+  patchApiUsersPermissionsIndexHandler,
+  getApiUsersPermissionsIdIndexHandler,
+  putApiUsersPermissionsIdIndexHandler,
+  deleteApiUsersPermissionsIdIndexHandler,
+  patchApiUsersPermissionsIdIndexHandler,
+  getApiUsersTokensIndexHandler,
+  putApiUsersTokensIndexHandler,
+  postApiUsersTokensIndexHandler,
+  deleteApiUsersTokensIndexHandler,
+  patchApiUsersTokensIndexHandler,
+  getApiUsersTokensIdIndexHandler,
+  putApiUsersTokensIdIndexHandler,
+  deleteApiUsersTokensIdIndexHandler,
+  patchApiUsersTokensIdIndexHandler,
+  postApiUsersTokensProvisionIndexHandler,
+  getApiUsersUsersIndexHandler,
+  putApiUsersUsersIndexHandler,
+  postApiUsersUsersIndexHandler,
+  deleteApiUsersUsersIndexHandler,
+  patchApiUsersUsersIndexHandler,
+  getApiUsersUsersIdIndexHandler,
+  putApiUsersUsersIdIndexHandler,
+  deleteApiUsersUsersIdIndexHandler,
+  patchApiUsersUsersIdIndexHandler,
+  getApiVirtualizationClusterGroupsIndexHandler,
+  putApiVirtualizationClusterGroupsIndexHandler,
+  postApiVirtualizationClusterGroupsIndexHandler,
+  deleteApiVirtualizationClusterGroupsIndexHandler,
+  patchApiVirtualizationClusterGroupsIndexHandler,
+  getApiVirtualizationClusterGroupsIdIndexHandler,
+  putApiVirtualizationClusterGroupsIdIndexHandler,
+  deleteApiVirtualizationClusterGroupsIdIndexHandler,
+  patchApiVirtualizationClusterGroupsIdIndexHandler,
+  getApiVirtualizationClusterTypesIndexHandler,
+  putApiVirtualizationClusterTypesIndexHandler,
+  postApiVirtualizationClusterTypesIndexHandler,
+  deleteApiVirtualizationClusterTypesIndexHandler,
+  patchApiVirtualizationClusterTypesIndexHandler,
+  getApiVirtualizationClusterTypesIdIndexHandler,
+  putApiVirtualizationClusterTypesIdIndexHandler,
+  deleteApiVirtualizationClusterTypesIdIndexHandler,
+  patchApiVirtualizationClusterTypesIdIndexHandler,
+  getApiVirtualizationClustersIndexHandler,
+  putApiVirtualizationClustersIndexHandler,
+  postApiVirtualizationClustersIndexHandler,
+  deleteApiVirtualizationClustersIndexHandler,
+  patchApiVirtualizationClustersIndexHandler,
+  getApiVirtualizationClustersIdIndexHandler,
+  putApiVirtualizationClustersIdIndexHandler,
+  deleteApiVirtualizationClustersIdIndexHandler,
+  patchApiVirtualizationClustersIdIndexHandler,
+  getApiVirtualizationInterfacesIndexHandler,
+  putApiVirtualizationInterfacesIndexHandler,
+  postApiVirtualizationInterfacesIndexHandler,
+  deleteApiVirtualizationInterfacesIndexHandler,
+  patchApiVirtualizationInterfacesIndexHandler,
+  getApiVirtualizationInterfacesIdIndexHandler,
+  putApiVirtualizationInterfacesIdIndexHandler,
+  deleteApiVirtualizationInterfacesIdIndexHandler,
+  patchApiVirtualizationInterfacesIdIndexHandler,
+  getApiVirtualizationVirtualDisksIndexHandler,
+  putApiVirtualizationVirtualDisksIndexHandler,
+  postApiVirtualizationVirtualDisksIndexHandler,
+  deleteApiVirtualizationVirtualDisksIndexHandler,
+  patchApiVirtualizationVirtualDisksIndexHandler,
+  getApiVirtualizationVirtualDisksIdIndexHandler,
+  putApiVirtualizationVirtualDisksIdIndexHandler,
+  deleteApiVirtualizationVirtualDisksIdIndexHandler,
+  patchApiVirtualizationVirtualDisksIdIndexHandler,
+  getApiVirtualizationVirtualMachineTypesIndexHandler,
+  putApiVirtualizationVirtualMachineTypesIndexHandler,
+  postApiVirtualizationVirtualMachineTypesIndexHandler,
+  deleteApiVirtualizationVirtualMachineTypesIndexHandler,
+  patchApiVirtualizationVirtualMachineTypesIndexHandler,
+  getApiVirtualizationVirtualMachineTypesIdIndexHandler,
+  putApiVirtualizationVirtualMachineTypesIdIndexHandler,
+  deleteApiVirtualizationVirtualMachineTypesIdIndexHandler,
+  patchApiVirtualizationVirtualMachineTypesIdIndexHandler,
+  getApiVirtualizationVirtualMachinesIndexHandler,
+  putApiVirtualizationVirtualMachinesIndexHandler,
+  postApiVirtualizationVirtualMachinesIndexHandler,
+  deleteApiVirtualizationVirtualMachinesIndexHandler,
+  patchApiVirtualizationVirtualMachinesIndexHandler,
+  getApiVirtualizationVirtualMachinesIdIndexHandler,
+  putApiVirtualizationVirtualMachinesIdIndexHandler,
+  deleteApiVirtualizationVirtualMachinesIdIndexHandler,
+  patchApiVirtualizationVirtualMachinesIdIndexHandler,
+  postApiVirtualizationVirtualMachinesIdRenderConfigIndexHandler,
+  getApiVpnIkePoliciesIndexHandler,
+  putApiVpnIkePoliciesIndexHandler,
+  postApiVpnIkePoliciesIndexHandler,
+  deleteApiVpnIkePoliciesIndexHandler,
+  patchApiVpnIkePoliciesIndexHandler,
+  getApiVpnIkePoliciesIdIndexHandler,
+  putApiVpnIkePoliciesIdIndexHandler,
+  deleteApiVpnIkePoliciesIdIndexHandler,
+  patchApiVpnIkePoliciesIdIndexHandler,
+  getApiVpnIkeProposalsIndexHandler,
+  putApiVpnIkeProposalsIndexHandler,
+  postApiVpnIkeProposalsIndexHandler,
+  deleteApiVpnIkeProposalsIndexHandler,
+  patchApiVpnIkeProposalsIndexHandler,
+  getApiVpnIkeProposalsIdIndexHandler,
+  putApiVpnIkeProposalsIdIndexHandler,
+  deleteApiVpnIkeProposalsIdIndexHandler,
+  patchApiVpnIkeProposalsIdIndexHandler,
+  getApiVpnIpsecPoliciesIndexHandler,
+  putApiVpnIpsecPoliciesIndexHandler,
+  postApiVpnIpsecPoliciesIndexHandler,
+  deleteApiVpnIpsecPoliciesIndexHandler,
+  patchApiVpnIpsecPoliciesIndexHandler,
+  getApiVpnIpsecPoliciesIdIndexHandler,
+  putApiVpnIpsecPoliciesIdIndexHandler,
+  deleteApiVpnIpsecPoliciesIdIndexHandler,
+  patchApiVpnIpsecPoliciesIdIndexHandler,
+  getApiVpnIpsecProfilesIndexHandler,
+  putApiVpnIpsecProfilesIndexHandler,
+  postApiVpnIpsecProfilesIndexHandler,
+  deleteApiVpnIpsecProfilesIndexHandler,
+  patchApiVpnIpsecProfilesIndexHandler,
+  getApiVpnIpsecProfilesIdIndexHandler,
+  putApiVpnIpsecProfilesIdIndexHandler,
+  deleteApiVpnIpsecProfilesIdIndexHandler,
+  patchApiVpnIpsecProfilesIdIndexHandler,
+  getApiVpnIpsecProposalsIndexHandler,
+  putApiVpnIpsecProposalsIndexHandler,
+  postApiVpnIpsecProposalsIndexHandler,
+  deleteApiVpnIpsecProposalsIndexHandler,
+  patchApiVpnIpsecProposalsIndexHandler,
+  getApiVpnIpsecProposalsIdIndexHandler,
+  putApiVpnIpsecProposalsIdIndexHandler,
+  deleteApiVpnIpsecProposalsIdIndexHandler,
+  patchApiVpnIpsecProposalsIdIndexHandler,
+  getApiVpnL2vpnTerminationsIndexHandler,
+  putApiVpnL2vpnTerminationsIndexHandler,
+  postApiVpnL2vpnTerminationsIndexHandler,
+  deleteApiVpnL2vpnTerminationsIndexHandler,
+  patchApiVpnL2vpnTerminationsIndexHandler,
+  getApiVpnL2vpnTerminationsIdIndexHandler,
+  putApiVpnL2vpnTerminationsIdIndexHandler,
+  deleteApiVpnL2vpnTerminationsIdIndexHandler,
+  patchApiVpnL2vpnTerminationsIdIndexHandler,
+  getApiVpnL2vpnsIndexHandler,
+  putApiVpnL2vpnsIndexHandler,
+  postApiVpnL2vpnsIndexHandler,
+  deleteApiVpnL2vpnsIndexHandler,
+  patchApiVpnL2vpnsIndexHandler,
+  getApiVpnL2vpnsIdIndexHandler,
+  putApiVpnL2vpnsIdIndexHandler,
+  deleteApiVpnL2vpnsIdIndexHandler,
+  patchApiVpnL2vpnsIdIndexHandler,
+  getApiVpnTunnelGroupsIndexHandler,
+  putApiVpnTunnelGroupsIndexHandler,
+  postApiVpnTunnelGroupsIndexHandler,
+  deleteApiVpnTunnelGroupsIndexHandler,
+  patchApiVpnTunnelGroupsIndexHandler,
+  getApiVpnTunnelGroupsIdIndexHandler,
+  putApiVpnTunnelGroupsIdIndexHandler,
+  deleteApiVpnTunnelGroupsIdIndexHandler,
+  patchApiVpnTunnelGroupsIdIndexHandler,
+  getApiVpnTunnelTerminationsIndexHandler,
+  putApiVpnTunnelTerminationsIndexHandler,
+  postApiVpnTunnelTerminationsIndexHandler,
+  deleteApiVpnTunnelTerminationsIndexHandler,
+  patchApiVpnTunnelTerminationsIndexHandler,
+  getApiVpnTunnelTerminationsIdIndexHandler,
+  putApiVpnTunnelTerminationsIdIndexHandler,
+  deleteApiVpnTunnelTerminationsIdIndexHandler,
+  patchApiVpnTunnelTerminationsIdIndexHandler,
+  getApiVpnTunnelsIndexHandler,
+  putApiVpnTunnelsIndexHandler,
+  postApiVpnTunnelsIndexHandler,
+  deleteApiVpnTunnelsIndexHandler,
+  patchApiVpnTunnelsIndexHandler,
+  getApiVpnTunnelsIdIndexHandler,
+  putApiVpnTunnelsIdIndexHandler,
+  deleteApiVpnTunnelsIdIndexHandler,
+  patchApiVpnTunnelsIdIndexHandler,
+  getApiWirelessWirelessLanGroupsIndexHandler,
+  putApiWirelessWirelessLanGroupsIndexHandler,
+  postApiWirelessWirelessLanGroupsIndexHandler,
+  deleteApiWirelessWirelessLanGroupsIndexHandler,
+  patchApiWirelessWirelessLanGroupsIndexHandler,
+  getApiWirelessWirelessLanGroupsIdIndexHandler,
+  putApiWirelessWirelessLanGroupsIdIndexHandler,
+  deleteApiWirelessWirelessLanGroupsIdIndexHandler,
+  patchApiWirelessWirelessLanGroupsIdIndexHandler,
+  getApiWirelessWirelessLansIndexHandler,
+  putApiWirelessWirelessLansIndexHandler,
+  postApiWirelessWirelessLansIndexHandler,
+  deleteApiWirelessWirelessLansIndexHandler,
+  patchApiWirelessWirelessLansIndexHandler,
+  getApiWirelessWirelessLansIdIndexHandler,
+  putApiWirelessWirelessLansIdIndexHandler,
+  deleteApiWirelessWirelessLansIdIndexHandler,
+  patchApiWirelessWirelessLansIdIndexHandler,
+  getApiWirelessWirelessLinksIndexHandler,
+  putApiWirelessWirelessLinksIndexHandler,
+  postApiWirelessWirelessLinksIndexHandler,
+  deleteApiWirelessWirelessLinksIndexHandler,
+  patchApiWirelessWirelessLinksIndexHandler,
+  getApiWirelessWirelessLinksIdIndexHandler,
+  putApiWirelessWirelessLinksIdIndexHandler,
+  deleteApiWirelessWirelessLinksIdIndexHandler,
+  patchApiWirelessWirelessLinksIdIndexHandler,
+} from '../routes'
+
+export const apiHandler = new Hono()
+  .get(
+    '/api/authentication-check/',
+    getApiAuthenticationCheckIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/circuit-group-assignments/',
+    getApiCircuitsCircuitGroupAssignmentsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/circuit-group-assignments/',
+    putApiCircuitsCircuitGroupAssignmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/circuits/circuit-group-assignments/',
+    postApiCircuitsCircuitGroupAssignmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/circuit-group-assignments/',
+    deleteApiCircuitsCircuitGroupAssignmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/circuit-group-assignments/',
+    patchApiCircuitsCircuitGroupAssignmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/circuit-group-assignments/:id/',
+    getApiCircuitsCircuitGroupAssignmentsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/circuit-group-assignments/:id/',
+    putApiCircuitsCircuitGroupAssignmentsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/circuit-group-assignments/:id/',
+    deleteApiCircuitsCircuitGroupAssignmentsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/circuit-group-assignments/:id/',
+    patchApiCircuitsCircuitGroupAssignmentsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/circuit-groups/',
+    getApiCircuitsCircuitGroupsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/circuit-groups/',
+    putApiCircuitsCircuitGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/circuits/circuit-groups/',
+    postApiCircuitsCircuitGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/circuit-groups/',
+    deleteApiCircuitsCircuitGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/circuit-groups/',
+    patchApiCircuitsCircuitGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/circuit-groups/:id/',
+    getApiCircuitsCircuitGroupsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/circuit-groups/:id/',
+    putApiCircuitsCircuitGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/circuit-groups/:id/',
+    deleteApiCircuitsCircuitGroupsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/circuit-groups/:id/',
+    patchApiCircuitsCircuitGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/circuit-terminations/',
+    getApiCircuitsCircuitTerminationsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/circuit-terminations/',
+    putApiCircuitsCircuitTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/circuits/circuit-terminations/',
+    postApiCircuitsCircuitTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/circuit-terminations/',
+    deleteApiCircuitsCircuitTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/circuit-terminations/',
+    patchApiCircuitsCircuitTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/circuit-terminations/:id/',
+    getApiCircuitsCircuitTerminationsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/circuit-terminations/:id/',
+    putApiCircuitsCircuitTerminationsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/circuit-terminations/:id/',
+    deleteApiCircuitsCircuitTerminationsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/circuit-terminations/:id/',
+    patchApiCircuitsCircuitTerminationsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/circuit-terminations/:id/paths/',
+    getApiCircuitsCircuitTerminationsIdPathsIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/circuit-types/',
+    getApiCircuitsCircuitTypesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/circuit-types/',
+    putApiCircuitsCircuitTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/circuits/circuit-types/',
+    postApiCircuitsCircuitTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/circuit-types/',
+    deleteApiCircuitsCircuitTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/circuit-types/',
+    patchApiCircuitsCircuitTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/circuit-types/:id/',
+    getApiCircuitsCircuitTypesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/circuit-types/:id/',
+    putApiCircuitsCircuitTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/circuit-types/:id/',
+    deleteApiCircuitsCircuitTypesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/circuit-types/:id/',
+    patchApiCircuitsCircuitTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/circuits/',
+    getApiCircuitsCircuitsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/circuits/',
+    putApiCircuitsCircuitsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/circuits/circuits/',
+    postApiCircuitsCircuitsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/circuits/',
+    deleteApiCircuitsCircuitsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/circuits/',
+    patchApiCircuitsCircuitsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/circuits/:id/',
+    getApiCircuitsCircuitsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/circuits/:id/',
+    putApiCircuitsCircuitsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/circuits/:id/',
+    deleteApiCircuitsCircuitsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/circuits/:id/',
+    patchApiCircuitsCircuitsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/provider-accounts/',
+    getApiCircuitsProviderAccountsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/provider-accounts/',
+    putApiCircuitsProviderAccountsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/circuits/provider-accounts/',
+    postApiCircuitsProviderAccountsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/provider-accounts/',
+    deleteApiCircuitsProviderAccountsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/provider-accounts/',
+    patchApiCircuitsProviderAccountsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/provider-accounts/:id/',
+    getApiCircuitsProviderAccountsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/provider-accounts/:id/',
+    putApiCircuitsProviderAccountsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/provider-accounts/:id/',
+    deleteApiCircuitsProviderAccountsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/provider-accounts/:id/',
+    patchApiCircuitsProviderAccountsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/provider-networks/',
+    getApiCircuitsProviderNetworksIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/provider-networks/',
+    putApiCircuitsProviderNetworksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/circuits/provider-networks/',
+    postApiCircuitsProviderNetworksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/provider-networks/',
+    deleteApiCircuitsProviderNetworksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/provider-networks/',
+    patchApiCircuitsProviderNetworksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/provider-networks/:id/',
+    getApiCircuitsProviderNetworksIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/provider-networks/:id/',
+    putApiCircuitsProviderNetworksIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/provider-networks/:id/',
+    deleteApiCircuitsProviderNetworksIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/provider-networks/:id/',
+    patchApiCircuitsProviderNetworksIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/providers/',
+    getApiCircuitsProvidersIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/providers/',
+    putApiCircuitsProvidersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/circuits/providers/',
+    postApiCircuitsProvidersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/providers/',
+    deleteApiCircuitsProvidersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/providers/',
+    patchApiCircuitsProvidersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/providers/:id/',
+    getApiCircuitsProvidersIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/providers/:id/',
+    putApiCircuitsProvidersIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/providers/:id/',
+    deleteApiCircuitsProvidersIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/providers/:id/',
+    patchApiCircuitsProvidersIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/virtual-circuit-terminations/',
+    getApiCircuitsVirtualCircuitTerminationsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/virtual-circuit-terminations/',
+    putApiCircuitsVirtualCircuitTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/circuits/virtual-circuit-terminations/',
+    postApiCircuitsVirtualCircuitTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/virtual-circuit-terminations/',
+    deleteApiCircuitsVirtualCircuitTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/virtual-circuit-terminations/',
+    patchApiCircuitsVirtualCircuitTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/virtual-circuit-terminations/:id/',
+    getApiCircuitsVirtualCircuitTerminationsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/virtual-circuit-terminations/:id/',
+    putApiCircuitsVirtualCircuitTerminationsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/virtual-circuit-terminations/:id/',
+    deleteApiCircuitsVirtualCircuitTerminationsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/virtual-circuit-terminations/:id/',
+    patchApiCircuitsVirtualCircuitTerminationsIdIndexHandler(
+      async (c, { param, form, json }) => { throw new Error('Not implemented') },
+    ),
+  )
+  .get(
+    '/api/circuits/virtual-circuit-terminations/:id/paths/',
+    getApiCircuitsVirtualCircuitTerminationsIdPathsIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/virtual-circuit-types/',
+    getApiCircuitsVirtualCircuitTypesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/virtual-circuit-types/',
+    putApiCircuitsVirtualCircuitTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/circuits/virtual-circuit-types/',
+    postApiCircuitsVirtualCircuitTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/virtual-circuit-types/',
+    deleteApiCircuitsVirtualCircuitTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/virtual-circuit-types/',
+    patchApiCircuitsVirtualCircuitTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/virtual-circuit-types/:id/',
+    getApiCircuitsVirtualCircuitTypesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/virtual-circuit-types/:id/',
+    putApiCircuitsVirtualCircuitTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/virtual-circuit-types/:id/',
+    deleteApiCircuitsVirtualCircuitTypesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/virtual-circuit-types/:id/',
+    patchApiCircuitsVirtualCircuitTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/virtual-circuits/',
+    getApiCircuitsVirtualCircuitsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/virtual-circuits/',
+    putApiCircuitsVirtualCircuitsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/circuits/virtual-circuits/',
+    postApiCircuitsVirtualCircuitsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/virtual-circuits/',
+    deleteApiCircuitsVirtualCircuitsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/virtual-circuits/',
+    patchApiCircuitsVirtualCircuitsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/circuits/virtual-circuits/:id/',
+    getApiCircuitsVirtualCircuitsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/circuits/virtual-circuits/:id/',
+    putApiCircuitsVirtualCircuitsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/circuits/virtual-circuits/:id/',
+    deleteApiCircuitsVirtualCircuitsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/circuits/virtual-circuits/:id/',
+    patchApiCircuitsVirtualCircuitsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/background-queues/',
+    getApiCoreBackgroundQueuesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/background-queues/:name/',
+    getApiCoreBackgroundQueuesNameIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/background-tasks/',
+    getApiCoreBackgroundTasksIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/background-tasks/:id/',
+    getApiCoreBackgroundTasksIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/core/background-tasks/:id/delete/',
+    postApiCoreBackgroundTasksIdDeleteIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/core/background-tasks/:id/enqueue/',
+    postApiCoreBackgroundTasksIdEnqueueIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/core/background-tasks/:id/requeue/',
+    postApiCoreBackgroundTasksIdRequeueIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/core/background-tasks/:id/stop/',
+    postApiCoreBackgroundTasksIdStopIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/background-workers/',
+    getApiCoreBackgroundWorkersIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/background-workers/:name/',
+    getApiCoreBackgroundWorkersNameIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/data-files/',
+    getApiCoreDataFilesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/data-files/:id/',
+    getApiCoreDataFilesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/data-sources/',
+    getApiCoreDataSourcesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/core/data-sources/',
+    putApiCoreDataSourcesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/core/data-sources/',
+    postApiCoreDataSourcesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/core/data-sources/',
+    deleteApiCoreDataSourcesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/core/data-sources/',
+    patchApiCoreDataSourcesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/data-sources/:id/',
+    getApiCoreDataSourcesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/core/data-sources/:id/',
+    putApiCoreDataSourcesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/core/data-sources/:id/',
+    deleteApiCoreDataSourcesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/core/data-sources/:id/',
+    patchApiCoreDataSourcesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/core/data-sources/:id/sync/',
+    postApiCoreDataSourcesIdSyncIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/jobs/',
+    getApiCoreJobsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/jobs/:id/',
+    getApiCoreJobsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/object-changes/',
+    getApiCoreObjectChangesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/object-changes/:id/',
+    getApiCoreObjectChangesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/object-types/',
+    getApiCoreObjectTypesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/core/object-types/:id/',
+    getApiCoreObjectTypesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cable-bundles/',
+    getApiDcimCableBundlesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cable-bundles/',
+    putApiDcimCableBundlesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/cable-bundles/',
+    postApiDcimCableBundlesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cable-bundles/',
+    deleteApiDcimCableBundlesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cable-bundles/',
+    patchApiDcimCableBundlesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cable-bundles/:id/',
+    getApiDcimCableBundlesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cable-bundles/:id/',
+    putApiDcimCableBundlesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cable-bundles/:id/',
+    deleteApiDcimCableBundlesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cable-bundles/:id/',
+    patchApiDcimCableBundlesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cable-terminations/',
+    getApiDcimCableTerminationsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cable-terminations/:id/',
+    getApiDcimCableTerminationsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cables/',
+    getApiDcimCablesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cables/',
+    putApiDcimCablesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/cables/',
+    postApiDcimCablesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cables/',
+    deleteApiDcimCablesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cables/',
+    patchApiDcimCablesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cables/:id/',
+    getApiDcimCablesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cables/:id/',
+    putApiDcimCablesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cables/:id/',
+    deleteApiDcimCablesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cables/:id/',
+    patchApiDcimCablesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/connected-device/',
+    getApiDcimConnectedDeviceIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/console-port-templates/',
+    getApiDcimConsolePortTemplatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/console-port-templates/',
+    putApiDcimConsolePortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/console-port-templates/',
+    postApiDcimConsolePortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/console-port-templates/',
+    deleteApiDcimConsolePortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/console-port-templates/',
+    patchApiDcimConsolePortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/console-port-templates/:id/',
+    getApiDcimConsolePortTemplatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/console-port-templates/:id/',
+    putApiDcimConsolePortTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/console-port-templates/:id/',
+    deleteApiDcimConsolePortTemplatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/console-port-templates/:id/',
+    patchApiDcimConsolePortTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/console-ports/',
+    getApiDcimConsolePortsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/console-ports/',
+    putApiDcimConsolePortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/console-ports/',
+    postApiDcimConsolePortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/console-ports/',
+    deleteApiDcimConsolePortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/console-ports/',
+    patchApiDcimConsolePortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/console-ports/:id/',
+    getApiDcimConsolePortsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/console-ports/:id/',
+    putApiDcimConsolePortsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/console-ports/:id/',
+    deleteApiDcimConsolePortsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/console-ports/:id/',
+    patchApiDcimConsolePortsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/console-ports/:id/trace/',
+    getApiDcimConsolePortsIdTraceIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/console-server-port-templates/',
+    getApiDcimConsoleServerPortTemplatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/console-server-port-templates/',
+    putApiDcimConsoleServerPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/console-server-port-templates/',
+    postApiDcimConsoleServerPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/console-server-port-templates/',
+    deleteApiDcimConsoleServerPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/console-server-port-templates/',
+    patchApiDcimConsoleServerPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/console-server-port-templates/:id/',
+    getApiDcimConsoleServerPortTemplatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/console-server-port-templates/:id/',
+    putApiDcimConsoleServerPortTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/console-server-port-templates/:id/',
+    deleteApiDcimConsoleServerPortTemplatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/console-server-port-templates/:id/',
+    patchApiDcimConsoleServerPortTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/console-server-ports/',
+    getApiDcimConsoleServerPortsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/console-server-ports/',
+    putApiDcimConsoleServerPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/console-server-ports/',
+    postApiDcimConsoleServerPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/console-server-ports/',
+    deleteApiDcimConsoleServerPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/console-server-ports/',
+    patchApiDcimConsoleServerPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/console-server-ports/:id/',
+    getApiDcimConsoleServerPortsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/console-server-ports/:id/',
+    putApiDcimConsoleServerPortsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/console-server-ports/:id/',
+    deleteApiDcimConsoleServerPortsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/console-server-ports/:id/',
+    patchApiDcimConsoleServerPortsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/console-server-ports/:id/trace/',
+    getApiDcimConsoleServerPortsIdTraceIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cooling-feeds/',
+    getApiDcimCoolingFeedsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cooling-feeds/',
+    putApiDcimCoolingFeedsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/cooling-feeds/',
+    postApiDcimCoolingFeedsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cooling-feeds/',
+    deleteApiDcimCoolingFeedsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cooling-feeds/',
+    patchApiDcimCoolingFeedsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cooling-feeds/:id/',
+    getApiDcimCoolingFeedsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cooling-feeds/:id/',
+    putApiDcimCoolingFeedsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cooling-feeds/:id/',
+    deleteApiDcimCoolingFeedsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cooling-feeds/:id/',
+    patchApiDcimCoolingFeedsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cooling-intake-templates/',
+    getApiDcimCoolingIntakeTemplatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cooling-intake-templates/',
+    putApiDcimCoolingIntakeTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/cooling-intake-templates/',
+    postApiDcimCoolingIntakeTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cooling-intake-templates/',
+    deleteApiDcimCoolingIntakeTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cooling-intake-templates/',
+    patchApiDcimCoolingIntakeTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cooling-intake-templates/:id/',
+    getApiDcimCoolingIntakeTemplatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cooling-intake-templates/:id/',
+    putApiDcimCoolingIntakeTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cooling-intake-templates/:id/',
+    deleteApiDcimCoolingIntakeTemplatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cooling-intake-templates/:id/',
+    patchApiDcimCoolingIntakeTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cooling-intakes/',
+    getApiDcimCoolingIntakesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cooling-intakes/',
+    putApiDcimCoolingIntakesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/cooling-intakes/',
+    postApiDcimCoolingIntakesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cooling-intakes/',
+    deleteApiDcimCoolingIntakesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cooling-intakes/',
+    patchApiDcimCoolingIntakesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cooling-intakes/:id/',
+    getApiDcimCoolingIntakesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cooling-intakes/:id/',
+    putApiDcimCoolingIntakesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cooling-intakes/:id/',
+    deleteApiDcimCoolingIntakesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cooling-intakes/:id/',
+    patchApiDcimCoolingIntakesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cooling-outflow-templates/',
+    getApiDcimCoolingOutflowTemplatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cooling-outflow-templates/',
+    putApiDcimCoolingOutflowTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/cooling-outflow-templates/',
+    postApiDcimCoolingOutflowTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cooling-outflow-templates/',
+    deleteApiDcimCoolingOutflowTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cooling-outflow-templates/',
+    patchApiDcimCoolingOutflowTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cooling-outflow-templates/:id/',
+    getApiDcimCoolingOutflowTemplatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cooling-outflow-templates/:id/',
+    putApiDcimCoolingOutflowTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cooling-outflow-templates/:id/',
+    deleteApiDcimCoolingOutflowTemplatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cooling-outflow-templates/:id/',
+    patchApiDcimCoolingOutflowTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cooling-outflows/',
+    getApiDcimCoolingOutflowsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cooling-outflows/',
+    putApiDcimCoolingOutflowsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/cooling-outflows/',
+    postApiDcimCoolingOutflowsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cooling-outflows/',
+    deleteApiDcimCoolingOutflowsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cooling-outflows/',
+    patchApiDcimCoolingOutflowsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cooling-outflows/:id/',
+    getApiDcimCoolingOutflowsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cooling-outflows/:id/',
+    putApiDcimCoolingOutflowsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cooling-outflows/:id/',
+    deleteApiDcimCoolingOutflowsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cooling-outflows/:id/',
+    patchApiDcimCoolingOutflowsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cooling-sources/',
+    getApiDcimCoolingSourcesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cooling-sources/',
+    putApiDcimCoolingSourcesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/cooling-sources/',
+    postApiDcimCoolingSourcesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cooling-sources/',
+    deleteApiDcimCoolingSourcesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cooling-sources/',
+    patchApiDcimCoolingSourcesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/cooling-sources/:id/',
+    getApiDcimCoolingSourcesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/cooling-sources/:id/',
+    putApiDcimCoolingSourcesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/cooling-sources/:id/',
+    deleteApiDcimCoolingSourcesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/cooling-sources/:id/',
+    patchApiDcimCoolingSourcesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/device-bay-templates/',
+    getApiDcimDeviceBayTemplatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/device-bay-templates/',
+    putApiDcimDeviceBayTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/device-bay-templates/',
+    postApiDcimDeviceBayTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/device-bay-templates/',
+    deleteApiDcimDeviceBayTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/device-bay-templates/',
+    patchApiDcimDeviceBayTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/device-bay-templates/:id/',
+    getApiDcimDeviceBayTemplatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/device-bay-templates/:id/',
+    putApiDcimDeviceBayTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/device-bay-templates/:id/',
+    deleteApiDcimDeviceBayTemplatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/device-bay-templates/:id/',
+    patchApiDcimDeviceBayTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/device-bays/',
+    getApiDcimDeviceBaysIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/device-bays/',
+    putApiDcimDeviceBaysIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/device-bays/',
+    postApiDcimDeviceBaysIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/device-bays/',
+    deleteApiDcimDeviceBaysIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/device-bays/',
+    patchApiDcimDeviceBaysIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/device-bays/:id/',
+    getApiDcimDeviceBaysIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/device-bays/:id/',
+    putApiDcimDeviceBaysIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/device-bays/:id/',
+    deleteApiDcimDeviceBaysIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/device-bays/:id/',
+    patchApiDcimDeviceBaysIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/device-roles/',
+    getApiDcimDeviceRolesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/device-roles/',
+    putApiDcimDeviceRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/device-roles/',
+    postApiDcimDeviceRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/device-roles/',
+    deleteApiDcimDeviceRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/device-roles/',
+    patchApiDcimDeviceRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/device-roles/:id/',
+    getApiDcimDeviceRolesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/device-roles/:id/',
+    putApiDcimDeviceRolesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/device-roles/:id/',
+    deleteApiDcimDeviceRolesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/device-roles/:id/',
+    patchApiDcimDeviceRolesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/device-types/',
+    getApiDcimDeviceTypesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/device-types/',
+    putApiDcimDeviceTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/device-types/',
+    postApiDcimDeviceTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/device-types/',
+    deleteApiDcimDeviceTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/device-types/',
+    patchApiDcimDeviceTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/device-types/:id/',
+    getApiDcimDeviceTypesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/device-types/:id/',
+    putApiDcimDeviceTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/device-types/:id/',
+    deleteApiDcimDeviceTypesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/device-types/:id/',
+    patchApiDcimDeviceTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/devices/',
+    getApiDcimDevicesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/devices/',
+    putApiDcimDevicesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/devices/',
+    postApiDcimDevicesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/devices/',
+    deleteApiDcimDevicesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/devices/',
+    patchApiDcimDevicesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/devices/:id/',
+    getApiDcimDevicesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/devices/:id/',
+    putApiDcimDevicesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/devices/:id/',
+    deleteApiDcimDevicesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/devices/:id/',
+    patchApiDcimDevicesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/devices/:id/render-config/',
+    postApiDcimDevicesIdRenderConfigIndexHandler(async (c, { param, query, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/front-port-templates/',
+    getApiDcimFrontPortTemplatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/front-port-templates/',
+    putApiDcimFrontPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/front-port-templates/',
+    postApiDcimFrontPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/front-port-templates/',
+    deleteApiDcimFrontPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/front-port-templates/',
+    patchApiDcimFrontPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/front-port-templates/:id/',
+    getApiDcimFrontPortTemplatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/front-port-templates/:id/',
+    putApiDcimFrontPortTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/front-port-templates/:id/',
+    deleteApiDcimFrontPortTemplatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/front-port-templates/:id/',
+    patchApiDcimFrontPortTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/front-ports/',
+    getApiDcimFrontPortsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/front-ports/',
+    putApiDcimFrontPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/front-ports/',
+    postApiDcimFrontPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/front-ports/',
+    deleteApiDcimFrontPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/front-ports/',
+    patchApiDcimFrontPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/front-ports/:id/',
+    getApiDcimFrontPortsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/front-ports/:id/',
+    putApiDcimFrontPortsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/front-ports/:id/',
+    deleteApiDcimFrontPortsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/front-ports/:id/',
+    patchApiDcimFrontPortsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/front-ports/:id/paths/',
+    getApiDcimFrontPortsIdPathsIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/interface-templates/',
+    getApiDcimInterfaceTemplatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/interface-templates/',
+    putApiDcimInterfaceTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/interface-templates/',
+    postApiDcimInterfaceTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/interface-templates/',
+    deleteApiDcimInterfaceTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/interface-templates/',
+    patchApiDcimInterfaceTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/interface-templates/:id/',
+    getApiDcimInterfaceTemplatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/interface-templates/:id/',
+    putApiDcimInterfaceTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/interface-templates/:id/',
+    deleteApiDcimInterfaceTemplatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/interface-templates/:id/',
+    patchApiDcimInterfaceTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/interfaces/',
+    getApiDcimInterfacesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/interfaces/',
+    putApiDcimInterfacesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/interfaces/',
+    postApiDcimInterfacesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/interfaces/',
+    deleteApiDcimInterfacesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/interfaces/',
+    patchApiDcimInterfacesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/interfaces/:id/',
+    getApiDcimInterfacesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/interfaces/:id/',
+    putApiDcimInterfacesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/interfaces/:id/',
+    deleteApiDcimInterfacesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/interfaces/:id/',
+    patchApiDcimInterfacesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/interfaces/:id/trace/',
+    getApiDcimInterfacesIdTraceIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/inventory-item-roles/',
+    getApiDcimInventoryItemRolesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/inventory-item-roles/',
+    putApiDcimInventoryItemRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/inventory-item-roles/',
+    postApiDcimInventoryItemRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/inventory-item-roles/',
+    deleteApiDcimInventoryItemRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/inventory-item-roles/',
+    patchApiDcimInventoryItemRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/inventory-item-roles/:id/',
+    getApiDcimInventoryItemRolesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/inventory-item-roles/:id/',
+    putApiDcimInventoryItemRolesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/inventory-item-roles/:id/',
+    deleteApiDcimInventoryItemRolesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/inventory-item-roles/:id/',
+    patchApiDcimInventoryItemRolesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/inventory-item-templates/',
+    getApiDcimInventoryItemTemplatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/inventory-item-templates/',
+    putApiDcimInventoryItemTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/inventory-item-templates/',
+    postApiDcimInventoryItemTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/inventory-item-templates/',
+    deleteApiDcimInventoryItemTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/inventory-item-templates/',
+    patchApiDcimInventoryItemTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/inventory-item-templates/:id/',
+    getApiDcimInventoryItemTemplatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/inventory-item-templates/:id/',
+    putApiDcimInventoryItemTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/inventory-item-templates/:id/',
+    deleteApiDcimInventoryItemTemplatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/inventory-item-templates/:id/',
+    patchApiDcimInventoryItemTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/inventory-items/',
+    getApiDcimInventoryItemsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/inventory-items/',
+    putApiDcimInventoryItemsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/inventory-items/',
+    postApiDcimInventoryItemsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/inventory-items/',
+    deleteApiDcimInventoryItemsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/inventory-items/',
+    patchApiDcimInventoryItemsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/inventory-items/:id/',
+    getApiDcimInventoryItemsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/inventory-items/:id/',
+    putApiDcimInventoryItemsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/inventory-items/:id/',
+    deleteApiDcimInventoryItemsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/inventory-items/:id/',
+    patchApiDcimInventoryItemsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/locations/',
+    getApiDcimLocationsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/locations/',
+    putApiDcimLocationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/locations/',
+    postApiDcimLocationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/locations/',
+    deleteApiDcimLocationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/locations/',
+    patchApiDcimLocationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/locations/:id/',
+    getApiDcimLocationsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/locations/:id/',
+    putApiDcimLocationsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/locations/:id/',
+    deleteApiDcimLocationsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/locations/:id/',
+    patchApiDcimLocationsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/mac-addresses/',
+    getApiDcimMacAddressesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/mac-addresses/',
+    putApiDcimMacAddressesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/mac-addresses/',
+    postApiDcimMacAddressesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/mac-addresses/',
+    deleteApiDcimMacAddressesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/mac-addresses/',
+    patchApiDcimMacAddressesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/mac-addresses/:id/',
+    getApiDcimMacAddressesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/mac-addresses/:id/',
+    putApiDcimMacAddressesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/mac-addresses/:id/',
+    deleteApiDcimMacAddressesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/mac-addresses/:id/',
+    patchApiDcimMacAddressesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/manufacturers/',
+    getApiDcimManufacturersIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/manufacturers/',
+    putApiDcimManufacturersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/manufacturers/',
+    postApiDcimManufacturersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/manufacturers/',
+    deleteApiDcimManufacturersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/manufacturers/',
+    patchApiDcimManufacturersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/manufacturers/:id/',
+    getApiDcimManufacturersIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/manufacturers/:id/',
+    putApiDcimManufacturersIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/manufacturers/:id/',
+    deleteApiDcimManufacturersIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/manufacturers/:id/',
+    patchApiDcimManufacturersIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/module-bay-templates/',
+    getApiDcimModuleBayTemplatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/module-bay-templates/',
+    putApiDcimModuleBayTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/module-bay-templates/',
+    postApiDcimModuleBayTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/module-bay-templates/',
+    deleteApiDcimModuleBayTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/module-bay-templates/',
+    patchApiDcimModuleBayTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/module-bay-templates/:id/',
+    getApiDcimModuleBayTemplatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/module-bay-templates/:id/',
+    putApiDcimModuleBayTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/module-bay-templates/:id/',
+    deleteApiDcimModuleBayTemplatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/module-bay-templates/:id/',
+    patchApiDcimModuleBayTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/module-bay-types/',
+    getApiDcimModuleBayTypesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/module-bay-types/',
+    putApiDcimModuleBayTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/module-bay-types/',
+    postApiDcimModuleBayTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/module-bay-types/',
+    deleteApiDcimModuleBayTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/module-bay-types/',
+    patchApiDcimModuleBayTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/module-bay-types/:id/',
+    getApiDcimModuleBayTypesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/module-bay-types/:id/',
+    putApiDcimModuleBayTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/module-bay-types/:id/',
+    deleteApiDcimModuleBayTypesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/module-bay-types/:id/',
+    patchApiDcimModuleBayTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/module-bays/',
+    getApiDcimModuleBaysIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/module-bays/',
+    putApiDcimModuleBaysIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/module-bays/',
+    postApiDcimModuleBaysIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/module-bays/',
+    deleteApiDcimModuleBaysIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/module-bays/',
+    patchApiDcimModuleBaysIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/module-bays/:id/',
+    getApiDcimModuleBaysIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/module-bays/:id/',
+    putApiDcimModuleBaysIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/module-bays/:id/',
+    deleteApiDcimModuleBaysIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/module-bays/:id/',
+    patchApiDcimModuleBaysIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/module-type-profiles/',
+    getApiDcimModuleTypeProfilesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/module-type-profiles/',
+    putApiDcimModuleTypeProfilesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/module-type-profiles/',
+    postApiDcimModuleTypeProfilesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/module-type-profiles/',
+    deleteApiDcimModuleTypeProfilesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/module-type-profiles/',
+    patchApiDcimModuleTypeProfilesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/module-type-profiles/:id/',
+    getApiDcimModuleTypeProfilesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/module-type-profiles/:id/',
+    putApiDcimModuleTypeProfilesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/module-type-profiles/:id/',
+    deleteApiDcimModuleTypeProfilesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/module-type-profiles/:id/',
+    patchApiDcimModuleTypeProfilesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/module-types/',
+    getApiDcimModuleTypesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/module-types/',
+    putApiDcimModuleTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/module-types/',
+    postApiDcimModuleTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/module-types/',
+    deleteApiDcimModuleTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/module-types/',
+    patchApiDcimModuleTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/module-types/:id/',
+    getApiDcimModuleTypesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/module-types/:id/',
+    putApiDcimModuleTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/module-types/:id/',
+    deleteApiDcimModuleTypesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/module-types/:id/',
+    patchApiDcimModuleTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/modules/',
+    getApiDcimModulesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/modules/',
+    putApiDcimModulesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/modules/',
+    postApiDcimModulesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/modules/',
+    deleteApiDcimModulesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/modules/',
+    patchApiDcimModulesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/modules/:id/',
+    getApiDcimModulesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/modules/:id/',
+    putApiDcimModulesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/modules/:id/',
+    deleteApiDcimModulesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/modules/:id/',
+    patchApiDcimModulesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/platforms/',
+    getApiDcimPlatformsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/platforms/',
+    putApiDcimPlatformsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/platforms/',
+    postApiDcimPlatformsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/platforms/',
+    deleteApiDcimPlatformsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/platforms/',
+    patchApiDcimPlatformsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/platforms/:id/',
+    getApiDcimPlatformsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/platforms/:id/',
+    putApiDcimPlatformsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/platforms/:id/',
+    deleteApiDcimPlatformsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/platforms/:id/',
+    patchApiDcimPlatformsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/power-feeds/',
+    getApiDcimPowerFeedsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/power-feeds/',
+    putApiDcimPowerFeedsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/power-feeds/',
+    postApiDcimPowerFeedsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/power-feeds/',
+    deleteApiDcimPowerFeedsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/power-feeds/',
+    patchApiDcimPowerFeedsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/power-feeds/:id/',
+    getApiDcimPowerFeedsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/power-feeds/:id/',
+    putApiDcimPowerFeedsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/power-feeds/:id/',
+    deleteApiDcimPowerFeedsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/power-feeds/:id/',
+    patchApiDcimPowerFeedsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/power-feeds/:id/trace/',
+    getApiDcimPowerFeedsIdTraceIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/power-outlet-templates/',
+    getApiDcimPowerOutletTemplatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/power-outlet-templates/',
+    putApiDcimPowerOutletTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/power-outlet-templates/',
+    postApiDcimPowerOutletTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/power-outlet-templates/',
+    deleteApiDcimPowerOutletTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/power-outlet-templates/',
+    patchApiDcimPowerOutletTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/power-outlet-templates/:id/',
+    getApiDcimPowerOutletTemplatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/power-outlet-templates/:id/',
+    putApiDcimPowerOutletTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/power-outlet-templates/:id/',
+    deleteApiDcimPowerOutletTemplatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/power-outlet-templates/:id/',
+    patchApiDcimPowerOutletTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/power-outlets/',
+    getApiDcimPowerOutletsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/power-outlets/',
+    putApiDcimPowerOutletsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/power-outlets/',
+    postApiDcimPowerOutletsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/power-outlets/',
+    deleteApiDcimPowerOutletsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/power-outlets/',
+    patchApiDcimPowerOutletsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/power-outlets/:id/',
+    getApiDcimPowerOutletsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/power-outlets/:id/',
+    putApiDcimPowerOutletsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/power-outlets/:id/',
+    deleteApiDcimPowerOutletsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/power-outlets/:id/',
+    patchApiDcimPowerOutletsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/power-outlets/:id/trace/',
+    getApiDcimPowerOutletsIdTraceIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/power-panels/',
+    getApiDcimPowerPanelsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/power-panels/',
+    putApiDcimPowerPanelsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/power-panels/',
+    postApiDcimPowerPanelsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/power-panels/',
+    deleteApiDcimPowerPanelsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/power-panels/',
+    patchApiDcimPowerPanelsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/power-panels/:id/',
+    getApiDcimPowerPanelsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/power-panels/:id/',
+    putApiDcimPowerPanelsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/power-panels/:id/',
+    deleteApiDcimPowerPanelsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/power-panels/:id/',
+    patchApiDcimPowerPanelsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/power-port-templates/',
+    getApiDcimPowerPortTemplatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/power-port-templates/',
+    putApiDcimPowerPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/power-port-templates/',
+    postApiDcimPowerPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/power-port-templates/',
+    deleteApiDcimPowerPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/power-port-templates/',
+    patchApiDcimPowerPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/power-port-templates/:id/',
+    getApiDcimPowerPortTemplatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/power-port-templates/:id/',
+    putApiDcimPowerPortTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/power-port-templates/:id/',
+    deleteApiDcimPowerPortTemplatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/power-port-templates/:id/',
+    patchApiDcimPowerPortTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/power-ports/',
+    getApiDcimPowerPortsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/power-ports/',
+    putApiDcimPowerPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/power-ports/',
+    postApiDcimPowerPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/power-ports/',
+    deleteApiDcimPowerPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/power-ports/',
+    patchApiDcimPowerPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/power-ports/:id/',
+    getApiDcimPowerPortsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/power-ports/:id/',
+    putApiDcimPowerPortsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/power-ports/:id/',
+    deleteApiDcimPowerPortsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/power-ports/:id/',
+    patchApiDcimPowerPortsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/power-ports/:id/trace/',
+    getApiDcimPowerPortsIdTraceIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/rack-groups/',
+    getApiDcimRackGroupsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/rack-groups/',
+    putApiDcimRackGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/rack-groups/',
+    postApiDcimRackGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/rack-groups/',
+    deleteApiDcimRackGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/rack-groups/',
+    patchApiDcimRackGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/rack-groups/:id/',
+    getApiDcimRackGroupsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/rack-groups/:id/',
+    putApiDcimRackGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/rack-groups/:id/',
+    deleteApiDcimRackGroupsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/rack-groups/:id/',
+    patchApiDcimRackGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/rack-reservations/',
+    getApiDcimRackReservationsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/rack-reservations/',
+    putApiDcimRackReservationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/rack-reservations/',
+    postApiDcimRackReservationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/rack-reservations/',
+    deleteApiDcimRackReservationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/rack-reservations/',
+    patchApiDcimRackReservationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/rack-reservations/:id/',
+    getApiDcimRackReservationsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/rack-reservations/:id/',
+    putApiDcimRackReservationsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/rack-reservations/:id/',
+    deleteApiDcimRackReservationsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/rack-reservations/:id/',
+    patchApiDcimRackReservationsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/rack-roles/',
+    getApiDcimRackRolesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/rack-roles/',
+    putApiDcimRackRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/rack-roles/',
+    postApiDcimRackRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/rack-roles/',
+    deleteApiDcimRackRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/rack-roles/',
+    patchApiDcimRackRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/rack-roles/:id/',
+    getApiDcimRackRolesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/rack-roles/:id/',
+    putApiDcimRackRolesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/rack-roles/:id/',
+    deleteApiDcimRackRolesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/rack-roles/:id/',
+    patchApiDcimRackRolesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/rack-types/',
+    getApiDcimRackTypesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/rack-types/',
+    putApiDcimRackTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/rack-types/',
+    postApiDcimRackTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/rack-types/',
+    deleteApiDcimRackTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/rack-types/',
+    patchApiDcimRackTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/rack-types/:id/',
+    getApiDcimRackTypesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/rack-types/:id/',
+    putApiDcimRackTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/rack-types/:id/',
+    deleteApiDcimRackTypesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/rack-types/:id/',
+    patchApiDcimRackTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/racks/',
+    getApiDcimRacksIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/racks/',
+    putApiDcimRacksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/racks/',
+    postApiDcimRacksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/racks/',
+    deleteApiDcimRacksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/racks/',
+    patchApiDcimRacksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/racks/:id/',
+    getApiDcimRacksIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/racks/:id/',
+    putApiDcimRacksIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/racks/:id/',
+    deleteApiDcimRacksIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/racks/:id/',
+    patchApiDcimRacksIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/racks/:id/elevation/',
+    getApiDcimRacksIdElevationIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/rear-port-templates/',
+    getApiDcimRearPortTemplatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/rear-port-templates/',
+    putApiDcimRearPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/rear-port-templates/',
+    postApiDcimRearPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/rear-port-templates/',
+    deleteApiDcimRearPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/rear-port-templates/',
+    patchApiDcimRearPortTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/rear-port-templates/:id/',
+    getApiDcimRearPortTemplatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/rear-port-templates/:id/',
+    putApiDcimRearPortTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/rear-port-templates/:id/',
+    deleteApiDcimRearPortTemplatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/rear-port-templates/:id/',
+    patchApiDcimRearPortTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/rear-ports/',
+    getApiDcimRearPortsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/rear-ports/',
+    putApiDcimRearPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/rear-ports/',
+    postApiDcimRearPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/rear-ports/',
+    deleteApiDcimRearPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/rear-ports/',
+    patchApiDcimRearPortsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/rear-ports/:id/',
+    getApiDcimRearPortsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/rear-ports/:id/',
+    putApiDcimRearPortsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/rear-ports/:id/',
+    deleteApiDcimRearPortsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/rear-ports/:id/',
+    patchApiDcimRearPortsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/rear-ports/:id/paths/',
+    getApiDcimRearPortsIdPathsIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/regions/',
+    getApiDcimRegionsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/regions/',
+    putApiDcimRegionsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/regions/',
+    postApiDcimRegionsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/regions/',
+    deleteApiDcimRegionsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/regions/',
+    patchApiDcimRegionsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/regions/:id/',
+    getApiDcimRegionsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/regions/:id/',
+    putApiDcimRegionsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/regions/:id/',
+    deleteApiDcimRegionsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/regions/:id/',
+    patchApiDcimRegionsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/site-groups/',
+    getApiDcimSiteGroupsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/site-groups/',
+    putApiDcimSiteGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/site-groups/',
+    postApiDcimSiteGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/site-groups/',
+    deleteApiDcimSiteGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/site-groups/',
+    patchApiDcimSiteGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/site-groups/:id/',
+    getApiDcimSiteGroupsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/site-groups/:id/',
+    putApiDcimSiteGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/site-groups/:id/',
+    deleteApiDcimSiteGroupsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/site-groups/:id/',
+    patchApiDcimSiteGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/sites/',
+    getApiDcimSitesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/sites/',
+    putApiDcimSitesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/sites/',
+    postApiDcimSitesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/sites/',
+    deleteApiDcimSitesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/sites/',
+    patchApiDcimSitesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/sites/:id/',
+    getApiDcimSitesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/sites/:id/',
+    putApiDcimSitesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/sites/:id/',
+    deleteApiDcimSitesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/sites/:id/',
+    patchApiDcimSitesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/virtual-chassis/',
+    getApiDcimVirtualChassisIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/virtual-chassis/',
+    putApiDcimVirtualChassisIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/virtual-chassis/',
+    postApiDcimVirtualChassisIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/virtual-chassis/',
+    deleteApiDcimVirtualChassisIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/virtual-chassis/',
+    patchApiDcimVirtualChassisIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/virtual-chassis/:id/',
+    getApiDcimVirtualChassisIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/virtual-chassis/:id/',
+    putApiDcimVirtualChassisIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/virtual-chassis/:id/',
+    deleteApiDcimVirtualChassisIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/virtual-chassis/:id/',
+    patchApiDcimVirtualChassisIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/virtual-device-contexts/',
+    getApiDcimVirtualDeviceContextsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/virtual-device-contexts/',
+    putApiDcimVirtualDeviceContextsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/dcim/virtual-device-contexts/',
+    postApiDcimVirtualDeviceContextsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/virtual-device-contexts/',
+    deleteApiDcimVirtualDeviceContextsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/virtual-device-contexts/',
+    patchApiDcimVirtualDeviceContextsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/dcim/virtual-device-contexts/:id/',
+    getApiDcimVirtualDeviceContextsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/dcim/virtual-device-contexts/:id/',
+    putApiDcimVirtualDeviceContextsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/dcim/virtual-device-contexts/:id/',
+    deleteApiDcimVirtualDeviceContextsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/dcim/virtual-device-contexts/:id/',
+    patchApiDcimVirtualDeviceContextsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/bookmarks/',
+    getApiExtrasBookmarksIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/bookmarks/',
+    putApiExtrasBookmarksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/bookmarks/',
+    postApiExtrasBookmarksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/bookmarks/',
+    deleteApiExtrasBookmarksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/bookmarks/',
+    patchApiExtrasBookmarksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/bookmarks/:id/',
+    getApiExtrasBookmarksIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/bookmarks/:id/',
+    putApiExtrasBookmarksIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/bookmarks/:id/',
+    deleteApiExtrasBookmarksIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/bookmarks/:id/',
+    patchApiExtrasBookmarksIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/config-context-profiles/',
+    getApiExtrasConfigContextProfilesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/config-context-profiles/',
+    putApiExtrasConfigContextProfilesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/config-context-profiles/',
+    postApiExtrasConfigContextProfilesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/config-context-profiles/',
+    deleteApiExtrasConfigContextProfilesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/config-context-profiles/',
+    patchApiExtrasConfigContextProfilesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/config-context-profiles/:id/',
+    getApiExtrasConfigContextProfilesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/config-context-profiles/:id/',
+    putApiExtrasConfigContextProfilesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/config-context-profiles/:id/',
+    deleteApiExtrasConfigContextProfilesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/config-context-profiles/:id/',
+    patchApiExtrasConfigContextProfilesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/config-context-profiles/:id/sync/',
+    postApiExtrasConfigContextProfilesIdSyncIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/config-contexts/',
+    getApiExtrasConfigContextsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/config-contexts/',
+    putApiExtrasConfigContextsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/config-contexts/',
+    postApiExtrasConfigContextsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/config-contexts/',
+    deleteApiExtrasConfigContextsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/config-contexts/',
+    patchApiExtrasConfigContextsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/config-contexts/:id/',
+    getApiExtrasConfigContextsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/config-contexts/:id/',
+    putApiExtrasConfigContextsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/config-contexts/:id/',
+    deleteApiExtrasConfigContextsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/config-contexts/:id/',
+    patchApiExtrasConfigContextsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/config-contexts/:id/sync/',
+    postApiExtrasConfigContextsIdSyncIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/config-templates/',
+    getApiExtrasConfigTemplatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/config-templates/',
+    putApiExtrasConfigTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/config-templates/',
+    postApiExtrasConfigTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/config-templates/',
+    deleteApiExtrasConfigTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/config-templates/',
+    patchApiExtrasConfigTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/config-templates/:id/',
+    getApiExtrasConfigTemplatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/config-templates/:id/',
+    putApiExtrasConfigTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/config-templates/:id/',
+    deleteApiExtrasConfigTemplatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/config-templates/:id/',
+    patchApiExtrasConfigTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/config-templates/:id/render/',
+    postApiExtrasConfigTemplatesIdRenderIndexHandler(async (c, { param, query, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/config-templates/:id/sync/',
+    postApiExtrasConfigTemplatesIdSyncIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/custom-field-choice-sets/',
+    getApiExtrasCustomFieldChoiceSetsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/custom-field-choice-sets/',
+    putApiExtrasCustomFieldChoiceSetsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/custom-field-choice-sets/',
+    postApiExtrasCustomFieldChoiceSetsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/custom-field-choice-sets/',
+    deleteApiExtrasCustomFieldChoiceSetsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/custom-field-choice-sets/',
+    patchApiExtrasCustomFieldChoiceSetsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/custom-field-choice-sets/:id/',
+    getApiExtrasCustomFieldChoiceSetsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/custom-field-choice-sets/:id/',
+    putApiExtrasCustomFieldChoiceSetsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/custom-field-choice-sets/:id/',
+    deleteApiExtrasCustomFieldChoiceSetsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/custom-field-choice-sets/:id/',
+    patchApiExtrasCustomFieldChoiceSetsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/custom-field-choice-sets/:id/choices/',
+    getApiExtrasCustomFieldChoiceSetsIdChoicesIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/custom-fields/',
+    getApiExtrasCustomFieldsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/custom-fields/',
+    putApiExtrasCustomFieldsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/custom-fields/',
+    postApiExtrasCustomFieldsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/custom-fields/',
+    deleteApiExtrasCustomFieldsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/custom-fields/',
+    patchApiExtrasCustomFieldsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/custom-fields/:id/',
+    getApiExtrasCustomFieldsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/custom-fields/:id/',
+    putApiExtrasCustomFieldsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/custom-fields/:id/',
+    deleteApiExtrasCustomFieldsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/custom-fields/:id/',
+    patchApiExtrasCustomFieldsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/custom-links/',
+    getApiExtrasCustomLinksIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/custom-links/',
+    putApiExtrasCustomLinksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/custom-links/',
+    postApiExtrasCustomLinksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/custom-links/',
+    deleteApiExtrasCustomLinksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/custom-links/',
+    patchApiExtrasCustomLinksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/custom-links/:id/',
+    getApiExtrasCustomLinksIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/custom-links/:id/',
+    putApiExtrasCustomLinksIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/custom-links/:id/',
+    deleteApiExtrasCustomLinksIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/custom-links/:id/',
+    patchApiExtrasCustomLinksIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/dashboard/',
+    getApiExtrasDashboardIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/dashboard/',
+    putApiExtrasDashboardIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/dashboard/',
+    deleteApiExtrasDashboardIndexHandler(async (c) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/dashboard/',
+    patchApiExtrasDashboardIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/event-rules/',
+    getApiExtrasEventRulesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/event-rules/',
+    putApiExtrasEventRulesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/event-rules/',
+    postApiExtrasEventRulesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/event-rules/',
+    deleteApiExtrasEventRulesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/event-rules/',
+    patchApiExtrasEventRulesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/event-rules/:id/',
+    getApiExtrasEventRulesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/event-rules/:id/',
+    putApiExtrasEventRulesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/event-rules/:id/',
+    deleteApiExtrasEventRulesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/event-rules/:id/',
+    patchApiExtrasEventRulesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/export-templates/',
+    getApiExtrasExportTemplatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/export-templates/',
+    putApiExtrasExportTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/export-templates/',
+    postApiExtrasExportTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/export-templates/',
+    deleteApiExtrasExportTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/export-templates/',
+    patchApiExtrasExportTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/export-templates/:id/',
+    getApiExtrasExportTemplatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/export-templates/:id/',
+    putApiExtrasExportTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/export-templates/:id/',
+    deleteApiExtrasExportTemplatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/export-templates/:id/',
+    patchApiExtrasExportTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/export-templates/:id/sync/',
+    postApiExtrasExportTemplatesIdSyncIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/image-attachments/',
+    getApiExtrasImageAttachmentsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/image-attachments/',
+    putApiExtrasImageAttachmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/image-attachments/',
+    postApiExtrasImageAttachmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/image-attachments/',
+    deleteApiExtrasImageAttachmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/image-attachments/',
+    patchApiExtrasImageAttachmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/image-attachments/:id/',
+    getApiExtrasImageAttachmentsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/image-attachments/:id/',
+    putApiExtrasImageAttachmentsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/image-attachments/:id/',
+    deleteApiExtrasImageAttachmentsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/image-attachments/:id/',
+    patchApiExtrasImageAttachmentsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/journal-entries/',
+    getApiExtrasJournalEntriesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/journal-entries/',
+    putApiExtrasJournalEntriesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/journal-entries/',
+    postApiExtrasJournalEntriesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/journal-entries/',
+    deleteApiExtrasJournalEntriesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/journal-entries/',
+    patchApiExtrasJournalEntriesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/journal-entries/:id/',
+    getApiExtrasJournalEntriesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/journal-entries/:id/',
+    putApiExtrasJournalEntriesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/journal-entries/:id/',
+    deleteApiExtrasJournalEntriesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/journal-entries/:id/',
+    patchApiExtrasJournalEntriesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/notification-groups/',
+    getApiExtrasNotificationGroupsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/notification-groups/',
+    putApiExtrasNotificationGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/notification-groups/',
+    postApiExtrasNotificationGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/notification-groups/',
+    deleteApiExtrasNotificationGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/notification-groups/',
+    patchApiExtrasNotificationGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/notification-groups/:id/',
+    getApiExtrasNotificationGroupsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/notification-groups/:id/',
+    putApiExtrasNotificationGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/notification-groups/:id/',
+    deleteApiExtrasNotificationGroupsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/notification-groups/:id/',
+    patchApiExtrasNotificationGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/notifications/',
+    getApiExtrasNotificationsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/notifications/',
+    putApiExtrasNotificationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/notifications/',
+    postApiExtrasNotificationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/notifications/',
+    deleteApiExtrasNotificationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/notifications/',
+    patchApiExtrasNotificationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/notifications/:id/',
+    getApiExtrasNotificationsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/notifications/:id/',
+    putApiExtrasNotificationsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/notifications/:id/',
+    deleteApiExtrasNotificationsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/notifications/:id/',
+    patchApiExtrasNotificationsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/saved-filters/',
+    getApiExtrasSavedFiltersIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/saved-filters/',
+    putApiExtrasSavedFiltersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/saved-filters/',
+    postApiExtrasSavedFiltersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/saved-filters/',
+    deleteApiExtrasSavedFiltersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/saved-filters/',
+    patchApiExtrasSavedFiltersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/saved-filters/:id/',
+    getApiExtrasSavedFiltersIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/saved-filters/:id/',
+    putApiExtrasSavedFiltersIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/saved-filters/:id/',
+    deleteApiExtrasSavedFiltersIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/saved-filters/:id/',
+    patchApiExtrasSavedFiltersIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/scripts/',
+    getApiExtrasScriptsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/scripts/:id/',
+    getApiExtrasScriptsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/scripts/:id/',
+    postApiExtrasScriptsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/scripts/upload/',
+    postApiExtrasScriptsUploadIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/scripts/upload/:id/',
+    putApiExtrasScriptsUploadIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/scripts/upload/:id/',
+    patchApiExtrasScriptsUploadIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/subscriptions/',
+    getApiExtrasSubscriptionsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/subscriptions/',
+    putApiExtrasSubscriptionsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/subscriptions/',
+    postApiExtrasSubscriptionsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/subscriptions/',
+    deleteApiExtrasSubscriptionsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/subscriptions/',
+    patchApiExtrasSubscriptionsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/subscriptions/:id/',
+    getApiExtrasSubscriptionsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/subscriptions/:id/',
+    putApiExtrasSubscriptionsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/subscriptions/:id/',
+    deleteApiExtrasSubscriptionsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/subscriptions/:id/',
+    patchApiExtrasSubscriptionsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/table-configs/',
+    getApiExtrasTableConfigsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/table-configs/',
+    putApiExtrasTableConfigsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/table-configs/',
+    postApiExtrasTableConfigsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/table-configs/',
+    deleteApiExtrasTableConfigsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/table-configs/',
+    patchApiExtrasTableConfigsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/table-configs/:id/',
+    getApiExtrasTableConfigsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/table-configs/:id/',
+    putApiExtrasTableConfigsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/table-configs/:id/',
+    deleteApiExtrasTableConfigsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/table-configs/:id/',
+    patchApiExtrasTableConfigsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/tagged-objects/',
+    getApiExtrasTaggedObjectsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/tagged-objects/:id/',
+    getApiExtrasTaggedObjectsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/tags/',
+    getApiExtrasTagsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/tags/',
+    putApiExtrasTagsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/tags/',
+    postApiExtrasTagsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/tags/',
+    deleteApiExtrasTagsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/tags/',
+    patchApiExtrasTagsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/tags/:id/',
+    getApiExtrasTagsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/tags/:id/',
+    putApiExtrasTagsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/tags/:id/',
+    deleteApiExtrasTagsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/tags/:id/',
+    patchApiExtrasTagsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/webhooks/',
+    getApiExtrasWebhooksIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/webhooks/',
+    putApiExtrasWebhooksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/extras/webhooks/',
+    postApiExtrasWebhooksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/webhooks/',
+    deleteApiExtrasWebhooksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/webhooks/',
+    patchApiExtrasWebhooksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/extras/webhooks/:id/',
+    getApiExtrasWebhooksIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/extras/webhooks/:id/',
+    putApiExtrasWebhooksIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/extras/webhooks/:id/',
+    deleteApiExtrasWebhooksIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/extras/webhooks/:id/',
+    patchApiExtrasWebhooksIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/aggregates/',
+    getApiIpamAggregatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/aggregates/',
+    putApiIpamAggregatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/aggregates/',
+    postApiIpamAggregatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/aggregates/',
+    deleteApiIpamAggregatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/aggregates/',
+    patchApiIpamAggregatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/aggregates/:id/',
+    getApiIpamAggregatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/aggregates/:id/',
+    putApiIpamAggregatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/aggregates/:id/',
+    deleteApiIpamAggregatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/aggregates/:id/',
+    patchApiIpamAggregatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/asn-ranges/',
+    getApiIpamAsnRangesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/asn-ranges/',
+    putApiIpamAsnRangesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/asn-ranges/',
+    postApiIpamAsnRangesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/asn-ranges/',
+    deleteApiIpamAsnRangesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/asn-ranges/',
+    patchApiIpamAsnRangesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/asn-ranges/:id/',
+    getApiIpamAsnRangesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/asn-ranges/:id/',
+    putApiIpamAsnRangesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/asn-ranges/:id/',
+    deleteApiIpamAsnRangesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/asn-ranges/:id/',
+    patchApiIpamAsnRangesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/asn-ranges/:id/available-asns/',
+    getApiIpamAsnRangesIdAvailableAsnsIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/asn-ranges/:id/available-asns/',
+    postApiIpamAsnRangesIdAvailableAsnsIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/asns/',
+    getApiIpamAsnsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/asns/',
+    putApiIpamAsnsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/asns/',
+    postApiIpamAsnsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/asns/',
+    deleteApiIpamAsnsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/asns/',
+    patchApiIpamAsnsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/asns/:id/',
+    getApiIpamAsnsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/asns/:id/',
+    putApiIpamAsnsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/asns/:id/',
+    deleteApiIpamAsnsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/asns/:id/',
+    patchApiIpamAsnsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/fhrp-group-assignments/',
+    getApiIpamFhrpGroupAssignmentsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/fhrp-group-assignments/',
+    putApiIpamFhrpGroupAssignmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/fhrp-group-assignments/',
+    postApiIpamFhrpGroupAssignmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/fhrp-group-assignments/',
+    deleteApiIpamFhrpGroupAssignmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/fhrp-group-assignments/',
+    patchApiIpamFhrpGroupAssignmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/fhrp-group-assignments/:id/',
+    getApiIpamFhrpGroupAssignmentsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/fhrp-group-assignments/:id/',
+    putApiIpamFhrpGroupAssignmentsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/fhrp-group-assignments/:id/',
+    deleteApiIpamFhrpGroupAssignmentsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/fhrp-group-assignments/:id/',
+    patchApiIpamFhrpGroupAssignmentsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/fhrp-groups/',
+    getApiIpamFhrpGroupsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/fhrp-groups/',
+    putApiIpamFhrpGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/fhrp-groups/',
+    postApiIpamFhrpGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/fhrp-groups/',
+    deleteApiIpamFhrpGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/fhrp-groups/',
+    patchApiIpamFhrpGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/fhrp-groups/:id/',
+    getApiIpamFhrpGroupsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/fhrp-groups/:id/',
+    putApiIpamFhrpGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/fhrp-groups/:id/',
+    deleteApiIpamFhrpGroupsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/fhrp-groups/:id/',
+    patchApiIpamFhrpGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/ip-addresses/',
+    getApiIpamIpAddressesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/ip-addresses/',
+    putApiIpamIpAddressesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/ip-addresses/',
+    postApiIpamIpAddressesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/ip-addresses/',
+    deleteApiIpamIpAddressesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/ip-addresses/',
+    patchApiIpamIpAddressesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/ip-addresses/:id/',
+    getApiIpamIpAddressesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/ip-addresses/:id/',
+    putApiIpamIpAddressesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/ip-addresses/:id/',
+    deleteApiIpamIpAddressesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/ip-addresses/:id/',
+    patchApiIpamIpAddressesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/ip-ranges/',
+    getApiIpamIpRangesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/ip-ranges/',
+    putApiIpamIpRangesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/ip-ranges/',
+    postApiIpamIpRangesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/ip-ranges/',
+    deleteApiIpamIpRangesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/ip-ranges/',
+    patchApiIpamIpRangesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/ip-ranges/:id/',
+    getApiIpamIpRangesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/ip-ranges/:id/',
+    putApiIpamIpRangesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/ip-ranges/:id/',
+    deleteApiIpamIpRangesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/ip-ranges/:id/',
+    patchApiIpamIpRangesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/ip-ranges/:id/available-ips/',
+    getApiIpamIpRangesIdAvailableIpsIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/ip-ranges/:id/available-ips/',
+    postApiIpamIpRangesIdAvailableIpsIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/prefixes/',
+    getApiIpamPrefixesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/prefixes/',
+    putApiIpamPrefixesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/prefixes/',
+    postApiIpamPrefixesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/prefixes/',
+    deleteApiIpamPrefixesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/prefixes/',
+    patchApiIpamPrefixesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/prefixes/:id/',
+    getApiIpamPrefixesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/prefixes/:id/',
+    putApiIpamPrefixesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/prefixes/:id/',
+    deleteApiIpamPrefixesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/prefixes/:id/',
+    patchApiIpamPrefixesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/prefixes/:id/available-ips/',
+    getApiIpamPrefixesIdAvailableIpsIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/prefixes/:id/available-ips/',
+    postApiIpamPrefixesIdAvailableIpsIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/prefixes/:id/available-prefixes/',
+    getApiIpamPrefixesIdAvailablePrefixesIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/prefixes/:id/available-prefixes/',
+    postApiIpamPrefixesIdAvailablePrefixesIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/rirs/',
+    getApiIpamRirsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/rirs/',
+    putApiIpamRirsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/rirs/',
+    postApiIpamRirsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/rirs/',
+    deleteApiIpamRirsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/rirs/',
+    patchApiIpamRirsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/rirs/:id/',
+    getApiIpamRirsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/rirs/:id/',
+    putApiIpamRirsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/rirs/:id/',
+    deleteApiIpamRirsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/rirs/:id/',
+    patchApiIpamRirsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/roles/',
+    getApiIpamRolesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/roles/',
+    putApiIpamRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/roles/',
+    postApiIpamRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/roles/',
+    deleteApiIpamRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/roles/',
+    patchApiIpamRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/roles/:id/',
+    getApiIpamRolesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/roles/:id/',
+    putApiIpamRolesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/roles/:id/',
+    deleteApiIpamRolesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/roles/:id/',
+    patchApiIpamRolesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/route-targets/',
+    getApiIpamRouteTargetsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/route-targets/',
+    putApiIpamRouteTargetsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/route-targets/',
+    postApiIpamRouteTargetsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/route-targets/',
+    deleteApiIpamRouteTargetsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/route-targets/',
+    patchApiIpamRouteTargetsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/route-targets/:id/',
+    getApiIpamRouteTargetsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/route-targets/:id/',
+    putApiIpamRouteTargetsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/route-targets/:id/',
+    deleteApiIpamRouteTargetsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/route-targets/:id/',
+    patchApiIpamRouteTargetsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/service-templates/',
+    getApiIpamServiceTemplatesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/service-templates/',
+    putApiIpamServiceTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/service-templates/',
+    postApiIpamServiceTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/service-templates/',
+    deleteApiIpamServiceTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/service-templates/',
+    patchApiIpamServiceTemplatesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/service-templates/:id/',
+    getApiIpamServiceTemplatesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/service-templates/:id/',
+    putApiIpamServiceTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/service-templates/:id/',
+    deleteApiIpamServiceTemplatesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/service-templates/:id/',
+    patchApiIpamServiceTemplatesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/services/',
+    getApiIpamServicesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/services/',
+    putApiIpamServicesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/services/',
+    postApiIpamServicesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/services/',
+    deleteApiIpamServicesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/services/',
+    patchApiIpamServicesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/services/:id/',
+    getApiIpamServicesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/services/:id/',
+    putApiIpamServicesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/services/:id/',
+    deleteApiIpamServicesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/services/:id/',
+    patchApiIpamServicesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/vlan-groups/',
+    getApiIpamVlanGroupsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/vlan-groups/',
+    putApiIpamVlanGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/vlan-groups/',
+    postApiIpamVlanGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/vlan-groups/',
+    deleteApiIpamVlanGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/vlan-groups/',
+    patchApiIpamVlanGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/vlan-groups/:id/',
+    getApiIpamVlanGroupsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/vlan-groups/:id/',
+    putApiIpamVlanGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/vlan-groups/:id/',
+    deleteApiIpamVlanGroupsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/vlan-groups/:id/',
+    patchApiIpamVlanGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/vlan-groups/:id/available-vlans/',
+    getApiIpamVlanGroupsIdAvailableVlansIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/vlan-groups/:id/available-vlans/',
+    postApiIpamVlanGroupsIdAvailableVlansIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/vlan-translation-policies/',
+    getApiIpamVlanTranslationPoliciesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/vlan-translation-policies/',
+    putApiIpamVlanTranslationPoliciesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/vlan-translation-policies/',
+    postApiIpamVlanTranslationPoliciesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/vlan-translation-policies/',
+    deleteApiIpamVlanTranslationPoliciesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/vlan-translation-policies/',
+    patchApiIpamVlanTranslationPoliciesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/vlan-translation-policies/:id/',
+    getApiIpamVlanTranslationPoliciesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/vlan-translation-policies/:id/',
+    putApiIpamVlanTranslationPoliciesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/vlan-translation-policies/:id/',
+    deleteApiIpamVlanTranslationPoliciesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/vlan-translation-policies/:id/',
+    patchApiIpamVlanTranslationPoliciesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/vlan-translation-rules/',
+    getApiIpamVlanTranslationRulesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/vlan-translation-rules/',
+    putApiIpamVlanTranslationRulesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/vlan-translation-rules/',
+    postApiIpamVlanTranslationRulesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/vlan-translation-rules/',
+    deleteApiIpamVlanTranslationRulesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/vlan-translation-rules/',
+    patchApiIpamVlanTranslationRulesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/vlan-translation-rules/:id/',
+    getApiIpamVlanTranslationRulesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/vlan-translation-rules/:id/',
+    putApiIpamVlanTranslationRulesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/vlan-translation-rules/:id/',
+    deleteApiIpamVlanTranslationRulesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/vlan-translation-rules/:id/',
+    patchApiIpamVlanTranslationRulesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/vlans/',
+    getApiIpamVlansIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/vlans/',
+    putApiIpamVlansIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/vlans/',
+    postApiIpamVlansIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/vlans/',
+    deleteApiIpamVlansIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/vlans/',
+    patchApiIpamVlansIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/vlans/:id/',
+    getApiIpamVlansIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/vlans/:id/',
+    putApiIpamVlansIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/vlans/:id/',
+    deleteApiIpamVlansIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/vlans/:id/',
+    patchApiIpamVlansIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/vrfs/',
+    getApiIpamVrfsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/vrfs/',
+    putApiIpamVrfsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/ipam/vrfs/',
+    postApiIpamVrfsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/vrfs/',
+    deleteApiIpamVrfsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/vrfs/',
+    patchApiIpamVrfsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/ipam/vrfs/:id/',
+    getApiIpamVrfsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/ipam/vrfs/:id/',
+    putApiIpamVrfsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/ipam/vrfs/:id/',
+    deleteApiIpamVrfsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/ipam/vrfs/:id/',
+    patchApiIpamVrfsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/schema/',
+    getApiSchemaIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/status/',
+    getApiStatusIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/tenancy/contact-assignments/',
+    getApiTenancyContactAssignmentsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/tenancy/contact-assignments/',
+    putApiTenancyContactAssignmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/tenancy/contact-assignments/',
+    postApiTenancyContactAssignmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/tenancy/contact-assignments/',
+    deleteApiTenancyContactAssignmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/tenancy/contact-assignments/',
+    patchApiTenancyContactAssignmentsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/tenancy/contact-assignments/:id/',
+    getApiTenancyContactAssignmentsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/tenancy/contact-assignments/:id/',
+    putApiTenancyContactAssignmentsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/tenancy/contact-assignments/:id/',
+    deleteApiTenancyContactAssignmentsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/tenancy/contact-assignments/:id/',
+    patchApiTenancyContactAssignmentsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/tenancy/contact-groups/',
+    getApiTenancyContactGroupsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/tenancy/contact-groups/',
+    putApiTenancyContactGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/tenancy/contact-groups/',
+    postApiTenancyContactGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/tenancy/contact-groups/',
+    deleteApiTenancyContactGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/tenancy/contact-groups/',
+    patchApiTenancyContactGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/tenancy/contact-groups/:id/',
+    getApiTenancyContactGroupsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/tenancy/contact-groups/:id/',
+    putApiTenancyContactGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/tenancy/contact-groups/:id/',
+    deleteApiTenancyContactGroupsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/tenancy/contact-groups/:id/',
+    patchApiTenancyContactGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/tenancy/contact-roles/',
+    getApiTenancyContactRolesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/tenancy/contact-roles/',
+    putApiTenancyContactRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/tenancy/contact-roles/',
+    postApiTenancyContactRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/tenancy/contact-roles/',
+    deleteApiTenancyContactRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/tenancy/contact-roles/',
+    patchApiTenancyContactRolesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/tenancy/contact-roles/:id/',
+    getApiTenancyContactRolesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/tenancy/contact-roles/:id/',
+    putApiTenancyContactRolesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/tenancy/contact-roles/:id/',
+    deleteApiTenancyContactRolesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/tenancy/contact-roles/:id/',
+    patchApiTenancyContactRolesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/tenancy/contacts/',
+    getApiTenancyContactsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/tenancy/contacts/',
+    putApiTenancyContactsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/tenancy/contacts/',
+    postApiTenancyContactsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/tenancy/contacts/',
+    deleteApiTenancyContactsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/tenancy/contacts/',
+    patchApiTenancyContactsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/tenancy/contacts/:id/',
+    getApiTenancyContactsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/tenancy/contacts/:id/',
+    putApiTenancyContactsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/tenancy/contacts/:id/',
+    deleteApiTenancyContactsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/tenancy/contacts/:id/',
+    patchApiTenancyContactsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/tenancy/tenant-groups/',
+    getApiTenancyTenantGroupsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/tenancy/tenant-groups/',
+    putApiTenancyTenantGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/tenancy/tenant-groups/',
+    postApiTenancyTenantGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/tenancy/tenant-groups/',
+    deleteApiTenancyTenantGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/tenancy/tenant-groups/',
+    patchApiTenancyTenantGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/tenancy/tenant-groups/:id/',
+    getApiTenancyTenantGroupsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/tenancy/tenant-groups/:id/',
+    putApiTenancyTenantGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/tenancy/tenant-groups/:id/',
+    deleteApiTenancyTenantGroupsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/tenancy/tenant-groups/:id/',
+    patchApiTenancyTenantGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/tenancy/tenants/',
+    getApiTenancyTenantsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/tenancy/tenants/',
+    putApiTenancyTenantsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/tenancy/tenants/',
+    postApiTenancyTenantsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/tenancy/tenants/',
+    deleteApiTenancyTenantsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/tenancy/tenants/',
+    patchApiTenancyTenantsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/tenancy/tenants/:id/',
+    getApiTenancyTenantsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/tenancy/tenants/:id/',
+    putApiTenancyTenantsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/tenancy/tenants/:id/',
+    deleteApiTenancyTenantsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/tenancy/tenants/:id/',
+    patchApiTenancyTenantsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/users/config/',
+    getApiUsersConfigIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/users/groups/',
+    getApiUsersGroupsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/users/groups/',
+    putApiUsersGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/users/groups/',
+    postApiUsersGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/users/groups/',
+    deleteApiUsersGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/users/groups/',
+    patchApiUsersGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/users/groups/:id/',
+    getApiUsersGroupsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/users/groups/:id/',
+    putApiUsersGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/users/groups/:id/',
+    deleteApiUsersGroupsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/users/groups/:id/',
+    patchApiUsersGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/users/owner-groups/',
+    getApiUsersOwnerGroupsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/users/owner-groups/',
+    putApiUsersOwnerGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/users/owner-groups/',
+    postApiUsersOwnerGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/users/owner-groups/',
+    deleteApiUsersOwnerGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/users/owner-groups/',
+    patchApiUsersOwnerGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/users/owner-groups/:id/',
+    getApiUsersOwnerGroupsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/users/owner-groups/:id/',
+    putApiUsersOwnerGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/users/owner-groups/:id/',
+    deleteApiUsersOwnerGroupsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/users/owner-groups/:id/',
+    patchApiUsersOwnerGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/users/owners/',
+    getApiUsersOwnersIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/users/owners/',
+    putApiUsersOwnersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/users/owners/',
+    postApiUsersOwnersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/users/owners/',
+    deleteApiUsersOwnersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/users/owners/',
+    patchApiUsersOwnersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/users/owners/:id/',
+    getApiUsersOwnersIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/users/owners/:id/',
+    putApiUsersOwnersIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/users/owners/:id/',
+    deleteApiUsersOwnersIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/users/owners/:id/',
+    patchApiUsersOwnersIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/users/permissions/',
+    getApiUsersPermissionsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/users/permissions/',
+    putApiUsersPermissionsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/users/permissions/',
+    postApiUsersPermissionsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/users/permissions/',
+    deleteApiUsersPermissionsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/users/permissions/',
+    patchApiUsersPermissionsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/users/permissions/:id/',
+    getApiUsersPermissionsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/users/permissions/:id/',
+    putApiUsersPermissionsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/users/permissions/:id/',
+    deleteApiUsersPermissionsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/users/permissions/:id/',
+    patchApiUsersPermissionsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/users/tokens/',
+    getApiUsersTokensIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/users/tokens/',
+    putApiUsersTokensIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/users/tokens/',
+    postApiUsersTokensIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/users/tokens/',
+    deleteApiUsersTokensIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/users/tokens/',
+    patchApiUsersTokensIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/users/tokens/:id/',
+    getApiUsersTokensIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/users/tokens/:id/',
+    putApiUsersTokensIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/users/tokens/:id/',
+    deleteApiUsersTokensIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/users/tokens/:id/',
+    patchApiUsersTokensIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/users/tokens/provision/',
+    postApiUsersTokensProvisionIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/users/users/',
+    getApiUsersUsersIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/users/users/',
+    putApiUsersUsersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/users/users/',
+    postApiUsersUsersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/users/users/',
+    deleteApiUsersUsersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/users/users/',
+    patchApiUsersUsersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/users/users/:id/',
+    getApiUsersUsersIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/users/users/:id/',
+    putApiUsersUsersIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/users/users/:id/',
+    deleteApiUsersUsersIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/users/users/:id/',
+    patchApiUsersUsersIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/virtualization/cluster-groups/',
+    getApiVirtualizationClusterGroupsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/virtualization/cluster-groups/',
+    putApiVirtualizationClusterGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/virtualization/cluster-groups/',
+    postApiVirtualizationClusterGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/virtualization/cluster-groups/',
+    deleteApiVirtualizationClusterGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/virtualization/cluster-groups/',
+    patchApiVirtualizationClusterGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/virtualization/cluster-groups/:id/',
+    getApiVirtualizationClusterGroupsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/virtualization/cluster-groups/:id/',
+    putApiVirtualizationClusterGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/virtualization/cluster-groups/:id/',
+    deleteApiVirtualizationClusterGroupsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/virtualization/cluster-groups/:id/',
+    patchApiVirtualizationClusterGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/virtualization/cluster-types/',
+    getApiVirtualizationClusterTypesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/virtualization/cluster-types/',
+    putApiVirtualizationClusterTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/virtualization/cluster-types/',
+    postApiVirtualizationClusterTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/virtualization/cluster-types/',
+    deleteApiVirtualizationClusterTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/virtualization/cluster-types/',
+    patchApiVirtualizationClusterTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/virtualization/cluster-types/:id/',
+    getApiVirtualizationClusterTypesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/virtualization/cluster-types/:id/',
+    putApiVirtualizationClusterTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/virtualization/cluster-types/:id/',
+    deleteApiVirtualizationClusterTypesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/virtualization/cluster-types/:id/',
+    patchApiVirtualizationClusterTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/virtualization/clusters/',
+    getApiVirtualizationClustersIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/virtualization/clusters/',
+    putApiVirtualizationClustersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/virtualization/clusters/',
+    postApiVirtualizationClustersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/virtualization/clusters/',
+    deleteApiVirtualizationClustersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/virtualization/clusters/',
+    patchApiVirtualizationClustersIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/virtualization/clusters/:id/',
+    getApiVirtualizationClustersIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/virtualization/clusters/:id/',
+    putApiVirtualizationClustersIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/virtualization/clusters/:id/',
+    deleteApiVirtualizationClustersIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/virtualization/clusters/:id/',
+    patchApiVirtualizationClustersIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/virtualization/interfaces/',
+    getApiVirtualizationInterfacesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/virtualization/interfaces/',
+    putApiVirtualizationInterfacesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/virtualization/interfaces/',
+    postApiVirtualizationInterfacesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/virtualization/interfaces/',
+    deleteApiVirtualizationInterfacesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/virtualization/interfaces/',
+    patchApiVirtualizationInterfacesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/virtualization/interfaces/:id/',
+    getApiVirtualizationInterfacesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/virtualization/interfaces/:id/',
+    putApiVirtualizationInterfacesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/virtualization/interfaces/:id/',
+    deleteApiVirtualizationInterfacesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/virtualization/interfaces/:id/',
+    patchApiVirtualizationInterfacesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/virtualization/virtual-disks/',
+    getApiVirtualizationVirtualDisksIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/virtualization/virtual-disks/',
+    putApiVirtualizationVirtualDisksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/virtualization/virtual-disks/',
+    postApiVirtualizationVirtualDisksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/virtualization/virtual-disks/',
+    deleteApiVirtualizationVirtualDisksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/virtualization/virtual-disks/',
+    patchApiVirtualizationVirtualDisksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/virtualization/virtual-disks/:id/',
+    getApiVirtualizationVirtualDisksIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/virtualization/virtual-disks/:id/',
+    putApiVirtualizationVirtualDisksIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/virtualization/virtual-disks/:id/',
+    deleteApiVirtualizationVirtualDisksIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/virtualization/virtual-disks/:id/',
+    patchApiVirtualizationVirtualDisksIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/virtualization/virtual-machine-types/',
+    getApiVirtualizationVirtualMachineTypesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/virtualization/virtual-machine-types/',
+    putApiVirtualizationVirtualMachineTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/virtualization/virtual-machine-types/',
+    postApiVirtualizationVirtualMachineTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/virtualization/virtual-machine-types/',
+    deleteApiVirtualizationVirtualMachineTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/virtualization/virtual-machine-types/',
+    patchApiVirtualizationVirtualMachineTypesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/virtualization/virtual-machine-types/:id/',
+    getApiVirtualizationVirtualMachineTypesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/virtualization/virtual-machine-types/:id/',
+    putApiVirtualizationVirtualMachineTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/virtualization/virtual-machine-types/:id/',
+    deleteApiVirtualizationVirtualMachineTypesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/virtualization/virtual-machine-types/:id/',
+    patchApiVirtualizationVirtualMachineTypesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/virtualization/virtual-machines/',
+    getApiVirtualizationVirtualMachinesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/virtualization/virtual-machines/',
+    putApiVirtualizationVirtualMachinesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/virtualization/virtual-machines/',
+    postApiVirtualizationVirtualMachinesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/virtualization/virtual-machines/',
+    deleteApiVirtualizationVirtualMachinesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/virtualization/virtual-machines/',
+    patchApiVirtualizationVirtualMachinesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/virtualization/virtual-machines/:id/',
+    getApiVirtualizationVirtualMachinesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/virtualization/virtual-machines/:id/',
+    putApiVirtualizationVirtualMachinesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/virtualization/virtual-machines/:id/',
+    deleteApiVirtualizationVirtualMachinesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/virtualization/virtual-machines/:id/',
+    patchApiVirtualizationVirtualMachinesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/virtualization/virtual-machines/:id/render-config/',
+    postApiVirtualizationVirtualMachinesIdRenderConfigIndexHandler(
+      async (c, { param, query, form, json }) => { throw new Error('Not implemented') },
+    ),
+  )
+  .get(
+    '/api/vpn/ike-policies/',
+    getApiVpnIkePoliciesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/ike-policies/',
+    putApiVpnIkePoliciesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/vpn/ike-policies/',
+    postApiVpnIkePoliciesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/ike-policies/',
+    deleteApiVpnIkePoliciesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/ike-policies/',
+    patchApiVpnIkePoliciesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/ike-policies/:id/',
+    getApiVpnIkePoliciesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/ike-policies/:id/',
+    putApiVpnIkePoliciesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/ike-policies/:id/',
+    deleteApiVpnIkePoliciesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/ike-policies/:id/',
+    patchApiVpnIkePoliciesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/ike-proposals/',
+    getApiVpnIkeProposalsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/ike-proposals/',
+    putApiVpnIkeProposalsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/vpn/ike-proposals/',
+    postApiVpnIkeProposalsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/ike-proposals/',
+    deleteApiVpnIkeProposalsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/ike-proposals/',
+    patchApiVpnIkeProposalsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/ike-proposals/:id/',
+    getApiVpnIkeProposalsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/ike-proposals/:id/',
+    putApiVpnIkeProposalsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/ike-proposals/:id/',
+    deleteApiVpnIkeProposalsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/ike-proposals/:id/',
+    patchApiVpnIkeProposalsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/ipsec-policies/',
+    getApiVpnIpsecPoliciesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/ipsec-policies/',
+    putApiVpnIpsecPoliciesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/vpn/ipsec-policies/',
+    postApiVpnIpsecPoliciesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/ipsec-policies/',
+    deleteApiVpnIpsecPoliciesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/ipsec-policies/',
+    patchApiVpnIpsecPoliciesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/ipsec-policies/:id/',
+    getApiVpnIpsecPoliciesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/ipsec-policies/:id/',
+    putApiVpnIpsecPoliciesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/ipsec-policies/:id/',
+    deleteApiVpnIpsecPoliciesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/ipsec-policies/:id/',
+    patchApiVpnIpsecPoliciesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/ipsec-profiles/',
+    getApiVpnIpsecProfilesIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/ipsec-profiles/',
+    putApiVpnIpsecProfilesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/vpn/ipsec-profiles/',
+    postApiVpnIpsecProfilesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/ipsec-profiles/',
+    deleteApiVpnIpsecProfilesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/ipsec-profiles/',
+    patchApiVpnIpsecProfilesIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/ipsec-profiles/:id/',
+    getApiVpnIpsecProfilesIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/ipsec-profiles/:id/',
+    putApiVpnIpsecProfilesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/ipsec-profiles/:id/',
+    deleteApiVpnIpsecProfilesIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/ipsec-profiles/:id/',
+    patchApiVpnIpsecProfilesIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/ipsec-proposals/',
+    getApiVpnIpsecProposalsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/ipsec-proposals/',
+    putApiVpnIpsecProposalsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/vpn/ipsec-proposals/',
+    postApiVpnIpsecProposalsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/ipsec-proposals/',
+    deleteApiVpnIpsecProposalsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/ipsec-proposals/',
+    patchApiVpnIpsecProposalsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/ipsec-proposals/:id/',
+    getApiVpnIpsecProposalsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/ipsec-proposals/:id/',
+    putApiVpnIpsecProposalsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/ipsec-proposals/:id/',
+    deleteApiVpnIpsecProposalsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/ipsec-proposals/:id/',
+    patchApiVpnIpsecProposalsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/l2vpn-terminations/',
+    getApiVpnL2vpnTerminationsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/l2vpn-terminations/',
+    putApiVpnL2vpnTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/vpn/l2vpn-terminations/',
+    postApiVpnL2vpnTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/l2vpn-terminations/',
+    deleteApiVpnL2vpnTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/l2vpn-terminations/',
+    patchApiVpnL2vpnTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/l2vpn-terminations/:id/',
+    getApiVpnL2vpnTerminationsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/l2vpn-terminations/:id/',
+    putApiVpnL2vpnTerminationsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/l2vpn-terminations/:id/',
+    deleteApiVpnL2vpnTerminationsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/l2vpn-terminations/:id/',
+    patchApiVpnL2vpnTerminationsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/l2vpns/',
+    getApiVpnL2vpnsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/l2vpns/',
+    putApiVpnL2vpnsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/vpn/l2vpns/',
+    postApiVpnL2vpnsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/l2vpns/',
+    deleteApiVpnL2vpnsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/l2vpns/',
+    patchApiVpnL2vpnsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/l2vpns/:id/',
+    getApiVpnL2vpnsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/l2vpns/:id/',
+    putApiVpnL2vpnsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/l2vpns/:id/',
+    deleteApiVpnL2vpnsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/l2vpns/:id/',
+    patchApiVpnL2vpnsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/tunnel-groups/',
+    getApiVpnTunnelGroupsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/tunnel-groups/',
+    putApiVpnTunnelGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/vpn/tunnel-groups/',
+    postApiVpnTunnelGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/tunnel-groups/',
+    deleteApiVpnTunnelGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/tunnel-groups/',
+    patchApiVpnTunnelGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/tunnel-groups/:id/',
+    getApiVpnTunnelGroupsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/tunnel-groups/:id/',
+    putApiVpnTunnelGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/tunnel-groups/:id/',
+    deleteApiVpnTunnelGroupsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/tunnel-groups/:id/',
+    patchApiVpnTunnelGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/tunnel-terminations/',
+    getApiVpnTunnelTerminationsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/tunnel-terminations/',
+    putApiVpnTunnelTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/vpn/tunnel-terminations/',
+    postApiVpnTunnelTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/tunnel-terminations/',
+    deleteApiVpnTunnelTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/tunnel-terminations/',
+    patchApiVpnTunnelTerminationsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/tunnel-terminations/:id/',
+    getApiVpnTunnelTerminationsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/tunnel-terminations/:id/',
+    putApiVpnTunnelTerminationsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/tunnel-terminations/:id/',
+    deleteApiVpnTunnelTerminationsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/tunnel-terminations/:id/',
+    patchApiVpnTunnelTerminationsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/tunnels/',
+    getApiVpnTunnelsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/tunnels/',
+    putApiVpnTunnelsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/vpn/tunnels/',
+    postApiVpnTunnelsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/tunnels/',
+    deleteApiVpnTunnelsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/tunnels/',
+    patchApiVpnTunnelsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/vpn/tunnels/:id/',
+    getApiVpnTunnelsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/vpn/tunnels/:id/',
+    putApiVpnTunnelsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/vpn/tunnels/:id/',
+    deleteApiVpnTunnelsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/vpn/tunnels/:id/',
+    patchApiVpnTunnelsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/wireless/wireless-lan-groups/',
+    getApiWirelessWirelessLanGroupsIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/wireless/wireless-lan-groups/',
+    putApiWirelessWirelessLanGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/wireless/wireless-lan-groups/',
+    postApiWirelessWirelessLanGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/wireless/wireless-lan-groups/',
+    deleteApiWirelessWirelessLanGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/wireless/wireless-lan-groups/',
+    patchApiWirelessWirelessLanGroupsIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/wireless/wireless-lan-groups/:id/',
+    getApiWirelessWirelessLanGroupsIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/wireless/wireless-lan-groups/:id/',
+    putApiWirelessWirelessLanGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/wireless/wireless-lan-groups/:id/',
+    deleteApiWirelessWirelessLanGroupsIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/wireless/wireless-lan-groups/:id/',
+    patchApiWirelessWirelessLanGroupsIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/wireless/wireless-lans/',
+    getApiWirelessWirelessLansIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/wireless/wireless-lans/',
+    putApiWirelessWirelessLansIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/wireless/wireless-lans/',
+    postApiWirelessWirelessLansIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/wireless/wireless-lans/',
+    deleteApiWirelessWirelessLansIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/wireless/wireless-lans/',
+    patchApiWirelessWirelessLansIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/wireless/wireless-lans/:id/',
+    getApiWirelessWirelessLansIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/wireless/wireless-lans/:id/',
+    putApiWirelessWirelessLansIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/wireless/wireless-lans/:id/',
+    deleteApiWirelessWirelessLansIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/wireless/wireless-lans/:id/',
+    patchApiWirelessWirelessLansIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/wireless/wireless-links/',
+    getApiWirelessWirelessLinksIndexHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/wireless/wireless-links/',
+    putApiWirelessWirelessLinksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/api/wireless/wireless-links/',
+    postApiWirelessWirelessLinksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/wireless/wireless-links/',
+    deleteApiWirelessWirelessLinksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/wireless/wireless-links/',
+    patchApiWirelessWirelessLinksIndexHandler(async (c, { form, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/api/wireless/wireless-links/:id/',
+    getApiWirelessWirelessLinksIdIndexHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .put(
+    '/api/wireless/wireless-links/:id/',
+    putApiWirelessWirelessLinksIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/api/wireless/wireless-links/:id/',
+    deleteApiWirelessWirelessLinksIdIndexHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .patch(
+    '/api/wireless/wireless-links/:id/',
+    patchApiWirelessWirelessLinksIdIndexHandler(async (c, { param, form, json }) => { throw new Error('Not implemented') }),
+  )

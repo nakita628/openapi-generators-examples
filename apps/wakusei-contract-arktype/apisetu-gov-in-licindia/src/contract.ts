@@ -1,0 +1,31 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import { ConsentArtifactSchemaSchema } from './components'
+
+export const contract = {
+  postPodocCertificate: oc
+    .route({
+      method: 'POST',
+      path: '/podoc/certificate',
+      tags: ['APIs'],
+      summary: 'Policy Document',
+      description: 'API to verify Policy Document.',
+      successDescription:
+        'The certificate data in response body in PDF, XML or JSON format as requested in format parameter.',
+    })
+    .input(
+      type({
+        'certificateParameters?': type({
+          DOB: type('string').describe('Date of birth in DD-MM-YYYY format'),
+          FullName: type('string').describe('Full name'),
+          PolDOB: type('string').describe('Date of Birth'),
+          PolicyNo: type('string').describe('Policy Number'),
+        }),
+        'consentArtifact?': ConsentArtifactSchemaSchema,
+        format: type("'pdf'").describe('The format of the certificate in response.'),
+        txnId: type('string.uuid').describe(
+          'A unique transaction id for this request in UUID format. It is used for tracking the request.',
+        ),
+      }),
+    ),
+}

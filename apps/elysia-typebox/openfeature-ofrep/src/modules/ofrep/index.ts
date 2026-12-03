@@ -1,0 +1,95 @@
+import { Elysia, t } from 'elysia'
+import {
+  BooleanFlagSchema,
+  BulkEvaluationFailureSchema,
+  BulkEvaluationRequestSchema,
+  BulkEvaluationSuccessSchema,
+  CodeDefaultFlagSchema,
+  ContextSchema,
+  ErrorDetailsSchema,
+  EvaluationFailureSchema,
+  EvaluationRequestSchema,
+  EvaluationSuccessSchema,
+  EventStreamSchema,
+  EventStreamEndpointSchema,
+  FlagMetadataDescriptionSchema,
+  FlagMetadataExamplesSchema,
+  FlagNotFoundSchema,
+  FloatFlagSchema,
+  GeneralErrorResponseSchema,
+  IntegerFlagSchema,
+  KeySchema,
+  MetadataSchema,
+  ObjectFlagSchema,
+  ServerEvaluationSuccessSchema,
+  StringFlagSchema,
+} from '../../components/schemas'
+import { OfrepModel } from './model'
+
+export const ofrep = new Elysia()
+  .model({
+    BooleanFlag: BooleanFlagSchema,
+    BulkEvaluationFailure: BulkEvaluationFailureSchema,
+    BulkEvaluationRequest: BulkEvaluationRequestSchema,
+    BulkEvaluationSuccess: BulkEvaluationSuccessSchema,
+    CodeDefaultFlag: CodeDefaultFlagSchema,
+    Context: ContextSchema,
+    ErrorDetails: ErrorDetailsSchema,
+    EvaluationFailure: EvaluationFailureSchema,
+    EvaluationRequest: EvaluationRequestSchema,
+    EvaluationSuccess: EvaluationSuccessSchema,
+    EventStream: EventStreamSchema,
+    EventStreamEndpoint: EventStreamEndpointSchema,
+    FlagMetadataDescription: FlagMetadataDescriptionSchema,
+    FlagMetadataExamples: FlagMetadataExamplesSchema,
+    FlagNotFound: FlagNotFoundSchema,
+    FloatFlag: FloatFlagSchema,
+    GeneralErrorResponse: GeneralErrorResponseSchema,
+    IntegerFlag: IntegerFlagSchema,
+    Key: KeySchema,
+    Metadata: MetadataSchema,
+    ObjectFlag: ObjectFlagSchema,
+    ServerEvaluationSuccess: ServerEvaluationSuccessSchema,
+    StringFlag: StringFlagSchema,
+  })
+  .post('/ofrep/v1/evaluate/flags/:key', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: OfrepModel.evaluateFlagParams,
+    body: 'EvaluationRequest',
+    response: {
+      200: 'ServerEvaluationSuccess',
+      400: 'EvaluationFailure',
+      401: t.Void(),
+      403: t.Void(),
+      404: 'FlagNotFound',
+      429: t.Void(),
+      500: 'GeneralErrorResponse',
+    },
+    detail: {
+      tags: ['OFREP Core'],
+      summary: 'Evaluate A Single Feature Flag',
+      description:
+        'Evaluates a single feature flag by its key. This endpoint is used by **server-side providers** \nfor dynamic context evaluation, where each evaluation request includes the evaluation context.\n\nThe endpoint returns the evaluated flag value along with metadata including the evaluation \nreason, variant, and any flag-specific metadata. The flag value can be one of several types: \nboolean, string, integer, float, object, or a code default (indicating the provider should \nuse the code default value).\n\n**Use Case**: Server-side applications where evaluation context may change between requests \nand real-time targeting decisions are required.\n',
+      operationId: 'evaluateFlag',
+    },
+  })
+  .post('/ofrep/v1/evaluate/flags', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: OfrepModel.evaluateFlagsBulkQuery,
+    headers: OfrepModel.evaluateFlagsBulkHeaders,
+    body: 'BulkEvaluationRequest',
+    response: {
+      200: 'BulkEvaluationSuccess',
+      304: t.Void(),
+      400: 'BulkEvaluationFailure',
+      401: t.Void(),
+      403: t.Void(),
+      429: t.Void(),
+      500: 'GeneralErrorResponse',
+    },
+    detail: {
+      tags: ['OFREP Core'],
+      summary: 'Bulk Evaluate All Feature Flags',
+      description:
+        "Evaluates all feature flags in a single request using a static context. This endpoint is \nused by **client-side providers** for static context evaluation, where all flags are evaluated \nonce and then cached locally for subsequent use.\n\nThe endpoint returns an array of all flag evaluations, where each flag can be either a \nsuccessful evaluation or an evaluation failure. The response includes an ETag header for \ncache validation, allowing clients to use the `If-None-Match` header to avoid unnecessary \nre-evaluation when flags haven't changed.\n",
+      operationId: 'evaluateFlagsBulk',
+    },
+  })

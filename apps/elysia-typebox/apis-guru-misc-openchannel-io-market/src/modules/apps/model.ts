@@ -1,0 +1,108 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const AppsModel = {
+  getAppsQuery: t.Object({
+    query: t.Optional(t.String()),
+    sort: t.Optional(t.String()),
+    pageNumber: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    limit: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    userId: t.Optional(t.String()),
+    isOwner: t.Optional(t.Boolean()),
+  }),
+  postAppsQuery: t.Object({
+    developerId: t.String(),
+    name: t.String(),
+    type: t.Optional(t.String()),
+    model: t.Optional(t.String()),
+    customData: t.Optional(t.String()),
+    attributes: t.Optional(t.String()),
+    restrict: t.Optional(t.String()),
+    allow: t.Optional(t.String()),
+    access: t.Optional(t.String()),
+  }),
+  getAppsBySafeNameBySafeNameParams: t.Object({ safeName: t.String() }),
+  getAppsBySafeNameBySafeNameQuery: t.Object({
+    userId: t.Optional(t.String()),
+    trackViews: t.Optional(t.Boolean()),
+  }),
+  getAppsTextSearchQuery: t.Object({
+    query: t.Optional(t.String()),
+    text: t.String(),
+    fields: t.String(),
+    pageNumber: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    limit: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    userId: t.Optional(t.String()),
+    isOwned: t.Optional(t.Boolean()),
+  }),
+  getAppsVersionsQuery: t.Object({
+    query: t.Optional(t.String()),
+    sort: t.Optional(t.String()),
+    pageNumber: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    limit: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    developerId: t.Optional(t.String()),
+  }),
+  getAppsByAppIdParams: t.Object({ appId: t.String() }),
+  getAppsByAppIdQuery: t.Object({
+    userId: t.Optional(t.String()),
+    trackViews: t.Optional(t.Boolean()),
+  }),
+  deleteAppsByAppIdParams: t.Object({ appId: t.String() }),
+  deleteAppsByAppIdQuery: t.Object({ developerId: t.String() }),
+  postAppsByAppIdLiveParams: t.Object({ appId: t.String() }),
+  postAppsByAppIdLiveQuery: t.Object({ developerId: t.String(), version: t.String() }),
+  postAppsByAppIdPublishParams: t.Object({ appId: t.String() }),
+  postAppsByAppIdPublishQuery: t.Object({
+    developerId: t.String(),
+    version: t.Integer({ maximum: 9007199254740991 }),
+    autoApprove: t.Optional(t.Boolean()),
+  }),
+  getAppsByAppIdVersionsByVersionParams: t.Object({
+    appId: t.String(),
+    version: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getAppsByAppIdVersionsByVersionQuery: t.Object({ developerId: t.Optional(t.String()) }),
+  postAppsByAppIdVersionsByVersionParams: t.Object({ appId: t.String(), version: t.String() }),
+  postAppsByAppIdVersionsByVersionQuery: t.Object({
+    developerId: t.String(),
+    name: t.Optional(t.String()),
+    type: t.Optional(t.String()),
+    model: t.Optional(t.String()),
+    customData: t.Optional(t.String()),
+    attributes: t.Optional(t.String()),
+    restrict: t.Optional(t.String()),
+    allow: t.Optional(t.String()),
+    access: t.Optional(t.String()),
+    approvalRequired: t.Optional(t.String()),
+  }),
+  deleteAppsByAppIdVersionsByVersionParams: t.Object({ appId: t.String(), version: t.String() }),
+  deleteAppsByAppIdVersionsByVersionQuery: t.Object({ developerId: t.String() }),
+  patchAppsByAppIdVersionsByVersionParams: t.Object({ appId: t.String(), version: t.String() }),
+  patchAppsByAppIdVersionsByVersionQuery: t.Object({
+    developerId: t.String(),
+    name: t.Optional(t.String()),
+    type: t.Optional(t.String()),
+    model: t.Optional(t.String()),
+    customData: t.Optional(t.String()),
+    attributes: t.Optional(t.String()),
+    restrict: t.Optional(t.String()),
+    allow: t.Optional(t.String()),
+    access: t.Optional(t.String()),
+    approvalRequired: t.Optional(t.String()),
+  }),
+  postAppsByAppIdVersionsByVersionStatusParams: t.Object({
+    appId: t.String(),
+    version: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  postAppsByAppIdVersionsByVersionStatusQuery: t.Object({
+    developerId: t.Optional(t.String()),
+    status: t.Optional(
+      t.UnionEnum(['inReview', 'approved', 'suspended', 'rejected'], { default: undefined }),
+    ),
+    modifiedBy: t.Optional(
+      t.UnionEnum(['developer', 'administrator'], { default: 'administrator' }),
+    ),
+    reason: t.Optional(t.String()),
+  }),
+} as const
+
+export type AppsModel = { [k in keyof typeof AppsModel]: UnwrapSchema<(typeof AppsModel)[k]> }

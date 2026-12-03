@@ -1,0 +1,1576 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import {
+  AccountIdSchema,
+  AggregateConformancePackComplianceFiltersSchema,
+  AggregateConformancePackComplianceSummaryFiltersSchema,
+  AggregateConformancePackComplianceSummaryGroupKeySchema,
+  AggregatedSourceStatusTypeListSchema,
+  AmazonResourceNameSchema,
+  AwsRegionSchema,
+  BaseResourceIdSchema,
+  BatchGetAggregateResourceConfigRequestSchema,
+  BatchGetAggregateResourceConfigResponseSchema,
+  BatchGetResourceConfigRequestSchema,
+  BatchGetResourceConfigResponseSchema,
+  BooleanSchema,
+  ChronologicalOrderSchema,
+  ComplianceTypeSchema,
+  ComplianceTypesSchema,
+  ConfigRuleComplianceFiltersSchema,
+  ConfigRuleComplianceSummaryFiltersSchema,
+  ConfigRuleComplianceSummaryGroupKeySchema,
+  ConfigRuleNameSchema,
+  ConfigRuleNamesSchema,
+  ConfigurationAggregatorNameListSchema,
+  ConfigurationAggregatorNameSchema,
+  ConformancePackComplianceFiltersSchema,
+  ConformancePackComplianceScoresFiltersSchema,
+  ConformancePackEvaluationFiltersSchema,
+  ConformancePackNameSchema,
+  ConformancePackNamesListSchema,
+  ConformancePackNamesToSummarizeListSchema,
+  DeleteAggregationAuthorizationRequestSchema,
+  DeleteConfigRuleRequestSchema,
+  DeleteConfigurationAggregatorRequestSchema,
+  DeleteConfigurationRecorderRequestSchema,
+  DeleteConformancePackRequestSchema,
+  DeleteDeliveryChannelRequestSchema,
+  DeleteEvaluationResultsRequestSchema,
+  DeleteEvaluationResultsResponseSchema,
+  DeleteOrganizationConfigRuleRequestSchema,
+  DeleteOrganizationConformancePackRequestSchema,
+  DeletePendingAggregationRequestRequestSchema,
+  DeleteRemediationConfigurationRequestSchema,
+  DeleteRemediationConfigurationResponseSchema,
+  DeleteRemediationExceptionsRequestSchema,
+  DeleteRemediationExceptionsResponseSchema,
+  DeleteResourceConfigRequestSchema,
+  DeleteRetentionConfigurationRequestSchema,
+  DeleteStoredQueryRequestSchema,
+  DeleteStoredQueryResponseSchema,
+  DeliverConfigSnapshotRequestSchema,
+  DeliverConfigSnapshotResponseSchema,
+  DescribeAggregateComplianceByConfigRulesResponseSchema,
+  DescribeAggregateComplianceByConformancePacksResponseSchema,
+  DescribeAggregationAuthorizationsResponseSchema,
+  DescribeComplianceByConfigRuleResponseSchema,
+  DescribeComplianceByResourceResponseSchema,
+  DescribeConfigRuleEvaluationStatusResponseSchema,
+  DescribeConfigRulesFiltersSchema,
+  DescribeConfigRulesResponseSchema,
+  DescribeConfigurationAggregatorSourcesStatusResponseSchema,
+  DescribeConfigurationAggregatorsResponseSchema,
+  DescribeConfigurationRecorderStatusRequestSchema,
+  DescribeConfigurationRecorderStatusResponseSchema,
+  DescribeConfigurationRecordersRequestSchema,
+  DescribeConfigurationRecordersResponseSchema,
+  DescribeConformancePackComplianceResponseSchema,
+  DescribeConformancePackStatusResponseSchema,
+  DescribeConformancePacksResponseSchema,
+  DescribeDeliveryChannelStatusRequestSchema,
+  DescribeDeliveryChannelStatusResponseSchema,
+  DescribeDeliveryChannelsRequestSchema,
+  DescribeDeliveryChannelsResponseSchema,
+  DescribeOrganizationConfigRuleStatusesResponseSchema,
+  DescribeOrganizationConfigRulesResponseSchema,
+  DescribeOrganizationConformancePackStatusesResponseSchema,
+  DescribeOrganizationConformancePacksResponseSchema,
+  DescribePendingAggregationRequestsResponseSchema,
+  DescribeRemediationConfigurationsRequestSchema,
+  DescribeRemediationConfigurationsResponseSchema,
+  DescribeRemediationExceptionsResponseSchema,
+  DescribeRemediationExecutionStatusResponseSchema,
+  DescribeRetentionConfigurationsResponseSchema,
+  EarlierTimeSchema,
+  ExpressionSchema,
+  GetAggregateComplianceDetailsByConfigRuleResponseSchema,
+  GetAggregateConfigRuleComplianceSummaryResponseSchema,
+  GetAggregateConformancePackComplianceSummaryResponseSchema,
+  GetAggregateDiscoveredResourceCountsResponseSchema,
+  GetAggregateResourceConfigRequestSchema,
+  GetAggregateResourceConfigResponseSchema,
+  GetComplianceDetailsByConfigRuleResponseSchema,
+  GetComplianceDetailsByResourceResponseSchema,
+  GetComplianceSummaryByConfigRuleResponseSchema,
+  GetComplianceSummaryByResourceTypeRequestSchema,
+  GetComplianceSummaryByResourceTypeResponseSchema,
+  GetConformancePackComplianceDetailsResponseSchema,
+  GetConformancePackComplianceSummaryResponseSchema,
+  GetCustomRulePolicyRequestSchema,
+  GetCustomRulePolicyResponseSchema,
+  GetDiscoveredResourceCountsResponseSchema,
+  GetOrganizationConfigRuleDetailedStatusResponseSchema,
+  GetOrganizationConformancePackDetailedStatusResponseSchema,
+  GetOrganizationCustomRulePolicyRequestSchema,
+  GetOrganizationCustomRulePolicyResponseSchema,
+  GetResourceConfigHistoryResponseSchema,
+  GetResourceEvaluationSummaryRequestSchema,
+  GetResourceEvaluationSummaryResponseSchema,
+  GetStoredQueryRequestSchema,
+  GetStoredQueryResponseSchema,
+  LaterTimeSchema,
+  LimitSchema,
+  ListAggregateDiscoveredResourcesResponseSchema,
+  ListConformancePackComplianceScoresResponseSchema,
+  ListDiscoveredResourcesResponseSchema,
+  ListResourceEvaluationsResponseSchema,
+  ListStoredQueriesResponseSchema,
+  ListTagsForResourceResponseSchema,
+  OrganizationConfigRuleNameSchema,
+  OrganizationConfigRuleNamesSchema,
+  OrganizationConformancePackNameSchema,
+  OrganizationConformancePackNamesSchema,
+  OrganizationResourceDetailedStatusFiltersSchema,
+  PutAggregationAuthorizationRequestSchema,
+  PutAggregationAuthorizationResponseSchema,
+  PutConfigRuleRequestSchema,
+  PutConfigurationAggregatorRequestSchema,
+  PutConfigurationAggregatorResponseSchema,
+  PutConfigurationRecorderRequestSchema,
+  PutConformancePackRequestSchema,
+  PutConformancePackResponseSchema,
+  PutDeliveryChannelRequestSchema,
+  PutEvaluationsRequestSchema,
+  PutEvaluationsResponseSchema,
+  PutExternalEvaluationRequestSchema,
+  PutExternalEvaluationResponseSchema,
+  PutOrganizationConfigRuleRequestSchema,
+  PutOrganizationConfigRuleResponseSchema,
+  PutOrganizationConformancePackRequestSchema,
+  PutOrganizationConformancePackResponseSchema,
+  PutRemediationConfigurationsRequestSchema,
+  PutRemediationConfigurationsResponseSchema,
+  PutRemediationExceptionsRequestSchema,
+  PutRemediationExceptionsResponseSchema,
+  PutResourceConfigRequestSchema,
+  PutRetentionConfigurationRequestSchema,
+  PutRetentionConfigurationResponseSchema,
+  PutStoredQueryRequestSchema,
+  PutStoredQueryResponseSchema,
+  RemediationExceptionResourceKeysSchema,
+  ResourceCountFiltersSchema,
+  ResourceCountGroupKeySchema,
+  ResourceEvaluationFiltersSchema,
+  ResourceEvaluationIdSchema,
+  ResourceFiltersSchema,
+  ResourceIdListSchema,
+  ResourceIdSchema,
+  ResourceKeysSchema,
+  ResourceNameSchema,
+  ResourceTypeSchema,
+  ResourceTypesSchema,
+  RetentionConfigurationNameListSchema,
+  SelectAggregateResourceConfigResponseSchema,
+  SelectResourceConfigResponseSchema,
+  SortBySchema,
+  SortOrderSchema,
+  StartConfigRulesEvaluationRequestSchema,
+  StartConfigRulesEvaluationResponseSchema,
+  StartConfigurationRecorderRequestSchema,
+  StartRemediationExecutionRequestSchema,
+  StartRemediationExecutionResponseSchema,
+  StartResourceEvaluationRequestSchema,
+  StartResourceEvaluationResponseSchema,
+  StatusDetailFiltersSchema,
+  StopConfigurationRecorderRequestSchema,
+  StringWithCharLimit256Schema,
+  StringWithCharLimit64Schema,
+  TagResourceRequestSchema,
+  UntagResourceRequestSchema,
+} from './components'
+
+export const contract = {
+  postXAmzTargetStarlingDoveServiceBatchGetAggregateResourceConfig: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.BatchGetAggregateResourceConfig',
+      description:
+        '<p>Returns the current configuration items for resources that are present in your Config aggregator. The operation also returns a list of resources that are not processed in the current request. If there are no unprocessed resources, the operation returns an empty <code>unprocessedResourceIdentifiers</code> list. </p> <note> <ul> <li> <p>The API does not return results for deleted resources.</p> </li> <li> <p> The API does not return tags and relationships.</p> </li> </ul> </note>',
+      successDescription: 'Success',
+    })
+    .input(BatchGetAggregateResourceConfigRequestSchema)
+    .output(BatchGetAggregateResourceConfigResponseSchema),
+  postXAmzTargetStarlingDoveServiceBatchGetResourceConfig: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.BatchGetResourceConfig',
+      description:
+        '<p>Returns the <code>BaseConfigurationItem</code> for one or more requested resources. The operation also returns a list of resources that are not processed in the current request. If there are no unprocessed resources, the operation returns an empty unprocessedResourceKeys list. </p> <note> <ul> <li> <p>The API does not return results for deleted resources.</p> </li> <li> <p> The API does not return any tags for the requested resources. This information is filtered out of the supplementaryConfiguration section of the API response.</p> </li> </ul> </note>',
+      successDescription: 'Success',
+    })
+    .input(BatchGetResourceConfigRequestSchema)
+    .output(BatchGetResourceConfigResponseSchema),
+  postXAmzTargetStarlingDoveServiceDeleteAggregationAuthorization: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeleteAggregationAuthorization',
+      description:
+        'Deletes the authorization granted to the specified configuration aggregator account in a specified region.',
+      successDescription: 'Success',
+    })
+    .input(DeleteAggregationAuthorizationRequestSchema),
+  postXAmzTargetStarlingDoveServiceDeleteConfigRule: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeleteConfigRule',
+      description:
+        '<p>Deletes the specified Config rule and all of its evaluation results.</p> <p>Config sets the state of a rule to <code>DELETING</code> until the deletion is complete. You cannot update a rule while it is in this state. If you make a <code>PutConfigRule</code> or <code>DeleteConfigRule</code> request for the rule, you will receive a <code>ResourceInUseException</code>.</p> <p>You can check the state of a rule by using the <code>DescribeConfigRules</code> request.</p>',
+      successDescription: 'Success',
+    })
+    .input(DeleteConfigRuleRequestSchema),
+  postXAmzTargetStarlingDoveServiceDeleteConfigurationAggregator: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeleteConfigurationAggregator',
+      description:
+        'Deletes the specified configuration aggregator and the aggregated data associated with the aggregator.',
+      successDescription: 'Success',
+    })
+    .input(DeleteConfigurationAggregatorRequestSchema),
+  postXAmzTargetStarlingDoveServiceDeleteConfigurationRecorder: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeleteConfigurationRecorder',
+      description:
+        '<p>Deletes the configuration recorder.</p> <p>After the configuration recorder is deleted, Config will not record resource configuration changes until you create a new configuration recorder.</p> <p>This action does not delete the configuration information that was previously recorded. You will be able to access the previously recorded information by using the <code>GetResourceConfigHistory</code> action, but you will not be able to access this information in the Config console until you create a new configuration recorder.</p>',
+      successDescription: 'Success',
+    })
+    .input(DeleteConfigurationRecorderRequestSchema),
+  postXAmzTargetStarlingDoveServiceDeleteConformancePack: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeleteConformancePack',
+      description:
+        '<p>Deletes the specified conformance pack and all the Config rules, remediation actions, and all evaluation results within that conformance pack.</p> <p>Config sets the conformance pack to <code>DELETE_IN_PROGRESS</code> until the deletion is complete. You cannot update a conformance pack while it is in this state.</p>',
+      successDescription: 'Success',
+    })
+    .input(DeleteConformancePackRequestSchema),
+  postXAmzTargetStarlingDoveServiceDeleteDeliveryChannel: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeleteDeliveryChannel',
+      description:
+        '<p>Deletes the delivery channel.</p> <p>Before you can delete the delivery channel, you must stop the configuration recorder by using the <a>StopConfigurationRecorder</a> action.</p>',
+      successDescription: 'Success',
+    })
+    .input(DeleteDeliveryChannelRequestSchema),
+  postXAmzTargetStarlingDoveServiceDeleteEvaluationResults: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeleteEvaluationResults',
+      description:
+        'Deletes the evaluation results for the specified Config rule. You can specify one Config rule per request. After you delete the evaluation results, you can call the <a>StartConfigRulesEvaluation</a> API to start evaluating your Amazon Web Services resources against the rule.',
+      successDescription: 'Success',
+    })
+    .input(DeleteEvaluationResultsRequestSchema)
+    .output(DeleteEvaluationResultsResponseSchema),
+  postXAmzTargetStarlingDoveServiceDeleteOrganizationConfigRule: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeleteOrganizationConfigRule',
+      description:
+        '<p>Deletes the specified organization Config rule and all of its evaluation results from all member accounts in that organization. </p> <p>Only a management account and a delegated administrator account can delete an organization Config rule. When calling this API with a delegated administrator, you must ensure Organizations <code>ListDelegatedAdministrator</code> permissions are added.</p> <p>Config sets the state of a rule to DELETE_IN_PROGRESS until the deletion is complete. You cannot update a rule while it is in this state.</p>',
+      successDescription: 'Success',
+    })
+    .input(DeleteOrganizationConfigRuleRequestSchema),
+  postXAmzTargetStarlingDoveServiceDeleteOrganizationConformancePack: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeleteOrganizationConformancePack',
+      description:
+        '<p>Deletes the specified organization conformance pack and all of the Config rules and remediation actions from all member accounts in that organization. </p> <p> Only a management account or a delegated administrator account can delete an organization conformance pack. When calling this API with a delegated administrator, you must ensure Organizations <code>ListDelegatedAdministrator</code> permissions are added.</p> <p>Config sets the state of a conformance pack to DELETE_IN_PROGRESS until the deletion is complete. You cannot update a conformance pack while it is in this state. </p>',
+      successDescription: 'Success',
+    })
+    .input(DeleteOrganizationConformancePackRequestSchema),
+  postXAmzTargetStarlingDoveServiceDeletePendingAggregationRequest: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeletePendingAggregationRequest',
+      description:
+        'Deletes pending authorization requests for a specified aggregator account in a specified region.',
+      successDescription: 'Success',
+    })
+    .input(DeletePendingAggregationRequestRequestSchema),
+  postXAmzTargetStarlingDoveServiceDeleteRemediationConfiguration: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeleteRemediationConfiguration',
+      description: 'Deletes the remediation configuration.',
+      successDescription: 'Success',
+    })
+    .input(DeleteRemediationConfigurationRequestSchema)
+    .output(DeleteRemediationConfigurationResponseSchema),
+  postXAmzTargetStarlingDoveServiceDeleteRemediationExceptions: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeleteRemediationExceptions',
+      description:
+        '<p>Deletes one or more remediation exceptions mentioned in the resource keys.</p> <note> <p>Config generates a remediation exception when a problem occurs executing a remediation action to a specific resource. Remediation exceptions blocks auto-remediation until the exception is cleared.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(DeleteRemediationExceptionsRequestSchema)
+    .output(DeleteRemediationExceptionsResponseSchema),
+  postXAmzTargetStarlingDoveServiceDeleteResourceConfig: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeleteResourceConfig',
+      description:
+        'Records the configuration state for a custom resource that has been deleted. This API records a new ConfigurationItem with a ResourceDeleted status. You can retrieve the ConfigurationItems recorded for this resource in your Config History. ',
+      successDescription: 'Success',
+    })
+    .input(DeleteResourceConfigRequestSchema),
+  postXAmzTargetStarlingDoveServiceDeleteRetentionConfiguration: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeleteRetentionConfiguration',
+      description: 'Deletes the retention configuration.',
+      successDescription: 'Success',
+    })
+    .input(DeleteRetentionConfigurationRequestSchema),
+  postXAmzTargetStarlingDoveServiceDeleteStoredQuery: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeleteStoredQuery',
+      description:
+        'Deletes the stored query for a single Amazon Web Services account and a single Amazon Web Services Region.',
+      successDescription: 'Success',
+    })
+    .input(DeleteStoredQueryRequestSchema)
+    .output(DeleteStoredQueryResponseSchema),
+  postXAmzTargetStarlingDoveServiceDeliverConfigSnapshot: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DeliverConfigSnapshot',
+      description:
+        '<p>Schedules delivery of a configuration snapshot to the Amazon S3 bucket in the specified delivery channel. After the delivery has started, Config sends the following notifications using an Amazon SNS topic that you have specified.</p> <ul> <li> <p>Notification of the start of the delivery.</p> </li> <li> <p>Notification of the completion of the delivery, if the delivery was successfully completed.</p> </li> <li> <p>Notification of delivery failure, if the delivery failed.</p> </li> </ul>',
+      successDescription: 'Success',
+    })
+    .input(DeliverConfigSnapshotRequestSchema)
+    .output(DeliverConfigSnapshotResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeAggregateComplianceByConfigRules: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeAggregateComplianceByConfigRules',
+      description:
+        '<p>Returns a list of compliant and noncompliant rules with the number of resources for compliant and noncompliant rules. Does not display rules that do not have compliance results. </p> <note> <p>The results can return an empty result page, but if you have a <code>nextToken</code>, the results are displayed on the next page.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        ConfigurationAggregatorName: type(ConfigurationAggregatorNameSchema).and(
+          type('unknown').describe('The name of the configuration aggregator.'),
+        ),
+        'Filters?': type(ConfigRuleComplianceFiltersSchema).and(
+          type('unknown').describe('Filters the results by ConfigRuleComplianceFilters object. '),
+        ),
+      }),
+    )
+    .output(DescribeAggregateComplianceByConfigRulesResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeAggregateComplianceByConformancePacks: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeAggregateComplianceByConformancePacks',
+      description:
+        '<p>Returns a list of the conformance packs and their associated compliance status with the count of compliant and noncompliant Config rules within each conformance pack. Also returns the total rule count which includes compliant rules, noncompliant rules, and rules that cannot be evaluated due to insufficient data.</p> <note> <p>The results can return an empty result page, but if you have a <code>nextToken</code>, the results are displayed on the next page.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        ConfigurationAggregatorName: type(ConfigurationAggregatorNameSchema).and(
+          type('unknown').describe('The name of the configuration aggregator.'),
+        ),
+        'Filters?': type(AggregateConformancePackComplianceFiltersSchema).and(
+          type('unknown').describe(
+            'Filters the result by <code>AggregateConformancePackComplianceFilters</code> object.',
+          ),
+        ),
+      }),
+    )
+    .output(DescribeAggregateComplianceByConformancePacksResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeAggregationAuthorizations: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeAggregationAuthorizations',
+      description:
+        'Returns a list of authorizations granted to various aggregator accounts and regions.',
+      successDescription: 'Success',
+    })
+    .input(type({ 'Limit?': type('string'), 'NextToken?': type('string') }))
+    .output(DescribeAggregationAuthorizationsResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeComplianceByConfigRule: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeComplianceByConfigRule',
+      description:
+        "<p>Indicates whether the specified Config rules are compliant. If a rule is noncompliant, this action returns the number of Amazon Web Services resources that do not comply with the rule.</p> <p>A rule is compliant if all of the evaluated resources comply with it. It is noncompliant if any of these resources do not comply.</p> <p>If Config has no current evaluation results for the rule, it returns <code>INSUFFICIENT_DATA</code>. This result might indicate one of the following conditions:</p> <ul> <li> <p>Config has never invoked an evaluation for the rule. To check whether it has, use the <code>DescribeConfigRuleEvaluationStatus</code> action to get the <code>LastSuccessfulInvocationTime</code> and <code>LastFailedInvocationTime</code>.</p> </li> <li> <p>The rule's Lambda function is failing to send evaluation results to Config. Verify that the role you assigned to your configuration recorder includes the <code>config:PutEvaluations</code> permission. If the rule is a custom rule, verify that the Lambda execution role includes the <code>config:PutEvaluations</code> permission.</p> </li> <li> <p>The rule's Lambda function has returned <code>NOT_APPLICABLE</code> for all evaluation results. This can occur if the resources were deleted or removed from the rule's scope.</p> </li> </ul>",
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'NextToken?': type('string'),
+        'ConfigRuleNames?': type(ConfigRuleNamesSchema).and(
+          type('unknown').describe(
+            'Specify one or more Config rule names to filter the results by rule.',
+          ),
+        ),
+        'ComplianceTypes?': type(ComplianceTypesSchema).and(
+          type('unknown').describe('Filters the results by compliance.'),
+        ),
+      }),
+    )
+    .output(DescribeComplianceByConfigRuleResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeComplianceByResource: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeComplianceByResource',
+      description:
+        "<p>Indicates whether the specified Amazon Web Services resources are compliant. If a resource is noncompliant, this action returns the number of Config rules that the resource does not comply with.</p> <p>A resource is compliant if it complies with all the Config rules that evaluate it. It is noncompliant if it does not comply with one or more of these rules.</p> <p>If Config has no current evaluation results for the resource, it returns <code>INSUFFICIENT_DATA</code>. This result might indicate one of the following conditions about the rules that evaluate the resource:</p> <ul> <li> <p>Config has never invoked an evaluation for the rule. To check whether it has, use the <code>DescribeConfigRuleEvaluationStatus</code> action to get the <code>LastSuccessfulInvocationTime</code> and <code>LastFailedInvocationTime</code>.</p> </li> <li> <p>The rule's Lambda function is failing to send evaluation results to Config. Verify that the role that you assigned to your configuration recorder includes the <code>config:PutEvaluations</code> permission. If the rule is a custom rule, verify that the Lambda execution role includes the <code>config:PutEvaluations</code> permission.</p> </li> <li> <p>The rule's Lambda function has returned <code>NOT_APPLICABLE</code> for all evaluation results. This can occur if the resources were deleted or removed from the rule's scope.</p> </li> </ul>",
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        'ResourceType?': type(StringWithCharLimit256Schema).and(
+          type('unknown').describe(
+            'The types of Amazon Web Services resources for which you want compliance information (for example, <code>AWS::EC2::Instance</code>). For this action, you can specify that the resource type is an Amazon Web Services account by specifying <code>AWS::::Account</code>.',
+          ),
+        ),
+        'ResourceId?': type(BaseResourceIdSchema).and(
+          type('unknown').describe(
+            'The ID of the Amazon Web Services resource for which you want compliance information. You can specify only one resource ID. If you specify a resource ID, you must also specify a type for <code>ResourceType</code>.',
+          ),
+        ),
+        'ComplianceTypes?': type(ComplianceTypesSchema).and(
+          type('unknown').describe('Filters the results by compliance.'),
+        ),
+      }),
+    )
+    .output(DescribeComplianceByResourceResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeConfigRuleEvaluationStatus: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeConfigRuleEvaluationStatus',
+      description:
+        'Returns status information for each of your Config managed rules. The status includes information such as the last time Config invoked the rule, the last time Config failed to invoke the rule, and the related error for the last failure.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        'ConfigRuleNames?': type(ConfigRuleNamesSchema).and(
+          type('unknown').describe(
+            'The name of the Config managed rules for which you want status information. If you do not specify any names, Config returns status information for all Config managed rules that you use.',
+          ),
+        ),
+      }),
+    )
+    .output(DescribeConfigRuleEvaluationStatusResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeConfigRules: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeConfigRules',
+      description: 'Returns details about your Config rules.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'NextToken?': type('string'),
+        'ConfigRuleNames?': type(ConfigRuleNamesSchema).and(
+          type('unknown').describe(
+            'The names of the Config rules for which you want details. If you do not specify any names, Config returns details for all your rules.',
+          ),
+        ),
+        'Filters?': type(DescribeConfigRulesFiltersSchema).and(
+          type('unknown').describe(
+            'Returns a list of Detective or Proactive Config rules. By default, this API returns an unfiltered list. For more information on Detective or Proactive Config rules, see <a href="https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config-rules.html"> <b>Evaluation Mode</b> </a> in the Config Developer Guide.',
+          ),
+        ),
+      }),
+    )
+    .output(DescribeConfigRulesResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeConfigurationAggregatorSourcesStatus: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeConfigurationAggregatorSourcesStatus',
+      description:
+        'Returns status information for sources within an aggregator. The status includes information about the last time Config verified authorization between the source account and an aggregator account. In case of a failure, the status contains the related error code or message. ',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        ConfigurationAggregatorName: type(ConfigurationAggregatorNameSchema).and(
+          type('unknown').describe('The name of the configuration aggregator.'),
+        ),
+        'UpdateStatus?': type(AggregatedSourceStatusTypeListSchema).and(
+          type('unknown').describe(
+            '<p>Filters the status type.</p> <ul> <li> <p>Valid value FAILED indicates errors while moving data.</p> </li> <li> <p>Valid value SUCCEEDED indicates the data was successfully moved.</p> </li> <li> <p>Valid value OUTDATED indicates the data is not the most recent.</p> </li> </ul>',
+          ),
+        ),
+      }),
+    )
+    .output(DescribeConfigurationAggregatorSourcesStatusResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeConfigurationAggregators: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeConfigurationAggregators',
+      description:
+        'Returns the details of one or more configuration aggregators. If the configuration aggregator is not specified, this action returns the details for all the configuration aggregators associated with the account. ',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        'ConfigurationAggregatorNames?': type(ConfigurationAggregatorNameListSchema).and(
+          type('unknown').describe('The name of the configuration aggregators.'),
+        ),
+      }),
+    )
+    .output(DescribeConfigurationAggregatorsResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeConfigurationRecorderStatus: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeConfigurationRecorderStatus',
+      description:
+        '<p>Returns the current status of the specified configuration recorder as well as the status of the last recording event for the recorder. If a configuration recorder is not specified, this action returns the status of all configuration recorders associated with the account.</p> <note> <p>Currently, you can specify only one configuration recorder per region in your account. For a detailed status of recording events over time, add your Config events to Amazon CloudWatch metrics and use CloudWatch metrics.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(DescribeConfigurationRecorderStatusRequestSchema)
+    .output(DescribeConfigurationRecorderStatusResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeConfigurationRecorders: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeConfigurationRecorders',
+      description:
+        '<p>Returns the details for the specified configuration recorders. If the configuration recorder is not specified, this action returns the details for all configuration recorders associated with the account.</p> <note> <p>Currently, you can specify only one configuration recorder per region in your account.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(DescribeConfigurationRecordersRequestSchema)
+    .output(DescribeConfigurationRecordersResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeConformancePackCompliance: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeConformancePackCompliance',
+      description:
+        '<p>Returns compliance details for each rule in that conformance pack.</p> <note> <p>You must provide exact rule names.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        ConformancePackName: type(ConformancePackNameSchema).and(
+          type('unknown').describe('Name of the conformance pack.'),
+        ),
+        'Filters?': type(ConformancePackComplianceFiltersSchema).and(
+          type('unknown').describe('A <code>ConformancePackComplianceFilters</code> object.'),
+        ),
+      }),
+    )
+    .output(DescribeConformancePackComplianceResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeConformancePackStatus: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeConformancePackStatus',
+      description:
+        '<p>Provides one or more conformance packs deployment status.</p> <note> <p>If there are no conformance packs then you will see an empty result.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        'ConformancePackNames?': type(ConformancePackNamesListSchema).and(
+          type('unknown').describe('Comma-separated list of conformance pack names.'),
+        ),
+      }),
+    )
+    .output(DescribeConformancePackStatusResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeConformancePacks: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeConformancePacks',
+      description: 'Returns a list of one or more conformance packs.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        'ConformancePackNames?': type(ConformancePackNamesListSchema).and(
+          type('unknown').describe(
+            'Comma-separated list of conformance pack names for which you want details. If you do not specify any names, Config returns details for all your conformance packs. ',
+          ),
+        ),
+      }),
+    )
+    .output(DescribeConformancePacksResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeDeliveryChannelStatus: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeDeliveryChannelStatus',
+      description:
+        '<p>Returns the current status of the specified delivery channel. If a delivery channel is not specified, this action returns the current status of all delivery channels associated with the account.</p> <note> <p>Currently, you can specify only one delivery channel per region in your account.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(DescribeDeliveryChannelStatusRequestSchema)
+    .output(DescribeDeliveryChannelStatusResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeDeliveryChannels: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeDeliveryChannels',
+      description:
+        '<p>Returns details about the specified delivery channel. If a delivery channel is not specified, this action returns the details of all delivery channels associated with the account.</p> <note> <p>Currently, you can specify only one delivery channel per region in your account.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(DescribeDeliveryChannelsRequestSchema)
+    .output(DescribeDeliveryChannelsResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeOrganizationConfigRuleStatuses: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeOrganizationConfigRuleStatuses',
+      description:
+        '<p>Provides organization Config rule deployment status for an organization.</p> <note> <p>The status is not considered successful until organization Config rule is successfully deployed in all the member accounts with an exception of excluded accounts.</p> <p>When you specify the limit and the next token, you receive a paginated response. Limit and next token are not applicable if you specify organization Config rule names. It is only applicable, when you request all the organization Config rules.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        'OrganizationConfigRuleNames?': type(OrganizationConfigRuleNamesSchema).and(
+          type('unknown').describe(
+            'The names of organization Config rules for which you want status details. If you do not specify any names, Config returns details for all your organization Config rules.',
+          ),
+        ),
+      }),
+    )
+    .output(DescribeOrganizationConfigRuleStatusesResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeOrganizationConfigRules: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeOrganizationConfigRules',
+      description:
+        "<p>Returns a list of organization Config rules. </p> <note> <p>When you specify the limit and the next token, you receive a paginated response.</p> <p>Limit and next token are not applicable if you specify organization Config rule names. It is only applicable, when you request all the organization Config rules.</p> <p> <i>For accounts within an organzation</i> </p> <p>If you deploy an organizational rule or conformance pack in an organization administrator account, and then establish a delegated administrator and deploy an organizational rule or conformance pack in the delegated administrator account, you won't be able to see the organizational rule or conformance pack in the organization administrator account from the delegated administrator account or see the organizational rule or conformance pack in the delegated administrator account from organization administrator account. The <code>DescribeOrganizationConfigRules</code> and <code>DescribeOrganizationConformancePacks</code> APIs can only see and interact with the organization-related resource that were deployed from within the account calling those APIs.</p> </note>",
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        'OrganizationConfigRuleNames?': type(OrganizationConfigRuleNamesSchema).and(
+          type('unknown').describe(
+            'The names of organization Config rules for which you want details. If you do not specify any names, Config returns details for all your organization Config rules.',
+          ),
+        ),
+      }),
+    )
+    .output(DescribeOrganizationConfigRulesResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeOrganizationConformancePackStatuses: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeOrganizationConformancePackStatuses',
+      description:
+        '<p>Provides organization conformance pack deployment status for an organization. </p> <note> <p>The status is not considered successful until organization conformance pack is successfully deployed in all the member accounts with an exception of excluded accounts.</p> <p>When you specify the limit and the next token, you receive a paginated response. Limit and next token are not applicable if you specify organization conformance pack names. They are only applicable, when you request all the organization conformance packs.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        'OrganizationConformancePackNames?': type(OrganizationConformancePackNamesSchema).and(
+          type('unknown').describe(
+            'The names of organization conformance packs for which you want status details. If you do not specify any names, Config returns details for all your organization conformance packs. ',
+          ),
+        ),
+      }),
+    )
+    .output(DescribeOrganizationConformancePackStatusesResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeOrganizationConformancePacks: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeOrganizationConformancePacks',
+      description:
+        "<p>Returns a list of organization conformance packs. </p> <note> <p>When you specify the limit and the next token, you receive a paginated response. </p> <p>Limit and next token are not applicable if you specify organization conformance packs names. They are only applicable, when you request all the organization conformance packs. </p> <p> <i>For accounts within an organzation</i> </p> <p>If you deploy an organizational rule or conformance pack in an organization administrator account, and then establish a delegated administrator and deploy an organizational rule or conformance pack in the delegated administrator account, you won't be able to see the organizational rule or conformance pack in the organization administrator account from the delegated administrator account or see the organizational rule or conformance pack in the delegated administrator account from organization administrator account. The <code>DescribeOrganizationConfigRules</code> and <code>DescribeOrganizationConformancePacks</code> APIs can only see and interact with the organization-related resource that were deployed from within the account calling those APIs.</p> </note>",
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        'OrganizationConformancePackNames?': type(OrganizationConformancePackNamesSchema).and(
+          type('unknown').describe('The name that you assign to an organization conformance pack.'),
+        ),
+      }),
+    )
+    .output(DescribeOrganizationConformancePacksResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribePendingAggregationRequests: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribePendingAggregationRequests',
+      description: 'Returns a list of all pending aggregation requests.',
+      successDescription: 'Success',
+    })
+    .input(type({ 'Limit?': type('string'), 'NextToken?': type('string') }))
+    .output(DescribePendingAggregationRequestsResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeRemediationConfigurations: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeRemediationConfigurations',
+      description: 'Returns the details of one or more remediation configurations.',
+      successDescription: 'Success',
+    })
+    .input(DescribeRemediationConfigurationsRequestSchema)
+    .output(DescribeRemediationConfigurationsResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeRemediationExceptions: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeRemediationExceptions',
+      description:
+        '<p>Returns the details of one or more remediation exceptions. A detailed view of a remediation exception for a set of resources that includes an explanation of an exception and the time when the exception will be deleted. When you specify the limit and the next token, you receive a paginated response. </p> <note> <p>Config generates a remediation exception when a problem occurs executing a remediation action to a specific resource. Remediation exceptions blocks auto-remediation until the exception is cleared.</p> <p>When you specify the limit and the next token, you receive a paginated response. </p> <p>Limit and next token are not applicable if you request resources in batch. It is only applicable, when you request all resources.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        ConfigRuleName: type(ConfigRuleNameSchema).and(
+          type('unknown').describe('The name of the Config rule.'),
+        ),
+        'ResourceKeys?': type(RemediationExceptionResourceKeysSchema).and(
+          type('unknown').describe(
+            'An exception list of resource exception keys to be processed with the current request. Config adds exception for each resource key. For example, Config adds 3 exceptions for 3 resource keys. ',
+          ),
+        ),
+      }),
+    )
+    .output(DescribeRemediationExceptionsResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeRemediationExecutionStatus: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeRemediationExecutionStatus',
+      description:
+        'Provides a detailed view of a Remediation Execution for a set of resources including state, timestamps for when steps for the remediation execution occur, and any error messages for steps that have failed. When you specify the limit and the next token, you receive a paginated response.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        ConfigRuleName: type(ConfigRuleNameSchema).and(
+          type('unknown').describe('A list of Config rule names.'),
+        ),
+        'ResourceKeys?': type(ResourceKeysSchema).and(
+          type('unknown').describe(
+            'A list of resource keys to be processed with the current request. Each element in the list consists of the resource type and resource ID. ',
+          ),
+        ),
+      }),
+    )
+    .output(DescribeRemediationExecutionStatusResponseSchema),
+  postXAmzTargetStarlingDoveServiceDescribeRetentionConfigurations: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.DescribeRetentionConfigurations',
+      description:
+        '<p>Returns the details of one or more retention configurations. If the retention configuration name is not specified, this action returns the details for all the retention configurations for that account.</p> <note> <p>Currently, Config supports only one retention configuration per region in your account.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'NextToken?': type('string'),
+        'RetentionConfigurationNames?': type(RetentionConfigurationNameListSchema).and(
+          type('unknown').describe(
+            '<p>A list of names of retention configurations for which you want details. If you do not specify a name, Config returns details for all the retention configurations for that account.</p> <note> <p>Currently, Config supports only one retention configuration per region in your account.</p> </note>',
+          ),
+        ),
+      }),
+    )
+    .output(DescribeRetentionConfigurationsResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetAggregateComplianceDetailsByConfigRule: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetAggregateComplianceDetailsByConfigRule',
+      description:
+        '<p>Returns the evaluation results for the specified Config rule for a specific resource in a rule. The results indicate which Amazon Web Services resources were evaluated by the rule, when each resource was last evaluated, and whether each resource complies with the rule. </p> <note> <p>The results can return an empty result page. But if you have a <code>nextToken</code>, the results are displayed on the next page.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        ConfigurationAggregatorName: type(ConfigurationAggregatorNameSchema).and(
+          type('unknown').describe('The name of the configuration aggregator.'),
+        ),
+        ConfigRuleName: type(ConfigRuleNameSchema).and(
+          type('unknown').describe(
+            'The name of the Config rule for which you want compliance information.',
+          ),
+        ),
+        AccountId: type(AccountIdSchema).and(
+          type('unknown').describe('The 12-digit account ID of the source account.'),
+        ),
+        AwsRegion: type(AwsRegionSchema).and(
+          type('unknown').describe('The source region from where the data is aggregated.'),
+        ),
+        'ComplianceType?': type(ComplianceTypeSchema).and(
+          type('unknown').describe(
+            '<p>The resource compliance status.</p> <note> <p>For the <code>GetAggregateComplianceDetailsByConfigRuleRequest</code> data type, Config supports only the <code>COMPLIANT</code> and <code>NON_COMPLIANT</code>. Config does not support the <code>NOT_APPLICABLE</code> and <code>INSUFFICIENT_DATA</code> values.</p> </note>',
+          ),
+        ),
+      }),
+    )
+    .output(GetAggregateComplianceDetailsByConfigRuleResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetAggregateConfigRuleComplianceSummary: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetAggregateConfigRuleComplianceSummary',
+      description:
+        '<p>Returns the number of compliant and noncompliant rules for one or more accounts and regions in an aggregator.</p> <note> <p>The results can return an empty result page, but if you have a nextToken, the results are displayed on the next page.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        ConfigurationAggregatorName: type(ConfigurationAggregatorNameSchema).and(
+          type('unknown').describe('The name of the configuration aggregator.'),
+        ),
+        'Filters?': type(ConfigRuleComplianceSummaryFiltersSchema).and(
+          type('unknown').describe(
+            'Filters the results based on the ConfigRuleComplianceSummaryFilters object.',
+          ),
+        ),
+        'GroupByKey?': type(ConfigRuleComplianceSummaryGroupKeySchema).and(
+          type('unknown').describe('Groups the result based on ACCOUNT_ID or AWS_REGION.'),
+        ),
+      }),
+    )
+    .output(GetAggregateConfigRuleComplianceSummaryResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetAggregateConformancePackComplianceSummary: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetAggregateConformancePackComplianceSummary',
+      description:
+        '<p>Returns the count of compliant and noncompliant conformance packs across all Amazon Web Services accounts and Amazon Web Services Regions in an aggregator. You can filter based on Amazon Web Services account ID or Amazon Web Services Region.</p> <note> <p>The results can return an empty result page, but if you have a nextToken, the results are displayed on the next page.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        ConfigurationAggregatorName: type(ConfigurationAggregatorNameSchema).and(
+          type('unknown').describe('The name of the configuration aggregator.'),
+        ),
+        'Filters?': type(AggregateConformancePackComplianceSummaryFiltersSchema).and(
+          type('unknown').describe(
+            'Filters the results based on the <code>AggregateConformancePackComplianceSummaryFilters</code> object.',
+          ),
+        ),
+        'GroupByKey?': type(AggregateConformancePackComplianceSummaryGroupKeySchema).and(
+          type('unknown').describe(
+            'Groups the result based on Amazon Web Services account ID or Amazon Web Services Region.',
+          ),
+        ),
+      }),
+    )
+    .output(GetAggregateConformancePackComplianceSummaryResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetAggregateDiscoveredResourceCounts: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetAggregateDiscoveredResourceCounts',
+      description:
+        '<p>Returns the resource counts across accounts and regions that are present in your Config aggregator. You can request the resource counts by providing filters and GroupByKey.</p> <p>For example, if the input contains accountID 12345678910 and region us-east-1 in filters, the API returns the count of resources in account ID 12345678910 and region us-east-1. If the input contains ACCOUNT_ID as a GroupByKey, the API returns resource counts for all source accounts that are present in your aggregator.</p>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        ConfigurationAggregatorName: type(ConfigurationAggregatorNameSchema).and(
+          type('unknown').describe('The name of the configuration aggregator.'),
+        ),
+        'Filters?': type(ResourceCountFiltersSchema).and(
+          type('unknown').describe(
+            'Filters the results based on the <code>ResourceCountFilters</code> object.',
+          ),
+        ),
+        'GroupByKey?': type(ResourceCountGroupKeySchema).and(
+          type('unknown').describe('The key to group the resource counts.'),
+        ),
+      }),
+    )
+    .output(GetAggregateDiscoveredResourceCountsResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetAggregateResourceConfig: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetAggregateResourceConfig',
+      description:
+        'Returns configuration item that is aggregated for your specific resource in a specific source account and region.',
+      successDescription: 'Success',
+    })
+    .input(GetAggregateResourceConfigRequestSchema)
+    .output(GetAggregateResourceConfigResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetComplianceDetailsByConfigRule: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetComplianceDetailsByConfigRule',
+      description:
+        'Returns the evaluation results for the specified Config rule. The results indicate which Amazon Web Services resources were evaluated by the rule, when each resource was last evaluated, and whether each resource complies with the rule.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        ConfigRuleName: type(StringWithCharLimit64Schema).and(
+          type('unknown').describe(
+            'The name of the Config rule for which you want compliance information.',
+          ),
+        ),
+        'ComplianceTypes?': type(ComplianceTypesSchema).and(
+          type('unknown').describe(
+            '<p>Filters the results by compliance.</p> <p> <code>INSUFFICIENT_DATA</code> is a valid <code>ComplianceType</code> that is returned when an Config rule cannot be evaluated. However, <code>INSUFFICIENT_DATA</code> cannot be used as a <code>ComplianceType</code> for filtering results.</p>',
+          ),
+        ),
+      }),
+    )
+    .output(GetComplianceDetailsByConfigRuleResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetComplianceDetailsByResource: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetComplianceDetailsByResource',
+      description:
+        'Returns the evaluation results for the specified Amazon Web Services resource. The results indicate which Config rules were used to evaluate the resource, when each rule was last invoked, and whether the resource complies with each rule.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'NextToken?': type('string'),
+        'ResourceType?': type(StringWithCharLimit256Schema).and(
+          type('unknown').describe(
+            'The type of the Amazon Web Services resource for which you want compliance information.',
+          ),
+        ),
+        'ResourceId?': type(BaseResourceIdSchema).and(
+          type('unknown').describe(
+            'The ID of the Amazon Web Services resource for which you want compliance information.',
+          ),
+        ),
+        'ComplianceTypes?': type(ComplianceTypesSchema).and(
+          type('unknown').describe(
+            '<p>Filters the results by compliance.</p> <p> <code>INSUFFICIENT_DATA</code> is a valid <code>ComplianceType</code> that is returned when an Config rule cannot be evaluated. However, <code>INSUFFICIENT_DATA</code> cannot be used as a <code>ComplianceType</code> for filtering results.</p>',
+          ),
+        ),
+        'ResourceEvaluationId?': type(ResourceEvaluationIdSchema).and(
+          type('unknown').describe(
+            '<p>The unique ID of Amazon Web Services resource execution for which you want to retrieve evaluation results. </p> <note> <p>You need to only provide either a <code>ResourceEvaluationID</code> or a <code>ResourceID </code>and <code>ResourceType</code>.</p> </note>',
+          ),
+        ),
+      }),
+    )
+    .output(GetComplianceDetailsByResourceResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetComplianceSummaryByConfigRule: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetComplianceSummaryByConfigRule',
+      description:
+        'Returns the number of Config rules that are compliant and noncompliant, up to a maximum of 25 for each.',
+      successDescription: 'Success',
+    })
+    .output(GetComplianceSummaryByConfigRuleResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetComplianceSummaryByResourceType: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetComplianceSummaryByResourceType',
+      description:
+        'Returns the number of resources that are compliant and the number that are noncompliant. You can specify one or more resource types to get these numbers for each resource type. The maximum number returned is 100.',
+      successDescription: 'Success',
+    })
+    .input(GetComplianceSummaryByResourceTypeRequestSchema)
+    .output(GetComplianceSummaryByResourceTypeResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetConformancePackComplianceDetails: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetConformancePackComplianceDetails',
+      description:
+        'Returns compliance details of a conformance pack for all Amazon Web Services resources that are monitered by conformance pack.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        ConformancePackName: type(ConformancePackNameSchema).and(
+          type('unknown').describe('Name of the conformance pack.'),
+        ),
+        'Filters?': type(ConformancePackEvaluationFiltersSchema).and(
+          type('unknown').describe('A <code>ConformancePackEvaluationFilters</code> object.'),
+        ),
+      }),
+    )
+    .output(GetConformancePackComplianceDetailsResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetConformancePackComplianceSummary: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetConformancePackComplianceSummary',
+      description:
+        'Returns compliance details for the conformance pack based on the cumulative compliance results of all the rules in that conformance pack.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        ConformancePackNames: type(ConformancePackNamesToSummarizeListSchema).and(
+          type('unknown').describe('Names of conformance packs.'),
+        ),
+      }),
+    )
+    .output(GetConformancePackComplianceSummaryResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetCustomRulePolicy: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetCustomRulePolicy',
+      description:
+        'Returns the policy definition containing the logic for your Config Custom Policy rule.',
+      successDescription: 'Success',
+    })
+    .input(GetCustomRulePolicyRequestSchema)
+    .output(GetCustomRulePolicyResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetDiscoveredResourceCounts: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetDiscoveredResourceCounts',
+      description:
+        '<p>Returns the resource types, the number of each resource type, and the total number of resources that Config is recording in this region for your Amazon Web Services account. </p> <p class="title"> <b>Example</b> </p> <ol> <li> <p>Config is recording three resource types in the US East (Ohio) Region for your account: 25 EC2 instances, 20 IAM users, and 15 S3 buckets.</p> </li> <li> <p>You make a call to the <code>GetDiscoveredResourceCounts</code> action and specify that you want all resource types. </p> </li> <li> <p>Config returns the following:</p> <ul> <li> <p>The resource types (EC2 instances, IAM users, and S3 buckets).</p> </li> <li> <p>The number of each resource type (25, 20, and 15).</p> </li> <li> <p>The total number of all resources (60).</p> </li> </ul> </li> </ol> <p>The response is paginated. By default, Config lists 100 <a>ResourceCount</a> objects on each page. You can customize this number with the <code>limit</code> parameter. The response includes a <code>nextToken</code> string. To get the next page of results, run the request again and specify the string for the <code>nextToken</code> parameter.</p> <note> <p>If you make a call to the <a>GetDiscoveredResourceCounts</a> action, you might not immediately receive resource counts in the following situations:</p> <ul> <li> <p>You are a new Config customer.</p> </li> <li> <p>You just enabled resource recording.</p> </li> </ul> <p>It might take a few minutes for Config to record and count your resources. Wait a few minutes and then retry the <a>GetDiscoveredResourceCounts</a> action. </p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'limit?': type('string'),
+        'nextToken?': type('string'),
+        'resourceTypes?': type(ResourceTypesSchema).and(
+          type('unknown').describe(
+            '<p>The comma-separated list that specifies the resource types that you want Config to return (for example, <code>"AWS::EC2::Instance"</code>, <code>"AWS::IAM::User"</code>).</p> <p>If a value for <code>resourceTypes</code> is not specified, Config returns all resource types that Config is recording in the region for your account.</p> <note> <p>If the configuration recorder is turned off, Config returns an empty list of <a>ResourceCount</a> objects. If the configuration recorder is not recording a specific resource type (for example, S3 buckets), that resource type is not returned in the list of <a>ResourceCount</a> objects.</p> </note>',
+          ),
+        ),
+      }),
+    )
+    .output(GetDiscoveredResourceCountsResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetOrganizationConfigRuleDetailedStatus: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetOrganizationConfigRuleDetailedStatus',
+      description:
+        'Returns detailed status for each member account within an organization for a given organization Config rule.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        OrganizationConfigRuleName: type(OrganizationConfigRuleNameSchema).and(
+          type('unknown').describe(
+            'The name of your organization Config rule for which you want status details for member accounts.',
+          ),
+        ),
+        'Filters?': type(StatusDetailFiltersSchema).and(
+          type('unknown').describe('A <code>StatusDetailFilters</code> object.'),
+        ),
+      }),
+    )
+    .output(GetOrganizationConfigRuleDetailedStatusResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetOrganizationConformancePackDetailedStatus: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetOrganizationConformancePackDetailedStatus',
+      description:
+        'Returns detailed status for each member account within an organization for a given organization conformance pack.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        OrganizationConformancePackName: type(OrganizationConformancePackNameSchema).and(
+          type('unknown').describe(
+            'The name of organization conformance pack for which you want status details for member accounts.',
+          ),
+        ),
+        'Filters?': type(OrganizationResourceDetailedStatusFiltersSchema).and(
+          type('unknown').describe(
+            'An <code>OrganizationResourceDetailedStatusFilters</code> object.',
+          ),
+        ),
+      }),
+    )
+    .output(GetOrganizationConformancePackDetailedStatusResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetOrganizationCustomRulePolicy: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetOrganizationCustomRulePolicy',
+      description:
+        'Returns the policy definition containing the logic for your organization Config Custom Policy rule.',
+      successDescription: 'Success',
+    })
+    .input(GetOrganizationCustomRulePolicyRequestSchema)
+    .output(GetOrganizationCustomRulePolicyResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetResourceConfigHistory: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetResourceConfigHistory',
+      description:
+        '<p>Returns a list of <code>ConfigurationItems</code> for the specified resource. The list contains details about each state of the resource during the specified time interval. If you specified a retention period to retain your <code>ConfigurationItems</code> between a minimum of 30 days and a maximum of 7 years (2557 days), Config returns the <code>ConfigurationItems</code> for the specified retention period. </p> <p>The response is paginated. By default, Config returns a limit of 10 configuration items per page. You can customize this number with the <code>limit</code> parameter. The response includes a <code>nextToken</code> string. To get the next page of results, run the request again and specify the string for the <code>nextToken</code> parameter.</p> <note> <p>Each call to the API is limited to span a duration of seven days. It is likely that the number of records returned is smaller than the specified <code>limit</code>. In such cases, you can make another call, using the <code>nextToken</code>.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'limit?': type('string'),
+        'nextToken?': type('string'),
+        resourceType: type(ResourceTypeSchema).and(type('unknown').describe('The resource type.')),
+        resourceId: type(ResourceIdSchema).and(
+          type('unknown').describe(
+            'The ID of the resource (for example., <code>sg-xxxxxx</code>).',
+          ),
+        ),
+        'laterTime?': type(LaterTimeSchema).and(
+          type('unknown').describe(
+            'The time stamp that indicates a later time. If not specified, current time is taken.',
+          ),
+        ),
+        'earlierTime?': type(EarlierTimeSchema).and(
+          type('unknown').describe(
+            'The time stamp that indicates an earlier time. If not specified, the action returns paginated results that contain configuration items that start when the first configuration item was recorded.',
+          ),
+        ),
+        'chronologicalOrder?': type(ChronologicalOrderSchema).and(
+          type('unknown').describe(
+            'The chronological order for configuration items listed. By default, the results are listed in reverse chronological order.',
+          ),
+        ),
+      }),
+    )
+    .output(GetResourceConfigHistoryResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetResourceEvaluationSummary: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetResourceEvaluationSummary',
+      description:
+        '<p>Returns a summary of resource evaluation for the specified resource evaluation ID from the proactive rules that were run. The results indicate which evaluation context was used to evaluate the rules, which resource details were evaluated, the evaluation mode that was run, and whether the resource details comply with the configuration of the proactive rules. </p> <note> <p>To see additional information about the evaluation result, such as which rule flagged a resource as NON_COMPLIANT, use the <a href="https://docs.aws.amazon.com/config/latest/APIReference/API_GetComplianceDetailsByResource.html">GetComplianceDetailsByResource</a> API. For more information, see the <a href="https://docs.aws.amazon.com/config/latest/APIReference/API_GetResourceEvaluationSummary.html#API_GetResourceEvaluationSummary_Examples">Examples</a> section.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(GetResourceEvaluationSummaryRequestSchema)
+    .output(GetResourceEvaluationSummaryResponseSchema),
+  postXAmzTargetStarlingDoveServiceGetStoredQuery: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.GetStoredQuery',
+      description: 'Returns the details of a specific stored query.',
+      successDescription: 'Success',
+    })
+    .input(GetStoredQueryRequestSchema)
+    .output(GetStoredQueryResponseSchema),
+  postXAmzTargetStarlingDoveServiceListAggregateDiscoveredResources: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.ListAggregateDiscoveredResources',
+      description:
+        '<p>Accepts a resource type and returns a list of resource identifiers that are aggregated for a specific resource type across accounts and regions. A resource identifier includes the resource type, ID, (if available) the custom resource name, source account, and source region. You can narrow the results to include only resources that have specific resource IDs, or a resource name, or source account ID, or source region.</p> <p>For example, if the input consists of accountID 12345678910 and the region is us-east-1 for resource type <code>AWS::EC2::Instance</code> then the API returns all the EC2 instance identifiers of accountID 12345678910 and region us-east-1.</p>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        ConfigurationAggregatorName: type(ConfigurationAggregatorNameSchema).and(
+          type('unknown').describe('The name of the configuration aggregator. '),
+        ),
+        ResourceType: type(ResourceTypeSchema).and(
+          type('unknown').describe(
+            'The type of resources that you want Config to list in the response.',
+          ),
+        ),
+        'Filters?': type(ResourceFiltersSchema).and(
+          type('unknown').describe(
+            'Filters the results based on the <code>ResourceFilters</code> object.',
+          ),
+        ),
+      }),
+    )
+    .output(ListAggregateDiscoveredResourcesResponseSchema),
+  postXAmzTargetStarlingDoveServiceListConformancePackComplianceScores: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.ListConformancePackComplianceScores',
+      description:
+        '<p>Returns a list of conformance pack compliance scores. A compliance score is the percentage of the number of compliant rule-resource combinations in a conformance pack compared to the number of total possible rule-resource combinations in the conformance pack. This metric provides you with a high-level view of the compliance state of your conformance packs. You can use it to identify, investigate, and understand the level of compliance in your conformance packs.</p> <note> <p>Conformance packs with no evaluation results will have a compliance score of <code>INSUFFICIENT_DATA</code>.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        'Filters?': type(ConformancePackComplianceScoresFiltersSchema).and(
+          type('unknown').describe(
+            'Filters the results based on the <code>ConformancePackComplianceScoresFilters</code>.',
+          ),
+        ),
+        'SortOrder?': type(SortOrderSchema).and(
+          type('unknown').describe(
+            '<p>Determines the order in which conformance pack compliance scores are sorted. Either in ascending or descending order.</p> <p>By default, conformance pack compliance scores are sorted in alphabetical order by name of the conformance pack. Conformance pack compliance scores are sorted in reverse alphabetical order if you enter <code>DESCENDING</code>.</p> <p>You can sort conformance pack compliance scores by the numerical value of the compliance score by entering <code>SCORE</code> in the <code>SortBy</code> action. When compliance scores are sorted by <code>SCORE</code>, conformance packs with a compliance score of <code>INSUFFICIENT_DATA</code> will be last when sorting by ascending order and first when sorting by descending order.</p>',
+          ),
+        ),
+        'SortBy?': type(SortBySchema).and(
+          type('unknown').describe(
+            '<p>Sorts your conformance pack compliance scores in either ascending or descending order, depending on <code>SortOrder</code>.</p> <p>By default, conformance pack compliance scores are sorted in alphabetical order by name of the conformance pack. Enter <code>SCORE</code>, to sort conformance pack compliance scores by the numerical value of the compliance score.</p>',
+          ),
+        ),
+      }),
+    )
+    .output(ListConformancePackComplianceScoresResponseSchema),
+  postXAmzTargetStarlingDoveServiceListDiscoveredResources: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.ListDiscoveredResources',
+      description:
+        '<p>Accepts a resource type and returns a list of resource identifiers for the resources of that type. A resource identifier includes the resource type, ID, and (if available) the custom resource name. The results consist of resources that Config has discovered, including those that Config is not currently recording. You can narrow the results to include only resources that have specific resource IDs or a resource name.</p> <note> <p>You can specify either resource IDs or a resource name, but not both, in the same request.</p> </note> <p>The response is paginated. By default, Config lists 100 resource identifiers on each page. You can customize this number with the <code>limit</code> parameter. The response includes a <code>nextToken</code> string. To get the next page of results, run the request again and specify the string for the <code>nextToken</code> parameter.</p>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'limit?': type('string'),
+        'nextToken?': type('string'),
+        resourceType: type(ResourceTypeSchema).and(
+          type('unknown').describe(
+            'The type of resources that you want Config to list in the response.',
+          ),
+        ),
+        'resourceIds?': type(ResourceIdListSchema).and(
+          type('unknown').describe(
+            'The IDs of only those resources that you want Config to list in the response. If you do not specify this parameter, Config lists all resources of the specified type that it has discovered. You can list a minimum of 1 resourceID and a maximum of 20 resourceIds.',
+          ),
+        ),
+        'resourceName?': type(ResourceNameSchema).and(
+          type('unknown').describe(
+            'The custom name of only those resources that you want Config to list in the response. If you do not specify this parameter, Config lists all resources of the specified type that it has discovered.',
+          ),
+        ),
+        'includeDeletedResources?': type(BooleanSchema).and(
+          type('unknown').describe(
+            'Specifies whether Config includes deleted resources in the results. By default, deleted resources are not included.',
+          ),
+        ),
+      }),
+    )
+    .output(ListDiscoveredResourcesResponseSchema),
+  postXAmzTargetStarlingDoveServiceListResourceEvaluations: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.ListResourceEvaluations',
+      description: 'Returns a list of proactive resource evaluations.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        'Filters?': type(ResourceEvaluationFiltersSchema).and(
+          type('unknown').describe('Returns a <code>ResourceEvaluationFilters</code> object.'),
+        ),
+      }),
+    )
+    .output(ListResourceEvaluationsResponseSchema),
+  postXAmzTargetStarlingDoveServiceListStoredQueries: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.ListStoredQueries',
+      description:
+        'Lists the stored queries for a single Amazon Web Services account and a single Amazon Web Services Region. The default is 100. ',
+      successDescription: 'Success',
+    })
+    .input(type({ 'MaxResults?': type('string'), 'NextToken?': type('string') }))
+    .output(ListStoredQueriesResponseSchema),
+  postXAmzTargetStarlingDoveServiceListTagsForResource: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.ListTagsForResource',
+      description: 'List the tags for Config resource.',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        ResourceArn: type(AmazonResourceNameSchema).and(
+          type('unknown').describe(
+            'The Amazon Resource Name (ARN) that identifies the resource for which to list the tags. Currently, the supported resources are <code>ConfigRule</code>, <code>ConfigurationAggregator</code> and <code>AggregatorAuthorization</code>.',
+          ),
+        ),
+      }),
+    )
+    .output(ListTagsForResourceResponseSchema),
+  postXAmzTargetStarlingDoveServicePutAggregationAuthorization: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.PutAggregationAuthorization',
+      description:
+        '<p>Authorizes the aggregator account and region to collect data from the source account and region. </p> <note> <p> <code>PutAggregationAuthorization</code> is an idempotent API. Subsequent requests won’t create a duplicate resource if one was already created. If a following request has different <code>tags</code> values, Config will ignore these differences and treat it as an idempotent request of the previous. In this case, <code>tags</code> will not be updated, even if they are different.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(PutAggregationAuthorizationRequestSchema)
+    .output(PutAggregationAuthorizationResponseSchema),
+  postXAmzTargetStarlingDoveServicePutConfigRule: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.PutConfigRule',
+      description:
+        '<p>Adds or updates an Config rule to evaluate if your Amazon Web Services resources comply with your desired configurations. For information on how many Config rules you can have per account, see <a href="https://docs.aws.amazon.com/config/latest/developerguide/configlimits.html"> <b>Service Limits</b> </a> in the <i>Config Developer Guide</i>.</p> <p>There are two types of rules: <i>Config Managed Rules</i> and <i>Config Custom Rules</i>. You can use <code>PutConfigRule</code> to create both Config Managed Rules and Config Custom Rules.</p> <p>Config Managed Rules are predefined, customizable rules created by Config. For a list of managed rules, see <a href="https://docs.aws.amazon.com/config/latest/developerguide/managed-rules-by-aws-config.html">List of Config Managed Rules</a>. If you are adding an Config managed rule, you must specify the rule\'s identifier for the <code>SourceIdentifier</code> key.</p> <p>Config Custom Rules are rules that you create from scratch. There are two ways to create Config custom rules: with Lambda functions (<a href="https://docs.aws.amazon.com/config/latest/developerguide/gettingstarted-concepts.html#gettingstarted-concepts-function"> Lambda Developer Guide</a>) and with Guard (<a href="https://github.com/aws-cloudformation/cloudformation-guard">Guard GitHub Repository</a>), a policy-as-code language. Config custom rules created with Lambda are called <i>Config Custom Lambda Rules</i> and Config custom rules created with Guard are called <i>Config Custom Policy Rules</i>.</p> <p>If you are adding a new Config Custom Lambda rule, you first need to create an Lambda function that the rule invokes to evaluate your resources. When you use <code>PutConfigRule</code> to add a Custom Lambda rule to Config, you must specify the Amazon Resource Name (ARN) that Lambda assigns to the function. You specify the ARN in the <code>SourceIdentifier</code> key. This key is part of the <code>Source</code> object, which is part of the <code>ConfigRule</code> object. </p> <p>For any new Config rule that you add, specify the <code>ConfigRuleName</code> in the <code>ConfigRule</code> object. Do not specify the <code>ConfigRuleArn</code> or the <code>ConfigRuleId</code>. These values are generated by Config for new rules.</p> <p>If you are updating a rule that you added previously, you can specify the rule by <code>ConfigRuleName</code>, <code>ConfigRuleId</code>, or <code>ConfigRuleArn</code> in the <code>ConfigRule</code> data type that you use in this request.</p> <p>For more information about developing and using Config rules, see <a href="https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html">Evaluating Resources with Config Rules</a> in the <i>Config Developer Guide</i>.</p> <note> <p> <code>PutConfigRule</code> is an idempotent API. Subsequent requests won’t create a duplicate resource if one was already created. If a following request has different <code>tags</code> values, Config will ignore these differences and treat it as an idempotent request of the previous. In this case, <code>tags</code> will not be updated, even if they are different.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(PutConfigRuleRequestSchema),
+  postXAmzTargetStarlingDoveServicePutConfigurationAggregator: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.PutConfigurationAggregator',
+      description:
+        '<p>Creates and updates the configuration aggregator with the selected source accounts and regions. The source account can be individual account(s) or an organization.</p> <p> <code>accountIds</code> that are passed will be replaced with existing accounts. If you want to add additional accounts into the aggregator, call <code>DescribeConfigurationAggregators</code> to get the previous accounts and then append new ones.</p> <note> <p>Config should be enabled in source accounts and regions you want to aggregate.</p> <p>If your source type is an organization, you must be signed in to the management account or a registered delegated administrator and all the features must be enabled in your organization. If the caller is a management account, Config calls <code>EnableAwsServiceAccess</code> API to enable integration between Config and Organizations. If the caller is a registered delegated administrator, Config calls <code>ListDelegatedAdministrators</code> API to verify whether the caller is a valid delegated administrator.</p> <p>To register a delegated administrator, see <a href="https://docs.aws.amazon.com/config/latest/developerguide/set-up-aggregator-cli.html#register-a-delegated-administrator-cli">Register a Delegated Administrator</a> in the <i>Config developer guide</i>. </p> </note> <note> <p> <code>PutConfigurationAggregator</code> is an idempotent API. Subsequent requests won’t create a duplicate resource if one was already created. If a following request has different <code>tags</code> values, Config will ignore these differences and treat it as an idempotent request of the previous. In this case, <code>tags</code> will not be updated, even if they are different.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(PutConfigurationAggregatorRequestSchema)
+    .output(PutConfigurationAggregatorResponseSchema),
+  postXAmzTargetStarlingDoveServicePutConfigurationRecorder: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.PutConfigurationRecorder',
+      description:
+        '<p>Creates a new configuration recorder to record the selected resource configurations.</p> <p>You can use this action to change the role <code>roleARN</code> or the <code>recordingGroup</code> of an existing recorder. To change the role, call the action on the existing configuration recorder and specify a role.</p> <note> <p>Currently, you can specify only one configuration recorder per region in your account.</p> <p>If <code>ConfigurationRecorder</code> does not have the <b>recordingGroup</b> parameter specified, the default is to record all supported resource types.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(PutConfigurationRecorderRequestSchema),
+  postXAmzTargetStarlingDoveServicePutConformancePack: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.PutConformancePack',
+      description:
+        '<p>Creates or updates a conformance pack. A conformance pack is a collection of Config rules that can be easily deployed in an account and a region and across an organization. For information on how many conformance packs you can have per account, see <a href="https://docs.aws.amazon.com/config/latest/developerguide/configlimits.html"> <b>Service Limits</b> </a> in the Config Developer Guide.</p> <p>This API creates a service-linked role <code>AWSServiceRoleForConfigConforms</code> in your account. The service-linked role is created only when the role does not exist in your account. </p> <note> <p>You must specify only one of the follow parameters: <code>TemplateS3Uri</code>, <code>TemplateBody</code> or <code>TemplateSSMDocumentDetails</code>.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(PutConformancePackRequestSchema)
+    .output(PutConformancePackResponseSchema),
+  postXAmzTargetStarlingDoveServicePutDeliveryChannel: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.PutDeliveryChannel',
+      description:
+        '<p>Creates a delivery channel object to deliver configuration information to an Amazon S3 bucket and Amazon SNS topic.</p> <p>Before you can create a delivery channel, you must create a configuration recorder.</p> <p>You can use this action to change the Amazon S3 bucket or an Amazon SNS topic of the existing delivery channel. To change the Amazon S3 bucket or an Amazon SNS topic, call this action and specify the changed values for the S3 bucket and the SNS topic. If you specify a different value for either the S3 bucket or the SNS topic, this action will keep the existing value for the parameter that is not changed.</p> <note> <p>You can have only one delivery channel per region in your account.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(PutDeliveryChannelRequestSchema),
+  postXAmzTargetStarlingDoveServicePutEvaluations: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.PutEvaluations',
+      description:
+        'Used by an Lambda function to deliver evaluation results to Config. This action is required in every Lambda function that is invoked by an Config rule.',
+      successDescription: 'Success',
+    })
+    .input(PutEvaluationsRequestSchema)
+    .output(PutEvaluationsResponseSchema),
+  postXAmzTargetStarlingDoveServicePutExternalEvaluation: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.PutExternalEvaluation',
+      description:
+        'Add or updates the evaluations for process checks. This API checks if the rule is a process check when the name of the Config rule is provided.',
+      successDescription: 'Success',
+    })
+    .input(PutExternalEvaluationRequestSchema)
+    .output(PutExternalEvaluationResponseSchema),
+  postXAmzTargetStarlingDoveServicePutOrganizationConfigRule: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.PutOrganizationConfigRule',
+      description:
+        '<p>Adds or updates an Config rule for your entire organization to evaluate if your Amazon Web Services resources comply with your desired configurations. For information on how many organization Config rules you can have per account, see <a href="https://docs.aws.amazon.com/config/latest/developerguide/configlimits.html"> <b>Service Limits</b> </a> in the <i>Config Developer Guide</i>.</p> <p> Only a management account and a delegated administrator can create or update an organization Config rule. When calling this API with a delegated administrator, you must ensure Organizations <code>ListDelegatedAdministrator</code> permissions are added. An organization can have up to 3 delegated administrators.</p> <p>This API enables organization service access through the <code>EnableAWSServiceAccess</code> action and creates a service-linked role <code>AWSServiceRoleForConfigMultiAccountSetup</code> in the management or delegated administrator account of your organization. The service-linked role is created only when the role does not exist in the caller account. Config verifies the existence of role with <code>GetRole</code> action.</p> <p>To use this API with delegated administrator, register a delegated administrator by calling Amazon Web Services Organization <code>register-delegated-administrator</code> for <code>config-multiaccountsetup.amazonaws.com</code>. </p> <p>There are two types of rules: <i>Config Managed Rules</i> and <i>Config Custom Rules</i>. You can use <code>PutOrganizationConfigRule</code> to create both Config Managed Rules and Config Custom Rules.</p> <p>Config Managed Rules are predefined, customizable rules created by Config. For a list of managed rules, see <a href="https://docs.aws.amazon.com/config/latest/developerguide/managed-rules-by-aws-config.html">List of Config Managed Rules</a>. If you are adding an Config managed rule, you must specify the rule\'s identifier for the <code>RuleIdentifier</code> key.</p> <p>Config Custom Rules are rules that you create from scratch. There are two ways to create Config custom rules: with Lambda functions (<a href="https://docs.aws.amazon.com/config/latest/developerguide/gettingstarted-concepts.html#gettingstarted-concepts-function"> Lambda Developer Guide</a>) and with Guard (<a href="https://github.com/aws-cloudformation/cloudformation-guard">Guard GitHub Repository</a>), a policy-as-code language. Config custom rules created with Lambda are called <i>Config Custom Lambda Rules</i> and Config custom rules created with Guard are called <i>Config Custom Policy Rules</i>.</p> <p>If you are adding a new Config Custom Lambda rule, you first need to create an Lambda function in the management account or a delegated administrator that the rule invokes to evaluate your resources. You also need to create an IAM role in the managed account that can be assumed by the Lambda function. When you use <code>PutOrganizationConfigRule</code> to add a Custom Lambda rule to Config, you must specify the Amazon Resource Name (ARN) that Lambda assigns to the function.</p> <note> <p>Prerequisite: Ensure you call <code>EnableAllFeatures</code> API to enable all features in an organization.</p> <p>Make sure to specify one of either <code>OrganizationCustomPolicyRuleMetadata</code> for Custom Policy rules, <code>OrganizationCustomRuleMetadata</code> for Custom Lambda rules, or <code>OrganizationManagedRuleMetadata</code> for managed rules.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(PutOrganizationConfigRuleRequestSchema)
+    .output(PutOrganizationConfigRuleResponseSchema),
+  postXAmzTargetStarlingDoveServicePutOrganizationConformancePack: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.PutOrganizationConformancePack',
+      description:
+        '<p>Deploys conformance packs across member accounts in an Amazon Web Services Organization. For information on how many organization conformance packs and how many Config rules you can have per account, see <a href="https://docs.aws.amazon.com/config/latest/developerguide/configlimits.html"> <b>Service Limits</b> </a> in the Config Developer Guide.</p> <p>Only a management account and a delegated administrator can call this API. When calling this API with a delegated administrator, you must ensure Organizations <code>ListDelegatedAdministrator</code> permissions are added. An organization can have up to 3 delegated administrators.</p> <p>This API enables organization service access for <code>config-multiaccountsetup.amazonaws.com</code> through the <code>EnableAWSServiceAccess</code> action and creates a service-linked role <code>AWSServiceRoleForConfigMultiAccountSetup</code> in the management or delegated administrator account of your organization. The service-linked role is created only when the role does not exist in the caller account. To use this API with delegated administrator, register a delegated administrator by calling Amazon Web Services Organization <code>register-delegate-admin</code> for <code>config-multiaccountsetup.amazonaws.com</code>.</p> <note> <p>Prerequisite: Ensure you call <code>EnableAllFeatures</code> API to enable all features in an organization.</p> <p>You must specify either the <code>TemplateS3Uri</code> or the <code>TemplateBody</code> parameter, but not both. If you provide both Config uses the <code>TemplateS3Uri</code> parameter and ignores the <code>TemplateBody</code> parameter.</p> <p>Config sets the state of a conformance pack to CREATE_IN_PROGRESS and UPDATE_IN_PROGRESS until the conformance pack is created or updated. You cannot update a conformance pack while it is in this state.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(PutOrganizationConformancePackRequestSchema)
+    .output(PutOrganizationConformancePackResponseSchema),
+  postXAmzTargetStarlingDoveServicePutRemediationConfigurations: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.PutRemediationConfigurations',
+      description:
+        '<p>Adds or updates the remediation configuration with a specific Config rule with the selected target or action. The API creates the <code>RemediationConfiguration</code> object for the Config rule. The Config rule must already exist for you to add a remediation configuration. The target (SSM document) must exist and have permissions to use the target. </p> <note> <p>If you make backward incompatible changes to the SSM document, you must call this again to ensure the remediations can run.</p> <p>This API does not support adding remediation configurations for service-linked Config Rules such as Organization Config rules, the rules deployed by conformance packs, and rules deployed by Amazon Web Services Security Hub.</p> </note> <note> <p>For manual remediation configuration, you need to provide a value for <code>automationAssumeRole</code> or use a value in the <code>assumeRole</code>field to remediate your resources. The SSM automation document can use either as long as it maps to a valid parameter.</p> <p>However, for automatic remediation configuration, the only valid <code>assumeRole</code> field value is <code>AutomationAssumeRole</code> and you need to provide a value for <code>AutomationAssumeRole</code> to remediate your resources.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(PutRemediationConfigurationsRequestSchema)
+    .output(PutRemediationConfigurationsResponseSchema),
+  postXAmzTargetStarlingDoveServicePutRemediationExceptions: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.PutRemediationExceptions',
+      description:
+        '<p>A remediation exception is when a specified resource is no longer considered for auto-remediation. This API adds a new exception or updates an existing exception for a specified resource with a specified Config rule. </p> <note> <p>Config generates a remediation exception when a problem occurs running a remediation action for a specified resource. Remediation exceptions blocks auto-remediation until the exception is cleared.</p> </note> <note> <p>When placing an exception on an Amazon Web Services resource, it is recommended that remediation is set as manual remediation until the given Config rule for the specified resource evaluates the resource as <code>NON_COMPLIANT</code>. Once the resource has been evaluated as <code>NON_COMPLIANT</code>, you can add remediation exceptions and change the remediation type back from Manual to Auto if you want to use auto-remediation. Otherwise, using auto-remediation before a <code>NON_COMPLIANT</code> evaluation result can delete resources before the exception is applied.</p> </note> <note> <p>Placing an exception can only be performed on resources that are <code>NON_COMPLIANT</code>. If you use this API for <code>COMPLIANT</code> resources or resources that are <code>NOT_APPLICABLE</code>, a remediation exception will not be generated. For more information on the conditions that initiate the possible Config evaluation results, see <a href="https://docs.aws.amazon.com/config/latest/developerguide/config-concepts.html#aws-config-rules">Concepts | Config Rules</a> in the Config Developer Guide.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(PutRemediationExceptionsRequestSchema)
+    .output(PutRemediationExceptionsResponseSchema),
+  postXAmzTargetStarlingDoveServicePutResourceConfig: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.PutResourceConfig',
+      description:
+        '<p>Records the configuration state for the resource provided in the request. The configuration state of a resource is represented in Config as Configuration Items. Once this API records the configuration item, you can retrieve the list of configuration items for the custom resource type using existing Config APIs. </p> <note> <p>The custom resource type must be registered with CloudFormation. This API accepts the configuration item registered with CloudFormation.</p> <p>When you call this API, Config only stores configuration state of the resource provided in the request. This API does not change or remediate the configuration of the resource. </p> <p>Write-only schema properites are not recorded as part of the published configuration item.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(PutResourceConfigRequestSchema),
+  postXAmzTargetStarlingDoveServicePutRetentionConfiguration: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.PutRetentionConfiguration',
+      description:
+        '<p>Creates and updates the retention configuration with details about retention period (number of days) that Config stores your historical information. The API creates the <code>RetentionConfiguration</code> object and names the object as <b>default</b>. When you have a <code>RetentionConfiguration</code> object named <b>default</b>, calling the API modifies the default object. </p> <note> <p>Currently, Config supports only one retention configuration per region in your account.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(PutRetentionConfigurationRequestSchema)
+    .output(PutRetentionConfigurationResponseSchema),
+  postXAmzTargetStarlingDoveServicePutStoredQuery: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.PutStoredQuery',
+      description:
+        '<p>Saves a new query or updates an existing saved query. The <code>QueryName</code> must be unique for a single Amazon Web Services account and a single Amazon Web Services Region. You can create upto 300 queries in a single Amazon Web Services account and a single Amazon Web Services Region.</p> <note> <p> <code>PutStoredQuery</code> is an idempotent API. Subsequent requests won’t create a duplicate resource if one was already created. If a following request has different <code>tags</code> values, Config will ignore these differences and treat it as an idempotent request of the previous. In this case, <code>tags</code> will not be updated, even if they are different.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(PutStoredQueryRequestSchema)
+    .output(PutStoredQueryResponseSchema),
+  postXAmzTargetStarlingDoveServiceSelectAggregateResourceConfig: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.SelectAggregateResourceConfig',
+      description:
+        "<p>Accepts a structured query language (SQL) SELECT command and an aggregator to query configuration state of Amazon Web Services resources across multiple accounts and regions, performs the corresponding search, and returns resource configurations matching the properties.</p> <p>For more information about query components, see the <a href=\"https://docs.aws.amazon.com/config/latest/developerguide/query-components.html\"> <b>Query Components</b> </a> section in the Config Developer Guide.</p> <note> <p>If you run an aggregation query (i.e., using <code>GROUP BY</code> or using aggregate functions such as <code>COUNT</code>; e.g., <code>SELECT resourceId, COUNT(*) WHERE resourceType = 'AWS::IAM::Role' GROUP BY resourceId</code>) and do not specify the <code>MaxResults</code> or the <code>Limit</code> query parameters, the default page size is set to 500.</p> <p>If you run a non-aggregation query (i.e., not using <code>GROUP BY</code> or aggregate function; e.g., <code>SELECT * WHERE resourceType = 'AWS::IAM::Role'</code>) and do not specify the <code>MaxResults</code> or the <code>Limit</code> query parameters, the default page size is set to 25.</p> </note>",
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        Expression: type(ExpressionSchema).and(
+          type('unknown').describe('The SQL query SELECT command. '),
+        ),
+        ConfigurationAggregatorName: type(ConfigurationAggregatorNameSchema).and(
+          type('unknown').describe('The name of the configuration aggregator.'),
+        ),
+        'MaxResults?': type(LimitSchema).and(
+          type('unknown').describe(
+            'The maximum number of query results returned on each page. Config also allows the Limit request parameter.',
+          ),
+        ),
+      }),
+    )
+    .output(SelectAggregateResourceConfigResponseSchema),
+  postXAmzTargetStarlingDoveServiceSelectResourceConfig: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.SelectResourceConfig',
+      description:
+        '<p>Accepts a structured query language (SQL) <code>SELECT</code> command, performs the corresponding search, and returns resource configurations matching the properties.</p> <p>For more information about query components, see the <a href="https://docs.aws.amazon.com/config/latest/developerguide/query-components.html"> <b>Query Components</b> </a> section in the <i>Config Developer Guide</i>.</p>',
+      successDescription: 'Success',
+    })
+    .input(
+      type({
+        'Limit?': type('string'),
+        'NextToken?': type('string'),
+        Expression: type(ExpressionSchema).and(
+          type('unknown').describe('The SQL query <code>SELECT</code> command.'),
+        ),
+      }),
+    )
+    .output(SelectResourceConfigResponseSchema),
+  postXAmzTargetStarlingDoveServiceStartConfigRulesEvaluation: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.StartConfigRulesEvaluation',
+      description:
+        "<p>Runs an on-demand evaluation for the specified Config rules against the last known configuration state of the resources. Use <code>StartConfigRulesEvaluation</code> when you want to test that a rule you updated is working as expected. <code>StartConfigRulesEvaluation</code> does not re-record the latest configuration state for your resources. It re-runs an evaluation against the last known state of your resources. </p> <p>You can specify up to 25 Config rules per request. </p> <p>An existing <code>StartConfigRulesEvaluation</code> call for the specified rules must complete before you can call the API again. If you chose to have Config stream to an Amazon SNS topic, you will receive a <code>ConfigRuleEvaluationStarted</code> notification when the evaluation starts.</p> <note> <p>You don't need to call the <code>StartConfigRulesEvaluation</code> API to run an evaluation for a new rule. When you create a rule, Config evaluates your resources against the rule automatically. </p> </note> <p>The <code>StartConfigRulesEvaluation</code> API is useful if you want to run on-demand evaluations, such as the following example:</p> <ol> <li> <p>You have a custom rule that evaluates your IAM resources every 24 hours.</p> </li> <li> <p>You update your Lambda function to add additional conditions to your rule.</p> </li> <li> <p>Instead of waiting for the next periodic evaluation, you call the <code>StartConfigRulesEvaluation</code> API.</p> </li> <li> <p>Config invokes your Lambda function and evaluates your IAM resources.</p> </li> <li> <p>Your custom rule will still run periodic evaluations every 24 hours.</p> </li> </ol>",
+      successDescription: 'Success',
+    })
+    .input(StartConfigRulesEvaluationRequestSchema)
+    .output(StartConfigRulesEvaluationResponseSchema),
+  postXAmzTargetStarlingDoveServiceStartConfigurationRecorder: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.StartConfigurationRecorder',
+      description:
+        '<p>Starts recording configurations of the Amazon Web Services resources you have selected to record in your Amazon Web Services account.</p> <p>You must have created at least one delivery channel to successfully start the configuration recorder.</p>',
+      successDescription: 'Success',
+    })
+    .input(StartConfigurationRecorderRequestSchema),
+  postXAmzTargetStarlingDoveServiceStartRemediationExecution: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.StartRemediationExecution',
+      description:
+        '<p>Runs an on-demand remediation for the specified Config rules against the last known remediation configuration. It runs an execution against the current state of your resources. Remediation execution is asynchronous.</p> <p>You can specify up to 100 resource keys per request. An existing StartRemediationExecution call for the specified resource keys must complete before you can call the API again.</p>',
+      successDescription: 'Success',
+    })
+    .input(StartRemediationExecutionRequestSchema)
+    .output(StartRemediationExecutionResponseSchema),
+  postXAmzTargetStarlingDoveServiceStartResourceEvaluation: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.StartResourceEvaluation',
+      description:
+        '<p>Runs an on-demand evaluation for the specified resource to determine whether the resource details will comply with configured Config rules. You can also use it for evaluation purposes. Config recommends using an evaluation context. It runs an execution against the resource details with all of the Config rules in your account that match with the specified proactive mode and resource type.</p> <note> <p>Ensure you have the <code>cloudformation:DescribeType</code> role setup to validate the resource type schema.</p> <p>You can find the <a href="https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-schema.html">Resource type schema</a> in "<i>Amazon Web Services public extensions</i>" within the CloudFormation registry or with the following CLI commmand: <code>aws cloudformation describe-type --type-name "AWS::S3::Bucket" --type RESOURCE</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry.html#registry-view">Managing extensions through the CloudFormation registry</a> and <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html">Amazon Web Services resource and property types reference</a> in the CloudFormation User Guide.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(StartResourceEvaluationRequestSchema)
+    .output(StartResourceEvaluationResponseSchema),
+  postXAmzTargetStarlingDoveServiceStopConfigurationRecorder: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.StopConfigurationRecorder',
+      description:
+        'Stops recording configurations of the Amazon Web Services resources you have selected to record in your Amazon Web Services account.',
+      successDescription: 'Success',
+    })
+    .input(StopConfigurationRecorderRequestSchema),
+  postXAmzTargetStarlingDoveServiceTagResource: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.TagResource',
+      description:
+        'Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource are not specified in the request parameters, they are not changed. If existing tags are specified, however, then their values will be updated. When a resource is deleted, the tags associated with that resource are deleted as well.',
+      successDescription: 'Success',
+    })
+    .input(TagResourceRequestSchema),
+  postXAmzTargetStarlingDoveServiceUntagResource: oc
+    .route({
+      method: 'POST',
+      path: '/#X-Amz-Target=StarlingDoveService.UntagResource',
+      description: 'Deletes specified tags from a resource.',
+      successDescription: 'Success',
+    })
+    .input(UntagResourceRequestSchema),
+}

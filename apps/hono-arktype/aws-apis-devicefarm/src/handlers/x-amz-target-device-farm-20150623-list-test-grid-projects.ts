@@ -1,0 +1,24 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+import { ListTestGridProjectsRequestSchema } from '../components'
+
+export const xAmzTargetDeviceFarm20150623ListTestGridProjectsHandler = new Hono().post(
+  '/#X-Amz-Target=DeviceFarm_20150623.ListTestGridProjects',
+  sValidator('query', type({ 'maxResult?': 'string', 'nextToken?': 'string' })),
+  sValidator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'DeviceFarm_20150623.ListTestGridProjects'",
+    }),
+  ),
+  sValidator('json', ListTestGridProjectsRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

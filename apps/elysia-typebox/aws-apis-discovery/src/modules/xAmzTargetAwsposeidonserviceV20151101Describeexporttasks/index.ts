@@ -1,0 +1,81 @@
+import { Elysia } from 'elysia'
+import {
+  AuthorizationErrorExceptionSchema,
+  BooleanSchema,
+  ConditionSchema,
+  ConfigurationsDownloadUrlSchema,
+  ConfigurationsExportIdSchema,
+  DescribeExportTasksRequestSchema,
+  DescribeExportTasksResponseSchema,
+  ExportFilterSchema,
+  ExportFiltersSchema,
+  ExportIdsSchema,
+  ExportInfoSchema,
+  ExportRequestTimeSchema,
+  ExportStatusSchema,
+  ExportStatusMessageSchema,
+  ExportsInfoSchema,
+  FilterNameSchema,
+  FilterValueSchema,
+  FilterValuesSchema,
+  HomeRegionNotSetExceptionSchema,
+  IntegerSchema,
+  InvalidParameterExceptionSchema,
+  InvalidParameterValueExceptionSchema,
+  NextTokenSchema,
+  ServerInternalErrorExceptionSchema,
+  TimeStampSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsposeidonserviceV20151101DescribeexporttasksModel } from './model'
+
+export const xAmzTargetAwsposeidonserviceV20151101Describeexporttasks = new Elysia()
+  .model({
+    AuthorizationErrorException: AuthorizationErrorExceptionSchema,
+    Boolean: BooleanSchema,
+    Condition: ConditionSchema,
+    ConfigurationsDownloadUrl: ConfigurationsDownloadUrlSchema,
+    ConfigurationsExportId: ConfigurationsExportIdSchema,
+    DescribeExportTasksRequest: DescribeExportTasksRequestSchema,
+    DescribeExportTasksResponse: DescribeExportTasksResponseSchema,
+    ExportFilter: ExportFilterSchema,
+    ExportFilters: ExportFiltersSchema,
+    ExportIds: ExportIdsSchema,
+    ExportInfo: ExportInfoSchema,
+    ExportRequestTime: ExportRequestTimeSchema,
+    ExportStatus: ExportStatusSchema,
+    ExportStatusMessage: ExportStatusMessageSchema,
+    ExportsInfo: ExportsInfoSchema,
+    FilterName: FilterNameSchema,
+    FilterValue: FilterValueSchema,
+    FilterValues: FilterValuesSchema,
+    HomeRegionNotSetException: HomeRegionNotSetExceptionSchema,
+    Integer: IntegerSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    InvalidParameterValueException: InvalidParameterValueExceptionSchema,
+    NextToken: NextTokenSchema,
+    ServerInternalErrorException: ServerInternalErrorExceptionSchema,
+    TimeStamp: TimeStampSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AWSPoseidonService_V2015_11_01.DescribeExportTasks',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetAwsposeidonserviceV20151101DescribeexporttasksModel.DescribeExportTasksHeaders,
+      body: 'DescribeExportTasksRequest',
+      response: {
+        200: 'DescribeExportTasksResponse',
+        480: 'AuthorizationErrorException',
+        481: 'InvalidParameterException',
+        482: 'InvalidParameterValueException',
+        483: 'ServerInternalErrorException',
+        484: 'HomeRegionNotSetException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Retrieve status of one or more export tasks. You can retrieve the status of up to 100 export tasks.',
+        operationId: 'DescribeExportTasks',
+      },
+    },
+  )

@@ -1,0 +1,73 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import {
+  CurrencyCodeSchema,
+  DescribeSavingsPlansOfferingsResponseSchema,
+  SavingsPlanDescriptionSchema,
+  SavingsPlanOfferingFilterElementSchema,
+  SavingsPlanOperationSchema,
+  SavingsPlanPaymentOptionSchema,
+  SavingsPlanServiceCodeSchema,
+  SavingsPlanTypeSchema,
+  SavingsPlanUsageTypeSchema,
+  SavingsPlansDurationSchema,
+  UUIDSchema,
+} from '../components'
+
+export const postDescribeSavingsPlansOfferings = os
+  .route({
+    method: 'POST',
+    path: '/DescribeSavingsPlansOfferings',
+    description: 'Describes the specified Savings Plans offerings.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.partial(
+      v.object({
+        offeringIds: v.pipe(v.array(UUIDSchema), v.description('The IDs of the offerings.')),
+        paymentOptions: v.pipe(
+          v.array(SavingsPlanPaymentOptionSchema),
+          v.description('The payment options.'),
+        ),
+        productType: v.pipe(
+          v.picklist(['EC2', 'Fargate', 'Lambda', 'SageMaker']),
+          v.description('The product type.'),
+        ),
+        planTypes: v.pipe(v.array(SavingsPlanTypeSchema), v.description('The plan type.')),
+        durations: v.pipe(
+          v.array(SavingsPlansDurationSchema),
+          v.description('The durations, in seconds.'),
+        ),
+        currencies: v.pipe(v.array(CurrencyCodeSchema), v.description('The currencies.')),
+        descriptions: v.pipe(
+          v.array(SavingsPlanDescriptionSchema),
+          v.description('The descriptions.'),
+        ),
+        serviceCodes: v.pipe(v.array(SavingsPlanServiceCodeSchema), v.description('The services.')),
+        usageTypes: v.pipe(
+          v.array(SavingsPlanUsageTypeSchema),
+          v.description('The usage details of the line item in the billing report.'),
+        ),
+        operations: v.pipe(
+          v.array(SavingsPlanOperationSchema),
+          v.description('The specific AWS operation for the line item in the billing report.'),
+        ),
+        filters: v.pipe(
+          v.array(SavingsPlanOfferingFilterElementSchema),
+          v.description('The filters.'),
+        ),
+        nextToken: v.pipe(
+          v.pipe(v.string(), v.regex(/^[A-Za-z0-9\/=\+]+$/), v.maxCodePoints(1024)),
+          v.description('The token for the next page of results.'),
+        ),
+        maxResults: v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(1000)),
+          v.description(
+            'The maximum number of results to return with a single call. To retrieve additional results, make another call with the returned token value.',
+          ),
+        ),
+      }),
+    ),
+  )
+  .output(DescribeSavingsPlansOfferingsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

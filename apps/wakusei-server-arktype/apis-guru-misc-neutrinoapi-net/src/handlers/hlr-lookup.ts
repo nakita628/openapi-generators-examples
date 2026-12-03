@@ -1,0 +1,16 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import { HLRLookupResponseSchema } from '../components'
+
+export const getHlrLookup = os
+  .route({
+    method: 'GET',
+    path: '/hlr-lookup',
+    tags: ['Telephony'],
+    summary: 'HLR Lookup',
+    description:
+      'Connect to the global mobile cellular network and retrieve the status of a mobile device',
+  })
+  .input(type({ number: type('string'), 'country-code?': type('string') }))
+  .output(HLRLookupResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

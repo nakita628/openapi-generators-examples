@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  DescribeFaqRequestSchema,
+  DescribeFaqResponseSchema,
+  DescriptionSchema,
+  ErrorMessageSchema,
+  FaqFileFormatSchema,
+  FaqIdSchema,
+  FaqNameSchema,
+  FaqStatusSchema,
+  IndexIdSchema,
+  InternalServerExceptionSchema,
+  LanguageCodeSchema,
+  ResourceNotFoundExceptionSchema,
+  RoleArnSchema,
+  S3BucketNameSchema,
+  S3ObjectKeySchema,
+  S3PathSchema,
+  ThrottlingExceptionSchema,
+  TimestampSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwskendrafrontendserviceDescribefaqModel } from './model'
+
+export const xAmzTargetAwskendrafrontendserviceDescribefaq = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    DescribeFaqRequest: DescribeFaqRequestSchema,
+    DescribeFaqResponse: DescribeFaqResponseSchema,
+    Description: DescriptionSchema,
+    ErrorMessage: ErrorMessageSchema,
+    FaqFileFormat: FaqFileFormatSchema,
+    FaqId: FaqIdSchema,
+    FaqName: FaqNameSchema,
+    FaqStatus: FaqStatusSchema,
+    IndexId: IndexIdSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    LanguageCode: LanguageCodeSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    RoleArn: RoleArnSchema,
+    S3BucketName: S3BucketNameSchema,
+    S3ObjectKey: S3ObjectKeySchema,
+    S3Path: S3PathSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Timestamp: TimestampSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AWSKendraFrontendService.DescribeFaq', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwskendrafrontendserviceDescribefaqModel.DescribeFaqHeaders,
+    body: 'DescribeFaqRequest',
+    response: {
+      200: 'DescribeFaqResponse',
+      480: 'ValidationException',
+      481: 'ResourceNotFoundException',
+      482: 'ThrottlingException',
+      483: 'AccessDeniedException',
+      484: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description: 'Gets information about an FAQ list.',
+      operationId: 'DescribeFaq',
+    },
+  })

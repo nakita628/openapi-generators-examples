@@ -1,0 +1,35 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import { GetEthereumBalanceSchema, GetEthereumBalanceRequestSchema } from '../components'
+
+export const getEthereumBalanceHandler = new Hono().post(
+  '/getEthereumBalance',
+  describeRoute({
+    deprecated: false,
+    description: 'Returns the ethereum balance of a given address.',
+    operationId: 'getEthereumBalance',
+    responses: {
+      '200': {
+        content: {
+          'application/json': {
+            example: {
+              balance: 0.009956019840987648,
+              ethereumaddress: '0xa1f36016221d48ce7f15cde7b826a4fbe09bacce',
+              ok: true,
+            },
+            schema: resolver(GetEthereumBalanceSchema),
+          },
+        },
+        description: '',
+        headers: {},
+      },
+    },
+    security: [],
+    summary: 'getEthereumBalance',
+    tags: ['Info Requests'],
+  }),
+  validator('header', type({ authorization: 'string' })),
+  validator('json', GetEthereumBalanceRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

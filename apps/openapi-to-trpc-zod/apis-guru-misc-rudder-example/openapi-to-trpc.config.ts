@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// Rudder API 16, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/rudder.example.local/16/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/rudder.example.local/16/openapi.yaml', schema: 'zod' })

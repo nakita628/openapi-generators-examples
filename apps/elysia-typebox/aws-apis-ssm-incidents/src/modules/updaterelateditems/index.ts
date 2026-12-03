@@ -1,0 +1,66 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ArnSchema,
+  BooleanSchema,
+  ConflictExceptionSchema,
+  GeneratedIdSchema,
+  InternalServerExceptionSchema,
+  ItemIdentifierSchema,
+  ItemTypeSchema,
+  ItemValueSchema,
+  MetricDefinitionSchema,
+  PagerDutyIncidentDetailSchema,
+  PagerDutyIncidentDetailIdStringSchema,
+  PagerDutyIncidentDetailSecretIdStringSchema,
+  RelatedItemSchema,
+  RelatedItemTitleStringSchema,
+  ResourceNotFoundExceptionSchema,
+  ThrottlingExceptionSchema,
+  UpdateRelatedItemsOutputSchema,
+  UrlSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { UpdaterelateditemsModel } from './model'
+
+export const updaterelateditems = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Arn: ArnSchema,
+    Boolean: BooleanSchema,
+    ConflictException: ConflictExceptionSchema,
+    GeneratedId: GeneratedIdSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ItemIdentifier: ItemIdentifierSchema,
+    ItemType: ItemTypeSchema,
+    ItemValue: ItemValueSchema,
+    MetricDefinition: MetricDefinitionSchema,
+    PagerDutyIncidentDetail: PagerDutyIncidentDetailSchema,
+    PagerDutyIncidentDetailIdString: PagerDutyIncidentDetailIdStringSchema,
+    PagerDutyIncidentDetailSecretIdString: PagerDutyIncidentDetailSecretIdStringSchema,
+    RelatedItem: RelatedItemSchema,
+    RelatedItemTitleString: RelatedItemTitleStringSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    UpdateRelatedItemsOutput: UpdateRelatedItemsOutputSchema,
+    Url: UrlSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/updateRelatedItems', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: UpdaterelateditemsModel.UpdateRelatedItemsHeaders,
+    body: UpdaterelateditemsModel.UpdateRelatedItemsBody,
+    response: {
+      204: 'UpdateRelatedItemsOutput',
+      480: 'ThrottlingException',
+      481: 'ResourceNotFoundException',
+      482: 'AccessDeniedException',
+      483: 'ValidationException',
+      484: 'ConflictException',
+      485: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description: 'Add or remove related items from the related items tab of an incident record.',
+      operationId: 'UpdateRelatedItems',
+    },
+  })

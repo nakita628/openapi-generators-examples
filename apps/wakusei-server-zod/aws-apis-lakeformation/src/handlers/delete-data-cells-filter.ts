@@ -1,0 +1,41 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import { DeleteDataCellsFilterResponseSchema } from '../components'
+
+export const postDeleteDataCellsFilter = os
+  .route({
+    method: 'POST',
+    path: '/DeleteDataCellsFilter',
+    description: 'Deletes a data cell filter.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      TableCatalogId: z
+        .string()
+        .min(1)
+        .max(255)
+        .meta({ description: 'The ID of the catalog to which the table belongs.' })
+        .exactOptional(),
+      DatabaseName: z
+        .string()
+        .min(1)
+        .max(255)
+        .meta({ description: 'A database in the Glue Data Catalog.' })
+        .exactOptional(),
+      TableName: z
+        .string()
+        .min(1)
+        .max(255)
+        .meta({ description: 'A table in the database.' })
+        .exactOptional(),
+      Name: z
+        .string()
+        .min(1)
+        .max(255)
+        .meta({ description: 'The name given by the user to the data filter cell.' })
+        .exactOptional(),
+    }),
+  )
+  .output(DeleteDataCellsFilterResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

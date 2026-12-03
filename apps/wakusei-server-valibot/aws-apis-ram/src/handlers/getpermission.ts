@@ -1,0 +1,31 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import { GetPermissionResponseSchema } from '../components'
+
+export const postGetpermission = os
+  .route({
+    method: 'POST',
+    path: '/getpermission',
+    description: 'Retrieves the contents of a managed permission in JSON format.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      permissionArn: v.pipe(
+        v.string(),
+        v.description(
+          'Specifies the <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Name (ARN)</a> of the permission whose contents you want to retrieve. To find the ARN for a permission, use either the <a>ListPermissions</a> operation or go to the <a href="https://console.aws.amazon.com/ram/home#Permissions:">Permissions library</a> page in the RAM console and then choose the name of the permission. The ARN is displayed on the detail page.',
+        ),
+      ),
+      permissionVersion: v.optional(
+        v.pipe(
+          v.pipe(v.number(), v.integer()),
+          v.description(
+            "<p>Specifies the version number of the RAM permission to retrieve. If you don't specify this parameter, the operation retrieves the default version.</p> <p>To see the list of available versions, use <a>ListPermissionVersions</a>.</p>",
+          ),
+        ),
+      ),
+    }),
+  )
+  .output(GetPermissionResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

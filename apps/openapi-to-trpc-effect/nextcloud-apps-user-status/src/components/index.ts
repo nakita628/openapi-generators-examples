@@ -1,0 +1,129 @@
+import { Effect, Schema, SchemaGetter, SchemaIssue, SchemaTransformation } from 'effect'
+
+export const CapabilitiesSchema = Schema.Struct({
+  user_status: Schema.Struct({
+    enabled: Schema.Boolean,
+    restore: Schema.Boolean,
+    supports_emoji: Schema.Boolean,
+    supports_busy: Schema.Boolean,
+  }),
+})
+
+export type CapabilitiesSchema = Schema.Schema.Type<typeof CapabilitiesSchema>
+
+export const ClearAtTimeTypeSchema = Schema.Literals(['day', 'week'])
+
+export type ClearAtTimeTypeSchema = Schema.Schema.Type<typeof ClearAtTimeTypeSchema>
+
+export const ClearAtSchema = Schema.Struct({
+  type: Schema.Literals(['period', 'end-of']),
+  time: Schema.Union([
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+    ClearAtTimeTypeSchema,
+  ]),
+})
+
+export type ClearAtSchema = Schema.Schema.Type<typeof ClearAtSchema>
+
+export const OCSMetaSchema = Schema.Struct({
+  status: Schema.String,
+  statuscode: Schema.Number.check(Schema.isInt()),
+  message: Schema.optionalKey(Schema.String),
+  totalitems: Schema.optionalKey(Schema.String),
+  itemsperpage: Schema.optionalKey(Schema.String),
+})
+
+export type OCSMetaSchema = Schema.Schema.Type<typeof OCSMetaSchema>
+
+export const PredefinedSchema = Schema.Struct({
+  id: Schema.String,
+  icon: Schema.String,
+  message: Schema.String,
+  clearAt: Schema.NullOr(ClearAtSchema),
+})
+
+export type PredefinedSchema = Schema.Schema.Type<typeof PredefinedSchema>
+
+export const TypeSchema = Schema.Literals(['online', 'away', 'dnd', 'busy', 'offline', 'invisible'])
+
+export type TypeSchema = Schema.Schema.Type<typeof TypeSchema>
+
+export const PublicSchema = Schema.Struct({
+  userId: Schema.String,
+  message: Schema.NullOr(Schema.String),
+  icon: Schema.NullOr(Schema.String),
+  clearAt: Schema.NullOr(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
+  status: TypeSchema,
+})
+
+export type PublicSchema = Schema.Schema.Type<typeof PublicSchema>
+
+export const PrivateSchema = (() => {
+  const M0 = PublicSchema
+  const M1 = Schema.Struct({
+    messageId: Schema.NullOr(Schema.String),
+    messageIsPredefined: Schema.Boolean,
+    statusIsUserDefined: Schema.Boolean,
+  })
+  const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+    Schema.is(M0)(input) && Schema.is(M1)(input)
+  return Schema.Unknown.pipe(
+    Schema.decodeTo(Schema.declare(isAll), {
+      decode: SchemaGetter.transformEffect((input) =>
+        Effect.all([
+          Schema.decodeUnknownEffect(M0)(input),
+          Schema.decodeUnknownEffect(M1)(input),
+        ]).pipe(
+          Effect.mapError((error) => error.issue),
+          Effect.flatMap((values) => {
+            const merged = values.every(
+              (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+            )
+              ? Object.assign({}, ...values)
+              : values[0]
+            return isAll(merged)
+              ? Effect.succeed(merged)
+              : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+          }),
+        ),
+      ),
+      encode: SchemaGetter.passthrough({ strict: false }),
+    }),
+  )
+})()
+
+export type PrivateSchema = Schema.Schema.Type<typeof PrivateSchema>

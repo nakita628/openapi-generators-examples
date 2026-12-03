@@ -152,6 +152,7 @@ export const getUsersMeGuilds = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 200 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -163,6 +164,7 @@ export const getUsersMeGuilds = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),

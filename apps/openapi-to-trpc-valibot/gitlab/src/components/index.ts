@@ -39921,7 +39921,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = v.partial(
     subscriptions_payment_form_per_hour_limit: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
       v.description(
-        'Maximum number of payment form requests per hour per authenticated user, or per IP address during identity verification. Default: `20`. Set to `0` to disable the rate limit.',
+        'Maximum number of payment form requests per hour per authenticated user, or per IP address during identity verification. Default: `35`. Set to `0` to disable the rate limit.',
       ),
     ),
     subscriptions_validate_payment_method_per_hour_limit: v.pipe(
@@ -65618,7 +65618,7 @@ export type PutApiV4ApplicationPlanLimitsRequestSchema = v.InferOutput<
 export const PostApiV4AdminMigrationsTimestampMarkRequestSchema = v.object({
   database: v.pipe(
     v.optional(
-      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+      v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
       'main',
     ),
     v.description('Database name for which the migration is skipped.'),
@@ -66057,7 +66057,7 @@ export type PutApiV4BroadcastMessagesIdRequestSchema = v.InferOutput<
 export const PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = v.object({
   database: v.pipe(
     v.optional(
-      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+      v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
       'main',
     ),
     v.description('Name of the database.'),
@@ -66071,7 +66071,7 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = v.Infe
 export const PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = v.object({
   database: v.pipe(
     v.optional(
-      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+      v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
       'main',
     ),
     v.description('Name of the database.'),
@@ -66085,7 +66085,7 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = v.I
 export const PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = v.object({
   database: v.pipe(
     v.optional(
-      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+      v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
       'main',
     ),
     v.description('Name of the database.'),
@@ -66099,7 +66099,7 @@ export type PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = v.In
 export const PutApiV4AdminBatchedBackgroundMigrationsIdPauseRequestSchema = v.object({
   database: v.pipe(
     v.optional(
-      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+      v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
       'main',
     ),
     v.description('Name of the database.'),

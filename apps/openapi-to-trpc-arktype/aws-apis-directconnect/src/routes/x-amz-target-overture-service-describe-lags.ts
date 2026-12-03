@@ -1,0 +1,13 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { DescribeLagsRequestSchema, LagsSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetOvertureServiceDescribeLagsRouter = t.router({
+  postXAmzTargetOvertureServiceDescribeLags: t.procedure
+    .input(DescribeLagsRequestSchema)
+    .output(LagsSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  BlocksSchema,
+  DefsAppIdSchema,
+  DefsBotIdSchema,
+  DefsChannelSchema,
+  DefsChannelIdSchema,
+  DefsCommentIdSchema,
+  DefsDmIdSchema,
+  DefsFileIdSchema,
+  DefsGroupIdSchema,
+  DefsOkFalseSchema,
+  DefsOkTrueSchema,
+  DefsPinnedInfoSchema,
+  DefsTeamSchema,
+  DefsTsSchema,
+  DefsUserIdSchema,
+  DefsWorkspaceIdSchema,
+  ObjsBotProfileSchema,
+  ObjsCommentSchema,
+  ObjsFileSchema,
+  ObjsMessageSchema,
+  ObjsReactionSchema,
+  ObjsUserProfileShortSchema,
+} from '../../components/schemas'
+import { PinsListModel } from './model'
+
+export const pinsList = new Elysia()
+  .model({
+    Blocks: BlocksSchema,
+    DefsAppId: DefsAppIdSchema,
+    DefsBotId: DefsBotIdSchema,
+    DefsChannel: DefsChannelSchema,
+    DefsChannelId: DefsChannelIdSchema,
+    DefsCommentId: DefsCommentIdSchema,
+    DefsDmId: DefsDmIdSchema,
+    DefsFileId: DefsFileIdSchema,
+    DefsGroupId: DefsGroupIdSchema,
+    DefsOkFalse: DefsOkFalseSchema,
+    DefsOkTrue: DefsOkTrueSchema,
+    DefsPinnedInfo: DefsPinnedInfoSchema,
+    DefsTeam: DefsTeamSchema,
+    DefsTs: DefsTsSchema,
+    DefsUserId: DefsUserIdSchema,
+    DefsWorkspaceId: DefsWorkspaceIdSchema,
+    ObjsBotProfile: ObjsBotProfileSchema,
+    ObjsComment: ObjsCommentSchema,
+    ObjsFile: ObjsFileSchema,
+    ObjsMessage: ObjsMessageSchema,
+    ObjsReaction: ObjsReactionSchema,
+    ObjsUserProfileShort: ObjsUserProfileShortSchema,
+  })
+  .get('/pins.list', ({ query }) => { throw new Error('Not implemented') }, {
+    query: PinsListModel.pins_listQuery,
+    response: {
+      200: PinsListModel.pins_listResponse200,
+      default: PinsListModel.pins_listResponsedefault,
+    },
+    detail: {
+      tags: ['pins'],
+      description: 'Lists items pinned to a channel.',
+      operationId: 'pins_list',
+      security: [{ slackAuth: ['pins:read'] }],
+    },
+  })

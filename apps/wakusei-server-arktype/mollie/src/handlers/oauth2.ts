@@ -1,0 +1,69 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import { OauthGrantTypeSchema, OauthTokenTypeHintSchema } from '../components'
+
+export const postOauth2Tokens = os
+  .route({
+    method: 'POST',
+    path: '/oauth2/tokens',
+    tags: ['OAuth API'],
+    summary: 'Generate tokens',
+    description:
+      "Exchange the authorization code you received from the [Authorize endpoint](oauth-authorize) for an 'access token'\nAPI credential, with which you can communicate with the Mollie API on behalf of the consenting merchant.\n\nThis endpoint can only be accessed using **OAuth client credentials**.",
+    successDescription: 'The newly generated access token and refresh token.',
+  })
+  .input(
+    type({
+      grant_type: OauthGrantTypeSchema.describe(
+        'If you wish to exchange your authorization code for an app access token, use grant type\n`authorization_code`. If you wish to renew your app access token with your refresh token, use grant type\n`refresh_token`.',
+      ),
+      'code?': type('string').describe(
+        'The authorization code you received when creating the authorization. Only use this field when using\ngrant type `authorization_code`.',
+      ),
+      'refresh_token?': type('string').describe(
+        'The refresh token you received when creating the authorization. Only use this field when using grant\ntype `refresh_token`.',
+      ),
+      'redirect_uri?': type('string').describe(
+        'The URL the merchant is sent back to once the request has been authorized. It must match the URL you set\nwhen registering your app.',
+      ),
+    }),
+  )
+  .output(
+    type({
+      'access_token?': type('string').describe(
+        "The app access token, with which you will be able to access the Mollie API on the merchant's behalf.",
+      ),
+      'refresh_token?': type('string').describe(
+        'The refresh token, with which you will be able to retrieve new app access tokens on this endpoint. The\nrefresh token does not expire.',
+      ),
+      'expires_in?': type('number.integer').describe(
+        'The number of seconds left before the app access token expires. Be sure to renew your app access token\nbefore this reaches zero.',
+      ),
+      'token_type?': type('string').describe(
+        'As per OAuth standards, the provided app access token can only be used with `bearer` authentication.\n\nPossible values: `bearer`',
+      ),
+      'scope?': type('string').describe(
+        'A space-separated list of [permissions](https://docs.mollie.com/docs/permissions).',
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteOauth2Tokens = os
+  .route({
+    method: 'DELETE',
+    path: '/oauth2/tokens',
+    tags: ['OAuth API'],
+    summary: 'Revoke tokens',
+    description:
+      'Revoke an access token or refresh token. Once revoked, the token can no longer be used.\n\nRevoking a refresh token revokes all access tokens that were created using the same authorization.\n\nThis endpoint can only be accessed using **OAuth client credentials**.',
+    successStatus: 204,
+    successDescription: 'An empty response.',
+  })
+  .input(
+    type({
+      token_type_hint: OauthTokenTypeHintSchema.describe('The type of token you want to revoke.'),
+      token: type('string').describe('The token you want to revoke.'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

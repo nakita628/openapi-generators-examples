@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// Idea Hub API v1alpha, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/googleapis.com/ideahub/v1alpha/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/ideahub/v1alpha/openapi.yaml', output: '.', mode: 'server', schema: 'arktype' })

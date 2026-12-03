@@ -1,0 +1,7447 @@
+import { useQuery, useMutation, mutationOptions } from '@tanstack/vue-query'
+import type {
+  UseQueryOptions,
+  QueryFunctionContext,
+  UseMutationOptions,
+  QueryClient,
+} from '@tanstack/vue-query'
+import { computed, toValue } from 'vue'
+import type { MaybeRefOrGetter } from 'vue'
+import { client } from '../lib'
+
+export function getDestinationsKey() {
+  return ['destinations'] as const
+}
+
+export function getDeviceProfilesKey() {
+  return ['device-profiles'] as const
+}
+
+export function getEventConfigurationsResourceTypeKey() {
+  return ['event-configurations#resourceType'] as const
+}
+
+export function getEventConfigurationsResourceTypesKey() {
+  return ['event-configurations-resource-types'] as const
+}
+
+export function getFuotaTasksKey() {
+  return ['fuota-tasks'] as const
+}
+
+export function getLogLevelsKey() {
+  return ['log-levels'] as const
+}
+
+export function getMulticastGroupsKey() {
+  return ['multicast-groups'] as const
+}
+
+export function getNetworkAnalyzerConfigurationsKey() {
+  return ['network-analyzer-configurations'] as const
+}
+
+export function getPartnerAccountsKey() {
+  return ['partner-accounts'] as const
+}
+
+export function getPositionConfigurationsKey() {
+  return ['position-configurations'] as const
+}
+
+export function getPositionEstimateKey() {
+  return ['position-estimate'] as const
+}
+
+export function getServiceEndpointKey() {
+  return ['service-endpoint'] as const
+}
+
+export function getServiceProfilesKey() {
+  return ['service-profiles'] as const
+}
+
+export function getTagsResourceArnKey() {
+  return ['tags#resourceArn'] as const
+}
+
+export function getTagsResourceArnTagKeysKey() {
+  return ['tags#resourceArn&tagKeys'] as const
+}
+
+export function getWirelessDevicesKey() {
+  return ['wireless-devices'] as const
+}
+
+export function getWirelessGatewayTaskDefinitionsKey() {
+  return ['wireless-gateway-task-definitions'] as const
+}
+
+export function getWirelessGatewaysKey() {
+  return ['wireless-gateways'] as const
+}
+
+export function getWirelessDeviceImportTaskKey() {
+  return ['wireless_device_import_task'] as const
+}
+
+export function getWirelessDeviceImportTaskIdKey() {
+  return ['wireless_device_import_task#id'] as const
+}
+
+export function getWirelessDeviceImportTasksKey() {
+  return ['wireless_device_import_tasks'] as const
+}
+
+export function getWirelessSingleDeviceImportTaskKey() {
+  return ['wireless_single_device_import_task'] as const
+}
+
+export function getPartnerAccountsQueryKey(
+  options?: Parameters<(typeof client)['partner-accounts']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['partner-accounts', '/partner-accounts', keyArgs] as const
+}
+
+export function getPartnerAccountsQueryOptions(
+  options?: Parameters<(typeof client)['partner-accounts']['get']>[0],
+) {
+  return {
+    queryKey: getPartnerAccountsQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['partner-accounts'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function usePartnerAccounts<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['partner-accounts']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client)['partner-accounts']['get']>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['partner-accounts']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['partner-accounts']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getPartnerAccountsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['partner-accounts']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getPartnerAccountsQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['partner-accounts'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostPartnerAccountsMutationKey() {
+  return ['partner-accounts', '/partner-accounts', 'POST'] as const
+}
+
+export function getPostPartnerAccountsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['partner-accounts']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['partner-accounts']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['partner-accounts']['post']>[0]
+      options?: Parameters<(typeof client)['partner-accounts']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostPartnerAccountsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['partner-accounts'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostPartnerAccounts<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['partner-accounts']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['partner-accounts']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<(typeof client)['partner-accounts']['post']>[0]
+            options?: Parameters<(typeof client)['partner-accounts']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostPartnerAccountsMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPutFuotaTasksIdMulticastGroupMutationKey() {
+  return ['fuota-tasks', '/fuota-tasks/{Id}/multicast-group', 'PUT'] as const
+}
+
+export function getPutFuotaTasksIdMulticastGroupMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-group']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-group']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['fuota-tasks']>['multicast-group']['put']>[0]
+      options?: Parameters<ReturnType<(typeof client)['fuota-tasks']>['multicast-group']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutFuotaTasksIdMulticastGroupMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['fuota-tasks'](toValue(params))['multicast-group'].put(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutFuotaTasksIdMulticastGroup<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-group']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-group']['put']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<(typeof client)['fuota-tasks']>['multicast-group']['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['fuota-tasks']>['multicast-group']['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutFuotaTasksIdMulticastGroupMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPutFuotaTasksIdWirelessDeviceMutationKey() {
+  return ['fuota-tasks', '/fuota-tasks/{Id}/wireless-device', 'PUT'] as const
+}
+
+export function getPutFuotaTasksIdWirelessDeviceMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['fuota-tasks']>['wireless-device']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['wireless-device']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['fuota-tasks']>['wireless-device']['put']>[0]
+      options?: Parameters<ReturnType<(typeof client)['fuota-tasks']>['wireless-device']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutFuotaTasksIdWirelessDeviceMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['fuota-tasks'](toValue(params))['wireless-device'].put(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutFuotaTasksIdWirelessDevice<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['fuota-tasks']>['wireless-device']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['fuota-tasks']>['wireless-device']['put']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<(typeof client)['fuota-tasks']>['wireless-device']['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['fuota-tasks']>['wireless-device']['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutFuotaTasksIdWirelessDeviceMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPutMulticastGroupsIdWirelessDeviceMutationKey() {
+  return ['multicast-groups', '/multicast-groups/{Id}/wireless-device', 'PUT'] as const
+}
+
+export function getPutMulticastGroupsIdWirelessDeviceMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['multicast-groups']>['wireless-device']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<(typeof client)['multicast-groups']>['wireless-device']['put']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['multicast-groups']>['wireless-device']['put']>[0]
+      options?: Parameters<
+        ReturnType<(typeof client)['multicast-groups']>['wireless-device']['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutMulticastGroupsIdWirelessDeviceMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['multicast-groups'](toValue(params))[
+        'wireless-device'
+      ].put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutMulticastGroupsIdWirelessDevice<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['multicast-groups']>['wireless-device']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['multicast-groups']>['wireless-device']['put']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<(typeof client)['multicast-groups']>['wireless-device']['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['multicast-groups']>['wireless-device']['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutMulticastGroupsIdWirelessDeviceMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPutWirelessDevicesIdThingMutationKey() {
+  return ['wireless-devices', '/wireless-devices/{Id}/thing', 'PUT'] as const
+}
+
+export function getPutWirelessDevicesIdThingMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['thing']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['thing']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['wireless-devices']>['thing']['put']>[0]
+      options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['thing']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutWirelessDevicesIdThingMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-devices'](toValue(params)).thing.put(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutWirelessDevicesIdThing<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['thing']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['thing']['put']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<(typeof client)['wireless-devices']>['thing']['put']>[0]
+            options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['thing']['put']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutWirelessDevicesIdThingMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteWirelessDevicesIdThingMutationKey() {
+  return ['wireless-devices', '/wireless-devices/{Id}/thing', 'DELETE'] as const
+}
+
+export function getDeleteWirelessDevicesIdThingMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-devices']>['thing']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['thing']['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<(typeof client)['wireless-devices']>['thing']['delete']>[0]
+      options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['thing']['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteWirelessDevicesIdThingMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-devices'](toValue(params)).thing.delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteWirelessDevicesIdThing<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-devices']>['thing']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['thing']['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<(typeof client)['wireless-devices']>['thing']['delete']>[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['wireless-devices']>['thing']['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteWirelessDevicesIdThingMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getWirelessGatewaysIdCertificateQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+) {
+  return ['wireless-gateways', '/wireless-gateways/{Id}/certificate', toValue(params)] as const
+}
+
+export function getWirelessGatewaysIdCertificateQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['certificate']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getWirelessGatewaysIdCertificateQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['wireless-gateways'](toValue(params)).certificate.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useWirelessGatewaysIdCertificate<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['certificate']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-gateways']>['certificate']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['wireless-gateways']>['certificate']['get']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['wireless-gateways']>['certificate']['get']>
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getWirelessGatewaysIdCertificateQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['certificate']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getWirelessGatewaysIdCertificateQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['wireless-gateways'](toValue(params)).certificate.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutWirelessGatewaysIdCertificateMutationKey() {
+  return ['wireless-gateways', '/wireless-gateways/{Id}/certificate', 'PUT'] as const
+}
+
+export function getPutWirelessGatewaysIdCertificateMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-gateways']>['certificate']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['certificate']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['wireless-gateways']>['certificate']['put']>[0]
+      options?: Parameters<
+        ReturnType<(typeof client)['wireless-gateways']>['certificate']['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutWirelessGatewaysIdCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-gateways'](toValue(params)).certificate.put(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutWirelessGatewaysIdCertificate<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-gateways']>['certificate']['put']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['wireless-gateways']>['certificate']['put']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<(typeof client)['wireless-gateways']>['certificate']['put']
+            >[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['wireless-gateways']>['certificate']['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutWirelessGatewaysIdCertificateMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteWirelessGatewaysIdCertificateMutationKey() {
+  return ['wireless-gateways', '/wireless-gateways/{Id}/certificate', 'DELETE'] as const
+}
+
+export function getDeleteWirelessGatewaysIdCertificateMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-gateways']>['certificate']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<(typeof client)['wireless-gateways']>['certificate']['delete']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<(typeof client)['wireless-gateways']>['certificate']['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<(typeof client)['wireless-gateways']>['certificate']['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteWirelessGatewaysIdCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-gateways'](toValue(params)).certificate.delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteWirelessGatewaysIdCertificate<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-gateways']>['certificate']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['wireless-gateways']>['certificate']['delete']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<(typeof client)['wireless-gateways']>['certificate']['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['wireless-gateways']>['certificate']['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteWirelessGatewaysIdCertificateMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPutWirelessGatewaysIdThingMutationKey() {
+  return ['wireless-gateways', '/wireless-gateways/{Id}/thing', 'PUT'] as const
+}
+
+export function getPutWirelessGatewaysIdThingMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['thing']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['thing']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['wireless-gateways']>['thing']['put']>[0]
+      options?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['thing']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutWirelessGatewaysIdThingMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-gateways'](toValue(params)).thing.put(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutWirelessGatewaysIdThing<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['thing']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['thing']['put']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<(typeof client)['wireless-gateways']>['thing']['put']>[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['wireless-gateways']>['thing']['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutWirelessGatewaysIdThingMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteWirelessGatewaysIdThingMutationKey() {
+  return ['wireless-gateways', '/wireless-gateways/{Id}/thing', 'DELETE'] as const
+}
+
+export function getDeleteWirelessGatewaysIdThingMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-gateways']>['thing']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['thing']['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['thing']['delete']>[0]
+      options?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['thing']['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteWirelessGatewaysIdThingMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-gateways'](toValue(params)).thing.delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteWirelessGatewaysIdThing<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-gateways']>['thing']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['wireless-gateways']>['thing']['delete']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<(typeof client)['wireless-gateways']>['thing']['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['wireless-gateways']>['thing']['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteWirelessGatewaysIdThingMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getMulticastGroupsIdSessionQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+) {
+  return ['multicast-groups', '/multicast-groups/{Id}/session', toValue(params)] as const
+}
+
+export function getMulticastGroupsIdSessionQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['multicast-groups']>['session']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getMulticastGroupsIdSessionQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['multicast-groups'](toValue(params)).session.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useMulticastGroupsIdSession<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['session']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['session']['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['session']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['session']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getMulticastGroupsIdSessionQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['multicast-groups']>['session']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getMulticastGroupsIdSessionQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['multicast-groups'](toValue(params)).session.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutMulticastGroupsIdSessionMutationKey() {
+  return ['multicast-groups', '/multicast-groups/{Id}/session', 'PUT'] as const
+}
+
+export function getPutMulticastGroupsIdSessionMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['session']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['session']['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['multicast-groups']>['session']['put']>[0]
+      options?: Parameters<ReturnType<(typeof client)['multicast-groups']>['session']['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutMulticastGroupsIdSessionMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['multicast-groups'](toValue(params)).session.put(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutMulticastGroupsIdSession<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['session']['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['session']['put']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<(typeof client)['multicast-groups']>['session']['put']>[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['multicast-groups']>['session']['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutMulticastGroupsIdSessionMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteMulticastGroupsIdSessionMutationKey() {
+  return ['multicast-groups', '/multicast-groups/{Id}/session', 'DELETE'] as const
+}
+
+export function getDeleteMulticastGroupsIdSessionMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['multicast-groups']>['session']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['session']['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<(typeof client)['multicast-groups']>['session']['delete']>[0]
+      options?: Parameters<ReturnType<(typeof client)['multicast-groups']>['session']['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteMulticastGroupsIdSessionMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['multicast-groups'](toValue(params)).session.delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteMulticastGroupsIdSession<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['multicast-groups']>['session']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['multicast-groups']>['session']['delete']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<(typeof client)['multicast-groups']>['session']['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['multicast-groups']>['session']['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteMulticastGroupsIdSessionMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDestinationsQueryKey(options?: Parameters<typeof client.destinations.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['destinations', '/destinations', keyArgs] as const
+}
+
+export function getDestinationsQueryOptions(
+  options?: Parameters<typeof client.destinations.get>[0],
+) {
+  return {
+    queryKey: getDestinationsQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.destinations.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useDestinations<
+  TData = Extract<Awaited<ReturnType<typeof client.destinations.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.destinations.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<Awaited<ReturnType<typeof client.destinations.get>>, { error: null }>['data'],
+          TError,
+          TData,
+          Extract<Awaited<ReturnType<typeof client.destinations.get>>, { error: null }>['data'],
+          ReturnType<typeof getDestinationsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.destinations.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getDestinationsQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.destinations.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostDestinationsMutationKey() {
+  return ['destinations', '/destinations', 'POST'] as const
+}
+
+export function getPostDestinationsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.destinations.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.destinations.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.destinations.post>[0]
+      options?: Parameters<typeof client.destinations.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostDestinationsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.destinations.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostDestinations<
+  TError = Exclude<Awaited<ReturnType<typeof client.destinations.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<Awaited<ReturnType<typeof client.destinations.post>>, { error: null }>['data'],
+          TError,
+          {
+            body: Parameters<typeof client.destinations.post>[0]
+            options?: Parameters<typeof client.destinations.post>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostDestinationsMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeviceProfilesQueryKey(
+  options?: Parameters<(typeof client)['device-profiles']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['device-profiles', '/device-profiles', keyArgs] as const
+}
+
+export function getDeviceProfilesQueryOptions(
+  options?: Parameters<(typeof client)['device-profiles']['get']>[0],
+) {
+  return {
+    queryKey: getDeviceProfilesQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['device-profiles'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useDeviceProfiles<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['device-profiles']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client)['device-profiles']['get']>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['device-profiles']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['device-profiles']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getDeviceProfilesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['device-profiles']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getDeviceProfilesQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['device-profiles'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostDeviceProfilesMutationKey() {
+  return ['device-profiles', '/device-profiles', 'POST'] as const
+}
+
+export function getPostDeviceProfilesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['device-profiles']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['device-profiles']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['device-profiles']['post']>[0]
+      options?: Parameters<(typeof client)['device-profiles']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostDeviceProfilesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['device-profiles'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostDeviceProfiles<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['device-profiles']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['device-profiles']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<(typeof client)['device-profiles']['post']>[0]
+            options?: Parameters<(typeof client)['device-profiles']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostDeviceProfilesMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getFuotaTasksQueryKey(
+  options?: Parameters<(typeof client)['fuota-tasks']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['fuota-tasks', '/fuota-tasks', keyArgs] as const
+}
+
+export function getFuotaTasksQueryOptions(
+  options?: Parameters<(typeof client)['fuota-tasks']['get']>[0],
+) {
+  return {
+    queryKey: getFuotaTasksQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['fuota-tasks'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useFuotaTasks<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['fuota-tasks']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client)['fuota-tasks']['get']>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['fuota-tasks']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['fuota-tasks']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getFuotaTasksQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['fuota-tasks']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getFuotaTasksQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['fuota-tasks'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostFuotaTasksMutationKey() {
+  return ['fuota-tasks', '/fuota-tasks', 'POST'] as const
+}
+
+export function getPostFuotaTasksMutationOptions<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['fuota-tasks']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<(typeof client)['fuota-tasks']['post']>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['fuota-tasks']['post']>[0]
+      options?: Parameters<(typeof client)['fuota-tasks']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostFuotaTasksMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['fuota-tasks'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostFuotaTasks<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['fuota-tasks']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['fuota-tasks']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<(typeof client)['fuota-tasks']['post']>[0]
+            options?: Parameters<(typeof client)['fuota-tasks']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostFuotaTasksMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getMulticastGroupsQueryKey(
+  options?: Parameters<(typeof client)['multicast-groups']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['multicast-groups', '/multicast-groups', keyArgs] as const
+}
+
+export function getMulticastGroupsQueryOptions(
+  options?: Parameters<(typeof client)['multicast-groups']['get']>[0],
+) {
+  return {
+    queryKey: getMulticastGroupsQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['multicast-groups'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useMulticastGroups<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['multicast-groups']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client)['multicast-groups']['get']>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['multicast-groups']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['multicast-groups']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getMulticastGroupsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['multicast-groups']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getMulticastGroupsQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['multicast-groups'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostMulticastGroupsMutationKey() {
+  return ['multicast-groups', '/multicast-groups', 'POST'] as const
+}
+
+export function getPostMulticastGroupsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['multicast-groups']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['multicast-groups']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['multicast-groups']['post']>[0]
+      options?: Parameters<(typeof client)['multicast-groups']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostMulticastGroupsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['multicast-groups'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostMulticastGroups<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['multicast-groups']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['multicast-groups']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<(typeof client)['multicast-groups']['post']>[0]
+            options?: Parameters<(typeof client)['multicast-groups']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostMulticastGroupsMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getNetworkAnalyzerConfigurationsQueryKey(
+  options?: Parameters<(typeof client)['network-analyzer-configurations']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['network-analyzer-configurations', '/network-analyzer-configurations', keyArgs] as const
+}
+
+export function getNetworkAnalyzerConfigurationsQueryOptions(
+  options?: Parameters<(typeof client)['network-analyzer-configurations']['get']>[0],
+) {
+  return {
+    queryKey: getNetworkAnalyzerConfigurationsQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['network-analyzer-configurations'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useNetworkAnalyzerConfigurations<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['network-analyzer-configurations']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['network-analyzer-configurations']['get']>>['error'],
+    null
+  >,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['network-analyzer-configurations']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['network-analyzer-configurations']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getNetworkAnalyzerConfigurationsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['network-analyzer-configurations']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getNetworkAnalyzerConfigurationsQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['network-analyzer-configurations'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostNetworkAnalyzerConfigurationsMutationKey() {
+  return ['network-analyzer-configurations', '/network-analyzer-configurations', 'POST'] as const
+}
+
+export function getPostNetworkAnalyzerConfigurationsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['network-analyzer-configurations']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['network-analyzer-configurations']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['network-analyzer-configurations']['post']>[0]
+      options?: Parameters<(typeof client)['network-analyzer-configurations']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostNetworkAnalyzerConfigurationsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['network-analyzer-configurations'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostNetworkAnalyzerConfigurations<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['network-analyzer-configurations']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['network-analyzer-configurations']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<(typeof client)['network-analyzer-configurations']['post']>[0]
+            options?: Parameters<(typeof client)['network-analyzer-configurations']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostNetworkAnalyzerConfigurationsMutationOptions<
+    TError,
+    TOnMutateResult
+  >()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServiceProfilesQueryKey(
+  options?: Parameters<(typeof client)['service-profiles']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['service-profiles', '/service-profiles', keyArgs] as const
+}
+
+export function getServiceProfilesQueryOptions(
+  options?: Parameters<(typeof client)['service-profiles']['get']>[0],
+) {
+  return {
+    queryKey: getServiceProfilesQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['service-profiles'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useServiceProfiles<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['service-profiles']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client)['service-profiles']['get']>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['service-profiles']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['service-profiles']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getServiceProfilesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['service-profiles']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getServiceProfilesQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['service-profiles'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostServiceProfilesMutationKey() {
+  return ['service-profiles', '/service-profiles', 'POST'] as const
+}
+
+export function getPostServiceProfilesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['service-profiles']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['service-profiles']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['service-profiles']['post']>[0]
+      options?: Parameters<(typeof client)['service-profiles']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostServiceProfilesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['service-profiles'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostServiceProfiles<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['service-profiles']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['service-profiles']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<(typeof client)['service-profiles']['post']>[0]
+            options?: Parameters<(typeof client)['service-profiles']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostServiceProfilesMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getWirelessDevicesQueryKey(
+  options?: Parameters<(typeof client)['wireless-devices']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['wireless-devices', '/wireless-devices', keyArgs] as const
+}
+
+export function getWirelessDevicesQueryOptions(
+  options?: Parameters<(typeof client)['wireless-devices']['get']>[0],
+) {
+  return {
+    queryKey: getWirelessDevicesQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['wireless-devices'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useWirelessDevices<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['wireless-devices']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client)['wireless-devices']['get']>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['wireless-devices']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['wireless-devices']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getWirelessDevicesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['wireless-devices']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getWirelessDevicesQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['wireless-devices'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostWirelessDevicesMutationKey() {
+  return ['wireless-devices', '/wireless-devices', 'POST'] as const
+}
+
+export function getPostWirelessDevicesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['wireless-devices']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['wireless-devices']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['wireless-devices']['post']>[0]
+      options?: Parameters<(typeof client)['wireless-devices']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostWirelessDevicesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-devices'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostWirelessDevices<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['wireless-devices']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['wireless-devices']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<(typeof client)['wireless-devices']['post']>[0]
+            options?: Parameters<(typeof client)['wireless-devices']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostWirelessDevicesMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getWirelessGatewaysQueryKey(
+  options?: Parameters<(typeof client)['wireless-gateways']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['wireless-gateways', '/wireless-gateways', keyArgs] as const
+}
+
+export function getWirelessGatewaysQueryOptions(
+  options?: Parameters<(typeof client)['wireless-gateways']['get']>[0],
+) {
+  return {
+    queryKey: getWirelessGatewaysQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['wireless-gateways'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useWirelessGateways<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['wireless-gateways']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client)['wireless-gateways']['get']>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['wireless-gateways']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['wireless-gateways']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getWirelessGatewaysQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['wireless-gateways']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getWirelessGatewaysQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['wireless-gateways'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostWirelessGatewaysMutationKey() {
+  return ['wireless-gateways', '/wireless-gateways', 'POST'] as const
+}
+
+export function getPostWirelessGatewaysMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['wireless-gateways']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['wireless-gateways']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['wireless-gateways']['post']>[0]
+      options?: Parameters<(typeof client)['wireless-gateways']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostWirelessGatewaysMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-gateways'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostWirelessGateways<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['wireless-gateways']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['wireless-gateways']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<(typeof client)['wireless-gateways']['post']>[0]
+            options?: Parameters<(typeof client)['wireless-gateways']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostWirelessGatewaysMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getWirelessGatewaysIdTasksQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+) {
+  return ['wireless-gateways', '/wireless-gateways/{Id}/tasks', toValue(params)] as const
+}
+
+export function getWirelessGatewaysIdTasksQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['tasks']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getWirelessGatewaysIdTasksQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['wireless-gateways'](toValue(params)).tasks.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useWirelessGatewaysIdTasks<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['tasks']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['tasks']['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['tasks']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['tasks']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getWirelessGatewaysIdTasksQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['tasks']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getWirelessGatewaysIdTasksQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['wireless-gateways'](toValue(params)).tasks.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostWirelessGatewaysIdTasksMutationKey() {
+  return ['wireless-gateways', '/wireless-gateways/{Id}/tasks', 'POST'] as const
+}
+
+export function getPostWirelessGatewaysIdTasksMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['tasks']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['tasks']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['wireless-gateways']>['tasks']['post']>[0]
+      options?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['tasks']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostWirelessGatewaysIdTasksMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-gateways'](toValue(params)).tasks.post(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostWirelessGatewaysIdTasks<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['tasks']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['tasks']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<(typeof client)['wireless-gateways']>['tasks']['post']>[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['wireless-gateways']>['tasks']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostWirelessGatewaysIdTasksMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteWirelessGatewaysIdTasksMutationKey() {
+  return ['wireless-gateways', '/wireless-gateways/{Id}/tasks', 'DELETE'] as const
+}
+
+export function getDeleteWirelessGatewaysIdTasksMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-gateways']>['tasks']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['tasks']['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['tasks']['delete']>[0]
+      options?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['tasks']['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteWirelessGatewaysIdTasksMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-gateways'](toValue(params)).tasks.delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteWirelessGatewaysIdTasks<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-gateways']>['tasks']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['wireless-gateways']>['tasks']['delete']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<(typeof client)['wireless-gateways']>['tasks']['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['wireless-gateways']>['tasks']['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteWirelessGatewaysIdTasksMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getWirelessGatewayTaskDefinitionsQueryKey(
+  options?: Parameters<(typeof client)['wireless-gateway-task-definitions']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'wireless-gateway-task-definitions',
+    '/wireless-gateway-task-definitions',
+    keyArgs,
+  ] as const
+}
+
+export function getWirelessGatewayTaskDefinitionsQueryOptions(
+  options?: Parameters<(typeof client)['wireless-gateway-task-definitions']['get']>[0],
+) {
+  return {
+    queryKey: getWirelessGatewayTaskDefinitionsQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['wireless-gateway-task-definitions'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useWirelessGatewayTaskDefinitions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['wireless-gateway-task-definitions']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['wireless-gateway-task-definitions']['get']>>['error'],
+    null
+  >,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['wireless-gateway-task-definitions']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['wireless-gateway-task-definitions']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getWirelessGatewayTaskDefinitionsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['wireless-gateway-task-definitions']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getWirelessGatewayTaskDefinitionsQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['wireless-gateway-task-definitions'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostWirelessGatewayTaskDefinitionsMutationKey() {
+  return [
+    'wireless-gateway-task-definitions',
+    '/wireless-gateway-task-definitions',
+    'POST',
+  ] as const
+}
+
+export function getPostWirelessGatewayTaskDefinitionsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['wireless-gateway-task-definitions']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['wireless-gateway-task-definitions']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['wireless-gateway-task-definitions']['post']>[0]
+      options?: Parameters<(typeof client)['wireless-gateway-task-definitions']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostWirelessGatewayTaskDefinitionsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-gateway-task-definitions'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostWirelessGatewayTaskDefinitions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['wireless-gateway-task-definitions']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['wireless-gateway-task-definitions']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<(typeof client)['wireless-gateway-task-definitions']['post']>[0]
+            options?: Parameters<(typeof client)['wireless-gateway-task-definitions']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostWirelessGatewayTaskDefinitionsMutationOptions<
+    TError,
+    TOnMutateResult
+  >()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDestinationsNameQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.destinations>[0]>,
+) {
+  return ['destinations', '/destinations/{Name}', toValue(params)] as const
+}
+
+export function getDestinationsNameQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.destinations>[0]>,
+  options?: Parameters<ReturnType<typeof client.destinations>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getDestinationsNameQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .destinations(toValue(params))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useDestinationsName<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.destinations>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.destinations>['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.destinations>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.destinations>['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.destinations>['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getDestinationsNameQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.destinations>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getDestinationsNameQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .destinations(toValue(params))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteDestinationsNameMutationKey() {
+  return ['destinations', '/destinations/{Name}', 'DELETE'] as const
+}
+
+export function getDeleteDestinationsNameMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.destinations>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.destinations>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.destinations>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.destinations>['delete']>[0]
+      options?: Parameters<ReturnType<typeof client.destinations>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteDestinationsNameMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.destinations(toValue(params)).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteDestinationsName<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.destinations>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.destinations>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.destinations>['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<typeof client.destinations>['delete']>[0]
+            options?: Parameters<ReturnType<typeof client.destinations>['delete']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteDestinationsNameMutationOptions<TError, TOnMutateResult>(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchDestinationsNameMutationKey() {
+  return ['destinations', '/destinations/{Name}', 'PATCH'] as const
+}
+
+export function getPatchDestinationsNameMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.destinations>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.destinations>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.destinations>['patch']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.destinations>['patch']>[0]
+      options?: Parameters<ReturnType<typeof client.destinations>['patch']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchDestinationsNameMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.destinations(toValue(params)).patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatchDestinationsName<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.destinations>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.destinations>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.destinations>['patch']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.destinations>['patch']>[0]
+            options?: Parameters<ReturnType<typeof client.destinations>['patch']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPatchDestinationsNameMutationOptions<TError, TOnMutateResult>(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeviceProfilesIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['device-profiles']>[0]>,
+) {
+  return ['device-profiles', '/device-profiles/{Id}', toValue(params)] as const
+}
+
+export function getDeviceProfilesIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['device-profiles']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['device-profiles']>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getDeviceProfilesIdQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['device-profiles'](toValue(params)).get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useDeviceProfilesId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['device-profiles']>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['device-profiles']>['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['device-profiles']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['device-profiles']>['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['device-profiles']>['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getDeviceProfilesIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['device-profiles']>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getDeviceProfilesIdQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['device-profiles'](toValue(params)).get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteDeviceProfilesIdMutationKey() {
+  return ['device-profiles', '/device-profiles/{Id}', 'DELETE'] as const
+}
+
+export function getDeleteDeviceProfilesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['device-profiles']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['device-profiles']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['device-profiles']>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<(typeof client)['device-profiles']>['delete']>[0]
+      options?: Parameters<ReturnType<(typeof client)['device-profiles']>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteDeviceProfilesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['device-profiles'](toValue(params)).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteDeviceProfilesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['device-profiles']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['device-profiles']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['device-profiles']>['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<(typeof client)['device-profiles']>['delete']>[0]
+            options?: Parameters<ReturnType<(typeof client)['device-profiles']>['delete']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteDeviceProfilesIdMutationOptions<TError, TOnMutateResult>(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getFuotaTasksIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>,
+) {
+  return ['fuota-tasks', '/fuota-tasks/{Id}', toValue(params)] as const
+}
+
+export function getFuotaTasksIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['fuota-tasks']>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getFuotaTasksIdQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['fuota-tasks'](toValue(params)).get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useFuotaTasksId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getFuotaTasksIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['fuota-tasks']>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getFuotaTasksIdQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['fuota-tasks'](toValue(params)).get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutFuotaTasksIdMutationKey() {
+  return ['fuota-tasks', '/fuota-tasks/{Id}', 'PUT'] as const
+}
+
+export function getPutFuotaTasksIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['fuota-tasks']>['put']>[0]
+      options?: Parameters<ReturnType<(typeof client)['fuota-tasks']>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutFuotaTasksIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['fuota-tasks'](toValue(params)).put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutFuotaTasksId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['put']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<(typeof client)['fuota-tasks']>['put']>[0]
+            options?: Parameters<ReturnType<(typeof client)['fuota-tasks']>['put']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutFuotaTasksIdMutationOptions<TError, TOnMutateResult>(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteFuotaTasksIdMutationKey() {
+  return ['fuota-tasks', '/fuota-tasks/{Id}', 'DELETE'] as const
+}
+
+export function getDeleteFuotaTasksIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<(typeof client)['fuota-tasks']>['delete']>[0]
+      options?: Parameters<ReturnType<(typeof client)['fuota-tasks']>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteFuotaTasksIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['fuota-tasks'](toValue(params)).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteFuotaTasksId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<(typeof client)['fuota-tasks']>['delete']>[0]
+            options?: Parameters<ReturnType<(typeof client)['fuota-tasks']>['delete']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteFuotaTasksIdMutationOptions<TError, TOnMutateResult>(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchFuotaTasksIdMutationKey() {
+  return ['fuota-tasks', '/fuota-tasks/{Id}', 'PATCH'] as const
+}
+
+export function getPatchFuotaTasksIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['patch']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['fuota-tasks']>['patch']>[0]
+      options?: Parameters<ReturnType<(typeof client)['fuota-tasks']>['patch']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchFuotaTasksIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['fuota-tasks'](toValue(params)).patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatchFuotaTasksId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['patch']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<(typeof client)['fuota-tasks']>['patch']>[0]
+            options?: Parameters<ReturnType<(typeof client)['fuota-tasks']>['patch']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPatchFuotaTasksIdMutationOptions<TError, TOnMutateResult>(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getMulticastGroupsIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+) {
+  return ['multicast-groups', '/multicast-groups/{Id}', toValue(params)] as const
+}
+
+export function getMulticastGroupsIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['multicast-groups']>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getMulticastGroupsIdQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['multicast-groups'](toValue(params)).get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useMulticastGroupsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getMulticastGroupsIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['multicast-groups']>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getMulticastGroupsIdQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['multicast-groups'](toValue(params)).get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteMulticastGroupsIdMutationKey() {
+  return ['multicast-groups', '/multicast-groups/{Id}', 'DELETE'] as const
+}
+
+export function getDeleteMulticastGroupsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<(typeof client)['multicast-groups']>['delete']>[0]
+      options?: Parameters<ReturnType<(typeof client)['multicast-groups']>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteMulticastGroupsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['multicast-groups'](toValue(params)).delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteMulticastGroupsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<(typeof client)['multicast-groups']>['delete']>[0]
+            options?: Parameters<ReturnType<(typeof client)['multicast-groups']>['delete']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteMulticastGroupsIdMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchMulticastGroupsIdMutationKey() {
+  return ['multicast-groups', '/multicast-groups/{Id}', 'PATCH'] as const
+}
+
+export function getPatchMulticastGroupsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['patch']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['multicast-groups']>['patch']>[0]
+      options?: Parameters<ReturnType<(typeof client)['multicast-groups']>['patch']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchMulticastGroupsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['multicast-groups'](toValue(params)).patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatchMulticastGroupsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['patch']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<(typeof client)['multicast-groups']>['patch']>[0]
+            options?: Parameters<ReturnType<(typeof client)['multicast-groups']>['patch']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPatchMulticastGroupsIdMutationOptions<TError, TOnMutateResult>(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getNetworkAnalyzerConfigurationsConfigurationNameQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['network-analyzer-configurations']>[0]>,
+) {
+  return [
+    'network-analyzer-configurations',
+    '/network-analyzer-configurations/{ConfigurationName}',
+    toValue(params),
+  ] as const
+}
+
+export function getNetworkAnalyzerConfigurationsConfigurationNameQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['network-analyzer-configurations']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['network-analyzer-configurations']>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getNetworkAnalyzerConfigurationsConfigurationNameQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['network-analyzer-configurations'](toValue(params)).get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useNetworkAnalyzerConfigurationsConfigurationName<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['network-analyzer-configurations']>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['network-analyzer-configurations']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['network-analyzer-configurations']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['network-analyzer-configurations']>['get']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['network-analyzer-configurations']>['get']>
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getNetworkAnalyzerConfigurationsConfigurationNameQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['network-analyzer-configurations']>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getNetworkAnalyzerConfigurationsConfigurationNameQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['network-analyzer-configurations'](
+          toValue(params),
+        ).get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteNetworkAnalyzerConfigurationsConfigurationNameMutationKey() {
+  return [
+    'network-analyzer-configurations',
+    '/network-analyzer-configurations/{ConfigurationName}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteNetworkAnalyzerConfigurationsConfigurationNameMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['network-analyzer-configurations']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['network-analyzer-configurations']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['network-analyzer-configurations']>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<(typeof client)['network-analyzer-configurations']>['delete']>[0]
+      options?: Parameters<
+        ReturnType<(typeof client)['network-analyzer-configurations']>['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteNetworkAnalyzerConfigurationsConfigurationNameMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['network-analyzer-configurations'](
+        toValue(params),
+      ).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteNetworkAnalyzerConfigurationsConfigurationName<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['network-analyzer-configurations']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['network-analyzer-configurations']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['network-analyzer-configurations']>['delete']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<(typeof client)['network-analyzer-configurations']>['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['network-analyzer-configurations']>['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteNetworkAnalyzerConfigurationsConfigurationNameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchNetworkAnalyzerConfigurationsConfigurationNameMutationKey() {
+  return [
+    'network-analyzer-configurations',
+    '/network-analyzer-configurations/{ConfigurationName}',
+    'PATCH',
+  ] as const
+}
+
+export function getPatchNetworkAnalyzerConfigurationsConfigurationNameMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['network-analyzer-configurations']>['patch']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['network-analyzer-configurations']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['network-analyzer-configurations']>['patch']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['network-analyzer-configurations']>['patch']>[0]
+      options?: Parameters<
+        ReturnType<(typeof client)['network-analyzer-configurations']>['patch']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchNetworkAnalyzerConfigurationsConfigurationNameMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['network-analyzer-configurations'](
+        toValue(params),
+      ).patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatchNetworkAnalyzerConfigurationsConfigurationName<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['network-analyzer-configurations']>['patch']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['network-analyzer-configurations']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['network-analyzer-configurations']>['patch']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<(typeof client)['network-analyzer-configurations']>['patch']
+            >[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['network-analyzer-configurations']>['patch']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPatchNetworkAnalyzerConfigurationsConfigurationNameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteWirelessDevicesIdDataMessageIdMutationKey() {
+  return ['wireless-devices', '/wireless-devices/{Id}/data#messageId', 'DELETE'] as const
+}
+
+export function getDeleteWirelessDevicesIdDataMessageIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-devices']>['data#messageId']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<(typeof client)['wireless-devices']>['data#messageId']['delete']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<(typeof client)['wireless-devices']>['data#messageId']['delete']
+      >[0]
+      options: Parameters<
+        ReturnType<(typeof client)['wireless-devices']>['data#messageId']['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteWirelessDevicesIdDataMessageIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-devices'](toValue(params))[
+        'data#messageId'
+      ].delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteWirelessDevicesIdDataMessageId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-devices']>['data#messageId']['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<(typeof client)['wireless-devices']>['data#messageId']['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<(typeof client)['wireless-devices']>['data#messageId']['delete']
+            >[0]
+            options: Parameters<
+              ReturnType<(typeof client)['wireless-devices']>['data#messageId']['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteWirelessDevicesIdDataMessageIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServiceProfilesIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['service-profiles']>[0]>,
+) {
+  return ['service-profiles', '/service-profiles/{Id}', toValue(params)] as const
+}
+
+export function getServiceProfilesIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['service-profiles']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['service-profiles']>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getServiceProfilesIdQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['service-profiles'](toValue(params)).get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useServiceProfilesId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['service-profiles']>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['service-profiles']>['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['service-profiles']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['service-profiles']>['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['service-profiles']>['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getServiceProfilesIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['service-profiles']>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getServiceProfilesIdQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['service-profiles'](toValue(params)).get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteServiceProfilesIdMutationKey() {
+  return ['service-profiles', '/service-profiles/{Id}', 'DELETE'] as const
+}
+
+export function getDeleteServiceProfilesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['service-profiles']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['service-profiles']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['service-profiles']>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<(typeof client)['service-profiles']>['delete']>[0]
+      options?: Parameters<ReturnType<(typeof client)['service-profiles']>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteServiceProfilesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['service-profiles'](toValue(params)).delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteServiceProfilesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['service-profiles']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['service-profiles']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['service-profiles']>['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<(typeof client)['service-profiles']>['delete']>[0]
+            options?: Parameters<ReturnType<(typeof client)['service-profiles']>['delete']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteServiceProfilesIdMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteWirelessDevicesIdMutationKey() {
+  return ['wireless-devices', '/wireless-devices/{Id}', 'DELETE'] as const
+}
+
+export function getDeleteWirelessDevicesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<(typeof client)['wireless-devices']>['delete']>[0]
+      options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteWirelessDevicesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-devices'](toValue(params)).delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteWirelessDevicesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<(typeof client)['wireless-devices']>['delete']>[0]
+            options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['delete']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteWirelessDevicesIdMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchWirelessDevicesIdMutationKey() {
+  return ['wireless-devices', '/wireless-devices/{Id}', 'PATCH'] as const
+}
+
+export function getPatchWirelessDevicesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['patch']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['wireless-devices']>['patch']>[0]
+      options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['patch']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchWirelessDevicesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-devices'](toValue(params)).patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatchWirelessDevicesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['patch']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<(typeof client)['wireless-devices']>['patch']>[0]
+            options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['patch']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPatchWirelessDevicesIdMutationOptions<TError, TOnMutateResult>(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getWirelessDeviceImportTaskIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.wireless_device_import_task>[0]>,
+) {
+  return [
+    'wireless_device_import_task',
+    '/wireless_device_import_task/{Id}',
+    toValue(params),
+  ] as const
+}
+
+export function getWirelessDeviceImportTaskIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.wireless_device_import_task>[0]>,
+  options?: Parameters<ReturnType<typeof client.wireless_device_import_task>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getWirelessDeviceImportTaskIdQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .wireless_device_import_task(toValue(params))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useWirelessDeviceImportTaskId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.wireless_device_import_task>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.wireless_device_import_task>['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.wireless_device_import_task>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.wireless_device_import_task>['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.wireless_device_import_task>['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getWirelessDeviceImportTaskIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.wireless_device_import_task>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getWirelessDeviceImportTaskIdQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .wireless_device_import_task(toValue(params))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteWirelessDeviceImportTaskIdMutationKey() {
+  return ['wireless_device_import_task', '/wireless_device_import_task/{Id}', 'DELETE'] as const
+}
+
+export function getDeleteWirelessDeviceImportTaskIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.wireless_device_import_task>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.wireless_device_import_task>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.wireless_device_import_task>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.wireless_device_import_task>['delete']>[0]
+      options?: Parameters<ReturnType<typeof client.wireless_device_import_task>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteWirelessDeviceImportTaskIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .wireless_device_import_task(toValue(params))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteWirelessDeviceImportTaskId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.wireless_device_import_task>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.wireless_device_import_task>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.wireless_device_import_task>['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<typeof client.wireless_device_import_task>['delete']>[0]
+            options?: Parameters<ReturnType<typeof client.wireless_device_import_task>['delete']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteWirelessDeviceImportTaskIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchWirelessDeviceImportTaskIdMutationKey() {
+  return ['wireless_device_import_task', '/wireless_device_import_task/{Id}', 'PATCH'] as const
+}
+
+export function getPatchWirelessDeviceImportTaskIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.wireless_device_import_task>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.wireless_device_import_task>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.wireless_device_import_task>['patch']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.wireless_device_import_task>['patch']>[0]
+      options?: Parameters<ReturnType<typeof client.wireless_device_import_task>['patch']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchWirelessDeviceImportTaskIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .wireless_device_import_task(toValue(params))
+        .patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatchWirelessDeviceImportTaskId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.wireless_device_import_task>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.wireless_device_import_task>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.wireless_device_import_task>['patch']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.wireless_device_import_task>['patch']>[0]
+            options?: Parameters<ReturnType<typeof client.wireless_device_import_task>['patch']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPatchWirelessDeviceImportTaskIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteWirelessGatewaysIdMutationKey() {
+  return ['wireless-gateways', '/wireless-gateways/{Id}', 'DELETE'] as const
+}
+
+export function getDeleteWirelessGatewaysIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['delete']>[0]
+      options?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteWirelessGatewaysIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-gateways'](toValue(params)).delete(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteWirelessGatewaysId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['delete']>[0]
+            options?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['delete']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteWirelessGatewaysIdMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchWirelessGatewaysIdMutationKey() {
+  return ['wireless-gateways', '/wireless-gateways/{Id}', 'PATCH'] as const
+}
+
+export function getPatchWirelessGatewaysIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['patch']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['wireless-gateways']>['patch']>[0]
+      options?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['patch']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchWirelessGatewaysIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-gateways'](toValue(params)).patch(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatchWirelessGatewaysId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['patch']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<(typeof client)['wireless-gateways']>['patch']>[0]
+            options?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['patch']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPatchWirelessGatewaysIdMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getWirelessGatewayTaskDefinitionsIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateway-task-definitions']>[0]>,
+) {
+  return [
+    'wireless-gateway-task-definitions',
+    '/wireless-gateway-task-definitions/{Id}',
+    toValue(params),
+  ] as const
+}
+
+export function getWirelessGatewayTaskDefinitionsIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateway-task-definitions']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['wireless-gateway-task-definitions']>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getWirelessGatewayTaskDefinitionsIdQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['wireless-gateway-task-definitions'](
+        toValue(params),
+      ).get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useWirelessGatewayTaskDefinitionsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateway-task-definitions']>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-gateway-task-definitions']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateway-task-definitions']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['wireless-gateway-task-definitions']>['get']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['wireless-gateway-task-definitions']>['get']>
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getWirelessGatewayTaskDefinitionsIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['wireless-gateway-task-definitions']>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getWirelessGatewayTaskDefinitionsIdQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['wireless-gateway-task-definitions'](
+          toValue(params),
+        ).get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteWirelessGatewayTaskDefinitionsIdMutationKey() {
+  return [
+    'wireless-gateway-task-definitions',
+    '/wireless-gateway-task-definitions/{Id}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteWirelessGatewayTaskDefinitionsIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-gateway-task-definitions']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateway-task-definitions']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<(typeof client)['wireless-gateway-task-definitions']>['delete']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<(typeof client)['wireless-gateway-task-definitions']>['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<(typeof client)['wireless-gateway-task-definitions']>['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteWirelessGatewayTaskDefinitionsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-gateway-task-definitions'](
+        toValue(params),
+      ).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteWirelessGatewayTaskDefinitionsId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-gateway-task-definitions']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateway-task-definitions']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['wireless-gateway-task-definitions']>['delete']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<(typeof client)['wireless-gateway-task-definitions']>['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['wireless-gateway-task-definitions']>['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteWirelessGatewayTaskDefinitionsIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchWirelessDevicesIdentifierDeregisterMutationKey() {
+  return ['wireless-devices', '/wireless-devices/{Identifier}/deregister', 'PATCH'] as const
+}
+
+export function getPatchWirelessDevicesIdentifierDeregisterMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-devices']>['deregister']['patch']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['deregister']['patch']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<(typeof client)['wireless-devices']>['deregister']['patch']>[0]
+      options?: Parameters<
+        ReturnType<(typeof client)['wireless-devices']>['deregister']['patch']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchWirelessDevicesIdentifierDeregisterMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-devices'](toValue(params)).deregister.patch(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatchWirelessDevicesIdentifierDeregister<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-devices']>['deregister']['patch']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['wireless-devices']>['deregister']['patch']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<(typeof client)['wireless-devices']>['deregister']['patch']
+            >[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['wireless-devices']>['deregister']['patch']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPatchWirelessDevicesIdentifierDeregisterMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteFuotaTasksIdMulticastGroupsMulticastGroupIdMutationKey() {
+  return ['fuota-tasks', '/fuota-tasks/{Id}/multicast-groups/{MulticastGroupId}', 'DELETE'] as const
+}
+
+export function getDeleteFuotaTasksIdMulticastGroupsMulticastGroupIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']>['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']>['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']>['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteFuotaTasksIdMulticastGroupsMulticastGroupIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['fuota-tasks'](toValue(params))
+        ['multicast-groups'](toValue(params2))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteFuotaTasksIdMulticastGroupsMulticastGroupId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']>['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']>['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']>['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteFuotaTasksIdMulticastGroupsMulticastGroupIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteFuotaTasksIdWirelessDevicesWirelessDeviceIdMutationKey() {
+  return ['fuota-tasks', '/fuota-tasks/{Id}/wireless-devices/{WirelessDeviceId}', 'DELETE'] as const
+}
+
+export function getDeleteFuotaTasksIdWirelessDevicesWirelessDeviceIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['fuota-tasks']>['wireless-devices']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['fuota-tasks']>['wireless-devices']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<ReturnType<(typeof client)['fuota-tasks']>['wireless-devices']>['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<ReturnType<(typeof client)['fuota-tasks']>['wireless-devices']>['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<(typeof client)['fuota-tasks']>['wireless-devices']>['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteFuotaTasksIdWirelessDevicesWirelessDeviceIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['fuota-tasks'](toValue(params))
+        ['wireless-devices'](toValue(params2))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteFuotaTasksIdWirelessDevicesWirelessDeviceId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['fuota-tasks']>['wireless-devices']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['fuota-tasks']>['wireless-devices']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<ReturnType<(typeof client)['fuota-tasks']>['wireless-devices']>['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<ReturnType<(typeof client)['fuota-tasks']>['wireless-devices']>['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<(typeof client)['fuota-tasks']>['wireless-devices']>['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteFuotaTasksIdWirelessDevicesWirelessDeviceIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteMulticastGroupsIdWirelessDevicesWirelessDeviceIdMutationKey() {
+  return [
+    'multicast-groups',
+    '/multicast-groups/{Id}/wireless-devices/{WirelessDeviceId}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteMulticastGroupsIdWirelessDevicesWirelessDeviceIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['multicast-groups']>['wireless-devices']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['multicast-groups']>['wireless-devices']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<ReturnType<(typeof client)['multicast-groups']>['wireless-devices']>['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<ReturnType<(typeof client)['multicast-groups']>['wireless-devices']>['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<(typeof client)['multicast-groups']>['wireless-devices']>['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteMulticastGroupsIdWirelessDevicesWirelessDeviceIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['multicast-groups'](toValue(params))
+        ['wireless-devices'](toValue(params2))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteMulticastGroupsIdWirelessDevicesWirelessDeviceId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<(typeof client)['multicast-groups']>['wireless-devices']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<(typeof client)['multicast-groups']>['wireless-devices']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<(typeof client)['multicast-groups']>['wireless-devices']
+                >['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<(typeof client)['multicast-groups']>['wireless-devices']
+              >['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<(typeof client)['multicast-groups']>['wireless-devices']
+              >['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteMulticastGroupsIdWirelessDevicesWirelessDeviceIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getEventConfigurationsResourceTypesQueryKey() {
+  return ['event-configurations-resource-types', '/event-configurations-resource-types'] as const
+}
+
+export function getEventConfigurationsResourceTypesQueryOptions(
+  options?: Parameters<(typeof client)['event-configurations-resource-types']['get']>[0],
+) {
+  return {
+    queryKey: getEventConfigurationsResourceTypesQueryKey(),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['event-configurations-resource-types'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useEventConfigurationsResourceTypes<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['event-configurations-resource-types']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['event-configurations-resource-types']['get']>>['error'],
+    null
+  >,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['event-configurations-resource-types']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['event-configurations-resource-types']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getEventConfigurationsResourceTypesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['event-configurations-resource-types']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getEventConfigurationsResourceTypesQueryKey(),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['event-configurations-resource-types'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPatchEventConfigurationsResourceTypesMutationKey() {
+  return [
+    'event-configurations-resource-types',
+    '/event-configurations-resource-types',
+    'PATCH',
+  ] as const
+}
+
+export function getPatchEventConfigurationsResourceTypesMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['event-configurations-resource-types']['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['event-configurations-resource-types']['patch']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['event-configurations-resource-types']['patch']>[0]
+      options?: Parameters<(typeof client)['event-configurations-resource-types']['patch']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchEventConfigurationsResourceTypesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['event-configurations-resource-types'].patch(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatchEventConfigurationsResourceTypes<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['event-configurations-resource-types']['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['event-configurations-resource-types']['patch']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<(typeof client)['event-configurations-resource-types']['patch']>[0]
+            options?: Parameters<(typeof client)['event-configurations-resource-types']['patch']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPatchEventConfigurationsResourceTypesMutationOptions<
+    TError,
+    TOnMutateResult
+  >()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getLogLevelsQueryKey() {
+  return ['log-levels', '/log-levels'] as const
+}
+
+export function getLogLevelsQueryOptions(
+  options?: Parameters<(typeof client)['log-levels']['get']>[0],
+) {
+  return {
+    queryKey: getLogLevelsQueryKey(),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['log-levels'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useLogLevels<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['log-levels']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client)['log-levels']['get']>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['log-levels']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['log-levels']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getLogLevelsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['log-levels']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getLogLevelsQueryKey(),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['log-levels'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostLogLevelsMutationKey() {
+  return ['log-levels', '/log-levels', 'POST'] as const
+}
+
+export function getPostLogLevelsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['log-levels']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<(typeof client)['log-levels']['post']>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['log-levels']['post']>[0]
+      options?: Parameters<(typeof client)['log-levels']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostLogLevelsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['log-levels'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostLogLevels<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['log-levels']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['log-levels']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<(typeof client)['log-levels']['post']>[0]
+            options?: Parameters<(typeof client)['log-levels']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostLogLevelsMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteLogLevelsMutationKey() {
+  return ['log-levels', '/log-levels', 'DELETE'] as const
+}
+
+export function getDeleteLogLevelsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['log-levels']['delete']>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<(typeof client)['log-levels']['delete']>>, { error: null }>['data'],
+    TError,
+    {
+      body?: Parameters<(typeof client)['log-levels']['delete']>[0]
+      options?: Parameters<(typeof client)['log-levels']['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteLogLevelsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['log-levels'].delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteLogLevels<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['log-levels']['delete']>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['log-levels']['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<(typeof client)['log-levels']['delete']>[0]
+            options?: Parameters<(typeof client)['log-levels']['delete']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteLogLevelsMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostPositionEstimateMutationKey() {
+  return ['position-estimate', '/position-estimate', 'POST'] as const
+}
+
+export function getPostPositionEstimateMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['position-estimate']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['position-estimate']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['position-estimate']['post']>[0]
+      options?: Parameters<(typeof client)['position-estimate']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostPositionEstimateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['position-estimate'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostPositionEstimate<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['position-estimate']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['position-estimate']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<(typeof client)['position-estimate']['post']>[0]
+            options?: Parameters<(typeof client)['position-estimate']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostPositionEstimateMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getServiceEndpointQueryKey(
+  options?: Parameters<(typeof client)['service-endpoint']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['service-endpoint', '/service-endpoint', keyArgs] as const
+}
+
+export function getServiceEndpointQueryOptions(
+  options?: Parameters<(typeof client)['service-endpoint']['get']>[0],
+) {
+  return {
+    queryKey: getServiceEndpointQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['service-endpoint'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useServiceEndpoint<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['service-endpoint']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client)['service-endpoint']['get']>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['service-endpoint']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['service-endpoint']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getServiceEndpointQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['service-endpoint']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getServiceEndpointQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['service-endpoint'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getWirelessDevicesIdStatisticsQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>,
+) {
+  return ['wireless-devices', '/wireless-devices/{Id}/statistics', toValue(params)] as const
+}
+
+export function getWirelessDevicesIdStatisticsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['statistics']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getWirelessDevicesIdStatisticsQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['wireless-devices'](toValue(params)).statistics.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useWirelessDevicesIdStatistics<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['statistics']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-devices']>['statistics']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['wireless-devices']>['statistics']['get']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['wireless-devices']>['statistics']['get']>
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getWirelessDevicesIdStatisticsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['statistics']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getWirelessDevicesIdStatisticsQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['wireless-devices'](toValue(params)).statistics.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getWirelessGatewaysIdFirmwareInformationQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+) {
+  return [
+    'wireless-gateways',
+    '/wireless-gateways/{Id}/firmware-information',
+    toValue(params),
+  ] as const
+}
+
+export function getWirelessGatewaysIdFirmwareInformationQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: Parameters<
+    ReturnType<(typeof client)['wireless-gateways']>['firmware-information']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() => getWirelessGatewaysIdFirmwareInformationQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['wireless-gateways'](toValue(params))[
+        'firmware-information'
+      ].get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useWirelessGatewaysIdFirmwareInformation<
+  TData = Extract<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-gateways']>['firmware-information']['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-gateways']>['firmware-information']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<(typeof client)['wireless-gateways']>['firmware-information']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<(typeof client)['wireless-gateways']>['firmware-information']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getWirelessGatewaysIdFirmwareInformationQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<(typeof client)['wireless-gateways']>['firmware-information']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getWirelessGatewaysIdFirmwareInformationQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['wireless-gateways'](toValue(params))[
+          'firmware-information'
+        ].get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getWirelessGatewaysIdStatisticsQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+) {
+  return ['wireless-gateways', '/wireless-gateways/{Id}/statistics', toValue(params)] as const
+}
+
+export function getWirelessGatewaysIdStatisticsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['statistics']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getWirelessGatewaysIdStatisticsQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['wireless-gateways'](toValue(params)).statistics.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useWirelessGatewaysIdStatistics<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-gateways']>['statistics']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['wireless-gateways']>['statistics']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-gateways']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['wireless-gateways']>['statistics']['get']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['wireless-gateways']>['statistics']['get']>
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getWirelessGatewaysIdStatisticsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['wireless-gateways']>['statistics']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getWirelessGatewaysIdStatisticsQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['wireless-gateways'](toValue(params)).statistics.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getWirelessDeviceImportTaskIdQueryKey(
+  options: Parameters<(typeof client)['wireless_device_import_task#id']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['wireless_device_import_task#id', '/wireless_device_import_task#id', keyArgs] as const
+}
+
+export function getWirelessDeviceImportTaskIdQueryOptions(
+  options: Parameters<(typeof client)['wireless_device_import_task#id']['get']>[0],
+) {
+  return {
+    queryKey: getWirelessDeviceImportTaskIdQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['wireless_device_import_task#id'].get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useWirelessDeviceImportTaskId<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['wireless_device_import_task#id']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['wireless_device_import_task#id']['get']>>['error'],
+    null
+  >,
+>(
+  options: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['wireless_device_import_task#id']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['wireless_device_import_task#id']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getWirelessDeviceImportTaskIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<(typeof client)['wireless_device_import_task#id']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getWirelessDeviceImportTaskIdQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['wireless_device_import_task#id'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getEventConfigurationsResourceTypeQueryKey(
+  options: Parameters<(typeof client)['event-configurations#resourceType']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'event-configurations#resourceType',
+    '/event-configurations#resourceType',
+    keyArgs,
+  ] as const
+}
+
+export function getEventConfigurationsResourceTypeQueryOptions(
+  options: Parameters<(typeof client)['event-configurations#resourceType']['get']>[0],
+) {
+  return {
+    queryKey: getEventConfigurationsResourceTypeQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['event-configurations#resourceType'].get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useEventConfigurationsResourceType<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['event-configurations#resourceType']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['event-configurations#resourceType']['get']>>['error'],
+    null
+  >,
+>(
+  options: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['event-configurations#resourceType']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['event-configurations#resourceType']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getEventConfigurationsResourceTypeQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<(typeof client)['event-configurations#resourceType']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getEventConfigurationsResourceTypeQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['event-configurations#resourceType'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getFuotaTasksIdMulticastGroupsQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['fuota-tasks', '/fuota-tasks/{Id}/multicast-groups', toValue(params), keyArgs] as const
+}
+
+export function getFuotaTasksIdMulticastGroupsQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getFuotaTasksIdMulticastGroupsQueryKey(params, options)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['fuota-tasks'](toValue(params))['multicast-groups'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useFuotaTasksIdMulticastGroups<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['fuota-tasks']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']['get']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']['get']>
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getFuotaTasksIdMulticastGroupsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['fuota-tasks']>['multicast-groups']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getFuotaTasksIdMulticastGroupsQueryKey(params, clientOptions)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['fuota-tasks'](toValue(params))[
+          'multicast-groups'
+        ].get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPositionConfigurationsQueryKey(
+  options?: Parameters<(typeof client)['position-configurations']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['position-configurations', '/position-configurations', keyArgs] as const
+}
+
+export function getPositionConfigurationsQueryOptions(
+  options?: Parameters<(typeof client)['position-configurations']['get']>[0],
+) {
+  return {
+    queryKey: getPositionConfigurationsQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['position-configurations'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function usePositionConfigurations<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['position-configurations']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['position-configurations']['get']>>['error'],
+    null
+  >,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['position-configurations']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['position-configurations']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getPositionConfigurationsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client)['position-configurations']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getPositionConfigurationsQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['position-configurations'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getWirelessDevicesIdDataQueryKey(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['data']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['wireless-devices', '/wireless-devices/{Id}/data', toValue(params), keyArgs] as const
+}
+
+export function getWirelessDevicesIdDataQueryOptions(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>,
+  options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['data']['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getWirelessDevicesIdDataQueryKey(params, options)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['wireless-devices'](toValue(params)).data.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useWirelessDevicesIdData<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['data']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['data']['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['data']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['data']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getWirelessDevicesIdDataQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['data']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getWirelessDevicesIdDataQueryKey(params, clientOptions)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['wireless-devices'](toValue(params)).data.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostWirelessDevicesIdDataMutationKey() {
+  return ['wireless-devices', '/wireless-devices/{Id}/data', 'POST'] as const
+}
+
+export function getPostWirelessDevicesIdDataMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['data']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['data']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['wireless-devices']>['data']['post']>[0]
+      options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['data']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostWirelessDevicesIdDataMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-devices'](toValue(params)).data.post(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostWirelessDevicesIdData<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['data']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['data']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<(typeof client)['wireless-devices']>['data']['post']>[0]
+            options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['data']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostWirelessDevicesIdDataMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getTagsResourceArnQueryKey(
+  options: Parameters<(typeof client)['tags#resourceArn']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['tags#resourceArn', '/tags#resourceArn', keyArgs] as const
+}
+
+export function getTagsResourceArnQueryOptions(
+  options: Parameters<(typeof client)['tags#resourceArn']['get']>[0],
+) {
+  return {
+    queryKey: getTagsResourceArnQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client['tags#resourceArn'].get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useTagsResourceArn<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client)['tags#resourceArn']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client)['tags#resourceArn']['get']>>['error'], null>,
+>(
+  options: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['tags#resourceArn']['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<(typeof client)['tags#resourceArn']['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getTagsResourceArnQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<(typeof client)['tags#resourceArn']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getTagsResourceArnQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client['tags#resourceArn'].get({
+          ...clientOptions,
+          fetch: { ...clientOptions.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostTagsResourceArnMutationKey() {
+  return ['tags#resourceArn', '/tags#resourceArn', 'POST'] as const
+}
+
+export function getPostTagsResourceArnMutationOptions<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['tags#resourceArn']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['tags#resourceArn']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client)['tags#resourceArn']['post']>[0]
+      options: Parameters<(typeof client)['tags#resourceArn']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostTagsResourceArnMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['tags#resourceArn'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostTagsResourceArn<
+  TError = Exclude<Awaited<ReturnType<(typeof client)['tags#resourceArn']['post']>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['tags#resourceArn']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<(typeof client)['tags#resourceArn']['post']>[0]
+            options: Parameters<(typeof client)['tags#resourceArn']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostTagsResourceArnMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getWirelessDeviceImportTasksQueryKey(
+  options?: Parameters<typeof client.wireless_device_import_tasks.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['wireless_device_import_tasks', '/wireless_device_import_tasks', keyArgs] as const
+}
+
+export function getWirelessDeviceImportTasksQueryOptions(
+  options?: Parameters<typeof client.wireless_device_import_tasks.get>[0],
+) {
+  return {
+    queryKey: getWirelessDeviceImportTasksQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.wireless_device_import_tasks.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useWirelessDeviceImportTasks<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.wireless_device_import_tasks.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.wireless_device_import_tasks.get>>['error'],
+    null
+  >,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<typeof client.wireless_device_import_tasks.get>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<typeof client.wireless_device_import_tasks.get>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getWirelessDeviceImportTasksQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.wireless_device_import_tasks.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getWirelessDeviceImportTasksQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.wireless_device_import_tasks.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostMulticastGroupsIdDataMutationKey() {
+  return ['multicast-groups', '/multicast-groups/{Id}/data', 'POST'] as const
+}
+
+export function getPostMulticastGroupsIdDataMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['data']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['data']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['multicast-groups']>['data']['post']>[0]
+      options?: Parameters<ReturnType<(typeof client)['multicast-groups']>['data']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostMulticastGroupsIdDataMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['multicast-groups'](toValue(params)).data.post(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostMulticastGroupsIdData<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['data']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['data']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<(typeof client)['multicast-groups']>['data']['post']>[0]
+            options?: Parameters<ReturnType<(typeof client)['multicast-groups']>['data']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostMulticastGroupsIdDataMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostMulticastGroupsIdBulkMutationKey() {
+  return ['multicast-groups', '/multicast-groups/{Id}/bulk', 'POST'] as const
+}
+
+export function getPostMulticastGroupsIdBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['bulk']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['bulk']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['multicast-groups']>['bulk']['post']>[0]
+      options?: Parameters<ReturnType<(typeof client)['multicast-groups']>['bulk']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostMulticastGroupsIdBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['multicast-groups'](toValue(params)).bulk.post(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostMulticastGroupsIdBulk<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['bulk']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['bulk']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<(typeof client)['multicast-groups']>['bulk']['post']>[0]
+            options?: Parameters<ReturnType<(typeof client)['multicast-groups']>['bulk']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostMulticastGroupsIdBulkMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchMulticastGroupsIdBulkMutationKey() {
+  return ['multicast-groups', '/multicast-groups/{Id}/bulk', 'PATCH'] as const
+}
+
+export function getPatchMulticastGroupsIdBulkMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['bulk']['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['bulk']['patch']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<(typeof client)['multicast-groups']>['bulk']['patch']>[0]
+      options?: Parameters<ReturnType<(typeof client)['multicast-groups']>['bulk']['patch']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchMulticastGroupsIdBulkMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['multicast-groups'](toValue(params)).bulk.patch(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatchMulticastGroupsIdBulk<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['bulk']['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['multicast-groups']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['multicast-groups']>['bulk']['patch']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<(typeof client)['multicast-groups']>['bulk']['patch']>[0]
+            options?: Parameters<
+              ReturnType<(typeof client)['multicast-groups']>['bulk']['patch']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPatchMulticastGroupsIdBulkMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostWirelessSingleDeviceImportTaskMutationKey() {
+  return [
+    'wireless_single_device_import_task',
+    '/wireless_single_device_import_task',
+    'POST',
+  ] as const
+}
+
+export function getPostWirelessSingleDeviceImportTaskMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.wireless_single_device_import_task.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.wireless_single_device_import_task.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.wireless_single_device_import_task.post>[0]
+      options?: Parameters<typeof client.wireless_single_device_import_task.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostWirelessSingleDeviceImportTaskMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.wireless_single_device_import_task.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostWirelessSingleDeviceImportTask<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.wireless_single_device_import_task.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<typeof client.wireless_single_device_import_task.post>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<typeof client.wireless_single_device_import_task.post>[0]
+            options?: Parameters<typeof client.wireless_single_device_import_task.post>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostWirelessSingleDeviceImportTaskMutationOptions<
+    TError,
+    TOnMutateResult
+  >()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostWirelessDeviceImportTaskMutationKey() {
+  return ['wireless_device_import_task', '/wireless_device_import_task', 'POST'] as const
+}
+
+export function getPostWirelessDeviceImportTaskMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.wireless_device_import_task.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.wireless_device_import_task.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.wireless_device_import_task.post>[0]
+      options?: Parameters<typeof client.wireless_device_import_task.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostWirelessDeviceImportTaskMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.wireless_device_import_task.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostWirelessDeviceImportTask<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.wireless_device_import_task.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<typeof client.wireless_device_import_task.post>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<typeof client.wireless_device_import_task.post>[0]
+            options?: Parameters<typeof client.wireless_device_import_task.post>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostWirelessDeviceImportTaskMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostWirelessDevicesIdTestMutationKey() {
+  return ['wireless-devices', '/wireless-devices/{Id}/test', 'POST'] as const
+}
+
+export function getPostWirelessDevicesIdTestMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['test']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['test']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<(typeof client)['wireless-devices']>['test']['post']>[0]
+      options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['test']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostWirelessDevicesIdTestMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['wireless-devices'](toValue(params)).test.post(
+        body,
+        options,
+      )
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostWirelessDevicesIdTest<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['test']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<(typeof client)['wireless-devices']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<(typeof client)['wireless-devices']>['test']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<(typeof client)['wireless-devices']>['test']['post']>[0]
+            options?: Parameters<ReturnType<(typeof client)['wireless-devices']>['test']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostWirelessDevicesIdTestMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteTagsResourceArnTagKeysMutationKey() {
+  return ['tags#resourceArn&tagKeys', '/tags#resourceArn&tagKeys', 'DELETE'] as const
+}
+
+export function getDeleteTagsResourceArnTagKeysMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['tags#resourceArn&tagKeys']['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client)['tags#resourceArn&tagKeys']['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<(typeof client)['tags#resourceArn&tagKeys']['delete']>[0]
+      options: Parameters<(typeof client)['tags#resourceArn&tagKeys']['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteTagsResourceArnTagKeysMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client['tags#resourceArn&tagKeys'].delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteTagsResourceArnTagKeys<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client)['tags#resourceArn&tagKeys']['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<(typeof client)['tags#resourceArn&tagKeys']['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<(typeof client)['tags#resourceArn&tagKeys']['delete']>[0]
+            options: Parameters<(typeof client)['tags#resourceArn&tagKeys']['delete']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteTagsResourceArnTagKeysMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}

@@ -1,0 +1,63 @@
+import { Hono } from 'hono'
+import { tbValidator } from '@hono/typebox-validator'
+import { Type, Codec } from 'typebox'
+
+export const linesHandler = new Hono().get(
+  '/lines',
+  tbValidator(
+    'query',
+    Type.Object({
+      gameId: Type.Optional(
+        Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      ),
+      year: Type.Optional(
+        Codec(
+          Type.Refine(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+            (value) => Number(value) >= 2013,
+            () => 'must be >= 2013',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      ),
+      week: Type.Optional(
+        Codec(
+          Type.Refine(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+              (value) => Number(value) >= 1,
+              () => 'must be >= 1',
+            ),
+            (value) => Number(value) <= 16,
+            () => 'must be <= 16',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      ),
+      seasonType: Type.Optional(Type.String({ default: 'regular' })),
+      team: Type.Optional(Type.String()),
+      home: Type.Optional(Type.String()),
+      away: Type.Optional(Type.String()),
+      conference: Type.Optional(Type.String()),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

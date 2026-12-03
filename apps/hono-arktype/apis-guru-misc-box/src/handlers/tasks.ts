@@ -1,0 +1,51 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+
+export const tasksHandler = new Hono()
+  .post(
+    '/tasks',
+    sValidator(
+      'json',
+      type({
+        'action?': type("'review' | 'complete'").describe(
+          'The action the task assignee will be prompted to do. Must be\n\n* `review` defines an approval task that can be approved or\nrejected\n* `complete` defines a general task which can be completed',
+        ),
+        'completion_rule?': type("'all_assignees' | 'any_assignee'").describe(
+          'Defines which assignees need to complete this task before the task\nis considered completed.\n\n* `all_assignees` (default) requires all assignees to review or\napprove the the task in order for it to be considered completed.\n* `any_assignee` accepts any one assignee to review or\napprove the the task in order for it to be considered completed.',
+        ),
+        'due_at?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('Defines when the task is due. Defaults to `null` if not\nprovided.'),
+        item: type({
+          id: type('string').describe('The ID of the file'),
+          type: type("'file'").describe('`file`'),
+        }).describe('The file to attach the task to.'),
+        'message?': type('string').describe('An optional message to include with the task.'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/tasks/:task_id', sValidator('param', type({ task_id: 'string' })), (c) => { throw new Error('Not implemented') })
+  .put(
+    '/tasks/:task_id',
+    sValidator('param', type({ task_id: 'string' })),
+    sValidator(
+      'json',
+      type({
+        'action?': type("'review' | 'complete'").describe(
+          'The action the task assignee will be prompted to do. Must be\n\n* `review` defines an approval task that can be approved or\nrejected\n* `complete` defines a general task which can be completed',
+        ),
+        'completion_rule?': type("'all_assignees' | 'any_assignee'").describe(
+          'Defines which assignees need to complete this task before the task\nis considered completed.\n\n* `all_assignees` (default) requires all assignees to review or\napprove the the task in order for it to be considered completed.\n* `any_assignee` accepts any one assignee to review or\napprove the the task in order for it to be considered completed.',
+        ),
+        'due_at?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('When the task is due at.'),
+        'message?': type('string').describe('The message included with the task.'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete('/tasks/:task_id', sValidator('param', type({ task_id: 'string' })), (c) => { throw new Error('Not implemented') })
+  .get('/tasks/:task_id/assignments', sValidator('param', type({ task_id: 'string' })), (c) => { throw new Error('Not implemented') })

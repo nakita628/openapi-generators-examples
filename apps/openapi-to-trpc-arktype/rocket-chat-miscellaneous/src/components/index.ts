@@ -1,0 +1,36 @@
+import { type } from 'arktype'
+
+export const ContactSchema = type({
+  '_id?': 'string',
+  'source?': type("'local' | 'outlook'").describe(
+    '`local` for contacts created in Rocket.Chat. `outlook` for contacts imported by Microsoft Exchange server-to-server sync.',
+  ),
+  'displayName?': 'string',
+  'givenName?': 'string',
+  'surname?': 'string',
+  'companyName?': 'string',
+  'officeLocation?': 'string',
+  'emails?': type(
+    type({
+      'address?': 'string',
+      'label?': type('string').describe('Present on local contacts. Exchange imports may omit it.'),
+    }),
+  ).array(),
+  'phones?': type(
+    type({
+      'raw?': 'string',
+      'e164?': type('string').describe('E.164 form when `raw` includes a resolvable country code.'),
+      'label?': 'string',
+    }),
+  ).array(),
+  'categories?': 'string[]',
+  'favorite?': 'boolean',
+  'syncProvider?': type("'ews' | 'graph'").describe(
+    'Set on Outlook-synced contacts. Either `ews` or `graph`.',
+  ),
+  '_updatedAt?': 'string',
+}).describe(
+  'A personal contact returned by the Contacts API. Sync-only fields (`uid`, `externalId`, `folderId`, `lastSyncAt`) are never included.',
+)
+
+export type ContactSchema = typeof ContactSchema.infer

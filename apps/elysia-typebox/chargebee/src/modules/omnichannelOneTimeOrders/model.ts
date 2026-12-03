@@ -1,0 +1,168 @@
+import { t, type UnwrapSchema } from 'elysia'
+import { OmnichannelOneTimeOrderSchema } from '../../components/schemas'
+
+export const OmnichannelOneTimeOrdersModel = {
+  list_omnichannel_one_time_ordersQuery: t.Object({
+    limit: t.Optional(
+      t.Integer({ format: 'int32', minimum: 1, maximum: 100, example: null, default: 10 }),
+    ),
+    offset: t.Optional(t.String({ maxLength: 1000, example: null })),
+    source: t.Optional(
+      t.ObjectString(
+        {
+          is: t.Optional(
+            t.UnionEnum(['apple_app_store', 'google_play_store', 'roku', 'amazon_app_store'], {
+              example: null,
+              description:
+                '* `apple_app_store` - Source of the app is apple app store\n* `google_play_store` - Source of the app is google play store\n* `roku` - Source of the app is roku\n* `amazon_app_store` - Source of the app is amazon app store',
+              default: undefined,
+            }),
+          ),
+          is_not: t.Optional(
+            t.UnionEnum(['apple_app_store', 'google_play_store', 'roku', 'amazon_app_store'], {
+              example: null,
+              description:
+                '* `apple_app_store` - Source of the app is apple app store\n* `google_play_store` - Source of the app is google play store\n* `roku` - Source of the app is roku\n* `amazon_app_store` - Source of the app is amazon app store',
+              default: undefined,
+            }),
+          ),
+          in: t.Optional(
+            t.UnionEnum(['apple_app_store', 'google_play_store', 'roku', 'amazon_app_store'], {
+              example: null,
+              description:
+                '* `apple_app_store` - Source of the app is apple app store\n* `google_play_store` - Source of the app is google play store\n* `roku` - Source of the app is roku\n* `amazon_app_store` - Source of the app is amazon app store',
+              default: undefined,
+            }),
+          ),
+          not_in: t.Optional(
+            t.UnionEnum(['apple_app_store', 'google_play_store', 'roku', 'amazon_app_store'], {
+              example: null,
+              description:
+                '* `apple_app_store` - Source of the app is apple app store\n* `google_play_store` - Source of the app is google play store\n* `roku` - Source of the app is roku\n* `amazon_app_store` - Source of the app is amazon app store',
+              default: undefined,
+            }),
+          ),
+        },
+        { example: 'apple_app_store', deprecated: false },
+      ),
+    ),
+    customer_id: t.Optional(
+      t.ObjectString(
+        {
+          is: t.Optional(t.String({ minLength: 1, example: null })),
+          is_not: t.Optional(t.String({ minLength: 1, example: null })),
+          starts_with: t.Optional(t.String({ minLength: 1, example: null })),
+        },
+        { example: '8gsnbYfsMLds', deprecated: false },
+      ),
+    ),
+  }),
+  list_omnichannel_one_time_ordersHeaders: t.Object({
+    'chargebee-request-origin-device': t.Optional(
+      t.String({
+        example: 'Android',
+        description: 'The device from which the customer has made the request',
+      }),
+    ),
+    'chargebee-request-origin-user': t.Optional(
+      t.String({
+        format: 'email',
+        example: 'user@example.com',
+        description:
+          'The email address of your customer/user. Use this when the email address has only ASCII characters.',
+      }),
+    ),
+    'chargebee-request-origin-user-encoded': t.Optional(
+      t.String({
+        format: 'email',
+        example: 'dXNlci7QutCy0ZbRgtC+0YfQutCwQGV4YW1wbGUuY29t',
+        description:
+          'The Base64-encoded email address of your customer/user. Use this if the email address has UTF-8 characters. When this header is provided, the header chargebee-request-origin-user is ignored.',
+      }),
+    ),
+    'chargebee-request-origin-ip': t.Optional(
+      t.String({
+        pattern:
+          '^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^(([a-fA-F]|[a-fA-F][a-fA-F0-9\\-]*[a-fA-F0-9])\\.)*([A-Fa-f]|[A-Fa-f][A-Fa-f0-9\\-]*[A-Fa-f0-9])$|^(?:(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){6})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:::(?:(?:(?:[0-9a-fA-F]{1,4})):){5})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){4})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,1}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){3})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,2}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){2})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,3}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:[0-9a-fA-F]{1,4})):)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,4}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,5}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,6}(?:(?:[0-9a-fA-F]{1,4})))?::)))))$',
+        example: '192.168.1.2',
+        description: 'The IP address of the customer where the request originated',
+      }),
+    ),
+    'chargebee-business-entity-id': t.Optional(
+      t.String({
+        maxLength: 50,
+        description:
+          'If the site has multiple business entities, you can use this custom HTTP header to specify the business entity for which Chargebee should perform the operation.',
+      }),
+    ),
+  }),
+  list_omnichannel_one_time_ordersResponse200: t.Object(
+    {
+      list: t.Array(
+        t.Object({ omnichannel_one_time_order: OmnichannelOneTimeOrderSchema }, { example: null }),
+        { example: null },
+      ),
+      next_offset: t.Optional(
+        t.String({
+          maxLength: 1000,
+          example: null,
+          description:
+            'This attribute is returned only if more resources are present. To fetch the next set of resources use this value for the input parameter `offset`.\n',
+        }),
+      ),
+    },
+    { example: null },
+  ),
+  retrieve_an_omnichannel_one_time_orderParams: t.Object({
+    'omnichannel-one-time-order-id': t.String(),
+  }),
+  retrieve_an_omnichannel_one_time_orderHeaders: t.Object({
+    'chargebee-request-origin-device': t.Optional(
+      t.String({
+        example: 'Android',
+        description: 'The device from which the customer has made the request',
+      }),
+    ),
+    'chargebee-request-origin-user': t.Optional(
+      t.String({
+        format: 'email',
+        example: 'user@example.com',
+        description:
+          'The email address of your customer/user. Use this when the email address has only ASCII characters.',
+      }),
+    ),
+    'chargebee-request-origin-user-encoded': t.Optional(
+      t.String({
+        format: 'email',
+        example: 'dXNlci7QutCy0ZbRgtC+0YfQutCwQGV4YW1wbGUuY29t',
+        description:
+          'The Base64-encoded email address of your customer/user. Use this if the email address has UTF-8 characters. When this header is provided, the header chargebee-request-origin-user is ignored.',
+      }),
+    ),
+    'chargebee-request-origin-ip': t.Optional(
+      t.String({
+        pattern:
+          '^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^(([a-fA-F]|[a-fA-F][a-fA-F0-9\\-]*[a-fA-F0-9])\\.)*([A-Fa-f]|[A-Fa-f][A-Fa-f0-9\\-]*[A-Fa-f0-9])$|^(?:(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){6})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:::(?:(?:(?:[0-9a-fA-F]{1,4})):){5})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){4})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,1}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){3})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,2}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:(?:[0-9a-fA-F]{1,4})):){2})(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,3}(?:(?:[0-9a-fA-F]{1,4})))?::(?:(?:[0-9a-fA-F]{1,4})):)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,4}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9]))\\.){3}(?:(?:25[0-5]|(?:[1-9]|1[0-9]|2[0-4])?[0-9])))))))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,5}(?:(?:[0-9a-fA-F]{1,4})))?::)(?:(?:[0-9a-fA-F]{1,4})))|(?:(?:(?:(?:(?:(?:[0-9a-fA-F]{1,4})):){0,6}(?:(?:[0-9a-fA-F]{1,4})))?::)))))$',
+        example: '192.168.1.2',
+        description: 'The IP address of the customer where the request originated',
+      }),
+    ),
+    'chargebee-business-entity-id': t.Optional(
+      t.String({
+        maxLength: 50,
+        description:
+          'If the site has multiple business entities, you can use this custom HTTP header to specify the business entity for which Chargebee should perform the operation.',
+      }),
+    ),
+  }),
+  retrieve_an_omnichannel_one_time_orderResponse200: t.Object(
+    { omnichannel_one_time_order: OmnichannelOneTimeOrderSchema },
+    { example: null },
+  ),
+} as const
+
+export type OmnichannelOneTimeOrdersModel = {
+  [k in keyof typeof OmnichannelOneTimeOrdersModel]: UnwrapSchema<
+    (typeof OmnichannelOneTimeOrdersModel)[k]
+  >
+}

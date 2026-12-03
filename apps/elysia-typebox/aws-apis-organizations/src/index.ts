@@ -1,0 +1,118 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetAwsorganizationsv20161128Accepthandshake } from './modules/xAmzTargetAwsorganizationsv20161128Accepthandshake'
+import { xAmzTargetAwsorganizationsv20161128Attachpolicy } from './modules/xAmzTargetAwsorganizationsv20161128Attachpolicy'
+import { xAmzTargetAwsorganizationsv20161128Cancelhandshake } from './modules/xAmzTargetAwsorganizationsv20161128Cancelhandshake'
+import { xAmzTargetAwsorganizationsv20161128Closeaccount } from './modules/xAmzTargetAwsorganizationsv20161128Closeaccount'
+import { xAmzTargetAwsorganizationsv20161128Createaccount } from './modules/xAmzTargetAwsorganizationsv20161128Createaccount'
+import { xAmzTargetAwsorganizationsv20161128Creategovcloudaccount } from './modules/xAmzTargetAwsorganizationsv20161128Creategovcloudaccount'
+import { xAmzTargetAwsorganizationsv20161128Createorganization } from './modules/xAmzTargetAwsorganizationsv20161128Createorganization'
+import { xAmzTargetAwsorganizationsv20161128Createorganizationalunit } from './modules/xAmzTargetAwsorganizationsv20161128Createorganizationalunit'
+import { xAmzTargetAwsorganizationsv20161128Createpolicy } from './modules/xAmzTargetAwsorganizationsv20161128Createpolicy'
+import { xAmzTargetAwsorganizationsv20161128Declinehandshake } from './modules/xAmzTargetAwsorganizationsv20161128Declinehandshake'
+import { xAmzTargetAwsorganizationsv20161128Deleteorganization } from './modules/xAmzTargetAwsorganizationsv20161128Deleteorganization'
+import { xAmzTargetAwsorganizationsv20161128Deleteorganizationalunit } from './modules/xAmzTargetAwsorganizationsv20161128Deleteorganizationalunit'
+import { xAmzTargetAwsorganizationsv20161128Deletepolicy } from './modules/xAmzTargetAwsorganizationsv20161128Deletepolicy'
+import { xAmzTargetAwsorganizationsv20161128Deleteresourcepolicy } from './modules/xAmzTargetAwsorganizationsv20161128Deleteresourcepolicy'
+import { xAmzTargetAwsorganizationsv20161128Deregisterdelegatedadministrator } from './modules/xAmzTargetAwsorganizationsv20161128Deregisterdelegatedadministrator'
+import { xAmzTargetAwsorganizationsv20161128Describeaccount } from './modules/xAmzTargetAwsorganizationsv20161128Describeaccount'
+import { xAmzTargetAwsorganizationsv20161128Describecreateaccountstatus } from './modules/xAmzTargetAwsorganizationsv20161128Describecreateaccountstatus'
+import { xAmzTargetAwsorganizationsv20161128Describeeffectivepolicy } from './modules/xAmzTargetAwsorganizationsv20161128Describeeffectivepolicy'
+import { xAmzTargetAwsorganizationsv20161128Describehandshake } from './modules/xAmzTargetAwsorganizationsv20161128Describehandshake'
+import { xAmzTargetAwsorganizationsv20161128Describeorganization } from './modules/xAmzTargetAwsorganizationsv20161128Describeorganization'
+import { xAmzTargetAwsorganizationsv20161128Describeorganizationalunit } from './modules/xAmzTargetAwsorganizationsv20161128Describeorganizationalunit'
+import { xAmzTargetAwsorganizationsv20161128Describepolicy } from './modules/xAmzTargetAwsorganizationsv20161128Describepolicy'
+import { xAmzTargetAwsorganizationsv20161128Describeresourcepolicy } from './modules/xAmzTargetAwsorganizationsv20161128Describeresourcepolicy'
+import { xAmzTargetAwsorganizationsv20161128Detachpolicy } from './modules/xAmzTargetAwsorganizationsv20161128Detachpolicy'
+import { xAmzTargetAwsorganizationsv20161128Disableawsserviceaccess } from './modules/xAmzTargetAwsorganizationsv20161128Disableawsserviceaccess'
+import { xAmzTargetAwsorganizationsv20161128Disablepolicytype } from './modules/xAmzTargetAwsorganizationsv20161128Disablepolicytype'
+import { xAmzTargetAwsorganizationsv20161128Enableawsserviceaccess } from './modules/xAmzTargetAwsorganizationsv20161128Enableawsserviceaccess'
+import { xAmzTargetAwsorganizationsv20161128Enableallfeatures } from './modules/xAmzTargetAwsorganizationsv20161128Enableallfeatures'
+import { xAmzTargetAwsorganizationsv20161128Enablepolicytype } from './modules/xAmzTargetAwsorganizationsv20161128Enablepolicytype'
+import { xAmzTargetAwsorganizationsv20161128Inviteaccounttoorganization } from './modules/xAmzTargetAwsorganizationsv20161128Inviteaccounttoorganization'
+import { xAmzTargetAwsorganizationsv20161128Leaveorganization } from './modules/xAmzTargetAwsorganizationsv20161128Leaveorganization'
+import { xAmzTargetAwsorganizationsv20161128Listawsserviceaccessfororganization } from './modules/xAmzTargetAwsorganizationsv20161128Listawsserviceaccessfororganization'
+import { xAmzTargetAwsorganizationsv20161128Listaccounts } from './modules/xAmzTargetAwsorganizationsv20161128Listaccounts'
+import { xAmzTargetAwsorganizationsv20161128Listaccountsforparent } from './modules/xAmzTargetAwsorganizationsv20161128Listaccountsforparent'
+import { xAmzTargetAwsorganizationsv20161128Listchildren } from './modules/xAmzTargetAwsorganizationsv20161128Listchildren'
+import { xAmzTargetAwsorganizationsv20161128Listcreateaccountstatus } from './modules/xAmzTargetAwsorganizationsv20161128Listcreateaccountstatus'
+import { xAmzTargetAwsorganizationsv20161128Listdelegatedadministrators } from './modules/xAmzTargetAwsorganizationsv20161128Listdelegatedadministrators'
+import { xAmzTargetAwsorganizationsv20161128Listdelegatedservicesforaccount } from './modules/xAmzTargetAwsorganizationsv20161128Listdelegatedservicesforaccount'
+import { xAmzTargetAwsorganizationsv20161128Listhandshakesforaccount } from './modules/xAmzTargetAwsorganizationsv20161128Listhandshakesforaccount'
+import { xAmzTargetAwsorganizationsv20161128Listhandshakesfororganization } from './modules/xAmzTargetAwsorganizationsv20161128Listhandshakesfororganization'
+import { xAmzTargetAwsorganizationsv20161128Listorganizationalunitsforparent } from './modules/xAmzTargetAwsorganizationsv20161128Listorganizationalunitsforparent'
+import { xAmzTargetAwsorganizationsv20161128Listparents } from './modules/xAmzTargetAwsorganizationsv20161128Listparents'
+import { xAmzTargetAwsorganizationsv20161128Listpolicies } from './modules/xAmzTargetAwsorganizationsv20161128Listpolicies'
+import { xAmzTargetAwsorganizationsv20161128Listpoliciesfortarget } from './modules/xAmzTargetAwsorganizationsv20161128Listpoliciesfortarget'
+import { xAmzTargetAwsorganizationsv20161128Listroots } from './modules/xAmzTargetAwsorganizationsv20161128Listroots'
+import { xAmzTargetAwsorganizationsv20161128Listtagsforresource } from './modules/xAmzTargetAwsorganizationsv20161128Listtagsforresource'
+import { xAmzTargetAwsorganizationsv20161128Listtargetsforpolicy } from './modules/xAmzTargetAwsorganizationsv20161128Listtargetsforpolicy'
+import { xAmzTargetAwsorganizationsv20161128Moveaccount } from './modules/xAmzTargetAwsorganizationsv20161128Moveaccount'
+import { xAmzTargetAwsorganizationsv20161128Putresourcepolicy } from './modules/xAmzTargetAwsorganizationsv20161128Putresourcepolicy'
+import { xAmzTargetAwsorganizationsv20161128Registerdelegatedadministrator } from './modules/xAmzTargetAwsorganizationsv20161128Registerdelegatedadministrator'
+import { xAmzTargetAwsorganizationsv20161128Removeaccountfromorganization } from './modules/xAmzTargetAwsorganizationsv20161128Removeaccountfromorganization'
+import { xAmzTargetAwsorganizationsv20161128Tagresource } from './modules/xAmzTargetAwsorganizationsv20161128Tagresource'
+import { xAmzTargetAwsorganizationsv20161128Untagresource } from './modules/xAmzTargetAwsorganizationsv20161128Untagresource'
+import { xAmzTargetAwsorganizationsv20161128Updateorganizationalunit } from './modules/xAmzTargetAwsorganizationsv20161128Updateorganizationalunit'
+import { xAmzTargetAwsorganizationsv20161128Updatepolicy } from './modules/xAmzTargetAwsorganizationsv20161128Updatepolicy'
+
+export const app = new Elysia()
+  .use(xAmzTargetAwsorganizationsv20161128Accepthandshake)
+  .use(xAmzTargetAwsorganizationsv20161128Attachpolicy)
+  .use(xAmzTargetAwsorganizationsv20161128Cancelhandshake)
+  .use(xAmzTargetAwsorganizationsv20161128Closeaccount)
+  .use(xAmzTargetAwsorganizationsv20161128Createaccount)
+  .use(xAmzTargetAwsorganizationsv20161128Creategovcloudaccount)
+  .use(xAmzTargetAwsorganizationsv20161128Createorganization)
+  .use(xAmzTargetAwsorganizationsv20161128Createorganizationalunit)
+  .use(xAmzTargetAwsorganizationsv20161128Createpolicy)
+  .use(xAmzTargetAwsorganizationsv20161128Declinehandshake)
+  .use(xAmzTargetAwsorganizationsv20161128Deleteorganization)
+  .use(xAmzTargetAwsorganizationsv20161128Deleteorganizationalunit)
+  .use(xAmzTargetAwsorganizationsv20161128Deletepolicy)
+  .use(xAmzTargetAwsorganizationsv20161128Deleteresourcepolicy)
+  .use(xAmzTargetAwsorganizationsv20161128Deregisterdelegatedadministrator)
+  .use(xAmzTargetAwsorganizationsv20161128Describeaccount)
+  .use(xAmzTargetAwsorganizationsv20161128Describecreateaccountstatus)
+  .use(xAmzTargetAwsorganizationsv20161128Describeeffectivepolicy)
+  .use(xAmzTargetAwsorganizationsv20161128Describehandshake)
+  .use(xAmzTargetAwsorganizationsv20161128Describeorganization)
+  .use(xAmzTargetAwsorganizationsv20161128Describeorganizationalunit)
+  .use(xAmzTargetAwsorganizationsv20161128Describepolicy)
+  .use(xAmzTargetAwsorganizationsv20161128Describeresourcepolicy)
+  .use(xAmzTargetAwsorganizationsv20161128Detachpolicy)
+  .use(xAmzTargetAwsorganizationsv20161128Disableawsserviceaccess)
+  .use(xAmzTargetAwsorganizationsv20161128Disablepolicytype)
+  .use(xAmzTargetAwsorganizationsv20161128Enableawsserviceaccess)
+  .use(xAmzTargetAwsorganizationsv20161128Enableallfeatures)
+  .use(xAmzTargetAwsorganizationsv20161128Enablepolicytype)
+  .use(xAmzTargetAwsorganizationsv20161128Inviteaccounttoorganization)
+  .use(xAmzTargetAwsorganizationsv20161128Leaveorganization)
+  .use(xAmzTargetAwsorganizationsv20161128Listawsserviceaccessfororganization)
+  .use(xAmzTargetAwsorganizationsv20161128Listaccounts)
+  .use(xAmzTargetAwsorganizationsv20161128Listaccountsforparent)
+  .use(xAmzTargetAwsorganizationsv20161128Listchildren)
+  .use(xAmzTargetAwsorganizationsv20161128Listcreateaccountstatus)
+  .use(xAmzTargetAwsorganizationsv20161128Listdelegatedadministrators)
+  .use(xAmzTargetAwsorganizationsv20161128Listdelegatedservicesforaccount)
+  .use(xAmzTargetAwsorganizationsv20161128Listhandshakesforaccount)
+  .use(xAmzTargetAwsorganizationsv20161128Listhandshakesfororganization)
+  .use(xAmzTargetAwsorganizationsv20161128Listorganizationalunitsforparent)
+  .use(xAmzTargetAwsorganizationsv20161128Listparents)
+  .use(xAmzTargetAwsorganizationsv20161128Listpolicies)
+  .use(xAmzTargetAwsorganizationsv20161128Listpoliciesfortarget)
+  .use(xAmzTargetAwsorganizationsv20161128Listroots)
+  .use(xAmzTargetAwsorganizationsv20161128Listtagsforresource)
+  .use(xAmzTargetAwsorganizationsv20161128Listtargetsforpolicy)
+  .use(xAmzTargetAwsorganizationsv20161128Moveaccount)
+  .use(xAmzTargetAwsorganizationsv20161128Putresourcepolicy)
+  .use(xAmzTargetAwsorganizationsv20161128Registerdelegatedadministrator)
+  .use(xAmzTargetAwsorganizationsv20161128Removeaccountfromorganization)
+  .use(xAmzTargetAwsorganizationsv20161128Tagresource)
+  .use(xAmzTargetAwsorganizationsv20161128Untagresource)
+  .use(xAmzTargetAwsorganizationsv20161128Updateorganizationalunit)
+  .use(xAmzTargetAwsorganizationsv20161128Updatepolicy)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

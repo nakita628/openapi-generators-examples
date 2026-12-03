@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  BooleanSchema,
+  CloudWatchLogsConfigurationSchema,
+  CloudWatchLogsEncodingSchema,
+  CloudWatchLogsInitialPositionSchema,
+  CloudWatchLogsLogStreamSchema,
+  CloudWatchLogsLogStreamsSchema,
+  CloudWatchLogsTimeZoneSchema,
+  DateTimeSchema,
+  DescribeLayersRequestSchema,
+  DescribeLayersResultSchema,
+  IntegerSchema,
+  LayerSchema,
+  LayerAttributesSchema,
+  LayerTypeSchema,
+  LayersSchema,
+  LifecycleEventConfigurationSchema,
+  RecipesSchema,
+  ResourceNotFoundExceptionSchema,
+  ShutdownEventConfigurationSchema,
+  StringSchema,
+  StringsSchema,
+  ValidationExceptionSchema,
+  VolumeConfigurationSchema,
+  VolumeConfigurationsSchema,
+} from '../../components/schemas'
+import { XAmzTargetOpsworks20130218DescribelayersModel } from './model'
+
+export const xAmzTargetOpsworks20130218Describelayers = new Elysia()
+  .model({
+    Boolean: BooleanSchema,
+    CloudWatchLogsConfiguration: CloudWatchLogsConfigurationSchema,
+    CloudWatchLogsEncoding: CloudWatchLogsEncodingSchema,
+    CloudWatchLogsInitialPosition: CloudWatchLogsInitialPositionSchema,
+    CloudWatchLogsLogStream: CloudWatchLogsLogStreamSchema,
+    CloudWatchLogsLogStreams: CloudWatchLogsLogStreamsSchema,
+    CloudWatchLogsTimeZone: CloudWatchLogsTimeZoneSchema,
+    DateTime: DateTimeSchema,
+    DescribeLayersRequest: DescribeLayersRequestSchema,
+    DescribeLayersResult: DescribeLayersResultSchema,
+    Integer: IntegerSchema,
+    Layer: LayerSchema,
+    LayerAttributes: LayerAttributesSchema,
+    LayerType: LayerTypeSchema,
+    Layers: LayersSchema,
+    LifecycleEventConfiguration: LifecycleEventConfigurationSchema,
+    Recipes: RecipesSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ShutdownEventConfiguration: ShutdownEventConfigurationSchema,
+    String: StringSchema,
+    Strings: StringsSchema,
+    ValidationException: ValidationExceptionSchema,
+    VolumeConfiguration: VolumeConfigurationSchema,
+    VolumeConfigurations: VolumeConfigurationsSchema,
+  })
+  .post('/#X-Amz-Target=OpsWorks_20130218.DescribeLayers', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetOpsworks20130218DescribelayersModel.DescribeLayersHeaders,
+    body: 'DescribeLayersRequest',
+    response: {
+      200: 'DescribeLayersResult',
+      480: 'ValidationException',
+      481: 'ResourceNotFoundException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Requests a description of one or more layers in a specified stack.</p> <note> <p>This call accepts only one resource-identifying parameter.</p> </note> <p> <b>Required Permissions</b>: To use this action, an IAM user must have a Show, Deploy, or Manage permissions level for the stack, or an attached policy that explicitly grants permissions. For more information about user permissions, see <a href="https://docs.aws.amazon.com/opsworks/latest/userguide/opsworks-security-users.html">Managing User Permissions</a>.</p>',
+      operationId: 'DescribeLayers',
+    },
+  })

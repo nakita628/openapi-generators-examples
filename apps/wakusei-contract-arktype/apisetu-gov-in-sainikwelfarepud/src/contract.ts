@@ -1,0 +1,30 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import { ConsentArtifactSchemaSchema } from './components'
+
+export const contract = {
+  postDpcerCertificate: oc
+    .route({
+      method: 'POST',
+      path: '/dpcer/certificate',
+      tags: ['APIs'],
+      summary: 'Dependency Certificate',
+      description: 'API to verify Dependency Certificate.',
+      successDescription:
+        'The certificate data in response body in PDF, XML or JSON format as requested in format parameter.',
+    })
+    .input(
+      type({
+        'certificateParameters?': type({
+          FullName: type('string').describe('Full name'),
+          UID: type('string').describe('Aadhaar number'),
+          certNo: type('string').describe('Certificate No'),
+        }),
+        'consentArtifact?': ConsentArtifactSchemaSchema,
+        format: type("'pdf'").describe('The format of the certificate in response.'),
+        txnId: type('string.uuid').describe(
+          'A unique transaction id for this request in UUID format. It is used for tracking the request.',
+        ),
+      }),
+    ),
+}

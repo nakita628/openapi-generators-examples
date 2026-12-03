@@ -1,0 +1,127 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import { BulkIdsDtoSchema, StackCreateDtoSchema, StackResponseDtoSchema } from '../components'
+
+export const getStacks = os
+  .route({
+    method: 'GET',
+    path: '/stacks',
+    tags: ['Stacks'],
+    summary: 'Retrieve stacks',
+    description: 'Retrieve a list of stacks.',
+  })
+  .input(
+    type({
+      'primaryAssetId?': type('string.uuid').and(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$/,
+      ),
+    }),
+  )
+  .output(type(StackResponseDtoSchema).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postStacks = os
+  .route({
+    method: 'POST',
+    path: '/stacks',
+    tags: ['Stacks'],
+    summary: 'Create a stack',
+    description:
+      'Create a new stack by providing a name and a list of asset IDs to include in the stack. If any of the provided asset IDs are primary assets of an existing stack, the existing stack will be merged into the newly created stack.',
+    successStatus: 201,
+  })
+  .input(StackCreateDtoSchema)
+  .output(StackResponseDtoSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteStacks = os
+  .route({
+    method: 'DELETE',
+    path: '/stacks',
+    tags: ['Stacks'],
+    summary: 'Delete stacks',
+    description: 'Delete multiple stacks by providing a list of stack IDs.',
+    successStatus: 204,
+  })
+  .input(BulkIdsDtoSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getStacksId = os
+  .route({
+    method: 'GET',
+    path: '/stacks/{id}',
+    tags: ['Stacks'],
+    summary: 'Retrieve a stack',
+    description: 'Retrieve a specific stack by its ID.',
+  })
+  .input(
+    type({
+      id: type('string.uuid').and(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$/,
+      ),
+    }),
+  )
+  .output(StackResponseDtoSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putStacksId = os
+  .route({
+    method: 'PUT',
+    path: '/stacks/{id}',
+    tags: ['Stacks'],
+    summary: 'Update a stack',
+    description: 'Update an existing stack by its ID.',
+  })
+  .input(
+    type({
+      id: type('string.uuid').and(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$/,
+      ),
+      'primaryAssetId?': type('string.uuid')
+        .and(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$/,
+        )
+        .describe('Primary asset ID'),
+    }),
+  )
+  .output(StackResponseDtoSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteStacksId = os
+  .route({
+    method: 'DELETE',
+    path: '/stacks/{id}',
+    tags: ['Stacks'],
+    summary: 'Delete a stack',
+    description: 'Delete a specific stack by its ID.',
+    successStatus: 204,
+  })
+  .input(
+    type({
+      id: type('string.uuid').and(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$/,
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteStacksIdAssetsAssetId = os
+  .route({
+    method: 'DELETE',
+    path: '/stacks/{id}/assets/{assetId}',
+    tags: ['Stacks'],
+    summary: 'Remove an asset from a stack',
+    description: 'Remove a specific asset from a stack by providing the stack ID and asset ID.',
+    successStatus: 204,
+  })
+  .input(
+    type({
+      assetId: type('string.uuid').and(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$/,
+      ),
+      id: type('string.uuid').and(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$/,
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

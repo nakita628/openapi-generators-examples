@@ -1,0 +1,47 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  ValidationExceptionSchema,
+  UserProfileNotFoundExceptionSchema,
+  UpdateUserProfileResultSchema,
+  UpdateUserProfileRequestSchema,
+} from '../components'
+
+export const xAmzTargetCodeStar20170419UpdateUserProfileHandler = new Hono().post(
+  '/#X-Amz-Target=CodeStar_20170419.UpdateUserProfile',
+  describeRoute({
+    operationId: 'UpdateUserProfile',
+    description:
+      "Updates a user's profile in AWS CodeStar. The user profile is not project-specific. Information in the user profile is displayed wherever the user's information appears to other users in AWS CodeStar. ",
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(UpdateUserProfileResultSchema) } },
+      },
+      '480': {
+        description: 'UserProfileNotFoundException',
+        content: { 'application/json': { schema: resolver(UserProfileNotFoundExceptionSchema) } },
+      },
+      '481': {
+        description: 'ValidationException',
+        content: { 'application/json': { schema: resolver(ValidationExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'CodeStar_20170419.UpdateUserProfile'",
+    }),
+  ),
+  validator('json', UpdateUserProfileRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

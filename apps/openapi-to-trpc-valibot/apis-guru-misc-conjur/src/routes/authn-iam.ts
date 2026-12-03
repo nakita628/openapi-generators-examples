@@ -1,0 +1,19 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as v from 'valibot'
+import { AccountNameSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const authnIamRouter = t.router({
+  postAuthnIamServiceIdAccountLoginAuthenticate: t.procedure
+    .input(
+      v.object({
+        service_id: v.string(),
+        account: AccountNameSchema,
+        login: Paths1authn1Account1Login1authenticatePostParameters1Schema,
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

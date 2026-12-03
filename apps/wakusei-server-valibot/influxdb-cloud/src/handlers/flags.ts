@@ -1,0 +1,15 @@
+import { os } from '@orpc/server'
+import { FlagsSchema } from '../components'
+
+export const getFlags = os
+  .route({
+    method: 'GET',
+    path: '/flags',
+    tags: ['Config'],
+    summary: 'Retrieve feature flags',
+    description:
+      'Retrieves the feature flag key-value pairs configured for the InfluxDB\ninstance.\n_Feature flags_ are configuration options used to develop and test\nexperimental InfluxDB features and are intended for internal use only.\n\nThis endpoint represents the first step in the following three-step process\nto configure feature flags:\n\n1. Use [token authentication](#section/Authentication/TokenAuthentication) or a [user session](#tag/Signin) with this endpoint to retrieve\n   feature flags and their values.\n2. Follow the instructions to [enable, disable, or override values for feature flags](https://docs.influxdata.com/influxdb/cloud/reference/config-options/#feature-flags).\n3. **Optional**: To confirm that your change is applied, do one of the following:\n\n   - Send a request to this endpoint to retrieve the current feature flag values.\n   - Send a request to the [`GET /api/v2/config` endpoint](#operation/GetConfig) to retrieve the\n     current runtime server configuration.\n\n#### Related guides\n\n- [InfluxDB configuration options](https://docs.influxdata.com/influxdb/cloud/reference/config-options/)\n',
+    successDescription: 'Success. The response body contains feature flags.',
+  })
+  .output(FlagsSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -1,0 +1,47 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  ValidationExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  CreateAppResultSchema,
+  CreateAppRequestSchema,
+} from '../components'
+
+export const xAmzTargetOpsWorks20130218CreateAppHandler = new Hono().post(
+  '/#X-Amz-Target=OpsWorks_20130218.CreateApp',
+  describeRoute({
+    operationId: 'CreateApp',
+    description:
+      '<p>Creates an app for a specified stack. For more information, see <a href="https://docs.aws.amazon.com/opsworks/latest/userguide/workingapps-creating.html">Creating Apps</a>.</p> <p> <b>Required Permissions</b>: To use this action, an IAM user must have a Manage permissions level for the stack, or an attached policy that explicitly grants permissions. For more information on user permissions, see <a href="https://docs.aws.amazon.com/opsworks/latest/userguide/opsworks-security-users.html">Managing User Permissions</a>.</p>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(CreateAppResultSchema) } },
+      },
+      '480': {
+        description: 'ValidationException',
+        content: { 'application/json': { schema: resolver(ValidationExceptionSchema) } },
+      },
+      '481': {
+        description: 'ResourceNotFoundException',
+        content: { 'application/json': { schema: resolver(ResourceNotFoundExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'OpsWorks_20130218.CreateApp'",
+    }),
+  ),
+  validator('json', CreateAppRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

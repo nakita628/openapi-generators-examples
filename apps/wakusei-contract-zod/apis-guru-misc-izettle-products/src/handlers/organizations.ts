@@ -1,0 +1,53 @@
+import { implement } from '@orpc/server'
+import { contract } from '../contract'
+
+const os = implement(contract)
+
+export const getOrganizationsOrganizationUuidCategoriesV2 =
+  os.getOrganizationsOrganizationUuidCategoriesV2.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postOrganizationsOrganizationUuidCategoriesV2 =
+  os.postOrganizationsOrganizationUuidCategoriesV2.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const deleteOrganizationsOrganizationUuidCategoriesV2CategoryUuid =
+  os.deleteOrganizationsOrganizationUuidCategoriesV2CategoryUuid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const patchOrganizationsOrganizationUuidCategoriesV2CategoryUuid =
+  os.patchOrganizationsOrganizationUuidCategoriesV2CategoryUuid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getOrganizationsOrganizationUuidDiscounts =
+  os.getOrganizationsOrganizationUuidDiscounts.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postOrganizationsOrganizationUuidDiscounts =
+  os.postOrganizationsOrganizationUuidDiscounts.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getOrganizationsOrganizationUuidDiscountsDiscountUuid =
+  os.getOrganizationsOrganizationUuidDiscountsDiscountUuid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const putOrganizationsOrganizationUuidDiscountsDiscountUuid =
+  os.putOrganizationsOrganizationUuidDiscountsDiscountUuid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const deleteOrganizationsOrganizationUuidDiscountsDiscountUuid =
+  os.deleteOrganizationsOrganizationUuidDiscountsDiscountUuid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getOrganizationsOrganizationUuidImages =
+  os.getOrganizationsOrganizationUuidImages.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getOrganizationsOrganizationUuidImportStatus =
+  os.getOrganizationsOrganizationUuidImportStatus.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getOrganizationsOrganizationUuidImportStatusImportUuid =
+  os.getOrganizationsOrganizationUuidImportStatusImportUuid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postOrganizationsOrganizationUuidImportV2 =
+  os.postOrganizationsOrganizationUuidImportV2.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getOrganizationsOrganizationUuidLibrary =
+  os.getOrganizationsOrganizationUuidLibrary.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getOrganizationsOrganizationUuidProducts =
+  os.getOrganizationsOrganizationUuidProducts.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postOrganizationsOrganizationUuidProducts =
+  os.postOrganizationsOrganizationUuidProducts.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const deleteOrganizationsOrganizationUuidProducts =
+  os.deleteOrganizationsOrganizationUuidProducts.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postOrganizationsOrganizationUuidProductsOnlineSlug =
+  os.postOrganizationsOrganizationUuidProductsOnlineSlug.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getOrganizationsOrganizationUuidProductsOptions =
+  os.getOrganizationsOrganizationUuidProductsOptions.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getOrganizationsOrganizationUuidProductsV2 =
+  os.getOrganizationsOrganizationUuidProductsV2.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getOrganizationsOrganizationUuidProductsV2Count =
+  os.getOrganizationsOrganizationUuidProductsV2Count.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const putOrganizationsOrganizationUuidProductsV2ProductUuid =
+  os.putOrganizationsOrganizationUuidProductsV2ProductUuid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getOrganizationsOrganizationUuidProductsProductUuid =
+  os.getOrganizationsOrganizationUuidProductsProductUuid.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const deleteOrganizationsOrganizationUuidProductsProductUuid =
+  os.deleteOrganizationsOrganizationUuidProductsProductUuid.handler(async ({ input }) => { throw new Error('Not implemented') })

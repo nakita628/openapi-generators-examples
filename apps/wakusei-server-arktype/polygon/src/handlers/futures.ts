@@ -1,0 +1,1021 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+
+export const getFuturesV1AggsTicker = os
+  .route({
+    method: 'GET',
+    path: '/futures/v1/aggs/{ticker}',
+    tags: ['futures:aggregates'],
+    summary: 'Aggregates',
+    description: 'Get aggregates for a contract in a given time range.',
+    successDescription: 'A list of aggregates.',
+  })
+  .input(
+    type({
+      ticker: type('string'),
+      'resolution?': type('string'),
+      'window_start?': type('string'),
+      'limit?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1 & number.integer <= 50000'),
+      'window_start.gte?': type('string'),
+      'window_start.gt?': type('string'),
+      'window_start.lte?': type('string'),
+      'window_start.lt?': type('string'),
+      'sort?': type("'window_start.asc' | 'window_start.desc'"),
+    }),
+  )
+  .output(
+    type({
+      'next_url?': type('string').describe('If present, the URL to the next page of results.'),
+      results: type(
+        type({
+          close: type('number').describe('The last price within the timeframe.'),
+          dollar_volume: type('number').describe(
+            'The sum of price × size across all trades in the window, expressed in the contract\'s quoted price units, which are the same units as the bar\'s open, high, low, and close. Despite the field name, no contract multiplier is applied, so this is not a notional dollar value. See the <a href="/docs/rest/futures/products">Products endpoint</a> for contract multiplier details. Because dollar_volume is a raw sum, you can use it to compute a volume-weighted average price (VWAP) over any span of bars: sum dollar_volume across the bars in the window and divide by the summed volume.',
+          ),
+          high: type('number').describe('The highest price within the timeframe.'),
+          low: type('number').describe('The lowest price within the timeframe.'),
+          open: type('number').describe('The opening price within the timeframe.'),
+          session_end_date: type('string').describe(
+            "Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format. Sessions are named by this end date, while window_start holds the session's start date, which for session candles is the day before.",
+          ),
+          'settlement_price?': type('number').describe(
+            'The price the contract settled at for this session. Included for session, week, month, quarter, and year candles; for multi-session candles it is the settlement of the final session in the period. Not returned for intraday candles (sec, min, hour).',
+          ),
+          ticker: type('string').describe('The ticker for the contract.'),
+          transactions: type('bigint | number.integer')
+            .or(/^-?\d+$/)
+            .pipe((data) => BigInt(data))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            )
+            .describe('The number of transactions that occurred within the timeframe.'),
+          volume: type('bigint | number.integer')
+            .or(/^-?\d+$/)
+            .pipe((data) => BigInt(data))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            )
+            .describe('The number of contracts that traded within the timeframe.'),
+          window_start: type('bigint | number.integer')
+            .or(/^-?\d+$/)
+            .pipe((data) => BigInt(data))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            )
+            .describe('The timestamp of the beginning of the candlestick’s aggregation window.'),
+        }),
+      ).array(),
+      status: type('string').describe('The status of the response.'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFuturesV1Contracts = os
+  .route({
+    method: 'GET',
+    path: '/futures/v1/contracts',
+    tags: ['us_futures'],
+    summary: 'futures contracts API',
+    description:
+      'The Contracts API provides a single source for discovering all listed futures contracts and retrieving complete contract specifications. You can query the full contract index with filters for product code, trade dates, active status, and date, returning key attributes such as ticker, first and last trade dates, days to maturity, exchange code, and order quantity limits in paginated form. The same API also returns the full specification for a single contract, including settlement dates, tick sizes, and other trading and risk related fields. Point-in-time lookups allow you to reconstruct the exact contract definition that applied on any given day.\n\nUse Cases: Historical research, trading system integration, portfolio workflows, risk management.',
+    successDescription: 'A list of results.',
+  })
+  .input(
+    type({
+      'date?': type('string'),
+      'date.gt?': type('string'),
+      'date.gte?': type('string'),
+      'date.lt?': type('string'),
+      'date.lte?': type('string'),
+      'product_code?': type('string'),
+      'product_code.any_of?': type('string'),
+      'product_code.gt?': type('string'),
+      'product_code.gte?': type('string'),
+      'product_code.lt?': type('string'),
+      'product_code.lte?': type('string'),
+      'provider_id?': type('string'),
+      'provider_product_id?': type('string'),
+      'ticker?': type('string'),
+      'ticker.any_of?': type('string'),
+      'ticker.gt?': type('string'),
+      'ticker.gte?': type('string'),
+      'ticker.lt?': type('string'),
+      'ticker.lte?': type('string'),
+      'active?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+        /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'type?': type("'single' | 'combo'"),
+      'type.any_of?': type("'single' | 'combo'"),
+      'first_trade_date?': type('string'),
+      'first_trade_date.gt?': type('string'),
+      'first_trade_date.gte?': type('string'),
+      'first_trade_date.lt?': type('string'),
+      'first_trade_date.lte?': type('string'),
+      'last_trade_date?': type('string'),
+      'last_trade_date.gt?': type('string'),
+      'last_trade_date.gte?': type('string'),
+      'last_trade_date.lt?': type('string'),
+      'last_trade_date.lte?': type('string'),
+      'limit?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1 & number.integer <= 1000'),
+      'sort?': type('string'),
+    }),
+  )
+  .output(
+    type({
+      'next_url?': type('string').describe(
+        'If present, this value can be used to fetch the next page.',
+      ),
+      request_id: type('string').describe('A request id assigned by the server.'),
+      results: type(
+        type({
+          active: type('boolean').describe(
+            'Whether or not a given contract was tradeable at the given point in time. Active is true when (first_trade_date <= date <= last_trade_date) and false otherwise.',
+          ),
+          date: type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ).describe(
+            'A date string in the format YYYY-MM-DD. This parameter will return point-in-time information about contracts for the specified day.',
+          ),
+          'days_to_maturity?': type('bigint | number.integer')
+            .or(/^-?\d+$/)
+            .pipe((data) => BigInt(data))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            )
+            .describe(
+              "The number of calendar days between the 'date' and the contract's final settlement date.",
+            ),
+          'first_trade_date?': type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ).describe('The first day on which the contract was tradeable.'),
+          'group_code?': type('string').describe(
+            'An identifier used to identify logical groups of products. The group_code is only populated for contracts listed for trading on CME Globex.',
+          ),
+          'last_trade_date?': type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ).describe('The last day on which the contract was tradeable.'),
+          'max_order_quantity?': type('bigint | number.integer')
+            .or(/^-?\d+$/)
+            .pipe((data) => BigInt(data))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            )
+            .describe('The maximum order quantity.'),
+          'min_order_quantity?': type('bigint | number.integer')
+            .or(/^-?\d+$/)
+            .pipe((data) => BigInt(data))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            )
+            .describe('The minimum order quantity.'),
+          'name?': type('string').describe('The name of this contract.'),
+          'product_code?': type('string').describe("The identifier for the contract's product."),
+          'provider_id?': type('string').describe(
+            'A unique identifier for the contract assigned by the data provider. Note that this value is null for historical data (pre-2025-03-12).',
+          ),
+          'provider_product_id?': type('string').describe(
+            'A unique identifier for the product to which a contract, or contracts, belongs. Note that this value is null for historical data (pre-2025-03-12).',
+          ),
+          'settlement_date?': type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ).describe('The date on which this contract settles.'),
+          'settlement_tick_size?': type('number').describe('The tick size for settlement.'),
+          'spread_tick_size?': type('number').describe('The tick size for spreads.'),
+          'ticker?': type('string').describe('The ticker for the contract.'),
+          'trade_tick_size?': type('number').describe('The tick size for trades.'),
+          'trading_venue?': type('string').describe(
+            'The trading venue (MIC) for the exchange on which this contract trades.',
+          ),
+          'type?': type('string').describe(
+            "The type of contract, one of 'single' or 'combo'. Leaving this filter blank will query for contracts where type is 'single', 'combo' or empty. This field only exists on contracts as of 2025-03-12 and later. It will be null when date < 2025-03-12.",
+          ),
+        }),
+      )
+        .array()
+        .describe('The results for this request.'),
+      status: type("'OK'").describe("The status of this request's response."),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFuturesV1Exchanges = os
+  .route({
+    method: 'GET',
+    path: '/futures/v1/exchanges',
+    tags: ['us_futures'],
+    description:
+      'US futures exchanges and trading venues including major derivatives exchanges (CME, CBOT, NYMEX, COMEX) and other futures market infrastructure for commodity, financial, and other derivative contract trading.',
+    successDescription: 'A list of results.',
+  })
+  .input(
+    type({
+      'limit?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1 & number.integer <= 1000'),
+    }),
+  )
+  .output(
+    type({
+      'next_url?': type('string').describe(
+        'If present, this value can be used to fetch the next page.',
+      ),
+      request_id: type('string').describe('A request id assigned by the server.'),
+      results: type(
+        type({
+          'acronym?': type('string').describe(
+            "Well-known acronym for the exchange (e.g., 'CME', 'NYMEX', 'CBOT', 'COMEX').",
+          ),
+          id: type('string').describe(
+            'Numeric identifier for the futures exchange or trading venue.',
+          ),
+          locale: type('string').describe('Geographic location code where the exchange operates.'),
+          'mic?': type('string').describe(
+            'Market Identifier Code (MIC) - ISO 10383 standard four-character code for the futures market.',
+          ),
+          name: type('string').describe(
+            "Full official name of the futures exchange (e.g., 'Chicago Mercantile Exchange', 'New York Mercantile Exchange').",
+          ),
+          'operating_mic?': type('string').describe(
+            'Operating Market Identifier Code for the futures exchange.',
+          ),
+          type: type('string').describe(
+            "Type of venue - 'exchange' for futures exchanges and derivatives trading platforms.",
+          ),
+          'url?': type('string').describe(
+            'Official website URL of the futures exchange organization.',
+          ),
+        }),
+      )
+        .array()
+        .describe('The results for this request.'),
+      status: type("'OK'").describe("The status of this request's response."),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFuturesV1MarketStatus = os
+  .route({
+    method: 'GET',
+    path: '/futures/v1/market-status',
+    tags: ['us_futures'],
+    summary: 'Market Status API',
+    description:
+      'Retrieve the current market status for a specific product or products. This endpoint returns real-time indicators, such as open, pause, close, for futures products, along with the corresponding exchange and product codes and an evaluation timestamp. This information enables users to monitor operational conditions and adjust their trading strategies accordingly.\n\nUse Cases: Real-time monitoring, algorithm scheduling, UI updates, operational planning.',
+    successDescription: 'A list of results.',
+  })
+  .input(
+    type({
+      'product_code?': type('string'),
+      'product_code.any_of?': type('string'),
+      'product_code.gt?': type('string'),
+      'product_code.gte?': type('string'),
+      'product_code.lt?': type('string'),
+      'product_code.lte?': type('string'),
+      'limit?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1 & number.integer <= 100'),
+    }),
+  )
+  .output(
+    type({
+      'next_url?': type('string').describe(
+        'If present, this value can be used to fetch the next page.',
+      ),
+      request_id: type('string').describe('A request id assigned by the server.'),
+      results: type(
+        type({
+          'market_event?': type('string').describe(
+            'The current status of the market for the product.',
+          ),
+          'name?': type('string').describe('The name of the futures product.'),
+          'product_code?': type('string').describe(
+            'The product code of the futures contracts for which you want statuses.',
+          ),
+          'session_end_date?': type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ).describe('The trading date for the current session.'),
+          'timestamp?': type('string').describe('The timestamp for the given market event.'),
+          'trading_venue?': type('string').describe(
+            'The trading venue (MIC) for the exchange on which the corresponding product trades.',
+          ),
+        }),
+      )
+        .array()
+        .describe('The results for this request.'),
+      status: type("'OK'").describe("The status of this request's response."),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFuturesV1Products = os
+  .route({
+    method: 'GET',
+    path: '/futures/v1/products',
+    tags: ['us_futures'],
+    summary: 'Futures Products API',
+    description:
+      'The Products API is a unified source for discovering all supported futures products and retrieving full product specifications. It returns the complete product universe with product codes, names, exchange identifiers, sector and asset class classifications, product type, settlement method, and pricing and quotation details. You can filter by name, exchange, sector, asset class, product type, or date to capture the product set or product definition that existed at a specific point in time. It also retrieves the full specification for a single product, supporting accurate system configuration, analytics, trading workflows, and historical reconciliation.\n\nUse Cases: Product specification, historical product checks, risk management, trading system integration.',
+    successDescription: 'A list of results.',
+  })
+  .input(
+    type({
+      'name?': type('string'),
+      'name.any_of?': type('string'),
+      'name.gt?': type('string'),
+      'name.gte?': type('string'),
+      'name.lt?': type('string'),
+      'name.lte?': type('string'),
+      'product_code?': type('string'),
+      'product_code.any_of?': type('string'),
+      'product_code.gt?': type('string'),
+      'product_code.gte?': type('string'),
+      'product_code.lt?': type('string'),
+      'product_code.lte?': type('string'),
+      'provider_id?': type('string'),
+      'date?': type('string'),
+      'date.gt?': type('string'),
+      'date.gte?': type('string'),
+      'date.lt?': type('string'),
+      'date.lte?': type('string'),
+      'trading_venue?': type('string'),
+      'trading_venue.any_of?': type('string'),
+      'trading_venue.gt?': type('string'),
+      'trading_venue.gte?': type('string'),
+      'trading_venue.lt?': type('string'),
+      'trading_venue.lte?': type('string'),
+      'sector?': type.enumerated(
+        'asia',
+        'base',
+        'biofuels',
+        'coal',
+        'cross_rates',
+        'crude_oil',
+        'custom_index',
+        'dairy',
+        'dj_ubs_ci',
+        'electricity',
+        'emissions',
+        'europe',
+        'fertilizer',
+        'forestry',
+        'grains_and_oilseeds',
+        'intl_index',
+        'liq_nat_gas_lng',
+        'livestock',
+        'long_term_gov',
+        'long_term_non_gov',
+        'majors',
+        'minors',
+        'nat_gas',
+        'nat_gas_liq_petro',
+        'precious',
+        'refined_products',
+        's_and_p_gsci',
+        'sel_sector_index',
+        'short_term_gov',
+        'short_term_non_gov',
+        'softs',
+        'us',
+        'us_index',
+        'wet_bulk',
+      ),
+      'sector.any_of?': type.enumerated(
+        'asia',
+        'base',
+        'biofuels',
+        'coal',
+        'cross_rates',
+        'crude_oil',
+        'custom_index',
+        'dairy',
+        'dj_ubs_ci',
+        'electricity',
+        'emissions',
+        'europe',
+        'fertilizer',
+        'forestry',
+        'grains_and_oilseeds',
+        'intl_index',
+        'liq_nat_gas_lng',
+        'livestock',
+        'long_term_gov',
+        'long_term_non_gov',
+        'majors',
+        'minors',
+        'nat_gas',
+        'nat_gas_liq_petro',
+        'precious',
+        'refined_products',
+        's_and_p_gsci',
+        'sel_sector_index',
+        'short_term_gov',
+        'short_term_non_gov',
+        'softs',
+        'us',
+        'us_index',
+        'wet_bulk',
+      ),
+      'sub_sector?': type.enumerated(
+        'asian',
+        'canadian',
+        'cat',
+        'cooling_degree_days',
+        'ercot',
+        'european',
+        'gulf',
+        'heating_degree_days',
+        'iso_ne',
+        'large_cap_index',
+        'mid_cap_index',
+        'miso',
+        'north_american',
+        'nyiso',
+        'pjm',
+        'small_cap_index',
+        'west',
+        'western_power',
+      ),
+      'sub_sector.any_of?': type.enumerated(
+        'asian',
+        'canadian',
+        'cat',
+        'cooling_degree_days',
+        'ercot',
+        'european',
+        'gulf',
+        'heating_degree_days',
+        'iso_ne',
+        'large_cap_index',
+        'mid_cap_index',
+        'miso',
+        'north_american',
+        'nyiso',
+        'pjm',
+        'small_cap_index',
+        'west',
+        'western_power',
+      ),
+      'asset_class?': type("'alt_investment' | 'commodity' | 'financials'"),
+      'asset_class.any_of?': type("'alt_investment' | 'commodity' | 'financials'"),
+      'asset_sub_class?': type(
+        "'agricultural' | 'commodity_index' | 'energy' | 'equity' | 'foreign_exchange' | 'freight' | 'housing' | 'interest_rate' | 'metals' | 'weather'",
+      ),
+      'asset_sub_class.any_of?': type(
+        "'agricultural' | 'commodity_index' | 'energy' | 'equity' | 'foreign_exchange' | 'freight' | 'housing' | 'interest_rate' | 'metals' | 'weather'",
+      ),
+      'type?': type("'single' | 'combo'"),
+      'type.any_of?': type("'single' | 'combo'"),
+      'limit?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1 & number.integer <= 50000'),
+      'sort?': type('string'),
+    }),
+  )
+  .output(
+    type({
+      'next_url?': type('string').describe(
+        'If present, this value can be used to fetch the next page.',
+      ),
+      request_id: type('string').describe('A request id assigned by the server.'),
+      results: type(
+        type({
+          'asset_class?': type('string').describe('The asset class to which the product belongs.'),
+          'asset_sub_class?': type('string').describe(
+            'The asset sub-class to which the product belongs.',
+          ),
+          'clearing_symbol?': type('string').describe(
+            "The clearing symbol assigned to this product by the exchange's clearing house.",
+          ),
+          'clearing_venue?': type('string').describe(
+            "The exchange identifier for the clearing house that clears this product's contracts.",
+          ),
+          'date?': type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ).describe(
+            'A date string in the format YYYY-MM-DD. This parameter will return point-in-time information about products for the specified day.',
+          ),
+          'last_updated?': type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ).describe('The date and time at which this product was last updated.'),
+          'name?': type('string').describe('The full name of the product.'),
+          'price_quotation?': type('string').describe('The quoted price for this product.'),
+          'product_code?': type('string').describe('The identifier for the product.'),
+          'provider_id?': type('string').describe(
+            'A unique identifier for the product assigned by the data provider. Can be used to distinguish products that share a product code.',
+          ),
+          'sector?': type('string').describe('The sector to which the product belongs.'),
+          'settlement_currency_code?': type('string').describe(
+            'The currency in which this product settles.',
+          ),
+          'settlement_method?': type('string').describe(
+            'The method of settlement for this product (Financially Settled or Deliverable).',
+          ),
+          'settlement_type?': type('string').describe('The type of settlement for this product.'),
+          'strategy_type?': type('string').describe(
+            'The strategy type for combo products (e.g. calendar, butterfly, strip). Null for single products.',
+          ),
+          'sub_sector?': type('string').describe('The sub-sector to which the product belongs.'),
+          'trade_currency_code?': type('string').describe(
+            "The currency in which this product's contracts trade.",
+          ),
+          'trading_venue?': type('string').describe(
+            "The trading venue (MIC) for the exchange on which this product's contracts trade.",
+          ),
+          'type?': type('string').describe(
+            "The type of product, one of 'single' or 'combo'. Leaving this filter blank will query for both 'single' and 'combo' types.",
+          ),
+          'unit_of_measure?': type('string').describe('The unit of measure for this product.'),
+          'unit_of_measure_qty?': type('number')
+            .atLeast(-3.4028234663852886e38)
+            .atMost(3.4028234663852886e38)
+            .describe('The quantity of the unit of measure for this product.'),
+        }),
+      )
+        .array()
+        .describe('The results for this request.'),
+      status: type("'OK'").describe("The status of this request's response."),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFuturesV1QuotesTicker = os
+  .route({
+    method: 'GET',
+    path: '/futures/v1/quotes/{ticker}',
+    tags: ['us_futures'],
+    description:
+      'Retrieve quote data for a specified futures contract ticker. Each record includes the best bid and offer prices, sizes, and timestamps, reflecting the prevailing quote environment at each moment. This endpoint supports detailed analysis of price dynamics and liquidity conditions to inform trading decisions and market research.\n\nUse Cases: Liquidity analysis, price discovery, trading strategy refinement, market research.',
+    successDescription: 'A list of results.',
+  })
+  .input(
+    type({
+      ticker: type('string'),
+      'timestamp?': type('string'),
+      'timestamp.gt?': type('string'),
+      'timestamp.gte?': type('string'),
+      'timestamp.lt?': type('string'),
+      'timestamp.lte?': type('string'),
+      'session_end_date?': type('string'),
+      'limit?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1 & number.integer <= 50000'),
+      'sort?': type('string'),
+    }),
+  )
+  .output(
+    type({
+      'next_url?': type('string').describe(
+        'If present, this value can be used to fetch the next page.',
+      ),
+      request_id: type('string').describe('A request id assigned by the server.'),
+      results: type(
+        type({
+          'ask_price?': type('number').describe(
+            'The ask price is expressed per unit of the underlying asset, and you apply the contract multiplier to get the full contract value.',
+          ),
+          'ask_size?': type(
+            'number.integer >= -2147483648 & number.integer <= 2147483647',
+          ).describe(
+            'The quote size represents the number of futures contracts available at the given ask price.',
+          ),
+          'ask_timestamp?': type('bigint | number.integer')
+            .or(/^-?\d+$/)
+            .pipe((data) => BigInt(data))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            )
+            .describe('The time when the ask price was submitted to the exchange.'),
+          'bid_price?': type('number').describe(
+            'The bid price is expressed per unit of the underlying asset, and you apply the contract multiplier to get the full contract value.',
+          ),
+          'bid_size?': type(
+            'number.integer >= -2147483648 & number.integer <= 2147483647',
+          ).describe(
+            'The quote size represents the number of futures contracts available at the given bid price.',
+          ),
+          'bid_timestamp?': type('bigint | number.integer')
+            .or(/^-?\d+$/)
+            .pipe((data) => BigInt(data))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            )
+            .describe('The time when the bid price was submitted to the exchange.'),
+          channel: type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+            'The CME multicast channel this event was sourced from.',
+          ),
+          report_sequence: type('bigint | number.integer')
+            .or(/^-?\d+$/)
+            .pipe((data) => BigInt(data))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            )
+            .describe('The reporting sequence number.'),
+          sequence_number: type('bigint | number.integer')
+            .or(/^-?\d+$/)
+            .pipe((data) => BigInt(data))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            )
+            .describe('The unique sequence number assigned to this quote by the exchange.'),
+          'session_end_date?': type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ).describe(
+            'Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format.',
+          ),
+          ticker: type('string').describe(
+            'The futures contract identifier, including the base symbol and contract expiration (e.g., GCJ5 for the April 2025 gold contract).',
+          ),
+          timestamp: type('bigint | number.integer')
+            .or(/^-?\d+$/)
+            .pipe((data) => BigInt(data))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            )
+            .describe(
+              'The time when the quote was generated at the exchange to nanosecond precision.',
+            ),
+        }),
+      )
+        .array()
+        .describe('The results for this request.'),
+      status: type("'OK'").describe("The status of this request's response."),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFuturesV1Schedules = os
+  .route({
+    method: 'GET',
+    path: '/futures/v1/schedules',
+    tags: ['us_futures'],
+    summary: 'Futures Schedules API',
+    description:
+      'The Schedules API provides a unified way to retrieve trading schedules for futures markets, returning precise session open and close times, intraday breaks, and any adjustments for holidays or special events. You can filter schedules by session_end_date or retrieve the schedule for a single product using its product code. All times are returned in Coordinated Universal Time (UTC), making it straightforward to align trading, execution, and operational workflows across systems.\n\nUse Cases: Schedule planning, market analysis, strategy alignment, risk and operations management.',
+    successDescription: 'A list of results.',
+  })
+  .input(
+    type({
+      'product_code?': type('string'),
+      'product_code.any_of?': type('string'),
+      'product_code.gt?': type('string'),
+      'product_code.gte?': type('string'),
+      'product_code.lt?': type('string'),
+      'product_code.lte?': type('string'),
+      'session_end_date?': type('string'),
+      'session_end_date.gt?': type('string'),
+      'session_end_date.gte?': type('string'),
+      'session_end_date.lt?': type('string'),
+      'session_end_date.lte?': type('string'),
+      'trading_venue?': type('string'),
+      'trading_venue.any_of?': type('string'),
+      'trading_venue.gt?': type('string'),
+      'trading_venue.gte?': type('string'),
+      'trading_venue.lt?': type('string'),
+      'trading_venue.lte?': type('string'),
+      'limit?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1 & number.integer <= 1000'),
+      'sort?': type('string'),
+    }),
+  )
+  .output(
+    type({
+      'next_url?': type('string').describe(
+        'If present, this value can be used to fetch the next page.',
+      ),
+      request_id: type('string').describe('A request id assigned by the server.'),
+      results: type(
+        type({
+          'event?': type('string').describe('The type of session on the given trading date.'),
+          'product_code?': type('string').describe('The product code of the futures contract.'),
+          'product_name?': type('string').describe(
+            'The name of the futures product to which this schedule applies.',
+          ),
+          'session_end_date?': type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ).describe(
+            'The session end date for the schedules (also known as the trading date). This field is optional and can be used to filter results by a specific session end date. If left blank, schedules for all dates will be returned. Note that trading sessions end at 5 PM Central Time, so a session ending at 5 PM CT on January 1st would have a session_end_date of 2025-01-01.',
+          ),
+          'timestamp?': type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ).describe('The timestamp for the given market event.'),
+          'trading_venue?': type('string').describe(
+            "The trading venue (MIC) for the exchange on which this schedule's product trades.",
+          ),
+        }),
+      )
+        .array()
+        .describe('The results for this request.'),
+      status: type("'OK'").describe("The status of this request's response."),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFuturesV1Snapshot = os
+  .route({
+    method: 'GET',
+    path: '/futures/v1/snapshot',
+    tags: ['us_futures'],
+    summary: 'futures_snapshot_v1 API',
+    description: 'Retrieve a snapshot of the most recent futures contract data.',
+    successDescription: 'A list of results.',
+  })
+  .input(
+    type({
+      'product_code?': type('string'),
+      'product_code.any_of?': type('string'),
+      'product_code.gt?': type('string'),
+      'product_code.gte?': type('string'),
+      'product_code.lt?': type('string'),
+      'product_code.lte?': type('string'),
+      'ticker?': type('string'),
+      'ticker.any_of?': type('string'),
+      'ticker.gt?': type('string'),
+      'ticker.gte?': type('string'),
+      'ticker.lt?': type('string'),
+      'ticker.lte?': type('string'),
+      'limit?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1 & number.integer <= 50000'),
+      'sort?': type('string'),
+    }),
+  )
+  .output(
+    type({
+      'next_url?': type('string').describe(
+        'If present, this value can be used to fetch the next page.',
+      ),
+      request_id: type('string').describe('A request id assigned by the server.'),
+      results: type(
+        type({
+          details: type({
+            'product_code?': 'string',
+            'settlement_date?': type(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ).describe('The day that this contract is settled.'),
+            'ticker?': 'string',
+          }),
+          'last_minute?': type({
+            'close?': type('number').describe('The price at the end of the minute bar.'),
+            'high?': type('number').describe('The highest price reached in the minute bar.'),
+            'last_updated?': type('bigint | number.integer')
+              .or(/^-?\d+$/)
+              .pipe((data) => BigInt(data))
+              .narrow(
+                (data, ctx) =>
+                  (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                  ctx.mustBe('an int64'),
+              )
+              .describe('The timestamp indicating the most recent update to the minute bar.'),
+            'low?': type('number').describe('The lowest price reached in the minute bar.'),
+            'open?': type('number').describe('The opening price at the start of the minute bar.'),
+            'timeframe?': type('string').describe(
+              'The timeliness of the data as determined by your subscription. One of REAL-TIME or DELAYED.',
+            ),
+            'volume?': type('number').describe('The number of contracts traded in the minute bar.'),
+          }),
+          'last_quote?': type({
+            'ask?': type('number').describe('The lowest price a seller is willing to accept.'),
+            'ask_size?': type(
+              'number.integer >= -2147483648 & number.integer <= 2147483647',
+            ).describe('The number of contracts available at the ask price.'),
+            'ask_timestamp?': type('bigint | number.integer')
+              .or(/^-?\d+$/)
+              .pipe((data) => BigInt(data))
+              .narrow(
+                (data, ctx) =>
+                  (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                  ctx.mustBe('an int64'),
+              )
+              .describe('The time when the best ask price was last updated.'),
+            'bid?': type('number').describe('The highest price a buyer is willing to pay.'),
+            'bid_size?': type(
+              'number.integer >= -2147483648 & number.integer <= 2147483647',
+            ).describe('The number of contracts available at the bid price.'),
+            'bid_timestamp?': type('bigint | number.integer')
+              .or(/^-?\d+$/)
+              .pipe((data) => BigInt(data))
+              .narrow(
+                (data, ctx) =>
+                  (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                  ctx.mustBe('an int64'),
+              )
+              .describe('The time when the best bid price was last updated.'),
+            'last_updated?': type('bigint | number.integer')
+              .or(/^-?\d+$/)
+              .pipe((data) => BigInt(data))
+              .narrow(
+                (data, ctx) =>
+                  (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                  ctx.mustBe('an int64'),
+              )
+              .describe(
+                'The time when the quote was generated at the exchange to nanosecond precision.',
+              ),
+            'timeframe?': type('string').describe(
+              'The timeliness of the data as determined by your subscription. One of REAL-TIME or DELAYED.',
+            ),
+          }),
+          'last_trade?': type({
+            'last_updated?': type('bigint | number.integer')
+              .or(/^-?\d+$/)
+              .pipe((data) => BigInt(data))
+              .narrow(
+                (data, ctx) =>
+                  (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                  ctx.mustBe('an int64'),
+              )
+              .describe(
+                'The time when the trade was generated at the exchange to nanosecond precision.',
+              ),
+            'price?': type('number').describe(
+              'The price of the trade. This is the actual dollar value per whole contract of this trade. A trade of 100 contracts with a price of $2.00 would be worth a total dollar value of $200.00.',
+            ),
+            'size?': type('bigint | number.integer')
+              .or(/^-?\d+$/)
+              .pipe((data) => BigInt(data))
+              .narrow(
+                (data, ctx) =>
+                  (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                  ctx.mustBe('an int64'),
+              )
+              .describe(
+                'The total number of contracts exchanged between buyers and sellers on a given trade.',
+              ),
+            'timeframe?': type('string').describe(
+              'The timeliness of the data as determined by your subscription. One of REAL-TIME or DELAYED.',
+            ),
+          }),
+          'session?': type({
+            'change?': type('number').describe('The change in price during this session.'),
+            'change_percent?': type('number').describe(
+              'The percentage change in price during this session.',
+            ),
+            'close?': type('number').describe('The price at the end of the session.'),
+            'high?': type('number').describe('The highest price reached in the session.'),
+            'low?': type('number').describe('The lowest price reached in the session.'),
+            'open?': type('number').describe('The opening price at the start of the session.'),
+            'previous_settlement?': type('number').describe(
+              'The settlement price of the previous session.',
+            ),
+            'settlement_price?': type('number').describe(
+              'The final settlement price at the end of the session.',
+            ),
+            'volume?': type('number').describe('The number of contracts traded in the session.'),
+          }),
+        }),
+      )
+        .array()
+        .describe('The results for this request.'),
+      status: type("'OK'").describe("The status of this request's response."),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getFuturesV1TradesTicker = os
+  .route({
+    method: 'GET',
+    path: '/futures/v1/trades/{ticker}',
+    tags: ['us_futures'],
+    description:
+      'Retrieve comprehensive, tick-level trade data for a specified futures contract ticker over a defined time range. Each record includes the trade price, size, session start date, and precise timestamps, capturing individual trade events throughout the period. This granular data is essential for constructing aggregated bars and performing detailed analyses of intraday price movements, making it a valuable tool for backtesting, algorithmic strategy development, and market research.\n\nUse Cases: Intraday analysis, algorithmic trading, backtesting, market research.',
+    successDescription: 'A list of results.',
+  })
+  .input(
+    type({
+      ticker: type('string'),
+      'timestamp?': type('string'),
+      'timestamp.gt?': type('string'),
+      'timestamp.gte?': type('string'),
+      'timestamp.lt?': type('string'),
+      'timestamp.lte?': type('string'),
+      'session_end_date?': type('string'),
+      'limit?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1 & number.integer <= 50000'),
+      'sort?': type('string'),
+    }),
+  )
+  .output(
+    type({
+      'next_url?': type('string').describe(
+        'If present, this value can be used to fetch the next page.',
+      ),
+      request_id: type('string').describe('A request id assigned by the server.'),
+      results: type(
+        type({
+          channel: type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+            'The CME multicast channel this event was sourced from.',
+          ),
+          'price?': type('number').describe(
+            'The price of the trade. This is the actual dollar value per whole contract of this trade. A trade of 100 contracts with a price of $2.00 would be worth a total dollar value of $200.00.',
+          ),
+          report_sequence: type('bigint | number.integer')
+            .or(/^-?\d+$/)
+            .pipe((data) => BigInt(data))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            )
+            .describe('The reporting sequence number.'),
+          sequence_number: type('bigint | number.integer')
+            .or(/^-?\d+$/)
+            .pipe((data) => BigInt(data))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            )
+            .describe('The unique sequence number assigned to this trade.'),
+          'session_end_date?': type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ).describe(
+            'Also known as the trading date, the date of the end of the trading session, in YYYY-MM-DD format.',
+          ),
+          'size?': type('bigint | number.integer')
+            .or(/^-?\d+$/)
+            .pipe((data) => BigInt(data))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            )
+            .describe(
+              'The total number of contracts exchanged between buyers and sellers on a given trade.',
+            ),
+          ticker: type('string').describe(
+            'The futures contract identifier, including the base symbol and contract expiration (e.g., GCJ5 for the April 2025 gold contract).',
+          ),
+          timestamp: type('bigint | number.integer')
+            .or(/^-?\d+$/)
+            .pipe((data) => BigInt(data))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            )
+            .describe(
+              'The time when the trade was generated at the exchange to nanosecond precision.',
+            ),
+        }),
+      )
+        .array()
+        .describe('The results for this request.'),
+      status: type("'OK'").describe("The status of this request's response."),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

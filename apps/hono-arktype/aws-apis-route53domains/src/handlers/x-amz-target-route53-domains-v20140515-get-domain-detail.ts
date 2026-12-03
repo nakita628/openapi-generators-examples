@@ -1,0 +1,23 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+import { GetDomainDetailRequestSchema } from '../components'
+
+export const xAmzTargetRoute53DomainsV20140515GetDomainDetailHandler = new Hono().post(
+  '/#X-Amz-Target=Route53Domains_v20140515.GetDomainDetail',
+  sValidator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'Route53Domains_v20140515.GetDomainDetail'",
+    }),
+  ),
+  sValidator('json', GetDomainDetailRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

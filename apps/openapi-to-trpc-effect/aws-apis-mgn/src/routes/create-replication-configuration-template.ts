@@ -1,0 +1,106 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Schema } from 'effect'
+import {
+  ReplicationConfigurationTemplateSchema,
+  SecurityGroupIDSchema,
+  TagValueSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const CreateReplicationConfigurationTemplateRouter = t.router({
+  postCreateReplicationConfigurationTemplate: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          associateDefaultSecurityGroup: Schema.Boolean.annotate({
+            description:
+              'Request to associate the default Application Migration Service Security group with the Replication Settings template.',
+          }),
+          bandwidthThrottling: Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(0),
+          ).annotate({
+            description:
+              'Request to configure bandwidth throttling during Replication Settings template creation.',
+          }),
+          createPublicIP: Schema.Boolean.annotate({
+            description:
+              'Request to create Public IP during Replication Settings template creation.',
+          }),
+          dataPlaneRouting: Schema.Literals(['PRIVATE_IP', 'PUBLIC_IP']).annotate({
+            description:
+              'Request to configure data plane routing during Replication Settings template creation.',
+          }),
+          defaultLargeStagingDiskType: Schema.Literals(['GP2', 'ST1', 'GP3']).annotate({
+            description:
+              'Request to configure the default large staging disk EBS volume type during Replication Settings template creation.',
+          }),
+          ebsEncryption: Schema.Literals(['DEFAULT', 'CUSTOM']).annotate({
+            description:
+              'Request to configure EBS encryption during Replication Settings template creation.',
+          }),
+          ebsEncryptionKeyArn: Schema.optionalKey(
+            Schema.String.check(
+              Schema.makeFilter((input) => [...input].length >= 20, {
+                expected: 'a string of at least 20 characters',
+              }),
+              Schema.makeFilter((input) => [...input].length <= 2048, {
+                expected: 'a string of at most 2048 characters',
+              }),
+            ).annotate({
+              description:
+                'Request to configure an EBS encryption key during Replication Settings template creation.',
+            }),
+          ),
+          replicationServerInstanceType: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 0, {
+              expected: 'a string of at least 0 characters',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 255, {
+              expected: 'a string of at most 255 characters',
+            }),
+          ).annotate({
+            description:
+              'Request to configure the Replication Server instance type during Replication Settings template creation.',
+          }),
+          replicationServersSecurityGroupsIDs: Schema.Array(SecurityGroupIDSchema)
+            .check(Schema.isMinLength(0), Schema.isMaxLength(32))
+            .annotate({
+              description:
+                'Request to configure the Replication Server Security group ID during Replication Settings template creation.',
+            }),
+          stagingAreaSubnetId: Schema.String.check(
+            Schema.isPattern(/^subnet-[0-9a-fA-F]{8,}$/),
+            Schema.makeFilter((input) => [...input].length >= 0, {
+              expected: 'a string of at least 0 characters',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 255, {
+              expected: 'a string of at most 255 characters',
+            }),
+          ).annotate({
+            description:
+              'Request to configure the Staging Area subnet ID during Replication Settings template creation.',
+          }),
+          stagingAreaTags: Schema.Record(Schema.String, TagValueSchema).annotate({
+            description:
+              'Request to configure Staging Area tags during Replication Settings template creation.',
+          }),
+          tags: Schema.optionalKey(
+            Schema.Record(Schema.String, TagValueSchema).annotate({
+              description:
+                'Request to configure tags during Replication Settings template creation.',
+            }),
+          ),
+          useDedicatedReplicationServer: Schema.Boolean.annotate({
+            description:
+              'Request to use Dedicated Replication Servers during Replication Settings template creation.',
+          }),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(ReplicationConfigurationTemplateSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

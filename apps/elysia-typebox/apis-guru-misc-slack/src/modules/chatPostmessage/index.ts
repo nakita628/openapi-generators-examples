@@ -1,0 +1,66 @@
+import { Elysia } from 'elysia'
+import {
+  BlocksSchema,
+  DefsAppIdSchema,
+  DefsBotIdSchema,
+  DefsChannelSchema,
+  DefsChannelIdSchema,
+  DefsCommentIdSchema,
+  DefsDmIdSchema,
+  DefsFileIdSchema,
+  DefsGroupIdSchema,
+  DefsOkFalseSchema,
+  DefsOkTrueSchema,
+  DefsPinnedInfoSchema,
+  DefsTeamSchema,
+  DefsTsSchema,
+  DefsUserIdSchema,
+  DefsWorkspaceIdSchema,
+  ObjsBotProfileSchema,
+  ObjsCommentSchema,
+  ObjsFileSchema,
+  ObjsMessageSchema,
+  ObjsReactionSchema,
+  ObjsUserProfileShortSchema,
+} from '../../components/schemas'
+import { ChatPostmessageModel } from './model'
+
+export const chatPostmessage = new Elysia()
+  .model({
+    Blocks: BlocksSchema,
+    DefsAppId: DefsAppIdSchema,
+    DefsBotId: DefsBotIdSchema,
+    DefsChannel: DefsChannelSchema,
+    DefsChannelId: DefsChannelIdSchema,
+    DefsCommentId: DefsCommentIdSchema,
+    DefsDmId: DefsDmIdSchema,
+    DefsFileId: DefsFileIdSchema,
+    DefsGroupId: DefsGroupIdSchema,
+    DefsOkFalse: DefsOkFalseSchema,
+    DefsOkTrue: DefsOkTrueSchema,
+    DefsPinnedInfo: DefsPinnedInfoSchema,
+    DefsTeam: DefsTeamSchema,
+    DefsTs: DefsTsSchema,
+    DefsUserId: DefsUserIdSchema,
+    DefsWorkspaceId: DefsWorkspaceIdSchema,
+    ObjsBotProfile: ObjsBotProfileSchema,
+    ObjsComment: ObjsCommentSchema,
+    ObjsFile: ObjsFileSchema,
+    ObjsMessage: ObjsMessageSchema,
+    ObjsReaction: ObjsReactionSchema,
+    ObjsUserProfileShort: ObjsUserProfileShortSchema,
+  })
+  .post('/chat.postMessage', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: ChatPostmessageModel.chat_postMessageHeaders,
+    body: ChatPostmessageModel.chat_postMessageBody,
+    response: {
+      200: ChatPostmessageModel.chat_postMessageResponse200,
+      default: ChatPostmessageModel.chat_postMessageResponsedefault,
+    },
+    detail: {
+      tags: ['chat'],
+      description: 'Sends a message to a channel.',
+      operationId: 'chat_postMessage',
+      security: [{ slackAuth: ['chat:write:user', 'chat:write:bot'] }],
+    },
+  })

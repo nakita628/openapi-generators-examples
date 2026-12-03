@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// Color Name API 1.0.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/color.pizza/1.0.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/color.pizza/1.0.0/openapi.yaml', output: '.', mode: 'server', schema: 'valibot' })

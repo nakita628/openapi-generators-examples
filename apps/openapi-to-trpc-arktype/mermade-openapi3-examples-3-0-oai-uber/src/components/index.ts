@@ -1,0 +1,78 @@
+import { type } from 'arktype'
+
+export const ProductSchema = type({
+  'product_id?': type('string').describe(
+    'Unique identifier representing a specific product for a given latitude & longitude. For example, uberX in San Francisco will have a different product_id than uberX in Los Angeles.',
+  ),
+  'description?': type('string').describe('Description of product.'),
+  'display_name?': type('string').describe('Display name of product.'),
+  'capacity?': type('number.integer').describe('Capacity of product. For example, 4 people.'),
+  'image?': type('string').describe('Image URL representing the product.'),
+})
+
+export type ProductSchema = typeof ProductSchema.infer
+
+export const ProductListSchema = type({
+  'products?': type(ProductSchema).array().describe('Contains the list of products'),
+})
+
+export type ProductListSchema = typeof ProductListSchema.infer
+
+export const PriceEstimateSchema = type({
+  'product_id?': type('string').describe(
+    'Unique identifier representing a specific product for a given latitude & longitude. For example, uberX in San Francisco will have a different product_id than uberX in Los Angeles',
+  ),
+  'currency_code?': type('string').describe(
+    '[ISO 4217](http://en.wikipedia.org/wiki/ISO_4217) currency code.',
+  ),
+  'display_name?': type('string').describe('Display name of product.'),
+  'estimate?': type('string').describe(
+    'Formatted string of estimate in local currency of the start location. Estimate could be a range, a single number (flat rate) or "Metered" for TAXI.',
+  ),
+  'low_estimate?': type('number').describe('Lower bound of the estimated price.'),
+  'high_estimate?': type('number').describe('Upper bound of the estimated price.'),
+  'surge_multiplier?': type('number').describe(
+    'Expected surge multiplier. Surge is active if surge_multiplier is greater than 1. Price estimate already factors in the surge multiplier.',
+  ),
+})
+
+export type PriceEstimateSchema = typeof PriceEstimateSchema.infer
+
+export const ProfileSchema = type({
+  'first_name?': type('string').describe('First name of the Uber user.'),
+  'last_name?': type('string').describe('Last name of the Uber user.'),
+  'email?': type('string').describe('Email address of the Uber user'),
+  'picture?': type('string').describe('Image URL of the Uber user.'),
+  'promo_code?': type('string').describe('Promo code of the Uber user.'),
+})
+
+export type ProfileSchema = typeof ProfileSchema.infer
+
+export const ActivitySchema = type({
+  'uuid?': type('string').describe('Unique identifier for the activity'),
+})
+
+export type ActivitySchema = typeof ActivitySchema.infer
+
+export const ActivitiesSchema = type({
+  'offset?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+    'Position in pagination.',
+  ),
+  'limit?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+    'Number of items to retrieve (100 max).',
+  ),
+  'count?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+    'Total number of items available.',
+  ),
+  'history?': type(ActivitySchema).array(),
+})
+
+export type ActivitiesSchema = typeof ActivitiesSchema.infer
+
+export const ErrorSchema = type({
+  'code?': 'number.integer >= -2147483648 & number.integer <= 2147483647',
+  'message?': 'string',
+  'fields?': 'string',
+})
+
+export type ErrorSchema = typeof ErrorSchema.infer

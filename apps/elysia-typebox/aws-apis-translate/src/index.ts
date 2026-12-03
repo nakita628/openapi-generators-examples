@@ -1,0 +1,46 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetAwsshinefrontendservice20170701Createparalleldata } from './modules/xAmzTargetAwsshinefrontendservice20170701Createparalleldata'
+import { xAmzTargetAwsshinefrontendservice20170701Deleteparalleldata } from './modules/xAmzTargetAwsshinefrontendservice20170701Deleteparalleldata'
+import { xAmzTargetAwsshinefrontendservice20170701Deleteterminology } from './modules/xAmzTargetAwsshinefrontendservice20170701Deleteterminology'
+import { xAmzTargetAwsshinefrontendservice20170701Describetexttranslationjob } from './modules/xAmzTargetAwsshinefrontendservice20170701Describetexttranslationjob'
+import { xAmzTargetAwsshinefrontendservice20170701Getparalleldata } from './modules/xAmzTargetAwsshinefrontendservice20170701Getparalleldata'
+import { xAmzTargetAwsshinefrontendservice20170701Getterminology } from './modules/xAmzTargetAwsshinefrontendservice20170701Getterminology'
+import { xAmzTargetAwsshinefrontendservice20170701Importterminology } from './modules/xAmzTargetAwsshinefrontendservice20170701Importterminology'
+import { xAmzTargetAwsshinefrontendservice20170701Listlanguages } from './modules/xAmzTargetAwsshinefrontendservice20170701Listlanguages'
+import { xAmzTargetAwsshinefrontendservice20170701Listparalleldata } from './modules/xAmzTargetAwsshinefrontendservice20170701Listparalleldata'
+import { xAmzTargetAwsshinefrontendservice20170701Listtagsforresource } from './modules/xAmzTargetAwsshinefrontendservice20170701Listtagsforresource'
+import { xAmzTargetAwsshinefrontendservice20170701Listterminologies } from './modules/xAmzTargetAwsshinefrontendservice20170701Listterminologies'
+import { xAmzTargetAwsshinefrontendservice20170701Listtexttranslationjobs } from './modules/xAmzTargetAwsshinefrontendservice20170701Listtexttranslationjobs'
+import { xAmzTargetAwsshinefrontendservice20170701Starttexttranslationjob } from './modules/xAmzTargetAwsshinefrontendservice20170701Starttexttranslationjob'
+import { xAmzTargetAwsshinefrontendservice20170701Stoptexttranslationjob } from './modules/xAmzTargetAwsshinefrontendservice20170701Stoptexttranslationjob'
+import { xAmzTargetAwsshinefrontendservice20170701Tagresource } from './modules/xAmzTargetAwsshinefrontendservice20170701Tagresource'
+import { xAmzTargetAwsshinefrontendservice20170701Translatedocument } from './modules/xAmzTargetAwsshinefrontendservice20170701Translatedocument'
+import { xAmzTargetAwsshinefrontendservice20170701Translatetext } from './modules/xAmzTargetAwsshinefrontendservice20170701Translatetext'
+import { xAmzTargetAwsshinefrontendservice20170701Untagresource } from './modules/xAmzTargetAwsshinefrontendservice20170701Untagresource'
+import { xAmzTargetAwsshinefrontendservice20170701Updateparalleldata } from './modules/xAmzTargetAwsshinefrontendservice20170701Updateparalleldata'
+
+export const app = new Elysia()
+  .use(xAmzTargetAwsshinefrontendservice20170701Createparalleldata)
+  .use(xAmzTargetAwsshinefrontendservice20170701Deleteparalleldata)
+  .use(xAmzTargetAwsshinefrontendservice20170701Deleteterminology)
+  .use(xAmzTargetAwsshinefrontendservice20170701Describetexttranslationjob)
+  .use(xAmzTargetAwsshinefrontendservice20170701Getparalleldata)
+  .use(xAmzTargetAwsshinefrontendservice20170701Getterminology)
+  .use(xAmzTargetAwsshinefrontendservice20170701Importterminology)
+  .use(xAmzTargetAwsshinefrontendservice20170701Listlanguages)
+  .use(xAmzTargetAwsshinefrontendservice20170701Listparalleldata)
+  .use(xAmzTargetAwsshinefrontendservice20170701Listtagsforresource)
+  .use(xAmzTargetAwsshinefrontendservice20170701Listterminologies)
+  .use(xAmzTargetAwsshinefrontendservice20170701Listtexttranslationjobs)
+  .use(xAmzTargetAwsshinefrontendservice20170701Starttexttranslationjob)
+  .use(xAmzTargetAwsshinefrontendservice20170701Stoptexttranslationjob)
+  .use(xAmzTargetAwsshinefrontendservice20170701Tagresource)
+  .use(xAmzTargetAwsshinefrontendservice20170701Translatedocument)
+  .use(xAmzTargetAwsshinefrontendservice20170701Translatetext)
+  .use(xAmzTargetAwsshinefrontendservice20170701Untagresource)
+  .use(xAmzTargetAwsshinefrontendservice20170701Updateparalleldata)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

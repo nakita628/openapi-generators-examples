@@ -1,0 +1,46 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetServicequotasv20190624Associateservicequotatemplate } from './modules/xAmzTargetServicequotasv20190624Associateservicequotatemplate'
+import { xAmzTargetServicequotasv20190624Deleteservicequotaincreaserequestfromtemplate } from './modules/xAmzTargetServicequotasv20190624Deleteservicequotaincreaserequestfromtemplate'
+import { xAmzTargetServicequotasv20190624Disassociateservicequotatemplate } from './modules/xAmzTargetServicequotasv20190624Disassociateservicequotatemplate'
+import { xAmzTargetServicequotasv20190624Getawsdefaultservicequota } from './modules/xAmzTargetServicequotasv20190624Getawsdefaultservicequota'
+import { xAmzTargetServicequotasv20190624Getassociationforservicequotatemplate } from './modules/xAmzTargetServicequotasv20190624Getassociationforservicequotatemplate'
+import { xAmzTargetServicequotasv20190624Getrequestedservicequotachange } from './modules/xAmzTargetServicequotasv20190624Getrequestedservicequotachange'
+import { xAmzTargetServicequotasv20190624Getservicequota } from './modules/xAmzTargetServicequotasv20190624Getservicequota'
+import { xAmzTargetServicequotasv20190624Getservicequotaincreaserequestfromtemplate } from './modules/xAmzTargetServicequotasv20190624Getservicequotaincreaserequestfromtemplate'
+import { xAmzTargetServicequotasv20190624Listawsdefaultservicequotas } from './modules/xAmzTargetServicequotasv20190624Listawsdefaultservicequotas'
+import { xAmzTargetServicequotasv20190624Listrequestedservicequotachangehistory } from './modules/xAmzTargetServicequotasv20190624Listrequestedservicequotachangehistory'
+import { xAmzTargetServicequotasv20190624Listrequestedservicequotachangehistorybyquota } from './modules/xAmzTargetServicequotasv20190624Listrequestedservicequotachangehistorybyquota'
+import { xAmzTargetServicequotasv20190624Listservicequotaincreaserequestsintemplate } from './modules/xAmzTargetServicequotasv20190624Listservicequotaincreaserequestsintemplate'
+import { xAmzTargetServicequotasv20190624Listservicequotas } from './modules/xAmzTargetServicequotasv20190624Listservicequotas'
+import { xAmzTargetServicequotasv20190624Listservices } from './modules/xAmzTargetServicequotasv20190624Listservices'
+import { xAmzTargetServicequotasv20190624Listtagsforresource } from './modules/xAmzTargetServicequotasv20190624Listtagsforresource'
+import { xAmzTargetServicequotasv20190624Putservicequotaincreaserequestintotemplate } from './modules/xAmzTargetServicequotasv20190624Putservicequotaincreaserequestintotemplate'
+import { xAmzTargetServicequotasv20190624Requestservicequotaincrease } from './modules/xAmzTargetServicequotasv20190624Requestservicequotaincrease'
+import { xAmzTargetServicequotasv20190624Tagresource } from './modules/xAmzTargetServicequotasv20190624Tagresource'
+import { xAmzTargetServicequotasv20190624Untagresource } from './modules/xAmzTargetServicequotasv20190624Untagresource'
+
+export const app = new Elysia()
+  .use(xAmzTargetServicequotasv20190624Associateservicequotatemplate)
+  .use(xAmzTargetServicequotasv20190624Deleteservicequotaincreaserequestfromtemplate)
+  .use(xAmzTargetServicequotasv20190624Disassociateservicequotatemplate)
+  .use(xAmzTargetServicequotasv20190624Getawsdefaultservicequota)
+  .use(xAmzTargetServicequotasv20190624Getassociationforservicequotatemplate)
+  .use(xAmzTargetServicequotasv20190624Getrequestedservicequotachange)
+  .use(xAmzTargetServicequotasv20190624Getservicequota)
+  .use(xAmzTargetServicequotasv20190624Getservicequotaincreaserequestfromtemplate)
+  .use(xAmzTargetServicequotasv20190624Listawsdefaultservicequotas)
+  .use(xAmzTargetServicequotasv20190624Listrequestedservicequotachangehistory)
+  .use(xAmzTargetServicequotasv20190624Listrequestedservicequotachangehistorybyquota)
+  .use(xAmzTargetServicequotasv20190624Listservicequotaincreaserequestsintemplate)
+  .use(xAmzTargetServicequotasv20190624Listservicequotas)
+  .use(xAmzTargetServicequotasv20190624Listservices)
+  .use(xAmzTargetServicequotasv20190624Listtagsforresource)
+  .use(xAmzTargetServicequotasv20190624Putservicequotaincreaserequestintotemplate)
+  .use(xAmzTargetServicequotasv20190624Requestservicequotaincrease)
+  .use(xAmzTargetServicequotasv20190624Tagresource)
+  .use(xAmzTargetServicequotasv20190624Untagresource)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

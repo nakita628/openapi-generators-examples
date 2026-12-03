@@ -1,0 +1,75 @@
+import { Elysia } from 'elysia'
+import {
+  ArnSchema,
+  DefinitionDocumentSchema,
+  DefinitionLanguageSchema,
+  DefinitionTextSchema,
+  EntityDescriptionSchema,
+  EntityDescriptionsSchema,
+  EntityFilterSchema,
+  EntityFilterNameSchema,
+  EntityFilterValueSchema,
+  EntityFilterValuesSchema,
+  EntityFiltersSchema,
+  EntityTypeSchema,
+  EntityTypesSchema,
+  InternalFailureExceptionSchema,
+  InvalidRequestExceptionSchema,
+  MaxResultsSchema,
+  NextTokenSchema,
+  SearchEntitiesRequestSchema,
+  SearchEntitiesResponseSchema,
+  ThrottlingExceptionSchema,
+  TimestampSchema,
+  UrnSchema,
+  VersionSchema,
+} from '../../components/schemas'
+import { XAmzTargetIotthingsgraphfrontendserviceSearchentitiesModel } from './model'
+
+export const xAmzTargetIotthingsgraphfrontendserviceSearchentities = new Elysia()
+  .model({
+    Arn: ArnSchema,
+    DefinitionDocument: DefinitionDocumentSchema,
+    DefinitionLanguage: DefinitionLanguageSchema,
+    DefinitionText: DefinitionTextSchema,
+    EntityDescription: EntityDescriptionSchema,
+    EntityDescriptions: EntityDescriptionsSchema,
+    EntityFilter: EntityFilterSchema,
+    EntityFilterName: EntityFilterNameSchema,
+    EntityFilterValue: EntityFilterValueSchema,
+    EntityFilterValues: EntityFilterValuesSchema,
+    EntityFilters: EntityFiltersSchema,
+    EntityType: EntityTypeSchema,
+    EntityTypes: EntityTypesSchema,
+    InternalFailureException: InternalFailureExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    MaxResults: MaxResultsSchema,
+    NextToken: NextTokenSchema,
+    SearchEntitiesRequest: SearchEntitiesRequestSchema,
+    SearchEntitiesResponse: SearchEntitiesResponseSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Timestamp: TimestampSchema,
+    Urn: UrnSchema,
+    Version: VersionSchema,
+  })
+  .post(
+    '/#X-Amz-Target=IotThingsGraphFrontEndService.SearchEntities',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query: XAmzTargetIotthingsgraphfrontendserviceSearchentitiesModel.SearchEntitiesQuery,
+      headers: XAmzTargetIotthingsgraphfrontendserviceSearchentitiesModel.SearchEntitiesHeaders,
+      body: 'SearchEntitiesRequest',
+      response: {
+        200: 'SearchEntitiesResponse',
+        480: 'InvalidRequestException',
+        481: 'InternalFailureException',
+        482: 'ThrottlingException',
+      },
+      detail: {
+        tags: [],
+        description:
+          "Searches for entities of the specified type. You can search for entities in your namespace and the public namespace that you're tracking.",
+        operationId: 'SearchEntities',
+      },
+    },
+  )

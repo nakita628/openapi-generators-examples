@@ -55940,7 +55940,7 @@ export const contract = {
     })
     .input(
       type({
-        database_name: type("'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo'"),
+        database_name: type("'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec'"),
         'table_size?': type("'small' | 'medium' | 'large' | 'over_limit' | null"),
       }),
     )
@@ -66137,7 +66137,7 @@ export const contract = {
     })
     .input(
       type({
-        'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null"),
+        'database?': type("'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null"),
       }),
     ),
   postApiV4AdminMigrationsTimestampMark: oc
@@ -66158,7 +66158,7 @@ export const contract = {
           return Number.isSafeInteger(value) ? value : ctx.error('an integer')
         }),
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+          "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         ).describe('Database name for which the migration is skipped.'),
       }),
     ),
@@ -66518,7 +66518,7 @@ export const contract = {
     })
     .input(
       type({
-        'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null"),
+        'database?': type("'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null"),
         'job_class_name?': type('string | null'),
       }),
     )
@@ -66537,7 +66537,7 @@ export const contract = {
           const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
           return Number.isSafeInteger(value) ? value : ctx.error('an integer')
         }),
-        'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null"),
+        'database?': type("'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null"),
       }),
     )
     .output(APIEntitiesBatchedBackgroundOperationSchema),
@@ -66556,7 +66556,7 @@ export const contract = {
           return Number.isSafeInteger(value) ? value : ctx.error('an integer')
         }),
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+          "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         ).describe('Name of the database.'),
       }),
     )
@@ -66576,7 +66576,7 @@ export const contract = {
           return Number.isSafeInteger(value) ? value : ctx.error('an integer')
         }),
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+          "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         ).describe('Name of the database.'),
       }),
     )
@@ -66596,7 +66596,7 @@ export const contract = {
           const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
           return Number.isSafeInteger(value) ? value : ctx.error('an integer')
         }),
-        'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null"),
+        'database?': type("'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null"),
       }),
     )
     .output(APIEntitiesBatchedBackgroundMigrationSchema),
@@ -66611,7 +66611,7 @@ export const contract = {
     })
     .input(
       type({
-        'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null"),
+        'database?': type("'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null"),
         'job_class_name?': type('string | null'),
       }),
     )
@@ -66631,7 +66631,7 @@ export const contract = {
           return Number.isSafeInteger(value) ? value : ctx.error('an integer')
         }),
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+          "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         ).describe('Name of the database.'),
       }),
     )
@@ -66651,7 +66651,7 @@ export const contract = {
           return Number.isSafeInteger(value) ? value : ctx.error('an integer')
         }),
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+          "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         ).describe('Name of the database.'),
       }),
     )

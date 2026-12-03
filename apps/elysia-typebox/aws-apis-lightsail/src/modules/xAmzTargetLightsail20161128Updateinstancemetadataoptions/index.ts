@@ -1,0 +1,81 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccountSetupInProgressExceptionSchema,
+  HttpEndpointSchema,
+  HttpProtocolIpv6Schema,
+  HttpTokensSchema,
+  InvalidInputExceptionSchema,
+  IsoDateSchema,
+  NonEmptyStringSchema,
+  NotFoundExceptionSchema,
+  OperationSchema,
+  OperationFailureExceptionSchema,
+  OperationStatusSchema,
+  OperationTypeSchema,
+  RegionNameSchema,
+  ResourceLocationSchema,
+  ResourceNameSchema,
+  ResourceTypeSchema,
+  ServiceExceptionSchema,
+  UnauthenticatedExceptionSchema,
+  UpdateInstanceMetadataOptionsRequestSchema,
+  UpdateInstanceMetadataOptionsResultSchema,
+  BooleanSchema,
+  IntegerSchema,
+  StringSchema,
+} from '../../components/schemas'
+import { XAmzTargetLightsail20161128UpdateinstancemetadataoptionsModel } from './model'
+
+export const xAmzTargetLightsail20161128Updateinstancemetadataoptions = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccountSetupInProgressException: AccountSetupInProgressExceptionSchema,
+    HttpEndpoint: HttpEndpointSchema,
+    HttpProtocolIpv6: HttpProtocolIpv6Schema,
+    HttpTokens: HttpTokensSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    IsoDate: IsoDateSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    Operation: OperationSchema,
+    OperationFailureException: OperationFailureExceptionSchema,
+    OperationStatus: OperationStatusSchema,
+    OperationType: OperationTypeSchema,
+    RegionName: RegionNameSchema,
+    ResourceLocation: ResourceLocationSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceType: ResourceTypeSchema,
+    ServiceException: ServiceExceptionSchema,
+    UnauthenticatedException: UnauthenticatedExceptionSchema,
+    UpdateInstanceMetadataOptionsRequest: UpdateInstanceMetadataOptionsRequestSchema,
+    UpdateInstanceMetadataOptionsResult: UpdateInstanceMetadataOptionsResultSchema,
+    Boolean: BooleanSchema,
+    Integer: IntegerSchema,
+    String: StringSchema,
+  })
+  .post(
+    '/#X-Amz-Target=Lightsail_20161128.UpdateInstanceMetadataOptions',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetLightsail20161128UpdateinstancemetadataoptionsModel.UpdateInstanceMetadataOptionsHeaders,
+      body: 'UpdateInstanceMetadataOptionsRequest',
+      response: {
+        200: 'UpdateInstanceMetadataOptionsResult',
+        480: 'ServiceException',
+        481: 'InvalidInputException',
+        482: 'NotFoundException',
+        483: 'OperationFailureException',
+        484: 'AccessDeniedException',
+        485: 'AccountSetupInProgressException',
+        486: 'UnauthenticatedException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Modifies the Amazon Lightsail instance metadata parameters on a running or stopped instance. When you modify the parameters on a running instance, the <code>GetInstance</code> or <code>GetInstances</code> API operation initially responds with a state of <code>pending</code>. After the parameter modifications are successfully applied, the state changes to <code>applied</code> in subsequent <code>GetInstance</code> or <code>GetInstances</code> API calls. For more information, see <a href="https://lightsail.aws.amazon.com/ls/docs/en_us/articles/amazon-lightsail-configuring-instance-metadata-service">Use IMDSv2 with an Amazon Lightsail instance</a> in the <i>Amazon Lightsail Developer Guide</i>.',
+        operationId: 'UpdateInstanceMetadataOptions',
+      },
+    },
+  )

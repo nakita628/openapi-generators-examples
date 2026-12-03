@@ -1,0 +1,13 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { GetFileInputSchema, GetFileOutputSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetCodeCommit20150413GetFileRouter = t.router({
+  postXAmzTargetCodeCommit20150413GetFile: t.procedure
+    .input(GetFileInputSchema)
+    .output(GetFileOutputSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

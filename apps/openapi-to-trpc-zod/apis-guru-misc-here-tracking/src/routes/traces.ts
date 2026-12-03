@@ -1,0 +1,731 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+
+const t = initTRPC.create()
+
+export const tracesRouter = t.router({
+  getTracesV2Health: t.procedure
+    .output(
+      z
+        .object({ message: z.string().meta({ description: 'Health status' }).exactOptional() })
+        .meta({ examples: [{ message: 'healthy' }] }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getTracesV2Version: t.procedure
+    .output(
+      z
+        .any()
+        .meta({
+          description:
+            'OK\nService returns its current version number\nschema:\n    type: object\n    properties:\n        "service-name":\n            type: string\n            description: Version of service\n    example:\n        servicename: "1.0.0"\n',
+        }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getTracesV2TrackingId: t.procedure
+    .input(
+      z.object({
+        appId: z.string().min(8).exactOptional(),
+        trackingId: z
+          .string()
+          .min(1)
+          .max(50)
+          .meta({
+            description:
+              'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`. Alternatively, a valid `shipmentId` may be used.',
+          }),
+        before: z.number().min(1).exactOptional(),
+        after: z.number().min(0).exactOptional(),
+        outliers: z.boolean().exactOptional(),
+        mode: z
+          .enum(['unknown', 'normal', 'flight', 'transport', 'sleep'])
+          .meta({
+            description:
+              "Tracker mode status of the device. When a tracker is in a normal mode, it\ncan send telemetry and, for example, use its GNSS receiver if it has one.\nA tracker switches into flight mode once it detects that it's in an\nairplane, and leaves that mode once airplane lands. Transport mode has to\nbe triggered by the user, and it's used, for example, during shipping from\ncontinent to another. Sleep mode is used when a tracker is stored in\na warehouse, and it's triggered by entering or leaving some defined\ngeofence.\n",
+          })
+          .exactOptional(),
+        smooth: z.boolean().exactOptional(),
+        pageToken: z.string().exactOptional(),
+        count: z.int().min(1).max(1000).default(1000).exactOptional(),
+      }),
+    )
+    .output(
+      z
+        .intersection(
+          z.intersection(
+            z.object({
+              count: z
+                .int()
+                .min(0)
+                .max(1000)
+                .default(1000)
+                .meta({ description: 'The number of items in the response.' })
+                .exactOptional(),
+              pageToken: z
+                .string()
+                .meta({
+                  description:
+                    'A token that can be used to retrieve the next page of the response.',
+                })
+                .exactOptional(),
+            }),
+            z.object({}),
+          ),
+          z.object({
+            data: z
+              .array(
+                z
+                  .object({
+                    payload: z
+                      .object({})
+                      .meta({
+                        description: 'A free format JSON object.\nThe maximum size is 1000B.\n',
+                      })
+                      .exactOptional(),
+                    position: z
+                      .object({
+                        accuracy: z
+                          .number()
+                          .min(0)
+                          .meta({
+                            description:
+                              "Uncertainty circle radius in meters (degree of confidence according to the 'confidence' parameter).",
+                          }),
+                        alt: z
+                          .number()
+                          .meta({
+                            description:
+                              'Altitude in meters (referenced to the WGS-84 ellipsoid) negative or positive.',
+                          })
+                          .exactOptional(),
+                        altaccuracy: z
+                          .number()
+                          .min(0)
+                          .meta({
+                            description:
+                              "Uncertainty of the altitude estimate in meters (degree of confidence according to the 'confidence' parameter).",
+                          })
+                          .exactOptional(),
+                        confidence: z
+                          .int()
+                          .min(50)
+                          .max(95)
+                          .meta({
+                            description:
+                              'Confidence level in percent for the accuracy/uncertainty. If not specified, the default is 68 (this corresponds to a 68% probability that the true position is within the accuracy/uncertainty radius of the position; the higher the number, the greater the confidence level).',
+                          })
+                          .exactOptional(),
+                        floor: z
+                          .object({
+                            id: z.string().meta({ description: 'The building id' }),
+                            level: z
+                              .number()
+                              .min(-999)
+                              .max(999)
+                              .meta({ description: 'The floor in the building in integer format' }),
+                            name: z.string().meta({ description: 'The building name' }),
+                          })
+                          .meta({ description: 'The building where the measurements were taken' })
+                          .exactOptional(),
+                        heading: z
+                          .int()
+                          .min(0)
+                          .max(359)
+                          .meta({
+                            description:
+                              'GPS/GNSS heading in degrees, clockwise from true north. You must specify a value for this item when you specify a value for speed.',
+                          })
+                          .exactOptional(),
+                        lat: z
+                          .number()
+                          .min(-90)
+                          .max(90)
+                          .meta({
+                            description:
+                              'Latitude in WGS-84 format, decimal representation ranging from -90 to 90.',
+                          }),
+                        lng: z
+                          .number()
+                          .min(-180)
+                          .max(180)
+                          .meta({
+                            description:
+                              'Longitude in WGS-84 format, decimal representation ranging from -180 to 180.',
+                          }),
+                        satellitecount: z
+                          .int()
+                          .min(1)
+                          .max(50)
+                          .meta({
+                            description:
+                              "Number of GPS/GNSS satellites used for the calculation of the position fix. ('gnss' position type only)",
+                          })
+                          .exactOptional(),
+                        speed: z
+                          .int()
+                          .min(0)
+                          .meta({
+                            description:
+                              'GPS/GNSS speed of the device (m/s). One must specify a value for this item when one specifies a value for heading.',
+                          })
+                          .exactOptional(),
+                        timestamp: z
+                          .int()
+                          .min(2)
+                          .max(4102448400000)
+                          .meta({ description: 'Timestamp of the position' })
+                          .exactOptional(),
+                        type: z
+                          .string()
+                          .meta({
+                            description:
+                              "Position type, 'gnss' (satellite based), 'cell' or 'wlan' (network based)",
+                          })
+                          .exactOptional(),
+                        wlancount: z
+                          .int()
+                          .min(1)
+                          .max(254)
+                          .meta({
+                            description:
+                              "The total number of observed WLAN APs in the scan used for producing the position. ('wlan' position type only)",
+                          })
+                          .exactOptional(),
+                      })
+                      .meta({ description: 'The device location' })
+                      .exactOptional(),
+                    serverTimestamp: z
+                      .int()
+                      .min(2)
+                      .max(4102448400000)
+                      .meta({
+                        description:
+                          'Milliseconds elapsed since 1 January 1970 00:00:00 UTC.\n\nThis describes when the measurements were processed by the backend.\n',
+                      })
+                      .exactOptional(),
+                    system: z
+                      .object({
+                        client: z
+                          .object({
+                            accelerometerSensorRange: z
+                              .array(z.int().min(-1000).max(1000))
+                              .max(5)
+                              .meta({
+                                description:
+                                  'Specifies the range of measurable acceleration, representation\nunit g (9.8 m/s^2). If more than one accelerometer is available,\neach element in the list will represent individual accelerometer.\nEach value represents a single "+/-" range.\nFor example, value 2 means that sensor is capable to measure\nacceleration within the range of [-2 g, +2 g].\n',
+                              })
+                              .exactOptional(),
+                            diagnosticscode: z
+                              .number()
+                              .meta({ description: 'Device diagnostics code.' })
+                              .exactOptional(),
+                            diskquota: z
+                              .number()
+                              .min(0)
+                              .meta({ description: 'Available disk quota in kilobytes.' })
+                              .exactOptional(),
+                            firmware: z
+                              .string()
+                              .min(1)
+                              .max(150)
+                              .meta({ description: 'Device firmware version information' })
+                              .exactOptional(),
+                            hasAccelerometerSensor: z
+                              .boolean()
+                              .meta({
+                                description:
+                                  'True if a device has a sensor to measure acceleration.',
+                              })
+                              .exactOptional(),
+                            hasAttachSensor: z
+                              .boolean()
+                              .meta({
+                                description:
+                                  'True if a device has a sensor to detect if the device is attached to or detached from an object.',
+                              })
+                              .exactOptional(),
+                            hasHumiditySensor: z
+                              .boolean()
+                              .meta({
+                                description: 'True if a device has a sensor to measure humidity.',
+                              })
+                              .exactOptional(),
+                            hasNoBattery: z
+                              .boolean()
+                              .meta({ description: 'False if a device has a battery.' })
+                              .exactOptional(),
+                            hasPressureSensor: z
+                              .boolean()
+                              .meta({
+                                description: 'True if a device has a sensor to measure pressure.',
+                              })
+                              .exactOptional(),
+                            hasTamperSensor: z
+                              .boolean()
+                              .meta({
+                                description:
+                                  'True if a device has a sensor to detect if device is disassembled.',
+                              })
+                              .exactOptional(),
+                            hasTemperatureSensor: z
+                              .boolean()
+                              .meta({
+                                description:
+                                  'True if a device has a sensor to measure temperature.',
+                              })
+                              .exactOptional(),
+                            homenetwork: z
+                              .array(
+                                z
+                                  .object({
+                                    mcc: z
+                                      .int()
+                                      .min(200)
+                                      .max(999)
+                                      .meta({ description: 'Mobile Country Code' })
+                                      .exactOptional(),
+                                    mnc: z
+                                      .int()
+                                      .min(0)
+                                      .max(999)
+                                      .meta({ description: 'Mobile Network Code' })
+                                      .exactOptional(),
+                                    nid: z
+                                      .int()
+                                      .min(0)
+                                      .max(65535)
+                                      .meta({ description: 'Network Id, NID' })
+                                      .exactOptional(),
+                                    sid: z
+                                      .int()
+                                      .min(1)
+                                      .max(32767)
+                                      .meta({ description: 'System Id, SID' })
+                                      .exactOptional(),
+                                  })
+                                  .meta({
+                                    description:
+                                      'Network information. Either MCC + MNC or SID + NID attribute pair is required.',
+                                  }),
+                              )
+                              .max(2)
+                              .meta({
+                                description:
+                                  'Information about subscriber home network - 3GPP MCC+MNC or 3GPP2 SID+NID. Dual-SIM devices can provide information on both subscriptions.',
+                              })
+                              .exactOptional(),
+                            manufacturer: z
+                              .string()
+                              .min(2)
+                              .max(50)
+                              .meta({ description: 'Manufacturer of the device (hardware)' })
+                              .exactOptional(),
+                            model: z
+                              .string()
+                              .min(1)
+                              .max(50)
+                              .meta({ description: 'Model of the device (hardware)' })
+                              .exactOptional(),
+                            modules: z
+                              .array(
+                                z
+                                  .object({
+                                    firmwareVersion: z
+                                      .string()
+                                      .min(3)
+                                      .max(60)
+                                      .meta({ description: 'Installed firmware version' })
+                                      .exactOptional(),
+                                    manufacturer: z
+                                      .string()
+                                      .min(2)
+                                      .max(50)
+                                      .meta({ description: 'Manufacturer name' })
+                                      .exactOptional(),
+                                    model: z
+                                      .string()
+                                      .min(1)
+                                      .max(50)
+                                      .meta({ description: 'Model or chip name' })
+                                      .exactOptional(),
+                                  })
+                                  .meta({
+                                    description: 'Software information of an updateable chip.',
+                                  }),
+                              )
+                              .max(10)
+                              .meta({
+                                description: 'Software information of all updateable chips.',
+                              })
+                              .exactOptional(),
+                            name: z
+                              .string()
+                              .min(3)
+                              .max(50)
+                              .meta({
+                                description: 'Name of the client software accessing the HERE API',
+                              })
+                              .exactOptional(),
+                            platform: z
+                              .string()
+                              .min(3)
+                              .max(50)
+                              .meta({
+                                description:
+                                  'Software platform information of the device, for example operating system name and version.',
+                              })
+                              .exactOptional(),
+                            version: z
+                              .string()
+                              .min(3)
+                              .max(60)
+                              .meta({
+                                description:
+                                  'Version of the client software in format X.Y.Z, where X [0..255] is a major, Y [0..255] is a minor, and Z [0..65535] is a build version number. Increase the version/build number for each release of the client.',
+                              })
+                              .exactOptional(),
+                          })
+                          .meta({
+                            description: 'Information about the client device.\n',
+                            examples: [
+                              {
+                                accelerometerSensorRange: [2],
+                                diagnosticscode: 0,
+                                diskquota: 256,
+                                firmware: 'heroltexx...',
+                                hasAccelerometerSensor: true,
+                                hasAttachSensor: true,
+                                hasHumiditySensor: true,
+                                hasNoBattery: false,
+                                hasPressureSensor: true,
+                                hasTamperSensor: true,
+                                hasTemperatureSensor: true,
+                                homenetwork: [],
+                                manufacturer: 'Samsung',
+                                model: 'SM-G930F',
+                                name: 'HERE Tracker',
+                                platform: 'Android',
+                                version: '1.6.1',
+                              },
+                            ],
+                          })
+                          .exactOptional(),
+                        computed: z
+                          .object({
+                            moving: z
+                              .boolean()
+                              .meta({
+                                description:
+                                  'Asset is considered moving if the positions of two consecutive trace points differ more\nthan the combined positioning accuracy + 100 meters.\n',
+                              })
+                              .exactOptional(),
+                            outlier: z
+                              .object({
+                                correctedPosition: z
+                                  .object({
+                                    accuracy: z
+                                      .number()
+                                      .min(0)
+                                      .meta({
+                                        description:
+                                          "Uncertainty circle radius in meters (degree of confidence according to the 'confidence' parameter).",
+                                      }),
+                                    lat: z
+                                      .number()
+                                      .min(-90)
+                                      .max(90)
+                                      .meta({
+                                        description:
+                                          'Latitude in WGS-84 format, decimal representation ranging from -90 to 90.',
+                                      }),
+                                    lng: z
+                                      .number()
+                                      .min(-180)
+                                      .max(180)
+                                      .meta({
+                                        description:
+                                          'Longitude in WGS-84 format, decimal representation ranging from -180 to 180.',
+                                      }),
+                                    timestamp: z
+                                      .int()
+                                      .min(2)
+                                      .max(4102448400000)
+                                      .meta({
+                                        description:
+                                          'Milliseconds elapsed since 1 January 1970 00:00:00 UTC.',
+                                      })
+                                      .exactOptional(),
+                                  })
+                                  .meta({
+                                    description: 'HERE Tracking estimate of more correct position.',
+                                  })
+                                  .exactOptional(),
+                                reason: z
+                                  .string()
+                                  .meta({
+                                    description:
+                                      'Reason why position was considered to be an outlier.',
+                                  }),
+                              })
+                              .meta({
+                                description:
+                                  'Indicates that HERE Tracking detected position to be a possible outlier.\n',
+                              })
+                              .exactOptional(),
+                          })
+                          .meta({
+                            description:
+                              'Values computed by HERE Tracking based on other data available.',
+                          })
+                          .exactOptional(),
+                        iccid: z
+                          .string()
+                          .min(18)
+                          .max(22)
+                          .meta({
+                            description: 'SIM card integrated circuit card identifier (ICCID)',
+                          })
+                          .exactOptional(),
+                        imsi: z
+                          .string()
+                          .regex(/^[0-9]{1,15}$/)
+                          .meta({
+                            description: "The IMSI of the device's SIM card.\n",
+                            examples: ['123456789012345'],
+                          })
+                          .exactOptional(),
+                        mode: z
+                          .enum(['unknown', 'normal', 'flight', 'transport', 'sleep'])
+                          .meta({
+                            description:
+                              "Tracker mode status of the device. When a tracker is in a normal mode, it\ncan send telemetry and, for example, use its GNSS receiver if it has one.\nA tracker switches into flight mode once it detects that it's in an\nairplane, and leaves that mode once airplane lands. Transport mode has to\nbe triggered by the user, and it's used, for example, during shipping from\ncontinent to another. Sleep mode is used when a tracker is stored in\na warehouse, and it's triggered by entering or leaving some defined\ngeofence.\n",
+                          })
+                          .exactOptional(),
+                        phoneNumber: z
+                          .string()
+                          .regex(/^\+[1-9]\d{1,14}$/)
+                          .meta({
+                            description:
+                              'The phone number of the device\'s SIM card in the international E.164 format. All the country codes should be prefixed a with "+" instead of "00".\n',
+                            examples: ['+491234567890'],
+                          })
+                          .exactOptional(),
+                        reportedSensorData: z
+                          .object({
+                            accelerationG: z
+                              .number()
+                              .min(-100)
+                              .max(100)
+                              .meta({ description: 'A g-force value of acceleration.' })
+                              .exactOptional(),
+                            batteryIsCharging: z
+                              .boolean()
+                              .meta({ description: 'True if device battery is charging.' })
+                              .exactOptional(),
+                            batteryLevel: z
+                              .int()
+                              .min(0)
+                              .max(100)
+                              .meta({ description: 'A value of percentage battery level.' })
+                              .exactOptional(),
+                            deviceIsAttached: z
+                              .boolean()
+                              .meta({ description: 'True if device is attached to an object.' })
+                              .exactOptional(),
+                            deviceIsStationary: z
+                              .boolean()
+                              .meta({ description: "True if device hasn't detected movement." })
+                              .exactOptional(),
+                            deviceIsTampered: z
+                              .boolean()
+                              .meta({ description: 'True if device is tampered.' })
+                              .exactOptional(),
+                            pressureHpa: z
+                              .number()
+                              .min(300)
+                              .max(1500)
+                              .meta({ description: 'A value of pressure in hectopascal.' })
+                              .exactOptional(),
+                            relativeHumidity: z
+                              .number()
+                              .min(0)
+                              .max(100)
+                              .meta({ description: 'A value of relative humidity in percent.' })
+                              .exactOptional(),
+                            temperatureC: z
+                              .number()
+                              .min(-70)
+                              .max(100)
+                              .meta({ description: 'A value of temperature in celcius.' })
+                              .exactOptional(),
+                            tiltDegree: z
+                              .number()
+                              .meta({ description: 'A value of tilt in degrees.' })
+                              .exactOptional(),
+                          })
+                          .meta({
+                            description:
+                              'The last known device sensor data reported by the device.\n',
+                          })
+                          .exactOptional(),
+                        stateVersion: z
+                          .int()
+                          .min(0)
+                          .meta({
+                            description:
+                              'The version of the state of a device. This should be incremented only by HERE Tracking.\n',
+                          })
+                          .exactOptional(),
+                      })
+                      .meta({
+                        description:
+                          'Contains device-reported sensor data and device configuration settings.\n`stateVersion` property contains the version of the last\nknown `desired` state seen by the device.\n',
+                      })
+                      .exactOptional(),
+                    timestamp: z
+                      .int()
+                      .min(2)
+                      .max(4102448400000)
+                      .meta({
+                        description:
+                          'Milliseconds elapsed since 1 January 1970 00:00:00 UTC.\n\nSpecifies the time the device telemetry measurements were taken.\n',
+                      })
+                      .exactOptional(),
+                    trackingDisabled: z
+                      .array(
+                        z.enum([
+                          'position',
+                          'sensors',
+                          'bt',
+                          'country',
+                          'gsm',
+                          'wcdma',
+                          'tdscdma',
+                          'lte',
+                          'cdma',
+                          'wlan',
+                          'gps',
+                          'accelerationG',
+                          'deviceIsAttached',
+                          'deviceIsStationary',
+                          'batteryIsCharging',
+                          'batteryLevel',
+                          'pressureHpa',
+                          'relativeHumidity',
+                          'deviceIsTampered',
+                          'temperatureC',
+                          'tiltDegree',
+                        ]),
+                      )
+                      .meta({
+                        description:
+                          'Array containing the properties that were removed from the original device data as per disableTracking property in the device shadow. `position` refers to all positioning data and `sensors` to all reported sensor data.\n',
+                      })
+                      .exactOptional(),
+                  })
+                  .meta({ description: 'A trace sample reported by the device.' }),
+              )
+              .exactOptional(),
+          }),
+        )
+        .meta({
+          description:
+            'The response body contains an array of traces, `count` is the number of\nreturned items and `pageToken` is the next page token if available.\n\nIf no traces are found, an object with an empty data array is returned.\n\nTraces are sorted in descending order based on their timestamps.\n',
+          examples: [
+            {
+              count: 2,
+              data: [
+                {
+                  payload: {},
+                  position: {
+                    accuracy: '25',
+                    alt: '86',
+                    altaccuracy: '96',
+                    lat: '52.4988217',
+                    lng: '13.35170005',
+                  },
+                  serverTimestamp: 1451425709682,
+                  system: {
+                    client: {
+                      firmware: '10.1.1',
+                      hasAttachSensor: true,
+                      hasHumiditySensor: true,
+                      hasPressureSensor: true,
+                      hasTamperSensor: true,
+                      hasTemperatureSensor: true,
+                      manufacturer: 'CONCOX',
+                      model: 'AT4H',
+                      name: 'MT2503',
+                      platform: 'MT6261',
+                      version: '10.0.16',
+                    },
+                    reportedSensorData: {
+                      batteryLevel: 100,
+                      deviceIsAttached: true,
+                      deviceIsStationary: true,
+                      deviceIsTampered: false,
+                      pressureHpa: 994.342,
+                      relativeHumidity: 31.39,
+                      temperatureC: 24.48,
+                    },
+                  },
+                  timestamp: 1451425708571,
+                },
+                {
+                  payload: {
+                    refAppData: {
+                      batteryState: { charging: false, level: 61, temperature: 26.9 },
+                      nwpos: true,
+                    },
+                  },
+                  position: {
+                    accuracy: '25',
+                    alt: '86',
+                    altaccuracy: '96',
+                    lat: '52.4988217',
+                    lng: '13.35170005',
+                  },
+                  serverTimestamp: 1451425710434,
+                  system: {
+                    reportedSensorData: {
+                      batteryLevel: 100,
+                      deviceIsAttached: true,
+                      deviceIsStationary: true,
+                      deviceIsTampered: false,
+                      pressureHpa: 994.416,
+                      relativeHumidity: 31.37,
+                      temperatureC: 24.46,
+                    },
+                  },
+                  timestamp: 1451425708216,
+                },
+              ],
+              pageToken: '1490376144514',
+            },
+          ],
+        }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteTracesV2TrackingId: t.procedure
+    .input(
+      z.object({
+        appId: z.string().min(8).exactOptional(),
+        trackingId: z
+          .string()
+          .min(1)
+          .max(50)
+          .meta({
+            description:
+              'This is a unique ID associated with the device data in HERE Tracking. For physical devices the `trackingId` gets assigned to a device when the device is claimed by a user, and for virtual devices it is an external device ID along with the device project `appId`.',
+          }),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

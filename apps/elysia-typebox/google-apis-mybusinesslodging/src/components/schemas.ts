@@ -1,0 +1,4971 @@
+import { t } from 'elysia'
+
+export const AccessibilitySchema = t.Object(
+  {
+    mobilityAccessible: t.Optional(
+      t.Boolean({
+        description:
+          'Mobility accessible. Throughout the property there are physical adaptations to ease the stay of a person in a wheelchair, such as auto-opening doors, wide elevators, wide bathrooms or ramps.',
+      }),
+    ),
+    mobilityAccessibleElevator: t.Optional(
+      t.Boolean({
+        description:
+          'Mobility accessible elevator. A lift that transports people from one level to another and is built to accommodate a wheelchair-using passenger owing to the width of its doors and placement of call buttons.',
+      }),
+    ),
+    mobilityAccessibleElevatorException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Mobility accessible elevator exception.', default: undefined },
+      ),
+    ),
+    mobilityAccessibleException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Mobility accessible exception.', default: undefined },
+      ),
+    ),
+    mobilityAccessibleParking: t.Optional(
+      t.Boolean({
+        description:
+          'Mobility accessible parking. The presence of a marked, designated area of prescribed size in which only registered, labeled vehicles transporting a person with physical challenges may park.',
+      }),
+    ),
+    mobilityAccessibleParkingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Mobility accessible parking exception.', default: undefined },
+      ),
+    ),
+    mobilityAccessiblePool: t.Optional(
+      t.Boolean({
+        description:
+          'Mobility accessible pool. A swimming pool equipped with a mechanical chair that can be lowered and raised for the purpose of moving physically challenged guests into and out of the pool. May be powered by electricity or water. Also known as pool lift.',
+      }),
+    ),
+    mobilityAccessiblePoolException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Mobility accessible pool exception.', default: undefined },
+      ),
+    ),
+  },
+  {
+    description:
+      'Physical adaptations made to the property in consideration of varying levels of human physical ability.',
+  },
+)
+
+export const ActivitiesSchema = t.Object(
+  {
+    beachAccess: t.Optional(
+      t.Boolean({
+        description:
+          "Beach access. The hotel property is in close proximity to a beach and offers a way to get to that beach. This can include a route to the beach such as stairs down if hotel is on a bluff, or a short trail. Not the same as beachfront (with beach access, the hotel's proximity is close to but not right on the beach).",
+      }),
+    ),
+    beachAccessException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Beach access exception.', default: undefined },
+      ),
+    ),
+    beachFront: t.Optional(
+      t.Boolean({
+        description:
+          'Breach front. The hotel property is physically located on the beach alongside an ocean, sea, gulf, or bay. It is not on a lake, river, stream, or pond. The hotel is not separated from the beach by a public road allowing vehicular, pedestrian, or bicycle traffic.',
+      }),
+    ),
+    beachFrontException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Beach front exception.', default: undefined },
+      ),
+    ),
+    bicycleRental: t.Optional(
+      t.Boolean({
+        description:
+          'Bicycle rental. The hotel owns bicycles that it permits guests to borrow and use. Can be free or for a fee.',
+      }),
+    ),
+    bicycleRentalException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Bicycle rental exception.', default: undefined },
+      ),
+    ),
+    boutiqueStores: t.Optional(
+      t.Boolean({
+        description:
+          'Boutique stores. There are stores selling clothing, jewelry, art and decor either on hotel premises or very close by. Does not refer to the hotel gift shop or convenience store.',
+      }),
+    ),
+    boutiqueStoresException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Boutique stores exception.', default: undefined },
+      ),
+    ),
+    casino: t.Optional(
+      t.Boolean({
+        description:
+          'Casino. A space designated for gambling and gaming featuring croupier-run table and card games, as well as electronic slot machines. May be on hotel premises or located nearby.',
+      }),
+    ),
+    casinoException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Casino exception.', default: undefined },
+      ),
+    ),
+    freeBicycleRental: t.Optional(
+      t.Boolean({
+        description:
+          'Free bicycle rental. The hotel owns bicycles that it permits guests to borrow and use for free.',
+      }),
+    ),
+    freeBicycleRentalException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Free bicycle rental exception.', default: undefined },
+      ),
+    ),
+    freeWatercraftRental: t.Optional(
+      t.Boolean({
+        description:
+          'Free watercraft rental. The hotel owns watercraft that it permits guests to borrow and use for free.',
+      }),
+    ),
+    freeWatercraftRentalException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Free Watercraft rental exception.', default: undefined },
+      ),
+    ),
+    gameRoom: t.Optional(
+      t.Boolean({
+        description:
+          'Game room. There is a room at the hotel containing electronic machines for play such as pinball, prize machines, driving simulators, and other items commonly found at a family fun center or arcade. May also include non-electronic games like pool, foosball, darts, and more. May or may not be designed for children. Also known as arcade, fun room, or family fun center.',
+      }),
+    ),
+    gameRoomException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Game room exception.', default: undefined },
+      ),
+    ),
+    golf: t.Optional(
+      t.Boolean({
+        description:
+          'Golf. There is a golf course on hotel grounds or there is a nearby, independently run golf course that allows use by hotel guests. Can be free or for a fee.',
+      }),
+    ),
+    golfException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Golf exception.', default: undefined },
+      ),
+    ),
+    horsebackRiding: t.Optional(
+      t.Boolean({
+        description:
+          'Horseback riding. The hotel has a horse barn onsite or an affiliation with a nearby barn to allow for guests to sit astride a horse and direct it to walk, trot, cantor, gallop and/or jump. Can be in a riding ring, on designated paths, or in the wilderness. May or may not involve instruction.',
+      }),
+    ),
+    horsebackRidingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Horseback riding exception.', default: undefined },
+      ),
+    ),
+    nightclub: t.Optional(
+      t.Boolean({
+        description:
+          'Nightclub. There is a room at the hotel with a bar, a dance floor, and seating where designated staffers play dance music. There may also be a designated area for the performance of live music, singing and comedy acts.',
+      }),
+    ),
+    nightclubException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Nightclub exception.', default: undefined },
+      ),
+    ),
+    privateBeach: t.Optional(
+      t.Boolean({
+        description:
+          'Private beach. The beach which is in close proximity to the hotel is open only to guests.',
+      }),
+    ),
+    privateBeachException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Private beach exception.', default: undefined },
+      ),
+    ),
+    scuba: t.Optional(
+      t.Boolean({
+        description:
+          'Scuba. The provision for guests to dive under naturally occurring water fitted with a self-contained underwater breathing apparatus (SCUBA) for the purpose of exploring underwater life. Apparatus consists of a tank providing oxygen to the diver through a mask. Requires certification of the diver and supervision. The hotel may have the activity at its own waterfront or have an affiliation with a nearby facility. Required equipment is most often supplied to guests. Can be free or for a fee. Not snorkeling. Not done in a swimming pool.',
+      }),
+    ),
+    scubaException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Scuba exception.', default: undefined },
+      ),
+    ),
+    snorkeling: t.Optional(
+      t.Boolean({
+        description:
+          'Snorkeling. The provision for guests to participate in a recreational water activity in which swimmers wear a diving mask, a simple, shaped breathing tube and flippers/swim fins for the purpose of exploring below the surface of an ocean, gulf or lake. Does not usually require user certification or professional supervision. Equipment may or may not be available for rent or purchase. Not scuba diving.',
+      }),
+    ),
+    snorkelingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Snorkeling exception.', default: undefined },
+      ),
+    ),
+    tennis: t.Optional(
+      t.Boolean({
+        description:
+          'Tennis. The hotel has the requisite court(s) on site or has an affiliation with a nearby facility for the purpose of providing guests with the opportunity to play a two-sided court-based game in which players use a stringed racquet to hit a ball across a net to the side of the opposing player. The court can be indoors or outdoors. Instructors, racquets and balls may or may not be provided.',
+      }),
+    ),
+    tennisException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Tennis exception.', default: undefined },
+      ),
+    ),
+    waterSkiing: t.Optional(
+      t.Boolean({
+        description:
+          'Water skiing. The provision of giving guests the opportunity to be pulled across naturally occurring water while standing on skis and holding a tow rope attached to a motorboat. Can occur on hotel premises or at a nearby waterfront. Most often performed in a lake or ocean.',
+      }),
+    ),
+    waterSkiingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Water skiing exception.', default: undefined },
+      ),
+    ),
+    watercraftRental: t.Optional(
+      t.Boolean({
+        description:
+          'Watercraft rental. The hotel owns water vessels that it permits guests to borrow and use. Can be free or for a fee. Watercraft may include boats, pedal boats, rowboats, sailboats, powerboats, canoes, kayaks, or personal watercraft (such as a Jet Ski).',
+      }),
+    ),
+    watercraftRentalException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Watercraft rental exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Amenities and features related to leisure and play.' },
+)
+
+export const BusinessSchema = t.Object(
+  {
+    businessCenter: t.Optional(
+      t.Boolean({
+        description:
+          'Business center. A designated room at the hotel with one or more desks and equipped with guest-use computers, printers, fax machines and/or photocopiers. May or may not be open 24/7. May or may not require a key to access. Not a meeting room or conference room.',
+      }),
+    ),
+    businessCenterException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Business center exception.', default: undefined },
+      ),
+    ),
+    meetingRooms: t.Optional(
+      t.Boolean({
+        description:
+          'Meeting rooms. Rooms at the hotel designated for business-related gatherings. Rooms are usually equipped with tables or desks, office chairs and audio/visual facilities to allow for presentations and conference calls. Also known as conference rooms.',
+      }),
+    ),
+    meetingRoomsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'Meeting rooms count. The number of meeting rooms at the property.',
+      }),
+    ),
+    meetingRoomsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Meeting rooms count exception.', default: undefined },
+      ),
+    ),
+    meetingRoomsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Meeting rooms exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Features of the property of specific interest to the business traveler.' },
+)
+
+export const ConnectivitySchema = t.Object(
+  {
+    freeWifi: t.Optional(
+      t.Boolean({ description: 'Free wifi. The hotel offers guests wifi for free.' }),
+    ),
+    freeWifiException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Free wifi exception.', default: undefined },
+      ),
+    ),
+    publicAreaWifiAvailable: t.Optional(
+      t.Boolean({
+        description:
+          'Public area wifi available. Guests have the ability to wirelessly connect to the internet in the areas of the hotel accessible to anyone. Can be free or for a fee.',
+      }),
+    ),
+    publicAreaWifiAvailableException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Public area wifi available exception.', default: undefined },
+      ),
+    ),
+    publicInternetTerminal: t.Optional(
+      t.Boolean({
+        description:
+          'Public internet terminal. An area of the hotel supplied with computers and designated for the purpose of providing guests with the ability to access the internet.',
+      }),
+    ),
+    publicInternetTerminalException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Public internet terminal exception.', default: undefined },
+      ),
+    ),
+    wifiAvailable: t.Optional(
+      t.Boolean({
+        description:
+          'Wifi available. The hotel provides the ability for guests to wirelessly connect to the internet. Can be in the public areas of the hotel and/or in the guest rooms. Can be free or for a fee.',
+      }),
+    ),
+    wifiAvailableException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Wifi available exception.', default: undefined },
+      ),
+    ),
+  },
+  {
+    description:
+      'The ways in which the property provides guests with the ability to access the internet.',
+  },
+)
+
+export const EcoCertificationSchema = t.Object(
+  {
+    awarded: t.Optional(
+      t.Boolean({ description: 'Whether the eco certificate was awarded or not.' }),
+    ),
+    awardedException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Awarded exception.', default: undefined },
+      ),
+    ),
+    ecoCertificate: t.Optional(
+      t.UnionEnum(
+        [
+          'ECO_CERTIFICATE_UNSPECIFIED',
+          'ISO14001',
+          'ISO50001',
+          'ASIAN_ECOTOURISM',
+          'BIOSPHERE_RESPOSNIBLE_TOURISM',
+          'BUREAU_VERITAS',
+          'CONTROL_UNION',
+          'EARTHCHECK',
+          'ECO_CERTIFICATION_MALTA',
+          'ECOTOURISM_AUSTRALIAS_ECO',
+          'GREAT_GREEN_DEAL',
+          'GREEN_GLOBE',
+          'GREEN_GROWTH2050',
+          'GREEN_KEY',
+          'GREEN_KEY_ECO_RATING',
+          'GREEN_SEAL',
+          'GREEN_STAR',
+          'GREEN_TOURISM_ACTIVE',
+          'HILTON_LIGHTSTAY',
+          'HOSTELLING_INTERNATIONALS_QUALITY_AND_SUSTAINABILITY',
+          'HOTELES_MAS_VERDES',
+          'NORDIC_SWAN_ECOLABEL',
+          'PREFERRED_BY_NATURE_SUSTAINABLE_TOURISM',
+          'SUSTAINABLE_TRAVEL_IRELAND',
+          'TOF_TIGERS_INITITIVES_PUG',
+          'TRAVELIFE',
+          'UNITED_CERTIFICATION_SYSTEMS_LIMITED',
+          'VIREO_SRL',
+        ],
+        { description: 'Required. The eco certificate.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'An eco certificate awarded to the hotel.' },
+)
+
+export const EnergyEfficiencySchema = t.Object(
+  {
+    carbonFreeEnergySources: t.Optional(
+      t.Boolean({
+        description:
+          'Carbon free energy sources. Property sources carbon-free electricity via at least one of the following methods: on-site clean energy generation, power purchase agreement(s) with clean energy generators, green power provided by electricity supplier, or purchases of Energy Attribute Certificates (such as Renewable Energy Certificates or Guarantees of Origin).',
+      }),
+    ),
+    carbonFreeEnergySourcesException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Carbon free energy sources exception.', default: undefined },
+      ),
+    ),
+    energyConservationProgram: t.Optional(
+      t.Boolean({
+        description:
+          'Energy conservation program. The property tracks corporate-level Scope 1 and 2 GHG emissions, and Scope 3 emissions if available. The property has a commitment to implement initiatives that reduce GHG emissions year over year. The property has shown an absolute reduction in emissions for at least 2 years. Emissions are either verfied by a third-party and/or published in external communications.',
+      }),
+    ),
+    energyConservationProgramException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Energy conservation program exception.', default: undefined },
+      ),
+    ),
+    energyEfficientHeatingAndCoolingSystems: t.Optional(
+      t.Boolean({
+        description:
+          "Energy efficient heating and cooling systems. The property doesn't use chlorofluorocarbon (CFC)-based refrigerants in heating, ventilating, and air-conditioning systems unless a third-party audit shows it's not economically feasible. The CFC-based refrigerants which are used should have a Global Warming Potential (GWP) ≤ 10. The property uses occupancy sensors on HVAC systems in back-of-house spaces, meeting rooms, and other low-traffic areas.",
+      }),
+    ),
+    energyEfficientHeatingAndCoolingSystemsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        {
+          description: 'Energy efficient heating and cooling systems exception.',
+          default: undefined,
+        },
+      ),
+    ),
+    energyEfficientLighting: t.Optional(
+      t.Boolean({
+        description:
+          "Energy efficient lighting. At least 75% of the property's lighting is energy efficient, using lighting that is more than 45 lumens per watt – typically LED or CFL lightbulbs.",
+      }),
+    ),
+    energyEfficientLightingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Energy efficient lighting exception.', default: undefined },
+      ),
+    ),
+    energySavingThermostats: t.Optional(
+      t.Boolean({
+        description:
+          'Energy saving thermostats. The property installed energy-saving thermostats throughout the building to conserve energy when rooms or areas are not in use. Energy-saving thermostats are devices that control heating/cooling in the building by learning temperature preferences and automatically adjusting to energy-saving temperatures as the default. The thermostats are automatically set to a temperature between 68-78 degrees F (20-26 °C), depending on seasonality. In the winter, set the thermostat to 68°F (20°C) when the room is occupied, lowering room temperature when unoccupied. In the summer, set the thermostat to 78°F (26°C) when the room is occupied.',
+      }),
+    ),
+    energySavingThermostatsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Energy saving thermostats exception.', default: undefined },
+      ),
+    ),
+    greenBuildingDesign: t.ReadonlyOptional(
+      t.Boolean({
+        description: 'Output only. Green building design. True if BREEAM-* or LEED-* certified.',
+        readOnly: true,
+      }),
+    ),
+    greenBuildingDesignException: t.ReadonlyOptional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        {
+          description: 'Output only. Green building design exception.',
+          readOnly: true,
+          default: undefined,
+        },
+      ),
+    ),
+    independentOrganizationAuditsEnergyUse: t.Optional(
+      t.Boolean({
+        description:
+          'Independent organization audits energy use. The property conducts an energy audit at least every 5 years, the results of which are either verified by a third-party and/or published in external communications. An energy audit is a detailed assessment of the facility which provides recommendations to existing operations and procedures to improve energy efficiency, available incentives or rebates,and opportunities for improvements through renovations or upgrades. Examples of organizations that conduct credible third party audits include: Engie Impact, DNV GL (EU), Dexma, and local utility providers (they often provide energy and water audits).',
+      }),
+    ),
+    independentOrganizationAuditsEnergyUseException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        {
+          description: 'Independent organization audits energy use exception.',
+          default: undefined,
+        },
+      ),
+    ),
+  },
+  { description: 'Energy efficiency practices implemented at the hotel.' },
+)
+
+export const EnhancedCleaningSchema = t.Object(
+  {
+    commercialGradeDisinfectantCleaning: t.Optional(
+      t.Boolean({ description: 'Commercial-grade disinfectant used to clean the property.' }),
+    ),
+    commercialGradeDisinfectantCleaningException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Commercial grade disinfectant cleaning exception.', default: undefined },
+      ),
+    ),
+    commonAreasEnhancedCleaning: t.Optional(
+      t.Boolean({ description: 'Enhanced cleaning of common areas.' }),
+    ),
+    commonAreasEnhancedCleaningException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Common areas enhanced cleaning exception.', default: undefined },
+      ),
+    ),
+    employeesTrainedCleaningProcedures: t.Optional(
+      t.Boolean({ description: 'Employees trained in COVID-19 cleaning procedures.' }),
+    ),
+    employeesTrainedCleaningProceduresException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Employees trained cleaning procedures exception.', default: undefined },
+      ),
+    ),
+    employeesTrainedThoroughHandWashing: t.Optional(
+      t.Boolean({ description: 'Employees trained in thorough hand-washing.' }),
+    ),
+    employeesTrainedThoroughHandWashingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Employees trained thorough hand washing exception.', default: undefined },
+      ),
+    ),
+    employeesWearProtectiveEquipment: t.Optional(
+      t.Boolean({ description: 'Employees wear masks, face shields, and/or gloves.' }),
+    ),
+    employeesWearProtectiveEquipmentException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Employees wear protective equipment exception.', default: undefined },
+      ),
+    ),
+    guestRoomsEnhancedCleaning: t.Optional(
+      t.Boolean({ description: 'Enhanced cleaning of guest rooms.' }),
+    ),
+    guestRoomsEnhancedCleaningException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Guest rooms enhanced cleaning exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Enhanced cleaning measures implemented by the hotel during COVID-19.' },
+)
+
+export const FamiliesSchema = t.Object(
+  {
+    babysitting: t.Optional(
+      t.Boolean({
+        description:
+          'Babysitting. Child care that is offered by hotel staffers or coordinated by hotel staffers with local child care professionals. Can be free or for a fee.',
+      }),
+    ),
+    babysittingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Babysitting exception.', default: undefined },
+      ),
+    ),
+    kidsActivities: t.Optional(
+      t.Boolean({
+        description:
+          'Kids activities. Recreational options such as sports, films, crafts and games designed for the enjoyment of children and offered at the hotel. May or may not be supervised. May or may not be at a designated time or place. Cab be free or for a fee.',
+      }),
+    ),
+    kidsActivitiesException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Kids activities exception.', default: undefined },
+      ),
+    ),
+    kidsClub: t.Optional(
+      t.Boolean({
+        description:
+          'Kids club. An organized program of group activities held at the hotel and designed for the enjoyment of children. Facilitated by hotel staff (or staff procured by the hotel) in an area(s) designated for the purpose of entertaining children without their parents. May include games, outings, water sports, team sports, arts and crafts, and films. Usually has set hours. Can be free or for a fee. Also known as Kids Camp or Kids program.',
+      }),
+    ),
+    kidsClubException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Kids club exception.', default: undefined },
+      ),
+    ),
+    kidsFriendly: t.Optional(
+      t.Boolean({
+        description:
+          "Kids friendly. The hotel has one or more special features for families with children, such as reduced rates, child-sized beds, kids' club, babysitting service, or suitable place to play on premises.",
+      }),
+    ),
+    kidsFriendlyException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Kids friendly exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Services and amenities for families and young guests.' },
+)
+
+export const FoodAndDrinkSchema = t.Object(
+  {
+    bar: t.Optional(
+      t.Boolean({
+        description:
+          "Bar. A designated room, lounge or area of an on-site restaurant with seating at a counter behind which a hotel staffer takes the guest's order and provides the requested alcoholic drink. Can be indoors or outdoors. Also known as Pub.",
+      }),
+    ),
+    barException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Bar exception.', default: undefined },
+      ),
+    ),
+    breakfastAvailable: t.Optional(
+      t.Boolean({
+        description:
+          'Breakfast available. The morning meal is offered to all guests. Can be free or for a fee.',
+      }),
+    ),
+    breakfastAvailableException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Breakfast available exception.', default: undefined },
+      ),
+    ),
+    breakfastBuffet: t.Optional(
+      t.Boolean({
+        description:
+          'Breakfast buffet. Breakfast meal service where guests serve themselves from a variety of dishes/foods that are put out on a table.',
+      }),
+    ),
+    breakfastBuffetException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Breakfast buffet exception.', default: undefined },
+      ),
+    ),
+    buffet: t.Optional(
+      t.Boolean({
+        description:
+          'Buffet. A type of meal where guests serve themselves from a variety of dishes/foods that are put out on a table. Includes lunch and/or dinner meals. A breakfast-only buffet is not sufficient.',
+      }),
+    ),
+    buffetException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Buffet exception.', default: undefined },
+      ),
+    ),
+    dinnerBuffet: t.Optional(
+      t.Boolean({
+        description:
+          'Dinner buffet. Dinner meal service where guests serve themselves from a variety of dishes/foods that are put out on a table.',
+      }),
+    ),
+    dinnerBuffetException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Dinner buffet exception.', default: undefined },
+      ),
+    ),
+    freeBreakfast: t.Optional(
+      t.Boolean({
+        description:
+          'Free breakfast. Breakfast is offered for free to all guests. Does not apply if limited to certain room packages.',
+      }),
+    ),
+    freeBreakfastException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Free breakfast exception.', default: undefined },
+      ),
+    ),
+    restaurant: t.Optional(
+      t.Boolean({
+        description:
+          'Restaurant. A business onsite at the hotel that is open to the public as well as guests, and offers meals and beverages to consume at tables or counters. May or may not include table service. Also known as cafe, buffet, eatery. A "breakfast room" where the hotel serves breakfast only to guests (not the general public) does not count as a restaurant.',
+      }),
+    ),
+    restaurantException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Restaurant exception.', default: undefined },
+      ),
+    ),
+    restaurantsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'Restaurants count. The number of restaurants at the hotel.',
+      }),
+    ),
+    restaurantsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Restaurants count exception.', default: undefined },
+      ),
+    ),
+    roomService: t.Optional(
+      t.Boolean({
+        description:
+          "Room service. A hotel staffer delivers meals prepared onsite to a guest's room as per their request. May or may not be available during specific hours. Services should be available to all guests (not based on rate/room booked/reward program, etc).",
+      }),
+    ),
+    roomServiceException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Room service exception.', default: undefined },
+      ),
+    ),
+    tableService: t.Optional(
+      t.Boolean({
+        description:
+          "Table service. A restaurant in which a staff member is assigned to a guest's table to take their order, deliver and clear away food, and deliver the bill, if applicable. Also known as sit-down restaurant.",
+      }),
+    ),
+    tableServiceException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Table service exception.', default: undefined },
+      ),
+    ),
+    twentyFourHourRoomService: t.Optional(
+      t.Boolean({ description: '24hr room service. Room service is available 24 hours a day.' }),
+    ),
+    twentyFourHourRoomServiceException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: '24hr room service exception.', default: undefined },
+      ),
+    ),
+    vendingMachine: t.Optional(
+      t.Boolean({
+        description:
+          'Vending machine. A glass-fronted mechanized cabinet displaying and dispensing snacks and beverages for purchase by coins, paper money and/or credit cards.',
+      }),
+    ),
+    vendingMachineException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Vending machine exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Meals, snacks, and beverages available at the property.' },
+)
+
+export const LivingAreaAccessibilitySchema = t.Object(
+  {
+    adaCompliantUnit: t.Optional(
+      t.Boolean({
+        description:
+          'ADA compliant unit. A guestroom designed to accommodate the physical challenges of a guest with mobility and/or auditory and/or visual issues, as determined by legislative policy. Usually features enlarged doorways, roll-in showers with seats, bathroom grab bars, and communication equipment for the hearing and sight challenged.',
+      }),
+    ),
+    adaCompliantUnitException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'ADA compliant unit exception.', default: undefined },
+      ),
+    ),
+    hearingAccessibleDoorbell: t.Optional(
+      t.Boolean({
+        description:
+          'Hearing-accessible doorbell. A visual indicator(s) of a knock or ring at the door.',
+      }),
+    ),
+    hearingAccessibleDoorbellException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Hearing-accessible doorbell exception.', default: undefined },
+      ),
+    ),
+    hearingAccessibleFireAlarm: t.Optional(
+      t.Boolean({
+        description:
+          'Hearing-accessible fire alarm. A device that gives warning of a fire through flashing lights.',
+      }),
+    ),
+    hearingAccessibleFireAlarmException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Hearing-accessible fire alarm exception.', default: undefined },
+      ),
+    ),
+    hearingAccessibleUnit: t.Optional(
+      t.Boolean({
+        description:
+          'Hearing-accessible unit. A guestroom designed to accommodate the physical challenges of a guest with auditory issues.',
+      }),
+    ),
+    hearingAccessibleUnitException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Hearing-accessible unit exception.', default: undefined },
+      ),
+    ),
+    mobilityAccessibleBathtub: t.Optional(
+      t.Boolean({
+        description:
+          'Mobility-accessible bathtub. A bathtub that accomodates the physically challenged with additional railings or hand grips, a transfer seat or lift, and/or a door to enable walking into the tub.',
+      }),
+    ),
+    mobilityAccessibleBathtubException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Mobility-accessible bathtub exception.', default: undefined },
+      ),
+    ),
+    mobilityAccessibleShower: t.Optional(
+      t.Boolean({
+        description:
+          'Mobility-accessible shower. A shower with an enlarged door or access point to accommodate a wheelchair or a waterproof seat for the physically challenged.',
+      }),
+    ),
+    mobilityAccessibleShowerException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Mobility-accessible shower exception.', default: undefined },
+      ),
+    ),
+    mobilityAccessibleToilet: t.Optional(
+      t.Boolean({
+        description:
+          'Mobility-accessible toilet. A toilet with a higher seat, grab bars, and/or a larger area around it to accommodate the physically challenged.',
+      }),
+    ),
+    mobilityAccessibleToiletException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Mobility-accessible toilet exception.', default: undefined },
+      ),
+    ),
+    mobilityAccessibleUnit: t.Optional(
+      t.Boolean({
+        description:
+          'Mobility-accessible unit. A guestroom designed to accommodate the physical challenges of a guest with mobility and/or auditory and/or visual issues. Usually features enlarged doorways, roll-in showers with seats, bathroom grab bars, and communication equipment for the hearing and sight challenged.',
+      }),
+    ),
+    mobilityAccessibleUnitException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Mobility-accessible unit exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Accessibility features of the living area.' },
+)
+
+export const LivingAreaEatingSchema = t.Object(
+  {
+    coffeeMaker: t.Optional(
+      t.Boolean({
+        description:
+          'Coffee maker. An electric appliance that brews coffee by heating and forcing water through ground coffee.',
+      }),
+    ),
+    coffeeMakerException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Coffee maker exception.', default: undefined },
+      ),
+    ),
+    cookware: t.Optional(
+      t.Boolean({
+        description:
+          'Cookware. Kitchen pots, pans and utensils used in connection with the preparation of food.',
+      }),
+    ),
+    cookwareException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Cookware exception.', default: undefined },
+      ),
+    ),
+    dishwasher: t.Optional(
+      t.Boolean({
+        description:
+          'Dishwasher. A counter-height electrical cabinet containing racks for dirty dishware, cookware and cutlery, and a dispenser for soap built into the pull-down door. The cabinet is attached to the plumbing system to facilitate the automatic cleaning of its contents.',
+      }),
+    ),
+    dishwasherException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Dishwasher exception.', default: undefined },
+      ),
+    ),
+    indoorGrill: t.Optional(
+      t.Boolean({
+        description:
+          'Indoor grill. Metal grates built into an indoor cooktop on which food is cooked over an open flame or electric heat source.',
+      }),
+    ),
+    indoorGrillException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Indoor grill exception.', default: undefined },
+      ),
+    ),
+    kettle: t.Optional(
+      t.Boolean({
+        description:
+          'Kettle. A covered container with a handle and a spout used for boiling water.',
+      }),
+    ),
+    kettleException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Kettle exception.', default: undefined },
+      ),
+    ),
+    kitchenAvailable: t.Optional(
+      t.Boolean({
+        description:
+          'Kitchen available. An area of the guestroom designated for the preparation and storage of food via the presence of a refrigerator, cook top, oven and sink, as well as cutlery, dishes and cookware. Usually includes small appliances such a coffee maker and a microwave. May or may not include an automatic dishwasher.',
+      }),
+    ),
+    kitchenAvailableException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Kitchen available exception.', default: undefined },
+      ),
+    ),
+    microwave: t.Optional(
+      t.Boolean({
+        description:
+          'Microwave. An electric oven that quickly cooks and heats food by microwave energy. Smaller than a standing or wall mounted oven. Usually placed on a kitchen counter, a shelf or tabletop or mounted above a cooktop.',
+      }),
+    ),
+    microwaveException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Microwave exception.', default: undefined },
+      ),
+    ),
+    minibar: t.Optional(
+      t.Boolean({
+        description:
+          'Minibar. A small refrigerated cabinet in the guestroom containing bottles/cans of soft drinks, mini bottles of alcohol, and snacks. The items are most commonly available for a fee.',
+      }),
+    ),
+    minibarException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Minibar exception.', default: undefined },
+      ),
+    ),
+    outdoorGrill: t.Optional(
+      t.Boolean({
+        description:
+          'Outdoor grill. Metal grates on which food is cooked over an open flame or electric heat source. Part of an outdoor apparatus that supports the grates. Also known as barbecue grill or barbecue.',
+      }),
+    ),
+    outdoorGrillException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Outdoor grill exception.', default: undefined },
+      ),
+    ),
+    oven: t.Optional(
+      t.Boolean({
+        description:
+          'Oven. A temperature controlled, heated metal cabinet powered by gas or electricity in which food is placed for the purpose of cooking or reheating.',
+      }),
+    ),
+    ovenException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Oven exception.', default: undefined },
+      ),
+    ),
+    refrigerator: t.Optional(
+      t.Boolean({
+        description:
+          'Refrigerator. A large, climate-controlled electrical cabinet with vertical doors. Built for the purpose of chilling and storing perishable foods.',
+      }),
+    ),
+    refrigeratorException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Refrigerator exception.', default: undefined },
+      ),
+    ),
+    sink: t.Optional(
+      t.Boolean({
+        description:
+          'Sink. A basin with a faucet attached to a water source and used for the purpose of washing and rinsing.',
+      }),
+    ),
+    sinkException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Sink exception.', default: undefined },
+      ),
+    ),
+    snackbar: t.Optional(
+      t.Boolean({
+        description:
+          'Snackbar. A small cabinet in the guestroom containing snacks. The items are most commonly available for a fee.',
+      }),
+    ),
+    snackbarException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Snackbar exception.', default: undefined },
+      ),
+    ),
+    stove: t.Optional(
+      t.Boolean({
+        description:
+          'Stove. A kitchen appliance powered by gas or electricity for the purpose of creating a flame or hot surface on which pots of food can be cooked. Also known as cooktop or hob.',
+      }),
+    ),
+    stoveException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Stove exception.', default: undefined },
+      ),
+    ),
+    teaStation: t.Optional(
+      t.Boolean({
+        description:
+          'Tea station. A small area with the supplies needed to heat water and make tea.',
+      }),
+    ),
+    teaStationException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Tea station exception.', default: undefined },
+      ),
+    ),
+    toaster: t.Optional(
+      t.Boolean({
+        description:
+          'Toaster. A small, temperature controlled electric appliance with rectangular slots at the top that are lined with heated coils for the purpose of browning slices of bread products.',
+      }),
+    ),
+    toasterException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Toaster exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Information about eating features in the living area.' },
+)
+
+export const LivingAreaFeaturesSchema = t.Object(
+  {
+    airConditioning: t.Optional(
+      t.Boolean({
+        description:
+          'Air conditioning. An electrical machine used to cool the temperature of the guestroom.',
+      }),
+    ),
+    airConditioningException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Air conditioning exception.', default: undefined },
+      ),
+    ),
+    bathtub: t.Optional(
+      t.Boolean({
+        description:
+          'Bathtub. A fixed plumbing feature set on the floor and consisting of a large container that accommodates the body of an adult for the purpose of seated bathing. Includes knobs or fixtures to control the temperature of the water, a faucet through which the water flows, and a drain that can be closed for filling and opened for draining.',
+      }),
+    ),
+    bathtubException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Bathtub exception.', default: undefined },
+      ),
+    ),
+    bidet: t.Optional(
+      t.Boolean({
+        description:
+          'Bidet. A plumbing fixture attached to a toilet or a low, fixed sink designed for the purpose of washing after toilet use.',
+      }),
+    ),
+    bidetException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Bidet exception.', default: undefined },
+      ),
+    ),
+    dryer: t.Optional(
+      t.Boolean({ description: 'Dryer. An electrical machine designed to dry clothing.' }),
+    ),
+    dryerException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Dryer exception.', default: undefined },
+      ),
+    ),
+    electronicRoomKey: t.Optional(
+      t.Boolean({
+        description:
+          'Electronic room key. A card coded by the check-in computer that is read by the lock on the hotel guestroom door to allow for entry.',
+      }),
+    ),
+    electronicRoomKeyException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Electronic room key exception.', default: undefined },
+      ),
+    ),
+    fireplace: t.Optional(
+      t.Boolean({
+        description:
+          'Fireplace. A framed opening (aka hearth) at the base of a chimney in which logs or an electrical fire feature are burned to provide a relaxing ambiance or to heat the room. Often made of bricks or stone.',
+      }),
+    ),
+    fireplaceException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Fireplace exception.', default: undefined },
+      ),
+    ),
+    hairdryer: t.Optional(
+      t.Boolean({
+        description:
+          "Hairdryer. A handheld electric appliance that blows temperature-controlled air for the purpose of drying wet hair. Can be mounted to a bathroom wall or a freestanding device stored in the guestroom's bathroom or closet.",
+      }),
+    ),
+    hairdryerException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Hairdryer exception.', default: undefined },
+      ),
+    ),
+    heating: t.Optional(
+      t.Boolean({
+        description:
+          'Heating. An electrical machine used to warm the temperature of the guestroom.',
+      }),
+    ),
+    heatingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Heating exception.', default: undefined },
+      ),
+    ),
+    inunitSafe: t.Optional(
+      t.Boolean({
+        description:
+          'In-unit safe. A strong fireproof cabinet with a programmable lock, used for the protected storage of valuables in a guestroom. Often built into a closet.',
+      }),
+    ),
+    inunitSafeException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'In-unit safe exception.', default: undefined },
+      ),
+    ),
+    inunitWifiAvailable: t.Optional(
+      t.Boolean({
+        description:
+          'In-unit Wifi available. Guests can wirelessly connect to the Internet in the guestroom. Can be free or for a fee.',
+      }),
+    ),
+    inunitWifiAvailableException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'In-unit Wifi available exception.', default: undefined },
+      ),
+    ),
+    ironingEquipment: t.Optional(
+      t.Boolean({
+        description:
+          'Ironing equipment. A device, usually with a flat metal base, that is heated to smooth, finish, or press clothes and a flat, padded, cloth-covered surface on which the clothes are worked.',
+      }),
+    ),
+    ironingEquipmentException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Ironing equipment exception.', default: undefined },
+      ),
+    ),
+    payPerViewMovies: t.Optional(
+      t.Boolean({
+        description:
+          'Pay per view movies. Televisions with channels that offer films that can be viewed for a fee, and have an interface to allow the viewer to accept the terms and approve payment.',
+      }),
+    ),
+    payPerViewMoviesException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Pay per view movies exception.', default: undefined },
+      ),
+    ),
+    privateBathroom: t.Optional(
+      t.Boolean({
+        description:
+          'Private bathroom. A bathroom designated for the express use of the guests staying in a specific guestroom.',
+      }),
+    ),
+    privateBathroomException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Private bathroom exception.', default: undefined },
+      ),
+    ),
+    shower: t.Optional(
+      t.Boolean({
+        description:
+          "Shower. A fixed plumbing fixture for standing bathing that features a tall spray spout or faucet through which water flows, a knob or knobs that control the water's temperature, and a drain in the floor.",
+      }),
+    ),
+    showerException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Shower exception.', default: undefined },
+      ),
+    ),
+    toilet: t.Optional(
+      t.Boolean({
+        description:
+          'Toilet. A fixed bathroom feature connected to a sewer or septic system and consisting of a water-flushed bowl with a seat, as well as a device that elicites the water-flushing action. Used for the process and disposal of human waste.',
+      }),
+    ),
+    toiletException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Toilet exception.', default: undefined },
+      ),
+    ),
+    tv: t.Optional(t.Boolean({ description: 'TV. A television is available in the guestroom.' })),
+    tvCasting: t.Optional(
+      t.Boolean({
+        description:
+          "TV casting. A television equipped with a device through which the video entertainment accessed on a personal computer, phone or tablet can be wirelessly delivered to and viewed on the guestroom's television.",
+      }),
+    ),
+    tvCastingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'TV exception.', default: undefined },
+      ),
+    ),
+    tvException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'TV exception.', default: undefined },
+      ),
+    ),
+    tvStreaming: t.Optional(
+      t.Boolean({
+        description:
+          'TV streaming. Televisions that embed a range of web-based apps to allow for watching media from those apps.',
+      }),
+    ),
+    tvStreamingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'TV streaming exception.', default: undefined },
+      ),
+    ),
+    universalPowerAdapters: t.Optional(
+      t.Boolean({
+        description:
+          'Universal power adapters. A power supply for electronic devices which plugs into a wall for the purpose of converting AC to a single DC voltage. Also know as AC adapter or charger.',
+      }),
+    ),
+    universalPowerAdaptersException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Universal power adapters exception.', default: undefined },
+      ),
+    ),
+    washer: t.Optional(
+      t.Boolean({
+        description:
+          'Washer. An electrical machine connected to a running water source designed to launder clothing.',
+      }),
+    ),
+    washerException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Washer exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Features in the living area.' },
+)
+
+export const LivingAreaLayoutSchema = t.Object(
+  {
+    balcony: t.Optional(
+      t.Boolean({
+        description:
+          'Balcony. An outdoor platform attached to a building and surrounded by a short wall, fence or other safety railing. The balcony is accessed through a door in a guestroom or suite and is for use by the guest staying in that room. May or may not include seating or outdoor furniture. Is not located on the ground floor. Also lanai.',
+      }),
+    ),
+    balconyException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Balcony exception.', default: undefined },
+      ),
+    ),
+    livingAreaSqMeters: t.Optional(
+      t.Number({
+        format: 'float',
+        description:
+          "Living area sq meters. The measurement in meters of the area of a guestroom's living space.",
+      }),
+    ),
+    livingAreaSqMetersException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Living area sq meters exception.', default: undefined },
+      ),
+    ),
+    loft: t.Optional(
+      t.Boolean({
+        description:
+          'Loft. A three-walled upper area accessed by stairs or a ladder that overlooks the lower area of a room.',
+      }),
+    ),
+    loftException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Loft exception.', default: undefined },
+      ),
+    ),
+    nonSmoking: t.Optional(
+      t.Boolean({
+        description:
+          'Non smoking. A guestroom in which the smoking of cigarettes, cigars and pipes is prohibited.',
+      }),
+    ),
+    nonSmokingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Non smoking exception.', default: undefined },
+      ),
+    ),
+    patio: t.Optional(
+      t.Boolean({
+        description:
+          'Patio. A paved, outdoor area with seating attached to and accessed through a ground-floor guestroom for use by the occupants of the guestroom.',
+      }),
+    ),
+    patioException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Patio exception.', default: undefined },
+      ),
+    ),
+    stairs: t.Optional(
+      t.Boolean({
+        description:
+          'Stairs. There are steps leading from one level or story to another in the unit.',
+      }),
+    ),
+    stairsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Stairs exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Information about the layout of the living area.' },
+)
+
+export const LivingAreaSleepingSchema = t.Object(
+  {
+    bedsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Beds count. The number of permanent beds present in a guestroom. Does not include rollaway beds, cribs or sofabeds.',
+      }),
+    ),
+    bedsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Beds count exception.', default: undefined },
+      ),
+    ),
+    bunkBedsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Bunk beds count. The number of furniture pieces in which one framed mattress is fixed directly above another by means of a physical frame. This allows one person(s) to sleep in the bottom bunk and one person(s) to sleep in the top bunk. Also known as double decker bed.',
+      }),
+    ),
+    bunkBedsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Bunk beds count exception.', default: undefined },
+      ),
+    ),
+    cribsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Cribs count. The number of small beds for an infant or toddler that the guestroom can obtain. The bed is surrounded by a high railing to prevent the child from falling or climbing out of the bed',
+      }),
+    ),
+    cribsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Cribs count exception.', default: undefined },
+      ),
+    ),
+    doubleBedsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Double beds count. The number of medium beds measuring 53"W x 75"L (135cm x 191cm). Also known as full size bed.',
+      }),
+    ),
+    doubleBedsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Double beds count exception.', default: undefined },
+      ),
+    ),
+    featherPillows: t.Optional(
+      t.Boolean({
+        description:
+          'Feather pillows. The option for guests to obtain bed pillows that are stuffed with the feathers and down of ducks or geese.',
+      }),
+    ),
+    featherPillowsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Feather pillows exception.', default: undefined },
+      ),
+    ),
+    hypoallergenicBedding: t.Optional(
+      t.Boolean({
+        description:
+          'Hypoallergenic bedding. Bedding such as linens, pillows, mattress covers and/or mattresses that are made of materials known to be resistant to allergens such as mold, dust and dander.',
+      }),
+    ),
+    hypoallergenicBeddingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Hypoallergenic bedding exception.', default: undefined },
+      ),
+    ),
+    kingBedsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'King beds count. The number of large beds measuring 76"W x 80"L (193cm x 102cm). Most often meant to accompany two people. Includes California king and super king.',
+      }),
+    ),
+    kingBedsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'King beds count exception.', default: undefined },
+      ),
+    ),
+    memoryFoamPillows: t.Optional(
+      t.Boolean({
+        description:
+          'Memory foam pillows. The option for guests to obtain bed pillows that are stuffed with a man-made foam that responds to body heat by conforming to the body closely, and then recovers its shape when the pillow cools down.',
+      }),
+    ),
+    memoryFoamPillowsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Memory foam pillows exception.', default: undefined },
+      ),
+    ),
+    otherBedsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Other beds count. The number of beds that are not standard mattress and boxspring setups such as Japanese tatami mats, trundle beds, air mattresses and cots.',
+      }),
+    ),
+    otherBedsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Other beds count exception.', default: undefined },
+      ),
+    ),
+    queenBedsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Queen beds count. The number of medium-large beds measuring 60"W x 80"L (152cm x 102cm).',
+      }),
+    ),
+    queenBedsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Queen beds count exception.', default: undefined },
+      ),
+    ),
+    rollAwayBedsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Roll away beds count. The number of mattresses on wheeled frames that can be folded in half and rolled away for easy storage that the guestroom can obtain upon request.',
+      }),
+    ),
+    rollAwayBedsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Roll away beds count exception.', default: undefined },
+      ),
+    ),
+    singleOrTwinBedsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Single or twin count beds. The number of smaller beds measuring 38"W x 75"L (97cm x 191cm) that can accommodate one adult.',
+      }),
+    ),
+    singleOrTwinBedsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Single or twin beds count exception.', default: undefined },
+      ),
+    ),
+    sofaBedsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Sofa beds count. The number of specially designed sofas that can be made to serve as a bed by lowering its hinged upholstered back to horizontal position or by pulling out a concealed mattress.',
+      }),
+    ),
+    sofaBedsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Sofa beds count exception.', default: undefined },
+      ),
+    ),
+    syntheticPillows: t.Optional(
+      t.Boolean({
+        description:
+          'Synthetic pillows. The option for guests to obtain bed pillows stuffed with polyester material crafted to reproduce the feel of a pillow stuffed with down and feathers.',
+      }),
+    ),
+    syntheticPillowsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Synthetic pillows exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Information about sleeping features in the living area.' },
+)
+
+export const LivingAreaSchema = t.Object(
+  {
+    accessibility: t.Optional(LivingAreaAccessibilitySchema),
+    eating: t.Optional(LivingAreaEatingSchema),
+    features: t.Optional(LivingAreaFeaturesSchema),
+    layout: t.Optional(LivingAreaLayoutSchema),
+    sleeping: t.Optional(LivingAreaSleepingSchema),
+  },
+  {
+    description:
+      'An individual room, such as kitchen, bathroom, bedroom, within a bookable guest unit.',
+  },
+)
+
+export const ViewsFromUnitSchema = t.Object(
+  {
+    beachView: t.Optional(
+      t.Boolean({
+        description:
+          'Beach view. A guestroom that features a window through which guests can see the beach.',
+      }),
+    ),
+    beachViewException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Beach view exception.', default: undefined },
+      ),
+    ),
+    cityView: t.Optional(
+      t.Boolean({
+        description:
+          'City view. A guestroom that features a window through which guests can see the buildings, parks and/or streets of the city.',
+      }),
+    ),
+    cityViewException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'City view exception.', default: undefined },
+      ),
+    ),
+    gardenView: t.Optional(
+      t.Boolean({
+        description:
+          'Garden view. A guestroom that features a window through which guests can see a garden.',
+      }),
+    ),
+    gardenViewException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Garden view exception.', default: undefined },
+      ),
+    ),
+    lakeView: t.Optional(t.Boolean({ description: 'Lake view.' })),
+    lakeViewException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Lake view exception.', default: undefined },
+      ),
+    ),
+    landmarkView: t.Optional(
+      t.Boolean({
+        description:
+          'Landmark view. A guestroom that features a window through which guests can see a landmark such as the countryside, a golf course, the forest, a park, a rain forst, a mountain or a slope.',
+      }),
+    ),
+    landmarkViewException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Landmark view exception.', default: undefined },
+      ),
+    ),
+    oceanView: t.Optional(
+      t.Boolean({
+        description:
+          'Ocean view. A guestroom that features a window through which guests can see the ocean.',
+      }),
+    ),
+    oceanViewException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Ocean view exception.', default: undefined },
+      ),
+    ),
+    poolView: t.Optional(
+      t.Boolean({
+        description:
+          "Pool view. A guestroom that features a window through which guests can see the hotel's swimming pool.",
+      }),
+    ),
+    poolViewException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Pool view exception.', default: undefined },
+      ),
+    ),
+    valleyView: t.Optional(
+      t.Boolean({
+        description:
+          'Valley view. A guestroom that features a window through which guests can see over a valley.',
+      }),
+    ),
+    valleyViewException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Valley view exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Views available from the guest unit itself.' },
+)
+
+export const GuestUnitFeaturesSchema = t.Object(
+  {
+    bungalowOrVilla: t.Optional(
+      t.Boolean({
+        description:
+          'Bungalow or villa. An independent structure that is part of a hotel or resort that is rented to one party for a vacation stay. The hotel or resort may be completely comprised of bungalows or villas, or they may be one of several guestroom options. Guests in the bungalows or villas most often have the same, if not more, amenities and services offered to guests in other guestroom types.',
+      }),
+    ),
+    bungalowOrVillaException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Bungalow or villa exception.', default: undefined },
+      ),
+    ),
+    connectingUnitAvailable: t.Optional(
+      t.Boolean({
+        description:
+          'Connecting unit available. A guestroom type that features access to an adjacent guestroom for the purpose of booking both rooms. Most often used by families who need more than one room to accommodate the number of people in their group.',
+      }),
+    ),
+    connectingUnitAvailableException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Connecting unit available exception.', default: undefined },
+      ),
+    ),
+    executiveFloor: t.Optional(
+      t.Boolean({
+        description:
+          "Executive floor. A floor of the hotel where the guestrooms are only bookable by members of the hotel's frequent guest membership program. Benefits of this room class include access to a designated lounge which may or may not feature free breakfast, cocktails or other perks specific to members of the program.",
+      }),
+    ),
+    executiveFloorException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Executive floor exception.', default: undefined },
+      ),
+    ),
+    maxAdultOccupantsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Max adult occupants count. The total number of adult guests allowed to stay overnight in the guestroom.',
+      }),
+    ),
+    maxAdultOccupantsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Max adult occupants count exception.', default: undefined },
+      ),
+    ),
+    maxChildOccupantsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Max child occupants count. The total number of children allowed to stay overnight in the room.',
+      }),
+    ),
+    maxChildOccupantsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Max child occupants count exception.', default: undefined },
+      ),
+    ),
+    maxOccupantsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Max occupants count. The total number of guests allowed to stay overnight in the guestroom.',
+      }),
+    ),
+    maxOccupantsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Max occupants count exception.', default: undefined },
+      ),
+    ),
+    privateHome: t.Optional(
+      t.Boolean({
+        description:
+          "Private home. A privately owned home (house, townhouse, apartment, cabin, bungalow etc) that may or not serve as the owner's residence, but is rented out in its entirety or by the room(s) to paying guest(s) for vacation stays. Not for lease-based, long-term residency.",
+      }),
+    ),
+    privateHomeException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Private home exception.', default: undefined },
+      ),
+    ),
+    suite: t.Optional(
+      t.Boolean({
+        description:
+          'Suite. A guestroom category that implies both a bedroom area and a separate living area. There may or may not be full walls and doors separating the two areas, but regardless, they are very distinct. Does not mean a couch or chair in a bedroom.',
+      }),
+    ),
+    suiteException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Suite exception.', default: undefined },
+      ),
+    ),
+    tier: t.Optional(
+      t.UnionEnum(['UNIT_TIER_UNSPECIFIED', 'STANDARD_UNIT', 'DELUXE_UNIT'], {
+        description:
+          'Tier. Classification of the unit based on available features/amenities. A non-standard tier is only permitted if at least one other unit type falls under the standard tier.',
+        default: undefined,
+      }),
+    ),
+    tierException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Tier exception.', default: undefined },
+      ),
+    ),
+    totalLivingAreas: t.Optional(LivingAreaSchema),
+    views: t.Optional(ViewsFromUnitSchema),
+  },
+  { description: 'Features and available amenities in the guest unit.' },
+)
+
+export const GuestUnitTypeSchema = t.Object(
+  {
+    codes: t.Optional(
+      t.Array(t.String(), {
+        description:
+          'Required. Unit or room code identifiers for a single GuestUnitType. Each code must be unique within a Lodging instance.',
+      }),
+    ),
+    features: t.Optional(GuestUnitFeaturesSchema),
+    label: t.Optional(
+      t.String({
+        description:
+          'Required. Short, English label or name of the GuestUnitType. Target <50 chars.',
+      }),
+    ),
+  },
+  { description: 'A specific type of unit primarily defined by its features.' },
+)
+
+export const IncreasedFoodSafetySchema = t.Object(
+  {
+    diningAreasAdditionalSanitation: t.Optional(
+      t.Boolean({ description: 'Additional sanitation in dining areas.' }),
+    ),
+    diningAreasAdditionalSanitationException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Dining areas additional sanitation exception.', default: undefined },
+      ),
+    ),
+    disposableFlatware: t.Optional(t.Boolean({ description: 'Disposable flatware.' })),
+    disposableFlatwareException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Disposable flatware exception.', default: undefined },
+      ),
+    ),
+    foodPreparationAndServingAdditionalSafety: t.Optional(
+      t.Boolean({ description: 'Additional safety measures during food prep and serving.' }),
+    ),
+    foodPreparationAndServingAdditionalSafetyException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        {
+          description: 'Food preparation and serving additional safety exception.',
+          default: undefined,
+        },
+      ),
+    ),
+    individualPackagedMeals: t.Optional(t.Boolean({ description: 'Individually-packaged meals.' })),
+    individualPackagedMealsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Individual packaged meals exception.', default: undefined },
+      ),
+    ),
+    singleUseFoodMenus: t.Optional(t.Boolean({ description: 'Single-use menus.' })),
+    singleUseFoodMenusException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Single use food menus exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Increased food safety measures implemented by the hotel during COVID-19.' },
+)
+
+export const MinimizedContactSchema = t.Object(
+  {
+    contactlessCheckinCheckout: t.Optional(
+      t.Boolean({ description: 'No-contact check-in and check-out.' }),
+    ),
+    contactlessCheckinCheckoutException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Contactless check-in check-out exception.', default: undefined },
+      ),
+    ),
+    digitalGuestRoomKeys: t.Optional(
+      t.Boolean({ description: 'Keyless mobile entry to guest rooms.' }),
+    ),
+    digitalGuestRoomKeysException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Digital guest room keys exception.', default: undefined },
+      ),
+    ),
+    housekeepingScheduledRequestOnly: t.Optional(
+      t.Boolean({ description: 'Housekeeping scheduled by request only.' }),
+    ),
+    housekeepingScheduledRequestOnlyException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Housekeeping scheduled request only exception.', default: undefined },
+      ),
+    ),
+    noHighTouchItemsCommonAreas: t.Optional(
+      t.Boolean({ description: 'High-touch items, such as magazines, removed from common areas.' }),
+    ),
+    noHighTouchItemsCommonAreasException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'No high touch items common areas exception.', default: undefined },
+      ),
+    ),
+    noHighTouchItemsGuestRooms: t.Optional(
+      t.Boolean({
+        description: 'High-touch items, such as decorative pillows, removed from guest rooms.',
+      }),
+    ),
+    noHighTouchItemsGuestRoomsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'No high touch items guest rooms exception.', default: undefined },
+      ),
+    ),
+    plasticKeycardsDisinfected: t.Optional(
+      t.Boolean({ description: 'Plastic key cards are disinfected or discarded.' }),
+    ),
+    plasticKeycardsDisinfectedException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Plastic keycards disinfected exception.', default: undefined },
+      ),
+    ),
+    roomBookingsBuffer: t.Optional(
+      t.Boolean({ description: 'Buffer maintained between room bookings.' }),
+    ),
+    roomBookingsBufferException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Room bookings buffer exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Minimized contact measures implemented by the hotel during COVID-19.' },
+)
+
+export const PersonalProtectionSchema = t.Object(
+  {
+    commonAreasOfferSanitizingItems: t.Optional(
+      t.Boolean({
+        description: 'Hand-sanitizer and/or sanitizing wipes are offered in common areas.',
+      }),
+    ),
+    commonAreasOfferSanitizingItemsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Common areas offer sanitizing items exception.', default: undefined },
+      ),
+    ),
+    faceMaskRequired: t.Optional(t.Boolean({ description: 'Masks required on the property.' })),
+    faceMaskRequiredException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Face mask required exception.', default: undefined },
+      ),
+    ),
+    guestRoomHygieneKitsAvailable: t.Optional(
+      t.Boolean({
+        description: 'In-room hygiene kits with masks, hand sanitizer, and/or antibacterial wipes.',
+      }),
+    ),
+    guestRoomHygieneKitsAvailableException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Guest room hygiene kits available exception.', default: undefined },
+      ),
+    ),
+    protectiveEquipmentAvailable: t.Optional(
+      t.Boolean({ description: 'Masks and/or gloves available for guests.' }),
+    ),
+    protectiveEquipmentAvailableException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Protective equipment available exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Personal protection measures implemented by the hotel during COVID-19.' },
+)
+
+export const PhysicalDistancingSchema = t.Object(
+  {
+    commonAreasPhysicalDistancingArranged: t.Optional(
+      t.Boolean({ description: 'Common areas arranged to maintain physical distancing.' }),
+    ),
+    commonAreasPhysicalDistancingArrangedException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Common areas physical distancing arranged exception.', default: undefined },
+      ),
+    ),
+    physicalDistancingRequired: t.Optional(
+      t.Boolean({ description: 'Physical distancing required.' }),
+    ),
+    physicalDistancingRequiredException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Physical distancing required exception.', default: undefined },
+      ),
+    ),
+    safetyDividers: t.Optional(
+      t.Boolean({ description: 'Safety dividers at front desk and other locations.' }),
+    ),
+    safetyDividersException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Safety dividers exception.', default: undefined },
+      ),
+    ),
+    sharedAreasLimitedOccupancy: t.Optional(
+      t.Boolean({ description: 'Guest occupancy limited within shared facilities.' }),
+    ),
+    sharedAreasLimitedOccupancyException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Shared areas limited occupancy exception.', default: undefined },
+      ),
+    ),
+    wellnessAreasHavePrivateSpaces: t.Optional(
+      t.Boolean({ description: 'Private spaces designated in spa and wellness areas.' }),
+    ),
+    wellnessAreasHavePrivateSpacesException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Wellness areas have private spaces exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Physical distancing measures implemented by the hotel during COVID-19.' },
+)
+
+export const HealthAndSafetySchema = t.Object(
+  {
+    enhancedCleaning: t.Optional(EnhancedCleaningSchema),
+    increasedFoodSafety: t.Optional(IncreasedFoodSafetySchema),
+    minimizedContact: t.Optional(MinimizedContactSchema),
+    personalProtection: t.Optional(PersonalProtectionSchema),
+    physicalDistancing: t.Optional(PhysicalDistancingSchema),
+  },
+  { description: 'Health and safety measures implemented by the hotel during COVID-19.' },
+)
+
+export const HousekeepingSchema = t.Object(
+  {
+    dailyHousekeeping: t.Optional(
+      t.Boolean({
+        description:
+          "Daily housekeeping. Guest units are cleaned by hotel staff daily during guest's stay.",
+      }),
+    ),
+    dailyHousekeepingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Daily housekeeping exception.', default: undefined },
+      ),
+    ),
+    housekeepingAvailable: t.Optional(
+      t.Boolean({
+        description:
+          "Housekeeping available. Guest units are cleaned by hotel staff during guest's stay. Schedule may vary from daily, weekly, or specific days of the week.",
+      }),
+    ),
+    housekeepingAvailableException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Housekeeping available exception.', default: undefined },
+      ),
+    ),
+    turndownService: t.Optional(
+      t.Boolean({
+        description:
+          'Turndown service. Hotel staff enters guest units to prepare the bed for sleep use. May or may not include some light housekeeping. May or may not include an evening snack or candy. Also known as evening service.',
+      }),
+    ),
+    turndownServiceException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Turndown service exception.', default: undefined },
+      ),
+    ),
+  },
+  {
+    description:
+      'Conveniences provided in guest units to facilitate an easier, more comfortable stay.',
+  },
+)
+
+export const LodgingMetadataSchema = t.Object(
+  {
+    updateTime: t.Optional(
+      t.String({
+        description:
+          'Required. The latest time at which the Lodging data is asserted to be true in the real world. This is not necessarily the time at which the request is made.',
+      }),
+    ),
+  },
+  { description: 'Metadata for the Lodging.' },
+)
+
+export const ParkingSchema = t.Object(
+  {
+    electricCarChargingStations: t.Optional(
+      t.Boolean({
+        description:
+          'Electric car charging stations. Electric power stations, usually located outdoors, into which guests plug their electric cars to receive a charge.',
+      }),
+    ),
+    electricCarChargingStationsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Electric car charging stations exception.', default: undefined },
+      ),
+    ),
+    freeParking: t.Optional(
+      t.Boolean({
+        description:
+          'Free parking. The hotel allows the cars of guests to be parked for free. Parking facility may be an outdoor lot or an indoor garage, but must be onsite. Nearby parking does not apply. Parking may be performed by the guest or by hotel staff. Free parking must be available to all guests (limited conditions does not apply).',
+      }),
+    ),
+    freeParkingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Free parking exception.', default: undefined },
+      ),
+    ),
+    freeSelfParking: t.Optional(
+      t.Boolean({
+        description:
+          'Free self parking. Guests park their own cars for free. Parking facility may be an outdoor lot or an indoor garage, but must be onsite. Nearby parking does not apply.',
+      }),
+    ),
+    freeSelfParkingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Free self parking exception.', default: undefined },
+      ),
+    ),
+    freeValetParking: t.Optional(
+      t.Boolean({
+        description:
+          'Free valet parking. Hotel staff member parks the cars of guests. Parking with this service is free.',
+      }),
+    ),
+    freeValetParkingException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Free valet parking exception.', default: undefined },
+      ),
+    ),
+    parkingAvailable: t.Optional(
+      t.Boolean({
+        description:
+          'Parking available. The hotel allows the cars of guests to be parked. Can be free or for a fee. Parking facility may be an outdoor lot or an indoor garage, but must be onsite. Nearby parking does not apply. Parking may be performed by the guest or by hotel staff.',
+      }),
+    ),
+    parkingAvailableException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Parking available exception.', default: undefined },
+      ),
+    ),
+    selfParkingAvailable: t.Optional(
+      t.Boolean({
+        description:
+          'Self parking available. Guests park their own cars. Parking facility may be an outdoor lot or an indoor garage, but must be onsite. Nearby parking does not apply. Can be free or for a fee.',
+      }),
+    ),
+    selfParkingAvailableException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Self parking available exception.', default: undefined },
+      ),
+    ),
+    valetParkingAvailable: t.Optional(
+      t.Boolean({
+        description:
+          'Valet parking available. Hotel staff member parks the cars of guests. Parking with this service can be free or for a fee.',
+      }),
+    ),
+    valetParkingAvailableException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Valet parking available exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Parking options at the property.' },
+)
+
+export const PetsSchema = t.Object(
+  {
+    catsAllowed: t.Optional(
+      t.Boolean({
+        description:
+          'Cats allowed. Domesticated felines are permitted at the property and allowed to stay in the guest room of their owner. May or may not require a fee.',
+      }),
+    ),
+    catsAllowedException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Cats allowed exception.', default: undefined },
+      ),
+    ),
+    dogsAllowed: t.Optional(
+      t.Boolean({
+        description:
+          'Dogs allowed. Domesticated canines are permitted at the property and allowed to stay in the guest room of their owner. May or may not require a fee.',
+      }),
+    ),
+    dogsAllowedException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Dogs allowed exception.', default: undefined },
+      ),
+    ),
+    petsAllowed: t.Optional(
+      t.Boolean({
+        description:
+          'Pets allowed. Household animals are allowed at the property and in the specific guest room of their owner. May or may not include dogs, cats, reptiles and/or fish. May or may not require a fee. Service animals are not considered to be pets, so not governed by this policy.',
+      }),
+    ),
+    petsAllowedException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Pets allowed exception.', default: undefined },
+      ),
+    ),
+    petsAllowedFree: t.Optional(
+      t.Boolean({
+        description:
+          'Pets allowed free. Household animals are allowed at the property and in the specific guest room of their owner for free. May or may not include dogs, cats, reptiles, and/or fish.',
+      }),
+    ),
+    petsAllowedFreeException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Pets allowed free exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Policies regarding guest-owned animals.' },
+)
+
+export const TimeOfDaySchema = t.Object(
+  {
+    hours: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Hours of day in 24 hour format. Should be from 0 to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time.',
+      }),
+    ),
+    minutes: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'Minutes of hour of day. Must be from 0 to 59.',
+      }),
+    ),
+    nanos: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'Fractions of seconds in nanoseconds. Must be from 0 to 999,999,999.',
+      }),
+    ),
+    seconds: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Seconds of minutes of the time. Must normally be from 0 to 59. An API may allow the value 60 if it allows leap-seconds.',
+      }),
+    ),
+  },
+  {
+    description:
+      'Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`.',
+  },
+)
+
+export const PaymentOptionsSchema = t.Object(
+  {
+    cash: t.Optional(
+      t.Boolean({ description: 'Cash. The hotel accepts payment by paper/coin currency.' }),
+    ),
+    cashException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Cash exception.', default: undefined },
+      ),
+    ),
+    cheque: t.Optional(
+      t.Boolean({
+        description:
+          "Cheque. The hotel accepts a printed document issued by the guest's bank in the guest's name as a form of payment.",
+      }),
+    ),
+    chequeException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Cheque exception.', default: undefined },
+      ),
+    ),
+    creditCard: t.Optional(
+      t.Boolean({
+        description:
+          'Credit card. The hotel accepts payment by a card issued by a bank or credit card company. Also known as charge card, debit card, bank card, or charge plate.',
+      }),
+    ),
+    creditCardException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Credit card exception.', default: undefined },
+      ),
+    ),
+    debitCard: t.Optional(
+      t.Boolean({
+        description:
+          "Debit card. The hotel accepts a bank-issued card that immediately deducts the charged funds from the guest's bank account upon processing.",
+      }),
+    ),
+    debitCardException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Debit card exception.', default: undefined },
+      ),
+    ),
+    mobileNfc: t.Optional(
+      t.Boolean({
+        description:
+          "Mobile nfc. The hotel has the compatible computer hardware terminal that reads and charges a payment app on the guest's smartphone without requiring the two devices to make physical contact. Also known as Apple Pay, Google Pay, Samsung Pay.",
+      }),
+    ),
+    mobileNfcException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Mobile nfc exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Forms of payment accepted at the property.' },
+)
+
+export const PoliciesSchema = t.Object(
+  {
+    allInclusiveAvailable: t.Optional(
+      t.Boolean({
+        description:
+          'All inclusive available. The hotel offers a rate option that includes the cost of the room, meals, activities, and other amenities that might otherwise be charged separately.',
+      }),
+    ),
+    allInclusiveAvailableException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'All inclusive available exception.', default: undefined },
+      ),
+    ),
+    allInclusiveOnly: t.Optional(
+      t.Boolean({
+        description:
+          'All inclusive only. The only rate option offered by the hotel is a rate that includes the cost of the room, meals, activities and other amenities that might otherwise be charged separately.',
+      }),
+    ),
+    allInclusiveOnlyException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'All inclusive only exception.', default: undefined },
+      ),
+    ),
+    checkinTime: t.Optional(TimeOfDaySchema),
+    checkinTimeException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Check-in time exception.', default: undefined },
+      ),
+    ),
+    checkoutTime: t.Optional(TimeOfDaySchema),
+    checkoutTimeException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Check-out time exception.', default: undefined },
+      ),
+    ),
+    kidsStayFree: t.Optional(
+      t.Boolean({
+        description:
+          "Kids stay free. The children of guests are allowed to stay in the room/suite of a parent or adult without an additional fee. The policy may or may not stipulate a limit of the child's age or the overall number of children allowed.",
+      }),
+    ),
+    kidsStayFreeException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Kids stay free exception.', default: undefined },
+      ),
+    ),
+    maxChildAge: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Max child age. The hotel allows children up to a certain age to stay in the room/suite of a parent or adult without an additional fee.',
+      }),
+    ),
+    maxChildAgeException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Max child age exception.', default: undefined },
+      ),
+    ),
+    maxKidsStayFreeCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Max kids stay free count. The hotel allows a specific, defined number of children to stay in the room/suite of a parent or adult without an additional fee.',
+      }),
+    ),
+    maxKidsStayFreeCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Max kids stay free count exception.', default: undefined },
+      ),
+    ),
+    paymentOptions: t.Optional(PaymentOptionsSchema),
+    smokeFreeProperty: t.Optional(
+      t.Boolean({
+        description:
+          'Smoke free property. Smoking is not allowed inside the building, on balconies, or in outside spaces. Hotels that offer a designated area for guests to smoke are not considered smoke-free properties.',
+      }),
+    ),
+    smokeFreePropertyException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Smoke free property exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Property rules that impact guests.' },
+)
+
+export const PoolsSchema = t.Object(
+  {
+    adultPool: t.Optional(
+      t.Boolean({
+        description:
+          'Adult pool. A pool restricted for use by adults only. Can be indoors or outdoors.',
+      }),
+    ),
+    adultPoolException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Adult pool exception.', default: undefined },
+      ),
+    ),
+    hotTub: t.Optional(
+      t.Boolean({
+        description:
+          'Hot tub. A man-made pool containing bubbling water maintained at a higher temperature and circulated by aerating jets for the purpose of soaking, relaxation and hydrotherapy. Can be indoors or outdoors. Not used for active swimming. Also known as Jacuzzi. Hot tub must be in a common area where all guests can access it. Does not apply to room-specific hot tubs that are only accessible to guest occupying that room.',
+      }),
+    ),
+    hotTubException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Hot tub exception.', default: undefined },
+      ),
+    ),
+    indoorPool: t.Optional(
+      t.Boolean({
+        description:
+          'Indoor pool. A pool located inside the hotel and available for guests to use for swimming and/or soaking. Use may or may not be restricted to adults and/or children.',
+      }),
+    ),
+    indoorPoolException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Indoor pool exception.', default: undefined },
+      ),
+    ),
+    indoorPoolsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'Indoor pools count. The sum of all indoor pools at the hotel.',
+      }),
+    ),
+    indoorPoolsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Indoor pools count exception.', default: undefined },
+      ),
+    ),
+    lazyRiver: t.Optional(
+      t.Boolean({
+        description:
+          'Lazy river. A man-made pool or several interconnected recreational pools built to mimic the shape and current of a winding river where guests float in the water on inflated rubber tubes. Can be indoors or outdoors.',
+      }),
+    ),
+    lazyRiverException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Lazy river exception.', default: undefined },
+      ),
+    ),
+    lifeguard: t.Optional(
+      t.Boolean({
+        description:
+          "Lifeguard. A trained member of the hotel staff stationed by the hotel's indoor or outdoor swimming area and responsible for the safety of swimming guests.",
+      }),
+    ),
+    lifeguardException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Lifeguard exception.', default: undefined },
+      ),
+    ),
+    outdoorPool: t.Optional(
+      t.Boolean({
+        description:
+          'Outdoor pool. A pool located outside on the grounds of the hotel and available for guests to use for swimming, soaking or recreation. Use may or may not be restricted to adults and/or children.',
+      }),
+    ),
+    outdoorPoolException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Outdoor pool exception.', default: undefined },
+      ),
+    ),
+    outdoorPoolsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'Outdoor pools count. The sum of all outdoor pools at the hotel.',
+      }),
+    ),
+    outdoorPoolsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Outdoor pools count exception.', default: undefined },
+      ),
+    ),
+    pool: t.Optional(
+      t.Boolean({
+        description:
+          'Pool. The presence of a pool, either indoors or outdoors, for guests to use for swimming and/or soaking. Use may or may not be restricted to adults and/or children.',
+      }),
+    ),
+    poolException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Pool exception.', default: undefined },
+      ),
+    ),
+    poolsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'Pools count. The sum of all pools at the hotel.',
+      }),
+    ),
+    poolsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Pools count exception.', default: undefined },
+      ),
+    ),
+    wadingPool: t.Optional(
+      t.Boolean({
+        description:
+          'Wading pool. A shallow pool designed for small children to play in. Can be indoors or outdoors. Also known as kiddie pool.',
+      }),
+    ),
+    wadingPoolException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Wading pool exception.', default: undefined },
+      ),
+    ),
+    waterPark: t.Optional(
+      t.Boolean({
+        description:
+          'Water park. An aquatic recreation area with a large pool or series of pools that has features such as a water slide or tube, wavepool, fountains, rope swings, and/or obstacle course. Can be indoors or outdoors. Also known as adventure pool.',
+      }),
+    ),
+    waterParkException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Water park exception.', default: undefined },
+      ),
+    ),
+    waterslide: t.Optional(
+      t.Boolean({
+        description:
+          'Waterslide. A continuously wetted chute positioned by an indoor or outdoor pool which people slide down into the water.',
+      }),
+    ),
+    waterslideException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Waterslide exception.', default: undefined },
+      ),
+    ),
+    wavePool: t.Optional(
+      t.Boolean({
+        description:
+          "Wave pool. A large indoor or outdoor pool with a machine that produces water currents to mimic the ocean's crests.",
+      }),
+    ),
+    wavePoolException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Wave pool exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Swimming pool or recreational water facilities available at the hotel.' },
+)
+
+export const PropertySchema = t.Object(
+  {
+    builtYear: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'Built year. The year that construction of the property was completed.',
+      }),
+    ),
+    builtYearException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Built year exception.', default: undefined },
+      ),
+    ),
+    floorsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Floors count. The number of stories the building has from the ground floor to the top floor that are accessible to guests.',
+      }),
+    ),
+    floorsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Floors count exception.', default: undefined },
+      ),
+    ),
+    lastRenovatedYear: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Last renovated year. The year when the most recent renovation of the property was completed. Renovation may include all or any combination of the following: the units, the public spaces, the exterior, or the interior.',
+      }),
+    ),
+    lastRenovatedYearException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Last renovated year exception.', default: undefined },
+      ),
+    ),
+    roomsCount: t.Optional(
+      t.Integer({
+        format: 'int32',
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description:
+          'Rooms count. The total number of rooms and suites bookable by guests for an overnight stay. Does not include event space, public spaces, conference rooms, fitness rooms, business centers, spa, salon, restaurants/bars, or shops.',
+      }),
+    ),
+    roomsCountException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Rooms count exception.', default: undefined },
+      ),
+    ),
+  },
+  {
+    description:
+      "General factual information about the property's physical structure and important dates.",
+  },
+)
+
+export const LanguageSpokenSchema = t.Object(
+  {
+    languageCode: t.Optional(
+      t.String({
+        description:
+          'Required. The BCP-47 language code for the spoken language. Currently accepted codes: ar, de, en, es, fil, fr, hi, id, it, ja, ko, nl, pt, ru, vi, yue, zh.',
+      }),
+    ),
+    spoken: t.Optional(
+      t.Boolean({ description: 'At least one member of the staff can speak the language.' }),
+    ),
+    spokenException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Spoken exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Language spoken by at least one staff member.' },
+)
+
+export const ServicesSchema = t.Object(
+  {
+    baggageStorage: t.Optional(
+      t.Boolean({
+        description:
+          'Baggage storage. A provision for guests to leave their bags at the hotel when they arrive for their stay before the official check-in time. May or may not apply for guests who wish to leave their bags after check-out and before departing the locale. Also known as bag dropoff.',
+      }),
+    ),
+    baggageStorageException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Baggage storage exception.', default: undefined },
+      ),
+    ),
+    concierge: t.Optional(
+      t.Boolean({
+        description:
+          'Concierge. Hotel staff member(s) responsible for facilitating an easy, comfortable stay through making reservations for meals, sourcing theater tickets, arranging tours, finding a doctor, making recommendations, and answering questions.',
+      }),
+    ),
+    conciergeException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Concierge exception.', default: undefined },
+      ),
+    ),
+    convenienceStore: t.Optional(
+      t.Boolean({
+        description:
+          'Convenience store. A shop at the hotel primarily selling snacks, drinks, non-prescription medicines, health and beauty aids, magazines and newspapers.',
+      }),
+    ),
+    convenienceStoreException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Convenience store exception.', default: undefined },
+      ),
+    ),
+    currencyExchange: t.Optional(
+      t.Boolean({
+        description:
+          "Currency exchange. A staff member or automated machine tasked with the transaction of providing the native currency of the hotel's locale in exchange for the foreign currency provided by a guest.",
+      }),
+    ),
+    currencyExchangeException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Currency exchange exception.', default: undefined },
+      ),
+    ),
+    elevator: t.Optional(
+      t.Boolean({
+        description:
+          'Elevator. A passenger elevator that transports guests from one story to another. Also known as lift.',
+      }),
+    ),
+    elevatorException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Elevator exception.', default: undefined },
+      ),
+    ),
+    frontDesk: t.Optional(
+      t.Boolean({
+        description:
+          'Front desk. A counter or desk in the lobby or the immediate interior of the hotel where a member of the staff greets guests and processes the information related to their stay (including check-in and check-out). May or may not be manned and open 24/7.',
+      }),
+    ),
+    frontDeskException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Front desk exception.', default: undefined },
+      ),
+    ),
+    fullServiceLaundry: t.Optional(
+      t.Boolean({
+        description:
+          'Full service laundry. Laundry and dry cleaning facilitated and handled by the hotel on behalf of the guest. Does not include the provision for guests to do their own laundry in on-site machines.',
+      }),
+    ),
+    fullServiceLaundryException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Full service laundry exception.', default: undefined },
+      ),
+    ),
+    giftShop: t.Optional(
+      t.Boolean({
+        description:
+          'Gift shop. An on-site store primarily selling souvenirs, mementos and other gift items. May or may not also sell sundries, magazines and newspapers, clothing, or snacks.',
+      }),
+    ),
+    giftShopException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Gift shop exception.', default: undefined },
+      ),
+    ),
+    languagesSpoken: t.Optional(
+      t.Array(LanguageSpokenSchema, {
+        description: 'Languages spoken by at least one staff member.',
+      }),
+    ),
+    selfServiceLaundry: t.Optional(
+      t.Boolean({
+        description:
+          'Self service laundry. On-site clothes washers and dryers accessible to guests for the purpose of washing and drying their own clothes. May or may not require payment to use the machines.',
+      }),
+    ),
+    selfServiceLaundryException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Self service laundry exception.', default: undefined },
+      ),
+    ),
+    socialHour: t.Optional(
+      t.Boolean({
+        description:
+          'Social hour. A reception with complimentary soft drinks, tea, coffee, wine and/or cocktails in the afternoon or evening. Can be hosted by hotel staff or guests may serve themselves. Also known as wine hour. The availability of coffee/tea in the lobby throughout the day does not constitute a social or wine hour.',
+      }),
+    ),
+    socialHourException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Social hour exception.', default: undefined },
+      ),
+    ),
+    twentyFourHourFrontDesk: t.Optional(
+      t.Boolean({ description: '24hr front desk. Front desk is staffed 24 hours a day.' }),
+    ),
+    twentyFourHourFrontDeskException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: '24hr front desk exception.', default: undefined },
+      ),
+    ),
+    wakeUpCalls: t.Optional(
+      t.Boolean({
+        description:
+          'Wake up calls. By direction of the guest, a hotel staff member will phone the guest unit at the requested hour. Also known as morning call.',
+      }),
+    ),
+    wakeUpCallsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Wake up calls exception.', default: undefined },
+      ),
+    ),
+  },
+  {
+    description:
+      'Conveniences or help provided by the property to facilitate an easier, more comfortable stay.',
+  },
+)
+
+export const SustainabilityCertificationsSchema = t.Object(
+  {
+    breeamCertification: t.Optional(
+      t.UnionEnum(
+        [
+          'BREEAM_CERTIFICATION_UNSPECIFIED',
+          'NO_BREEAM_CERTIFICATION',
+          'BREEAM_PASS',
+          'BREEAM_GOOD',
+          'BREEAM_VERY_GOOD',
+          'BREEAM_EXCELLENT',
+          'BREEAM_OUTSTANDING',
+        ],
+        { description: 'BREEAM certification.', default: undefined },
+      ),
+    ),
+    breeamCertificationException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'BREEAM certification exception.', default: undefined },
+      ),
+    ),
+    ecoCertifications: t.Optional(
+      t.Array(EcoCertificationSchema, {
+        description: 'The eco certificates awarded to the hotel.',
+      }),
+    ),
+    leedCertification: t.Optional(
+      t.UnionEnum(
+        [
+          'LEED_CERTIFICATION_UNSPECIFIED',
+          'NO_LEED_CERTIFICATION',
+          'LEED_CERTIFIED',
+          'LEED_SILVER',
+          'LEED_GOLD',
+          'LEED_PLATINUM',
+        ],
+        {
+          description:
+            'LEED certification. Deprecated: this field is no longer populated. LEED certification status is now provided directly by USGBC.',
+          default: undefined,
+        },
+      ),
+    ),
+    leedCertificationException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        {
+          description:
+            'LEED certification exception. Deprecated: this field is no longer populated. LEED certification status is now provided directly by USGBC.',
+          default: undefined,
+        },
+      ),
+    ),
+  },
+  { description: 'Sustainability certifications the hotel has been awarded.' },
+)
+
+export const SustainableSourcingSchema = t.Object(
+  {
+    ecoFriendlyToiletries: t.Optional(
+      t.Boolean({
+        description:
+          'Eco friendly toiletries. Soap, shampoo, lotion, and other toiletries provided for guests have a nationally or internationally recognized sustainability certification, such as USDA Organic, EU Organic, or cruelty-free.',
+      }),
+    ),
+    ecoFriendlyToiletriesException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Eco friendly toiletries exception.', default: undefined },
+      ),
+    ),
+    locallySourcedFoodAndBeverages: t.Optional(
+      t.Boolean({
+        description:
+          'Locally sourced food and beverages. Property sources locally in order to lower the environmental footprint from reduced transportation and to stimulate the local economy. Products produced less than 62 miles from the establishment are normally considered as locally produced.',
+      }),
+    ),
+    locallySourcedFoodAndBeveragesException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Locally sourced food and beverages exception.', default: undefined },
+      ),
+    ),
+    organicCageFreeEggs: t.Optional(
+      t.Boolean({
+        description:
+          'Organic cage free eggs. The property sources 100% certified organic and cage-free eggs (shell, liquid, and egg products). Cage-free means hens are able to walk, spread their wings and lay their eggs in nests).',
+      }),
+    ),
+    organicCageFreeEggsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Organic cage free eggs exception.', default: undefined },
+      ),
+    ),
+    organicFoodAndBeverages: t.Optional(
+      t.Boolean({
+        description:
+          'Organic food and beverages. At least 25% of food and beverages, by spend, are certified organic. Organic means products that are certified to one of the organic standard listed in the IFOAM family of standards. Qualifying certifications include USDA Organic and EU Organic, among others.',
+      }),
+    ),
+    organicFoodAndBeveragesException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Organic food and beverages exception.', default: undefined },
+      ),
+    ),
+    responsiblePurchasingPolicy: t.Optional(
+      t.Boolean({
+        description:
+          'Responsible purchasing policy. The property has a responsible procurement policy in place. Responsible means integration of social, ethical, and/or environmental performance factors into the procurement process when selecting suppliers.',
+      }),
+    ),
+    responsiblePurchasingPolicyException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Responsible purchasing policy exception.', default: undefined },
+      ),
+    ),
+    responsiblySourcesSeafood: t.Optional(
+      t.Boolean({
+        description:
+          'Responsibly sources seafood. The property does not source seafood from the Monterey Bay Aquarium Seafood Watch "avoid" list, and must sustainably source seafood listed as "good alternative," "eco-certified," and "best choice". The property has a policy outlining a commitment to source Marine Stewardship Council (MSC) and/or Aquaculture Stewardship Council (ASC) Chain of Custody certified seafood.',
+      }),
+    ),
+    responsiblySourcesSeafoodException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Responsibly sources seafood exception.', default: undefined },
+      ),
+    ),
+    veganMeals: t.Optional(
+      t.Boolean({
+        description:
+          'Vegan meals. The property provides vegan menu options for guests. Vegan food does not contain animal products or byproducts.',
+      }),
+    ),
+    veganMealsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Vegan meals exception.', default: undefined },
+      ),
+    ),
+    vegetarianMeals: t.Optional(
+      t.Boolean({
+        description:
+          'Vegetarian meals. The property provides vegetarian menu options for guests. Vegetarian food does not contain meat, poultry, fish, or seafood.',
+      }),
+    ),
+    vegetarianMealsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Vegetarian meals exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Sustainable sourcing practices implemented at the hotel.' },
+)
+
+export const WasteReductionSchema = t.Object(
+  {
+    compostableFoodContainersAndCutlery: t.Optional(
+      t.Boolean({
+        description:
+          'Compostable food containers and cutlery. 100% of food service containers and to-go cutlery are compostable, and reusable utensils are offered wherever possible. Compostable materials are capable of undergoing biological decomposition in a compost site, such that material is not visually distinguishable and breaks down into carbon dioxide, water, inorganic compounds, and biomass.',
+      }),
+    ),
+    compostableFoodContainersAndCutleryException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Compostable food containers and cutlery exception.', default: undefined },
+      ),
+    ),
+    compostsExcessFood: t.Optional(
+      t.Boolean({
+        description:
+          'Composts excess food. The property has a program and/or policy for diverting waste from landfill by composting food and yard waste, either through compost collection and off-site processing or on-site compost processing.',
+      }),
+    ),
+    compostsExcessFoodException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Composts excess food exception.', default: undefined },
+      ),
+    ),
+    donatesExcessFood: t.Optional(
+      t.Boolean({
+        description:
+          'Donates excess food. The property has a program and/or policy for diverting waste from landfill that may include efforts to donate for human consumption or divert food for animal feed.',
+      }),
+    ),
+    donatesExcessFoodException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Donates excess food exception.', default: undefined },
+      ),
+    ),
+    foodWasteReductionProgram: t.Optional(
+      t.Boolean({
+        description:
+          'Food waste reduction program. The property has established a food waste reduction and donation program, aiming to reduce food waste by half. These programs typically use tools such as the Hotel Kitchen Toolkit and others to track waste and measure progress.',
+      }),
+    ),
+    foodWasteReductionProgramException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Food waste reduction program exception.', default: undefined },
+      ),
+    ),
+    noSingleUsePlasticStraws: t.Optional(
+      t.Boolean({
+        description: 'No single use plastic straws. The property bans single-use plastic straws.',
+      }),
+    ),
+    noSingleUsePlasticStrawsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'No single use plastic straws exception.', default: undefined },
+      ),
+    ),
+    noSingleUsePlasticWaterBottles: t.Optional(
+      t.Boolean({
+        description:
+          'No single use plastic water bottles. The property bans single-use plastic water bottles.',
+      }),
+    ),
+    noSingleUsePlasticWaterBottlesException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'No single use plastic water bottles exception.', default: undefined },
+      ),
+    ),
+    noStyrofoamFoodContainers: t.Optional(
+      t.Boolean({
+        description:
+          'No styrofoam food containers. The property eliminates the use of Styrofoam in disposable food service items.',
+      }),
+    ),
+    noStyrofoamFoodContainersException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'No styrofoam food containers exception.', default: undefined },
+      ),
+    ),
+    recyclingProgram: t.Optional(
+      t.Boolean({
+        description:
+          'Recycling program. The property has a recycling program, aligned with LEED waste requirements, and a policy outlining efforts to send less than 50% of waste to landfill. The recycling program includes storage locations for recyclable materials, including mixed paper, corrugated cardboard, glass, plastics, and metals.',
+      }),
+    ),
+    recyclingProgramException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Recycling program exception.', default: undefined },
+      ),
+    ),
+    refillableToiletryContainers: t.Optional(
+      t.Boolean({
+        description:
+          'Refillable toiletry containers. The property has replaced miniature individual containers with refillable amenity dispensers for shampoo, conditioner, soap, and lotion.',
+      }),
+    ),
+    refillableToiletryContainersException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Refillable toiletry containers exception.', default: undefined },
+      ),
+    ),
+    safelyDisposesBatteries: t.Optional(
+      t.Boolean({
+        description:
+          'Safely disposes batteries. The property safely stores and disposes batteries.',
+      }),
+    ),
+    safelyDisposesBatteriesException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Safely disposes batteries exception.', default: undefined },
+      ),
+    ),
+    safelyDisposesElectronics: t.Optional(
+      t.Boolean({
+        description:
+          'Safely disposes electronics. The property has a reputable recycling program that keeps hazardous electronic parts and chemical compounds out of landfills, dumps and other unauthorized abandonment sites, and recycles/reuses applicable materials. (e.g. certified electronics recyclers).',
+      }),
+    ),
+    safelyDisposesElectronicsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Safely disposes electronics exception.', default: undefined },
+      ),
+    ),
+    safelyDisposesLightbulbs: t.Optional(
+      t.Boolean({
+        description:
+          'Safely disposes lightbulbs. The property safely stores and disposes lightbulbs.',
+      }),
+    ),
+    safelyDisposesLightbulbsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Safely disposes lightbulbs exception.', default: undefined },
+      ),
+    ),
+    safelyHandlesHazardousSubstances: t.Optional(
+      t.Boolean({
+        description:
+          'Safely handles hazardous substances. The property has a hazardous waste management program aligned wit GreenSeal and LEED requirements, and meets all regulatory requirements for hazardous waste disposal and recycling. Hazardous means substances that are classified as "hazardous" by an authoritative body (such as OSHA or DOT), are labeled with signal words such as "Danger," "Caution," "Warning," or are flammable, corrosive, or ignitable. Requirements include: - The property shall maintain records of the efforts it has made to replace the hazardous substances it uses with less hazardous alternatives. - An inventory of the hazardous materials stored on-site. - Products intended for cleaning, dishwashing, laundry, and pool maintenance shall be stored in clearly labeled containers. These containers shall be checked regularly for leaks, and replaced a necessary. - Spill containment devices shall be installed to collect spills, drips, or leaching of chemicals.',
+      }),
+    ),
+    safelyHandlesHazardousSubstancesException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Safely handles hazardous substances exception.', default: undefined },
+      ),
+    ),
+    soapDonationProgram: t.Optional(
+      t.Boolean({
+        description:
+          'Soap donation program. The property participates in a soap donation program such as Clean the World or something similar.',
+      }),
+    ),
+    soapDonationProgramException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Soap donation program exception.', default: undefined },
+      ),
+    ),
+    toiletryDonationProgram: t.Optional(
+      t.Boolean({
+        description:
+          'Toiletry donation program. The property participates in a toiletry donation program such as Clean the World or something similar.',
+      }),
+    ),
+    toiletryDonationProgramException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Toiletry donation program exception.', default: undefined },
+      ),
+    ),
+    waterBottleFillingStations: t.Optional(
+      t.Boolean({
+        description:
+          'Water bottle filling stations. The property offers water stations throughout the building for guest use.',
+      }),
+    ),
+    waterBottleFillingStationsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Water bottle filling stations exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Waste reduction practices implemented at the hotel.' },
+)
+
+export const WaterConservationSchema = t.Object(
+  {
+    independentOrganizationAuditsWaterUse: t.Optional(
+      t.Boolean({
+        description:
+          'Independent organization audits water use. The property conducts a water conservation audit every 5 years, the results of which are either verified by a third-party and/or published in external communications. A water conservation audit is a detailed assessment of the facility, providing recommendations to existing operations and procedures to improve water efficiency, available incentives or rebates, and opportunities for improvements through renovations or upgrades. Examples of organizations who conduct credible third party audits include: Engie Impact, and local utility providers (they often provide energy and water audits).',
+      }),
+    ),
+    independentOrganizationAuditsWaterUseException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Independent organization audits water use exception.', default: undefined },
+      ),
+    ),
+    linenReuseProgram: t.Optional(
+      t.Boolean({ description: 'Linen reuse program. The property offers a linen reuse program.' }),
+    ),
+    linenReuseProgramException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Linen reuse program exception.', default: undefined },
+      ),
+    ),
+    towelReuseProgram: t.Optional(
+      t.Boolean({ description: 'Towel reuse program. The property offers a towel reuse program.' }),
+    ),
+    towelReuseProgramException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Towel reuse program exception.', default: undefined },
+      ),
+    ),
+    waterSavingShowers: t.Optional(
+      t.Boolean({
+        description:
+          "Water saving showers. All of the property's guest rooms have shower heads that use no more than 2.0 gallons per minute (gpm).",
+      }),
+    ),
+    waterSavingShowersException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Water saving showers exception.', default: undefined },
+      ),
+    ),
+    waterSavingSinks: t.Optional(
+      t.Boolean({
+        description:
+          "Water saving sinks. All of the property's guest rooms have bathroom faucets that use a maximum of 1.5 gallons per minute (gpm), public restroom faucets do not exceed 0.5 gpm, and kitchen faucets (excluding faucets used exclusively for filling operations) do not exceed 2.2 gpm.",
+      }),
+    ),
+    waterSavingSinksException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Water saving sinks exception.', default: undefined },
+      ),
+    ),
+    waterSavingToilets: t.Optional(
+      t.Boolean({
+        description:
+          "Water saving toilets. All of the property's toilets use 1.6 gallons per flush, or less.",
+      }),
+    ),
+    waterSavingToiletsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Water saving toilets exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Water conservation practices implemented at the hotel.' },
+)
+
+export const SustainabilitySchema = t.Object(
+  {
+    energyEfficiency: t.Optional(EnergyEfficiencySchema),
+    sustainabilityCertifications: t.Optional(SustainabilityCertificationsSchema),
+    sustainableSourcing: t.Optional(SustainableSourcingSchema),
+    wasteReduction: t.Optional(WasteReductionSchema),
+    waterConservation: t.Optional(WaterConservationSchema),
+  },
+  { description: 'Sustainability practices implemented at the hotel.' },
+)
+
+export const TransportationSchema = t.Object(
+  {
+    airportShuttle: t.Optional(
+      t.Boolean({
+        description:
+          "Airport shuttle. The hotel provides guests with a chauffeured van or bus to and from the airport. Can be free or for a fee. Guests may share the vehicle with other guests unknown to them. Applies if the hotel has a third-party shuttle service (office/desk etc.) within the hotel. As long as hotel provides this service, it doesn't matter if it's directly with them or a third party they work with. Does not apply if guest has to coordinate with an entity outside/other than the hotel.",
+      }),
+    ),
+    airportShuttleException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Airport shuttle exception.', default: undefined },
+      ),
+    ),
+    carRentalOnProperty: t.Optional(
+      t.Boolean({
+        description:
+          'Car rental on property. A branch of a rental car company with a processing desk in the hotel. Available cars for rent may be awaiting at the hotel or in a nearby lot.',
+      }),
+    ),
+    carRentalOnPropertyException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Car rental on property exception.', default: undefined },
+      ),
+    ),
+    freeAirportShuttle: t.Optional(
+      t.Boolean({
+        description:
+          'Free airport shuttle. Airport shuttle is free to guests. Must be free to all guests without any conditions.',
+      }),
+    ),
+    freeAirportShuttleException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Free airport shuttle exception.', default: undefined },
+      ),
+    ),
+    freePrivateCarService: t.Optional(
+      t.Boolean({
+        description: 'Free private car service. Private chauffeured car service is free to guests.',
+      }),
+    ),
+    freePrivateCarServiceException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Free private car service exception.', default: undefined },
+      ),
+    ),
+    localShuttle: t.Optional(
+      t.Boolean({
+        description:
+          'Local shuttle. A car, van or bus provided by the hotel to transport guests to destinations within a specified range of distance around the hotel. Usually shopping and/or convention centers, downtown districts, or beaches. Can be free or for a fee.',
+      }),
+    ),
+    localShuttleException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Local shuttle exception.', default: undefined },
+      ),
+    ),
+    privateCarService: t.Optional(
+      t.Boolean({
+        description:
+          'Private car service. Hotel provides a private chauffeured car to transport guests to destinations. Passengers in the car are either alone or are known to one another and have requested the car together. Service can be free or for a fee and travel distance is usually limited to a specific range. Not a taxi.',
+      }),
+    ),
+    privateCarServiceException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Private car service exception.', default: undefined },
+      ),
+    ),
+    transfer: t.Optional(
+      t.Boolean({
+        description:
+          'Transfer. Hotel provides a shuttle service or car service to take guests to and from the nearest airport or train station. Can be free or for a fee. Guests may share the vehicle with other guests unknown to them.',
+      }),
+    ),
+    transferException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Transfer exception.', default: undefined },
+      ),
+    ),
+  },
+  { description: 'Vehicles or vehicular services facilitated or owned by the property.' },
+)
+
+export const WellnessSchema = t.Object(
+  {
+    doctorOnCall: t.Optional(
+      t.Boolean({
+        description:
+          'Doctor on call. The hotel has a contract with a medical professional who provides services to hotel guests should they fall ill during their stay. The doctor may or may not have an on-site office or be at the hotel at all times.',
+      }),
+    ),
+    doctorOnCallException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Doctor on call exception.', default: undefined },
+      ),
+    ),
+    ellipticalMachine: t.Optional(
+      t.Boolean({
+        description:
+          'Elliptical machine. An electric, stationary fitness machine with pedals that simulates climbing, walking or running and provides a user-controlled range of speeds and tensions. May not have arm-controlled levers to work out the upper body as well. Commonly found in a gym, fitness room, health center, or health club.',
+      }),
+    ),
+    ellipticalMachineException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Elliptical machine exception.', default: undefined },
+      ),
+    ),
+    fitnessCenter: t.Optional(
+      t.Boolean({
+        description:
+          'Fitness center. A room or building at the hotel containing equipment to promote physical activity, such as treadmills, elliptical machines, stationary bikes, weight machines, free weights, and/or stretching mats. Use of the fitness center can be free or for a fee. May or may not be staffed. May or may not offer instructor-led classes in various styles of physical conditioning. May or may not be open 24/7. May or may not include locker rooms and showers. Also known as health club, gym, fitness room, health center.',
+      }),
+    ),
+    fitnessCenterException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Fitness center exception.', default: undefined },
+      ),
+    ),
+    freeFitnessCenter: t.Optional(
+      t.Boolean({
+        description: 'Free fitness center. Guests may use the fitness center for free.',
+      }),
+    ),
+    freeFitnessCenterException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Free fitness center exception.', default: undefined },
+      ),
+    ),
+    freeWeights: t.Optional(
+      t.Boolean({
+        description:
+          'Free weights. Individual handheld fitness equipment of varied weights used for upper body strength training or bodybuilding. Also known as barbells, dumbbells, or kettlebells. Often stored on a rack with the weights arranged from light to heavy. Commonly found in a gym, fitness room, health center, or health club.',
+      }),
+    ),
+    freeWeightsException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Free weights exception.', default: undefined },
+      ),
+    ),
+    massage: t.Optional(
+      t.Boolean({
+        description:
+          "Massage. A service provided by a trained massage therapist involving the physical manipulation of a guest's muscles in order to achieve relaxation or pain relief.",
+      }),
+    ),
+    massageException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Massage exception.', default: undefined },
+      ),
+    ),
+    salon: t.Optional(
+      t.Boolean({
+        description:
+          'Salon. A room at the hotel where professionals provide hair styling services such as shampooing, blow drying, hair dos, hair cutting and hair coloring. Also known as hairdresser or beauty salon.',
+      }),
+    ),
+    salonException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Salon exception.', default: undefined },
+      ),
+    ),
+    sauna: t.Optional(
+      t.Boolean({
+        description:
+          'Sauna. A wood-paneled room heated to a high temperature where guests sit on built-in wood benches for the purpose of perspiring and relaxing their muscles. Can be dry or slightly wet heat. Not a steam room.',
+      }),
+    ),
+    saunaException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Sauna exception.', default: undefined },
+      ),
+    ),
+    spa: t.Optional(
+      t.Boolean({
+        description:
+          'Spa. A designated area, room or building at the hotel offering health and beauty treatment through such means as steam baths, exercise equipment, and massage. May also offer facials, nail care, and hair care. Services are usually available by appointment and for an additional fee. Does not apply if hotel only offers a steam room; must offer other beauty and/or health treatments as well.',
+      }),
+    ),
+    spaException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Spa exception.', default: undefined },
+      ),
+    ),
+    treadmill: t.Optional(
+      t.Boolean({
+        description:
+          'Treadmill. An electric stationary fitness machine that simulates a moving path to promote walking or running within a range of user-controlled speeds and inclines. Also known as running machine. Commonly found in a gym, fitness room, health center, or health club.',
+      }),
+    ),
+    treadmillException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Treadmill exception.', default: undefined },
+      ),
+    ),
+    weightMachine: t.Optional(
+      t.Boolean({
+        description:
+          'Weight machine. Non-electronic fitness equipment designed for the user to target the exertion of different muscles. Usually incorporates a padded seat, a stack of flat weights and various bars and pulleys. May be designed for toning a specific part of the body or may involve different user-controlled settings, hardware and pulleys so as to provide an overall workout in one machine. Commonly found in a gym, fitness center, fitness room, or health club.',
+      }),
+    ),
+    weightMachineException: t.Optional(
+      t.UnionEnum(
+        [
+          'EXCEPTION_UNSPECIFIED',
+          'UNDER_CONSTRUCTION',
+          'DEPENDENT_ON_SEASON',
+          'DEPENDENT_ON_DAY_OF_WEEK',
+        ],
+        { description: 'Weight machine exception.', default: undefined },
+      ),
+    ),
+  },
+  {
+    description:
+      'Guest facilities at the property to promote or maintain health, beauty, and fitness.',
+  },
+)
+
+export const LodgingSchema = t.Object(
+  {
+    accessibility: t.Optional(AccessibilitySchema),
+    activities: t.Optional(ActivitiesSchema),
+    allUnits: t.ReadonlyOptional(GuestUnitFeaturesSchema),
+    business: t.Optional(BusinessSchema),
+    commonLivingArea: t.Optional(LivingAreaSchema),
+    connectivity: t.Optional(ConnectivitySchema),
+    families: t.Optional(FamiliesSchema),
+    foodAndDrink: t.Optional(FoodAndDrinkSchema),
+    guestUnits: t.Optional(
+      t.Array(GuestUnitTypeSchema, {
+        description: 'Individual GuestUnitTypes that are available in this Lodging.',
+      }),
+    ),
+    healthAndSafety: t.Optional(HealthAndSafetySchema),
+    housekeeping: t.Optional(HousekeepingSchema),
+    metadata: t.Optional(LodgingMetadataSchema),
+    name: t.Optional(
+      t.String({
+        description:
+          'Required. Google identifier for this location in the form: `locations/{location_id}/lodging`',
+      }),
+    ),
+    parking: t.Optional(ParkingSchema),
+    pets: t.Optional(PetsSchema),
+    policies: t.Optional(PoliciesSchema),
+    pools: t.Optional(PoolsSchema),
+    property: t.Optional(PropertySchema),
+    services: t.Optional(ServicesSchema),
+    someUnits: t.ReadonlyOptional(GuestUnitFeaturesSchema),
+    sustainability: t.Optional(SustainabilitySchema),
+    transportation: t.Optional(TransportationSchema),
+    wellness: t.Optional(WellnessSchema),
+  },
+  { description: 'Lodging of a location that provides accomodations.' },
+)
+
+export const GetGoogleUpdatedLodgingResponseSchema = t.Object(
+  {
+    diffMask: t.Optional(
+      t.String({
+        description:
+          'Required. The fields in the Lodging that have been updated by Google. Repeated field items are not individually specified.',
+      }),
+    ),
+    lodging: t.Optional(LodgingSchema),
+  },
+  { description: 'Response message for LodgingService.GetGoogleUpdatedLodging' },
+)

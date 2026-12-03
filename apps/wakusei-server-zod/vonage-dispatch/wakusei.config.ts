@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// Dispatch API 0.3.4, official OpenAPI spec:
+// https://github.com/APIs-guru/openapi-directory/blob/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49/APIs/nexmo.com/dispatch/0.3.4/openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/APIs-guru/openapi-directory/main/APIs/nexmo.com/dispatch/0.3.4/openapi.yaml', output: '.', mode: 'server', schema: 'zod' })

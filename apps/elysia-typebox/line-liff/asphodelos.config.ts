@@ -1,7 +1,9 @@
 import { defineConfig } from 'asphodelos'
 
+// LIFF server API 1.0.0, official OpenAPI spec:
+// https://github.com/line/line-openapi/blob/967498a4e192914679ad0571d5845b29aa9755de/liff.yml
 export default defineConfig({
-  input: '../../../openapi/line-liff.yaml',
+  input: 'https://raw.githubusercontent.com/line/line-openapi/main/liff.yml',
   client: { output: 'src/lib/client.ts', baseUrl: { env: 'VITE_API_URL' } },
   swr: { output: 'src/hooks/swr.ts' },
   'tanstack-query': { output: 'src/hooks/tanstack-query.ts' },

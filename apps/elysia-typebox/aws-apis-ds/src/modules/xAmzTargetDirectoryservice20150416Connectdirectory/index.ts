@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  ClientExceptionSchema,
+  ConnectDirectoryRequestSchema,
+  ConnectDirectoryResultSchema,
+  ConnectPasswordSchema,
+  DescriptionSchema,
+  DirectoryConnectSettingsSchema,
+  DirectoryIdSchema,
+  DirectoryLimitExceededExceptionSchema,
+  DirectoryNameSchema,
+  DirectoryShortNameSchema,
+  DirectorySizeSchema,
+  DnsIpAddrsSchema,
+  InvalidParameterExceptionSchema,
+  IpAddrSchema,
+  ServiceExceptionSchema,
+  SubnetIdSchema,
+  SubnetIdsSchema,
+  TagSchema,
+  TagKeySchema,
+  TagValueSchema,
+  TagsSchema,
+  UserNameSchema,
+  VpcIdSchema,
+} from '../../components/schemas'
+import { XAmzTargetDirectoryservice20150416ConnectdirectoryModel } from './model'
+
+export const xAmzTargetDirectoryservice20150416Connectdirectory = new Elysia()
+  .model({
+    ClientException: ClientExceptionSchema,
+    ConnectDirectoryRequest: ConnectDirectoryRequestSchema,
+    ConnectDirectoryResult: ConnectDirectoryResultSchema,
+    ConnectPassword: ConnectPasswordSchema,
+    Description: DescriptionSchema,
+    DirectoryConnectSettings: DirectoryConnectSettingsSchema,
+    DirectoryId: DirectoryIdSchema,
+    DirectoryLimitExceededException: DirectoryLimitExceededExceptionSchema,
+    DirectoryName: DirectoryNameSchema,
+    DirectoryShortName: DirectoryShortNameSchema,
+    DirectorySize: DirectorySizeSchema,
+    DnsIpAddrs: DnsIpAddrsSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    IpAddr: IpAddrSchema,
+    ServiceException: ServiceExceptionSchema,
+    SubnetId: SubnetIdSchema,
+    SubnetIds: SubnetIdsSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagValue: TagValueSchema,
+    Tags: TagsSchema,
+    UserName: UserNameSchema,
+    VpcId: VpcIdSchema,
+  })
+  .post('/#X-Amz-Target=DirectoryService_20150416.ConnectDirectory', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetDirectoryservice20150416ConnectdirectoryModel.ConnectDirectoryHeaders,
+    body: 'ConnectDirectoryRequest',
+    response: {
+      200: 'ConnectDirectoryResult',
+      480: 'DirectoryLimitExceededException',
+      481: 'InvalidParameterException',
+      482: 'ClientException',
+      483: 'ServiceException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Creates an AD Connector to connect to a self-managed directory.</p> <p>Before you call <code>ConnectDirectory</code>, ensure that all of the required permissions have been explicitly granted through a policy. For details about what permissions are required to run the <code>ConnectDirectory</code> operation, see <a href="http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html">Directory Service API Permissions: Actions, Resources, and Conditions Reference</a>.</p>',
+      operationId: 'ConnectDirectory',
+    },
+  })

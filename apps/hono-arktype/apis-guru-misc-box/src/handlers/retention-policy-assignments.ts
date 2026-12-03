@@ -1,0 +1,94 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+
+export const retentionPolicyAssignmentsHandler = new Hono()
+  .post(
+    '/retention_policy_assignments',
+    sValidator(
+      'json',
+      type({
+        assign_to: type({
+          id: type('string').describe(
+            'The ID of item to assign the policy to.\nSet to `null` or omit when `type` is set to\n`enterprise`.',
+          ),
+          type: type("'enterprise' | 'folder' | 'metadata_template'").describe(
+            'The type of item to assign the policy to.',
+          ),
+        }).describe('The item to assign the policy to'),
+        'filter_fields?': type(
+          type({
+            'field?': type('string').describe('The metadata attribute key id.'),
+            'value?': type('string').describe(
+              'The metadata attribute field id. For value, only\nenum and multiselect types are supported.',
+            ),
+          }),
+        )
+          .array()
+          .describe(
+            'If the `assign_to` type is `metadata_template`,\nthen optionally add the `filter_fields` parameter which will\nrequire an array of objects with a field entry and a value entry.\nCurrently only one object of `field` and `value` is supported.',
+          ),
+        policy_id: type('string').describe('The ID of the retention policy to assign'),
+        'start_date_field?': type('string').describe(
+          "The date the retention policy assignment begins.\n\nIf the `assigned_to` type is `metadata_template`,\nthis field can be a date field's metadata attribute key id.",
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/retention_policy_assignments/:retention_policy_assignment_id',
+    sValidator('param', type({ retention_policy_assignment_id: 'string' })),
+    sValidator(
+      'query',
+      type({
+        'fields?': type('unknown')
+          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+          .to('string[]'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/retention_policy_assignments/:retention_policy_assignment_id',
+    sValidator('param', type({ retention_policy_assignment_id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/retention_policy_assignments/:retention_policy_assignment_id/file_versions_under_retention',
+    sValidator('param', type({ retention_policy_assignment_id: 'string' })),
+    sValidator(
+      'query',
+      type({
+        'marker?': 'string',
+        'limit?': type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          )
+          .narrow((data, ctx) => data <= 1000n || ctx.mustBe('at most 1000')),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/retention_policy_assignments/:retention_policy_assignment_id/files_under_retention',
+    sValidator('param', type({ retention_policy_assignment_id: 'string' })),
+    sValidator(
+      'query',
+      type({
+        'marker?': 'string',
+        'limit?': type('string')
+          .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          )
+          .narrow((data, ctx) => data <= 1000n || ctx.mustBe('at most 1000')),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

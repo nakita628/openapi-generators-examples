@@ -1,0 +1,77 @@
+import { t, type UnwrapSchema } from 'elysia'
+import {
+  V1EmployeeSchema,
+  V1EmployeeRoleSchema,
+  V1OrderSchema,
+  V1PaymentSchema,
+  V1RefundSchema,
+  V1SettlementSchema,
+} from '../../components/schemas'
+
+export const V1Model = {
+  ListEmployeesQuery: t.Object({
+    order: t.Optional(t.String()),
+    begin_updated_at: t.Optional(t.String()),
+    end_updated_at: t.Optional(t.String()),
+    begin_created_at: t.Optional(t.String()),
+    end_created_at: t.Optional(t.String()),
+    status: t.Optional(t.String()),
+    external_id: t.Optional(t.String()),
+    limit: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    batch_token: t.Optional(t.String()),
+  }),
+  ListEmployeesResponse200: t.Array(V1EmployeeSchema),
+  RetrieveEmployeeParams: t.Object({ employee_id: t.String() }),
+  UpdateEmployeeParams: t.Object({ employee_id: t.String() }),
+  ListEmployeeRolesQuery: t.Object({
+    order: t.Optional(t.String()),
+    limit: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    batch_token: t.Optional(t.String()),
+  }),
+  ListEmployeeRolesResponse200: t.Array(V1EmployeeRoleSchema),
+  RetrieveEmployeeRoleParams: t.Object({ role_id: t.String() }),
+  UpdateEmployeeRoleParams: t.Object({ role_id: t.String() }),
+  ListOrdersParams: t.Object({ location_id: t.String() }),
+  ListOrdersQuery: t.Object({
+    order: t.Optional(t.String()),
+    limit: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    batch_token: t.Optional(t.String()),
+  }),
+  ListOrdersResponse200: t.Array(V1OrderSchema),
+  RetrieveOrderParams: t.Object({ location_id: t.String(), order_id: t.String() }),
+  UpdateOrderParams: t.Object({ location_id: t.String(), order_id: t.String() }),
+  ListPaymentsParams: t.Object({ location_id: t.String() }),
+  ListPaymentsQuery: t.Object({
+    order: t.Optional(t.String()),
+    begin_time: t.Optional(t.String()),
+    end_time: t.Optional(t.String()),
+    limit: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    batch_token: t.Optional(t.String()),
+    include_partial: t.Optional(t.Boolean()),
+  }),
+  ListPaymentsResponse200: t.Array(V1PaymentSchema),
+  RetrievePaymentParams: t.Object({ location_id: t.String(), payment_id: t.String() }),
+  ListRefundsParams: t.Object({ location_id: t.String() }),
+  ListRefundsQuery: t.Object({
+    order: t.Optional(t.String()),
+    begin_time: t.Optional(t.String()),
+    end_time: t.Optional(t.String()),
+    limit: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    batch_token: t.Optional(t.String()),
+  }),
+  ListRefundsResponse200: t.Array(V1RefundSchema),
+  CreateRefundParams: t.Object({ location_id: t.String() }),
+  ListSettlementsParams: t.Object({ location_id: t.String() }),
+  ListSettlementsQuery: t.Object({
+    order: t.Optional(t.String()),
+    begin_time: t.Optional(t.String()),
+    end_time: t.Optional(t.String()),
+    limit: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    status: t.Optional(t.String()),
+    batch_token: t.Optional(t.String()),
+  }),
+  ListSettlementsResponse200: t.Array(V1SettlementSchema),
+  RetrieveSettlementParams: t.Object({ location_id: t.String(), settlement_id: t.String() }),
+} as const
+
+export type V1Model = { [k in keyof typeof V1Model]: UnwrapSchema<(typeof V1Model)[k]> }

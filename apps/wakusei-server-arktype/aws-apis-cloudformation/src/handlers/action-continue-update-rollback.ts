@@ -1,0 +1,44 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import { ResourceToSkipSchema } from '../components'
+
+export const getActionContinueUpdateRollback = os
+  .route({
+    method: 'GET',
+    path: '/#Action=ContinueUpdateRollback',
+    description:
+      "<p>For a specified stack that's in the <code>UPDATE_ROLLBACK_FAILED</code> state, continues rolling it back to the <code>UPDATE_ROLLBACK_COMPLETE</code> state. Depending on the cause of the failure, you can manually <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html#troubleshooting-errors-update-rollback-failed\"> fix the error</a> and continue the rollback. By continuing the rollback, you can return your stack to a working state (the <code>UPDATE_ROLLBACK_COMPLETE</code> state), and then try to update the stack again.</p> <p>A stack goes into the <code>UPDATE_ROLLBACK_FAILED</code> state when CloudFormation can't roll back all changes after a failed stack update. For example, you might have a stack that's rolling back to an old database instance that was deleted outside of CloudFormation. Because CloudFormation doesn't know the database was deleted, it assumes that the database instance still exists and attempts to roll back to it, causing the update rollback to fail.</p>",
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      StackName: type('string')
+        .and(/([a-zA-Z][-a-zA-Z0-9]*)|(arn:\b(aws|aws-us-gov|aws-cn)\b:[-a-zA-Z0-9:\/._+]*)/)
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character')),
+      'RoleARN?': type('string')
+        .narrow((data, ctx) => [...data].length >= 20 || ctx.mustBe('at least 20 characters'))
+        .narrow((data, ctx) => [...data].length <= 2048 || ctx.mustBe('at most 2048 characters')),
+      'ResourcesToSkip?': type('unknown').pipe(
+        (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+        type(ResourceToSkipSchema).array(),
+      ),
+      'ClientRequestToken?': type('string')
+        .and(/[a-zA-Z0-9][-a-zA-Z0-9]*/)
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      Action: type("'ContinueUpdateRollback'"),
+      Version: type("'2010-05-15'"),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postActionContinueUpdateRollback = os
+  .route({
+    method: 'POST',
+    path: '/#Action=ContinueUpdateRollback',
+    description:
+      "<p>For a specified stack that's in the <code>UPDATE_ROLLBACK_FAILED</code> state, continues rolling it back to the <code>UPDATE_ROLLBACK_COMPLETE</code> state. Depending on the cause of the failure, you can manually <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html#troubleshooting-errors-update-rollback-failed\"> fix the error</a> and continue the rollback. By continuing the rollback, you can return your stack to a working state (the <code>UPDATE_ROLLBACK_COMPLETE</code> state), and then try to update the stack again.</p> <p>A stack goes into the <code>UPDATE_ROLLBACK_FAILED</code> state when CloudFormation can't roll back all changes after a failed stack update. For example, you might have a stack that's rolling back to an old database instance that was deleted outside of CloudFormation. Because CloudFormation doesn't know the database was deleted, it assumes that the database instance still exists and attempts to roll back to it, causing the update rollback to fail.</p>",
+    successDescription: 'Success',
+  })
+  .input(type({ Action: type("'ContinueUpdateRollback'"), Version: type("'2010-05-15'") }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  ArnTypeSchema,
+  ClusterIdSchema,
+  ClusterStateSchema,
+  ClusterStateChangeReasonSchema,
+  ClusterStateChangeReasonCodeSchema,
+  ClusterStateListSchema,
+  ClusterStatusSchema,
+  ClusterSummarySchema,
+  ClusterSummaryListSchema,
+  ClusterTimelineSchema,
+  DateSchema,
+  ErrorDataSchema,
+  ErrorDetailSchema,
+  ErrorDetailListSchema,
+  IntegerSchema,
+  InternalServerExceptionSchema,
+  InvalidRequestExceptionSchema,
+  ListClustersInputSchema,
+  ListClustersOutputSchema,
+  MarkerSchema,
+  OptionalArnTypeSchema,
+  StringSchema,
+  StringMapSchema,
+} from '../../components/schemas'
+import { XAmzTargetElasticmapreduceListclustersModel } from './model'
+
+export const xAmzTargetElasticmapreduceListclusters = new Elysia()
+  .model({
+    ArnType: ArnTypeSchema,
+    ClusterId: ClusterIdSchema,
+    ClusterState: ClusterStateSchema,
+    ClusterStateChangeReason: ClusterStateChangeReasonSchema,
+    ClusterStateChangeReasonCode: ClusterStateChangeReasonCodeSchema,
+    ClusterStateList: ClusterStateListSchema,
+    ClusterStatus: ClusterStatusSchema,
+    ClusterSummary: ClusterSummarySchema,
+    ClusterSummaryList: ClusterSummaryListSchema,
+    ClusterTimeline: ClusterTimelineSchema,
+    Date: DateSchema,
+    ErrorData: ErrorDataSchema,
+    ErrorDetail: ErrorDetailSchema,
+    ErrorDetailList: ErrorDetailListSchema,
+    Integer: IntegerSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    ListClustersInput: ListClustersInputSchema,
+    ListClustersOutput: ListClustersOutputSchema,
+    Marker: MarkerSchema,
+    OptionalArnType: OptionalArnTypeSchema,
+    String: StringSchema,
+    StringMap: StringMapSchema,
+  })
+  .post('/#X-Amz-Target=ElasticMapReduce.ListClusters', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetElasticmapreduceListclustersModel.ListClustersQuery,
+    headers: XAmzTargetElasticmapreduceListclustersModel.ListClustersHeaders,
+    body: 'ListClustersInput',
+    response: {
+      200: 'ListClustersOutput',
+      480: 'InternalServerException',
+      481: 'InvalidRequestException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Provides the status of all clusters visible to this Amazon Web Services account. Allows you to filter the list of clusters based on certain criteria; for example, filtering by cluster creation date and time or by status. This call returns a maximum of 50 clusters in unsorted order per call, but returns a marker to track the paging of the cluster list across multiple ListClusters calls.',
+      operationId: 'ListClusters',
+    },
+  })

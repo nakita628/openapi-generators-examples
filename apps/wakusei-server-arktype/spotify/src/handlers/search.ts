@@ -32,8 +32,12 @@ export const getSearch = os
           return text === '' ? [] : text.split(',')
         },
         type('unknown')
-          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-          .to("'album' | 'artist' | 'playlist' | 'track' | 'show' | 'episode' | 'audiobook'[]")
+          .pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              "'album' | 'artist' | 'playlist' | 'track' | 'show' | 'episode' | 'audiobook'",
+            ).array(),
+          )
           .describe(
             'A comma-separated list of item types to search across. Search results include hits\nfrom all the specified item types. For example: `q=abacab&type=album,track` returns\nboth albums and tracks matching "abacab".\n',
           ),

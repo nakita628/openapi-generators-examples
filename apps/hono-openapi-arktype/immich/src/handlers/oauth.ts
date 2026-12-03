@@ -1,0 +1,107 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import {
+  LoginResponseDtoSchema,
+  OAuthAuthorizeResponseDtoSchema,
+  OAuthBackchannelLogoutDtoSchema,
+  OAuthCallbackDtoSchema,
+  OAuthConfigDtoSchema,
+  UserAdminResponseDtoSchema,
+} from '../components'
+
+export const oauthHandler = new Hono()
+  .post(
+    '/oauth/authorize',
+    describeRoute({
+      description: 'Initiate the OAuth authorization process.',
+      operationId: 'startOAuth',
+      responses: {
+        '201': {
+          content: { 'application/json': { schema: resolver(OAuthAuthorizeResponseDtoSchema) } },
+          description: '',
+        },
+      },
+      summary: 'Start OAuth',
+      tags: ['Authentication'],
+    }),
+    validator('json', OAuthConfigDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/oauth/backchannel-logout',
+    describeRoute({
+      description:
+        'Logout the OAuth account and invalidate the session specified by the sid claim or all sessions if the sid claim is not present.',
+      operationId: 'logoutOAuth',
+      responses: { '200': { description: '' } },
+      summary: 'Backchannel OAuth logout',
+      tags: ['Authentication'],
+    }),
+    validator('form', OAuthBackchannelLogoutDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/oauth/callback',
+    describeRoute({
+      description:
+        'Complete the OAuth authorization process by exchanging the authorization code for a session token.',
+      operationId: 'finishOAuth',
+      responses: {
+        '201': {
+          content: { 'application/json': { schema: resolver(LoginResponseDtoSchema) } },
+          description: '',
+        },
+      },
+      summary: 'Finish OAuth',
+      tags: ['Authentication'],
+    }),
+    validator('json', OAuthCallbackDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/oauth/link',
+    describeRoute({
+      description: 'Link an OAuth account to the authenticated user.',
+      operationId: 'linkOAuthAccount',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(UserAdminResponseDtoSchema) } },
+          description: '',
+        },
+      },
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+      summary: 'Link OAuth account',
+      tags: ['Authentication'],
+    }),
+    validator('json', OAuthCallbackDtoSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/oauth/mobile-redirect',
+    describeRoute({
+      description:
+        'Requests to this URL are automatically forwarded to the mobile app, and is used in some cases for OAuth redirecting.',
+      operationId: 'redirectOAuthToMobile',
+      responses: { '200': { description: '' } },
+      summary: 'Redirect OAuth to mobile',
+      tags: ['Authentication'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/oauth/unlink',
+    describeRoute({
+      description: 'Unlink the OAuth account from the authenticated user.',
+      operationId: 'unlinkOAuthAccount',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(UserAdminResponseDtoSchema) } },
+          description: '',
+        },
+      },
+      security: [{ bearer: [] }, { cookie: [] }, { api_key: [] }],
+      summary: 'Unlink OAuth account',
+      tags: ['Authentication'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )

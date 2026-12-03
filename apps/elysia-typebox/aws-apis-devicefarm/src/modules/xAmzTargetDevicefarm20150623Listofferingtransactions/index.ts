@@ -1,0 +1,87 @@
+import { Elysia } from 'elysia'
+import {
+  ArgumentExceptionSchema,
+  CurrencyCodeSchema,
+  DateTimeSchema,
+  DevicePlatformSchema,
+  DoubleSchema,
+  IntegerSchema,
+  LimitExceededExceptionSchema,
+  ListOfferingTransactionsRequestSchema,
+  ListOfferingTransactionsResultSchema,
+  MessageSchema,
+  MonetaryAmountSchema,
+  NotEligibleExceptionSchema,
+  NotFoundExceptionSchema,
+  OfferingSchema,
+  OfferingIdentifierSchema,
+  OfferingPromotionIdentifierSchema,
+  OfferingStatusSchema,
+  OfferingTransactionSchema,
+  OfferingTransactionTypeSchema,
+  OfferingTransactionsSchema,
+  OfferingTypeSchema,
+  PaginationTokenSchema,
+  RecurringChargeSchema,
+  RecurringChargeFrequencySchema,
+  RecurringChargesSchema,
+  ServiceAccountExceptionSchema,
+  TransactionIdentifierSchema,
+} from '../../components/schemas'
+import { XAmzTargetDevicefarm20150623ListofferingtransactionsModel } from './model'
+
+export const xAmzTargetDevicefarm20150623Listofferingtransactions = new Elysia()
+  .model({
+    ArgumentException: ArgumentExceptionSchema,
+    CurrencyCode: CurrencyCodeSchema,
+    DateTime: DateTimeSchema,
+    DevicePlatform: DevicePlatformSchema,
+    Double: DoubleSchema,
+    Integer: IntegerSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    ListOfferingTransactionsRequest: ListOfferingTransactionsRequestSchema,
+    ListOfferingTransactionsResult: ListOfferingTransactionsResultSchema,
+    Message: MessageSchema,
+    MonetaryAmount: MonetaryAmountSchema,
+    NotEligibleException: NotEligibleExceptionSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    Offering: OfferingSchema,
+    OfferingIdentifier: OfferingIdentifierSchema,
+    OfferingPromotionIdentifier: OfferingPromotionIdentifierSchema,
+    OfferingStatus: OfferingStatusSchema,
+    OfferingTransaction: OfferingTransactionSchema,
+    OfferingTransactionType: OfferingTransactionTypeSchema,
+    OfferingTransactions: OfferingTransactionsSchema,
+    OfferingType: OfferingTypeSchema,
+    PaginationToken: PaginationTokenSchema,
+    RecurringCharge: RecurringChargeSchema,
+    RecurringChargeFrequency: RecurringChargeFrequencySchema,
+    RecurringCharges: RecurringChargesSchema,
+    ServiceAccountException: ServiceAccountExceptionSchema,
+    TransactionIdentifier: TransactionIdentifierSchema,
+  })
+  .post(
+    '/#X-Amz-Target=DeviceFarm_20150623.ListOfferingTransactions',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query:
+        XAmzTargetDevicefarm20150623ListofferingtransactionsModel.ListOfferingTransactionsQuery,
+      headers:
+        XAmzTargetDevicefarm20150623ListofferingtransactionsModel.ListOfferingTransactionsHeaders,
+      body: 'ListOfferingTransactionsRequest',
+      response: {
+        200: 'ListOfferingTransactionsResult',
+        480: 'ArgumentException',
+        481: 'NotFoundException',
+        482: 'NotEligibleException',
+        483: 'LimitExceededException',
+        484: 'ServiceAccountException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Returns a list of all historical purchases, renewals, and system renewal transactions for an AWS account. The list is paginated and ordered by a descending timestamp (most recent transactions are first). The API returns a <code>NotEligible</code> error if the user is not permitted to invoke the operation. If you must be able to invoke this operation, contact <a href="mailto:aws-devicefarm-support@amazon.com">aws-devicefarm-support@amazon.com</a>.',
+        operationId: 'ListOfferingTransactions',
+      },
+    },
+  )

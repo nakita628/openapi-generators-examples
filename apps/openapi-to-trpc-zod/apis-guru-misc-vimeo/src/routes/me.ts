@@ -1,0 +1,1962 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import {
+  Activity31Schema,
+  AlbumSchema,
+  CategorySchema,
+  ChannelSchema,
+  GroupSchema,
+  OnDemandPageSchema,
+  PictureSchema,
+  PortfolioSchema,
+  PresetsSchema,
+  ProjectSchema,
+  UserSchema,
+  VideoSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const meRouter = t.router({
+  getMe: t.procedure.output(UserSchema).query(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  patchMe: t.procedure
+    .input(
+      z.object({
+        bio: z
+          .string()
+          .meta({
+            description: "The user's bio.",
+            examples: ['This is where you will find videos and news updates from the staff'],
+          })
+          .exactOptional(),
+        content_filter: z
+          .array(z.string())
+          .meta({
+            description:
+              'A list of values describing the content in this video. Find the full list in the [/contentratings](https://developer.vimeo.com/api/endpoints/videos#GET/contentratings) endpoint. You must provide a comma-separated list if you are using a query string or an array if you are using JSON.',
+          })
+          .exactOptional(),
+        link: z
+          .string()
+          .meta({ description: "The user's custom Vimeo URL slug.", examples: ['staff'] })
+          .exactOptional(),
+        location: z
+          .string()
+          .meta({ description: "The user's location.", examples: ['New York City'] })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({ description: "The user's display name.", examples: ['Vimeo Staff'] })
+          .exactOptional(),
+        password: z
+          .string()
+          .meta({
+            description:
+              'The default password for all future videos that this user uploads. To use this field, the `videos.privacy.view` field must be `password`.',
+            examples: ['hunter1'],
+          })
+          .exactOptional(),
+        videos: z
+          .object({
+            privacy: z
+              .object({
+                add: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'Whether a user can add the video to an album, channel, or group. This value becomes the default add setting for all future videos uploaded by the user.',
+                    examples: ['true'],
+                  })
+                  .exactOptional(),
+                comments: z
+                  .enum(['anybody', 'contacts', 'nobody'])
+                  .meta({
+                    description:
+                      'Who can comment on the video. This value becomes the default comment setting for all future videos that this user uploads.',
+                  })
+                  .exactOptional(),
+                download: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'Whether a user can download the video. This value becomes the default download setting for all future videos that this user uploads.',
+                    examples: ['true'],
+                  })
+                  .exactOptional(),
+                embed: z
+                  .enum(['private', 'public', 'whitelist'])
+                  .meta({
+                    description:
+                      'The privacy for embed videos. The `whitelist` value enables you to define all valid embed domains. See our [documentation](https://developer.vimeo.com/api/endpoints/videos#/{video_id}/privacy/domains) for adding and removing domains.',
+                  })
+                  .exactOptional(),
+                view: z
+                  .enum([
+                    'anybody',
+                    'contacts',
+                    'disable',
+                    'nobody',
+                    'password',
+                    'unlisted',
+                    'users',
+                  ])
+                  .meta({
+                    description:
+                      'Who can view the video. This value becomes the default view setting for all future videos that this user uploads.',
+                  })
+                  .exactOptional(),
+              })
+              .exactOptional(),
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(UserSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeAlbums: t.procedure
+    .input(
+      z.object({
+        direction: z
+          .enum(['asc', 'desc'])
+          .meta({ examples: ['asc'] })
+          .exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        query: z
+          .string()
+          .meta({ examples: ['Stop motion'] })
+          .exactOptional(),
+        sort: z.enum(['alphabetical', 'date', 'duration', 'videos']).exactOptional(),
+      }),
+    )
+    .output(z.array(AlbumSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postMeAlbums: t.procedure
+    .input(
+      z.object({
+        brand_color: z
+          .string()
+          .meta({
+            description: 'The hexadecimal code for the color of the player buttons.',
+            examples: ['ff66ee'],
+          })
+          .exactOptional(),
+        description: z
+          .string()
+          .meta({
+            description: 'The description of the album.',
+            examples: ['Vimeo holiday videos!'],
+          })
+          .exactOptional(),
+        hide_nav: z
+          .boolean()
+          .meta({
+            description: 'Whether to hide Vimeo navigation when displaying the album.',
+            examples: ['true'],
+          })
+          .exactOptional(),
+        layout: z
+          .enum(['grid', 'player'])
+          .meta({ description: 'The type of layout for presenting the album.' })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({ description: 'The name of the album.', examples: ['Vimeo Holiday Videos!'] }),
+        password: z
+          .string()
+          .meta({
+            description: "The album's password. Required only if **privacy** is `password`.",
+            examples: ['hunter1'],
+          })
+          .exactOptional(),
+        privacy: z
+          .enum(['anybody', 'embed_only', 'password'])
+          .meta({ description: 'The privacy level of the album.' })
+          .exactOptional(),
+        review_mode: z
+          .boolean()
+          .meta({
+            description: 'Whether album videos should use the review mode URL.',
+            examples: ['true'],
+          })
+          .exactOptional(),
+        sort: z
+          .enum([
+            'added_first',
+            'added_last',
+            'alphabetical',
+            'arranged',
+            'comments',
+            'likes',
+            'newest',
+            'oldest',
+            'plays',
+          ])
+          .meta({ description: "The default sort order of the album's videos." })
+          .exactOptional(),
+        theme: z
+          .enum(['dark', 'standard'])
+          .meta({ description: 'The color theme of the album.' })
+          .exactOptional(),
+      }),
+    )
+    .output(AlbumSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeAlbumsAlbumId: t.procedure
+    .input(z.object({ album_id: z.number().meta({ examples: [3706071] }) }))
+    .output(AlbumSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeAlbumsAlbumId: t.procedure
+    .input(z.object({ album_id: z.number().meta({ examples: [3706071] }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchMeAlbumsAlbumId: t.procedure
+    .input(
+      z.object({
+        album_id: z.number().meta({ examples: [3706071] }),
+        brand_color: z
+          .string()
+          .meta({
+            description: 'The hexadecimal code for the color of the player buttons.',
+            examples: ['ff66ee'],
+          })
+          .exactOptional(),
+        description: z
+          .string()
+          .meta({
+            description: 'The description of the album.',
+            examples: ['Vimeo holiday videos!'],
+          })
+          .exactOptional(),
+        domain: z
+          .string()
+          .nullable()
+          .meta({
+            description: 'The custom domain a user has selected for their album.',
+            examples: ['mycustomdomain.com'],
+          })
+          .exactOptional(),
+        hide_nav: z
+          .boolean()
+          .meta({
+            description: 'Whether to hide Vimeo navigation when displaying the album.',
+            examples: ['true'],
+          })
+          .exactOptional(),
+        layout: z
+          .enum(['grid', 'player'])
+          .meta({ description: 'The type of layout for presenting the album.' })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({ description: 'The name of the album.', examples: ['Vimeo Holiday Videos!'] })
+          .exactOptional(),
+        password: z
+          .string()
+          .meta({
+            description: "The album's password. Required only if **privacy** is `password`.",
+            examples: ['hunter1'],
+          })
+          .exactOptional(),
+        privacy: z
+          .enum(['anybody', 'embed_only', 'password'])
+          .meta({ description: 'The privacy level of the album.' })
+          .exactOptional(),
+        review_mode: z
+          .boolean()
+          .meta({
+            description: 'Whether album videos should use the review mode URL.',
+            examples: ['true'],
+          })
+          .exactOptional(),
+        sort: z
+          .enum([
+            'added_first',
+            'added_last',
+            'alphabetical',
+            'arranged',
+            'comments',
+            'likes',
+            'newest',
+            'oldest',
+            'plays',
+          ])
+          .meta({ description: "The default sort order of the album's videos." })
+          .exactOptional(),
+        theme: z
+          .enum(['dark', 'standard'])
+          .meta({ description: 'The color theme of the album.' })
+          .exactOptional(),
+        url: z
+          .string()
+          .nullable()
+          .meta({
+            description: 'The custom Vimeo URL a user has selected for their album.',
+            examples: ['my-custom-url'],
+          })
+          .exactOptional(),
+        use_custom_domain: z
+          .boolean()
+          .meta({
+            description: 'Whether the user has opted in to use a custom domain for their album.',
+            examples: ['true'],
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(AlbumSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeAlbumsAlbumIdVideos: t.procedure
+    .input(
+      z.object({
+        album_id: z.number().meta({ examples: [3706071] }),
+        containing_uri: z
+          .string()
+          .meta({ examples: ['/videos/258684937'] })
+          .exactOptional(),
+        direction: z
+          .enum(['asc', 'desc'])
+          .meta({ examples: ['asc'] })
+          .exactOptional(),
+        filter: z.literal('embeddable').exactOptional(),
+        filter_embeddable: z
+          .boolean()
+          .meta({ examples: ['true'] })
+          .exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        password: z
+          .string()
+          .meta({ examples: ['hunter1'] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        query: z
+          .string()
+          .meta({ examples: ['Stop motion'] })
+          .exactOptional(),
+        sort: z
+          .enum([
+            'alphabetical',
+            'comments',
+            'date',
+            'default',
+            'duration',
+            'likes',
+            'manual',
+            'modified_time',
+            'plays',
+          ])
+          .exactOptional(),
+        weak_search: z
+          .boolean()
+          .meta({ examples: ['false'] })
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeAlbumsAlbumIdVideos: t.procedure
+    .input(
+      z.object({
+        album_id: z.number().meta({ examples: [3706071] }),
+        videos: z
+          .string()
+          .meta({
+            description: 'A comma-separated list of video URIs.',
+            examples: ['/videos/258684937,/videos/273576296'],
+          }),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeAlbumsAlbumIdVideosVideoId: t.procedure
+    .input(
+      z.object({
+        album_id: z.number().meta({ examples: [3706071] }),
+        video_id: z.number().meta({ examples: [196367152] }),
+        password: z
+          .string()
+          .meta({ examples: ['hunter1'] })
+          .exactOptional(),
+      }),
+    )
+    .output(VideoSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeAlbumsAlbumIdVideosVideoId: t.procedure
+    .input(
+      z.object({
+        album_id: z.number().meta({ examples: [12345] }),
+        video_id: z.number().meta({ examples: [196367152] }),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeAlbumsAlbumIdVideosVideoId: t.procedure
+    .input(
+      z.object({
+        album_id: z.number().meta({ examples: [12345] }),
+        video_id: z.number().meta({ examples: [196367152] }),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postMeAlbumsAlbumIdVideosVideoIdSetAlbumThumbnail: t.procedure
+    .input(
+      z.object({
+        album_id: z.number().meta({ examples: [12345] }),
+        video_id: z.number().meta({ examples: [196367152] }),
+        time_code: z
+          .number()
+          .meta({
+            description: 'The video frame time in seconds to use as the album thumbnail.',
+            examples: [300],
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(AlbumSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeAppearances: t.procedure
+    .input(
+      z.object({
+        direction: z
+          .enum(['asc', 'desc'])
+          .meta({ examples: ['asc'] })
+          .exactOptional(),
+        filter: z.literal('embeddable').exactOptional(),
+        filter_embeddable: z
+          .boolean()
+          .meta({ examples: ['true'] })
+          .exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        query: z
+          .string()
+          .meta({ examples: ['Stop motion'] })
+          .exactOptional(),
+        sort: z
+          .enum(['alphabetical', 'comments', 'date', 'duration', 'likes', 'plays'])
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeCategories: t.procedure
+    .input(
+      z.object({
+        direction: z
+          .enum(['asc', 'desc'])
+          .meta({ examples: ['asc'] })
+          .exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        sort: z.enum(['alphabetical', 'date', 'name']).exactOptional(),
+      }),
+    )
+    .output(z.array(CategorySchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeCategoriesCategory: t.procedure
+    .input(z.object({ category: z.string().meta({ examples: ['animation'] }) }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeCategoriesCategory: t.procedure
+    .input(z.object({ category: z.number().meta({ examples: [0] }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeCategoriesCategory: t.procedure
+    .input(z.object({ category: z.string().meta({ examples: ['animation'] }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeChannels: t.procedure
+    .input(
+      z.object({
+        direction: z
+          .enum(['asc', 'desc'])
+          .meta({ examples: ['asc'] })
+          .exactOptional(),
+        filter: z.literal('moderated').exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        query: z
+          .string()
+          .meta({ examples: ['Stop motion'] })
+          .exactOptional(),
+        sort: z.enum(['alphabetical', 'date', 'followers', 'videos']).exactOptional(),
+      }),
+    )
+    .output(z.array(ChannelSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeChannelsChannelId: t.procedure
+    .input(z.object({ channel_id: z.number().meta({ examples: [927] }) }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeChannelsChannelId: t.procedure
+    .input(z.object({ channel_id: z.number().meta({ examples: [927] }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeChannelsChannelId: t.procedure
+    .input(z.object({ channel_id: z.number().meta({ examples: [927] }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeCustomlogos: t.procedure.output(z.array(PictureSchema)).query(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  postMeCustomlogos: t.procedure.output(PictureSchema).mutation(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  getMeCustomlogosLogoId: t.procedure
+    .input(z.object({ logo_id: z.number().meta({ examples: [12345] }) }))
+    .output(PictureSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeFeed: t.procedure
+    .input(
+      z.object({
+        offset: z
+          .string()
+          .meta({ examples: ['280'] })
+          .exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        type: z
+          .enum([
+            'appears',
+            'category_featured',
+            'channel',
+            'facebook_feed',
+            'following',
+            'group',
+            'likes',
+            'ondemand_publish',
+            'share',
+            'tagged_with',
+            'twitter_timeline',
+            'uploads',
+          ])
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(Activity31Schema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeFollowers: t.procedure
+    .input(
+      z.object({
+        direction: z
+          .enum(['asc', 'desc'])
+          .meta({ examples: ['asc'] })
+          .exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        query: z
+          .string()
+          .meta({ examples: ['Stop motion'] })
+          .exactOptional(),
+        sort: z.enum(['alphabetical', 'date']).exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeFollowing: t.procedure
+    .input(
+      z.object({
+        direction: z
+          .enum(['asc', 'desc'])
+          .meta({ examples: ['asc'] })
+          .exactOptional(),
+        filter: z.literal('online').exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        query: z
+          .string()
+          .meta({ examples: ['Stop motion'] })
+          .exactOptional(),
+        sort: z.enum(['alphabetical', 'date']).exactOptional(),
+      }),
+    )
+    .output(z.array(UserSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postMeFollowing: t.procedure
+    .input(
+      z.object({
+        users: z
+          .array(z.string())
+          .meta({ description: 'An array of user URIs for the list of users to follow.' }),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeFollowingFollowUserId: t.procedure
+    .input(z.object({ follow_user_id: z.number().meta({ examples: [3766357] }) }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeFollowingFollowUserId: t.procedure
+    .input(z.object({ follow_user_id: z.number().meta({ examples: [3766357] }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeFollowingFollowUserId: t.procedure
+    .input(z.object({ follow_user_id: z.number().meta({ examples: [3766357] }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeGroups: t.procedure
+    .input(
+      z.object({
+        direction: z
+          .enum(['asc', 'desc'])
+          .meta({ examples: ['asc'] })
+          .exactOptional(),
+        filter: z.literal('moderated').exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        query: z
+          .string()
+          .meta({ examples: ['Stop motion'] })
+          .exactOptional(),
+        sort: z.enum(['alphabetical', 'date', 'members', 'videos']).exactOptional(),
+      }),
+    )
+    .output(z.array(GroupSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeGroupsGroupId: t.procedure
+    .input(z.object({ group_id: z.number().meta({ examples: [1108] }) }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeGroupsGroupId: t.procedure
+    .input(z.object({ group_id: z.number().meta({ examples: [1108] }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeGroupsGroupId: t.procedure
+    .input(z.object({ group_id: z.number().meta({ examples: [1108] }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeLikes: t.procedure
+    .input(
+      z.object({
+        filter: z.literal('embeddable').exactOptional(),
+        filter_embeddable: z
+          .boolean()
+          .meta({ examples: ['true'] })
+          .exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        query: z
+          .string()
+          .meta({ examples: ['Stop motion'] })
+          .exactOptional(),
+        sort: z
+          .enum(['alphabetical', 'comments', 'date', 'duration', 'likes', 'plays'])
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeLikesVideoId: t.procedure
+    .input(z.object({ video_id: z.number().meta({ examples: [258684937] }) }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeLikesVideoId: t.procedure
+    .input(z.object({ video_id: z.number().meta({ examples: [258684937] }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeLikesVideoId: t.procedure
+    .input(z.object({ video_id: z.number().meta({ examples: [258684937] }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeOndemandPages: t.procedure
+    .input(
+      z.object({
+        direction: z
+          .enum(['asc', 'desc'])
+          .meta({ examples: ['asc'] })
+          .exactOptional(),
+        filter: z.enum(['film', 'series']).exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        sort: z
+          .enum([
+            'added',
+            'alphabetical',
+            'date',
+            'modified_time',
+            'name',
+            'publish.time',
+            'rating',
+          ])
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(OnDemandPageSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postMeOndemandPages: t.procedure
+    .input(
+      z.object({
+        accepted_currencies: z
+          .enum([
+            'AUD',
+            'CAD',
+            'CHF',
+            'DKK',
+            'EUR',
+            'GBP',
+            'JPY',
+            'KRW',
+            'NOK',
+            'PLN',
+            'SEK',
+            'USD',
+          ])
+          .meta({
+            description:
+              'An array of accepted currencies.\n\nOption descriptions:\n * `AUD` - Australian Dollar\n * `CAD` - Canadian Dollar\n * `CHF` - Swiss Franc\n * `DKK` - Danish Krone\n * `EUR` - Euro\n * `GBP` - British Pound\n * `JPY` - Japanese Yen\n * `KRW` - South Korean Won\n * `NOK` - Norwegian Krone\n * `PLN` - Polish Zloty\n * `SEK` - Swedish Krona\n * `USD` - US Dollar\n',
+          })
+          .exactOptional(),
+        buy: z
+          .object({
+            active: z
+              .boolean()
+              .meta({
+                description:
+                  'Whether the Buy action is active. *Required if `rent.active` is false.',
+                examples: ['true'],
+              })
+              .exactOptional(),
+            download: z
+              .boolean()
+              .meta({
+                description:
+                  'Whether people who buy the video can download it. To use this field, `type` must be `film`.',
+                examples: ['true'],
+              })
+              .exactOptional(),
+            price: z
+              .object({
+                AUD: z
+                  .number()
+                  .meta({
+                    description: 'The purchase price of this video in AUD.',
+                    examples: [2.99],
+                  })
+                  .exactOptional(),
+                CAD: z
+                  .number()
+                  .meta({
+                    description: 'The purchase price of this video in CAD.',
+                    examples: [2.99],
+                  })
+                  .exactOptional(),
+                CHF: z
+                  .number()
+                  .meta({
+                    description: 'The purchase price of this video in CHF.',
+                    examples: [2.99],
+                  })
+                  .exactOptional(),
+                DKK: z
+                  .number()
+                  .meta({
+                    description: 'The purchase price of this video in DKK.',
+                    examples: [2.99],
+                  })
+                  .exactOptional(),
+                EUR: z
+                  .number()
+                  .meta({
+                    description: 'The purchase price of this video in EUR.',
+                    examples: [2.99],
+                  })
+                  .exactOptional(),
+                GBP: z
+                  .number()
+                  .meta({
+                    description: 'The purchase price of this video in GBP.',
+                    examples: [2.99],
+                  })
+                  .exactOptional(),
+                JPY: z
+                  .number()
+                  .meta({
+                    description: 'The purchase price of this video in JPY.',
+                    examples: [2.99],
+                  })
+                  .exactOptional(),
+                KRW: z
+                  .number()
+                  .meta({
+                    description: 'The purchase price of this video in KRW.',
+                    examples: [2.99],
+                  })
+                  .exactOptional(),
+                NOK: z
+                  .number()
+                  .meta({
+                    description: 'The purchase price of this video in NOK.',
+                    examples: [2.99],
+                  })
+                  .exactOptional(),
+                PLN: z
+                  .number()
+                  .meta({
+                    description: 'The purchase price of this video in PLN.',
+                    examples: [2.99],
+                  })
+                  .exactOptional(),
+                SEK: z
+                  .number()
+                  .meta({
+                    description: 'The purchase price of this video in SEK.',
+                    examples: [2.99],
+                  })
+                  .exactOptional(),
+                USD: z
+                  .number()
+                  .meta({
+                    description:
+                      'The purchase price of this video in USD when `type` is `film`, or the purchase price of the entire collection in USD when `type` is `series`.',
+                    examples: [2.99],
+                  })
+                  .exactOptional(),
+              })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        content_rating: z
+          .enum(['drugs', 'language', 'nudity', 'safe', 'unrated', 'violence'])
+          .meta({
+            description:
+              'One or more ratings, either as a comma-separated list or as a JSON array depending on the request format.',
+          }),
+        description: z
+          .string()
+          .meta({
+            description: 'The description of the On Demand page.',
+            examples: [
+              'DARBY FOREVER follows the fantasies of Darby, a shopgirl at "Bobbins & Notions".',
+            ],
+          }),
+        domain_link: z
+          .string()
+          .meta({
+            description: 'The custom domain of the On Demand page.',
+            examples: ['https://example.com'],
+          })
+          .exactOptional(),
+        episodes: z
+          .object({
+            buy: z
+              .object({
+                active: z
+                  .boolean()
+                  .meta({ description: 'Whether episodes can be bought.', examples: ['true'] })
+                  .exactOptional(),
+                download: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'Whether people who buy the episode can download it. To use this field, `type` must be `series`.',
+                    examples: ['true'],
+                  })
+                  .exactOptional(),
+                price: z
+                  .object({
+                    USD: z
+                      .number()
+                      .meta({
+                        description:
+                          'The purchase price per episode. *Required if `episodes.buy.active` is true.',
+                        examples: [1.99],
+                      })
+                      .exactOptional(),
+                  })
+                  .exactOptional(),
+              })
+              .exactOptional(),
+            rent: z
+              .object({
+                active: z
+                  .boolean()
+                  .meta({ description: 'Whether episodes can be rented', examples: ['true'] })
+                  .exactOptional(),
+                period: z
+                  .enum([
+                    '1 week',
+                    '1 year',
+                    '24 hour',
+                    '3 month',
+                    '30 day',
+                    '48 hour',
+                    '6 month',
+                    '72 hour',
+                  ])
+                  .meta({ description: 'The period in which this episode can be rented for.' })
+                  .exactOptional(),
+                price: z
+                  .object({
+                    USD: z
+                      .number()
+                      .meta({
+                        description:
+                          'The default price to rent an episode. This field is applicable only when `type` is `series`. *Required if `episodes.rent.active` is true.',
+                        examples: [0.99],
+                      })
+                      .exactOptional(),
+                  })
+                  .exactOptional(),
+              })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        link: z
+          .string()
+          .meta({
+            description: "The custom string to use in this On Demand page's Vimeo URL.",
+            examples: ['darbyforever'],
+          })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({ description: 'The name of the On Demand page.', examples: ['Darby Forever'] }),
+        rent: z
+          .object({
+            active: z
+              .boolean()
+              .meta({
+                description: 'Whether the video can be rented. *Required if `buy.active` is false.',
+                examples: ['true'],
+              })
+              .exactOptional(),
+            period: z
+              .enum([
+                '1 week',
+                '1 year',
+                '24 hour',
+                '3 month',
+                '30 day',
+                '48 hour',
+                '6 month',
+                '72 hour',
+              ])
+              .meta({ description: 'The period in which this can be rented for.' })
+              .exactOptional(),
+            price: z
+              .object({
+                AUD: z
+                  .number()
+                  .meta({ description: 'The rental price of this video in AUD.', examples: [0.99] })
+                  .exactOptional(),
+                CAD: z
+                  .number()
+                  .meta({ description: 'The rental price of this video in CAD.', examples: [0.99] })
+                  .exactOptional(),
+                CHF: z
+                  .number()
+                  .meta({ description: 'The rental price of this video in CHF.', examples: [0.99] })
+                  .exactOptional(),
+                DKK: z
+                  .number()
+                  .meta({ description: 'The rental price of this video in DKK.', examples: [0.99] })
+                  .exactOptional(),
+                EUR: z
+                  .number()
+                  .meta({ description: 'The rental price of this video in EUR.', examples: [0.99] })
+                  .exactOptional(),
+                GBP: z
+                  .number()
+                  .meta({ description: 'The rental price of this video in GBP.', examples: [0.99] })
+                  .exactOptional(),
+                JPY: z
+                  .number()
+                  .meta({ description: 'The rental price of this video in JPY.', examples: [0.99] })
+                  .exactOptional(),
+                KRW: z
+                  .number()
+                  .meta({ description: 'The rental price of this video in KRW.', examples: [0.99] })
+                  .exactOptional(),
+                NOK: z
+                  .number()
+                  .meta({ description: 'The rental price of this video in NOK.', examples: [0.99] })
+                  .exactOptional(),
+                PLN: z
+                  .number()
+                  .meta({ description: 'The rental price of this video in PLN.', examples: [0.99] })
+                  .exactOptional(),
+                SEK: z
+                  .number()
+                  .meta({ description: 'The rental price of this video in SEK.', examples: [0.99] })
+                  .exactOptional(),
+                USD: z
+                  .number()
+                  .meta({
+                    description:
+                      'The rental price of this video in USD when `type` is `film`, or the rental price of the entire collection in USD when `type` is `series`.',
+                    examples: [0.99],
+                  })
+                  .exactOptional(),
+              })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        subscription: z
+          .object({
+            monthly: z
+              .object({
+                active: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'Whether monthly subscription is active. *Required if `rent.active` and `buy.active` are false.',
+                    examples: ['true'],
+                  })
+                  .exactOptional(),
+                price: z
+                  .object({
+                    USD: z
+                      .number()
+                      .meta({
+                        description:
+                          'The monthly subscription price in USD. *Required if `subscription.active` is true.',
+                        examples: [9.99],
+                      })
+                      .exactOptional(),
+                  })
+                  .exactOptional(),
+              })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        type: z.enum(['film', 'series']).meta({ description: 'The type of On Demand page.' }),
+      }),
+    )
+    .output(OnDemandPageSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeOndemandPurchases: t.procedure
+    .input(
+      z.object({
+        direction: z
+          .enum(['asc', 'desc'])
+          .meta({ examples: ['asc'] })
+          .exactOptional(),
+        filter: z
+          .enum([
+            'all',
+            'expiring_soon',
+            'film',
+            'important',
+            'purchased',
+            'rented',
+            'series',
+            'subscription',
+            'unwatched',
+            'watched',
+          ])
+          .exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        sort: z
+          .enum([
+            'added',
+            'alphabetical',
+            'date',
+            'name',
+            'purchase_time',
+            'rating',
+            'release_date',
+          ])
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(OnDemandPageSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeOndemandPurchasesOndemandId: t.procedure
+    .input(z.object({ ondemand_id: z.number().meta({ examples: [61326] }) }))
+    .output(OnDemandPageSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePictures: t.procedure
+    .input(
+      z.object({
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(PictureSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postMePictures: t.procedure.output(PictureSchema).mutation(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  getMePicturesPortraitsetId: t.procedure
+    .input(z.object({ portraitset_id: z.number().meta({ examples: [12345] }) }))
+    .output(PictureSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMePicturesPortraitsetId: t.procedure
+    .input(z.object({ portraitset_id: z.number().meta({ examples: [12345] }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchMePicturesPortraitsetId: t.procedure
+    .input(
+      z.object({
+        portraitset_id: z.number().meta({ examples: [12345] }),
+        active: z
+          .boolean()
+          .meta({
+            description: "Whether the picture is the user's active portrait.",
+            examples: ['true'],
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(PictureSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePortfolios: t.procedure
+    .input(
+      z.object({
+        direction: z
+          .enum(['asc', 'desc'])
+          .meta({ examples: ['asc'] })
+          .exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        query: z
+          .string()
+          .meta({ examples: ['Stop motion'] })
+          .exactOptional(),
+        sort: z.enum(['alphabetical', 'date']).exactOptional(),
+      }),
+    )
+    .output(z.array(PortfolioSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePortfoliosPortfolioId: t.procedure
+    .input(z.object({ portfolio_id: z.number().meta({ examples: [12345] }) }))
+    .output(PortfolioSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePortfoliosPortfolioIdVideos: t.procedure
+    .input(
+      z.object({
+        portfolio_id: z.number().meta({ examples: [12345] }),
+        containing_uri: z
+          .string()
+          .meta({ examples: ['/videos/258684937'] })
+          .exactOptional(),
+        filter: z.literal('embeddable').exactOptional(),
+        filter_embeddable: z
+          .boolean()
+          .meta({ examples: ['true'] })
+          .exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        sort: z
+          .enum(['alphabetical', 'comments', 'date', 'default', 'likes', 'manual', 'plays'])
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePortfoliosPortfolioIdVideosVideoId: t.procedure
+    .input(
+      z.object({
+        portfolio_id: z.number().meta({ examples: [12345] }),
+        video_id: z.number().meta({ examples: [258684937] }),
+      }),
+    )
+    .output(VideoSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMePortfoliosPortfolioIdVideosVideoId: t.procedure
+    .input(
+      z.object({
+        portfolio_id: z.number().meta({ examples: [12345] }),
+        video_id: z.number().meta({ examples: [258684937] }),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMePortfoliosPortfolioIdVideosVideoId: t.procedure
+    .input(
+      z.object({
+        portfolio_id: z.number().meta({ examples: [12345] }),
+        video_id: z.number().meta({ examples: [258684937] }),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePresets: t.procedure
+    .input(
+      z.object({
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(PresetsSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePresetsPresetId: t.procedure
+    .input(z.object({ preset_id: z.number().meta({ examples: [12345] }) }))
+    .output(PresetsSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchMePresetsPresetId: t.procedure
+    .input(
+      z.object({
+        preset_id: z.number().meta({ examples: [12345] }),
+        outro: z.literal('nothing').meta({ description: 'Disable the outro.' }).exactOptional(),
+      }),
+    )
+    .output(PresetsSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMePresetsPresetIdVideos: t.procedure
+    .input(
+      z.object({
+        preset_id: z.number().meta({ examples: [12345] }),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeProjects: t.procedure
+    .input(
+      z.object({
+        direction: z
+          .enum(['asc', 'desc'])
+          .meta({ examples: ['asc'] })
+          .exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        sort: z.enum(['date', 'default', 'modified_time', 'name']).exactOptional(),
+      }),
+    )
+    .output(z.array(ProjectSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postMeProjects: t.procedure
+    .input(
+      z.object({
+        name: z
+          .string()
+          .meta({ description: 'The name of the project.', examples: ['Rough cuts'] }),
+      }),
+    )
+    .output(ProjectSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeProjectsProjectId: t.procedure
+    .input(z.object({ project_id: z.number().meta({ examples: [12345] }) }))
+    .output(ProjectSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeProjectsProjectId: t.procedure
+    .input(
+      z.object({
+        project_id: z.number().meta({ examples: [12345] }),
+        should_delete_clips: z
+          .boolean()
+          .meta({ examples: ['true'] })
+          .exactOptional(),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchMeProjectsProjectId: t.procedure
+    .input(
+      z.object({
+        project_id: z.number().meta({ examples: [12345] }),
+        name: z
+          .string()
+          .meta({ description: 'The name of the project.', examples: ['Rough cuts'] }),
+      }),
+    )
+    .output(ProjectSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeProjectsProjectIdVideos: t.procedure
+    .input(
+      z.object({
+        project_id: z.number().meta({ examples: [12345] }),
+        direction: z
+          .enum(['asc', 'desc'])
+          .meta({ examples: ['asc'] })
+          .exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        sort: z
+          .enum(['alphabetical', 'date', 'default', 'duration', 'last_user_action_event_date'])
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeProjectsProjectIdVideos: t.procedure
+    .input(
+      z.object({
+        project_id: z.number().meta({ examples: [12345] }),
+        uris: z.string().meta({ examples: ['/videos/258684937,/videos/273576296'] }),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeProjectsProjectIdVideos: t.procedure
+    .input(
+      z.object({
+        project_id: z.number().meta({ examples: [12345] }),
+        should_delete_clips: z
+          .boolean()
+          .meta({ examples: ['false'] })
+          .exactOptional(),
+        uris: z.string().meta({ examples: ['/videos/258684937,/videos/273576296'] }),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeProjectsProjectIdVideosVideoId: t.procedure
+    .input(
+      z.object({
+        project_id: z.number().meta({ examples: [12345] }),
+        video_id: z.number().meta({ examples: [258684937] }),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeProjectsProjectIdVideosVideoId: t.procedure
+    .input(
+      z.object({
+        project_id: z.number().meta({ examples: [12345] }),
+        video_id: z.number().meta({ examples: [258684937] }),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeVideos: t.procedure
+    .input(
+      z.object({
+        containing_uri: z
+          .string()
+          .meta({ examples: ['/videos/258684937'] })
+          .exactOptional(),
+        direction: z
+          .enum(['asc', 'desc'])
+          .meta({ examples: ['asc'] })
+          .exactOptional(),
+        filter: z.enum(['app_only', 'embeddable', 'featured', 'playable']).exactOptional(),
+        filter_embeddable: z
+          .boolean()
+          .meta({ examples: ['true'] })
+          .exactOptional(),
+        filter_playable: z
+          .boolean()
+          .meta({ examples: ['true'] })
+          .exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        query: z
+          .string()
+          .meta({ examples: ['Stop motion'] })
+          .exactOptional(),
+        sort: z
+          .enum([
+            'alphabetical',
+            'comments',
+            'date',
+            'default',
+            'duration',
+            'last_user_action_event_date',
+            'likes',
+            'modified_time',
+            'plays',
+          ])
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postMeVideos: t.procedure
+    .input(
+      z.object({
+        content_rating: z
+          .array(z.string())
+          .meta({
+            description:
+              'A list of values describing the content in this video. Find the full list in the [/contentratings](https://developer.vimeo.com/api/endpoints/videos#GET/contentratings) endpoint.',
+          })
+          .exactOptional(),
+        description: z
+          .string()
+          .meta({
+            description: 'The description of the video.',
+            examples: ['A celebration of 10 years of Staff Picks.'],
+          })
+          .exactOptional(),
+        embed: z
+          .object({
+            buttons: z
+              .object({
+                embed: z
+                  .boolean()
+                  .meta({ description: 'Show or hide the Embed button.', examples: ['true'] })
+                  .exactOptional(),
+                fullscreen: z
+                  .boolean()
+                  .meta({ description: 'Show or hide the Fullscreen button.', examples: ['true'] })
+                  .exactOptional(),
+                hd: z
+                  .boolean()
+                  .meta({ description: 'Show or hide the HD button.', examples: ['true'] })
+                  .exactOptional(),
+                like: z
+                  .boolean()
+                  .meta({ description: 'Show or hide the Like button.', examples: ['true'] })
+                  .exactOptional(),
+                scaling: z
+                  .boolean()
+                  .meta({
+                    description: 'Show or hide the Scaling button (shown only in Fullscreen mode).',
+                    examples: ['true'],
+                  })
+                  .exactOptional(),
+                share: z
+                  .boolean()
+                  .meta({ description: 'Show or hide the Share button.', examples: ['true'] })
+                  .exactOptional(),
+                watchlater: z
+                  .boolean()
+                  .meta({ description: 'Show or hide the Watch Later button.', examples: ['true'] })
+                  .exactOptional(),
+              })
+              .exactOptional(),
+            color: z
+              .string()
+              .meta({ description: 'The main color of the embed player.', examples: ['#1ab7ea'] })
+              .exactOptional(),
+            logos: z
+              .object({
+                custom: z
+                  .object({
+                    active: z
+                      .boolean()
+                      .meta({ description: 'Show or hide your custom logo.', examples: ['true'] })
+                      .exactOptional(),
+                    link: z
+                      .string()
+                      .meta({
+                        description: 'The URL that loads when the user clicks your custom logo.',
+                        examples: ['https://example.com'],
+                      })
+                      .exactOptional(),
+                    sticky: z
+                      .boolean()
+                      .meta({
+                        description:
+                          'Whether always to show the custom logo or to hide it after time with the rest of the UI.',
+                        examples: ['true'],
+                      })
+                      .exactOptional(),
+                  })
+                  .exactOptional(),
+                vimeo: z
+                  .boolean()
+                  .meta({ description: 'Show or hide the Vimeo logo.', examples: ['true'] })
+                  .exactOptional(),
+              })
+              .exactOptional(),
+            playbar: z
+              .boolean()
+              .meta({ description: 'Show or hide the playbar.', examples: ['true'] })
+              .exactOptional(),
+            title: z
+              .object({
+                name: z
+                  .enum(['hide', 'show', 'user'])
+                  .meta({
+                    description:
+                      'Show or hide the video title, or enable the user to determine whether the video title appears.',
+                  })
+                  .exactOptional(),
+                owner: z
+                  .enum(['hide', 'show', 'user'])
+                  .meta({
+                    description:
+                      'Show or hide the owner information, or enable the user to determine whether the owner information appears.',
+                  })
+                  .exactOptional(),
+                portrait: z
+                  .enum(['hide', 'show', 'user'])
+                  .meta({
+                    description:
+                      'Show or hide the owner portrait, or enable the user to determine whether the owner portrait appears.',
+                  })
+                  .exactOptional(),
+              })
+              .exactOptional(),
+            volume: z
+              .boolean()
+              .meta({ description: 'Show or hide the volume selector.', examples: ['true'] })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        license: z
+          .enum(['by', 'by-nc', 'by-nc-nd', 'by-nc-sa', 'by-nd', 'by-sa', 'cc0'])
+          .meta({ description: 'The Creative Commons license.' })
+          .exactOptional(),
+        locale: z
+          .string()
+          .meta({
+            description:
+              "The video's default language. For a full list of valid languages, use the [/languages?filter=texttracks](https://developer.vimeo.com/api/endpoints/videos#GET/languages) endpoint.",
+            examples: ['en_US'],
+          })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({
+            description: 'The title of the video.',
+            examples: ['Celebrating 10 Years of Staff Picks'],
+          })
+          .exactOptional(),
+        password: z
+          .string()
+          .meta({
+            description:
+              'The password. When you set `privacy.view` to `password`, you must provide the password as an additional parameter.',
+            examples: ['hunter1'],
+          })
+          .exactOptional(),
+        privacy: z
+          .object({
+            add: z
+              .boolean()
+              .meta({
+                description: 'Whether a user can add the video to an album, channel, or group.',
+                examples: ['true'],
+              })
+              .exactOptional(),
+            comments: z
+              .enum(['anybody', 'contacts', 'nobody'])
+              .meta({ description: 'The privacy level required to comment on the video.' })
+              .exactOptional(),
+            download: z
+              .boolean()
+              .meta({
+                description:
+                  'Whether a user can download the video. Not available to users with a Basic membership',
+                examples: ['true'],
+              })
+              .exactOptional(),
+            embed: z
+              .enum(['private', 'public', 'whitelist'])
+              .meta({
+                description:
+                  "The video's embed settings. The `whitelist` value enables you to define all valid embed domains. See our [documentation](https://developer.vimeo.com/api/endpoints/videos#/{video_id}/privacy/domains) for details on adding and removing domains.",
+              })
+              .exactOptional(),
+            view: z
+              .enum(['anybody', 'contacts', 'disable', 'nobody', 'password', 'unlisted', 'users'])
+              .meta({
+                description:
+                  "The video's privacy setting. When privacy is `users`, `application/json` is the only valid content type. Basic users can't set privacy to `unlisted`.",
+              })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        ratings: z
+          .object({
+            mpaa: z
+              .object({
+                reason: z
+                  .enum(['at', 'bn', 'n', 'sl', 'ss', 'v'])
+                  .meta({
+                    description:
+                      "The reason for the video's MPAA rating.\n\nOption descriptions:\n * `at` - Adult themes\n * `bn` - Brief nudity\n * `n` - Nudity\n * `sl` - Strong language\n * `ss` - Sexual situations\n * `v` - Violence\n",
+                  })
+                  .exactOptional(),
+              })
+              .exactOptional(),
+            tv: z
+              .object({
+                reason: z
+                  .enum(['d', 'fv', 'l', 'ss', 'v'])
+                  .meta({
+                    description:
+                      "The reason for the video's TV rating.\n\nOption descriptions:\n * `d` - Suggestive dialogue\n * `fv` - Fantasy violence\n * `l` - Language\n * `ss` - Sexual situations\n * `v` - Violence\n",
+                  })
+                  .exactOptional(),
+              })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        review_page: z
+          .object({
+            active: z
+              .boolean()
+              .meta({ description: 'Enable or disable video review.', examples: ['true'] })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        spatial: z
+          .object({
+            director_timeline: z
+              .array(
+                z.object({
+                  pitch: z
+                    .number()
+                    .meta({
+                      description: 'The timeline pitch. This value must be between -90 and 90.',
+                      examples: [70],
+                    }),
+                  roll: z.number().meta({ description: 'The timeline roll.' }).exactOptional(),
+                  time_code: z
+                    .number()
+                    .meta({ description: 'The 360 director timeline time code.', examples: [5] }),
+                  yaw: z
+                    .number()
+                    .meta({
+                      description: 'The timeline yaw. This value must be between 0 and 360.',
+                      examples: [125],
+                    }),
+                }),
+              )
+              .meta({ description: 'The 360 director timeline.' })
+              .exactOptional(),
+            field_of_view: z
+              .number()
+              .meta({
+                description: 'The 360 field of view: default 50, minimum 30, maximum 90.',
+                examples: [50],
+              })
+              .exactOptional(),
+            projection: z
+              .enum(['cubical', 'cylindrical', 'dome', 'equirectangular', 'pyramid'])
+              .meta({ description: 'The 360 spatial projection.' })
+              .exactOptional(),
+            stereo_format: z
+              .enum(['left-right', 'mono', 'top-bottom'])
+              .meta({ description: 'The 360 spatial stereo format.' })
+              .exactOptional(),
+          })
+          .exactOptional(),
+        upload: z.object({
+          approach: z
+            .enum(['post', 'pull', 'streaming', 'tus'])
+            .meta({ description: 'The upload approach.' }),
+          link: z
+            .string()
+            .meta({
+              description:
+                'The public URL at which the video is hosted. The URL must be valid for at least 24 hours. Use this parameter when `approach` is `pull`.',
+              examples: ['https://example.com/video.mp4'],
+            })
+            .exactOptional(),
+          redirect_url: z
+            .string()
+            .meta({
+              description: "The app's redirect URL. Use this parameter when `approach` is `post`.",
+              examples: ['https://example.com'],
+            })
+            .exactOptional(),
+          size: z
+            .string()
+            .meta({
+              description: 'The size in bytes of the video to upload.',
+              examples: ['13623861'],
+            })
+            .exactOptional(),
+        }),
+      }),
+    )
+    .output(VideoSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeVideosVideoId: t.procedure
+    .input(z.object({ video_id: z.number().meta({ examples: [258684937] }) }))
+    .output(VideoSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeWatchedVideos: t.procedure
+    .input(
+      z.object({
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeWatchedVideos: t.procedure.mutation(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  deleteMeWatchedVideosVideoId: t.procedure
+    .input(z.object({ video_id: z.number().meta({ examples: [258684937] }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeWatchlater: t.procedure
+    .input(
+      z.object({
+        direction: z
+          .enum(['asc', 'desc'])
+          .meta({ examples: ['asc'] })
+          .exactOptional(),
+        filter: z.literal('embeddable').exactOptional(),
+        filter_embeddable: z
+          .boolean()
+          .meta({ examples: ['true'] })
+          .exactOptional(),
+        page: z
+          .number()
+          .meta({ examples: [1] })
+          .exactOptional(),
+        per_page: z
+          .number()
+          .meta({ examples: [10] })
+          .exactOptional(),
+        query: z
+          .string()
+          .meta({ examples: ['Stop motion'] })
+          .exactOptional(),
+        sort: z
+          .enum(['alphabetical', 'comments', 'date', 'duration', 'likes', 'plays'])
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(VideoSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getMeWatchlaterVideoId: t.procedure
+    .input(z.object({ video_id: z.number().meta({ examples: [258684937] }) }))
+    .output(VideoSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putMeWatchlaterVideoId: t.procedure
+    .input(z.object({ video_id: z.number().meta({ examples: [258684937] }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteMeWatchlaterVideoId: t.procedure
+    .input(z.object({ video_id: z.number().meta({ examples: [258684937] }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

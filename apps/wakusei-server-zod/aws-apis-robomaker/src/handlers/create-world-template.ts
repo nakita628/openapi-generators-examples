@@ -1,0 +1,72 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import {
+  CreateWorldTemplateResponseSchema,
+  S3BucketSchema,
+  S3KeySchema,
+  TagValueSchema,
+} from '../components'
+
+export const postCreateWorldTemplate = os
+  .route({
+    method: 'POST',
+    path: '/createWorldTemplate',
+    description: 'Creates a world template.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      clientRequestToken: z
+        .string()
+        .regex(/[a-zA-Z0-9_\-=]*/)
+        .min(1)
+        .max(64)
+        .meta({
+          description:
+            'Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.',
+        })
+        .exactOptional(),
+      name: z
+        .string()
+        .regex(/.*/)
+        .min(0)
+        .max(255)
+        .meta({ description: 'The name of the world template.' })
+        .exactOptional(),
+      templateBody: z
+        .string()
+        .regex(/[\S\s]+/)
+        .min(1)
+        .max(262144)
+        .meta({ description: 'The world template body.' })
+        .exactOptional(),
+      templateLocation: z
+        .object({
+          s3Bucket: z
+            .intersection(
+              S3BucketSchema,
+              z.any().meta({ description: 'The Amazon S3 bucket name.' }),
+            )
+            .exactOptional(),
+          s3Key: z
+            .intersection(
+              S3KeySchema,
+              z
+                .any()
+                .meta({ description: 'The list of S3 keys identifying the data source files.' }),
+            )
+            .exactOptional(),
+        })
+        .meta({ description: 'Information about a template location.' })
+        .exactOptional(),
+      tags: z
+        .record(z.string(), TagValueSchema)
+        .meta({
+          description:
+            'A map that contains tag keys and tag values that are attached to the world template.',
+        })
+        .exactOptional(),
+    }),
+  )
+  .output(CreateWorldTemplateResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

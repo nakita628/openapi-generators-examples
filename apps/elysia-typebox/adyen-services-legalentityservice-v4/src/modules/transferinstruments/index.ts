@@ -1,0 +1,145 @@
+import { Elysia, t } from 'elysia'
+import {
+  AULocalAccountIdentificationSchema,
+  AdditionalBankIdentificationSchema,
+  BankAccountInfoSchema,
+  CALocalAccountIdentificationSchema,
+  CZLocalAccountIdentificationSchema,
+  CapabilityProblemSchema,
+  CapabilityProblemEntitySchema,
+  CapabilityProblemEntityRecursiveSchema,
+  DKLocalAccountIdentificationSchema,
+  DocumentPageSchema,
+  DocumentReferenceSchema,
+  HKLocalAccountIdentificationSchema,
+  HULocalAccountIdentificationSchema,
+  IbanAccountIdentificationSchema,
+  NOLocalAccountIdentificationSchema,
+  NZLocalAccountIdentificationSchema,
+  NumberAndBicAccountIdentificationSchema,
+  PLLocalAccountIdentificationSchema,
+  RemediatingActionSchema,
+  SELocalAccountIdentificationSchema,
+  SGLocalAccountIdentificationSchema,
+  ServiceErrorSchema,
+  SupportingEntityCapabilitySchema,
+  TransferInstrumentSchema,
+  TransferInstrumentInfoSchema,
+  UKLocalAccountIdentificationSchema,
+  USLocalAccountIdentificationSchema,
+  VerificationErrorSchema,
+  VerificationErrorRecursiveSchema,
+} from '../../components/schemas'
+import { TransferinstrumentsModel } from './model'
+
+export const transferinstruments = new Elysia()
+  .model({
+    AULocalAccountIdentification: AULocalAccountIdentificationSchema,
+    AdditionalBankIdentification: AdditionalBankIdentificationSchema,
+    BankAccountInfo: BankAccountInfoSchema,
+    CALocalAccountIdentification: CALocalAccountIdentificationSchema,
+    CZLocalAccountIdentification: CZLocalAccountIdentificationSchema,
+    CapabilityProblem: CapabilityProblemSchema,
+    CapabilityProblemEntity: CapabilityProblemEntitySchema,
+    CapabilityProblemEntityRecursive: CapabilityProblemEntityRecursiveSchema,
+    DKLocalAccountIdentification: DKLocalAccountIdentificationSchema,
+    DocumentPage: DocumentPageSchema,
+    DocumentReference: DocumentReferenceSchema,
+    HKLocalAccountIdentification: HKLocalAccountIdentificationSchema,
+    HULocalAccountIdentification: HULocalAccountIdentificationSchema,
+    IbanAccountIdentification: IbanAccountIdentificationSchema,
+    NOLocalAccountIdentification: NOLocalAccountIdentificationSchema,
+    NZLocalAccountIdentification: NZLocalAccountIdentificationSchema,
+    NumberAndBicAccountIdentification: NumberAndBicAccountIdentificationSchema,
+    PLLocalAccountIdentification: PLLocalAccountIdentificationSchema,
+    RemediatingAction: RemediatingActionSchema,
+    SELocalAccountIdentification: SELocalAccountIdentificationSchema,
+    SGLocalAccountIdentification: SGLocalAccountIdentificationSchema,
+    ServiceError: ServiceErrorSchema,
+    SupportingEntityCapability: SupportingEntityCapabilitySchema,
+    TransferInstrument: TransferInstrumentSchema,
+    TransferInstrumentInfo: TransferInstrumentInfoSchema,
+    UKLocalAccountIdentification: UKLocalAccountIdentificationSchema,
+    USLocalAccountIdentification: USLocalAccountIdentificationSchema,
+    VerificationError: VerificationErrorSchema,
+    VerificationErrorRecursive: VerificationErrorRecursiveSchema,
+  })
+  .post('/transferInstruments', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: TransferinstrumentsModel.postTransferInstrumentsHeaders,
+    body: 'TransferInstrumentInfo',
+    response: {
+      200: 'TransferInstrument',
+      400: 'ServiceError',
+      401: 'ServiceError',
+      403: 'ServiceError',
+      422: 'ServiceError',
+      500: 'ServiceError',
+    },
+    detail: {
+      tags: ['Transfer instruments'],
+      summary: 'Create a transfer instrument',
+      description:
+        'Creates a transfer instrument. \n\nA transfer instrument is a bank account that a legal entity owns. Adyen performs verification checks on the transfer instrument as required by payment industry regulations. We inform you of the verification results through webhooks or API responses.\n\nWhen the transfer instrument passes the verification checks, you can start sending funds from the balance platform to the transfer instrument (such as payouts).\n\nRequests to this endpoint are subject to rate limits:\n\n- Live environments: 700 requests per 5 seconds.\n\n- Test environments: 200 requests per 5 seconds.\n\n- Failed requests are subject to a limit of 5 failures per 10 seconds.\n\n',
+      operationId: 'post-transferInstruments',
+      security: [{ BasicAuth: [] }, { ApiKeyAuth: [] }],
+    },
+  })
+  .get('/transferInstruments/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: TransferinstrumentsModel.getTransferInstrumentsIdParams,
+    response: {
+      200: 'TransferInstrument',
+      400: 'ServiceError',
+      401: 'ServiceError',
+      403: 'ServiceError',
+      422: 'ServiceError',
+      500: 'ServiceError',
+    },
+    detail: {
+      tags: ['Transfer instruments'],
+      summary: 'Get a transfer instrument',
+      description:
+        'Returns the details of a transfer instrument.\n\nRequests to this endpoint are subject to rate limits:\n\n- Live environments: 700 requests per 5 seconds.\n\n- Test environments: 200 requests per 5 seconds.\n\n- Failed requests are subject to a limit of 5 failures per 10 seconds.\n\n',
+      operationId: 'get-transferInstruments-id',
+      security: [{ BasicAuth: [] }, { ApiKeyAuth: [] }],
+    },
+  })
+  .delete('/transferInstruments/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: TransferinstrumentsModel.deleteTransferInstrumentsIdParams,
+    response: {
+      204: t.Void(),
+      400: 'ServiceError',
+      401: 'ServiceError',
+      403: 'ServiceError',
+      422: 'ServiceError',
+      500: 'ServiceError',
+    },
+    detail: {
+      tags: ['Transfer instruments'],
+      summary: 'Delete a transfer instrument',
+      description:
+        'Deletes a transfer instrument.\n\nRequests to this endpoint are subject to rate limits:\n\n- Live environments: 700 requests per 5 seconds.\n\n- Test environments: 200 requests per 5 seconds.\n\n- Failed requests are subject to a limit of 5 failures per 10 seconds.\n\n',
+      operationId: 'delete-transferInstruments-id',
+      security: [{ BasicAuth: [] }, { ApiKeyAuth: [] }],
+    },
+  })
+  .patch('/transferInstruments/:id', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: TransferinstrumentsModel.patchTransferInstrumentsIdParams,
+    headers: TransferinstrumentsModel.patchTransferInstrumentsIdHeaders,
+    body: 'TransferInstrumentInfo',
+    response: {
+      200: 'TransferInstrument',
+      400: 'ServiceError',
+      401: 'ServiceError',
+      403: 'ServiceError',
+      422: 'ServiceError',
+      500: 'ServiceError',
+    },
+    detail: {
+      tags: ['Transfer instruments'],
+      summary: 'Update a transfer instrument',
+      description:
+        'Updates a transfer instrument.\n\nRequests to this endpoint are subject to rate limits:\n\n- Live environments: 700 requests per 5 seconds.\n\n- Test environments: 200 requests per 5 seconds.\n\n- Failed requests are subject to a limit of 5 failures per 10 seconds.\n\n',
+      operationId: 'patch-transferInstruments-id',
+      security: [{ BasicAuth: [] }, { ApiKeyAuth: [] }],
+    },
+  })

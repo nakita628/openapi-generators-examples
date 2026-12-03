@@ -1,0 +1,103 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  InvalidParameterExceptionSchema,
+  InvalidS3ObjectExceptionSchema,
+  UnsupportedDocumentExceptionSchema,
+  DocumentTooLargeExceptionSchema,
+  BadDocumentExceptionSchema,
+  AccessDeniedExceptionSchema,
+  ProvisionedThroughputExceededExceptionSchema,
+  InternalServerErrorSchema,
+  ThrottlingExceptionSchema,
+  InvalidKMSKeyExceptionSchema,
+  IdempotentParameterMismatchExceptionSchema,
+  LimitExceededExceptionSchema,
+  StartDocumentTextDetectionResponseSchema,
+  StartDocumentTextDetectionRequestSchema,
+} from '../components'
+
+export const xAmzTargetTextractStartDocumentTextDetectionHandler = new Hono().post(
+  '/#X-Amz-Target=Textract.StartDocumentTextDetection',
+  describeRoute({
+    operationId: 'StartDocumentTextDetection',
+    description:
+      '<p>Starts the asynchronous detection of text in a document. Amazon Textract can detect lines of text and the words that make up a line of text.</p> <p> <code>StartDocumentTextDetection</code> can analyze text in documents that are in JPEG, PNG, TIFF, and PDF format. The documents are stored in an Amazon S3 bucket. Use <a>DocumentLocation</a> to specify the bucket name and file name of the document. </p> <p> <code>StartTextDetection</code> returns a job identifier (<code>JobId</code>) that you use to get the results of the operation. When text detection is finished, Amazon Textract publishes a completion status to the Amazon Simple Notification Service (Amazon SNS) topic that you specify in <code>NotificationChannel</code>. To get the results of the text detection operation, first check that the status value published to the Amazon SNS topic is <code>SUCCEEDED</code>. If so, call <a>GetDocumentTextDetection</a>, and pass the job identifier (<code>JobId</code>) from the initial call to <code>StartDocumentTextDetection</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/how-it-works-detecting.html">Document Text Detection</a>.</p>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: {
+          'application/json': { schema: resolver(StartDocumentTextDetectionResponseSchema) },
+        },
+      },
+      '480': {
+        description: 'InvalidParameterException',
+        content: { 'application/json': { schema: resolver(InvalidParameterExceptionSchema) } },
+      },
+      '481': {
+        description: 'InvalidS3ObjectException',
+        content: { 'application/json': { schema: resolver(InvalidS3ObjectExceptionSchema) } },
+      },
+      '482': {
+        description: 'InvalidKMSKeyException',
+        content: { 'application/json': { schema: resolver(InvalidKMSKeyExceptionSchema) } },
+      },
+      '483': {
+        description: 'UnsupportedDocumentException',
+        content: { 'application/json': { schema: resolver(UnsupportedDocumentExceptionSchema) } },
+      },
+      '484': {
+        description: 'DocumentTooLargeException',
+        content: { 'application/json': { schema: resolver(DocumentTooLargeExceptionSchema) } },
+      },
+      '485': {
+        description: 'BadDocumentException',
+        content: { 'application/json': { schema: resolver(BadDocumentExceptionSchema) } },
+      },
+      '486': {
+        description: 'AccessDeniedException',
+        content: { 'application/json': { schema: resolver(AccessDeniedExceptionSchema) } },
+      },
+      '487': {
+        description: 'ProvisionedThroughputExceededException',
+        content: {
+          'application/json': { schema: resolver(ProvisionedThroughputExceededExceptionSchema) },
+        },
+      },
+      '488': {
+        description: 'InternalServerError',
+        content: { 'application/json': { schema: resolver(InternalServerErrorSchema) } },
+      },
+      '489': {
+        description: 'IdempotentParameterMismatchException',
+        content: {
+          'application/json': { schema: resolver(IdempotentParameterMismatchExceptionSchema) },
+        },
+      },
+      '490': {
+        description: 'ThrottlingException',
+        content: { 'application/json': { schema: resolver(ThrottlingExceptionSchema) } },
+      },
+      '491': {
+        description: 'LimitExceededException',
+        content: { 'application/json': { schema: resolver(LimitExceededExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'Textract.StartDocumentTextDetection'",
+    }),
+  ),
+  validator('json', StartDocumentTextDetectionRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

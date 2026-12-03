@@ -1,0 +1,78 @@
+import { Elysia } from 'elysia'
+import {
+  EndpointDescriptionSchema,
+  EndpointDescriptionsSchema,
+  EndpointGroupSchema,
+  EndpointGroupsSchema,
+  EndpointWeightSchema,
+  GenericBooleanSchema,
+  GenericStringSchema,
+  HealthCheckIntervalSecondsSchema,
+  HealthCheckPathSchema,
+  HealthCheckPortSchema,
+  HealthCheckProtocolSchema,
+  HealthStateSchema,
+  InternalServiceErrorExceptionSchema,
+  InvalidArgumentExceptionSchema,
+  InvalidNextTokenExceptionSchema,
+  ListEndpointGroupsRequestSchema,
+  ListEndpointGroupsResponseSchema,
+  ListenerNotFoundExceptionSchema,
+  MaxResultsSchema,
+  PortNumberSchema,
+  PortOverrideSchema,
+  PortOverridesSchema,
+  ThresholdCountSchema,
+  TrafficDialPercentageSchema,
+} from '../../components/schemas'
+import { XAmzTargetGlobalacceleratorV20180706ListendpointgroupsModel } from './model'
+
+export const xAmzTargetGlobalacceleratorV20180706Listendpointgroups = new Elysia()
+  .model({
+    EndpointDescription: EndpointDescriptionSchema,
+    EndpointDescriptions: EndpointDescriptionsSchema,
+    EndpointGroup: EndpointGroupSchema,
+    EndpointGroups: EndpointGroupsSchema,
+    EndpointWeight: EndpointWeightSchema,
+    GenericBoolean: GenericBooleanSchema,
+    GenericString: GenericStringSchema,
+    HealthCheckIntervalSeconds: HealthCheckIntervalSecondsSchema,
+    HealthCheckPath: HealthCheckPathSchema,
+    HealthCheckPort: HealthCheckPortSchema,
+    HealthCheckProtocol: HealthCheckProtocolSchema,
+    HealthState: HealthStateSchema,
+    InternalServiceErrorException: InternalServiceErrorExceptionSchema,
+    InvalidArgumentException: InvalidArgumentExceptionSchema,
+    InvalidNextTokenException: InvalidNextTokenExceptionSchema,
+    ListEndpointGroupsRequest: ListEndpointGroupsRequestSchema,
+    ListEndpointGroupsResponse: ListEndpointGroupsResponseSchema,
+    ListenerNotFoundException: ListenerNotFoundExceptionSchema,
+    MaxResults: MaxResultsSchema,
+    PortNumber: PortNumberSchema,
+    PortOverride: PortOverrideSchema,
+    PortOverrides: PortOverridesSchema,
+    ThresholdCount: ThresholdCountSchema,
+    TrafficDialPercentage: TrafficDialPercentageSchema,
+  })
+  .post(
+    '/#X-Amz-Target=GlobalAccelerator_V20180706.ListEndpointGroups',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query: XAmzTargetGlobalacceleratorV20180706ListendpointgroupsModel.ListEndpointGroupsQuery,
+      headers:
+        XAmzTargetGlobalacceleratorV20180706ListendpointgroupsModel.ListEndpointGroupsHeaders,
+      body: 'ListEndpointGroupsRequest',
+      response: {
+        200: 'ListEndpointGroupsResponse',
+        480: 'ListenerNotFoundException',
+        481: 'InvalidNextTokenException',
+        482: 'InvalidArgumentException',
+        483: 'InternalServiceErrorException',
+      },
+      detail: {
+        tags: [],
+        description: 'List the endpoint groups that are associated with a listener. ',
+        operationId: 'ListEndpointGroups',
+      },
+    },
+  )

@@ -1,0 +1,68 @@
+import { Elysia } from 'elysia'
+import {
+  ActionCategorySchema,
+  ActionDescriptionSchema,
+  ActionIDSchema,
+  BooleanSchema,
+  BoundedStringSchema,
+  ConflictExceptionSchema,
+  DocumentVersionSchema,
+  JmesPathStringSchema,
+  OperatingSystemStringSchema,
+  OrderTypeSchema,
+  ResourceNotFoundExceptionSchema,
+  SsmDocumentExternalParametersSchema,
+  SsmDocumentParametersSchema,
+  SsmExternalParameterSchema,
+  SsmParameterStoreParameterSchema,
+  SsmParameterStoreParameterNameSchema,
+  SsmParameterStoreParameterTypeSchema,
+  SsmParameterStoreParametersSchema,
+  StrictlyPositiveIntegerSchema,
+  TemplateActionDocumentSchema,
+  UninitializedAccountExceptionSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { PuttemplateactionModel } from './model'
+
+export const puttemplateaction = new Elysia()
+  .model({
+    ActionCategory: ActionCategorySchema,
+    ActionDescription: ActionDescriptionSchema,
+    ActionID: ActionIDSchema,
+    Boolean: BooleanSchema,
+    BoundedString: BoundedStringSchema,
+    ConflictException: ConflictExceptionSchema,
+    DocumentVersion: DocumentVersionSchema,
+    JmesPathString: JmesPathStringSchema,
+    OperatingSystemString: OperatingSystemStringSchema,
+    OrderType: OrderTypeSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    SsmDocumentExternalParameters: SsmDocumentExternalParametersSchema,
+    SsmDocumentParameters: SsmDocumentParametersSchema,
+    SsmExternalParameter: SsmExternalParameterSchema,
+    SsmParameterStoreParameter: SsmParameterStoreParameterSchema,
+    SsmParameterStoreParameterName: SsmParameterStoreParameterNameSchema,
+    SsmParameterStoreParameterType: SsmParameterStoreParameterTypeSchema,
+    SsmParameterStoreParameters: SsmParameterStoreParametersSchema,
+    StrictlyPositiveInteger: StrictlyPositiveIntegerSchema,
+    TemplateActionDocument: TemplateActionDocumentSchema,
+    UninitializedAccountException: UninitializedAccountExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/PutTemplateAction', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: PuttemplateactionModel.PutTemplateActionHeaders,
+    body: PuttemplateactionModel.PutTemplateActionBody,
+    response: {
+      200: 'TemplateActionDocument',
+      480: 'UninitializedAccountException',
+      481: 'ResourceNotFoundException',
+      482: 'ValidationException',
+      483: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description: 'Put template post migration custom action.',
+      operationId: 'PutTemplateAction',
+    },
+  })

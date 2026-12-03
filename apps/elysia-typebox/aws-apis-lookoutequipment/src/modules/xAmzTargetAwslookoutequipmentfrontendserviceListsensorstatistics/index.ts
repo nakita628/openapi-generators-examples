@@ -1,0 +1,85 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  BooleanSchema,
+  CategoricalValuesSchema,
+  ComponentNameSchema,
+  CountPercentSchema,
+  DatasetNameSchema,
+  FloatSchema,
+  IngestionJobIdSchema,
+  IntegerSchema,
+  InternalServerExceptionSchema,
+  LargeTimestampGapsSchema,
+  ListSensorStatisticsRequestSchema,
+  ListSensorStatisticsResponseSchema,
+  MaxResultsSchema,
+  MonotonicValuesSchema,
+  MonotonicitySchema,
+  MultipleOperatingModesSchema,
+  NextTokenSchema,
+  ResourceNotFoundExceptionSchema,
+  SensorNameSchema,
+  SensorStatisticsSummariesSchema,
+  SensorStatisticsSummarySchema,
+  StatisticalIssueStatusSchema,
+  ThrottlingExceptionSchema,
+  TimestampSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwslookoutequipmentfrontendserviceListsensorstatisticsModel } from './model'
+
+export const xAmzTargetAwslookoutequipmentfrontendserviceListsensorstatistics = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Boolean: BooleanSchema,
+    CategoricalValues: CategoricalValuesSchema,
+    ComponentName: ComponentNameSchema,
+    CountPercent: CountPercentSchema,
+    DatasetName: DatasetNameSchema,
+    Float: FloatSchema,
+    IngestionJobId: IngestionJobIdSchema,
+    Integer: IntegerSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    LargeTimestampGaps: LargeTimestampGapsSchema,
+    ListSensorStatisticsRequest: ListSensorStatisticsRequestSchema,
+    ListSensorStatisticsResponse: ListSensorStatisticsResponseSchema,
+    MaxResults: MaxResultsSchema,
+    MonotonicValues: MonotonicValuesSchema,
+    Monotonicity: MonotonicitySchema,
+    MultipleOperatingModes: MultipleOperatingModesSchema,
+    NextToken: NextTokenSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    SensorName: SensorNameSchema,
+    SensorStatisticsSummaries: SensorStatisticsSummariesSchema,
+    SensorStatisticsSummary: SensorStatisticsSummarySchema,
+    StatisticalIssueStatus: StatisticalIssueStatusSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Timestamp: TimestampSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AWSLookoutEquipmentFrontendService.ListSensorStatistics',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query:
+        XAmzTargetAwslookoutequipmentfrontendserviceListsensorstatisticsModel.ListSensorStatisticsQuery,
+      headers:
+        XAmzTargetAwslookoutequipmentfrontendserviceListsensorstatisticsModel.ListSensorStatisticsHeaders,
+      body: 'ListSensorStatisticsRequest',
+      response: {
+        200: 'ListSensorStatisticsResponse',
+        480: 'ValidationException',
+        481: 'ResourceNotFoundException',
+        482: 'ThrottlingException',
+        483: 'AccessDeniedException',
+        484: 'InternalServerException',
+      },
+      detail: {
+        tags: [],
+        description:
+          ' Lists statistics about the data collected for each of the sensors that have been successfully ingested in the particular dataset. Can also be used to retreive Sensor Statistics for a previous ingestion job. ',
+        operationId: 'ListSensorStatistics',
+      },
+    },
+  )

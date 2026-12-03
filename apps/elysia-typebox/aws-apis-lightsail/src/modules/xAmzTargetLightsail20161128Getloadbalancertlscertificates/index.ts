@@ -1,0 +1,113 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccountSetupInProgressExceptionSchema,
+  DomainNameSchema,
+  GetLoadBalancerTlsCertificatesRequestSchema,
+  GetLoadBalancerTlsCertificatesResultSchema,
+  InvalidInputExceptionSchema,
+  IsoDateSchema,
+  LoadBalancerTlsCertificateSchema,
+  LoadBalancerTlsCertificateDnsRecordCreationStateSchema,
+  LoadBalancerTlsCertificateDnsRecordCreationStateCodeSchema,
+  LoadBalancerTlsCertificateDomainStatusSchema,
+  LoadBalancerTlsCertificateDomainValidationOptionSchema,
+  LoadBalancerTlsCertificateDomainValidationOptionListSchema,
+  LoadBalancerTlsCertificateDomainValidationRecordSchema,
+  LoadBalancerTlsCertificateDomainValidationRecordListSchema,
+  LoadBalancerTlsCertificateFailureReasonSchema,
+  LoadBalancerTlsCertificateListSchema,
+  LoadBalancerTlsCertificateRenewalStatusSchema,
+  LoadBalancerTlsCertificateRenewalSummarySchema,
+  LoadBalancerTlsCertificateRevocationReasonSchema,
+  LoadBalancerTlsCertificateStatusSchema,
+  NonEmptyStringSchema,
+  NotFoundExceptionSchema,
+  OperationFailureExceptionSchema,
+  RegionNameSchema,
+  ResourceLocationSchema,
+  ResourceNameSchema,
+  ResourceTypeSchema,
+  ServiceExceptionSchema,
+  StringListSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  UnauthenticatedExceptionSchema,
+  BooleanSchema,
+  StringSchema,
+} from '../../components/schemas'
+import { XAmzTargetLightsail20161128GetloadbalancertlscertificatesModel } from './model'
+
+export const xAmzTargetLightsail20161128Getloadbalancertlscertificates = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccountSetupInProgressException: AccountSetupInProgressExceptionSchema,
+    DomainName: DomainNameSchema,
+    GetLoadBalancerTlsCertificatesRequest: GetLoadBalancerTlsCertificatesRequestSchema,
+    GetLoadBalancerTlsCertificatesResult: GetLoadBalancerTlsCertificatesResultSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    IsoDate: IsoDateSchema,
+    LoadBalancerTlsCertificate: LoadBalancerTlsCertificateSchema,
+    LoadBalancerTlsCertificateDnsRecordCreationState:
+      LoadBalancerTlsCertificateDnsRecordCreationStateSchema,
+    LoadBalancerTlsCertificateDnsRecordCreationStateCode:
+      LoadBalancerTlsCertificateDnsRecordCreationStateCodeSchema,
+    LoadBalancerTlsCertificateDomainStatus: LoadBalancerTlsCertificateDomainStatusSchema,
+    LoadBalancerTlsCertificateDomainValidationOption:
+      LoadBalancerTlsCertificateDomainValidationOptionSchema,
+    LoadBalancerTlsCertificateDomainValidationOptionList:
+      LoadBalancerTlsCertificateDomainValidationOptionListSchema,
+    LoadBalancerTlsCertificateDomainValidationRecord:
+      LoadBalancerTlsCertificateDomainValidationRecordSchema,
+    LoadBalancerTlsCertificateDomainValidationRecordList:
+      LoadBalancerTlsCertificateDomainValidationRecordListSchema,
+    LoadBalancerTlsCertificateFailureReason: LoadBalancerTlsCertificateFailureReasonSchema,
+    LoadBalancerTlsCertificateList: LoadBalancerTlsCertificateListSchema,
+    LoadBalancerTlsCertificateRenewalStatus: LoadBalancerTlsCertificateRenewalStatusSchema,
+    LoadBalancerTlsCertificateRenewalSummary: LoadBalancerTlsCertificateRenewalSummarySchema,
+    LoadBalancerTlsCertificateRevocationReason: LoadBalancerTlsCertificateRevocationReasonSchema,
+    LoadBalancerTlsCertificateStatus: LoadBalancerTlsCertificateStatusSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    OperationFailureException: OperationFailureExceptionSchema,
+    RegionName: RegionNameSchema,
+    ResourceLocation: ResourceLocationSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceType: ResourceTypeSchema,
+    ServiceException: ServiceExceptionSchema,
+    StringList: StringListSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    UnauthenticatedException: UnauthenticatedExceptionSchema,
+    Boolean: BooleanSchema,
+    String: StringSchema,
+  })
+  .post(
+    '/#X-Amz-Target=Lightsail_20161128.GetLoadBalancerTlsCertificates',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetLightsail20161128GetloadbalancertlscertificatesModel.GetLoadBalancerTlsCertificatesHeaders,
+      body: 'GetLoadBalancerTlsCertificatesRequest',
+      response: {
+        200: 'GetLoadBalancerTlsCertificatesResult',
+        480: 'ServiceException',
+        481: 'InvalidInputException',
+        482: 'NotFoundException',
+        483: 'OperationFailureException',
+        484: 'AccessDeniedException',
+        485: 'AccountSetupInProgressException',
+        486: 'UnauthenticatedException',
+      },
+      detail: {
+        tags: [],
+        description:
+          '<p>Returns information about the TLS certificates that are associated with the specified Lightsail load balancer.</p> <p>TLS is just an updated, more secure version of Secure Socket Layer (SSL).</p> <p>You can have a maximum of 2 certificates associated with a Lightsail load balancer. One is active and the other is inactive.</p>',
+        operationId: 'GetLoadBalancerTlsCertificates',
+      },
+    },
+  )

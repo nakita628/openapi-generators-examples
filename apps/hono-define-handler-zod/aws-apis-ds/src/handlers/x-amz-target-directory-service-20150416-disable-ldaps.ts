@@ -1,0 +1,7 @@
+import { Hono } from 'hono'
+import { postXAmzTargetDirectoryService20150416DisableLDAPSHandler } from '../routes'
+
+export const xAmzTargetDirectoryService20150416DisableLdapsHandler = new Hono().post(
+  '/#X-Amz-Target=DirectoryService_20150416.DisableLDAPS',
+  postXAmzTargetDirectoryService20150416DisableLDAPSHandler(async (c, { header, json }) => { throw new Error('Not implemented') }),
+)

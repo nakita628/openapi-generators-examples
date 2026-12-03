@@ -1,0 +1,52 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as v from 'valibot'
+
+export const mostviewedHandler = new Hono().get(
+  '/mostviewed/:section/:time-period.json',
+  sValidator(
+    'param',
+    v.object({
+      section: v.picklist([
+        'Arts',
+        'Automobiles',
+        'Blogs',
+        'Books',
+        'Business Day',
+        'Education',
+        'Fashion & Style',
+        'Food',
+        'Health',
+        'Job Market',
+        'Magazine',
+        'membercenter',
+        'Movies',
+        'Multimedia',
+        'N.Y.%20%2F%20Region',
+        'NYT Now',
+        'Obituaries',
+        'Open',
+        'Opinion',
+        'Public Editor',
+        'Real Estate',
+        'Science',
+        'Sports',
+        'Style',
+        'Sunday Review',
+        'T Magazine',
+        'Technology',
+        'The Upshot',
+        'Theater',
+        'Times Insider',
+        'Today’s Paper',
+        'Travel',
+        'U.S.',
+        'World',
+        'Your Money',
+        'all-sections',
+      ]),
+      'time-period': v.picklist(['1', '7', '30']),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

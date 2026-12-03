@@ -1,0 +1,267 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+import { GooglePlayDeveloperReportingV1beta1QueryStuckBackgroundWakelockRateMetricSetRequestSchema } from '../components'
+
+export const v1beta1Handler = new Hono()
+  .get(
+    '/v1beta1/:name',
+    sValidator('param', type({ name: 'string' })),
+    sValidator(
+      'query',
+      type({
+        '$.xgafv?': "'1' | '2'",
+        'access_token?': 'string',
+        'alt?': "'json' | 'media' | 'proto'",
+        'callback?': 'string',
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+          (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'quotaUser?': 'string',
+        'upload_protocol?': 'string',
+        'uploadType?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/v1beta1/:name:query',
+    sValidator('param', type({ name: 'string' })),
+    sValidator(
+      'query',
+      type({
+        '$.xgafv?': "'1' | '2'",
+        'access_token?': 'string',
+        'alt?': "'json' | 'media' | 'proto'",
+        'callback?': 'string',
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+          (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'quotaUser?': 'string',
+        'upload_protocol?': 'string',
+        'uploadType?': 'string',
+      }),
+    ),
+    sValidator(
+      'json',
+      GooglePlayDeveloperReportingV1beta1QueryStuckBackgroundWakelockRateMetricSetRequestSchema,
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v1beta1/:parent/anomalies',
+    sValidator('param', type({ parent: 'string' })),
+    sValidator(
+      'query',
+      type({
+        '$.xgafv?': "'1' | '2'",
+        'access_token?': 'string',
+        'alt?': "'json' | 'media' | 'proto'",
+        'callback?': 'string',
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+          (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'quotaUser?': 'string',
+        'upload_protocol?': 'string',
+        'uploadType?': 'string',
+        'filter?': 'string',
+        'pageSize?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'pageToken?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v1beta1/:parent/errorIssues:search',
+    sValidator('param', type({ parent: 'string' })),
+    sValidator(
+      'query',
+      type({
+        '$.xgafv?': "'1' | '2'",
+        'access_token?': 'string',
+        'alt?': "'json' | 'media' | 'proto'",
+        'callback?': 'string',
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+          (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'quotaUser?': 'string',
+        'upload_protocol?': 'string',
+        'uploadType?': 'string',
+        'filter?': 'string',
+        'interval.endTime.day?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.endTime.hours?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.endTime.minutes?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.endTime.month?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.endTime.nanos?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.endTime.seconds?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.endTime.timeZone.id?': 'string',
+        'interval.endTime.timeZone.version?': 'string',
+        'interval.endTime.utcOffset?': 'string',
+        'interval.endTime.year?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.startTime.day?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.startTime.hours?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.startTime.minutes?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.startTime.month?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.startTime.nanos?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.startTime.seconds?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.startTime.timeZone.id?': 'string',
+        'interval.startTime.timeZone.version?': 'string',
+        'interval.startTime.utcOffset?': 'string',
+        'interval.startTime.year?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'pageSize?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'pageToken?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v1beta1/:parent/errorReports:search',
+    sValidator('param', type({ parent: 'string' })),
+    sValidator(
+      'query',
+      type({
+        '$.xgafv?': "'1' | '2'",
+        'access_token?': 'string',
+        'alt?': "'json' | 'media' | 'proto'",
+        'callback?': 'string',
+        'fields?': 'string',
+        'key?': 'string',
+        'oauth_token?': 'string',
+        'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+          (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'quotaUser?': 'string',
+        'upload_protocol?': 'string',
+        'uploadType?': 'string',
+        'filter?': 'string',
+        'interval.endTime.day?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.endTime.hours?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.endTime.minutes?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.endTime.month?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.endTime.nanos?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.endTime.seconds?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.endTime.timeZone.id?': 'string',
+        'interval.endTime.timeZone.version?': 'string',
+        'interval.endTime.utcOffset?': 'string',
+        'interval.endTime.year?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.startTime.day?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.startTime.hours?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.startTime.minutes?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.startTime.month?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.startTime.nanos?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.startTime.seconds?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'interval.startTime.timeZone.id?': 'string',
+        'interval.startTime.timeZone.version?': 'string',
+        'interval.startTime.utcOffset?': 'string',
+        'interval.startTime.year?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'pageSize?': type('string').pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        }),
+        'pageToken?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

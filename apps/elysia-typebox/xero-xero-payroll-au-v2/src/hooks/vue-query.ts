@@ -1,0 +1,694 @@
+import { useQuery, useMutation, mutationOptions } from '@tanstack/vue-query'
+import type {
+  UseQueryOptions,
+  QueryFunctionContext,
+  UseMutationOptions,
+  QueryClient,
+} from '@tanstack/vue-query'
+import { computed, toValue } from 'vue'
+import type { MaybeRefOrGetter } from 'vue'
+import { client } from '../lib'
+
+export function getTimesheetsKey() {
+  return ['Timesheets'] as const
+}
+
+export function getTimesheetsQueryKey(options?: Parameters<typeof client.Timesheets.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['Timesheets', '/Timesheets', keyArgs] as const
+}
+
+export function getTimesheetsQueryOptions(options?: Parameters<typeof client.Timesheets.get>[0]) {
+  return {
+    queryKey: getTimesheetsQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.Timesheets.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useTimesheets<
+  TData = Extract<Awaited<ReturnType<typeof client.Timesheets.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.Timesheets.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<Awaited<ReturnType<typeof client.Timesheets.get>>, { error: null }>['data'],
+          TError,
+          TData,
+          Extract<Awaited<ReturnType<typeof client.Timesheets.get>>, { error: null }>['data'],
+          ReturnType<typeof getTimesheetsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.Timesheets.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getTimesheetsQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.Timesheets.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostTimesheetsMutationKey() {
+  return ['Timesheets', '/Timesheets', 'POST'] as const
+}
+
+export function getPostTimesheetsMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.Timesheets.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.Timesheets.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.Timesheets.post>[0]
+      options?: Parameters<typeof client.Timesheets.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostTimesheetsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.Timesheets.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostTimesheets<
+  TError = Exclude<Awaited<ReturnType<typeof client.Timesheets.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<Awaited<ReturnType<typeof client.Timesheets.post>>, { error: null }>['data'],
+          TError,
+          {
+            body: Parameters<typeof client.Timesheets.post>[0]
+            options?: Parameters<typeof client.Timesheets.post>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostTimesheetsMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getTimesheetsTimesheetIDQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.Timesheets>[0]>,
+) {
+  return ['Timesheets', '/Timesheets/{TimesheetID}', toValue(params)] as const
+}
+
+export function getTimesheetsTimesheetIDQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.Timesheets>[0]>,
+  options?: Parameters<ReturnType<typeof client.Timesheets>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getTimesheetsTimesheetIDQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client
+        .Timesheets(toValue(params))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useTimesheetsTimesheetID<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.Timesheets>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<ReturnType<typeof client.Timesheets>['get']>>['error'], null>,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.Timesheets>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.Timesheets>['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.Timesheets>['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getTimesheetsTimesheetIDQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.Timesheets>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getTimesheetsTimesheetIDQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client
+          .Timesheets(toValue(params))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteTimesheetsTimesheetIDMutationKey() {
+  return ['Timesheets', '/Timesheets/{TimesheetID}', 'DELETE'] as const
+}
+
+export function getDeleteTimesheetsTimesheetIDMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.Timesheets>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.Timesheets>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.Timesheets>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.Timesheets>['delete']>[0]
+      options?: Parameters<ReturnType<typeof client.Timesheets>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteTimesheetsTimesheetIDMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.Timesheets(toValue(params)).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteTimesheetsTimesheetID<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.Timesheets>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.Timesheets>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.Timesheets>['delete']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<typeof client.Timesheets>['delete']>[0]
+            options?: Parameters<ReturnType<typeof client.Timesheets>['delete']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteTimesheetsTimesheetIDMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostTimesheetsTimesheetIDLinesMutationKey() {
+  return ['Timesheets', '/Timesheets/{TimesheetID}/Lines', 'POST'] as const
+}
+
+export function getPostTimesheetsTimesheetIDLinesMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.Timesheets>['Lines']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.Timesheets>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.Timesheets>['Lines']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.Timesheets>['Lines']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.Timesheets>['Lines']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostTimesheetsTimesheetIDLinesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.Timesheets(toValue(params)).Lines.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostTimesheetsTimesheetIDLines<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.Timesheets>['Lines']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.Timesheets>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.Timesheets>['Lines']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.Timesheets>['Lines']['post']>[0]
+            options?: Parameters<ReturnType<typeof client.Timesheets>['Lines']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostTimesheetsTimesheetIDLinesMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostTimesheetsTimesheetIDApproveMutationKey() {
+  return ['Timesheets', '/Timesheets/{TimesheetID}/Approve', 'POST'] as const
+}
+
+export function getPostTimesheetsTimesheetIDApproveMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.Timesheets>['Approve']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.Timesheets>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.Timesheets>['Approve']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.Timesheets>['Approve']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.Timesheets>['Approve']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostTimesheetsTimesheetIDApproveMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.Timesheets(toValue(params)).Approve.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostTimesheetsTimesheetIDApprove<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.Timesheets>['Approve']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.Timesheets>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.Timesheets>['Approve']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<typeof client.Timesheets>['Approve']['post']>[0]
+            options?: Parameters<ReturnType<typeof client.Timesheets>['Approve']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostTimesheetsTimesheetIDApproveMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostTimesheetsTimesheetIDRevertToDraftMutationKey() {
+  return ['Timesheets', '/Timesheets/{TimesheetID}/RevertToDraft', 'POST'] as const
+}
+
+export function getPostTimesheetsTimesheetIDRevertToDraftMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.Timesheets>['RevertToDraft']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.Timesheets>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.Timesheets>['RevertToDraft']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.Timesheets>['RevertToDraft']['post']>[0]
+      options?: Parameters<ReturnType<typeof client.Timesheets>['RevertToDraft']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostTimesheetsTimesheetIDRevertToDraftMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .Timesheets(toValue(params))
+        .RevertToDraft.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostTimesheetsTimesheetIDRevertToDraft<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.Timesheets>['RevertToDraft']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.Timesheets>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.Timesheets>['RevertToDraft']['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<ReturnType<typeof client.Timesheets>['RevertToDraft']['post']>[0]
+            options?: Parameters<ReturnType<typeof client.Timesheets>['RevertToDraft']['post']>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostTimesheetsTimesheetIDRevertToDraftMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPutTimesheetsTimesheetIDLinesTimesheetLineIDMutationKey() {
+  return ['Timesheets', '/Timesheets/{TimesheetID}/Lines/{TimesheetLineID}', 'PUT'] as const
+}
+
+export function getPutTimesheetsTimesheetIDLinesTimesheetLineIDMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.Timesheets>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.Timesheets>['Lines']>[0]>,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['put']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['put']>[0]
+      options?: Parameters<ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['put']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutTimesheetsTimesheetIDLinesTimesheetLineIDMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .Timesheets(toValue(params))
+        .Lines(toValue(params2))
+        .put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePutTimesheetsTimesheetIDLinesTimesheetLineID<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['put']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.Timesheets>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.Timesheets>['Lines']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['put']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['put']>[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['put']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPutTimesheetsTimesheetIDLinesTimesheetLineIDMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteTimesheetsTimesheetIDLinesTimesheetLineIDMutationKey() {
+  return ['Timesheets', '/Timesheets/{TimesheetID}/Lines/{TimesheetLineID}', 'DELETE'] as const
+}
+
+export function getDeleteTimesheetsTimesheetIDLinesTimesheetLineIDMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.Timesheets>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.Timesheets>['Lines']>[0]>,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['delete']>[0]
+      options?: Parameters<ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteTimesheetsTimesheetIDLinesTimesheetLineIDMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client
+        .Timesheets(toValue(params))
+        .Lines(toValue(params2))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteTimesheetsTimesheetIDLinesTimesheetLineID<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.Timesheets>[0]>,
+  params2: MaybeRefOrGetter<Parameters<ReturnType<typeof client.Timesheets>['Lines']>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['delete']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['delete']
+            >[0]
+            options?: Parameters<
+              ReturnType<ReturnType<typeof client.Timesheets>['Lines']>['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteTimesheetsTimesheetIDLinesTimesheetLineIDMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}

@@ -1,0 +1,42 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+
+export const getActionGetClusterCredentialsWithIAM = os
+  .route({
+    method: 'GET',
+    path: '/#Action=GetClusterCredentialsWithIAM',
+    description:
+      '<p>Returns a database user name and temporary password with temporary authorization to log in to an Amazon Redshift database. The database user is mapped 1:1 to the source Identity and Access Management (IAM) identity. For more information about IAM identities, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html">IAM Identities (users, user groups, and roles)</a> in the Amazon Web Services Identity and Access Management User Guide.</p> <p>The Identity and Access Management (IAM) identity that runs this operation must have an IAM policy attached that allows access to all necessary actions and resources. For more information about permissions, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html">Using identity-based policies (IAM policies)</a> in the Amazon Redshift Cluster Management Guide. </p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      DbName: z.string().max(2147483647).exactOptional(),
+      ClusterIdentifier: z.string().max(2147483647),
+      DurationSeconds: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        )
+        .exactOptional(),
+      Action: z.literal('GetClusterCredentialsWithIAM'),
+      Version: z.literal('2012-12-01'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postActionGetClusterCredentialsWithIAM = os
+  .route({
+    method: 'POST',
+    path: '/#Action=GetClusterCredentialsWithIAM',
+    description:
+      '<p>Returns a database user name and temporary password with temporary authorization to log in to an Amazon Redshift database. The database user is mapped 1:1 to the source Identity and Access Management (IAM) identity. For more information about IAM identities, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html">IAM Identities (users, user groups, and roles)</a> in the Amazon Web Services Identity and Access Management User Guide.</p> <p>The Identity and Access Management (IAM) identity that runs this operation must have an IAM policy attached that allows access to all necessary actions and resources. For more information about permissions, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html">Using identity-based policies (IAM policies)</a> in the Amazon Redshift Cluster Management Guide. </p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      Action: z.literal('GetClusterCredentialsWithIAM'),
+      Version: z.literal('2012-12-01'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

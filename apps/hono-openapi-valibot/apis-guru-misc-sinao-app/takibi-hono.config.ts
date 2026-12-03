@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Sinao API 1.1.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/sinao.app/1.1.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/sinao.app/1.1.0/openapi.yaml', schema: 'valibot', openapi: true })

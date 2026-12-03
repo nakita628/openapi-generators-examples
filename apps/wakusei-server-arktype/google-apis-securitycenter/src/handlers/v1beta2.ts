@@ -1,0 +1,111 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import {
+  ConfigSchema,
+  ContainerThreatDetectionSettingsSchema,
+  WebSecurityScannerSettingsSchema,
+} from '../components'
+
+export const getV1beta2Name = os
+  .route({
+    method: 'GET',
+    path: '/v1beta2/{name}',
+    tags: ['projects'],
+    description:
+      'Get the ContainerThreatDetectionSettings resource. In the returned settings response, a missing field only indicates that it was not explicitly set, so no assumption should be made about these fields. In other words, GetContainerThreatDetectionSettings does not calculate the effective service settings for the resource, which accounts for inherited settings and defaults. Instead, use CalculateContainerThreatDetectionSettings for this purpose.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      name: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+    }),
+  )
+  .output(ContainerThreatDetectionSettingsSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchV1beta2Name = os
+  .route({
+    method: 'PATCH',
+    path: '/v1beta2/{name}',
+    tags: ['projects'],
+    description: 'Update the ContainerThreatDetectionSettings resource.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      name: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'updateMask?': type('string'),
+      'modules?': type({ '[string]': ConfigSchema }).describe(
+        "The configurations including the state of enablement for the service's different modules. The absence of a module in the map implies its configuration is inherited from its parent's.",
+      ),
+      'serviceAccount?': type('string').describe(
+        'Output only. The service account used by Container Threat Detection for scanning. Service accounts are scoped at the project level meaning this field will be empty at any level above a project.',
+      ),
+      'serviceEnablementState?': type(
+        "'ENABLEMENT_STATE_UNSPECIFIED' | 'INHERITED' | 'ENABLED' | 'DISABLED'",
+      ).describe(
+        'The state of enablement for the service at its level of the resource hierarchy. A DISABLED state will override all module enablement_states to DISABLED.',
+      ),
+      'updateTime?': type('string').describe(
+        'Output only. The time the settings were last updated.',
+      ),
+    }),
+  )
+  .output(ContainerThreatDetectionSettingsSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1beta2NameCalculate = os
+  .route({
+    method: 'GET',
+    path: '/v1beta2/{name}:calculate',
+    tags: ['projects'],
+    description:
+      'Calculates the effective WebSecurityScannerSettings based on its level in the resource hierarchy and its settings. Settings provided closer to the target resource take precedence over those further away (e.g. folder will override organization level settings). The default SCC setting for the detector service defaults can be overridden at organization, folder and project levels. No assumptions should be made about the SCC defaults as it is considered an internal implementation detail.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      name: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+    }),
+  )
+  .output(WebSecurityScannerSettingsSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -1,0 +1,315 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import {
+  CodeHookSchema,
+  CreateIntentVersionResponseSchema,
+  FulfillmentActivityTypeSchema,
+  GetIntentResponseSchema,
+  GetIntentVersionsResponseSchema,
+  GetIntentsResponseSchema,
+  InputContextSchema,
+  KendraIndexArnSchema,
+  LambdaARNSchema,
+  MessageListSchema,
+  MessageVersionSchema,
+  OutputContextSchema,
+  PromptMaxAttemptsSchema,
+  PromptSchema,
+  PutIntentResponseSchema,
+  QueryFilterStringSchema,
+  ResponseCardSchema,
+  RoleArnSchema,
+  SlotSchema,
+  StatementSchema,
+  UtteranceSchema,
+} from '../components'
+
+export const postIntentsNameVersions = os
+  .route({
+    method: 'POST',
+    path: '/intents/{name}/versions',
+    description:
+      "<p>Creates a new version of an intent based on the <code>$LATEST</code> version of the intent. If the <code>$LATEST</code> version of this intent hasn't changed since you last updated it, Amazon Lex doesn't create a new version. It returns the last version you created.</p> <note> <p>You can update only the <code>$LATEST</code> version of the intent. You can't update the numbered versions that you create with the <code>CreateIntentVersion</code> operation.</p> </note> <p> When you create a version of an intent, Amazon Lex sets the version to 1. Subsequent versions increment by 1. For more information, see <a>versioning-intro</a>. </p> <p>This operation requires permissions to perform the <code>lex:CreateIntentVersion</code> action. </p>",
+    successStatus: 201,
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      name: type('string')
+        .and(/^([A-Za-z]_?)+$/)
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
+      'checksum?': type('string').describe(
+        "Checksum of the <code>$LATEST</code> version of the intent that should be used to create the new version. If you specify a checksum and the <code>$LATEST</code> version of the intent has a different checksum, Amazon Lex returns a <code>PreconditionFailedException</code> exception and doesn't publish a new version. If you don't specify a checksum, Amazon Lex publishes the <code>$LATEST</code> version.",
+      ),
+    }),
+  )
+  .output(CreateIntentVersionResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteIntentsName = os
+  .route({
+    method: 'DELETE',
+    path: '/intents/{name}',
+    description:
+      '<p>Deletes all versions of the intent, including the <code>$LATEST</code> version. To delete a specific version of the intent, use the <a>DeleteIntentVersion</a> operation.</p> <p> You can delete a version of an intent only if it is not referenced. To delete an intent that is referred to in one or more bots (see <a>how-it-works</a>), you must remove those references first. </p> <note> <p> If you get the <code>ResourceInUseException</code> exception, it provides an example reference that shows where the intent is referenced. To remove the reference to the intent, either update the bot or delete it. If you get the same exception when you attempt to delete the intent again, repeat until the intent has no references and the call to <code>DeleteIntent</code> is successful. </p> </note> <p> This operation requires permission for the <code>lex:DeleteIntent</code> action. </p>',
+    successStatus: 204,
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      name: type('string')
+        .and(/^([A-Za-z]_?)+$/)
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getIntentsNameVersionsVersion = os
+  .route({
+    method: 'GET',
+    path: '/intents/{name}/versions/{version}',
+    description:
+      '<p> Returns information about an intent. In addition to the intent name, you must specify the intent version. </p> <p> This operation requires permissions to perform the <code>lex:GetIntent</code> action. </p>',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      name: type('string')
+        .and(/^([A-Za-z]_?)+$/)
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
+      version: type('string')
+        .and(/\$LATEST|[0-9]+/)
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 64 || ctx.mustBe('at most 64 characters')),
+    }),
+  )
+  .output(GetIntentResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteIntentsNameVersionsVersion = os
+  .route({
+    method: 'DELETE',
+    path: '/intents/{name}/versions/{version}',
+    description:
+      '<p>Deletes a specific version of an intent. To delete all versions of a intent, use the <a>DeleteIntent</a> operation. </p> <p>This operation requires permissions for the <code>lex:DeleteIntentVersion</code> action.</p>',
+    successStatus: 204,
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      name: type('string')
+        .and(/^([A-Za-z]_?)+$/)
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
+      version: type('string')
+        .and(/[0-9]+/)
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 64 || ctx.mustBe('at most 64 characters')),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getIntentsNameVersions = os
+  .route({
+    method: 'GET',
+    path: '/intents/{name}/versions/',
+    description:
+      '<p>Gets information about all of the versions of an intent.</p> <p>The <code>GetIntentVersions</code> operation returns an <code>IntentMetadata</code> object for each version of an intent. For example, if an intent has three numbered versions, the <code>GetIntentVersions</code> operation returns four <code>IntentMetadata</code> objects in the response, one for each numbered version and one for the <code>$LATEST</code> version. </p> <p>The <code>GetIntentVersions</code> operation always returns at least one version, the <code>$LATEST</code> version.</p> <p>This operation requires permissions for the <code>lex:GetIntentVersions</code> action.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      name: type('string')
+        .and(/^([A-Za-z]_?)+$/)
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
+      'nextToken?': type('string'),
+      'maxResults?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1 & number.integer <= 50'),
+    }),
+  )
+  .output(GetIntentVersionsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getIntents = os
+  .route({
+    method: 'GET',
+    path: '/intents/',
+    description:
+      "<p>Returns intent information as follows: </p> <ul> <li> <p>If you specify the <code>nameContains</code> field, returns the <code>$LATEST</code> version of all intents that contain the specified string.</p> </li> <li> <p> If you don't specify the <code>nameContains</code> field, returns information about the <code>$LATEST</code> version of all intents. </p> </li> </ul> <p> The operation requires permission for the <code>lex:GetIntents</code> action. </p>",
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      'nextToken?': type('string'),
+      'maxResults?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1 & number.integer <= 50'),
+      'nameContains?': type('string')
+        .and(/^([A-Za-z]_?)+$/)
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
+    }),
+  )
+  .output(GetIntentsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putIntentsNameVersionsLATEST = os
+  .route({
+    method: 'PUT',
+    path: '/intents/{name}/versions/$LATEST',
+    description:
+      '<p>Creates an intent or replaces an existing intent.</p> <p>To define the interaction between the user and your bot, you use one or more intents. For a pizza ordering bot, for example, you would create an <code>OrderPizza</code> intent. </p> <p>To create an intent or replace an existing intent, you must provide the following:</p> <ul> <li> <p>Intent name. For example, <code>OrderPizza</code>.</p> </li> <li> <p>Sample utterances. For example, "Can I order a pizza, please." and "I want to order a pizza."</p> </li> <li> <p>Information to be gathered. You specify slot types for the information that your bot will request from the user. You can specify standard slot types, such as a date or a time, or custom slot types such as the size and crust of a pizza.</p> </li> <li> <p>How the intent will be fulfilled. You can provide a Lambda function or configure the intent to return the intent information to the client application. If you use a Lambda function, when all of the intent information is available, Amazon Lex invokes your Lambda function. If you configure your intent to return the intent information to the client application. </p> </li> </ul> <p>You can specify other optional information in the request, such as:</p> <ul> <li> <p>A confirmation prompt to ask the user to confirm an intent. For example, "Shall I order your pizza?"</p> </li> <li> <p>A conclusion statement to send to the user after the intent has been fulfilled. For example, "I placed your pizza order."</p> </li> <li> <p>A follow-up prompt that asks the user for additional activity. For example, asking "Do you want to order a drink with your pizza?"</p> </li> </ul> <p>If you specify an existing intent name to update the intent, Amazon Lex replaces the values in the <code>$LATEST</code> version of the intent with the values in the request. Amazon Lex removes fields that you don\'t provide in the request. If you don\'t specify the required fields, Amazon Lex throws an exception. When you update the <code>$LATEST</code> version of an intent, the <code>status</code> field of any bot that uses the <code>$LATEST</code> version of the intent is set to <code>NOT_BUILT</code>.</p> <p>For more information, see <a>how-it-works</a>.</p> <p>This operation requires permissions for the <code>lex:PutIntent</code> action.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      name: type('string')
+        .and(/^([A-Za-z]_?)+$/)
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
+      'description?': type('string')
+        .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+        .narrow((data, ctx) => [...data].length <= 200 || ctx.mustBe('at most 200 characters'))
+        .describe('A description of the intent.'),
+      'slots?': type(type(SlotSchema).array())
+        .and(type('0 <= unknown[] <= 100'))
+        .describe(
+          'An array of intent slots. At runtime, Amazon Lex elicits required slot values from the user using prompts defined in the slots. For more information, see <a>how-it-works</a>. ',
+        ),
+      'sampleUtterances?': type(type(UtteranceSchema).array())
+        .and(type('0 <= unknown[] <= 1500'))
+        .describe(
+          '<p>An array of utterances (strings) that a user might say to signal the intent. For example, "I want {PizzaSize} pizza", "Order {Quantity} {PizzaSize} pizzas". </p> <p>In each utterance, a slot name is enclosed in curly braces. </p>',
+        ),
+      'confirmationPrompt?': type({
+        'messages?': type(MessageListSchema).and(
+          type('unknown').describe(
+            'An array of objects, each of which provides a message string and its type. You can specify the message string in plain text or in Speech Synthesis Markup Language (SSML).',
+          ),
+        ),
+        'maxAttempts?': type(PromptMaxAttemptsSchema).and(
+          type('unknown').describe('The number of times to prompt the user for information.'),
+        ),
+        'responseCard?': type(ResponseCardSchema).and(
+          type('unknown').describe(
+            'A response card. Amazon Lex uses this prompt at runtime, in the <code>PostText</code> API response. It substitutes session attributes and slot values for placeholders in the response card. For more information, see <a>ex-resp-card</a>. ',
+          ),
+        ),
+      }).describe(
+        'Obtains information from the user. To define a prompt, provide one or more messages and specify the number of attempts to get information from the user. If you provide more than one message, Amazon Lex chooses one of the messages to use to prompt the user. For more information, see <a>how-it-works</a>.',
+      ),
+      'rejectionStatement?': type({
+        'messages?': type(MessageListSchema).and(
+          type('unknown').describe('A collection of message objects.'),
+        ),
+        'responseCard?': type(ResponseCardSchema).and(
+          type('unknown').describe(
+            ' At runtime, if the client is using the <a href="http://docs.aws.amazon.com/lex/latest/dg/API_runtime_PostText.html">PostText</a> API, Amazon Lex includes the response card in the response. It substitutes all of the session attributes and slot values for placeholders in the response card. ',
+          ),
+        ),
+      }).describe(
+        'A collection of messages that convey information to the user. At runtime, Amazon Lex selects the message to convey. ',
+      ),
+      'followUpPrompt?': type({
+        'prompt?': type(PromptSchema).and(
+          type('unknown').describe('Prompts for information from the user. '),
+        ),
+        'rejectionStatement?': type(StatementSchema).and(
+          type('unknown').describe(
+            'If the user answers "no" to the question defined in the <code>prompt</code> field, Amazon Lex responds with this statement to acknowledge that the intent was canceled. ',
+          ),
+        ),
+      }).describe(
+        'A prompt for additional activity after an intent is fulfilled. For example, after the <code>OrderPizza</code> intent is fulfilled, you might prompt the user to find out whether the user wants to order drinks.',
+      ),
+      'conclusionStatement?': type({
+        'messages?': type(MessageListSchema).and(
+          type('unknown').describe('A collection of message objects.'),
+        ),
+        'responseCard?': type(ResponseCardSchema).and(
+          type('unknown').describe(
+            ' At runtime, if the client is using the <a href="http://docs.aws.amazon.com/lex/latest/dg/API_runtime_PostText.html">PostText</a> API, Amazon Lex includes the response card in the response. It substitutes all of the session attributes and slot values for placeholders in the response card. ',
+          ),
+        ),
+      }).describe(
+        'A collection of messages that convey information to the user. At runtime, Amazon Lex selects the message to convey. ',
+      ),
+      'dialogCodeHook?': type({
+        'uri?': type(LambdaARNSchema).and(
+          type('unknown').describe('The Amazon Resource Name (ARN) of the Lambda function.'),
+        ),
+        'messageVersion?': type(MessageVersionSchema).and(
+          type('unknown').describe(
+            'The version of the request-response that you want Amazon Lex to use to invoke your Lambda function. For more information, see <a>using-lambda</a>.',
+          ),
+        ),
+      }).describe(
+        "Specifies a Lambda function that verifies requests to a bot or fulfills the user's request to a bot..",
+      ),
+      'fulfillmentActivity?': type({
+        'type?': type(FulfillmentActivityTypeSchema).and(
+          type('unknown').describe(
+            ' How the intent should be fulfilled, either by running a Lambda function or by returning the slot data to the client application. ',
+          ),
+        ),
+        'codeHook?': type(CodeHookSchema).and(
+          type('unknown').describe(
+            ' A description of the Lambda function that is run to fulfill the intent. ',
+          ),
+        ),
+      }).describe(
+        '<p> Describes how the intent is fulfilled after the user provides all of the information required for the intent. You can provide a Lambda function to process the intent, or you can return the intent information to the client application. We recommend that you use a Lambda function so that the relevant logic lives in the Cloud and limit the client-side code primarily to presentation. If you need to update the logic, you only update the Lambda function; you don\'t need to upgrade your client application. </p> <p>Consider the following examples:</p> <ul> <li> <p>In a pizza ordering application, after the user provides all of the information for placing an order, you use a Lambda function to place an order with a pizzeria. </p> </li> <li> <p>In a gaming application, when a user says "pick up a rock," this information must go back to the client application so that it can perform the operation and update the graphics. In this case, you want Amazon Lex to return the intent data to the client. </p> </li> </ul>',
+      ),
+      'parentIntentSignature?': type('string').describe(
+        'A unique identifier for the built-in intent to base this intent on. To find the signature for an intent, see <a href="https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/docs/built-in-intent-ref/standard-intents">Standard Built-in Intents</a> in the <i>Alexa Skills Kit</i>.',
+      ),
+      'checksum?': type('string').describe(
+        "<p>Identifies a specific revision of the <code>$LATEST</code> version.</p> <p>When you create a new intent, leave the <code>checksum</code> field blank. If you specify a checksum you get a <code>BadRequestException</code> exception.</p> <p>When you want to update a intent, set the <code>checksum</code> field to the checksum of the most recent revision of the <code>$LATEST</code> version. If you don't specify the <code> checksum</code> field, or if the checksum does not match the <code>$LATEST</code> version, you get a <code>PreconditionFailedException</code> exception.</p>",
+      ),
+      'createVersion?': type('boolean').describe(
+        'When set to <code>true</code> a new numbered version of the intent is created. This is the same as calling the <code>CreateIntentVersion</code> operation. If you do not specify <code>createVersion</code>, the default is <code>false</code>.',
+      ),
+      'kendraConfiguration?': type({
+        'kendraIndex?': type(KendraIndexArnSchema).and(
+          type('unknown').describe(
+            'The Amazon Resource Name (ARN) of the Amazon Kendra index that you want the AMAZON.KendraSearchIntent intent to search. The index must be in the same account and Region as the Amazon Lex bot. If the Amazon Kendra index does not exist, you get an exception when you call the <code>PutIntent</code> operation.',
+          ),
+        ),
+        'queryFilterString?': type(QueryFilterStringSchema).and(
+          type('unknown').describe(
+            '<p>A query filter that Amazon Lex sends to Amazon Kendra to filter the response from the query. The filter is in the format defined by Amazon Kendra. For more information, see <a href="http://docs.aws.amazon.com/kendra/latest/dg/filtering.html">Filtering queries</a>.</p> <p>You can override this filter string with a new filter string at runtime.</p>',
+          ),
+        ),
+        'role?': type(RoleArnSchema).and(
+          type('unknown').describe(
+            'The Amazon Resource Name (ARN) of an IAM role that has permission to search the Amazon Kendra index. The role must be in the same account and Region as the Amazon Lex bot. If the role does not exist, you get an exception when you call the <code>PutIntent</code> operation.',
+          ),
+        ),
+      }).describe(
+        'Provides configuration information for the AMAZON.KendraSearchIntent intent. When you use this intent, Amazon Lex searches the specified Amazon Kendra index and returns documents from the index that match the user\'s utterance. For more information, see <a href="http://docs.aws.amazon.com/lex/latest/dg/built-in-intent-kendra-search.html"> AMAZON.KendraSearchIntent</a>.',
+      ),
+      'inputContexts?': type(type(InputContextSchema).array())
+        .and(type('0 <= unknown[] <= 5'))
+        .describe(
+          'An array of <code>InputContext</code> objects that lists the contexts that must be active for Amazon Lex to choose the intent in a conversation with the user.',
+        ),
+      'outputContexts?': type(type(OutputContextSchema).array())
+        .and(type('0 <= unknown[] <= 10'))
+        .describe(
+          'An array of <code>OutputContext</code> objects that lists the contexts that the intent activates when the intent is fulfilled.',
+        ),
+    }),
+  )
+  .output(PutIntentResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

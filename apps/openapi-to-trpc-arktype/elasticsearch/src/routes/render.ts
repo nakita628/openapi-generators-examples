@@ -1,0 +1,80 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import { TypesIdSchema, TypesScriptSourceSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const renderRouter = t.router({
+  getRenderTemplate: t.procedure
+    .input(
+      type({
+        'id?': TypesIdSchema.describe(
+          'The ID of the search template to render.\nIf no `source` is specified, this or the `<template-id>` request path parameter is required.\nIf you specify both this parameter and the `<template-id>` parameter, the API uses only `<template-id>`.',
+        ),
+        'file?': 'string',
+        'params?': type({ '[string]': type({}) }).describe(
+          'Key-value pairs used to replace Mustache variables in the template.\nThe key is the variable name.\nThe value is the variable value.',
+        ),
+        'source?': TypesScriptSourceSchema.describe(
+          "An inline search template.\nIt supports the same parameters as the search API's request body.\nThese parameters also support Mustache variables.\nIf no `id` or `<templated-id>` is specified, this parameter is required.",
+        ),
+      }),
+    )
+    .output(type({ template_output: type({ '[string]': type({}) }) }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postRenderTemplate: t.procedure
+    .input(
+      type({
+        'id?': TypesIdSchema.describe(
+          'The ID of the search template to render.\nIf no `source` is specified, this or the `<template-id>` request path parameter is required.\nIf you specify both this parameter and the `<template-id>` parameter, the API uses only `<template-id>`.',
+        ),
+        'file?': 'string',
+        'params?': type({ '[string]': type({}) }).describe(
+          'Key-value pairs used to replace Mustache variables in the template.\nThe key is the variable name.\nThe value is the variable value.',
+        ),
+        'source?': TypesScriptSourceSchema.describe(
+          "An inline search template.\nIt supports the same parameters as the search API's request body.\nThese parameters also support Mustache variables.\nIf no `id` or `<templated-id>` is specified, this parameter is required.",
+        ),
+      }),
+    )
+    .output(type({ template_output: type({ '[string]': type({}) }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getRenderTemplateId: t.procedure
+    .input(
+      type({
+        id: TypesIdSchema,
+        'file?': 'string',
+        'params?': type({ '[string]': type({}) }).describe(
+          'Key-value pairs used to replace Mustache variables in the template.\nThe key is the variable name.\nThe value is the variable value.',
+        ),
+        'source?': TypesScriptSourceSchema.describe(
+          "An inline search template.\nIt supports the same parameters as the search API's request body.\nThese parameters also support Mustache variables.\nIf no `id` or `<templated-id>` is specified, this parameter is required.",
+        ),
+      }),
+    )
+    .output(type({ template_output: type({ '[string]': type({}) }) }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postRenderTemplateId: t.procedure
+    .input(
+      type({
+        id: TypesIdSchema,
+        'file?': 'string',
+        'params?': type({ '[string]': type({}) }).describe(
+          'Key-value pairs used to replace Mustache variables in the template.\nThe key is the variable name.\nThe value is the variable value.',
+        ),
+        'source?': TypesScriptSourceSchema.describe(
+          "An inline search template.\nIt supports the same parameters as the search API's request body.\nThese parameters also support Mustache variables.\nIf no `id` or `<templated-id>` is specified, this parameter is required.",
+        ),
+      }),
+    )
+    .output(type({ template_output: type({ '[string]': type({}) }) }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

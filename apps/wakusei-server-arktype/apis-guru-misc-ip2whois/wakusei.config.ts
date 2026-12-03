@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// IP2WHOIS Domain Lookup 1.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/ip2whois.com/1.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/ip2whois.com/1.0/openapi.yaml', output: '.', mode: 'server', schema: 'arktype' })

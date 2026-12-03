@@ -1,0 +1,90 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetAwssimbaapiserviceV20180301Associatefilesystemaliases } from './modules/xAmzTargetAwssimbaapiserviceV20180301Associatefilesystemaliases'
+import { xAmzTargetAwssimbaapiserviceV20180301Canceldatarepositorytask } from './modules/xAmzTargetAwssimbaapiserviceV20180301Canceldatarepositorytask'
+import { xAmzTargetAwssimbaapiserviceV20180301Copybackup } from './modules/xAmzTargetAwssimbaapiserviceV20180301Copybackup'
+import { xAmzTargetAwssimbaapiserviceV20180301Createbackup } from './modules/xAmzTargetAwssimbaapiserviceV20180301Createbackup'
+import { xAmzTargetAwssimbaapiserviceV20180301Createdatarepositoryassociation } from './modules/xAmzTargetAwssimbaapiserviceV20180301Createdatarepositoryassociation'
+import { xAmzTargetAwssimbaapiserviceV20180301Createdatarepositorytask } from './modules/xAmzTargetAwssimbaapiserviceV20180301Createdatarepositorytask'
+import { xAmzTargetAwssimbaapiserviceV20180301Createfilecache } from './modules/xAmzTargetAwssimbaapiserviceV20180301Createfilecache'
+import { xAmzTargetAwssimbaapiserviceV20180301Createfilesystem } from './modules/xAmzTargetAwssimbaapiserviceV20180301Createfilesystem'
+import { xAmzTargetAwssimbaapiserviceV20180301Createfilesystemfrombackup } from './modules/xAmzTargetAwssimbaapiserviceV20180301Createfilesystemfrombackup'
+import { xAmzTargetAwssimbaapiserviceV20180301Createsnapshot } from './modules/xAmzTargetAwssimbaapiserviceV20180301Createsnapshot'
+import { xAmzTargetAwssimbaapiserviceV20180301Createstoragevirtualmachine } from './modules/xAmzTargetAwssimbaapiserviceV20180301Createstoragevirtualmachine'
+import { xAmzTargetAwssimbaapiserviceV20180301Createvolume } from './modules/xAmzTargetAwssimbaapiserviceV20180301Createvolume'
+import { xAmzTargetAwssimbaapiserviceV20180301Createvolumefrombackup } from './modules/xAmzTargetAwssimbaapiserviceV20180301Createvolumefrombackup'
+import { xAmzTargetAwssimbaapiserviceV20180301Deletebackup } from './modules/xAmzTargetAwssimbaapiserviceV20180301Deletebackup'
+import { xAmzTargetAwssimbaapiserviceV20180301Deletedatarepositoryassociation } from './modules/xAmzTargetAwssimbaapiserviceV20180301Deletedatarepositoryassociation'
+import { xAmzTargetAwssimbaapiserviceV20180301Deletefilecache } from './modules/xAmzTargetAwssimbaapiserviceV20180301Deletefilecache'
+import { xAmzTargetAwssimbaapiserviceV20180301Deletefilesystem } from './modules/xAmzTargetAwssimbaapiserviceV20180301Deletefilesystem'
+import { xAmzTargetAwssimbaapiserviceV20180301Deletesnapshot } from './modules/xAmzTargetAwssimbaapiserviceV20180301Deletesnapshot'
+import { xAmzTargetAwssimbaapiserviceV20180301Deletestoragevirtualmachine } from './modules/xAmzTargetAwssimbaapiserviceV20180301Deletestoragevirtualmachine'
+import { xAmzTargetAwssimbaapiserviceV20180301Deletevolume } from './modules/xAmzTargetAwssimbaapiserviceV20180301Deletevolume'
+import { xAmzTargetAwssimbaapiserviceV20180301Describebackups } from './modules/xAmzTargetAwssimbaapiserviceV20180301Describebackups'
+import { xAmzTargetAwssimbaapiserviceV20180301Describedatarepositoryassociations } from './modules/xAmzTargetAwssimbaapiserviceV20180301Describedatarepositoryassociations'
+import { xAmzTargetAwssimbaapiserviceV20180301Describedatarepositorytasks } from './modules/xAmzTargetAwssimbaapiserviceV20180301Describedatarepositorytasks'
+import { xAmzTargetAwssimbaapiserviceV20180301Describefilecaches } from './modules/xAmzTargetAwssimbaapiserviceV20180301Describefilecaches'
+import { xAmzTargetAwssimbaapiserviceV20180301Describefilesystemaliases } from './modules/xAmzTargetAwssimbaapiserviceV20180301Describefilesystemaliases'
+import { xAmzTargetAwssimbaapiserviceV20180301Describefilesystems } from './modules/xAmzTargetAwssimbaapiserviceV20180301Describefilesystems'
+import { xAmzTargetAwssimbaapiserviceV20180301Describesnapshots } from './modules/xAmzTargetAwssimbaapiserviceV20180301Describesnapshots'
+import { xAmzTargetAwssimbaapiserviceV20180301Describestoragevirtualmachines } from './modules/xAmzTargetAwssimbaapiserviceV20180301Describestoragevirtualmachines'
+import { xAmzTargetAwssimbaapiserviceV20180301Describevolumes } from './modules/xAmzTargetAwssimbaapiserviceV20180301Describevolumes'
+import { xAmzTargetAwssimbaapiserviceV20180301Disassociatefilesystemaliases } from './modules/xAmzTargetAwssimbaapiserviceV20180301Disassociatefilesystemaliases'
+import { xAmzTargetAwssimbaapiserviceV20180301Listtagsforresource } from './modules/xAmzTargetAwssimbaapiserviceV20180301Listtagsforresource'
+import { xAmzTargetAwssimbaapiserviceV20180301Releasefilesystemnfsv3locks } from './modules/xAmzTargetAwssimbaapiserviceV20180301Releasefilesystemnfsv3locks'
+import { xAmzTargetAwssimbaapiserviceV20180301Restorevolumefromsnapshot } from './modules/xAmzTargetAwssimbaapiserviceV20180301Restorevolumefromsnapshot'
+import { xAmzTargetAwssimbaapiserviceV20180301Tagresource } from './modules/xAmzTargetAwssimbaapiserviceV20180301Tagresource'
+import { xAmzTargetAwssimbaapiserviceV20180301Untagresource } from './modules/xAmzTargetAwssimbaapiserviceV20180301Untagresource'
+import { xAmzTargetAwssimbaapiserviceV20180301Updatedatarepositoryassociation } from './modules/xAmzTargetAwssimbaapiserviceV20180301Updatedatarepositoryassociation'
+import { xAmzTargetAwssimbaapiserviceV20180301Updatefilecache } from './modules/xAmzTargetAwssimbaapiserviceV20180301Updatefilecache'
+import { xAmzTargetAwssimbaapiserviceV20180301Updatefilesystem } from './modules/xAmzTargetAwssimbaapiserviceV20180301Updatefilesystem'
+import { xAmzTargetAwssimbaapiserviceV20180301Updatesnapshot } from './modules/xAmzTargetAwssimbaapiserviceV20180301Updatesnapshot'
+import { xAmzTargetAwssimbaapiserviceV20180301Updatestoragevirtualmachine } from './modules/xAmzTargetAwssimbaapiserviceV20180301Updatestoragevirtualmachine'
+import { xAmzTargetAwssimbaapiserviceV20180301Updatevolume } from './modules/xAmzTargetAwssimbaapiserviceV20180301Updatevolume'
+
+export const app = new Elysia()
+  .use(xAmzTargetAwssimbaapiserviceV20180301Associatefilesystemaliases)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Canceldatarepositorytask)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Copybackup)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Createbackup)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Createdatarepositoryassociation)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Createdatarepositorytask)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Createfilecache)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Createfilesystem)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Createfilesystemfrombackup)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Createsnapshot)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Createstoragevirtualmachine)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Createvolume)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Createvolumefrombackup)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Deletebackup)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Deletedatarepositoryassociation)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Deletefilecache)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Deletefilesystem)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Deletesnapshot)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Deletestoragevirtualmachine)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Deletevolume)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Describebackups)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Describedatarepositoryassociations)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Describedatarepositorytasks)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Describefilecaches)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Describefilesystemaliases)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Describefilesystems)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Describesnapshots)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Describestoragevirtualmachines)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Describevolumes)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Disassociatefilesystemaliases)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Listtagsforresource)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Releasefilesystemnfsv3locks)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Restorevolumefromsnapshot)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Tagresource)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Untagresource)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Updatedatarepositoryassociation)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Updatefilecache)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Updatefilesystem)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Updatesnapshot)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Updatestoragevirtualmachine)
+  .use(xAmzTargetAwssimbaapiserviceV20180301Updatevolume)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

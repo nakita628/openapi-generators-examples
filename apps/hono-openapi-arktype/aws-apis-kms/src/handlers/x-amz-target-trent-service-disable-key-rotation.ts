@@ -1,0 +1,68 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  NotFoundExceptionSchema,
+  InvalidArnExceptionSchema,
+  DependencyTimeoutExceptionSchema,
+  KMSInternalExceptionSchema,
+  KMSInvalidStateExceptionSchema,
+  DisabledExceptionSchema,
+  UnsupportedOperationExceptionSchema,
+  DisableKeyRotationRequestSchema,
+} from '../components'
+
+export const xAmzTargetTrentServiceDisableKeyRotationHandler = new Hono().post(
+  '/#X-Amz-Target=TrentService.DisableKeyRotation',
+  describeRoute({
+    operationId: 'DisableKeyRotation',
+    description:
+      '<p>Disables <a href="https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html">automatic rotation of the key material</a> of the specified symmetric encryption KMS key.</p> <p>Automatic key rotation is supported only on symmetric encryption KMS keys. You cannot enable automatic rotation of <a href="https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html">asymmetric KMS keys</a>, <a href="https://docs.aws.amazon.com/kms/latest/developerguide/hmac.html">HMAC KMS keys</a>, KMS keys with <a href="https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html">imported key material</a>, or KMS keys in a <a href="https://docs.aws.amazon.com/kms/latest/developerguide/custom-key-store-overview.html">custom key store</a>. To enable or disable automatic rotation of a set of related <a href="https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-manage.html#multi-region-rotate">multi-Region keys</a>, set the property on the primary key.</p> <p>You can enable (<a>EnableKeyRotation</a>) and disable automatic rotation of the key material in <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk">customer managed KMS keys</a>. Key material rotation of <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk">Amazon Web Services managed KMS keys</a> is not configurable. KMS always rotates the key material for every year. Rotation of <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-owned-cmk">Amazon Web Services owned KMS keys</a> varies.</p> <note> <p>In May 2022, KMS changed the rotation schedule for Amazon Web Services managed keys from every three years to every year. For details, see <a>EnableKeyRotation</a>.</p> </note> <p>The KMS key that you use for this operation must be in a compatible key state. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key states of KMS keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.</p> <p> <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:DisableKeyRotation</a> (key policy)</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>EnableKeyRotation</a> </p> </li> <li> <p> <a>GetKeyRotationStatus</a> </p> </li> </ul>',
+    responses: {
+      '200': { description: 'Success' },
+      '480': {
+        description: 'NotFoundException',
+        content: { 'application/json': { schema: resolver(NotFoundExceptionSchema) } },
+      },
+      '481': {
+        description: 'DisabledException',
+        content: { 'application/json': { schema: resolver(DisabledExceptionSchema) } },
+      },
+      '482': {
+        description: 'InvalidArnException',
+        content: { 'application/json': { schema: resolver(InvalidArnExceptionSchema) } },
+      },
+      '483': {
+        description: 'DependencyTimeoutException',
+        content: { 'application/json': { schema: resolver(DependencyTimeoutExceptionSchema) } },
+      },
+      '484': {
+        description: 'KMSInternalException',
+        content: { 'application/json': { schema: resolver(KMSInternalExceptionSchema) } },
+      },
+      '485': {
+        description: 'KMSInvalidStateException',
+        content: { 'application/json': { schema: resolver(KMSInvalidStateExceptionSchema) } },
+      },
+      '486': {
+        description: 'UnsupportedOperationException',
+        content: { 'application/json': { schema: resolver(UnsupportedOperationExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    type({
+      'x-amz-content-sha256?': 'string',
+      'x-amz-date?': 'string',
+      'x-amz-algorithm?': 'string',
+      'x-amz-credential?': 'string',
+      'x-amz-security-token?': 'string',
+      'x-amz-signature?': 'string',
+      'x-amz-signedheaders?': 'string',
+      'x-amz-target': "'TrentService.DisableKeyRotation'",
+    }),
+  ),
+  validator('json', DisableKeyRotationRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

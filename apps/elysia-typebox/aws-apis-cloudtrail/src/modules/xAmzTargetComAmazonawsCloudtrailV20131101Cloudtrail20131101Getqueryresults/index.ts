@@ -1,0 +1,92 @@
+import { Elysia } from 'elysia'
+import {
+  ErrorMessageSchema,
+  EventDataStoreARNInvalidExceptionSchema,
+  EventDataStoreArnSchema,
+  EventDataStoreNotFoundExceptionSchema,
+  GetQueryResultsRequestSchema,
+  GetQueryResultsResponseSchema,
+  InactiveEventDataStoreExceptionSchema,
+  InsufficientEncryptionPolicyExceptionSchema,
+  IntegerSchema,
+  InvalidMaxResultsExceptionSchema,
+  InvalidNextTokenExceptionSchema,
+  InvalidParameterExceptionSchema,
+  LongSchema,
+  MaxQueryResultsSchema,
+  NoManagementAccountSLRExistsExceptionSchema,
+  OperationNotPermittedExceptionSchema,
+  PaginationTokenSchema,
+  QueryIdNotFoundExceptionSchema,
+  QueryResultColumnSchema,
+  QueryResultRowSchema,
+  QueryResultRowsSchema,
+  QueryResultValueSchema,
+  QueryStatisticsSchema,
+  QueryStatusSchema,
+  UUIDSchema,
+  UnsupportedOperationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetComAmazonawsCloudtrailV20131101Cloudtrail20131101GetqueryresultsModel } from './model'
+
+export const xAmzTargetComAmazonawsCloudtrailV20131101Cloudtrail20131101Getqueryresults =
+  new Elysia()
+    .model({
+      ErrorMessage: ErrorMessageSchema,
+      EventDataStoreARNInvalidException: EventDataStoreARNInvalidExceptionSchema,
+      EventDataStoreArn: EventDataStoreArnSchema,
+      EventDataStoreNotFoundException: EventDataStoreNotFoundExceptionSchema,
+      GetQueryResultsRequest: GetQueryResultsRequestSchema,
+      GetQueryResultsResponse: GetQueryResultsResponseSchema,
+      InactiveEventDataStoreException: InactiveEventDataStoreExceptionSchema,
+      InsufficientEncryptionPolicyException: InsufficientEncryptionPolicyExceptionSchema,
+      Integer: IntegerSchema,
+      InvalidMaxResultsException: InvalidMaxResultsExceptionSchema,
+      InvalidNextTokenException: InvalidNextTokenExceptionSchema,
+      InvalidParameterException: InvalidParameterExceptionSchema,
+      Long: LongSchema,
+      MaxQueryResults: MaxQueryResultsSchema,
+      NoManagementAccountSLRExistsException: NoManagementAccountSLRExistsExceptionSchema,
+      OperationNotPermittedException: OperationNotPermittedExceptionSchema,
+      PaginationToken: PaginationTokenSchema,
+      QueryIdNotFoundException: QueryIdNotFoundExceptionSchema,
+      QueryResultColumn: QueryResultColumnSchema,
+      QueryResultRow: QueryResultRowSchema,
+      QueryResultRows: QueryResultRowsSchema,
+      QueryResultValue: QueryResultValueSchema,
+      QueryStatistics: QueryStatisticsSchema,
+      QueryStatus: QueryStatusSchema,
+      UUID: UUIDSchema,
+      UnsupportedOperationException: UnsupportedOperationExceptionSchema,
+    })
+    .post(
+      '/#X-Amz-Target=com.amazonaws.cloudtrail.v20131101.CloudTrail_20131101.GetQueryResults',
+      ({ query, headers, body }) => { throw new Error('Not implemented') },
+      {
+        query:
+          XAmzTargetComAmazonawsCloudtrailV20131101Cloudtrail20131101GetqueryresultsModel.GetQueryResultsQuery,
+        headers:
+          XAmzTargetComAmazonawsCloudtrailV20131101Cloudtrail20131101GetqueryresultsModel.GetQueryResultsHeaders,
+        body: 'GetQueryResultsRequest',
+        response: {
+          200: 'GetQueryResultsResponse',
+          480: 'EventDataStoreARNInvalidException',
+          481: 'EventDataStoreNotFoundException',
+          482: 'InactiveEventDataStoreException',
+          483: 'InvalidMaxResultsException',
+          484: 'InvalidNextTokenException',
+          485: 'InvalidParameterException',
+          486: 'QueryIdNotFoundException',
+          487: 'InsufficientEncryptionPolicyException',
+          488: 'OperationNotPermittedException',
+          489: 'UnsupportedOperationException',
+          490: 'NoManagementAccountSLRExistsException',
+        },
+        detail: {
+          tags: [],
+          description:
+            'Gets event data results of a query. You must specify the <code>QueryID</code> value returned by the <code>StartQuery</code> operation, and an ARN for <code>EventDataStore</code>.',
+          operationId: 'GetQueryResults',
+        },
+      },
+    )

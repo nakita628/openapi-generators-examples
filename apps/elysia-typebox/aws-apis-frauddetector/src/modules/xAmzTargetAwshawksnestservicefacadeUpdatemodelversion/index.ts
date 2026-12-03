@@ -1,0 +1,73 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ConflictExceptionSchema,
+  ExternalEventsDetailSchema,
+  IngestedEventsDetailSchema,
+  IngestedEventsTimeWindowSchema,
+  InternalServerExceptionSchema,
+  ModelTypeEnumSchema,
+  ResourceNotFoundExceptionSchema,
+  TagSchema,
+  ThrottlingExceptionSchema,
+  UpdateModelVersionRequestSchema,
+  UpdateModelVersionResultSchema,
+  ValidationExceptionSchema,
+  FloatVersionStringSchema,
+  IamRoleArnSchema,
+  ModelIdentifierSchema,
+  S3BucketLocationSchema,
+  StringSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  TimeSchema,
+  WholeNumberVersionStringSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwshawksnestservicefacadeUpdatemodelversionModel } from './model'
+
+export const xAmzTargetAwshawksnestservicefacadeUpdatemodelversion = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ConflictException: ConflictExceptionSchema,
+    ExternalEventsDetail: ExternalEventsDetailSchema,
+    IngestedEventsDetail: IngestedEventsDetailSchema,
+    IngestedEventsTimeWindow: IngestedEventsTimeWindowSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ModelTypeEnum: ModelTypeEnumSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Tag: TagSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    UpdateModelVersionRequest: UpdateModelVersionRequestSchema,
+    UpdateModelVersionResult: UpdateModelVersionResultSchema,
+    ValidationException: ValidationExceptionSchema,
+    FloatVersionString: FloatVersionStringSchema,
+    IamRoleArn: IamRoleArnSchema,
+    ModelIdentifier: ModelIdentifierSchema,
+    S3BucketLocation: S3BucketLocationSchema,
+    String: StringSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    Time: TimeSchema,
+    WholeNumberVersionString: WholeNumberVersionStringSchema,
+  })
+  .post('/#X-Amz-Target=AWSHawksNestServiceFacade.UpdateModelVersion', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwshawksnestservicefacadeUpdatemodelversionModel.UpdateModelVersionHeaders,
+    body: 'UpdateModelVersionRequest',
+    response: {
+      200: 'UpdateModelVersionResult',
+      480: 'ValidationException',
+      481: 'ResourceNotFoundException',
+      482: 'AccessDeniedException',
+      483: 'ThrottlingException',
+      484: 'InternalServerException',
+      485: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Updates a model version. Updating a model version retrains an existing model version using updated training data and produces a new minor version of the model. You can update the training data set location and data access role attributes using this action. This action creates and trains a new minor version of the model, for example version 1.01, 1.02, 1.03.',
+      operationId: 'UpdateModelVersion',
+    },
+  })

@@ -1,0 +1,80 @@
+import { Elysia } from 'elysia'
+import {
+  AuthorizationErrorExceptionSchema,
+  ClientRequestTokenSchema,
+  DescribeImportTasksFilterListSchema,
+  DescribeImportTasksMaxResultsSchema,
+  DescribeImportTasksRequestSchema,
+  DescribeImportTasksResponseSchema,
+  HomeRegionNotSetExceptionSchema,
+  ImportStatusSchema,
+  ImportTaskSchema,
+  ImportTaskFilterSchema,
+  ImportTaskFilterNameSchema,
+  ImportTaskFilterValueSchema,
+  ImportTaskFilterValueListSchema,
+  ImportTaskIdentifierSchema,
+  ImportTaskListSchema,
+  ImportTaskNameSchema,
+  ImportURLSchema,
+  IntegerSchema,
+  InvalidParameterExceptionSchema,
+  InvalidParameterValueExceptionSchema,
+  NextTokenSchema,
+  S3PresignedUrlSchema,
+  ServerInternalErrorExceptionSchema,
+  TimeStampSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsposeidonserviceV20151101DescribeimporttasksModel } from './model'
+
+export const xAmzTargetAwsposeidonserviceV20151101Describeimporttasks = new Elysia()
+  .model({
+    AuthorizationErrorException: AuthorizationErrorExceptionSchema,
+    ClientRequestToken: ClientRequestTokenSchema,
+    DescribeImportTasksFilterList: DescribeImportTasksFilterListSchema,
+    DescribeImportTasksMaxResults: DescribeImportTasksMaxResultsSchema,
+    DescribeImportTasksRequest: DescribeImportTasksRequestSchema,
+    DescribeImportTasksResponse: DescribeImportTasksResponseSchema,
+    HomeRegionNotSetException: HomeRegionNotSetExceptionSchema,
+    ImportStatus: ImportStatusSchema,
+    ImportTask: ImportTaskSchema,
+    ImportTaskFilter: ImportTaskFilterSchema,
+    ImportTaskFilterName: ImportTaskFilterNameSchema,
+    ImportTaskFilterValue: ImportTaskFilterValueSchema,
+    ImportTaskFilterValueList: ImportTaskFilterValueListSchema,
+    ImportTaskIdentifier: ImportTaskIdentifierSchema,
+    ImportTaskList: ImportTaskListSchema,
+    ImportTaskName: ImportTaskNameSchema,
+    ImportURL: ImportURLSchema,
+    Integer: IntegerSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    InvalidParameterValueException: InvalidParameterValueExceptionSchema,
+    NextToken: NextTokenSchema,
+    S3PresignedUrl: S3PresignedUrlSchema,
+    ServerInternalErrorException: ServerInternalErrorExceptionSchema,
+    TimeStamp: TimeStampSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AWSPoseidonService_V2015_11_01.DescribeImportTasks',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query: XAmzTargetAwsposeidonserviceV20151101DescribeimporttasksModel.DescribeImportTasksQuery,
+      headers:
+        XAmzTargetAwsposeidonserviceV20151101DescribeimporttasksModel.DescribeImportTasksHeaders,
+      body: 'DescribeImportTasksRequest',
+      response: {
+        200: 'DescribeImportTasksResponse',
+        480: 'AuthorizationErrorException',
+        481: 'InvalidParameterException',
+        482: 'InvalidParameterValueException',
+        483: 'ServerInternalErrorException',
+        484: 'HomeRegionNotSetException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Returns an array of import tasks for your account, including status information, times, IDs, the Amazon S3 Object URL for the import file, and more.',
+        operationId: 'DescribeImportTasks',
+      },
+    },
+  )

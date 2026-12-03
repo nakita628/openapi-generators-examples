@@ -1,0 +1,81 @@
+import { Elysia } from 'elysia'
+import {
+  AutomaticStopTimeMinutesSchema,
+  BadRequestExceptionSchema,
+  ClientRequestTokenSchema,
+  ConflictExceptionSchema,
+  ConnectionTypeSchema,
+  CreateEnvironmentEC2RequestSchema,
+  CreateEnvironmentEC2ResultSchema,
+  EnvironmentDescriptionSchema,
+  EnvironmentIdSchema,
+  EnvironmentNameSchema,
+  ForbiddenExceptionSchema,
+  ImageIdSchema,
+  InstanceTypeSchema,
+  InternalServerErrorExceptionSchema,
+  LimitExceededExceptionSchema,
+  NotFoundExceptionSchema,
+  NullableBooleanSchema,
+  SubnetIdSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  TooManyRequestsExceptionSchema,
+  UserArnSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwscloud9workspacemanagementserviceCreateenvironmentec2Model } from './model'
+
+export const xAmzTargetAwscloud9workspacemanagementserviceCreateenvironmentec2 = new Elysia()
+  .model({
+    AutomaticStopTimeMinutes: AutomaticStopTimeMinutesSchema,
+    BadRequestException: BadRequestExceptionSchema,
+    ClientRequestToken: ClientRequestTokenSchema,
+    ConflictException: ConflictExceptionSchema,
+    ConnectionType: ConnectionTypeSchema,
+    CreateEnvironmentEC2Request: CreateEnvironmentEC2RequestSchema,
+    CreateEnvironmentEC2Result: CreateEnvironmentEC2ResultSchema,
+    EnvironmentDescription: EnvironmentDescriptionSchema,
+    EnvironmentId: EnvironmentIdSchema,
+    EnvironmentName: EnvironmentNameSchema,
+    ForbiddenException: ForbiddenExceptionSchema,
+    ImageId: ImageIdSchema,
+    InstanceType: InstanceTypeSchema,
+    InternalServerErrorException: InternalServerErrorExceptionSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    NullableBoolean: NullableBooleanSchema,
+    SubnetId: SubnetIdSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    UserArn: UserArnSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AWSCloud9WorkspaceManagementService.CreateEnvironmentEC2',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetAwscloud9workspacemanagementserviceCreateenvironmentec2Model.CreateEnvironmentEC2Headers,
+      body: 'CreateEnvironmentEC2Request',
+      response: {
+        200: 'CreateEnvironmentEC2Result',
+        480: 'BadRequestException',
+        481: 'ConflictException',
+        482: 'NotFoundException',
+        483: 'ForbiddenException',
+        484: 'TooManyRequestsException',
+        485: 'LimitExceededException',
+        486: 'InternalServerErrorException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Creates an Cloud9 development environment, launches an Amazon Elastic Compute Cloud (Amazon EC2) instance, and then connects from the instance to the environment.',
+        operationId: 'CreateEnvironmentEC2',
+      },
+    },
+  )

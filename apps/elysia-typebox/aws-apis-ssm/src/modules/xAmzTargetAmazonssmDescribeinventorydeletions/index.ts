@@ -1,0 +1,68 @@
+import { Elysia } from 'elysia'
+import {
+  DescribeInventoryDeletionsRequestSchema,
+  DescribeInventoryDeletionsResultSchema,
+  InternalServerErrorSchema,
+  InvalidDeletionIdExceptionSchema,
+  InvalidNextTokenSchema,
+  InventoryDeletionLastStatusMessageSchema,
+  InventoryDeletionLastStatusUpdateTimeSchema,
+  InventoryDeletionStartTimeSchema,
+  InventoryDeletionStatusSchema,
+  InventoryDeletionStatusItemSchema,
+  InventoryDeletionSummarySchema,
+  InventoryDeletionSummaryItemSchema,
+  InventoryDeletionSummaryItemsSchema,
+  InventoryDeletionsListSchema,
+  InventoryItemSchemaVersionSchema,
+  InventoryItemTypeNameSchema,
+  MaxResultsSchema,
+  NextTokenSchema,
+  RemainingCountSchema,
+  ResourceCountSchema,
+  TotalCountSchema,
+  UUIDSchema,
+} from '../../components/schemas'
+import { XAmzTargetAmazonssmDescribeinventorydeletionsModel } from './model'
+
+export const xAmzTargetAmazonssmDescribeinventorydeletions = new Elysia()
+  .model({
+    DescribeInventoryDeletionsRequest: DescribeInventoryDeletionsRequestSchema,
+    DescribeInventoryDeletionsResult: DescribeInventoryDeletionsResultSchema,
+    InternalServerError: InternalServerErrorSchema,
+    InvalidDeletionIdException: InvalidDeletionIdExceptionSchema,
+    InvalidNextToken: InvalidNextTokenSchema,
+    InventoryDeletionLastStatusMessage: InventoryDeletionLastStatusMessageSchema,
+    InventoryDeletionLastStatusUpdateTime: InventoryDeletionLastStatusUpdateTimeSchema,
+    InventoryDeletionStartTime: InventoryDeletionStartTimeSchema,
+    InventoryDeletionStatus: InventoryDeletionStatusSchema,
+    InventoryDeletionStatusItem: InventoryDeletionStatusItemSchema,
+    InventoryDeletionSummary: InventoryDeletionSummarySchema,
+    InventoryDeletionSummaryItem: InventoryDeletionSummaryItemSchema,
+    InventoryDeletionSummaryItems: InventoryDeletionSummaryItemsSchema,
+    InventoryDeletionsList: InventoryDeletionsListSchema,
+    InventoryItemSchemaVersion: InventoryItemSchemaVersionSchema,
+    InventoryItemTypeName: InventoryItemTypeNameSchema,
+    MaxResults: MaxResultsSchema,
+    NextToken: NextTokenSchema,
+    RemainingCount: RemainingCountSchema,
+    ResourceCount: ResourceCountSchema,
+    TotalCount: TotalCountSchema,
+    UUID: UUIDSchema,
+  })
+  .post('/#X-Amz-Target=AmazonSSM.DescribeInventoryDeletions', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetAmazonssmDescribeinventorydeletionsModel.DescribeInventoryDeletionsQuery,
+    headers: XAmzTargetAmazonssmDescribeinventorydeletionsModel.DescribeInventoryDeletionsHeaders,
+    body: 'DescribeInventoryDeletionsRequest',
+    response: {
+      200: 'DescribeInventoryDeletionsResult',
+      480: 'InternalServerError',
+      481: 'InvalidDeletionIdException',
+      482: 'InvalidNextToken',
+    },
+    detail: {
+      tags: [],
+      description: 'Describes a specific delete inventory operation.',
+      operationId: 'DescribeInventoryDeletions',
+    },
+  })

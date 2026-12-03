@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// FusionAuth API 1.70.0, official OpenAPI spec:
+// https://github.com/FusionAuth/fusionauth-openapi/blob/f9889ee0457daa76749aff68213c23d6c18d1930/openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/FusionAuth/fusionauth-openapi/main/openapi.yaml', schema: 'valibot' })

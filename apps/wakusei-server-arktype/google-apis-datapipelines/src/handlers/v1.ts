@@ -1,0 +1,326 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import {
+  GoogleCloudDatapipelinesV1ListJobsResponseSchema,
+  GoogleCloudDatapipelinesV1ListPipelinesResponseSchema,
+  GoogleCloudDatapipelinesV1PipelineSchema,
+  GoogleCloudDatapipelinesV1RunPipelineResponseSchema,
+  GoogleCloudDatapipelinesV1ScheduleSpecSchema,
+  GoogleCloudDatapipelinesV1WorkloadSchema,
+  GoogleProtobufEmptySchema,
+} from '../components'
+
+export const getV1Name = os
+  .route({
+    method: 'GET',
+    path: '/v1/{name}',
+    tags: ['projects'],
+    description:
+      'Looks up a single pipeline. Returns a "NOT_FOUND" error if no such pipeline exists. Returns a "FORBIDDEN" error if the caller doesn\'t have permission to access it.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      name: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+    }),
+  )
+  .output(GoogleCloudDatapipelinesV1PipelineSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1Name = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/{name}',
+    tags: ['projects'],
+    description:
+      'Deletes a pipeline. If a scheduler job is attached to the pipeline, it will be deleted.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      name: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+    }),
+  )
+  .output(GoogleProtobufEmptySchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchV1Name = os
+  .route({
+    method: 'PATCH',
+    path: '/v1/{name}',
+    tags: ['projects'],
+    description:
+      "Updates a pipeline. If successful, the updated Pipeline is returned. Returns `NOT_FOUND` if the pipeline doesn't exist. If UpdatePipeline does not return successfully, you can retry the UpdatePipeline request until you receive a successful response.",
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      name: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'updateMask?': type('string'),
+      'createTime?': type('string').describe(
+        'Output only. Immutable. The timestamp when the pipeline was initially created. Set by the Data Pipelines service.',
+      ),
+      'displayName?': type('string').describe(
+        'Required. The display name of the pipeline. It can contain only letters ([A-Za-z]), numbers ([0-9]), hyphens (-), and underscores (_).',
+      ),
+      'jobCount?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+        'Output only. Number of jobs.',
+      ),
+      'lastUpdateTime?': type('string').describe(
+        'Output only. Immutable. The timestamp when the pipeline was last modified. Set by the Data Pipelines service.',
+      ),
+      'pipelineSources?': type({ '[string]': 'string' }).describe(
+        'Immutable. The sources of the pipeline (for example, Dataplex). The keys and values are set by the corresponding sources during pipeline creation.',
+      ),
+      'scheduleInfo?': GoogleCloudDatapipelinesV1ScheduleSpecSchema,
+      'schedulerServiceAccountEmail?': type('string').describe(
+        'Optional. A service account email to be used with the Cloud Scheduler job. If not specified, the default compute engine service account will be used.',
+      ),
+      'state?': type(
+        "'STATE_UNSPECIFIED' | 'STATE_RESUMING' | 'STATE_ACTIVE' | 'STATE_STOPPING' | 'STATE_ARCHIVED' | 'STATE_PAUSED'",
+      ).describe(
+        "Required. The state of the pipeline. When the pipeline is created, the state is set to 'PIPELINE_STATE_ACTIVE' by default. State changes can be requested by setting the state to stopping, paused, or resuming. State cannot be changed through UpdatePipeline requests.",
+      ),
+      'type?': type(
+        "'PIPELINE_TYPE_UNSPECIFIED' | 'PIPELINE_TYPE_BATCH' | 'PIPELINE_TYPE_STREAMING'",
+      ).describe(
+        'Required. The type of the pipeline. This field affects the scheduling of the pipeline and the type of metrics to show for the pipeline.',
+      ),
+      'workload?': GoogleCloudDatapipelinesV1WorkloadSchema,
+    }),
+  )
+  .output(GoogleCloudDatapipelinesV1PipelineSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1NameRun = os
+  .route({
+    method: 'POST',
+    path: '/v1/{name}:run',
+    tags: ['projects'],
+    description:
+      'Creates a job for the specified pipeline directly. You can use this method when the internal scheduler is not configured and you want to trigger the job directly or through an external system. Returns a "NOT_FOUND" error if the pipeline doesn\'t exist. Returns a "FORBIDDEN" error if the user doesn\'t have permission to access the pipeline or run jobs for the pipeline.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      name: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+    }),
+  )
+  .output(GoogleCloudDatapipelinesV1RunPipelineResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1NameStop = os
+  .route({
+    method: 'POST',
+    path: '/v1/{name}:stop',
+    tags: ['projects'],
+    description:
+      'Freezes pipeline execution permanently. If there\'s a corresponding scheduler entry, it\'s deleted, and the pipeline state is changed to "ARCHIVED". However, pipeline metadata is retained.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      name: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+    }),
+  )
+  .output(GoogleCloudDatapipelinesV1PipelineSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ParentJobs = os
+  .route({
+    method: 'GET',
+    path: '/v1/{parent}/jobs',
+    tags: ['projects'],
+    description:
+      'Lists jobs for a given pipeline. Throws a "FORBIDDEN" error if the caller doesn\'t have permission to access it.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      parent: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'pageSize?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'pageToken?': type('string'),
+    }),
+  )
+  .output(GoogleCloudDatapipelinesV1ListJobsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ParentPipelines = os
+  .route({
+    method: 'GET',
+    path: '/v1/{parent}/pipelines',
+    tags: ['projects'],
+    description:
+      'Lists pipelines. Returns a "FORBIDDEN" error if the caller doesn\'t have permission to access it.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      parent: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'filter?': type('string'),
+      'pageSize?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+      'pageToken?': type('string'),
+    }),
+  )
+  .output(GoogleCloudDatapipelinesV1ListPipelinesResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ParentPipelines = os
+  .route({
+    method: 'POST',
+    path: '/v1/{parent}/pipelines',
+    tags: ['projects'],
+    description:
+      'Creates a pipeline. For a batch pipeline, you can pass scheduler information. Data Pipelines uses the scheduler information to create an internal scheduler that runs jobs periodically. If the internal scheduler is not configured, you can use RunPipeline to run jobs.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    type({
+      parent: type('string'),
+      '$.xgafv?': type("'1' | '2'"),
+      'access_token?': type('string'),
+      'alt?': type("'json' | 'media' | 'proto'"),
+      'callback?': type('string'),
+      'fields?': type('string'),
+      'key?': type('string'),
+      'oauth_token?': type('string'),
+      'prettyPrint?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+        (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'quotaUser?': type('string'),
+      'upload_protocol?': type('string'),
+      'uploadType?': type('string'),
+      'createTime?': type('string').describe(
+        'Output only. Immutable. The timestamp when the pipeline was initially created. Set by the Data Pipelines service.',
+      ),
+      'displayName?': type('string').describe(
+        'Required. The display name of the pipeline. It can contain only letters ([A-Za-z]), numbers ([0-9]), hyphens (-), and underscores (_).',
+      ),
+      'jobCount?': type('number.integer >= -2147483648 & number.integer <= 2147483647').describe(
+        'Output only. Number of jobs.',
+      ),
+      'lastUpdateTime?': type('string').describe(
+        'Output only. Immutable. The timestamp when the pipeline was last modified. Set by the Data Pipelines service.',
+      ),
+      'name?': type('string').describe(
+        "The pipeline name. For example: `projects/PROJECT_ID/locations/LOCATION_ID/pipelines/PIPELINE_ID`. * `PROJECT_ID` can contain letters ([A-Za-z]), numbers ([0-9]), hyphens (-), colons (:), and periods (.). For more information, see [Identifying projects](https://cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects). * `LOCATION_ID` is the canonical ID for the pipeline's location. The list of available locations can be obtained by calling `google.cloud.location.Locations.ListLocations`. Note that the Data Pipelines service is not available in all regions. It depends on Cloud Scheduler, an App Engine application, so it's only available in [App Engine regions](https://cloud.google.com/about/locations#region). * `PIPELINE_ID` is the ID of the pipeline. Must be unique for the selected project and location.",
+      ),
+      'pipelineSources?': type({ '[string]': 'string' }).describe(
+        'Immutable. The sources of the pipeline (for example, Dataplex). The keys and values are set by the corresponding sources during pipeline creation.',
+      ),
+      'scheduleInfo?': GoogleCloudDatapipelinesV1ScheduleSpecSchema,
+      'schedulerServiceAccountEmail?': type('string').describe(
+        'Optional. A service account email to be used with the Cloud Scheduler job. If not specified, the default compute engine service account will be used.',
+      ),
+      'state?': type(
+        "'STATE_UNSPECIFIED' | 'STATE_RESUMING' | 'STATE_ACTIVE' | 'STATE_STOPPING' | 'STATE_ARCHIVED' | 'STATE_PAUSED'",
+      ).describe(
+        "Required. The state of the pipeline. When the pipeline is created, the state is set to 'PIPELINE_STATE_ACTIVE' by default. State changes can be requested by setting the state to stopping, paused, or resuming. State cannot be changed through UpdatePipeline requests.",
+      ),
+      'type?': type(
+        "'PIPELINE_TYPE_UNSPECIFIED' | 'PIPELINE_TYPE_BATCH' | 'PIPELINE_TYPE_STREAMING'",
+      ).describe(
+        'Required. The type of the pipeline. This field affects the scheduling of the pipeline and the type of metrics to show for the pipeline.',
+      ),
+      'workload?': GoogleCloudDatapipelinesV1WorkloadSchema,
+    }),
+  )
+  .output(GoogleCloudDatapipelinesV1PipelineSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

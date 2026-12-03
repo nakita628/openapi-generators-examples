@@ -1,0 +1,82 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetAwsinsightsindexserviceCreateanomalymonitor } from './modules/xAmzTargetAwsinsightsindexserviceCreateanomalymonitor'
+import { xAmzTargetAwsinsightsindexserviceCreateanomalysubscription } from './modules/xAmzTargetAwsinsightsindexserviceCreateanomalysubscription'
+import { xAmzTargetAwsinsightsindexserviceCreatecostcategorydefinition } from './modules/xAmzTargetAwsinsightsindexserviceCreatecostcategorydefinition'
+import { xAmzTargetAwsinsightsindexserviceDeleteanomalymonitor } from './modules/xAmzTargetAwsinsightsindexserviceDeleteanomalymonitor'
+import { xAmzTargetAwsinsightsindexserviceDeleteanomalysubscription } from './modules/xAmzTargetAwsinsightsindexserviceDeleteanomalysubscription'
+import { xAmzTargetAwsinsightsindexserviceDeletecostcategorydefinition } from './modules/xAmzTargetAwsinsightsindexserviceDeletecostcategorydefinition'
+import { xAmzTargetAwsinsightsindexserviceDescribecostcategorydefinition } from './modules/xAmzTargetAwsinsightsindexserviceDescribecostcategorydefinition'
+import { xAmzTargetAwsinsightsindexserviceGetanomalies } from './modules/xAmzTargetAwsinsightsindexserviceGetanomalies'
+import { xAmzTargetAwsinsightsindexserviceGetanomalymonitors } from './modules/xAmzTargetAwsinsightsindexserviceGetanomalymonitors'
+import { xAmzTargetAwsinsightsindexserviceGetanomalysubscriptions } from './modules/xAmzTargetAwsinsightsindexserviceGetanomalysubscriptions'
+import { xAmzTargetAwsinsightsindexserviceGetcostandusage } from './modules/xAmzTargetAwsinsightsindexserviceGetcostandusage'
+import { xAmzTargetAwsinsightsindexserviceGetcostandusagewithresources } from './modules/xAmzTargetAwsinsightsindexserviceGetcostandusagewithresources'
+import { xAmzTargetAwsinsightsindexserviceGetcostcategories } from './modules/xAmzTargetAwsinsightsindexserviceGetcostcategories'
+import { xAmzTargetAwsinsightsindexserviceGetcostforecast } from './modules/xAmzTargetAwsinsightsindexserviceGetcostforecast'
+import { xAmzTargetAwsinsightsindexserviceGetdimensionvalues } from './modules/xAmzTargetAwsinsightsindexserviceGetdimensionvalues'
+import { xAmzTargetAwsinsightsindexserviceGetreservationcoverage } from './modules/xAmzTargetAwsinsightsindexserviceGetreservationcoverage'
+import { xAmzTargetAwsinsightsindexserviceGetreservationpurchaserecommendation } from './modules/xAmzTargetAwsinsightsindexserviceGetreservationpurchaserecommendation'
+import { xAmzTargetAwsinsightsindexserviceGetreservationutilization } from './modules/xAmzTargetAwsinsightsindexserviceGetreservationutilization'
+import { xAmzTargetAwsinsightsindexserviceGetrightsizingrecommendation } from './modules/xAmzTargetAwsinsightsindexserviceGetrightsizingrecommendation'
+import { xAmzTargetAwsinsightsindexserviceGetsavingsplanscoverage } from './modules/xAmzTargetAwsinsightsindexserviceGetsavingsplanscoverage'
+import { xAmzTargetAwsinsightsindexserviceGetsavingsplanspurchaserecommendation } from './modules/xAmzTargetAwsinsightsindexserviceGetsavingsplanspurchaserecommendation'
+import { xAmzTargetAwsinsightsindexserviceGetsavingsplansutilization } from './modules/xAmzTargetAwsinsightsindexserviceGetsavingsplansutilization'
+import { xAmzTargetAwsinsightsindexserviceGetsavingsplansutilizationdetails } from './modules/xAmzTargetAwsinsightsindexserviceGetsavingsplansutilizationdetails'
+import { xAmzTargetAwsinsightsindexserviceGettags } from './modules/xAmzTargetAwsinsightsindexserviceGettags'
+import { xAmzTargetAwsinsightsindexserviceGetusageforecast } from './modules/xAmzTargetAwsinsightsindexserviceGetusageforecast'
+import { xAmzTargetAwsinsightsindexserviceListcostallocationtags } from './modules/xAmzTargetAwsinsightsindexserviceListcostallocationtags'
+import { xAmzTargetAwsinsightsindexserviceListcostcategorydefinitions } from './modules/xAmzTargetAwsinsightsindexserviceListcostcategorydefinitions'
+import { xAmzTargetAwsinsightsindexserviceListsavingsplanspurchaserecommendationgeneration } from './modules/xAmzTargetAwsinsightsindexserviceListsavingsplanspurchaserecommendationgeneration'
+import { xAmzTargetAwsinsightsindexserviceListtagsforresource } from './modules/xAmzTargetAwsinsightsindexserviceListtagsforresource'
+import { xAmzTargetAwsinsightsindexserviceProvideanomalyfeedback } from './modules/xAmzTargetAwsinsightsindexserviceProvideanomalyfeedback'
+import { xAmzTargetAwsinsightsindexserviceStartsavingsplanspurchaserecommendationgeneration } from './modules/xAmzTargetAwsinsightsindexserviceStartsavingsplanspurchaserecommendationgeneration'
+import { xAmzTargetAwsinsightsindexserviceTagresource } from './modules/xAmzTargetAwsinsightsindexserviceTagresource'
+import { xAmzTargetAwsinsightsindexserviceUntagresource } from './modules/xAmzTargetAwsinsightsindexserviceUntagresource'
+import { xAmzTargetAwsinsightsindexserviceUpdateanomalymonitor } from './modules/xAmzTargetAwsinsightsindexserviceUpdateanomalymonitor'
+import { xAmzTargetAwsinsightsindexserviceUpdateanomalysubscription } from './modules/xAmzTargetAwsinsightsindexserviceUpdateanomalysubscription'
+import { xAmzTargetAwsinsightsindexserviceUpdatecostallocationtagsstatus } from './modules/xAmzTargetAwsinsightsindexserviceUpdatecostallocationtagsstatus'
+import { xAmzTargetAwsinsightsindexserviceUpdatecostcategorydefinition } from './modules/xAmzTargetAwsinsightsindexserviceUpdatecostcategorydefinition'
+
+export const app = new Elysia()
+  .use(xAmzTargetAwsinsightsindexserviceCreateanomalymonitor)
+  .use(xAmzTargetAwsinsightsindexserviceCreateanomalysubscription)
+  .use(xAmzTargetAwsinsightsindexserviceCreatecostcategorydefinition)
+  .use(xAmzTargetAwsinsightsindexserviceDeleteanomalymonitor)
+  .use(xAmzTargetAwsinsightsindexserviceDeleteanomalysubscription)
+  .use(xAmzTargetAwsinsightsindexserviceDeletecostcategorydefinition)
+  .use(xAmzTargetAwsinsightsindexserviceDescribecostcategorydefinition)
+  .use(xAmzTargetAwsinsightsindexserviceGetanomalies)
+  .use(xAmzTargetAwsinsightsindexserviceGetanomalymonitors)
+  .use(xAmzTargetAwsinsightsindexserviceGetanomalysubscriptions)
+  .use(xAmzTargetAwsinsightsindexserviceGetcostandusage)
+  .use(xAmzTargetAwsinsightsindexserviceGetcostandusagewithresources)
+  .use(xAmzTargetAwsinsightsindexserviceGetcostcategories)
+  .use(xAmzTargetAwsinsightsindexserviceGetcostforecast)
+  .use(xAmzTargetAwsinsightsindexserviceGetdimensionvalues)
+  .use(xAmzTargetAwsinsightsindexserviceGetreservationcoverage)
+  .use(xAmzTargetAwsinsightsindexserviceGetreservationpurchaserecommendation)
+  .use(xAmzTargetAwsinsightsindexserviceGetreservationutilization)
+  .use(xAmzTargetAwsinsightsindexserviceGetrightsizingrecommendation)
+  .use(xAmzTargetAwsinsightsindexserviceGetsavingsplanscoverage)
+  .use(xAmzTargetAwsinsightsindexserviceGetsavingsplanspurchaserecommendation)
+  .use(xAmzTargetAwsinsightsindexserviceGetsavingsplansutilization)
+  .use(xAmzTargetAwsinsightsindexserviceGetsavingsplansutilizationdetails)
+  .use(xAmzTargetAwsinsightsindexserviceGettags)
+  .use(xAmzTargetAwsinsightsindexserviceGetusageforecast)
+  .use(xAmzTargetAwsinsightsindexserviceListcostallocationtags)
+  .use(xAmzTargetAwsinsightsindexserviceListcostcategorydefinitions)
+  .use(xAmzTargetAwsinsightsindexserviceListsavingsplanspurchaserecommendationgeneration)
+  .use(xAmzTargetAwsinsightsindexserviceListtagsforresource)
+  .use(xAmzTargetAwsinsightsindexserviceProvideanomalyfeedback)
+  .use(xAmzTargetAwsinsightsindexserviceStartsavingsplanspurchaserecommendationgeneration)
+  .use(xAmzTargetAwsinsightsindexserviceTagresource)
+  .use(xAmzTargetAwsinsightsindexserviceUntagresource)
+  .use(xAmzTargetAwsinsightsindexserviceUpdateanomalymonitor)
+  .use(xAmzTargetAwsinsightsindexserviceUpdateanomalysubscription)
+  .use(xAmzTargetAwsinsightsindexserviceUpdatecostallocationtagsstatus)
+  .use(xAmzTargetAwsinsightsindexserviceUpdatecostcategorydefinition)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

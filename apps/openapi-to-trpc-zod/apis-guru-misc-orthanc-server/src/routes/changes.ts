@@ -1,0 +1,64 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+
+const t = initTRPC.create()
+
+export const changesRouter = t.router({
+  getChanges: t.procedure
+    .input(z.object({ limit: z.number().exactOptional(), since: z.number().exactOptional() }))
+    .output(
+      z
+        .object({
+          Changes: z
+            .array(z.object({}))
+            .meta({ description: 'The individual changes' })
+            .exactOptional(),
+          Done: z
+            .boolean()
+            .meta({
+              description: 'Whether the last reported change is the last of the full history',
+            })
+            .exactOptional(),
+          Last: z
+            .number()
+            .meta({
+              description:
+                'The index of the last reported change, can be used for the `since` argument in subsequent calls to this route',
+            })
+            .exactOptional(),
+        })
+        .meta({
+          description: 'The list of changes',
+          examples: [
+            {
+              Changes: [
+                {
+                  ChangeType: 'NewInstance',
+                  Date: '20180414T091510',
+                  ID: '055bfbaf-2aae936c-82ed5a9a-9267f8b7-416a4000',
+                  Path: '/instances/055bfbaf-2aae936c-82ed5a9a-9267f8b7-416a4000',
+                  ResourceType: 'Instance',
+                  Seq: 1,
+                },
+                {
+                  ChangeType: 'NewSeries',
+                  Date: '20180414T091510',
+                  ID: '318603c5-03e8cffc-a82b6ee1-3ccd3c1e-18d7e3bb',
+                  Path: '/series/318603c5-03e8cffc-a82b6ee1-3ccd3c1e-18d7e3bb',
+                  ResourceType: 'Series',
+                  Seq: 2,
+                },
+              ],
+              Done: false,
+              Last: 2,
+            },
+          ],
+        }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteChanges: t.procedure.mutation(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+})

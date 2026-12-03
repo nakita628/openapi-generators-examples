@@ -1,0 +1,287 @@
+import * as z from 'zod'
+
+export const ErrorAPIKeyNotFoundSchema = z
+  .object({
+    detail: z
+      .string()
+      .meta({
+        description: 'More detail regarding this error, including the API key supplied',
+        examples: ["API key 'abc123' not found"],
+      }),
+    instance: z
+      .string()
+      .meta({ description: 'Internal Trace ID', examples: ['bf0ca0bf927b3b52e3cb03217e1a1ddf'] }),
+    title: z
+      .string()
+      .meta({ description: 'Description of the error', examples: ['Invalid API Key'] }),
+    type: z
+      .string()
+      .meta({
+        description: 'URL for further information',
+        examples: ['https://developer.nexmo.com/api-errors#invalid-api-key'],
+      }),
+  })
+  .meta({ description: 'This API key was not recognised' })
+
+export type ErrorAPIKeyNotFoundSchema = z.infer<typeof ErrorAPIKeyNotFoundSchema>
+
+export const ErrorAuthenticationFailedSchema = z
+  .object({
+    'error-code': z
+      .any()
+      .meta({ examples: ['401'] })
+      .exactOptional(),
+    'error-code-label': z
+      .any()
+      .meta({ examples: ['authentication failed'] })
+      .exactOptional(),
+  })
+  .meta({ description: 'Authentication Failed' })
+
+export type ErrorAuthenticationFailedSchema = z.infer<typeof ErrorAuthenticationFailedSchema>
+
+export const ErrorAuthenticationFailedAccountBalanceSchema = z
+  .object({
+    'error-code': z
+      .any()
+      .meta({ examples: ['401'] })
+      .exactOptional(),
+    'error-code-label': z
+      .any()
+      .meta({ examples: ['authentication failed'] })
+      .exactOptional(),
+  })
+  .meta({ description: 'Authentication Failed' })
+
+export type ErrorAuthenticationFailedAccountBalanceSchema = z.infer<
+  typeof ErrorAuthenticationFailedAccountBalanceSchema
+>
+
+export const ErrorAutoReloadNotEnabledSchema = z
+  .object({
+    'error-code': z
+      .any()
+      .meta({ examples: ['401'] })
+      .exactOptional(),
+    'error-code-label': z
+      .any()
+      .meta({ examples: ['not auto-reload enabled'] })
+      .exactOptional(),
+  })
+  .meta({ description: 'Auto-Reload not enabled' })
+
+export type ErrorAutoReloadNotEnabledSchema = z.infer<typeof ErrorAutoReloadNotEnabledSchema>
+
+export const ErrorSecretIDNotFoundSchema = z
+  .object({
+    detail: z
+      .string()
+      .meta({
+        description: 'More detail regarding this error, including the secret ID supplied',
+        examples: ["ID '07239aeb-d756-4c32-a1de-cf64f8b21827' could not be found"],
+      }),
+    instance: z
+      .string()
+      .meta({ description: 'Internal Trace ID', examples: ['bf0ca0bf927b3b52e3cb03217e1a1ddf'] }),
+    title: z.string().meta({ description: 'Description of the error', examples: ['Invalid ID'] }),
+    type: z
+      .string()
+      .meta({
+        description: 'URL for further information',
+        examples: ['https://developer.nexmo.com/api-errors#invalid-id'],
+      }),
+  })
+  .meta({ description: 'This secret ID was not recognised' })
+
+export type ErrorSecretIDNotFoundSchema = z.infer<typeof ErrorSecretIDNotFoundSchema>
+
+export const AccountBalanceSchema = z.object({
+  autoReload: z
+    .union([z.literal(true), z.literal(false)])
+    .meta({ description: 'Whether the account has auto-reloading enabled', examples: [false] })
+    .exactOptional(),
+  value: z
+    .number()
+    .meta({ description: 'The balance of the account, in EUR', examples: [10.28] })
+    .exactOptional(),
+})
+
+export type AccountBalanceSchema = z.infer<typeof AccountBalanceSchema>
+
+export const AccountSettingsSchema = z.object({
+  'dr-callback-url': z
+    .url()
+    .meta({
+      description: 'The current or updated delivery receipt webhook URI',
+      examples: ['https://example.com/webhooks/delivery-receipt'],
+    })
+    .exactOptional(),
+  'max-calls-per-second': z
+    .int()
+    .meta({ description: 'The maximum number of API calls per second.', examples: [30] })
+    .exactOptional(),
+  'max-inbound-request': z
+    .int()
+    .meta({ description: 'The maximum number of inbound messages per second.', examples: [30] })
+    .exactOptional(),
+  'max-outbound-request': z
+    .int()
+    .meta({ description: 'The maximum number of outbound messages per second.', examples: [30] })
+    .exactOptional(),
+  'mo-callback-url': z
+    .url()
+    .meta({
+      description: 'The current or updated inbound message webhook URI',
+      examples: ['https://example.com/webhooks/inbound-sms'],
+    })
+    .exactOptional(),
+})
+
+export type AccountSettingsSchema = z.infer<typeof AccountSettingsSchema>
+
+export const AccountSettingsRequestSchema = z.object({
+  drCallBackUrl: z
+    .url()
+    .meta({
+      description:
+        'The webhook URL that Vonage makes a request to when a delivery receipt is available  for an SMS sent by one of your Vonage numbers.\nSend an empty string to unset this value.',
+      examples: ['https://example.com/webhooks/delivery-receipt'],
+    })
+    .exactOptional(),
+  moCallBackUrl: z
+    .url()
+    .meta({
+      description:
+        'The default webhook URL for inbound SMS. If an SMS is received at a Vonage number  that does not have its own inbound SMS webhook configured, Vonage makes a request here.\nSend an empty string to unset this value.',
+      examples: ['https://example.com/webhooks/inbound-sms'],
+    })
+    .exactOptional(),
+})
+
+export type AccountSettingsRequestSchema = z.infer<typeof AccountSettingsRequestSchema>
+
+export const CreateSecretRequestSchema = z.object({
+  secret: z
+    .string()
+    .meta({
+      description:
+        'The new secret must follow these rules:\n\n* minimum 8 characters\n* maximum 25 characters\n* minimum 1 lower case character\n* minimum 1 upper case character\n* minimum 1 digit\n',
+      examples: ['example-4PI-secret'],
+    }),
+})
+
+export type CreateSecretRequestSchema = z.infer<typeof CreateSecretRequestSchema>
+
+export const RegisterEmailRequestSchema = z.object({
+  application_ids: z
+    .object({})
+    .meta({
+      description:
+        "An optional array of additional ApplicationID's that the value is to be assigned to.",
+      examples: [['6ec9eb7de1d34e77ac2c0ad597c9554a', '5dba5838689f402dba0c77957e2181f3']],
+    })
+    .exactOptional(),
+  name: z
+    .string()
+    .meta({
+      description: 'An optional name to be attached to this binding',
+      examples: ['my-email-link'],
+    })
+    .exactOptional(),
+  provider: z
+    .literal('email')
+    .meta({
+      description: 'The delivery method by which the value would be assigned. Always `email`',
+      examples: ['email'],
+    }),
+  value: z
+    .email()
+    .meta({
+      description: 'The email adress to attach to the application(s)',
+      examples: ['bob@company.com'],
+    }),
+})
+
+export type RegisterEmailRequestSchema = z.infer<typeof RegisterEmailRequestSchema>
+
+export const RegisterEmailResponseSchema = z.object({
+  application_ids: z
+    .array(z.string())
+    .meta({
+      description: 'An array of ApplicationID strings attached to the value provided.',
+      examples: [['6ec9eb7de1d34e77ac2c0ad597c9554a', '5dba5838689f402dba0c77957e2181f3']],
+    })
+    .exactOptional(),
+  name: z
+    .string()
+    .meta({
+      description: 'An optional name to be attached to this binding',
+      examples: ['optionalName'],
+    })
+    .exactOptional(),
+  provider: z
+    .literal('email')
+    .meta({ description: 'Enum identifer of provider type.', examples: ['email'] })
+    .exactOptional(),
+  value: z
+    .string()
+    .meta({
+      description: 'Value given to the provider to attach to the Application IDs.',
+      examples: ['alice@company.com'],
+    })
+    .exactOptional(),
+})
+
+export type RegisterEmailResponseSchema = z.infer<typeof RegisterEmailResponseSchema>
+
+export const SecretMgmtLinksSchema = z
+  .object({
+    self: z
+      .object({
+        href: z.string().meta({ description: 'The URI for this resource' }).exactOptional(),
+      })
+      .meta({ description: 'This resource' })
+      .exactOptional(),
+  })
+  .meta({ description: 'Links related to this resource' })
+
+export type SecretMgmtLinksSchema = z.infer<typeof SecretMgmtLinksSchema>
+
+export const SecretInfoSchema = z.object({
+  _links: SecretMgmtLinksSchema.exactOptional(),
+  created_at: z
+    .string()
+    .meta({ description: 'Creation date/time for this secret', examples: ['2017-03-02T16:34:49Z'] })
+    .exactOptional(),
+  id: z
+    .string()
+    .meta({ description: 'Secret ID', examples: ['ad6dc56f-07b5-46e1-a527-85530e625800'] })
+    .exactOptional(),
+})
+
+export type SecretInfoSchema = z.infer<typeof SecretInfoSchema>
+
+export const SuccessSchema = z.object({
+  'error-code': z
+    .any()
+    .meta({ examples: ['200'] })
+    .exactOptional(),
+  'error-code-label': z
+    .any()
+    .meta({ examples: ['success'] })
+    .exactOptional(),
+})
+
+export type SuccessSchema = z.infer<typeof SuccessSchema>
+
+export const TopupRequestSchema = z.object({
+  trx: z
+    .string()
+    .meta({
+      description:
+        'The transaction reference of the transaction when balance was added and auto-reload was enabled on your account.',
+      examples: ['8ef2447e69604f642ae59363aa5f781b'],
+    }),
+})
+
+export type TopupRequestSchema = z.infer<typeof TopupRequestSchema>

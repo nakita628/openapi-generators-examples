@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// Builder API 1.0.0, official OpenAPI spec:
+// https://github.com/baptisteArno/typebot.io/blob/532c83e78cf2ad3c7b86e7db847456609e363213/apps/docs/openapi/builder.json
+export default defineConfig({ input: 'https://raw.githubusercontent.com/baptisteArno/typebot.io/main/apps/docs/openapi/builder.json', output: '.', mode: 'contract', schema: 'arktype', template: { output: 'src/handlers' } })

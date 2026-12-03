@@ -1,0 +1,62 @@
+import { Elysia } from 'elysia'
+import {
+  APIErrorSchema,
+  ActionSchema,
+  AttachmentSchema,
+  ChannelConfigWithInfoSchema,
+  ChannelMemberSchema,
+  ChannelResponseSchema,
+  CommandSchema,
+  FieldSchema,
+  ImageDataSchema,
+  ImagesSchema,
+  LabelThresholdsSchema,
+  MessageSchema,
+  PushNotificationSettingsSchema,
+  ReactionSchema,
+  SearchRequestSchema,
+  SearchResponseSchema,
+  SearchResultSchema,
+  SearchResultMessageSchema,
+  SearchWarningSchema,
+  SortParamSchema,
+  ThresholdsSchema,
+  UserObjectSchema,
+} from '../../components/schemas'
+import { SearchModel } from './model'
+
+export const search = new Elysia()
+  .model({
+    APIError: APIErrorSchema,
+    Action: ActionSchema,
+    Attachment: AttachmentSchema,
+    ChannelConfigWithInfo: ChannelConfigWithInfoSchema,
+    ChannelMember: ChannelMemberSchema,
+    ChannelResponse: ChannelResponseSchema,
+    Command: CommandSchema,
+    Field: FieldSchema,
+    ImageData: ImageDataSchema,
+    Images: ImagesSchema,
+    LabelThresholds: LabelThresholdsSchema,
+    Message: MessageSchema,
+    PushNotificationSettings: PushNotificationSettingsSchema,
+    Reaction: ReactionSchema,
+    SearchRequest: SearchRequestSchema,
+    SearchResponse: SearchResponseSchema,
+    SearchResult: SearchResultSchema,
+    SearchResultMessage: SearchResultMessageSchema,
+    SearchWarning: SearchWarningSchema,
+    SortParam: SortParamSchema,
+    Thresholds: ThresholdsSchema,
+    UserObject: UserObjectSchema,
+  })
+  .get('/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: SearchModel.SearchQuery,
+    response: { 200: 'SearchResponse', 400: 'APIError', 429: 'APIError' },
+    detail: {
+      tags: ['Channels', 'Messages'],
+      summary: 'Search messages',
+      description: 'Search messages across channels',
+      operationId: 'Search',
+    },
+  })

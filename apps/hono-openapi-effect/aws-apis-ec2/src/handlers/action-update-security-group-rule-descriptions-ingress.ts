@@ -1,0 +1,507 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { Effect, Schema, SchemaTransformation } from 'effect'
+import {
+  StringSchema,
+  SecurityGroupRuleDescriptionSchema,
+  UpdateSecurityGroupRuleDescriptionsIngressResultSchema,
+  IpRangeSchema,
+  Ipv6RangeSchema,
+  PrefixListIdSchema,
+  UserIdGroupPairSchema,
+} from '../components'
+
+export const actionUpdateSecurityGroupRuleDescriptionsIngressHandler = new Hono()
+  .get(
+    '/#Action=UpdateSecurityGroupRuleDescriptionsIngress',
+    describeRoute({
+      operationId: 'GET_UpdateSecurityGroupRuleDescriptionsIngress',
+      description:
+        'Updates the description of an ingress (inbound) security group rule. You can replace an existing description, or add a description to a rule that did not have one previously. You can remove a description for a security group rule by omitting the description parameter in the request.',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'text/xml': {
+              schema: resolver(
+                Schema.toStandardSchemaV1(UpdateSecurityGroupRuleDescriptionsIngressResultSchema),
+              ),
+            },
+          },
+        },
+      },
+    }),
+    validator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          DryRun: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            ).pipe(
+              Schema.decodeTo(
+                Schema.Boolean,
+                SchemaTransformation.transform({
+                  decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                  encode: (output) => (output ? 'true' : 'false'),
+                }),
+              ),
+            ),
+          ),
+          GroupId: Schema.optionalKey(Schema.String),
+          GroupName: Schema.optionalKey(Schema.String),
+          IpPermissions: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(
+                Schema.Array(
+                  Schema.Struct({
+                    FromPort: Schema.optionalKey(
+                      Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+                        .pipe(
+                          Schema.decodeTo(
+                            Schema.Finite,
+                            SchemaTransformation.transform({
+                              decode: (input) => Number(input),
+                              encode: (output) => String(output),
+                            }),
+                          ),
+                        )
+                        .check(Schema.isInt())
+                        .check(
+                          Schema.makeFilter((input) =>
+                            Schema.is(
+                              Schema.Unknown.annotate({
+                                description:
+                                  'If the protocol is TCP or UDP, this is the start of the port range. If the protocol is ICMP or ICMPv6, this is the type number. A value of -1 indicates all ICMP/ICMPv6 types. If you specify all ICMP/ICMPv6 types, you must specify all ICMP/ICMPv6 codes.',
+                              }),
+                            )(input),
+                          ),
+                        ),
+                    ),
+                    IpProtocol: Schema.optionalKey(
+                      (() => {
+                        const M0 = StringSchema
+                        const M1 = Schema.Unknown.annotate({
+                          description:
+                            '<p>The IP protocol name (<code>tcp</code>, <code>udp</code>, <code>icmp</code>, <code>icmpv6</code>) or number (see <a href="http://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml">Protocol Numbers</a>).</p> <p>[VPC only] Use <code>-1</code> to specify all protocols. When authorizing security group rules, specifying <code>-1</code> or a protocol number other than <code>tcp</code>, <code>udp</code>, <code>icmp</code>, or <code>icmpv6</code> allows traffic on all ports, regardless of any port range you specify. For <code>tcp</code>, <code>udp</code>, and <code>icmp</code>, you must specify a port range. For <code>icmpv6</code>, the port range is optional; if you omit the port range, traffic for all types and codes is allowed.</p>',
+                        })
+                        const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                          Schema.is(M0)(input) && Schema.is(M1)(input)
+                        return Schema.Unknown.pipe(
+                          Schema.decodeTo(Schema.declare(isAll), {
+                            decode: SchemaGetter.transformEffect((input) =>
+                              Effect.all([
+                                Schema.decodeUnknownEffect(M0)(input),
+                                Schema.decodeUnknownEffect(M1)(input),
+                              ]).pipe(
+                                Effect.mapError((error) => error.issue),
+                                Effect.flatMap((values) => {
+                                  const merged = values.every(
+                                    (value) =>
+                                      typeof value === 'object' &&
+                                      value !== null &&
+                                      !Array.isArray(value),
+                                  )
+                                    ? Object.assign({}, ...values)
+                                    : values[0]
+                                  return isAll(merged)
+                                    ? Effect.succeed(merged)
+                                    : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                                }),
+                              ),
+                            ),
+                            encode: SchemaGetter.passthrough({ strict: false }),
+                          }),
+                        )
+                      })(),
+                    ),
+                    IpRanges: Schema.optionalKey(
+                      Schema.Unknown.pipe(
+                        Schema.decodeTo(
+                          Schema.Unknown,
+                          SchemaTransformation.transform<unknown, unknown>({
+                            decode: (input) =>
+                              input === undefined || Array.isArray(input) ? input : [input],
+                            encode: (output) => output,
+                          }),
+                        ),
+                        Schema.decodeTo(
+                          Schema.Array(
+                            (() => {
+                              const M0 = IpRangeSchema
+                              const M1 = Schema.Unknown
+                              const isAll = (
+                                input: unknown,
+                              ): input is typeof M0.Type & typeof M1.Type =>
+                                Schema.is(M0)(input) && Schema.is(M1)(input)
+                              return Schema.Unknown.pipe(
+                                Schema.decodeTo(Schema.declare(isAll), {
+                                  decode: SchemaGetter.transformEffect((input) =>
+                                    Effect.all([
+                                      Schema.decodeUnknownEffect(M0)(input),
+                                      Schema.decodeUnknownEffect(M1)(input),
+                                    ]).pipe(
+                                      Effect.mapError((error) => error.issue),
+                                      Effect.flatMap((values) => {
+                                        const merged = values.every(
+                                          (value) =>
+                                            typeof value === 'object' &&
+                                            value !== null &&
+                                            !Array.isArray(value),
+                                        )
+                                          ? Object.assign({}, ...values)
+                                          : values[0]
+                                        return isAll(merged)
+                                          ? Effect.succeed(merged)
+                                          : Effect.fail(
+                                              new SchemaIssue.InvalidValue(undefined, merged),
+                                            )
+                                      }),
+                                    ),
+                                  ),
+                                  encode: SchemaGetter.passthrough({ strict: false }),
+                                }),
+                              )
+                            })(),
+                          ),
+                        ),
+                      ).check(
+                        Schema.makeFilter((input) =>
+                          Schema.is(Schema.Unknown.annotate({ description: 'The IPv4 ranges.' }))(
+                            input,
+                          ),
+                        ),
+                      ),
+                    ),
+                    Ipv6Ranges: Schema.optionalKey(
+                      Schema.Unknown.pipe(
+                        Schema.decodeTo(
+                          Schema.Unknown,
+                          SchemaTransformation.transform<unknown, unknown>({
+                            decode: (input) =>
+                              input === undefined || Array.isArray(input) ? input : [input],
+                            encode: (output) => output,
+                          }),
+                        ),
+                        Schema.decodeTo(
+                          Schema.Array(
+                            (() => {
+                              const M0 = Ipv6RangeSchema
+                              const M1 = Schema.Unknown
+                              const isAll = (
+                                input: unknown,
+                              ): input is typeof M0.Type & typeof M1.Type =>
+                                Schema.is(M0)(input) && Schema.is(M1)(input)
+                              return Schema.Unknown.pipe(
+                                Schema.decodeTo(Schema.declare(isAll), {
+                                  decode: SchemaGetter.transformEffect((input) =>
+                                    Effect.all([
+                                      Schema.decodeUnknownEffect(M0)(input),
+                                      Schema.decodeUnknownEffect(M1)(input),
+                                    ]).pipe(
+                                      Effect.mapError((error) => error.issue),
+                                      Effect.flatMap((values) => {
+                                        const merged = values.every(
+                                          (value) =>
+                                            typeof value === 'object' &&
+                                            value !== null &&
+                                            !Array.isArray(value),
+                                        )
+                                          ? Object.assign({}, ...values)
+                                          : values[0]
+                                        return isAll(merged)
+                                          ? Effect.succeed(merged)
+                                          : Effect.fail(
+                                              new SchemaIssue.InvalidValue(undefined, merged),
+                                            )
+                                      }),
+                                    ),
+                                  ),
+                                  encode: SchemaGetter.passthrough({ strict: false }),
+                                }),
+                              )
+                            })(),
+                          ),
+                        ),
+                      ).check(
+                        Schema.makeFilter((input) =>
+                          Schema.is(
+                            Schema.Unknown.annotate({ description: '[VPC only] The IPv6 ranges.' }),
+                          )(input),
+                        ),
+                      ),
+                    ),
+                    PrefixListIds: Schema.optionalKey(
+                      Schema.Unknown.pipe(
+                        Schema.decodeTo(
+                          Schema.Unknown,
+                          SchemaTransformation.transform<unknown, unknown>({
+                            decode: (input) =>
+                              input === undefined || Array.isArray(input) ? input : [input],
+                            encode: (output) => output,
+                          }),
+                        ),
+                        Schema.decodeTo(
+                          Schema.Array(
+                            (() => {
+                              const M0 = PrefixListIdSchema
+                              const M1 = Schema.Unknown
+                              const isAll = (
+                                input: unknown,
+                              ): input is typeof M0.Type & typeof M1.Type =>
+                                Schema.is(M0)(input) && Schema.is(M1)(input)
+                              return Schema.Unknown.pipe(
+                                Schema.decodeTo(Schema.declare(isAll), {
+                                  decode: SchemaGetter.transformEffect((input) =>
+                                    Effect.all([
+                                      Schema.decodeUnknownEffect(M0)(input),
+                                      Schema.decodeUnknownEffect(M1)(input),
+                                    ]).pipe(
+                                      Effect.mapError((error) => error.issue),
+                                      Effect.flatMap((values) => {
+                                        const merged = values.every(
+                                          (value) =>
+                                            typeof value === 'object' &&
+                                            value !== null &&
+                                            !Array.isArray(value),
+                                        )
+                                          ? Object.assign({}, ...values)
+                                          : values[0]
+                                        return isAll(merged)
+                                          ? Effect.succeed(merged)
+                                          : Effect.fail(
+                                              new SchemaIssue.InvalidValue(undefined, merged),
+                                            )
+                                      }),
+                                    ),
+                                  ),
+                                  encode: SchemaGetter.passthrough({ strict: false }),
+                                }),
+                              )
+                            })(),
+                          ),
+                        ),
+                      ).check(
+                        Schema.makeFilter((input) =>
+                          Schema.is(
+                            Schema.Unknown.annotate({
+                              description: '[VPC only] The prefix list IDs.',
+                            }),
+                          )(input),
+                        ),
+                      ),
+                    ),
+                    ToPort: Schema.optionalKey(
+                      Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+                        .pipe(
+                          Schema.decodeTo(
+                            Schema.Finite,
+                            SchemaTransformation.transform({
+                              decode: (input) => Number(input),
+                              encode: (output) => String(output),
+                            }),
+                          ),
+                        )
+                        .check(Schema.isInt())
+                        .check(
+                          Schema.makeFilter((input) =>
+                            Schema.is(
+                              Schema.Unknown.annotate({
+                                description:
+                                  'If the protocol is TCP or UDP, this is the end of the port range. If the protocol is ICMP or ICMPv6, this is the code. A value of -1 indicates all ICMP/ICMPv6 codes. If you specify all ICMP/ICMPv6 types, you must specify all ICMP/ICMPv6 codes.',
+                              }),
+                            )(input),
+                          ),
+                        ),
+                    ),
+                    UserIdGroupPairs: Schema.optionalKey(
+                      Schema.Unknown.pipe(
+                        Schema.decodeTo(
+                          Schema.Unknown,
+                          SchemaTransformation.transform<unknown, unknown>({
+                            decode: (input) =>
+                              input === undefined || Array.isArray(input) ? input : [input],
+                            encode: (output) => output,
+                          }),
+                        ),
+                        Schema.decodeTo(
+                          Schema.Array(
+                            (() => {
+                              const M0 = UserIdGroupPairSchema
+                              const M1 = Schema.Unknown
+                              const isAll = (
+                                input: unknown,
+                              ): input is typeof M0.Type & typeof M1.Type =>
+                                Schema.is(M0)(input) && Schema.is(M1)(input)
+                              return Schema.Unknown.pipe(
+                                Schema.decodeTo(Schema.declare(isAll), {
+                                  decode: SchemaGetter.transformEffect((input) =>
+                                    Effect.all([
+                                      Schema.decodeUnknownEffect(M0)(input),
+                                      Schema.decodeUnknownEffect(M1)(input),
+                                    ]).pipe(
+                                      Effect.mapError((error) => error.issue),
+                                      Effect.flatMap((values) => {
+                                        const merged = values.every(
+                                          (value) =>
+                                            typeof value === 'object' &&
+                                            value !== null &&
+                                            !Array.isArray(value),
+                                        )
+                                          ? Object.assign({}, ...values)
+                                          : values[0]
+                                        return isAll(merged)
+                                          ? Effect.succeed(merged)
+                                          : Effect.fail(
+                                              new SchemaIssue.InvalidValue(undefined, merged),
+                                            )
+                                      }),
+                                    ),
+                                  ),
+                                  encode: SchemaGetter.passthrough({ strict: false }),
+                                }),
+                              )
+                            })(),
+                          ),
+                        ),
+                      ).check(
+                        Schema.makeFilter((input) =>
+                          Schema.is(
+                            Schema.Unknown.annotate({
+                              description:
+                                'The security group and Amazon Web Services account ID pairs.',
+                            }),
+                          )(input),
+                        ),
+                      ),
+                    ),
+                  })
+                    .annotate({
+                      description: 'Describes a set of permissions for a security group rule.',
+                    })
+                    .check(Schema.makeFilter((input) => Schema.is(Schema.Unknown)(input))),
+                ),
+              ),
+            ),
+          ),
+          SecurityGroupRuleDescription: Schema.optionalKey(
+            Schema.Unknown.pipe(
+              Schema.decodeTo(
+                Schema.Unknown,
+                SchemaTransformation.transform<unknown, unknown>({
+                  decode: (input) =>
+                    input === undefined || Array.isArray(input) ? input : [input],
+                  encode: (output) => output,
+                }),
+              ),
+              Schema.decodeTo(
+                Schema.Array(
+                  (() => {
+                    const M0 = SecurityGroupRuleDescriptionSchema
+                    const M1 = Schema.Unknown
+                    const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                      Schema.is(M0)(input) && Schema.is(M1)(input)
+                    return Schema.Unknown.pipe(
+                      Schema.decodeTo(Schema.declare(isAll), {
+                        decode: SchemaGetter.transformEffect((input) =>
+                          Effect.all([
+                            Schema.decodeUnknownEffect(M0)(input),
+                            Schema.decodeUnknownEffect(M1)(input),
+                          ]).pipe(
+                            Effect.mapError((error) => error.issue),
+                            Effect.flatMap((values) => {
+                              const merged = values.every(
+                                (value) =>
+                                  typeof value === 'object' &&
+                                  value !== null &&
+                                  !Array.isArray(value),
+                              )
+                                ? Object.assign({}, ...values)
+                                : values[0]
+                              return isAll(merged)
+                                ? Effect.succeed(merged)
+                                : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                            }),
+                          ),
+                        ),
+                        encode: SchemaGetter.passthrough({ strict: false }),
+                      }),
+                    )
+                  })(),
+                ),
+              ),
+            ),
+          ),
+          Action: Schema.Literal('UpdateSecurityGroupRuleDescriptionsIngress'),
+          Version: Schema.Literal('2016-11-15'),
+        }),
+      ),
+    ),
+    validator(
+      'header',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+          'x-amz-date': Schema.optionalKey(Schema.String),
+          'x-amz-algorithm': Schema.optionalKey(Schema.String),
+          'x-amz-credential': Schema.optionalKey(Schema.String),
+          'x-amz-security-token': Schema.optionalKey(Schema.String),
+          'x-amz-signature': Schema.optionalKey(Schema.String),
+          'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=UpdateSecurityGroupRuleDescriptionsIngress',
+    describeRoute({
+      operationId: 'POST_UpdateSecurityGroupRuleDescriptionsIngress',
+      description:
+        'Updates the description of an ingress (inbound) security group rule. You can replace an existing description, or add a description to a rule that did not have one previously. You can remove a description for a security group rule by omitting the description parameter in the request.',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'text/xml': {
+              schema: resolver(
+                Schema.toStandardSchemaV1(UpdateSecurityGroupRuleDescriptionsIngressResultSchema),
+              ),
+            },
+          },
+        },
+      },
+    }),
+    validator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          Action: Schema.Literal('UpdateSecurityGroupRuleDescriptionsIngress'),
+          Version: Schema.Literal('2016-11-15'),
+        }),
+      ),
+    ),
+    validator(
+      'header',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          'x-amz-content-sha256': Schema.optionalKey(Schema.String),
+          'x-amz-date': Schema.optionalKey(Schema.String),
+          'x-amz-algorithm': Schema.optionalKey(Schema.String),
+          'x-amz-credential': Schema.optionalKey(Schema.String),
+          'x-amz-security-token': Schema.optionalKey(Schema.String),
+          'x-amz-signature': Schema.optionalKey(Schema.String),
+          'x-amz-signedheaders': Schema.optionalKey(Schema.String),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

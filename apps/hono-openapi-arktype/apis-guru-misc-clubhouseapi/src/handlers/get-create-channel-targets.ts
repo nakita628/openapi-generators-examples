@@ -1,0 +1,30 @@
+import { Hono } from 'hono'
+import { describeRoute, validator } from 'hono-openapi'
+import { type } from 'arktype'
+
+export const getCreateChannelTargetsHandler = new Hono().post(
+  '/get_create_channel_targets',
+  describeRoute({
+    responses: {
+      '400': {
+        content: {
+          'application/json': {
+            examples: {
+              waitlisted: {
+                value: {
+                  error_message:
+                    'Your account is waitlisted. Please contact us if this is in error.',
+                  success: false,
+                },
+              },
+            },
+          },
+        },
+        description: 'waitlisted',
+      },
+    },
+    summary: 'is fetched when you tap Create Room',
+  }),
+  validator('json', type({})),
+  (c) => { throw new Error('Not implemented') },
+)

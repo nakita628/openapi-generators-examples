@@ -113,7 +113,13 @@ export const v2Handler = new Hono()
         Type.Object(
           {
             audienceGroupId: Type.Optional(
-              Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+              Codec(
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
+              )
                 .Decode((value) => Number(value))
                 .Encode((value) => String(value)),
             ),
@@ -177,7 +183,8 @@ export const v2Handler = new Hono()
             isIfaAudience: Type.Optional(
               Codec(
                 Type.String({
-                  pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                  pattern:
+                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
               )
                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -283,7 +290,13 @@ export const v2Handler = new Hono()
       'param',
       toStandardSchemaV1(
         Type.Object({
-          audienceGroupId: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          audienceGroupId: Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         }),
@@ -400,7 +413,13 @@ export const v2Handler = new Hono()
       'param',
       toStandardSchemaV1(
         Type.Object({
-          audienceGroupId: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          audienceGroupId: Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         }),
@@ -423,7 +442,13 @@ export const v2Handler = new Hono()
       'param',
       toStandardSchemaV1(
         Type.Object({
-          audienceGroupId: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          audienceGroupId: Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         }),
@@ -510,7 +535,11 @@ export const v2Handler = new Hono()
         Type.Object({
           page: Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
               (value) => Number(value) >= 1,
               () => 'must be >= 1',
             ),
@@ -522,7 +551,11 @@ export const v2Handler = new Hono()
           size: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) <= 40,
                 () => 'must be <= 40',
               ),
@@ -532,7 +565,10 @@ export const v2Handler = new Hono()
           ),
           includesExternalPublicGroups: Type.Optional(
             Codec(
-              Type.String({ pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i }),
+              Type.String({
+                pattern:
+                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+              }),
             )
               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
               .Encode((value) => (value ? 'true' : 'false')),
@@ -651,7 +687,13 @@ export const v2Handler = new Hono()
       'param',
       toStandardSchemaV1(
         Type.Object({
-          audienceGroupId: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          audienceGroupId: Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         }),
@@ -739,7 +781,11 @@ export const v2Handler = new Hono()
         Type.Object({
           page: Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
               (value) => Number(value) >= 1,
               () => 'must be >= 1',
             ),
@@ -751,7 +797,11 @@ export const v2Handler = new Hono()
           size: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) <= 40,
                 () => 'must be <= 40',
               ),
@@ -763,7 +813,8 @@ export const v2Handler = new Hono()
           includesOwnedAudienceGroups: Type.Optional(
             Codec(
               Type.String({
-                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                pattern:
+                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 default: 'false',
               }),
             )

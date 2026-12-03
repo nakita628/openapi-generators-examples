@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// TSAPI v1, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/tsapi.net/v1/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/tsapi.net/v1/openapi.yaml', output: '.', mode: 'server', schema: 'valibot' })

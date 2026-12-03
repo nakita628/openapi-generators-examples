@@ -1,0 +1,74 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetAwslookoutequipmentfrontendserviceCreatedataset } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceCreatedataset'
+import { xAmzTargetAwslookoutequipmentfrontendserviceCreateinferencescheduler } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceCreateinferencescheduler'
+import { xAmzTargetAwslookoutequipmentfrontendserviceCreatelabel } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceCreatelabel'
+import { xAmzTargetAwslookoutequipmentfrontendserviceCreatelabelgroup } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceCreatelabelgroup'
+import { xAmzTargetAwslookoutequipmentfrontendserviceCreatemodel } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceCreatemodel'
+import { xAmzTargetAwslookoutequipmentfrontendserviceDeletedataset } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceDeletedataset'
+import { xAmzTargetAwslookoutequipmentfrontendserviceDeleteinferencescheduler } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceDeleteinferencescheduler'
+import { xAmzTargetAwslookoutequipmentfrontendserviceDeletelabel } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceDeletelabel'
+import { xAmzTargetAwslookoutequipmentfrontendserviceDeletelabelgroup } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceDeletelabelgroup'
+import { xAmzTargetAwslookoutequipmentfrontendserviceDeletemodel } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceDeletemodel'
+import { xAmzTargetAwslookoutequipmentfrontendserviceDescribedataingestionjob } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceDescribedataingestionjob'
+import { xAmzTargetAwslookoutequipmentfrontendserviceDescribedataset } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceDescribedataset'
+import { xAmzTargetAwslookoutequipmentfrontendserviceDescribeinferencescheduler } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceDescribeinferencescheduler'
+import { xAmzTargetAwslookoutequipmentfrontendserviceDescribelabel } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceDescribelabel'
+import { xAmzTargetAwslookoutequipmentfrontendserviceDescribelabelgroup } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceDescribelabelgroup'
+import { xAmzTargetAwslookoutequipmentfrontendserviceDescribemodel } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceDescribemodel'
+import { xAmzTargetAwslookoutequipmentfrontendserviceListdataingestionjobs } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceListdataingestionjobs'
+import { xAmzTargetAwslookoutequipmentfrontendserviceListdatasets } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceListdatasets'
+import { xAmzTargetAwslookoutequipmentfrontendserviceListinferenceevents } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceListinferenceevents'
+import { xAmzTargetAwslookoutequipmentfrontendserviceListinferenceexecutions } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceListinferenceexecutions'
+import { xAmzTargetAwslookoutequipmentfrontendserviceListinferenceschedulers } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceListinferenceschedulers'
+import { xAmzTargetAwslookoutequipmentfrontendserviceListlabelgroups } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceListlabelgroups'
+import { xAmzTargetAwslookoutequipmentfrontendserviceListlabels } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceListlabels'
+import { xAmzTargetAwslookoutequipmentfrontendserviceListmodels } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceListmodels'
+import { xAmzTargetAwslookoutequipmentfrontendserviceListsensorstatistics } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceListsensorstatistics'
+import { xAmzTargetAwslookoutequipmentfrontendserviceListtagsforresource } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceListtagsforresource'
+import { xAmzTargetAwslookoutequipmentfrontendserviceStartdataingestionjob } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceStartdataingestionjob'
+import { xAmzTargetAwslookoutequipmentfrontendserviceStartinferencescheduler } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceStartinferencescheduler'
+import { xAmzTargetAwslookoutequipmentfrontendserviceStopinferencescheduler } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceStopinferencescheduler'
+import { xAmzTargetAwslookoutequipmentfrontendserviceTagresource } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceTagresource'
+import { xAmzTargetAwslookoutequipmentfrontendserviceUntagresource } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceUntagresource'
+import { xAmzTargetAwslookoutequipmentfrontendserviceUpdateinferencescheduler } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceUpdateinferencescheduler'
+import { xAmzTargetAwslookoutequipmentfrontendserviceUpdatelabelgroup } from './modules/xAmzTargetAwslookoutequipmentfrontendserviceUpdatelabelgroup'
+
+export const app = new Elysia()
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceCreatedataset)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceCreateinferencescheduler)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceCreatelabel)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceCreatelabelgroup)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceCreatemodel)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceDeletedataset)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceDeleteinferencescheduler)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceDeletelabel)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceDeletelabelgroup)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceDeletemodel)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceDescribedataingestionjob)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceDescribedataset)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceDescribeinferencescheduler)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceDescribelabel)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceDescribelabelgroup)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceDescribemodel)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceListdataingestionjobs)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceListdatasets)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceListinferenceevents)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceListinferenceexecutions)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceListinferenceschedulers)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceListlabelgroups)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceListlabels)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceListmodels)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceListsensorstatistics)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceListtagsforresource)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceStartdataingestionjob)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceStartinferencescheduler)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceStopinferencescheduler)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceTagresource)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceUntagresource)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceUpdateinferencescheduler)
+  .use(xAmzTargetAwslookoutequipmentfrontendserviceUpdatelabelgroup)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

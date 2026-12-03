@@ -1,0 +1,68 @@
+import { Elysia } from 'elysia'
+import {
+  ActionCategorySchema,
+  ActionDescriptionSchema,
+  ActionIDSchema,
+  ActionNameSchema,
+  BooleanSchema,
+  BoundedStringSchema,
+  ConflictExceptionSchema,
+  DocumentVersionSchema,
+  JmesPathStringSchema,
+  OrderTypeSchema,
+  ResourceNotFoundExceptionSchema,
+  SourceServerActionDocumentSchema,
+  SsmDocumentExternalParametersSchema,
+  SsmDocumentParametersSchema,
+  SsmExternalParameterSchema,
+  SsmParameterStoreParameterSchema,
+  SsmParameterStoreParameterNameSchema,
+  SsmParameterStoreParameterTypeSchema,
+  SsmParameterStoreParametersSchema,
+  StrictlyPositiveIntegerSchema,
+  UninitializedAccountExceptionSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { PutsourceserveractionModel } from './model'
+
+export const putsourceserveraction = new Elysia()
+  .model({
+    ActionCategory: ActionCategorySchema,
+    ActionDescription: ActionDescriptionSchema,
+    ActionID: ActionIDSchema,
+    ActionName: ActionNameSchema,
+    Boolean: BooleanSchema,
+    BoundedString: BoundedStringSchema,
+    ConflictException: ConflictExceptionSchema,
+    DocumentVersion: DocumentVersionSchema,
+    JmesPathString: JmesPathStringSchema,
+    OrderType: OrderTypeSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    SourceServerActionDocument: SourceServerActionDocumentSchema,
+    SsmDocumentExternalParameters: SsmDocumentExternalParametersSchema,
+    SsmDocumentParameters: SsmDocumentParametersSchema,
+    SsmExternalParameter: SsmExternalParameterSchema,
+    SsmParameterStoreParameter: SsmParameterStoreParameterSchema,
+    SsmParameterStoreParameterName: SsmParameterStoreParameterNameSchema,
+    SsmParameterStoreParameterType: SsmParameterStoreParameterTypeSchema,
+    SsmParameterStoreParameters: SsmParameterStoreParametersSchema,
+    StrictlyPositiveInteger: StrictlyPositiveIntegerSchema,
+    UninitializedAccountException: UninitializedAccountExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/PutSourceServerAction', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: PutsourceserveractionModel.PutSourceServerActionHeaders,
+    body: PutsourceserveractionModel.PutSourceServerActionBody,
+    response: {
+      200: 'SourceServerActionDocument',
+      480: 'UninitializedAccountException',
+      481: 'ResourceNotFoundException',
+      482: 'ValidationException',
+      483: 'ConflictException',
+    },
+    detail: {
+      tags: [],
+      description: 'Put source server post migration custom action.',
+      operationId: 'PutSourceServerAction',
+    },
+  })

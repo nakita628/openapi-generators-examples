@@ -1,0 +1,5531 @@
+import { Elysia, t } from 'elysia'
+import {
+  AcceptChatMessageRequestResponseSchema,
+  AcceptChatMessageRequestResponseDataSchema,
+  ActivityEventIdSchema,
+  ActivityStreamResponseSchema,
+  ActivityStreamingResponsePayloadSchema,
+  ActivitySubscriptionFilterSchema,
+  AddChatGroupAdminsActionSignaturesSchema,
+  AddChatGroupAdminsActionSignaturesMessageEventSignatureSchema,
+  AddChatGroupAdminsActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  AddChatGroupAdminsRequestSchema,
+  AddChatGroupAdminsResponseSchema,
+  AddChatGroupAdminsResponseDataSchema,
+  AddChatGroupMembersActionSignaturesSchema,
+  AddChatGroupMembersActionSignaturesMessageEventSignatureSchema,
+  AddChatGroupMembersActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  AddChatGroupMembersConversationParticipantKeysSchema,
+  AddChatGroupMembersRequestSchema,
+  AddChatGroupMembersResponseSchema,
+  AddChatModeratorRequestSchema,
+  AddChatModeratorResponseSchema,
+  AddChatModeratorResponseDataSchema,
+  AddConversationKeysActionSignaturesSchema,
+  AddConversationKeysActionSignaturesMessageEventSignatureSchema,
+  AddConversationKeysActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  AddConversationKeysConversationParticipantKeysSchema,
+  AddConversationKeysRequestSchema,
+  AddConversationKeysResponseSchema,
+  AddConversationKeysResponseDataSchema,
+  AddListsMemberRequestSchema,
+  AddListsMemberResponseSchema,
+  AddListsMemberResponseDataSchema,
+  AddMediaToLibraryMonetizationSchema,
+  AddMediaToLibraryRequestSchema,
+  AddMediaToLibraryResponseSchema,
+  AddMediaToLibraryResponseDataSchema,
+  AddPostToAmplifyProgramsRequestSchema,
+  AddPostToAmplifyProgramsResponseSchema,
+  AddPostToAmplifyProgramsResponseDataSchema,
+  AddUserPublicKeyPublicKeySchema,
+  AddUserPublicKeyRequestSchema,
+  AddUserPublicKeyResponseSchema,
+  AddUserPublicKeyResponseDataSchema,
+  AnalyticsSchema,
+  AnalyticsTimestampedMetricsSchema,
+  AppendMediaUploadRequestSchema,
+  AppendMediaUploadResponseSchema,
+  AppendMediaUploadResponseDataSchema,
+  ApproveChatGroupAdminRequestActionSignaturesSchema,
+  ApproveChatGroupAdminRequestActionSignaturesMessageEventSignatureSchema,
+  ApproveChatGroupAdminRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  ApproveChatGroupAdminRequestRequestSchema,
+  ApproveChatGroupAdminRequestResponseSchema,
+  ApproveChatGroupAdminRequestResponseDataSchema,
+  ArchiveChatConversationActionSignaturesSchema,
+  ArchiveChatConversationActionSignaturesMessageEventSignatureSchema,
+  ArchiveChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  ArchiveChatConversationRequestSchema,
+  ArchiveChatConversationResponseSchema,
+  ArchiveChatConversationResponseDataSchema,
+  ArticleCreateDraftContentStateSchema,
+  ArticleCreateDraftContentStateBlocksSchema,
+  ArticleCreateDraftContentStateBlocksDataSchema,
+  ArticleCreateDraftContentStateBlocksDataCashtagsSchema,
+  ArticleCreateDraftContentStateBlocksDataHashtagsSchema,
+  ArticleCreateDraftContentStateBlocksDataMentionsSchema,
+  ArticleCreateDraftContentStateBlocksDataUrlsSchema,
+  ArticleCreateDraftContentStateBlocksEntityRangesSchema,
+  ArticleCreateDraftContentStateBlocksInlineStyleRangesSchema,
+  ArticleCreateDraftContentStateEntitiesSchema,
+  ArticleCreateDraftContentStateEntitiesValueSchema,
+  ArticleCreateDraftContentStateEntitiesValueDataSchema,
+  ArticleCreateDraftContentStateEntitiesValueDataMediaItemsSchema,
+  ArticleCreateDraftCoverMediaSchema,
+  ArticleCreateDraftRequestSchema,
+  ArticleCreateDraftResponseSchema,
+  ArticleCreateDraftResponseDataSchema,
+  ArticlePublishResponseSchema,
+  ArticlePublishResponseDataSchema,
+  BlockUsersDmsResponseSchema,
+  BlockUsersDmsResponseDataSchema,
+  BroadcastSchema,
+  BroadcastChatMessageSchema,
+  BroadcastChatMuteSchema,
+  CallSchema,
+  CancelScheduledCallResponseSchema,
+  CancelScheduledCallResponseDataSchema,
+  ChatConversationSchema,
+  ChatConversationAdminSettingsSchema,
+  ChatConversationInviteSchema,
+  ChatConversationPendingMemberIdsSchema,
+  ChatGroupInviteSchema,
+  ChatMediaUploadAppendRequestSchema,
+  ChatMediaUploadAppendResponseSchema,
+  ChatMediaUploadAppendResponseDataSchema,
+  ChatMediaUploadFinalizeRequestSchema,
+  ChatMediaUploadFinalizeResponseSchema,
+  ChatMediaUploadFinalizeResponseDataSchema,
+  ChatMediaUploadInitializeRequestSchema,
+  ChatMediaUploadInitializeResponseSchema,
+  ChatMediaUploadInitializeResponseDataSchema,
+  ChatMessageEventSchema,
+  ChatMessageRequestSchema,
+  ChatMessageRequestConversationKeyEventsSchema,
+  ChatMessageRequestDetailSchema,
+  ChatMessageRequestDetailConversationKeyEventsSchema,
+  ChatMessageRequestDetailMessageEventsSchema,
+  ChatMessageRequestMessageEventsSchema,
+  ChatMessageRequestSocialProofUserIdsSchema,
+  ChatPermissionsUnavailableProblemSchema,
+  ChatPinnedMessageSchema,
+  ChatSettingsSchema,
+  ChatSettingsAvSettingsSchema,
+  CommunitySchema,
+  ComplianceJobSchema,
+  ConnectionSchema,
+  CountryCodeSchema,
+  CreateAccountActivitySubscriptionRequestSchema,
+  CreateAccountActivitySubscriptionResponseSchema,
+  CreateAccountActivitySubscriptionResponseDataSchema,
+  CreateActivitySubscriptionFilterSchema,
+  CreateActivitySubscriptionRequestSchema,
+  CreateActivitySubscriptionResponseSchema,
+  CreateActivitySubscriptionResponseDataSchema,
+  CreateActivitySubscriptionResponseDataSubscriptionSchema,
+  CreateActivitySubscriptionResponseDataSubscriptionFilterSchema,
+  CreateBotRequestSchema,
+  CreateBotResponseSchema,
+  CreateBotResponseDataSchema,
+  CreateBroadcastRequestSchema,
+  CreateBroadcastResponseSchema,
+  CreateBroadcastResponseDataSchema,
+  CreateCallRequestSchema,
+  CreateCallResponseSchema,
+  CreateCallResponseDataSchema,
+  CreateChatConversationActionSignaturesSchema,
+  CreateChatConversationActionSignaturesMessageEventSignatureSchema,
+  CreateChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  CreateChatConversationConversationParticipantKeysSchema,
+  CreateChatConversationRequestSchema,
+  CreateChatConversationResponseSchema,
+  CreateChatConversationResponseDataSchema,
+  CreateChatGroupAdminRequestActionSignaturesSchema,
+  CreateChatGroupAdminRequestActionSignaturesMessageEventSignatureSchema,
+  CreateChatGroupAdminRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  CreateChatGroupAdminRequestRequestSchema,
+  CreateChatGroupAdminRequestResponseSchema,
+  CreateChatGroupAdminRequestResponseDataSchema,
+  CreateChatGroupJoinRequestActionSignaturesSchema,
+  CreateChatGroupJoinRequestActionSignaturesMessageEventSignatureSchema,
+  CreateChatGroupJoinRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  CreateChatGroupJoinRequestRequestSchema,
+  CreateChatGroupJoinRequestResponseSchema,
+  CreateChatGroupJoinRequestResponseDataSchema,
+  CreateCommunityNotesInfoSchema,
+  CreateCommunityNotesRequestSchema,
+  CreateCommunityNotesResponseSchema,
+  CreateCommunityNotesResponseDataSchema,
+  CreateComplianceJobsRequestSchema,
+  CreateComplianceJobsResponseSchema,
+  CreateDirectMessagesByConversationIdAttachmentsSchema,
+  CreateDirectMessagesByConversationIdRequestSchema,
+  CreateDirectMessagesByConversationIdResponseSchema,
+  CreateDirectMessagesByConversationIdResponseDataSchema,
+  CreateDirectMessagesByParticipantIdAttachmentsSchema,
+  CreateDirectMessagesByParticipantIdRequestSchema,
+  CreateDirectMessagesByParticipantIdResponseSchema,
+  CreateDirectMessagesByParticipantIdResponseDataSchema,
+  CreateDirectMessagesConversationMessageSchema,
+  CreateDirectMessagesConversationMessageAttachmentsSchema,
+  CreateDirectMessagesConversationRequestSchema,
+  CreateDirectMessagesConversationResponseSchema,
+  CreateDirectMessagesConversationResponseDataSchema,
+  CreateListsRequestSchema,
+  CreateListsResponseSchema,
+  CreateListsResponseDataSchema,
+  CreateMediaMetadataMetadataSchema,
+  CreateMediaMetadataMetadataAllowDownloadStatusSchema,
+  CreateMediaMetadataMetadataAltTextSchema,
+  CreateMediaMetadataMetadataContentExpirationSchema,
+  CreateMediaMetadataMetadataDomainRestrictionsSchema,
+  CreateMediaMetadataMetadataFoundMediaOriginSchema,
+  CreateMediaMetadataMetadataManagementInfoSchema,
+  CreateMediaMetadataMetadataPreviewImageSchema,
+  CreateMediaMetadataMetadataSharedInfoSchema,
+  CreateMediaMetadataMetadataStickerInfoSchema,
+  CreateMediaMetadataMetadataStickerInfoStickersSchema,
+  CreateMediaMetadataMetadataUploadSourceSchema,
+  CreateMediaMetadataRequestSchema,
+  CreateMediaMetadataResponseSchema,
+  CreateMediaMetadataResponseDataSchema,
+  CreateMediaSubtitlesRequestSchema,
+  CreateMediaSubtitlesResponseSchema,
+  CreateMediaSubtitlesResponseDataSchema,
+  CreateMediaSubtitlesSubtitlesSchema,
+  CreatePostDraftClipSchema,
+  CreatePostDraftEditOptionsSchema,
+  CreatePostDraftGeoSchema,
+  CreatePostDraftMediaSchema,
+  CreatePostDraftMediaCallToActionsSchema,
+  CreatePostDraftMediaCallToActionsAppInstallSchema,
+  CreatePostDraftMediaCallToActionsVisitSiteSchema,
+  CreatePostDraftMediaCallToActionsWatchNowSchema,
+  CreatePostDraftPollSchema,
+  CreatePostDraftReplySchema,
+  CreatePostDraftRequestSchema,
+  CreatePostDraftResponseSchema,
+  CreatePostDraftResponseDataSchema,
+  CreatePostsClipSchema,
+  CreatePostsEditOptionsSchema,
+  CreatePostsGeoSchema,
+  CreatePostsMediaSchema,
+  CreatePostsMediaCallToActionsSchema,
+  CreatePostsMediaCallToActionsAppInstallSchema,
+  CreatePostsMediaCallToActionsVisitSiteSchema,
+  CreatePostsMediaCallToActionsWatchNowSchema,
+  CreatePostsPollSchema,
+  CreatePostsReplySchema,
+  CreatePostsRequestSchema,
+  CreatePostsResponseSchema,
+  CreatePostsResponseDataSchema,
+  CreateScheduledBroadcastRecurrenceSchema,
+  CreateScheduledBroadcastRequestSchema,
+  CreateScheduledBroadcastResponseSchema,
+  CreateScheduledBroadcastResponseDataSchema,
+  CreateSourceRequestSchema,
+  CreateSourceResponseSchema,
+  CreateSourceResponseDataSchema,
+  CreateUserBroadcastRequestSchema,
+  CreateUserBroadcastResponseSchema,
+  CreateUserBroadcastResponseDataSchema,
+  CreateUserBroadcastResponseDataBroadcastSchema,
+  CreateUserBroadcastResponseDataVideoAccessSchema,
+  CreateUserSourceRequestSchema,
+  CreateUserSourceResponseSchema,
+  CreateUserSourceResponseDataSchema,
+  CreateUserSourceResponseDataSourceSchema,
+  CreateUserSourceResponseDataSourceCreationOriginSchema,
+  CreateUserSourceResponseDataSourceVideoServiceSchema,
+  CreateUsersBookmarkFolderRequestSchema,
+  CreateUsersBookmarkFolderResponseSchema,
+  CreateUsersBookmarkFolderResponseDataSchema,
+  CreateUsersBookmarkRequestSchema,
+  CreateUsersBookmarkResponseSchema,
+  CreateWebhookReplayJobRequestSchema,
+  CreateWebhookReplayJobResponseSchema,
+  CreateWebhookReplayJobResponseDataSchema,
+  CreateWebhooksRequestSchema,
+  CreateWebhooksResponseSchema,
+  CreateWebhooksResponseDataSchema,
+  CreateWebhooksStreamLinkResponseSchema,
+  CreateWebhooksStreamLinkResponseDataSchema,
+  DeleteAccountActivitySubscriptionResponseSchema,
+  DeleteAccountActivitySubscriptionResponseDataSchema,
+  DeleteActivitySubscriptionResponseSchema,
+  DeleteActivitySubscriptionResponseDataSchema,
+  DeleteActivitySubscriptionsByIdsResponseSchema,
+  DeleteAllConnectionsResponseSchema,
+  DeleteAllConnectionsResponseDataSchema,
+  DeleteAllConnectionsResponseDataResultsSchema,
+  DeleteBotResponseSchema,
+  DeleteBotResponseDataSchema,
+  DeleteBroadcastChatMessageResponseSchema,
+  DeleteBroadcastChatMessageResponseDataSchema,
+  DeleteBroadcastResponseSchema,
+  DeleteBroadcastResponseDataSchema,
+  DeleteChatConversationActionSignaturesSchema,
+  DeleteChatConversationActionSignaturesMessageEventSignatureSchema,
+  DeleteChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  DeleteChatConversationLegacyActionSignaturesSchema,
+  DeleteChatConversationLegacyActionSignaturesMessageEventSignatureSchema,
+  DeleteChatConversationLegacyActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  DeleteChatConversationLegacyRequestSchema,
+  DeleteChatConversationLegacyResponseSchema,
+  DeleteChatConversationLegacyResponseDataSchema,
+  DeleteChatConversationMessageTtlActionSignaturesSchema,
+  DeleteChatConversationMessageTtlActionSignaturesMessageEventSignatureSchema,
+  DeleteChatConversationMessageTtlActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  DeleteChatConversationMessageTtlRequestSchema,
+  DeleteChatConversationMessageTtlResponseSchema,
+  DeleteChatConversationMessageTtlResponseDataSchema,
+  DeleteChatConversationRequestSchema,
+  DeleteChatConversationResponseSchema,
+  DeleteChatConversationResponseDataSchema,
+  DeleteChatMessagesActionSignaturesSchema,
+  DeleteChatMessagesActionSignaturesMessageEventSignatureSchema,
+  DeleteChatMessagesActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  DeleteChatMessagesRequestSchema,
+  DeleteChatMessagesResponseSchema,
+  DeleteChatMessagesResponseDataSchema,
+  DeleteCommunityNotesResponseSchema,
+  DeleteCommunityNotesResponseDataSchema,
+  DeleteComplianceJobsByIdResponseSchema,
+  DeleteConnectionsByEndpointResponseSchema,
+  DeleteConnectionsByEndpointResponseDataSchema,
+  DeleteConnectionsByEndpointResponseDataResultsSchema,
+  DeleteConnectionsByUuidsRequestSchema,
+  DeleteConnectionsByUuidsResponseSchema,
+  DeleteConnectionsByUuidsResponseDataSchema,
+  DeleteConnectionsByUuidsResponseDataResultsSchema,
+  DeleteDirectMessagesEventsResponseSchema,
+  DeleteDirectMessagesEventsResponseDataSchema,
+  DeleteListsResponseSchema,
+  DeleteListsResponseDataSchema,
+  DeleteMediaSubtitlesRequestSchema,
+  DeleteMediaSubtitlesResponseSchema,
+  DeleteMediaSubtitlesResponseDataSchema,
+  DeletePostDraftResponseSchema,
+  DeletePostDraftResponseDataSchema,
+  DeletePostsResponseSchema,
+  DeletePostsResponseDataSchema,
+  DeleteScheduledBroadcastResponseSchema,
+  DeleteScheduledBroadcastResponseDataSchema,
+  DeleteSourceResponseSchema,
+  DeleteSourceResponseDataSchema,
+  DeleteUserBroadcastResponseSchema,
+  DeleteUserBroadcastResponseDataSchema,
+  DeleteUserSourceResponseSchema,
+  DeleteUserSourceResponseDataSchema,
+  DeleteUsersBookmarkResponseSchema,
+  DeleteUsersBookmarkResponseDataSchema,
+  DeleteWebhooksResponseSchema,
+  DeleteWebhooksResponseDataSchema,
+  DeleteWebhooksStreamLinkResponseSchema,
+  DeleteWebhooksStreamLinkResponseDataSchema,
+  DisableChatGroupInviteActionSignaturesSchema,
+  DisableChatGroupInviteActionSignaturesMessageEventSignatureSchema,
+  DisableChatGroupInviteActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  DisableChatGroupInviteRequestSchema,
+  DisableChatGroupInviteResponseSchema,
+  DisableChatGroupInviteResponseDataSchema,
+  DisallowedResourceProblemSchema,
+  DmBadAttachmentProblemSchema,
+  DmBadCtaProblemSchema,
+  DmBadCustomProfileProblemSchema,
+  DmBadMediaProblemSchema,
+  DmBadQuickReplyProblemSchema,
+  DmBadUrlProblemSchema,
+  DmConversationNameTooLongProblemSchema,
+  DmConversationNotFoundProblemSchema,
+  DmDuplicateProblemSchema,
+  DmEventSchema,
+  DmEventAttachmentsSchema,
+  DmEventEntitiesSchema,
+  DmEventReferencedPostsSchema,
+  DmInactiveDeviceProblemSchema,
+  DmNotDeliveredProblemSchema,
+  DmNotFoundProblemSchema,
+  DmNotOwnerProblemSchema,
+  DmParticipantNotAddedProblemSchema,
+  DmParticipantNotFoundProblemSchema,
+  DmParticipantRestrictedProblemSchema,
+  DmParticipantUnavailableProblemSchema,
+  DmRateLimitedProblemSchema,
+  DmRecipientBlocksSenderProblemSchema,
+  DmRecipientCannotReceiveProblemSchema,
+  DmRecipientEncryptedUnavailableProblemSchema,
+  DmRecipientNotAcceptingProblemSchema,
+  DmRecipientNotFoundProblemSchema,
+  DmRecipientRestrictsGroupsProblemSchema,
+  DmRecipientUnavailableProblemSchema,
+  DmRequestInProgressProblemSchema,
+  DmSafetyLimitedProblemSchema,
+  DmSafetyRejectedProblemSchema,
+  DmSenderBlocksRecipientProblemSchema,
+  DmSenderDeclinedDmsProblemSchema,
+  DmSenderDmsClosedProblemSchema,
+  DmSenderEncryptedUnavailableProblemSchema,
+  DmSenderNotInConversationProblemSchema,
+  DmSenderNotPermittedProblemSchema,
+  DmSenderNotVerifiedProblemSchema,
+  DmSenderPhoneRequiredProblemSchema,
+  DmSenderReadOnlyProblemSchema,
+  DmSenderUnavailableProblemSchema,
+  DmTextEmptyProblemSchema,
+  DmTextTooLongProblemSchema,
+  DmTooFewParticipantsProblemSchema,
+  DmTooManyParticipantsProblemSchema,
+  DmUnsupportedMessageProblemSchema,
+  DuplicateRuleProblemSchema,
+  EnableChatGroupInviteActionSignaturesSchema,
+  EnableChatGroupInviteActionSignaturesMessageEventSignatureSchema,
+  EnableChatGroupInviteActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  EnableChatGroupInviteRequestSchema,
+  EnableChatGroupInviteResponseSchema,
+  EnableChatGroupInviteResponseDataSchema,
+  EncryptionRequiredProblemSchema,
+  EnsureAccountRequestSchema,
+  EnsureAccountResponseSchema,
+  EnsureAccountResponseDataSchema,
+  ErrorSchema,
+  EvaluateCommunityNotesRequestSchema,
+  EvaluateCommunityNotesResponseSchema,
+  EvaluateCommunityNotesResponseDataSchema,
+  ExpansionsSchema,
+  FieldHydrationFailureProblemSchema,
+  FieldUnauthorizedProblemSchema,
+  FinalizeMediaUploadResponseSchema,
+  FinalizeMediaUploadResponseDataSchema,
+  FinalizeMediaUploadResponseDataImageSchema,
+  FinalizeMediaUploadResponseDataProcessingInfoSchema,
+  FinalizeMediaUploadResponseDataVideoSchema,
+  FollowActivityResponsePayloadSchema,
+  FollowListRequestSchema,
+  FollowListResponseSchema,
+  FollowListResponseDataSchema,
+  FollowUserRequestSchema,
+  FollowUserResponseSchema,
+  FollowUserResponseDataSchema,
+  GetAccountActivitySubscriptionCountResponseSchema,
+  GetAccountActivitySubscriptionCountResponseDataSchema,
+  GetAccountActivitySubscriptionsResponseSchema,
+  GetAccountActivitySubscriptionsResponseDataSchema,
+  GetAccountActivitySubscriptionsResponseDataSubscriptionsSchema,
+  GetActivitySubscriptionsResponseSchema,
+  GetActivitySubscriptionsResponseDataSchema,
+  GetActivitySubscriptionsResponseDataFilterSchema,
+  GetAmplifyProgramPostsResponseSchema,
+  GetAmplifyProgramPostsResponseDataSchema,
+  GetAmplifyProgramResponseSchema,
+  GetAmplifyProgramResponseDataSchema,
+  GetAmplifyProgramsResponseSchema,
+  GetAmplifyProgramsResponseDataSchema,
+  GetBotsResponseSchema,
+  GetBroadcastChatResponseSchema,
+  GetBroadcastResponseSchema,
+  GetCallResponseSchema,
+  GetChatConversationEventsResponseSchema,
+  GetChatConversationPinnedMessagesResponseSchema,
+  GetChatConversationResponseSchema,
+  GetChatConversationsResponseSchema,
+  GetChatGroupAdminRequestsResponseSchema,
+  GetChatGroupInviteResponseSchema,
+  GetChatMessageRequestResponseSchema,
+  GetChatMessageRequestsResponseSchema,
+  GetChatModeratorsResponseSchema,
+  GetChatMutedUsersResponseSchema,
+  GetChatSettingsResponseSchema,
+  GetCommunitiesByIdResponseSchema,
+  GetComplianceJobsByIdResponseSchema,
+  GetComplianceJobsResponseSchema,
+  GetConnectionHistoryResponseSchema,
+  GetDeveloperAccountResponseSchema,
+  GetDeveloperAccountResponseDataSchema,
+  GetDirectMessagesEventsByConversationIdResponseSchema,
+  GetDirectMessagesEventsByIdResponseSchema,
+  GetDirectMessagesEventsByParticipantIdResponseSchema,
+  GetDirectMessagesEventsResponseSchema,
+  GetListsByIdResponseSchema,
+  GetListsFollowersResponseSchema,
+  GetListsMembersResponseSchema,
+  GetListsPostsResponseSchema,
+  GetMediaAnalyticsResponseSchema,
+  GetMediaByMediaKeyResponseSchema,
+  GetMediaByMediaKeysResponseSchema,
+  GetMediaLibraryCategoriesResponseSchema,
+  GetMediaLibraryCategoriesResponseDataSchema,
+  GetMediaLibraryCategoriesResponseDataAdvertiserCategoriesSchema,
+  GetMediaLibraryCategoriesResponseDataVideoCategoriesSchema,
+  GetMediaUploadStatusResponseSchema,
+  GetMediaUploadStatusResponseDataSchema,
+  GetMediaUploadStatusResponseDataImageSchema,
+  GetMediaUploadStatusResponseDataProcessingInfoSchema,
+  GetMediaUploadStatusResponseDataVideoSchema,
+  GetNewsResponseSchema,
+  GetPostDraftsResponseSchema,
+  GetPostDraftsResponseDataSchema,
+  GetPostDraftsResponseDataMediaSchema,
+  GetPostDraftsResponseDataReplySchema,
+  GetPostDraftsResponseDataThreadSchema,
+  GetPostDraftsResponseDataThreadMediaSchema,
+  GetPostsAnalyticsResponseSchema,
+  GetPostsByIdResponseSchema,
+  GetPostsByIdsResponseSchema,
+  GetPostsCountsAllResponseSchema,
+  GetPostsCountsAllResponseDataSchema,
+  GetPostsCountsRecentResponseSchema,
+  GetPostsCountsRecentResponseDataSchema,
+  GetPostsLikingUsersResponseSchema,
+  GetPostsQuotedPostsResponseSchema,
+  GetPostsRepostedByResponseSchema,
+  GetPostsRepostsResponseSchema,
+  GetRegionResponseSchema,
+  GetRuleCountsResponseSchema,
+  GetRuleCountsResponseDataSchema,
+  GetRuleCountsResponseDataAllProjectClientAppsSchema,
+  GetRuleCountsResponseDataClientAppRulesCountSchema,
+  GetRulesResponseSchema,
+  GetRulesResponseDataSchema,
+  GetScheduledBroadcastResponseSchema,
+  GetScheduledBroadcastResponseDataSchema,
+  GetScheduledCallResponseSchema,
+  GetSourceResponseSchema,
+  GetSourceResponseDataSchema,
+  GetSourceStreamKeyResponseSchema,
+  GetSourceStreamKeyResponseDataSchema,
+  GetSpacesBuyersResponseSchema,
+  GetSpacesByCreatorIdsResponseSchema,
+  GetSpacesByIdResponseSchema,
+  GetSpacesByIdsResponseSchema,
+  GetSpacesPostsResponseSchema,
+  GetTrendsByWoeidResponseSchema,
+  GetTrendsLocationsResponseSchema,
+  GetTrendsPersonalizedTrendsResponseSchema,
+  GetUsageCreditsResponseSchema,
+  GetUsageCreditsResponseDataSchema,
+  GetUsageCreditsResponseDataFreeGrantsSchema,
+  GetUsageResponseSchema,
+  GetUserBroadcastResponseSchema,
+  GetUserBroadcastResponseDataSchema,
+  GetUserBroadcastResponseDataBroadcastSchema,
+  GetUserSourceResponseSchema,
+  GetUserSourceResponseDataSchema,
+  GetUserSourceResponseDataSourceSchema,
+  GetUserSourceResponseDataSourceCreationOriginSchema,
+  GetUserSourceResponseDataSourceVideoServiceSchema,
+  GetUsersAffiliatesResponseSchema,
+  GetUsersBlockingResponseSchema,
+  GetUsersBookmarkFoldersResponseSchema,
+  GetUsersBookmarkFoldersResponseDataSchema,
+  GetUsersBookmarksByFolderIdResponseSchema,
+  GetUsersBookmarksResponseSchema,
+  GetUsersByIdResponseSchema,
+  GetUsersByIdsResponseSchema,
+  GetUsersByUsernameResponseSchema,
+  GetUsersByUsernamesResponseSchema,
+  GetUsersFollowedListsResponseSchema,
+  GetUsersFollowersResponseSchema,
+  GetUsersFollowingResponseSchema,
+  GetUsersLikedPostsResponseSchema,
+  GetUsersListMembershipsResponseSchema,
+  GetUsersMeFollowersResponseSchema,
+  GetUsersMeFollowingResponseSchema,
+  GetUsersMeResponseSchema,
+  GetUsersMentionsResponseSchema,
+  GetUsersMutingResponseSchema,
+  GetUsersOwnedListsResponseSchema,
+  GetUsersPinnedListsResponseSchema,
+  GetUsersPostsResponseSchema,
+  GetUsersPublicKeyResponseSchema,
+  GetUsersPublicKeysResponseSchema,
+  GetUsersRepostsOfMeResponseSchema,
+  GetUsersTimelineResponseSchema,
+  GetWebhooksResponseSchema,
+  GetWebhooksStreamLinksResponseSchema,
+  GetWebhooksStreamLinksResponseDataSchema,
+  GoLiveScheduledBroadcastResponseSchema,
+  GoLiveScheduledBroadcastResponseDataSchema,
+  HidePostsReplyRequestSchema,
+  HidePostsReplyResponseSchema,
+  HidePostsReplyResponseDataSchema,
+  InitializeChatGroupResponseSchema,
+  InitializeChatGroupResponseDataSchema,
+  InitializeMediaUploadRequestSchema,
+  InitializeMediaUploadResponseSchema,
+  InitializeMediaUploadResponseDataSchema,
+  InternalErrorProblemSchema,
+  InvalidRequestProblemSchema,
+  InvalidRuleProblemSchema,
+  JoinCallMediaSchema,
+  JoinCallMediaAudioSchema,
+  JoinCallRequestSchema,
+  JoinCallResponseSchema,
+  JoinCallResponseDataSchema,
+  JoinCallResponseDataCallSchema,
+  KeywordSchema,
+  LeaveCallResponseSchema,
+  LeaveCallResponseDataSchema,
+  LikeComplianceSchemaSchema,
+  LikeIdSchema,
+  LikePostRequestSchema,
+  LikePostResponseSchema,
+  LikePostResponseDataSchema,
+  LikeWithPostAuthorSchema,
+  ListSchema,
+  ListBroadcastsResponseSchema,
+  ListFollowerCountSchema,
+  ListLiveCategoriesResponseSchema,
+  ListLiveCategoriesResponseDataSchema,
+  ListMemberCountSchema,
+  ListScheduledBroadcastsResponseSchema,
+  ListScheduledBroadcastsResponseDataSchema,
+  ListScheduledCallsResponseSchema,
+  ListSourcesResponseSchema,
+  ListSourcesResponseDataSchema,
+  ListUserBroadcastsResponseSchema,
+  ListUserBroadcastsResponseDataSchema,
+  ListUserBroadcastsResponseDataBroadcastsSchema,
+  ListUserBroadcastsResponseDataNextTokenSchema,
+  ListUserSourcesResponseSchema,
+  ListUserSourcesResponseDataSchema,
+  ListUserSourcesResponseDataSourcesSchema,
+  ListUserSourcesResponseDataSourcesCreationOriginSchema,
+  ListUserSourcesResponseDataSourcesVideoServiceSchema,
+  MarkChatConversationReadActionSignaturesSchema,
+  MarkChatConversationReadActionSignaturesMessageEventSignatureSchema,
+  MarkChatConversationReadActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  MarkChatConversationReadRequestSchema,
+  MarkChatConversationReadResponseSchema,
+  MarkChatConversationReadResponseDataSchema,
+  MarkChatConversationUnreadResponseSchema,
+  MarkChatConversationUnreadResponseDataSchema,
+  MediaSchema,
+  MediaAnalyticsSchema,
+  MediaAnalyticsTimestampedMetricsSchema,
+  MediaNonPublicMetricsSchema,
+  MediaOrganicMetricsSchema,
+  MediaPromotedMetricsSchema,
+  MediaPublicMetricsSchema,
+  MediaRevenueSchema,
+  MediaUploadRequestSchema,
+  MediaUploadResponseSchema,
+  MediaUploadResponseDataSchema,
+  MediaUploadResponseDataImageSchema,
+  MediaUploadResponseDataProcessingInfoSchema,
+  MediaUploadResponseDataVideoSchema,
+  MediaVariantsSchema,
+  MessageRequestNotSupportedProblemSchema,
+  MuteBroadcastChatUserRequestSchema,
+  MuteBroadcastChatUserResponseSchema,
+  MuteBroadcastChatUserResponseDataSchema,
+  MuteChatConversationActionSignaturesSchema,
+  MuteChatConversationActionSignaturesMessageEventSignatureSchema,
+  MuteChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  MuteChatConversationRequestSchema,
+  MuteChatConversationResponseSchema,
+  MuteChatConversationResponseDataSchema,
+  MuteChatUserRequestSchema,
+  MuteChatUserResponseSchema,
+  MuteChatUserResponseDataSchema,
+  MuteUserRequestSchema,
+  MuteUserResponseSchema,
+  MuteUserResponseDataSchema,
+  NewsSchema,
+  NewsActivityResponsePayloadSchema,
+  NewsClusterPostsResultsSchema,
+  NotAuthorizedForFieldProblemSchema,
+  NotAuthorizedForResourceProblemSchema,
+  NoteSchema,
+  NoteInfoSchema,
+  NoteScoringStatusSchema,
+  NoteTestResultSchema,
+  PersonalizedTrendSchema,
+  PinListRequestSchema,
+  PinListResponseSchema,
+  PinListResponseDataSchema,
+  PlaceSchema,
+  PlaceContainedWithinSchema,
+  PlaceGeoSchema,
+  PollSchema,
+  PollOptionsSchema,
+  PostSchema,
+  PostAttachmentsSchema,
+  PostComplianceDataSchema,
+  PostComplianceSchemaSchema,
+  PostContextAnnotationsSchema,
+  PostDeleteActivityResponsePayloadSchema,
+  PostDeleteComplianceSchemaSchema,
+  PostDisplayTextRangeSchema,
+  PostDropComplianceSchemaSchema,
+  PostEditComplianceObjectSchemaSchema,
+  PostEditComplianceSchemaSchema,
+  PostEditControlsSchema,
+  PostEntitiesSchema,
+  PostGeoSchema,
+  PostIdSchema,
+  PostLabelDataSchema,
+  PostMatchedMediaNotesSchema,
+  PostMediaMetadataSchema,
+  PostNotePostSchema,
+  PostNoteRequestSuggestionsSchema,
+  PostNoticeSchema,
+  PostNoticeSchemaSchema,
+  PostPublicMetricsSchema,
+  PostReferencedPostsSchema,
+  PostScopesSchema,
+  PostSuggestedSourceLinksSchema,
+  PostSuggestedSourceLinksWithCountsSchema,
+  PostTakedownComplianceSchemaSchema,
+  PostUndropComplianceSchemaSchema,
+  PostUnviewableSchema,
+  PostUnviewableSchemaSchema,
+  PostWithheldSchema,
+  PostWithheldComplianceSchemaSchema,
+  ProblemSchema,
+  ProfileUpdateActivityResponsePayloadSchema,
+  PublicKeySchema,
+  RecipientNotMessageableProblemSchema,
+  RecipientXchatSetupRequiredProblemSchema,
+  RejectChatGroupAdminRequestActionSignaturesSchema,
+  RejectChatGroupAdminRequestActionSignaturesMessageEventSignatureSchema,
+  RejectChatGroupAdminRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  RejectChatGroupAdminRequestRequestSchema,
+  RejectChatGroupAdminRequestResponseSchema,
+  RejectChatGroupAdminRequestResponseDataSchema,
+  RejectChatGroupJoinRequestsActionSignaturesSchema,
+  RejectChatGroupJoinRequestsActionSignaturesMessageEventSignatureSchema,
+  RejectChatGroupJoinRequestsActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  RejectChatGroupJoinRequestsRequestSchema,
+  RejectChatGroupJoinRequestsResponseSchema,
+  RejectChatGroupJoinRequestsResponseDataSchema,
+  RemoveChatGroupAdminsActionSignaturesSchema,
+  RemoveChatGroupAdminsActionSignaturesMessageEventSignatureSchema,
+  RemoveChatGroupAdminsActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  RemoveChatGroupAdminsRequestSchema,
+  RemoveChatGroupAdminsResponseSchema,
+  RemoveChatGroupAdminsResponseDataSchema,
+  RemoveChatGroupMembersActionSignaturesSchema,
+  RemoveChatGroupMembersActionSignaturesMessageEventSignatureSchema,
+  RemoveChatGroupMembersActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  RemoveChatGroupMembersGroupKeyRotationDataSchema,
+  RemoveChatGroupMembersGroupKeyRotationDataConversationParticipantKeysSchema,
+  RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundleSchema,
+  RemoveChatGroupMembersRequestSchema,
+  RemoveChatGroupMembersResponseSchema,
+  RemoveChatGroupMembersResponseDataSchema,
+  RemoveChatModeratorResponseSchema,
+  RemoveChatModeratorResponseDataSchema,
+  RemoveListsMemberByUserIdResponseSchema,
+  RemoveListsMemberByUserIdResponseDataSchema,
+  RemoveMediaFromLibraryRequestSchema,
+  RemoveMediaFromLibraryResponseSchema,
+  RemoveMediaFromLibraryResponseDataSchema,
+  RepostPostRequestSchema,
+  RepostPostResponseSchema,
+  RepostPostResponseDataSchema,
+  ResourceNotFoundProblemSchema,
+  ResourceUnavailableProblemSchema,
+  RespondToScheduledCallRequestSchema,
+  RespondToScheduledCallResponseSchema,
+  RespondToScheduledCallResponseDataSchema,
+  RevokeBotTokenResponseSchema,
+  RevokeBotTokenResponseDataSchema,
+  RotateBotTokenRequestSchema,
+  RotateBotTokenResponseSchema,
+  RotateBotTokenResponseDataSchema,
+  RuleIdSchema,
+  RuleTagSchema,
+  ScheduleCallRequestSchema,
+  ScheduleCallResponseSchema,
+  ScheduleCallResponseDataSchema,
+  ScheduleCallResponseDataInviteesSchema,
+  ScheduledCallSchema,
+  ScheduledCallInviteesSchema,
+  SearchCommunitiesResponseSchema,
+  SearchCommunityNotesWrittenResponseSchema,
+  SearchEligiblePostsResponseSchema,
+  SearchNewsResponseSchema,
+  SearchPostsAllResponseSchema,
+  SearchPostsRecentResponseSchema,
+  SearchSpacesResponseSchema,
+  SearchUsersResponseSchema,
+  SendBroadcastChatRequestSchema,
+  SendBroadcastChatResponseSchema,
+  SendBroadcastChatResponseDataSchema,
+  SendChatMessageContentSchema,
+  SendChatMessageContentMessageSchema,
+  SendChatMessageContentReactionAddSchema,
+  SendChatMessageContentReactionRemoveSchema,
+  SendChatMessageRequestSchema,
+  SendChatMessageResponseSchema,
+  SendChatMessageResponseDataSchema,
+  SendChatTypingIndicatorResponseSchema,
+  SendChatTypingIndicatorResponseDataSchema,
+  SpaceSchema,
+  SpaceHostIdsSchema,
+  SpaceInvitedUserIdsSchema,
+  SpaceSpeakerIdsSchema,
+  SpaceTopicIdsSchema,
+  StreamLabelsComplianceResponseSchema,
+  StreamLikesComplianceResponseSchema,
+  StreamLikesFirehoseResponseSchema,
+  StreamLikesSample10ResponseSchema,
+  StreamPostsComplianceResponseSchema,
+  StreamPostsFirehoseEnResponseSchema,
+  StreamPostsFirehoseJaResponseSchema,
+  StreamPostsFirehoseKoResponseSchema,
+  StreamPostsFirehosePtResponseSchema,
+  StreamPostsFirehoseResponseSchema,
+  StreamPostsResponseSchema,
+  StreamPostsSample10ResponseSchema,
+  StreamPostsSampleResponseSchema,
+  StreamUsersComplianceResponseSchema,
+  TopicSchema,
+  TrendSchema,
+  TrendActivityLocationSchema,
+  TrendActivityResponsePayloadSchema,
+  TrendLocationSchema,
+  UnarchiveChatConversationActionSignaturesSchema,
+  UnarchiveChatConversationActionSignaturesMessageEventSignatureSchema,
+  UnarchiveChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  UnarchiveChatConversationLegacyActionSignaturesSchema,
+  UnarchiveChatConversationLegacyActionSignaturesMessageEventSignatureSchema,
+  UnarchiveChatConversationLegacyActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  UnarchiveChatConversationLegacyRequestSchema,
+  UnarchiveChatConversationLegacyResponseSchema,
+  UnarchiveChatConversationLegacyResponseDataSchema,
+  UnarchiveChatConversationRequestSchema,
+  UnarchiveChatConversationResponseSchema,
+  UnarchiveChatConversationResponseDataSchema,
+  UnblockUsersDmsResponseSchema,
+  UnblockUsersDmsResponseDataSchema,
+  UnencryptedSendNotAllowedProblemSchema,
+  UnfollowListResponseSchema,
+  UnfollowListResponseDataSchema,
+  UnfollowUserResponseSchema,
+  UnfollowUserResponseDataSchema,
+  UnlikeComplianceSchemaSchema,
+  UnlikePostResponseSchema,
+  UnlikePostResponseDataSchema,
+  UnmuteBroadcastChatUserResponseSchema,
+  UnmuteBroadcastChatUserResponseDataSchema,
+  UnmuteChatConversationActionSignaturesSchema,
+  UnmuteChatConversationActionSignaturesMessageEventSignatureSchema,
+  UnmuteChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  UnmuteChatConversationRequestSchema,
+  UnmuteChatConversationResponseSchema,
+  UnmuteChatConversationResponseDataSchema,
+  UnmuteChatUserResponseSchema,
+  UnmuteChatUserResponseDataSchema,
+  UnmuteUserResponseSchema,
+  UnmuteUserResponseDataSchema,
+  UnpinListResponseSchema,
+  UnpinListResponseDataSchema,
+  UnrepostPostResponseSchema,
+  UnrepostPostResponseDataSchema,
+  UpdateActivitySubscriptionRequestSchema,
+  UpdateActivitySubscriptionResponseSchema,
+  UpdateActivitySubscriptionResponseDataSchema,
+  UpdateActivitySubscriptionResponseDataSubscriptionSchema,
+  UpdateActivitySubscriptionResponseDataSubscriptionFilterSchema,
+  UpdateBotRequestSchema,
+  UpdateBotResponseSchema,
+  UpdateBotResponseDataSchema,
+  UpdateBroadcastRequestSchema,
+  UpdateBroadcastResponseSchema,
+  UpdateBroadcastResponseDataSchema,
+  UpdateBroadcastStateRequestSchema,
+  UpdateBroadcastStateResponseSchema,
+  UpdateBroadcastStateResponseDataSchema,
+  UpdateChatConversationMessageTtlActionSignaturesSchema,
+  UpdateChatConversationMessageTtlActionSignaturesMessageEventSignatureSchema,
+  UpdateChatConversationMessageTtlActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  UpdateChatConversationMessageTtlRequestSchema,
+  UpdateChatConversationMessageTtlResponseSchema,
+  UpdateChatConversationMessageTtlResponseDataSchema,
+  UpdateChatConversationScreenCaptureBlockingActionSignaturesSchema,
+  UpdateChatConversationScreenCaptureBlockingActionSignaturesMessageEventSignatureSchema,
+  UpdateChatConversationScreenCaptureBlockingActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  UpdateChatConversationScreenCaptureDetectionActionSignaturesSchema,
+  UpdateChatConversationScreenCaptureDetectionActionSignaturesMessageEventSignatureSchema,
+  UpdateChatConversationScreenCaptureDetectionActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  UpdateChatConversationScreenCaptureRequestSchema,
+  UpdateChatConversationScreenCaptureResponseSchema,
+  UpdateChatConversationScreenCaptureResponseDataSchema,
+  UpdateChatGroupActionSignaturesSchema,
+  UpdateChatGroupActionSignaturesMessageEventSignatureSchema,
+  UpdateChatGroupActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  UpdateChatGroupAdminSettingsActionSignaturesSchema,
+  UpdateChatGroupAdminSettingsActionSignaturesMessageEventSignatureSchema,
+  UpdateChatGroupAdminSettingsActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+  UpdateChatGroupAdminSettingsRequestSchema,
+  UpdateChatGroupAdminSettingsResponseSchema,
+  UpdateChatGroupAdminSettingsResponseDataSchema,
+  UpdateChatGroupConversationParticipantKeysSchema,
+  UpdateChatGroupRequestSchema,
+  UpdateChatGroupResponseSchema,
+  UpdateChatGroupResponseDataSchema,
+  UpdateChatGroupRotatedPmkBundleSchema,
+  UpdateChatSettingsAvSettingsSchema,
+  UpdateChatSettingsAvSettingsAvCallPermissionsSchema,
+  UpdateChatSettingsRequestSchema,
+  UpdateChatSettingsResponseSchema,
+  UpdateChatSettingsResponseDataSchema,
+  UpdateChatSettingsResponseDataAvSettingsSchema,
+  UpdateChatSettingsResponseDataAvSettingsAvCallPermissionsSchema,
+  UpdateListsRequestSchema,
+  UpdateListsResponseSchema,
+  UpdateListsResponseDataSchema,
+  UpdateMediaInLibraryMonetizationSchema,
+  UpdateMediaInLibraryRequestSchema,
+  UpdateMediaInLibraryResponseSchema,
+  UpdateMediaInLibraryResponseDataSchema,
+  UpdateRulesAddSchema,
+  UpdateRulesDeleteSchema,
+  UpdateRulesRequestSchema,
+  UpdateRulesResponseSchema,
+  UpdateRulesResponseDataSchema,
+  UpdateScheduledBroadcastRequestSchema,
+  UpdateScheduledBroadcastResponseSchema,
+  UpdateScheduledBroadcastResponseDataSchema,
+  UpdateScheduledCallRequestSchema,
+  UpdateScheduledCallResponseSchema,
+  UpdateScheduledCallResponseDataSchema,
+  UpdateSourceRequestSchema,
+  UpdateSourceResponseSchema,
+  UpdateSourceResponseDataSchema,
+  UpdateUserBroadcastStateRequestSchema,
+  UpdateUserBroadcastStateResponseSchema,
+  UpdateUserBroadcastStateResponseDataSchema,
+  UpdateUserBroadcastStateResponseDataBroadcastSchema,
+  UpdateUserSourceRequestSchema,
+  UpdateUserSourceResponseSchema,
+  UpdateUserSourceResponseDataSchema,
+  UpdateUserSourceResponseDataSourceSchema,
+  UpdateUserSourceResponseDataSourceCreationOriginSchema,
+  UpdateUserSourceResponseDataSourceVideoServiceSchema,
+  UploadComplianceJobSubmissionResponseSchema,
+  UsageSchema,
+  UsageDailyClientAppUsageSchema,
+  UsageDailyProjectUsageSchema,
+  UserSchema,
+  UserAffiliationSchema,
+  UserComplianceDataSchema,
+  UserComplianceSchemaSchema,
+  UserConnectionStatusSchema,
+  UserDeleteComplianceSchemaSchema,
+  UserEntitiesSchema,
+  UserIdSchema,
+  UserProfileModificationComplianceSchemaSchema,
+  UserProfileModificationObjectSchemaSchema,
+  UserProtectComplianceSchemaSchema,
+  UserPublicMetricsSchema,
+  UserScrubGeoObjectSchemaSchema,
+  UserScrubGeoSchemaSchema,
+  UserSubscriptionSchema,
+  UserSuspendComplianceSchemaSchema,
+  UserTakedownComplianceSchemaSchema,
+  UserUndeleteComplianceSchemaSchema,
+  UserUnprotectComplianceSchemaSchema,
+  UserUnsuspendComplianceSchemaSchema,
+  UserWithheldSchema,
+  UserWithheldComplianceSchemaSchema,
+  UsersIdBlockRequestSchema,
+  UsersIdBlockResponseSchema,
+  UsersIdBlockResponseDataSchema,
+  UsersIdUnblockResponseSchema,
+  UsersIdUnblockResponseDataSchema,
+  ValidateAccountActivitySubscriptionResponseSchema,
+  ValidateAccountActivitySubscriptionResponseDataSchema,
+  ValidateWebhooksResponseSchema,
+  ValidateWebhooksResponseDataSchema,
+  WebhookConfigSchema,
+  XchatSetupRequiredProblemSchema,
+} from '../../components/schemas'
+import { _2Model } from './model'
+
+export const _2 = new Elysia()
+  .model({
+    AcceptChatMessageRequestResponse: AcceptChatMessageRequestResponseSchema,
+    AcceptChatMessageRequestResponseData: AcceptChatMessageRequestResponseDataSchema,
+    ActivityEventId: ActivityEventIdSchema,
+    ActivityStreamResponse: ActivityStreamResponseSchema,
+    ActivityStreamingResponsePayload: ActivityStreamingResponsePayloadSchema,
+    ActivitySubscriptionFilter: ActivitySubscriptionFilterSchema,
+    AddChatGroupAdminsActionSignatures: AddChatGroupAdminsActionSignaturesSchema,
+    AddChatGroupAdminsActionSignaturesMessageEventSignature:
+      AddChatGroupAdminsActionSignaturesMessageEventSignatureSchema,
+    AddChatGroupAdminsActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      AddChatGroupAdminsActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    AddChatGroupAdminsRequest: AddChatGroupAdminsRequestSchema,
+    AddChatGroupAdminsResponse: AddChatGroupAdminsResponseSchema,
+    AddChatGroupAdminsResponseData: AddChatGroupAdminsResponseDataSchema,
+    AddChatGroupMembersActionSignatures: AddChatGroupMembersActionSignaturesSchema,
+    AddChatGroupMembersActionSignaturesMessageEventSignature:
+      AddChatGroupMembersActionSignaturesMessageEventSignatureSchema,
+    AddChatGroupMembersActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      AddChatGroupMembersActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    AddChatGroupMembersConversationParticipantKeys:
+      AddChatGroupMembersConversationParticipantKeysSchema,
+    AddChatGroupMembersRequest: AddChatGroupMembersRequestSchema,
+    AddChatGroupMembersResponse: AddChatGroupMembersResponseSchema,
+    AddChatModeratorRequest: AddChatModeratorRequestSchema,
+    AddChatModeratorResponse: AddChatModeratorResponseSchema,
+    AddChatModeratorResponseData: AddChatModeratorResponseDataSchema,
+    AddConversationKeysActionSignatures: AddConversationKeysActionSignaturesSchema,
+    AddConversationKeysActionSignaturesMessageEventSignature:
+      AddConversationKeysActionSignaturesMessageEventSignatureSchema,
+    AddConversationKeysActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      AddConversationKeysActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    AddConversationKeysConversationParticipantKeys:
+      AddConversationKeysConversationParticipantKeysSchema,
+    AddConversationKeysRequest: AddConversationKeysRequestSchema,
+    AddConversationKeysResponse: AddConversationKeysResponseSchema,
+    AddConversationKeysResponseData: AddConversationKeysResponseDataSchema,
+    AddListsMemberRequest: AddListsMemberRequestSchema,
+    AddListsMemberResponse: AddListsMemberResponseSchema,
+    AddListsMemberResponseData: AddListsMemberResponseDataSchema,
+    AddMediaToLibraryMonetization: AddMediaToLibraryMonetizationSchema,
+    AddMediaToLibraryRequest: AddMediaToLibraryRequestSchema,
+    AddMediaToLibraryResponse: AddMediaToLibraryResponseSchema,
+    AddMediaToLibraryResponseData: AddMediaToLibraryResponseDataSchema,
+    AddPostToAmplifyProgramsRequest: AddPostToAmplifyProgramsRequestSchema,
+    AddPostToAmplifyProgramsResponse: AddPostToAmplifyProgramsResponseSchema,
+    AddPostToAmplifyProgramsResponseData: AddPostToAmplifyProgramsResponseDataSchema,
+    AddUserPublicKeyPublicKey: AddUserPublicKeyPublicKeySchema,
+    AddUserPublicKeyRequest: AddUserPublicKeyRequestSchema,
+    AddUserPublicKeyResponse: AddUserPublicKeyResponseSchema,
+    AddUserPublicKeyResponseData: AddUserPublicKeyResponseDataSchema,
+    Analytics: AnalyticsSchema,
+    AnalyticsTimestampedMetrics: AnalyticsTimestampedMetricsSchema,
+    AppendMediaUploadRequest: AppendMediaUploadRequestSchema,
+    AppendMediaUploadResponse: AppendMediaUploadResponseSchema,
+    AppendMediaUploadResponseData: AppendMediaUploadResponseDataSchema,
+    ApproveChatGroupAdminRequestActionSignatures:
+      ApproveChatGroupAdminRequestActionSignaturesSchema,
+    ApproveChatGroupAdminRequestActionSignaturesMessageEventSignature:
+      ApproveChatGroupAdminRequestActionSignaturesMessageEventSignatureSchema,
+    ApproveChatGroupAdminRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      ApproveChatGroupAdminRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    ApproveChatGroupAdminRequestRequest: ApproveChatGroupAdminRequestRequestSchema,
+    ApproveChatGroupAdminRequestResponse: ApproveChatGroupAdminRequestResponseSchema,
+    ApproveChatGroupAdminRequestResponseData: ApproveChatGroupAdminRequestResponseDataSchema,
+    ArchiveChatConversationActionSignatures: ArchiveChatConversationActionSignaturesSchema,
+    ArchiveChatConversationActionSignaturesMessageEventSignature:
+      ArchiveChatConversationActionSignaturesMessageEventSignatureSchema,
+    ArchiveChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      ArchiveChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    ArchiveChatConversationRequest: ArchiveChatConversationRequestSchema,
+    ArchiveChatConversationResponse: ArchiveChatConversationResponseSchema,
+    ArchiveChatConversationResponseData: ArchiveChatConversationResponseDataSchema,
+    ArticleCreateDraftContentState: ArticleCreateDraftContentStateSchema,
+    ArticleCreateDraftContentStateBlocks: ArticleCreateDraftContentStateBlocksSchema,
+    ArticleCreateDraftContentStateBlocksData: ArticleCreateDraftContentStateBlocksDataSchema,
+    ArticleCreateDraftContentStateBlocksDataCashtags:
+      ArticleCreateDraftContentStateBlocksDataCashtagsSchema,
+    ArticleCreateDraftContentStateBlocksDataHashtags:
+      ArticleCreateDraftContentStateBlocksDataHashtagsSchema,
+    ArticleCreateDraftContentStateBlocksDataMentions:
+      ArticleCreateDraftContentStateBlocksDataMentionsSchema,
+    ArticleCreateDraftContentStateBlocksDataUrls:
+      ArticleCreateDraftContentStateBlocksDataUrlsSchema,
+    ArticleCreateDraftContentStateBlocksEntityRanges:
+      ArticleCreateDraftContentStateBlocksEntityRangesSchema,
+    ArticleCreateDraftContentStateBlocksInlineStyleRanges:
+      ArticleCreateDraftContentStateBlocksInlineStyleRangesSchema,
+    ArticleCreateDraftContentStateEntities: ArticleCreateDraftContentStateEntitiesSchema,
+    ArticleCreateDraftContentStateEntitiesValue: ArticleCreateDraftContentStateEntitiesValueSchema,
+    ArticleCreateDraftContentStateEntitiesValueData:
+      ArticleCreateDraftContentStateEntitiesValueDataSchema,
+    ArticleCreateDraftContentStateEntitiesValueDataMediaItems:
+      ArticleCreateDraftContentStateEntitiesValueDataMediaItemsSchema,
+    ArticleCreateDraftCoverMedia: ArticleCreateDraftCoverMediaSchema,
+    ArticleCreateDraftRequest: ArticleCreateDraftRequestSchema,
+    ArticleCreateDraftResponse: ArticleCreateDraftResponseSchema,
+    ArticleCreateDraftResponseData: ArticleCreateDraftResponseDataSchema,
+    ArticlePublishResponse: ArticlePublishResponseSchema,
+    ArticlePublishResponseData: ArticlePublishResponseDataSchema,
+    BlockUsersDmsResponse: BlockUsersDmsResponseSchema,
+    BlockUsersDmsResponseData: BlockUsersDmsResponseDataSchema,
+    Broadcast: BroadcastSchema,
+    BroadcastChatMessage: BroadcastChatMessageSchema,
+    BroadcastChatMute: BroadcastChatMuteSchema,
+    Call: CallSchema,
+    CancelScheduledCallResponse: CancelScheduledCallResponseSchema,
+    CancelScheduledCallResponseData: CancelScheduledCallResponseDataSchema,
+    ChatConversation: ChatConversationSchema,
+    ChatConversationAdminSettings: ChatConversationAdminSettingsSchema,
+    ChatConversationInvite: ChatConversationInviteSchema,
+    ChatConversationPendingMemberIds: ChatConversationPendingMemberIdsSchema,
+    ChatGroupInvite: ChatGroupInviteSchema,
+    ChatMediaUploadAppendRequest: ChatMediaUploadAppendRequestSchema,
+    ChatMediaUploadAppendResponse: ChatMediaUploadAppendResponseSchema,
+    ChatMediaUploadAppendResponseData: ChatMediaUploadAppendResponseDataSchema,
+    ChatMediaUploadFinalizeRequest: ChatMediaUploadFinalizeRequestSchema,
+    ChatMediaUploadFinalizeResponse: ChatMediaUploadFinalizeResponseSchema,
+    ChatMediaUploadFinalizeResponseData: ChatMediaUploadFinalizeResponseDataSchema,
+    ChatMediaUploadInitializeRequest: ChatMediaUploadInitializeRequestSchema,
+    ChatMediaUploadInitializeResponse: ChatMediaUploadInitializeResponseSchema,
+    ChatMediaUploadInitializeResponseData: ChatMediaUploadInitializeResponseDataSchema,
+    ChatMessageEvent: ChatMessageEventSchema,
+    ChatMessageRequest: ChatMessageRequestSchema,
+    ChatMessageRequestConversationKeyEvents: ChatMessageRequestConversationKeyEventsSchema,
+    ChatMessageRequestDetail: ChatMessageRequestDetailSchema,
+    ChatMessageRequestDetailConversationKeyEvents:
+      ChatMessageRequestDetailConversationKeyEventsSchema,
+    ChatMessageRequestDetailMessageEvents: ChatMessageRequestDetailMessageEventsSchema,
+    ChatMessageRequestMessageEvents: ChatMessageRequestMessageEventsSchema,
+    ChatMessageRequestSocialProofUserIds: ChatMessageRequestSocialProofUserIdsSchema,
+    ChatPermissionsUnavailableProblem: ChatPermissionsUnavailableProblemSchema,
+    ChatPinnedMessage: ChatPinnedMessageSchema,
+    ChatSettings: ChatSettingsSchema,
+    ChatSettingsAvSettings: ChatSettingsAvSettingsSchema,
+    Community: CommunitySchema,
+    ComplianceJob: ComplianceJobSchema,
+    Connection: ConnectionSchema,
+    CountryCode: CountryCodeSchema,
+    CreateAccountActivitySubscriptionRequest: CreateAccountActivitySubscriptionRequestSchema,
+    CreateAccountActivitySubscriptionResponse: CreateAccountActivitySubscriptionResponseSchema,
+    CreateAccountActivitySubscriptionResponseData:
+      CreateAccountActivitySubscriptionResponseDataSchema,
+    CreateActivitySubscriptionFilter: CreateActivitySubscriptionFilterSchema,
+    CreateActivitySubscriptionRequest: CreateActivitySubscriptionRequestSchema,
+    CreateActivitySubscriptionResponse: CreateActivitySubscriptionResponseSchema,
+    CreateActivitySubscriptionResponseData: CreateActivitySubscriptionResponseDataSchema,
+    CreateActivitySubscriptionResponseDataSubscription:
+      CreateActivitySubscriptionResponseDataSubscriptionSchema,
+    CreateActivitySubscriptionResponseDataSubscriptionFilter:
+      CreateActivitySubscriptionResponseDataSubscriptionFilterSchema,
+    CreateBotRequest: CreateBotRequestSchema,
+    CreateBotResponse: CreateBotResponseSchema,
+    CreateBotResponseData: CreateBotResponseDataSchema,
+    CreateBroadcastRequest: CreateBroadcastRequestSchema,
+    CreateBroadcastResponse: CreateBroadcastResponseSchema,
+    CreateBroadcastResponseData: CreateBroadcastResponseDataSchema,
+    CreateCallRequest: CreateCallRequestSchema,
+    CreateCallResponse: CreateCallResponseSchema,
+    CreateCallResponseData: CreateCallResponseDataSchema,
+    CreateChatConversationActionSignatures: CreateChatConversationActionSignaturesSchema,
+    CreateChatConversationActionSignaturesMessageEventSignature:
+      CreateChatConversationActionSignaturesMessageEventSignatureSchema,
+    CreateChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      CreateChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    CreateChatConversationConversationParticipantKeys:
+      CreateChatConversationConversationParticipantKeysSchema,
+    CreateChatConversationRequest: CreateChatConversationRequestSchema,
+    CreateChatConversationResponse: CreateChatConversationResponseSchema,
+    CreateChatConversationResponseData: CreateChatConversationResponseDataSchema,
+    CreateChatGroupAdminRequestActionSignatures: CreateChatGroupAdminRequestActionSignaturesSchema,
+    CreateChatGroupAdminRequestActionSignaturesMessageEventSignature:
+      CreateChatGroupAdminRequestActionSignaturesMessageEventSignatureSchema,
+    CreateChatGroupAdminRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      CreateChatGroupAdminRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    CreateChatGroupAdminRequestRequest: CreateChatGroupAdminRequestRequestSchema,
+    CreateChatGroupAdminRequestResponse: CreateChatGroupAdminRequestResponseSchema,
+    CreateChatGroupAdminRequestResponseData: CreateChatGroupAdminRequestResponseDataSchema,
+    CreateChatGroupJoinRequestActionSignatures: CreateChatGroupJoinRequestActionSignaturesSchema,
+    CreateChatGroupJoinRequestActionSignaturesMessageEventSignature:
+      CreateChatGroupJoinRequestActionSignaturesMessageEventSignatureSchema,
+    CreateChatGroupJoinRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      CreateChatGroupJoinRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    CreateChatGroupJoinRequestRequest: CreateChatGroupJoinRequestRequestSchema,
+    CreateChatGroupJoinRequestResponse: CreateChatGroupJoinRequestResponseSchema,
+    CreateChatGroupJoinRequestResponseData: CreateChatGroupJoinRequestResponseDataSchema,
+    CreateCommunityNotesInfo: CreateCommunityNotesInfoSchema,
+    CreateCommunityNotesRequest: CreateCommunityNotesRequestSchema,
+    CreateCommunityNotesResponse: CreateCommunityNotesResponseSchema,
+    CreateCommunityNotesResponseData: CreateCommunityNotesResponseDataSchema,
+    CreateComplianceJobsRequest: CreateComplianceJobsRequestSchema,
+    CreateComplianceJobsResponse: CreateComplianceJobsResponseSchema,
+    CreateDirectMessagesByConversationIdAttachments:
+      CreateDirectMessagesByConversationIdAttachmentsSchema,
+    CreateDirectMessagesByConversationIdRequest: CreateDirectMessagesByConversationIdRequestSchema,
+    CreateDirectMessagesByConversationIdResponse:
+      CreateDirectMessagesByConversationIdResponseSchema,
+    CreateDirectMessagesByConversationIdResponseData:
+      CreateDirectMessagesByConversationIdResponseDataSchema,
+    CreateDirectMessagesByParticipantIdAttachments:
+      CreateDirectMessagesByParticipantIdAttachmentsSchema,
+    CreateDirectMessagesByParticipantIdRequest: CreateDirectMessagesByParticipantIdRequestSchema,
+    CreateDirectMessagesByParticipantIdResponse: CreateDirectMessagesByParticipantIdResponseSchema,
+    CreateDirectMessagesByParticipantIdResponseData:
+      CreateDirectMessagesByParticipantIdResponseDataSchema,
+    CreateDirectMessagesConversationMessage: CreateDirectMessagesConversationMessageSchema,
+    CreateDirectMessagesConversationMessageAttachments:
+      CreateDirectMessagesConversationMessageAttachmentsSchema,
+    CreateDirectMessagesConversationRequest: CreateDirectMessagesConversationRequestSchema,
+    CreateDirectMessagesConversationResponse: CreateDirectMessagesConversationResponseSchema,
+    CreateDirectMessagesConversationResponseData:
+      CreateDirectMessagesConversationResponseDataSchema,
+    CreateListsRequest: CreateListsRequestSchema,
+    CreateListsResponse: CreateListsResponseSchema,
+    CreateListsResponseData: CreateListsResponseDataSchema,
+    CreateMediaMetadataMetadata: CreateMediaMetadataMetadataSchema,
+    CreateMediaMetadataMetadataAllowDownloadStatus:
+      CreateMediaMetadataMetadataAllowDownloadStatusSchema,
+    CreateMediaMetadataMetadataAltText: CreateMediaMetadataMetadataAltTextSchema,
+    CreateMediaMetadataMetadataContentExpiration:
+      CreateMediaMetadataMetadataContentExpirationSchema,
+    CreateMediaMetadataMetadataDomainRestrictions:
+      CreateMediaMetadataMetadataDomainRestrictionsSchema,
+    CreateMediaMetadataMetadataFoundMediaOrigin: CreateMediaMetadataMetadataFoundMediaOriginSchema,
+    CreateMediaMetadataMetadataManagementInfo: CreateMediaMetadataMetadataManagementInfoSchema,
+    CreateMediaMetadataMetadataPreviewImage: CreateMediaMetadataMetadataPreviewImageSchema,
+    CreateMediaMetadataMetadataSharedInfo: CreateMediaMetadataMetadataSharedInfoSchema,
+    CreateMediaMetadataMetadataStickerInfo: CreateMediaMetadataMetadataStickerInfoSchema,
+    CreateMediaMetadataMetadataStickerInfoStickers:
+      CreateMediaMetadataMetadataStickerInfoStickersSchema,
+    CreateMediaMetadataMetadataUploadSource: CreateMediaMetadataMetadataUploadSourceSchema,
+    CreateMediaMetadataRequest: CreateMediaMetadataRequestSchema,
+    CreateMediaMetadataResponse: CreateMediaMetadataResponseSchema,
+    CreateMediaMetadataResponseData: CreateMediaMetadataResponseDataSchema,
+    CreateMediaSubtitlesRequest: CreateMediaSubtitlesRequestSchema,
+    CreateMediaSubtitlesResponse: CreateMediaSubtitlesResponseSchema,
+    CreateMediaSubtitlesResponseData: CreateMediaSubtitlesResponseDataSchema,
+    CreateMediaSubtitlesSubtitles: CreateMediaSubtitlesSubtitlesSchema,
+    CreatePostDraftClip: CreatePostDraftClipSchema,
+    CreatePostDraftEditOptions: CreatePostDraftEditOptionsSchema,
+    CreatePostDraftGeo: CreatePostDraftGeoSchema,
+    CreatePostDraftMedia: CreatePostDraftMediaSchema,
+    CreatePostDraftMediaCallToActions: CreatePostDraftMediaCallToActionsSchema,
+    CreatePostDraftMediaCallToActionsAppInstall: CreatePostDraftMediaCallToActionsAppInstallSchema,
+    CreatePostDraftMediaCallToActionsVisitSite: CreatePostDraftMediaCallToActionsVisitSiteSchema,
+    CreatePostDraftMediaCallToActionsWatchNow: CreatePostDraftMediaCallToActionsWatchNowSchema,
+    CreatePostDraftPoll: CreatePostDraftPollSchema,
+    CreatePostDraftReply: CreatePostDraftReplySchema,
+    CreatePostDraftRequest: CreatePostDraftRequestSchema,
+    CreatePostDraftResponse: CreatePostDraftResponseSchema,
+    CreatePostDraftResponseData: CreatePostDraftResponseDataSchema,
+    CreatePostsClip: CreatePostsClipSchema,
+    CreatePostsEditOptions: CreatePostsEditOptionsSchema,
+    CreatePostsGeo: CreatePostsGeoSchema,
+    CreatePostsMedia: CreatePostsMediaSchema,
+    CreatePostsMediaCallToActions: CreatePostsMediaCallToActionsSchema,
+    CreatePostsMediaCallToActionsAppInstall: CreatePostsMediaCallToActionsAppInstallSchema,
+    CreatePostsMediaCallToActionsVisitSite: CreatePostsMediaCallToActionsVisitSiteSchema,
+    CreatePostsMediaCallToActionsWatchNow: CreatePostsMediaCallToActionsWatchNowSchema,
+    CreatePostsPoll: CreatePostsPollSchema,
+    CreatePostsReply: CreatePostsReplySchema,
+    CreatePostsRequest: CreatePostsRequestSchema,
+    CreatePostsResponse: CreatePostsResponseSchema,
+    CreatePostsResponseData: CreatePostsResponseDataSchema,
+    CreateScheduledBroadcastRecurrence: CreateScheduledBroadcastRecurrenceSchema,
+    CreateScheduledBroadcastRequest: CreateScheduledBroadcastRequestSchema,
+    CreateScheduledBroadcastResponse: CreateScheduledBroadcastResponseSchema,
+    CreateScheduledBroadcastResponseData: CreateScheduledBroadcastResponseDataSchema,
+    CreateSourceRequest: CreateSourceRequestSchema,
+    CreateSourceResponse: CreateSourceResponseSchema,
+    CreateSourceResponseData: CreateSourceResponseDataSchema,
+    CreateUserBroadcastRequest: CreateUserBroadcastRequestSchema,
+    CreateUserBroadcastResponse: CreateUserBroadcastResponseSchema,
+    CreateUserBroadcastResponseData: CreateUserBroadcastResponseDataSchema,
+    CreateUserBroadcastResponseDataBroadcast: CreateUserBroadcastResponseDataBroadcastSchema,
+    CreateUserBroadcastResponseDataVideoAccess: CreateUserBroadcastResponseDataVideoAccessSchema,
+    CreateUserSourceRequest: CreateUserSourceRequestSchema,
+    CreateUserSourceResponse: CreateUserSourceResponseSchema,
+    CreateUserSourceResponseData: CreateUserSourceResponseDataSchema,
+    CreateUserSourceResponseDataSource: CreateUserSourceResponseDataSourceSchema,
+    CreateUserSourceResponseDataSourceCreationOrigin:
+      CreateUserSourceResponseDataSourceCreationOriginSchema,
+    CreateUserSourceResponseDataSourceVideoService:
+      CreateUserSourceResponseDataSourceVideoServiceSchema,
+    CreateUsersBookmarkFolderRequest: CreateUsersBookmarkFolderRequestSchema,
+    CreateUsersBookmarkFolderResponse: CreateUsersBookmarkFolderResponseSchema,
+    CreateUsersBookmarkFolderResponseData: CreateUsersBookmarkFolderResponseDataSchema,
+    CreateUsersBookmarkRequest: CreateUsersBookmarkRequestSchema,
+    CreateUsersBookmarkResponse: CreateUsersBookmarkResponseSchema,
+    CreateWebhookReplayJobRequest: CreateWebhookReplayJobRequestSchema,
+    CreateWebhookReplayJobResponse: CreateWebhookReplayJobResponseSchema,
+    CreateWebhookReplayJobResponseData: CreateWebhookReplayJobResponseDataSchema,
+    CreateWebhooksRequest: CreateWebhooksRequestSchema,
+    CreateWebhooksResponse: CreateWebhooksResponseSchema,
+    CreateWebhooksResponseData: CreateWebhooksResponseDataSchema,
+    CreateWebhooksStreamLinkResponse: CreateWebhooksStreamLinkResponseSchema,
+    CreateWebhooksStreamLinkResponseData: CreateWebhooksStreamLinkResponseDataSchema,
+    DeleteAccountActivitySubscriptionResponse: DeleteAccountActivitySubscriptionResponseSchema,
+    DeleteAccountActivitySubscriptionResponseData:
+      DeleteAccountActivitySubscriptionResponseDataSchema,
+    DeleteActivitySubscriptionResponse: DeleteActivitySubscriptionResponseSchema,
+    DeleteActivitySubscriptionResponseData: DeleteActivitySubscriptionResponseDataSchema,
+    DeleteActivitySubscriptionsByIdsResponse: DeleteActivitySubscriptionsByIdsResponseSchema,
+    DeleteAllConnectionsResponse: DeleteAllConnectionsResponseSchema,
+    DeleteAllConnectionsResponseData: DeleteAllConnectionsResponseDataSchema,
+    DeleteAllConnectionsResponseDataResults: DeleteAllConnectionsResponseDataResultsSchema,
+    DeleteBotResponse: DeleteBotResponseSchema,
+    DeleteBotResponseData: DeleteBotResponseDataSchema,
+    DeleteBroadcastChatMessageResponse: DeleteBroadcastChatMessageResponseSchema,
+    DeleteBroadcastChatMessageResponseData: DeleteBroadcastChatMessageResponseDataSchema,
+    DeleteBroadcastResponse: DeleteBroadcastResponseSchema,
+    DeleteBroadcastResponseData: DeleteBroadcastResponseDataSchema,
+    DeleteChatConversationActionSignatures: DeleteChatConversationActionSignaturesSchema,
+    DeleteChatConversationActionSignaturesMessageEventSignature:
+      DeleteChatConversationActionSignaturesMessageEventSignatureSchema,
+    DeleteChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      DeleteChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    DeleteChatConversationLegacyActionSignatures:
+      DeleteChatConversationLegacyActionSignaturesSchema,
+    DeleteChatConversationLegacyActionSignaturesMessageEventSignature:
+      DeleteChatConversationLegacyActionSignaturesMessageEventSignatureSchema,
+    DeleteChatConversationLegacyActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      DeleteChatConversationLegacyActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    DeleteChatConversationLegacyRequest: DeleteChatConversationLegacyRequestSchema,
+    DeleteChatConversationLegacyResponse: DeleteChatConversationLegacyResponseSchema,
+    DeleteChatConversationLegacyResponseData: DeleteChatConversationLegacyResponseDataSchema,
+    DeleteChatConversationMessageTtlActionSignatures:
+      DeleteChatConversationMessageTtlActionSignaturesSchema,
+    DeleteChatConversationMessageTtlActionSignaturesMessageEventSignature:
+      DeleteChatConversationMessageTtlActionSignaturesMessageEventSignatureSchema,
+    DeleteChatConversationMessageTtlActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      DeleteChatConversationMessageTtlActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    DeleteChatConversationMessageTtlRequest: DeleteChatConversationMessageTtlRequestSchema,
+    DeleteChatConversationMessageTtlResponse: DeleteChatConversationMessageTtlResponseSchema,
+    DeleteChatConversationMessageTtlResponseData:
+      DeleteChatConversationMessageTtlResponseDataSchema,
+    DeleteChatConversationRequest: DeleteChatConversationRequestSchema,
+    DeleteChatConversationResponse: DeleteChatConversationResponseSchema,
+    DeleteChatConversationResponseData: DeleteChatConversationResponseDataSchema,
+    DeleteChatMessagesActionSignatures: DeleteChatMessagesActionSignaturesSchema,
+    DeleteChatMessagesActionSignaturesMessageEventSignature:
+      DeleteChatMessagesActionSignaturesMessageEventSignatureSchema,
+    DeleteChatMessagesActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      DeleteChatMessagesActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    DeleteChatMessagesRequest: DeleteChatMessagesRequestSchema,
+    DeleteChatMessagesResponse: DeleteChatMessagesResponseSchema,
+    DeleteChatMessagesResponseData: DeleteChatMessagesResponseDataSchema,
+    DeleteCommunityNotesResponse: DeleteCommunityNotesResponseSchema,
+    DeleteCommunityNotesResponseData: DeleteCommunityNotesResponseDataSchema,
+    DeleteComplianceJobsByIdResponse: DeleteComplianceJobsByIdResponseSchema,
+    DeleteConnectionsByEndpointResponse: DeleteConnectionsByEndpointResponseSchema,
+    DeleteConnectionsByEndpointResponseData: DeleteConnectionsByEndpointResponseDataSchema,
+    DeleteConnectionsByEndpointResponseDataResults:
+      DeleteConnectionsByEndpointResponseDataResultsSchema,
+    DeleteConnectionsByUuidsRequest: DeleteConnectionsByUuidsRequestSchema,
+    DeleteConnectionsByUuidsResponse: DeleteConnectionsByUuidsResponseSchema,
+    DeleteConnectionsByUuidsResponseData: DeleteConnectionsByUuidsResponseDataSchema,
+    DeleteConnectionsByUuidsResponseDataResults: DeleteConnectionsByUuidsResponseDataResultsSchema,
+    DeleteDirectMessagesEventsResponse: DeleteDirectMessagesEventsResponseSchema,
+    DeleteDirectMessagesEventsResponseData: DeleteDirectMessagesEventsResponseDataSchema,
+    DeleteListsResponse: DeleteListsResponseSchema,
+    DeleteListsResponseData: DeleteListsResponseDataSchema,
+    DeleteMediaSubtitlesRequest: DeleteMediaSubtitlesRequestSchema,
+    DeleteMediaSubtitlesResponse: DeleteMediaSubtitlesResponseSchema,
+    DeleteMediaSubtitlesResponseData: DeleteMediaSubtitlesResponseDataSchema,
+    DeletePostDraftResponse: DeletePostDraftResponseSchema,
+    DeletePostDraftResponseData: DeletePostDraftResponseDataSchema,
+    DeletePostsResponse: DeletePostsResponseSchema,
+    DeletePostsResponseData: DeletePostsResponseDataSchema,
+    DeleteScheduledBroadcastResponse: DeleteScheduledBroadcastResponseSchema,
+    DeleteScheduledBroadcastResponseData: DeleteScheduledBroadcastResponseDataSchema,
+    DeleteSourceResponse: DeleteSourceResponseSchema,
+    DeleteSourceResponseData: DeleteSourceResponseDataSchema,
+    DeleteUserBroadcastResponse: DeleteUserBroadcastResponseSchema,
+    DeleteUserBroadcastResponseData: DeleteUserBroadcastResponseDataSchema,
+    DeleteUserSourceResponse: DeleteUserSourceResponseSchema,
+    DeleteUserSourceResponseData: DeleteUserSourceResponseDataSchema,
+    DeleteUsersBookmarkResponse: DeleteUsersBookmarkResponseSchema,
+    DeleteUsersBookmarkResponseData: DeleteUsersBookmarkResponseDataSchema,
+    DeleteWebhooksResponse: DeleteWebhooksResponseSchema,
+    DeleteWebhooksResponseData: DeleteWebhooksResponseDataSchema,
+    DeleteWebhooksStreamLinkResponse: DeleteWebhooksStreamLinkResponseSchema,
+    DeleteWebhooksStreamLinkResponseData: DeleteWebhooksStreamLinkResponseDataSchema,
+    DisableChatGroupInviteActionSignatures: DisableChatGroupInviteActionSignaturesSchema,
+    DisableChatGroupInviteActionSignaturesMessageEventSignature:
+      DisableChatGroupInviteActionSignaturesMessageEventSignatureSchema,
+    DisableChatGroupInviteActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      DisableChatGroupInviteActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    DisableChatGroupInviteRequest: DisableChatGroupInviteRequestSchema,
+    DisableChatGroupInviteResponse: DisableChatGroupInviteResponseSchema,
+    DisableChatGroupInviteResponseData: DisableChatGroupInviteResponseDataSchema,
+    DisallowedResourceProblem: DisallowedResourceProblemSchema,
+    DmBadAttachmentProblem: DmBadAttachmentProblemSchema,
+    DmBadCtaProblem: DmBadCtaProblemSchema,
+    DmBadCustomProfileProblem: DmBadCustomProfileProblemSchema,
+    DmBadMediaProblem: DmBadMediaProblemSchema,
+    DmBadQuickReplyProblem: DmBadQuickReplyProblemSchema,
+    DmBadUrlProblem: DmBadUrlProblemSchema,
+    DmConversationNameTooLongProblem: DmConversationNameTooLongProblemSchema,
+    DmConversationNotFoundProblem: DmConversationNotFoundProblemSchema,
+    DmDuplicateProblem: DmDuplicateProblemSchema,
+    DmEvent: DmEventSchema,
+    DmEventAttachments: DmEventAttachmentsSchema,
+    DmEventEntities: DmEventEntitiesSchema,
+    DmEventReferencedPosts: DmEventReferencedPostsSchema,
+    DmInactiveDeviceProblem: DmInactiveDeviceProblemSchema,
+    DmNotDeliveredProblem: DmNotDeliveredProblemSchema,
+    DmNotFoundProblem: DmNotFoundProblemSchema,
+    DmNotOwnerProblem: DmNotOwnerProblemSchema,
+    DmParticipantNotAddedProblem: DmParticipantNotAddedProblemSchema,
+    DmParticipantNotFoundProblem: DmParticipantNotFoundProblemSchema,
+    DmParticipantRestrictedProblem: DmParticipantRestrictedProblemSchema,
+    DmParticipantUnavailableProblem: DmParticipantUnavailableProblemSchema,
+    DmRateLimitedProblem: DmRateLimitedProblemSchema,
+    DmRecipientBlocksSenderProblem: DmRecipientBlocksSenderProblemSchema,
+    DmRecipientCannotReceiveProblem: DmRecipientCannotReceiveProblemSchema,
+    DmRecipientEncryptedUnavailableProblem: DmRecipientEncryptedUnavailableProblemSchema,
+    DmRecipientNotAcceptingProblem: DmRecipientNotAcceptingProblemSchema,
+    DmRecipientNotFoundProblem: DmRecipientNotFoundProblemSchema,
+    DmRecipientRestrictsGroupsProblem: DmRecipientRestrictsGroupsProblemSchema,
+    DmRecipientUnavailableProblem: DmRecipientUnavailableProblemSchema,
+    DmRequestInProgressProblem: DmRequestInProgressProblemSchema,
+    DmSafetyLimitedProblem: DmSafetyLimitedProblemSchema,
+    DmSafetyRejectedProblem: DmSafetyRejectedProblemSchema,
+    DmSenderBlocksRecipientProblem: DmSenderBlocksRecipientProblemSchema,
+    DmSenderDeclinedDmsProblem: DmSenderDeclinedDmsProblemSchema,
+    DmSenderDmsClosedProblem: DmSenderDmsClosedProblemSchema,
+    DmSenderEncryptedUnavailableProblem: DmSenderEncryptedUnavailableProblemSchema,
+    DmSenderNotInConversationProblem: DmSenderNotInConversationProblemSchema,
+    DmSenderNotPermittedProblem: DmSenderNotPermittedProblemSchema,
+    DmSenderNotVerifiedProblem: DmSenderNotVerifiedProblemSchema,
+    DmSenderPhoneRequiredProblem: DmSenderPhoneRequiredProblemSchema,
+    DmSenderReadOnlyProblem: DmSenderReadOnlyProblemSchema,
+    DmSenderUnavailableProblem: DmSenderUnavailableProblemSchema,
+    DmTextEmptyProblem: DmTextEmptyProblemSchema,
+    DmTextTooLongProblem: DmTextTooLongProblemSchema,
+    DmTooFewParticipantsProblem: DmTooFewParticipantsProblemSchema,
+    DmTooManyParticipantsProblem: DmTooManyParticipantsProblemSchema,
+    DmUnsupportedMessageProblem: DmUnsupportedMessageProblemSchema,
+    DuplicateRuleProblem: DuplicateRuleProblemSchema,
+    EnableChatGroupInviteActionSignatures: EnableChatGroupInviteActionSignaturesSchema,
+    EnableChatGroupInviteActionSignaturesMessageEventSignature:
+      EnableChatGroupInviteActionSignaturesMessageEventSignatureSchema,
+    EnableChatGroupInviteActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      EnableChatGroupInviteActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    EnableChatGroupInviteRequest: EnableChatGroupInviteRequestSchema,
+    EnableChatGroupInviteResponse: EnableChatGroupInviteResponseSchema,
+    EnableChatGroupInviteResponseData: EnableChatGroupInviteResponseDataSchema,
+    EncryptionRequiredProblem: EncryptionRequiredProblemSchema,
+    EnsureAccountRequest: EnsureAccountRequestSchema,
+    EnsureAccountResponse: EnsureAccountResponseSchema,
+    EnsureAccountResponseData: EnsureAccountResponseDataSchema,
+    Error: ErrorSchema,
+    EvaluateCommunityNotesRequest: EvaluateCommunityNotesRequestSchema,
+    EvaluateCommunityNotesResponse: EvaluateCommunityNotesResponseSchema,
+    EvaluateCommunityNotesResponseData: EvaluateCommunityNotesResponseDataSchema,
+    Expansions: ExpansionsSchema,
+    FieldHydrationFailureProblem: FieldHydrationFailureProblemSchema,
+    FieldUnauthorizedProblem: FieldUnauthorizedProblemSchema,
+    FinalizeMediaUploadResponse: FinalizeMediaUploadResponseSchema,
+    FinalizeMediaUploadResponseData: FinalizeMediaUploadResponseDataSchema,
+    FinalizeMediaUploadResponseDataImage: FinalizeMediaUploadResponseDataImageSchema,
+    FinalizeMediaUploadResponseDataProcessingInfo:
+      FinalizeMediaUploadResponseDataProcessingInfoSchema,
+    FinalizeMediaUploadResponseDataVideo: FinalizeMediaUploadResponseDataVideoSchema,
+    FollowActivityResponsePayload: FollowActivityResponsePayloadSchema,
+    FollowListRequest: FollowListRequestSchema,
+    FollowListResponse: FollowListResponseSchema,
+    FollowListResponseData: FollowListResponseDataSchema,
+    FollowUserRequest: FollowUserRequestSchema,
+    FollowUserResponse: FollowUserResponseSchema,
+    FollowUserResponseData: FollowUserResponseDataSchema,
+    GetAccountActivitySubscriptionCountResponse: GetAccountActivitySubscriptionCountResponseSchema,
+    GetAccountActivitySubscriptionCountResponseData:
+      GetAccountActivitySubscriptionCountResponseDataSchema,
+    GetAccountActivitySubscriptionsResponse: GetAccountActivitySubscriptionsResponseSchema,
+    GetAccountActivitySubscriptionsResponseData: GetAccountActivitySubscriptionsResponseDataSchema,
+    GetAccountActivitySubscriptionsResponseDataSubscriptions:
+      GetAccountActivitySubscriptionsResponseDataSubscriptionsSchema,
+    GetActivitySubscriptionsResponse: GetActivitySubscriptionsResponseSchema,
+    GetActivitySubscriptionsResponseData: GetActivitySubscriptionsResponseDataSchema,
+    GetActivitySubscriptionsResponseDataFilter: GetActivitySubscriptionsResponseDataFilterSchema,
+    GetAmplifyProgramPostsResponse: GetAmplifyProgramPostsResponseSchema,
+    GetAmplifyProgramPostsResponseData: GetAmplifyProgramPostsResponseDataSchema,
+    GetAmplifyProgramResponse: GetAmplifyProgramResponseSchema,
+    GetAmplifyProgramResponseData: GetAmplifyProgramResponseDataSchema,
+    GetAmplifyProgramsResponse: GetAmplifyProgramsResponseSchema,
+    GetAmplifyProgramsResponseData: GetAmplifyProgramsResponseDataSchema,
+    GetBotsResponse: GetBotsResponseSchema,
+    GetBroadcastChatResponse: GetBroadcastChatResponseSchema,
+    GetBroadcastResponse: GetBroadcastResponseSchema,
+    GetCallResponse: GetCallResponseSchema,
+    GetChatConversationEventsResponse: GetChatConversationEventsResponseSchema,
+    GetChatConversationPinnedMessagesResponse: GetChatConversationPinnedMessagesResponseSchema,
+    GetChatConversationResponse: GetChatConversationResponseSchema,
+    GetChatConversationsResponse: GetChatConversationsResponseSchema,
+    GetChatGroupAdminRequestsResponse: GetChatGroupAdminRequestsResponseSchema,
+    GetChatGroupInviteResponse: GetChatGroupInviteResponseSchema,
+    GetChatMessageRequestResponse: GetChatMessageRequestResponseSchema,
+    GetChatMessageRequestsResponse: GetChatMessageRequestsResponseSchema,
+    GetChatModeratorsResponse: GetChatModeratorsResponseSchema,
+    GetChatMutedUsersResponse: GetChatMutedUsersResponseSchema,
+    GetChatSettingsResponse: GetChatSettingsResponseSchema,
+    GetCommunitiesByIdResponse: GetCommunitiesByIdResponseSchema,
+    GetComplianceJobsByIdResponse: GetComplianceJobsByIdResponseSchema,
+    GetComplianceJobsResponse: GetComplianceJobsResponseSchema,
+    GetConnectionHistoryResponse: GetConnectionHistoryResponseSchema,
+    GetDeveloperAccountResponse: GetDeveloperAccountResponseSchema,
+    GetDeveloperAccountResponseData: GetDeveloperAccountResponseDataSchema,
+    GetDirectMessagesEventsByConversationIdResponse:
+      GetDirectMessagesEventsByConversationIdResponseSchema,
+    GetDirectMessagesEventsByIdResponse: GetDirectMessagesEventsByIdResponseSchema,
+    GetDirectMessagesEventsByParticipantIdResponse:
+      GetDirectMessagesEventsByParticipantIdResponseSchema,
+    GetDirectMessagesEventsResponse: GetDirectMessagesEventsResponseSchema,
+    GetListsByIdResponse: GetListsByIdResponseSchema,
+    GetListsFollowersResponse: GetListsFollowersResponseSchema,
+    GetListsMembersResponse: GetListsMembersResponseSchema,
+    GetListsPostsResponse: GetListsPostsResponseSchema,
+    GetMediaAnalyticsResponse: GetMediaAnalyticsResponseSchema,
+    GetMediaByMediaKeyResponse: GetMediaByMediaKeyResponseSchema,
+    GetMediaByMediaKeysResponse: GetMediaByMediaKeysResponseSchema,
+    GetMediaLibraryCategoriesResponse: GetMediaLibraryCategoriesResponseSchema,
+    GetMediaLibraryCategoriesResponseData: GetMediaLibraryCategoriesResponseDataSchema,
+    GetMediaLibraryCategoriesResponseDataAdvertiserCategories:
+      GetMediaLibraryCategoriesResponseDataAdvertiserCategoriesSchema,
+    GetMediaLibraryCategoriesResponseDataVideoCategories:
+      GetMediaLibraryCategoriesResponseDataVideoCategoriesSchema,
+    GetMediaUploadStatusResponse: GetMediaUploadStatusResponseSchema,
+    GetMediaUploadStatusResponseData: GetMediaUploadStatusResponseDataSchema,
+    GetMediaUploadStatusResponseDataImage: GetMediaUploadStatusResponseDataImageSchema,
+    GetMediaUploadStatusResponseDataProcessingInfo:
+      GetMediaUploadStatusResponseDataProcessingInfoSchema,
+    GetMediaUploadStatusResponseDataVideo: GetMediaUploadStatusResponseDataVideoSchema,
+    GetNewsResponse: GetNewsResponseSchema,
+    GetPostDraftsResponse: GetPostDraftsResponseSchema,
+    GetPostDraftsResponseData: GetPostDraftsResponseDataSchema,
+    GetPostDraftsResponseDataMedia: GetPostDraftsResponseDataMediaSchema,
+    GetPostDraftsResponseDataReply: GetPostDraftsResponseDataReplySchema,
+    GetPostDraftsResponseDataThread: GetPostDraftsResponseDataThreadSchema,
+    GetPostDraftsResponseDataThreadMedia: GetPostDraftsResponseDataThreadMediaSchema,
+    GetPostsAnalyticsResponse: GetPostsAnalyticsResponseSchema,
+    GetPostsByIdResponse: GetPostsByIdResponseSchema,
+    GetPostsByIdsResponse: GetPostsByIdsResponseSchema,
+    GetPostsCountsAllResponse: GetPostsCountsAllResponseSchema,
+    GetPostsCountsAllResponseData: GetPostsCountsAllResponseDataSchema,
+    GetPostsCountsRecentResponse: GetPostsCountsRecentResponseSchema,
+    GetPostsCountsRecentResponseData: GetPostsCountsRecentResponseDataSchema,
+    GetPostsLikingUsersResponse: GetPostsLikingUsersResponseSchema,
+    GetPostsQuotedPostsResponse: GetPostsQuotedPostsResponseSchema,
+    GetPostsRepostedByResponse: GetPostsRepostedByResponseSchema,
+    GetPostsRepostsResponse: GetPostsRepostsResponseSchema,
+    GetRegionResponse: GetRegionResponseSchema,
+    GetRuleCountsResponse: GetRuleCountsResponseSchema,
+    GetRuleCountsResponseData: GetRuleCountsResponseDataSchema,
+    GetRuleCountsResponseDataAllProjectClientApps:
+      GetRuleCountsResponseDataAllProjectClientAppsSchema,
+    GetRuleCountsResponseDataClientAppRulesCount:
+      GetRuleCountsResponseDataClientAppRulesCountSchema,
+    GetRulesResponse: GetRulesResponseSchema,
+    GetRulesResponseData: GetRulesResponseDataSchema,
+    GetScheduledBroadcastResponse: GetScheduledBroadcastResponseSchema,
+    GetScheduledBroadcastResponseData: GetScheduledBroadcastResponseDataSchema,
+    GetScheduledCallResponse: GetScheduledCallResponseSchema,
+    GetSourceResponse: GetSourceResponseSchema,
+    GetSourceResponseData: GetSourceResponseDataSchema,
+    GetSourceStreamKeyResponse: GetSourceStreamKeyResponseSchema,
+    GetSourceStreamKeyResponseData: GetSourceStreamKeyResponseDataSchema,
+    GetSpacesBuyersResponse: GetSpacesBuyersResponseSchema,
+    GetSpacesByCreatorIdsResponse: GetSpacesByCreatorIdsResponseSchema,
+    GetSpacesByIdResponse: GetSpacesByIdResponseSchema,
+    GetSpacesByIdsResponse: GetSpacesByIdsResponseSchema,
+    GetSpacesPostsResponse: GetSpacesPostsResponseSchema,
+    GetTrendsByWoeidResponse: GetTrendsByWoeidResponseSchema,
+    GetTrendsLocationsResponse: GetTrendsLocationsResponseSchema,
+    GetTrendsPersonalizedTrendsResponse: GetTrendsPersonalizedTrendsResponseSchema,
+    GetUsageCreditsResponse: GetUsageCreditsResponseSchema,
+    GetUsageCreditsResponseData: GetUsageCreditsResponseDataSchema,
+    GetUsageCreditsResponseDataFreeGrants: GetUsageCreditsResponseDataFreeGrantsSchema,
+    GetUsageResponse: GetUsageResponseSchema,
+    GetUserBroadcastResponse: GetUserBroadcastResponseSchema,
+    GetUserBroadcastResponseData: GetUserBroadcastResponseDataSchema,
+    GetUserBroadcastResponseDataBroadcast: GetUserBroadcastResponseDataBroadcastSchema,
+    GetUserSourceResponse: GetUserSourceResponseSchema,
+    GetUserSourceResponseData: GetUserSourceResponseDataSchema,
+    GetUserSourceResponseDataSource: GetUserSourceResponseDataSourceSchema,
+    GetUserSourceResponseDataSourceCreationOrigin:
+      GetUserSourceResponseDataSourceCreationOriginSchema,
+    GetUserSourceResponseDataSourceVideoService: GetUserSourceResponseDataSourceVideoServiceSchema,
+    GetUsersAffiliatesResponse: GetUsersAffiliatesResponseSchema,
+    GetUsersBlockingResponse: GetUsersBlockingResponseSchema,
+    GetUsersBookmarkFoldersResponse: GetUsersBookmarkFoldersResponseSchema,
+    GetUsersBookmarkFoldersResponseData: GetUsersBookmarkFoldersResponseDataSchema,
+    GetUsersBookmarksByFolderIdResponse: GetUsersBookmarksByFolderIdResponseSchema,
+    GetUsersBookmarksResponse: GetUsersBookmarksResponseSchema,
+    GetUsersByIdResponse: GetUsersByIdResponseSchema,
+    GetUsersByIdsResponse: GetUsersByIdsResponseSchema,
+    GetUsersByUsernameResponse: GetUsersByUsernameResponseSchema,
+    GetUsersByUsernamesResponse: GetUsersByUsernamesResponseSchema,
+    GetUsersFollowedListsResponse: GetUsersFollowedListsResponseSchema,
+    GetUsersFollowersResponse: GetUsersFollowersResponseSchema,
+    GetUsersFollowingResponse: GetUsersFollowingResponseSchema,
+    GetUsersLikedPostsResponse: GetUsersLikedPostsResponseSchema,
+    GetUsersListMembershipsResponse: GetUsersListMembershipsResponseSchema,
+    GetUsersMeFollowersResponse: GetUsersMeFollowersResponseSchema,
+    GetUsersMeFollowingResponse: GetUsersMeFollowingResponseSchema,
+    GetUsersMeResponse: GetUsersMeResponseSchema,
+    GetUsersMentionsResponse: GetUsersMentionsResponseSchema,
+    GetUsersMutingResponse: GetUsersMutingResponseSchema,
+    GetUsersOwnedListsResponse: GetUsersOwnedListsResponseSchema,
+    GetUsersPinnedListsResponse: GetUsersPinnedListsResponseSchema,
+    GetUsersPostsResponse: GetUsersPostsResponseSchema,
+    GetUsersPublicKeyResponse: GetUsersPublicKeyResponseSchema,
+    GetUsersPublicKeysResponse: GetUsersPublicKeysResponseSchema,
+    GetUsersRepostsOfMeResponse: GetUsersRepostsOfMeResponseSchema,
+    GetUsersTimelineResponse: GetUsersTimelineResponseSchema,
+    GetWebhooksResponse: GetWebhooksResponseSchema,
+    GetWebhooksStreamLinksResponse: GetWebhooksStreamLinksResponseSchema,
+    GetWebhooksStreamLinksResponseData: GetWebhooksStreamLinksResponseDataSchema,
+    GoLiveScheduledBroadcastResponse: GoLiveScheduledBroadcastResponseSchema,
+    GoLiveScheduledBroadcastResponseData: GoLiveScheduledBroadcastResponseDataSchema,
+    HidePostsReplyRequest: HidePostsReplyRequestSchema,
+    HidePostsReplyResponse: HidePostsReplyResponseSchema,
+    HidePostsReplyResponseData: HidePostsReplyResponseDataSchema,
+    InitializeChatGroupResponse: InitializeChatGroupResponseSchema,
+    InitializeChatGroupResponseData: InitializeChatGroupResponseDataSchema,
+    InitializeMediaUploadRequest: InitializeMediaUploadRequestSchema,
+    InitializeMediaUploadResponse: InitializeMediaUploadResponseSchema,
+    InitializeMediaUploadResponseData: InitializeMediaUploadResponseDataSchema,
+    InternalErrorProblem: InternalErrorProblemSchema,
+    InvalidRequestProblem: InvalidRequestProblemSchema,
+    InvalidRuleProblem: InvalidRuleProblemSchema,
+    JoinCallMedia: JoinCallMediaSchema,
+    JoinCallMediaAudio: JoinCallMediaAudioSchema,
+    JoinCallRequest: JoinCallRequestSchema,
+    JoinCallResponse: JoinCallResponseSchema,
+    JoinCallResponseData: JoinCallResponseDataSchema,
+    JoinCallResponseDataCall: JoinCallResponseDataCallSchema,
+    Keyword: KeywordSchema,
+    LeaveCallResponse: LeaveCallResponseSchema,
+    LeaveCallResponseData: LeaveCallResponseDataSchema,
+    LikeComplianceSchema: LikeComplianceSchemaSchema,
+    LikeId: LikeIdSchema,
+    LikePostRequest: LikePostRequestSchema,
+    LikePostResponse: LikePostResponseSchema,
+    LikePostResponseData: LikePostResponseDataSchema,
+    LikeWithPostAuthor: LikeWithPostAuthorSchema,
+    List: ListSchema,
+    ListBroadcastsResponse: ListBroadcastsResponseSchema,
+    ListFollowerCount: ListFollowerCountSchema,
+    ListLiveCategoriesResponse: ListLiveCategoriesResponseSchema,
+    ListLiveCategoriesResponseData: ListLiveCategoriesResponseDataSchema,
+    ListMemberCount: ListMemberCountSchema,
+    ListScheduledBroadcastsResponse: ListScheduledBroadcastsResponseSchema,
+    ListScheduledBroadcastsResponseData: ListScheduledBroadcastsResponseDataSchema,
+    ListScheduledCallsResponse: ListScheduledCallsResponseSchema,
+    ListSourcesResponse: ListSourcesResponseSchema,
+    ListSourcesResponseData: ListSourcesResponseDataSchema,
+    ListUserBroadcastsResponse: ListUserBroadcastsResponseSchema,
+    ListUserBroadcastsResponseData: ListUserBroadcastsResponseDataSchema,
+    ListUserBroadcastsResponseDataBroadcasts: ListUserBroadcastsResponseDataBroadcastsSchema,
+    ListUserBroadcastsResponseDataNextToken: ListUserBroadcastsResponseDataNextTokenSchema,
+    ListUserSourcesResponse: ListUserSourcesResponseSchema,
+    ListUserSourcesResponseData: ListUserSourcesResponseDataSchema,
+    ListUserSourcesResponseDataSources: ListUserSourcesResponseDataSourcesSchema,
+    ListUserSourcesResponseDataSourcesCreationOrigin:
+      ListUserSourcesResponseDataSourcesCreationOriginSchema,
+    ListUserSourcesResponseDataSourcesVideoService:
+      ListUserSourcesResponseDataSourcesVideoServiceSchema,
+    MarkChatConversationReadActionSignatures: MarkChatConversationReadActionSignaturesSchema,
+    MarkChatConversationReadActionSignaturesMessageEventSignature:
+      MarkChatConversationReadActionSignaturesMessageEventSignatureSchema,
+    MarkChatConversationReadActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      MarkChatConversationReadActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    MarkChatConversationReadRequest: MarkChatConversationReadRequestSchema,
+    MarkChatConversationReadResponse: MarkChatConversationReadResponseSchema,
+    MarkChatConversationReadResponseData: MarkChatConversationReadResponseDataSchema,
+    MarkChatConversationUnreadResponse: MarkChatConversationUnreadResponseSchema,
+    MarkChatConversationUnreadResponseData: MarkChatConversationUnreadResponseDataSchema,
+    Media: MediaSchema,
+    MediaAnalytics: MediaAnalyticsSchema,
+    MediaAnalyticsTimestampedMetrics: MediaAnalyticsTimestampedMetricsSchema,
+    MediaNonPublicMetrics: MediaNonPublicMetricsSchema,
+    MediaOrganicMetrics: MediaOrganicMetricsSchema,
+    MediaPromotedMetrics: MediaPromotedMetricsSchema,
+    MediaPublicMetrics: MediaPublicMetricsSchema,
+    MediaRevenue: MediaRevenueSchema,
+    MediaUploadRequest: MediaUploadRequestSchema,
+    MediaUploadResponse: MediaUploadResponseSchema,
+    MediaUploadResponseData: MediaUploadResponseDataSchema,
+    MediaUploadResponseDataImage: MediaUploadResponseDataImageSchema,
+    MediaUploadResponseDataProcessingInfo: MediaUploadResponseDataProcessingInfoSchema,
+    MediaUploadResponseDataVideo: MediaUploadResponseDataVideoSchema,
+    MediaVariants: MediaVariantsSchema,
+    MessageRequestNotSupportedProblem: MessageRequestNotSupportedProblemSchema,
+    MuteBroadcastChatUserRequest: MuteBroadcastChatUserRequestSchema,
+    MuteBroadcastChatUserResponse: MuteBroadcastChatUserResponseSchema,
+    MuteBroadcastChatUserResponseData: MuteBroadcastChatUserResponseDataSchema,
+    MuteChatConversationActionSignatures: MuteChatConversationActionSignaturesSchema,
+    MuteChatConversationActionSignaturesMessageEventSignature:
+      MuteChatConversationActionSignaturesMessageEventSignatureSchema,
+    MuteChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      MuteChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    MuteChatConversationRequest: MuteChatConversationRequestSchema,
+    MuteChatConversationResponse: MuteChatConversationResponseSchema,
+    MuteChatConversationResponseData: MuteChatConversationResponseDataSchema,
+    MuteChatUserRequest: MuteChatUserRequestSchema,
+    MuteChatUserResponse: MuteChatUserResponseSchema,
+    MuteChatUserResponseData: MuteChatUserResponseDataSchema,
+    MuteUserRequest: MuteUserRequestSchema,
+    MuteUserResponse: MuteUserResponseSchema,
+    MuteUserResponseData: MuteUserResponseDataSchema,
+    News: NewsSchema,
+    NewsActivityResponsePayload: NewsActivityResponsePayloadSchema,
+    NewsClusterPostsResults: NewsClusterPostsResultsSchema,
+    NotAuthorizedForFieldProblem: NotAuthorizedForFieldProblemSchema,
+    NotAuthorizedForResourceProblem: NotAuthorizedForResourceProblemSchema,
+    Note: NoteSchema,
+    NoteInfo: NoteInfoSchema,
+    NoteScoringStatus: NoteScoringStatusSchema,
+    NoteTestResult: NoteTestResultSchema,
+    PersonalizedTrend: PersonalizedTrendSchema,
+    PinListRequest: PinListRequestSchema,
+    PinListResponse: PinListResponseSchema,
+    PinListResponseData: PinListResponseDataSchema,
+    Place: PlaceSchema,
+    PlaceContainedWithin: PlaceContainedWithinSchema,
+    PlaceGeo: PlaceGeoSchema,
+    Poll: PollSchema,
+    PollOptions: PollOptionsSchema,
+    Post: PostSchema,
+    PostAttachments: PostAttachmentsSchema,
+    PostComplianceData: PostComplianceDataSchema,
+    PostComplianceSchema: PostComplianceSchemaSchema,
+    PostContextAnnotations: PostContextAnnotationsSchema,
+    PostDeleteActivityResponsePayload: PostDeleteActivityResponsePayloadSchema,
+    PostDeleteComplianceSchema: PostDeleteComplianceSchemaSchema,
+    PostDisplayTextRange: PostDisplayTextRangeSchema,
+    PostDropComplianceSchema: PostDropComplianceSchemaSchema,
+    PostEditComplianceObjectSchema: PostEditComplianceObjectSchemaSchema,
+    PostEditComplianceSchema: PostEditComplianceSchemaSchema,
+    PostEditControls: PostEditControlsSchema,
+    PostEntities: PostEntitiesSchema,
+    PostGeo: PostGeoSchema,
+    PostId: PostIdSchema,
+    PostLabelData: PostLabelDataSchema,
+    PostMatchedMediaNotes: PostMatchedMediaNotesSchema,
+    PostMediaMetadata: PostMediaMetadataSchema,
+    PostNotePost: PostNotePostSchema,
+    PostNoteRequestSuggestions: PostNoteRequestSuggestionsSchema,
+    PostNotice: PostNoticeSchema,
+    PostNoticeSchema: PostNoticeSchemaSchema,
+    PostPublicMetrics: PostPublicMetricsSchema,
+    PostReferencedPosts: PostReferencedPostsSchema,
+    PostScopes: PostScopesSchema,
+    PostSuggestedSourceLinks: PostSuggestedSourceLinksSchema,
+    PostSuggestedSourceLinksWithCounts: PostSuggestedSourceLinksWithCountsSchema,
+    PostTakedownComplianceSchema: PostTakedownComplianceSchemaSchema,
+    PostUndropComplianceSchema: PostUndropComplianceSchemaSchema,
+    PostUnviewable: PostUnviewableSchema,
+    PostUnviewableSchema: PostUnviewableSchemaSchema,
+    PostWithheld: PostWithheldSchema,
+    PostWithheldComplianceSchema: PostWithheldComplianceSchemaSchema,
+    Problem: ProblemSchema,
+    ProfileUpdateActivityResponsePayload: ProfileUpdateActivityResponsePayloadSchema,
+    PublicKey: PublicKeySchema,
+    RecipientNotMessageableProblem: RecipientNotMessageableProblemSchema,
+    RecipientXchatSetupRequiredProblem: RecipientXchatSetupRequiredProblemSchema,
+    RejectChatGroupAdminRequestActionSignatures: RejectChatGroupAdminRequestActionSignaturesSchema,
+    RejectChatGroupAdminRequestActionSignaturesMessageEventSignature:
+      RejectChatGroupAdminRequestActionSignaturesMessageEventSignatureSchema,
+    RejectChatGroupAdminRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      RejectChatGroupAdminRequestActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    RejectChatGroupAdminRequestRequest: RejectChatGroupAdminRequestRequestSchema,
+    RejectChatGroupAdminRequestResponse: RejectChatGroupAdminRequestResponseSchema,
+    RejectChatGroupAdminRequestResponseData: RejectChatGroupAdminRequestResponseDataSchema,
+    RejectChatGroupJoinRequestsActionSignatures: RejectChatGroupJoinRequestsActionSignaturesSchema,
+    RejectChatGroupJoinRequestsActionSignaturesMessageEventSignature:
+      RejectChatGroupJoinRequestsActionSignaturesMessageEventSignatureSchema,
+    RejectChatGroupJoinRequestsActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      RejectChatGroupJoinRequestsActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    RejectChatGroupJoinRequestsRequest: RejectChatGroupJoinRequestsRequestSchema,
+    RejectChatGroupJoinRequestsResponse: RejectChatGroupJoinRequestsResponseSchema,
+    RejectChatGroupJoinRequestsResponseData: RejectChatGroupJoinRequestsResponseDataSchema,
+    RemoveChatGroupAdminsActionSignatures: RemoveChatGroupAdminsActionSignaturesSchema,
+    RemoveChatGroupAdminsActionSignaturesMessageEventSignature:
+      RemoveChatGroupAdminsActionSignaturesMessageEventSignatureSchema,
+    RemoveChatGroupAdminsActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      RemoveChatGroupAdminsActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    RemoveChatGroupAdminsRequest: RemoveChatGroupAdminsRequestSchema,
+    RemoveChatGroupAdminsResponse: RemoveChatGroupAdminsResponseSchema,
+    RemoveChatGroupAdminsResponseData: RemoveChatGroupAdminsResponseDataSchema,
+    RemoveChatGroupMembersActionSignatures: RemoveChatGroupMembersActionSignaturesSchema,
+    RemoveChatGroupMembersActionSignaturesMessageEventSignature:
+      RemoveChatGroupMembersActionSignaturesMessageEventSignatureSchema,
+    RemoveChatGroupMembersActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      RemoveChatGroupMembersActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    RemoveChatGroupMembersGroupKeyRotationData: RemoveChatGroupMembersGroupKeyRotationDataSchema,
+    RemoveChatGroupMembersGroupKeyRotationDataConversationParticipantKeys:
+      RemoveChatGroupMembersGroupKeyRotationDataConversationParticipantKeysSchema,
+    RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundle:
+      RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundleSchema,
+    RemoveChatGroupMembersRequest: RemoveChatGroupMembersRequestSchema,
+    RemoveChatGroupMembersResponse: RemoveChatGroupMembersResponseSchema,
+    RemoveChatGroupMembersResponseData: RemoveChatGroupMembersResponseDataSchema,
+    RemoveChatModeratorResponse: RemoveChatModeratorResponseSchema,
+    RemoveChatModeratorResponseData: RemoveChatModeratorResponseDataSchema,
+    RemoveListsMemberByUserIdResponse: RemoveListsMemberByUserIdResponseSchema,
+    RemoveListsMemberByUserIdResponseData: RemoveListsMemberByUserIdResponseDataSchema,
+    RemoveMediaFromLibraryRequest: RemoveMediaFromLibraryRequestSchema,
+    RemoveMediaFromLibraryResponse: RemoveMediaFromLibraryResponseSchema,
+    RemoveMediaFromLibraryResponseData: RemoveMediaFromLibraryResponseDataSchema,
+    RepostPostRequest: RepostPostRequestSchema,
+    RepostPostResponse: RepostPostResponseSchema,
+    RepostPostResponseData: RepostPostResponseDataSchema,
+    ResourceNotFoundProblem: ResourceNotFoundProblemSchema,
+    ResourceUnavailableProblem: ResourceUnavailableProblemSchema,
+    RespondToScheduledCallRequest: RespondToScheduledCallRequestSchema,
+    RespondToScheduledCallResponse: RespondToScheduledCallResponseSchema,
+    RespondToScheduledCallResponseData: RespondToScheduledCallResponseDataSchema,
+    RevokeBotTokenResponse: RevokeBotTokenResponseSchema,
+    RevokeBotTokenResponseData: RevokeBotTokenResponseDataSchema,
+    RotateBotTokenRequest: RotateBotTokenRequestSchema,
+    RotateBotTokenResponse: RotateBotTokenResponseSchema,
+    RotateBotTokenResponseData: RotateBotTokenResponseDataSchema,
+    RuleId: RuleIdSchema,
+    RuleTag: RuleTagSchema,
+    ScheduleCallRequest: ScheduleCallRequestSchema,
+    ScheduleCallResponse: ScheduleCallResponseSchema,
+    ScheduleCallResponseData: ScheduleCallResponseDataSchema,
+    ScheduleCallResponseDataInvitees: ScheduleCallResponseDataInviteesSchema,
+    ScheduledCall: ScheduledCallSchema,
+    ScheduledCallInvitees: ScheduledCallInviteesSchema,
+    SearchCommunitiesResponse: SearchCommunitiesResponseSchema,
+    SearchCommunityNotesWrittenResponse: SearchCommunityNotesWrittenResponseSchema,
+    SearchEligiblePostsResponse: SearchEligiblePostsResponseSchema,
+    SearchNewsResponse: SearchNewsResponseSchema,
+    SearchPostsAllResponse: SearchPostsAllResponseSchema,
+    SearchPostsRecentResponse: SearchPostsRecentResponseSchema,
+    SearchSpacesResponse: SearchSpacesResponseSchema,
+    SearchUsersResponse: SearchUsersResponseSchema,
+    SendBroadcastChatRequest: SendBroadcastChatRequestSchema,
+    SendBroadcastChatResponse: SendBroadcastChatResponseSchema,
+    SendBroadcastChatResponseData: SendBroadcastChatResponseDataSchema,
+    SendChatMessageContent: SendChatMessageContentSchema,
+    SendChatMessageContentMessage: SendChatMessageContentMessageSchema,
+    SendChatMessageContentReactionAdd: SendChatMessageContentReactionAddSchema,
+    SendChatMessageContentReactionRemove: SendChatMessageContentReactionRemoveSchema,
+    SendChatMessageRequest: SendChatMessageRequestSchema,
+    SendChatMessageResponse: SendChatMessageResponseSchema,
+    SendChatMessageResponseData: SendChatMessageResponseDataSchema,
+    SendChatTypingIndicatorResponse: SendChatTypingIndicatorResponseSchema,
+    SendChatTypingIndicatorResponseData: SendChatTypingIndicatorResponseDataSchema,
+    Space: SpaceSchema,
+    SpaceHostIds: SpaceHostIdsSchema,
+    SpaceInvitedUserIds: SpaceInvitedUserIdsSchema,
+    SpaceSpeakerIds: SpaceSpeakerIdsSchema,
+    SpaceTopicIds: SpaceTopicIdsSchema,
+    StreamLabelsComplianceResponse: StreamLabelsComplianceResponseSchema,
+    StreamLikesComplianceResponse: StreamLikesComplianceResponseSchema,
+    StreamLikesFirehoseResponse: StreamLikesFirehoseResponseSchema,
+    StreamLikesSample10Response: StreamLikesSample10ResponseSchema,
+    StreamPostsComplianceResponse: StreamPostsComplianceResponseSchema,
+    StreamPostsFirehoseEnResponse: StreamPostsFirehoseEnResponseSchema,
+    StreamPostsFirehoseJaResponse: StreamPostsFirehoseJaResponseSchema,
+    StreamPostsFirehoseKoResponse: StreamPostsFirehoseKoResponseSchema,
+    StreamPostsFirehosePtResponse: StreamPostsFirehosePtResponseSchema,
+    StreamPostsFirehoseResponse: StreamPostsFirehoseResponseSchema,
+    StreamPostsResponse: StreamPostsResponseSchema,
+    StreamPostsSample10Response: StreamPostsSample10ResponseSchema,
+    StreamPostsSampleResponse: StreamPostsSampleResponseSchema,
+    StreamUsersComplianceResponse: StreamUsersComplianceResponseSchema,
+    Topic: TopicSchema,
+    Trend: TrendSchema,
+    TrendActivityLocation: TrendActivityLocationSchema,
+    TrendActivityResponsePayload: TrendActivityResponsePayloadSchema,
+    TrendLocation: TrendLocationSchema,
+    UnarchiveChatConversationActionSignatures: UnarchiveChatConversationActionSignaturesSchema,
+    UnarchiveChatConversationActionSignaturesMessageEventSignature:
+      UnarchiveChatConversationActionSignaturesMessageEventSignatureSchema,
+    UnarchiveChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      UnarchiveChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    UnarchiveChatConversationLegacyActionSignatures:
+      UnarchiveChatConversationLegacyActionSignaturesSchema,
+    UnarchiveChatConversationLegacyActionSignaturesMessageEventSignature:
+      UnarchiveChatConversationLegacyActionSignaturesMessageEventSignatureSchema,
+    UnarchiveChatConversationLegacyActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      UnarchiveChatConversationLegacyActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    UnarchiveChatConversationLegacyRequest: UnarchiveChatConversationLegacyRequestSchema,
+    UnarchiveChatConversationLegacyResponse: UnarchiveChatConversationLegacyResponseSchema,
+    UnarchiveChatConversationLegacyResponseData: UnarchiveChatConversationLegacyResponseDataSchema,
+    UnarchiveChatConversationRequest: UnarchiveChatConversationRequestSchema,
+    UnarchiveChatConversationResponse: UnarchiveChatConversationResponseSchema,
+    UnarchiveChatConversationResponseData: UnarchiveChatConversationResponseDataSchema,
+    UnblockUsersDmsResponse: UnblockUsersDmsResponseSchema,
+    UnblockUsersDmsResponseData: UnblockUsersDmsResponseDataSchema,
+    UnencryptedSendNotAllowedProblem: UnencryptedSendNotAllowedProblemSchema,
+    UnfollowListResponse: UnfollowListResponseSchema,
+    UnfollowListResponseData: UnfollowListResponseDataSchema,
+    UnfollowUserResponse: UnfollowUserResponseSchema,
+    UnfollowUserResponseData: UnfollowUserResponseDataSchema,
+    UnlikeComplianceSchema: UnlikeComplianceSchemaSchema,
+    UnlikePostResponse: UnlikePostResponseSchema,
+    UnlikePostResponseData: UnlikePostResponseDataSchema,
+    UnmuteBroadcastChatUserResponse: UnmuteBroadcastChatUserResponseSchema,
+    UnmuteBroadcastChatUserResponseData: UnmuteBroadcastChatUserResponseDataSchema,
+    UnmuteChatConversationActionSignatures: UnmuteChatConversationActionSignaturesSchema,
+    UnmuteChatConversationActionSignaturesMessageEventSignature:
+      UnmuteChatConversationActionSignaturesMessageEventSignatureSchema,
+    UnmuteChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      UnmuteChatConversationActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    UnmuteChatConversationRequest: UnmuteChatConversationRequestSchema,
+    UnmuteChatConversationResponse: UnmuteChatConversationResponseSchema,
+    UnmuteChatConversationResponseData: UnmuteChatConversationResponseDataSchema,
+    UnmuteChatUserResponse: UnmuteChatUserResponseSchema,
+    UnmuteChatUserResponseData: UnmuteChatUserResponseDataSchema,
+    UnmuteUserResponse: UnmuteUserResponseSchema,
+    UnmuteUserResponseData: UnmuteUserResponseDataSchema,
+    UnpinListResponse: UnpinListResponseSchema,
+    UnpinListResponseData: UnpinListResponseDataSchema,
+    UnrepostPostResponse: UnrepostPostResponseSchema,
+    UnrepostPostResponseData: UnrepostPostResponseDataSchema,
+    UpdateActivitySubscriptionRequest: UpdateActivitySubscriptionRequestSchema,
+    UpdateActivitySubscriptionResponse: UpdateActivitySubscriptionResponseSchema,
+    UpdateActivitySubscriptionResponseData: UpdateActivitySubscriptionResponseDataSchema,
+    UpdateActivitySubscriptionResponseDataSubscription:
+      UpdateActivitySubscriptionResponseDataSubscriptionSchema,
+    UpdateActivitySubscriptionResponseDataSubscriptionFilter:
+      UpdateActivitySubscriptionResponseDataSubscriptionFilterSchema,
+    UpdateBotRequest: UpdateBotRequestSchema,
+    UpdateBotResponse: UpdateBotResponseSchema,
+    UpdateBotResponseData: UpdateBotResponseDataSchema,
+    UpdateBroadcastRequest: UpdateBroadcastRequestSchema,
+    UpdateBroadcastResponse: UpdateBroadcastResponseSchema,
+    UpdateBroadcastResponseData: UpdateBroadcastResponseDataSchema,
+    UpdateBroadcastStateRequest: UpdateBroadcastStateRequestSchema,
+    UpdateBroadcastStateResponse: UpdateBroadcastStateResponseSchema,
+    UpdateBroadcastStateResponseData: UpdateBroadcastStateResponseDataSchema,
+    UpdateChatConversationMessageTtlActionSignatures:
+      UpdateChatConversationMessageTtlActionSignaturesSchema,
+    UpdateChatConversationMessageTtlActionSignaturesMessageEventSignature:
+      UpdateChatConversationMessageTtlActionSignaturesMessageEventSignatureSchema,
+    UpdateChatConversationMessageTtlActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      UpdateChatConversationMessageTtlActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    UpdateChatConversationMessageTtlRequest: UpdateChatConversationMessageTtlRequestSchema,
+    UpdateChatConversationMessageTtlResponse: UpdateChatConversationMessageTtlResponseSchema,
+    UpdateChatConversationMessageTtlResponseData:
+      UpdateChatConversationMessageTtlResponseDataSchema,
+    UpdateChatConversationScreenCaptureBlockingActionSignatures:
+      UpdateChatConversationScreenCaptureBlockingActionSignaturesSchema,
+    UpdateChatConversationScreenCaptureBlockingActionSignaturesMessageEventSignature:
+      UpdateChatConversationScreenCaptureBlockingActionSignaturesMessageEventSignatureSchema,
+    UpdateChatConversationScreenCaptureBlockingActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      UpdateChatConversationScreenCaptureBlockingActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    UpdateChatConversationScreenCaptureDetectionActionSignatures:
+      UpdateChatConversationScreenCaptureDetectionActionSignaturesSchema,
+    UpdateChatConversationScreenCaptureDetectionActionSignaturesMessageEventSignature:
+      UpdateChatConversationScreenCaptureDetectionActionSignaturesMessageEventSignatureSchema,
+    UpdateChatConversationScreenCaptureDetectionActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      UpdateChatConversationScreenCaptureDetectionActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    UpdateChatConversationScreenCaptureRequest: UpdateChatConversationScreenCaptureRequestSchema,
+    UpdateChatConversationScreenCaptureResponse: UpdateChatConversationScreenCaptureResponseSchema,
+    UpdateChatConversationScreenCaptureResponseData:
+      UpdateChatConversationScreenCaptureResponseDataSchema,
+    UpdateChatGroupActionSignatures: UpdateChatGroupActionSignaturesSchema,
+    UpdateChatGroupActionSignaturesMessageEventSignature:
+      UpdateChatGroupActionSignaturesMessageEventSignatureSchema,
+    UpdateChatGroupActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      UpdateChatGroupActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    UpdateChatGroupAdminSettingsActionSignatures:
+      UpdateChatGroupAdminSettingsActionSignaturesSchema,
+    UpdateChatGroupAdminSettingsActionSignaturesMessageEventSignature:
+      UpdateChatGroupAdminSettingsActionSignaturesMessageEventSignatureSchema,
+    UpdateChatGroupAdminSettingsActionSignaturesMessageEventSignatureMessageSigningKeyInfoList:
+      UpdateChatGroupAdminSettingsActionSignaturesMessageEventSignatureMessageSigningKeyInfoListSchema,
+    UpdateChatGroupAdminSettingsRequest: UpdateChatGroupAdminSettingsRequestSchema,
+    UpdateChatGroupAdminSettingsResponse: UpdateChatGroupAdminSettingsResponseSchema,
+    UpdateChatGroupAdminSettingsResponseData: UpdateChatGroupAdminSettingsResponseDataSchema,
+    UpdateChatGroupConversationParticipantKeys: UpdateChatGroupConversationParticipantKeysSchema,
+    UpdateChatGroupRequest: UpdateChatGroupRequestSchema,
+    UpdateChatGroupResponse: UpdateChatGroupResponseSchema,
+    UpdateChatGroupResponseData: UpdateChatGroupResponseDataSchema,
+    UpdateChatGroupRotatedPmkBundle: UpdateChatGroupRotatedPmkBundleSchema,
+    UpdateChatSettingsAvSettings: UpdateChatSettingsAvSettingsSchema,
+    UpdateChatSettingsAvSettingsAvCallPermissions:
+      UpdateChatSettingsAvSettingsAvCallPermissionsSchema,
+    UpdateChatSettingsRequest: UpdateChatSettingsRequestSchema,
+    UpdateChatSettingsResponse: UpdateChatSettingsResponseSchema,
+    UpdateChatSettingsResponseData: UpdateChatSettingsResponseDataSchema,
+    UpdateChatSettingsResponseDataAvSettings: UpdateChatSettingsResponseDataAvSettingsSchema,
+    UpdateChatSettingsResponseDataAvSettingsAvCallPermissions:
+      UpdateChatSettingsResponseDataAvSettingsAvCallPermissionsSchema,
+    UpdateListsRequest: UpdateListsRequestSchema,
+    UpdateListsResponse: UpdateListsResponseSchema,
+    UpdateListsResponseData: UpdateListsResponseDataSchema,
+    UpdateMediaInLibraryMonetization: UpdateMediaInLibraryMonetizationSchema,
+    UpdateMediaInLibraryRequest: UpdateMediaInLibraryRequestSchema,
+    UpdateMediaInLibraryResponse: UpdateMediaInLibraryResponseSchema,
+    UpdateMediaInLibraryResponseData: UpdateMediaInLibraryResponseDataSchema,
+    UpdateRulesAdd: UpdateRulesAddSchema,
+    UpdateRulesDelete: UpdateRulesDeleteSchema,
+    UpdateRulesRequest: UpdateRulesRequestSchema,
+    UpdateRulesResponse: UpdateRulesResponseSchema,
+    UpdateRulesResponseData: UpdateRulesResponseDataSchema,
+    UpdateScheduledBroadcastRequest: UpdateScheduledBroadcastRequestSchema,
+    UpdateScheduledBroadcastResponse: UpdateScheduledBroadcastResponseSchema,
+    UpdateScheduledBroadcastResponseData: UpdateScheduledBroadcastResponseDataSchema,
+    UpdateScheduledCallRequest: UpdateScheduledCallRequestSchema,
+    UpdateScheduledCallResponse: UpdateScheduledCallResponseSchema,
+    UpdateScheduledCallResponseData: UpdateScheduledCallResponseDataSchema,
+    UpdateSourceRequest: UpdateSourceRequestSchema,
+    UpdateSourceResponse: UpdateSourceResponseSchema,
+    UpdateSourceResponseData: UpdateSourceResponseDataSchema,
+    UpdateUserBroadcastStateRequest: UpdateUserBroadcastStateRequestSchema,
+    UpdateUserBroadcastStateResponse: UpdateUserBroadcastStateResponseSchema,
+    UpdateUserBroadcastStateResponseData: UpdateUserBroadcastStateResponseDataSchema,
+    UpdateUserBroadcastStateResponseDataBroadcast:
+      UpdateUserBroadcastStateResponseDataBroadcastSchema,
+    UpdateUserSourceRequest: UpdateUserSourceRequestSchema,
+    UpdateUserSourceResponse: UpdateUserSourceResponseSchema,
+    UpdateUserSourceResponseData: UpdateUserSourceResponseDataSchema,
+    UpdateUserSourceResponseDataSource: UpdateUserSourceResponseDataSourceSchema,
+    UpdateUserSourceResponseDataSourceCreationOrigin:
+      UpdateUserSourceResponseDataSourceCreationOriginSchema,
+    UpdateUserSourceResponseDataSourceVideoService:
+      UpdateUserSourceResponseDataSourceVideoServiceSchema,
+    UploadComplianceJobSubmissionResponse: UploadComplianceJobSubmissionResponseSchema,
+    Usage: UsageSchema,
+    UsageDailyClientAppUsage: UsageDailyClientAppUsageSchema,
+    UsageDailyProjectUsage: UsageDailyProjectUsageSchema,
+    User: UserSchema,
+    UserAffiliation: UserAffiliationSchema,
+    UserComplianceData: UserComplianceDataSchema,
+    UserComplianceSchema: UserComplianceSchemaSchema,
+    UserConnectionStatus: UserConnectionStatusSchema,
+    UserDeleteComplianceSchema: UserDeleteComplianceSchemaSchema,
+    UserEntities: UserEntitiesSchema,
+    UserId: UserIdSchema,
+    UserProfileModificationComplianceSchema: UserProfileModificationComplianceSchemaSchema,
+    UserProfileModificationObjectSchema: UserProfileModificationObjectSchemaSchema,
+    UserProtectComplianceSchema: UserProtectComplianceSchemaSchema,
+    UserPublicMetrics: UserPublicMetricsSchema,
+    UserScrubGeoObjectSchema: UserScrubGeoObjectSchemaSchema,
+    UserScrubGeoSchema: UserScrubGeoSchemaSchema,
+    UserSubscription: UserSubscriptionSchema,
+    UserSuspendComplianceSchema: UserSuspendComplianceSchemaSchema,
+    UserTakedownComplianceSchema: UserTakedownComplianceSchemaSchema,
+    UserUndeleteComplianceSchema: UserUndeleteComplianceSchemaSchema,
+    UserUnprotectComplianceSchema: UserUnprotectComplianceSchemaSchema,
+    UserUnsuspendComplianceSchema: UserUnsuspendComplianceSchemaSchema,
+    UserWithheld: UserWithheldSchema,
+    UserWithheldComplianceSchema: UserWithheldComplianceSchemaSchema,
+    UsersIdBlockRequest: UsersIdBlockRequestSchema,
+    UsersIdBlockResponse: UsersIdBlockResponseSchema,
+    UsersIdBlockResponseData: UsersIdBlockResponseDataSchema,
+    UsersIdUnblockResponse: UsersIdUnblockResponseSchema,
+    UsersIdUnblockResponseData: UsersIdUnblockResponseDataSchema,
+    ValidateAccountActivitySubscriptionResponse: ValidateAccountActivitySubscriptionResponseSchema,
+    ValidateAccountActivitySubscriptionResponseData:
+      ValidateAccountActivitySubscriptionResponseDataSchema,
+    ValidateWebhooksResponse: ValidateWebhooksResponseSchema,
+    ValidateWebhooksResponseData: ValidateWebhooksResponseDataSchema,
+    WebhookConfig: WebhookConfigSchema,
+    XchatSetupRequiredProblem: XchatSetupRequiredProblemSchema,
+  })
+  .get('/2/account', () => { throw new Error('Not implemented') }, {
+    response: { 200: 'GetDeveloperAccountResponse', default: 'Error' },
+    detail: {
+      tags: ['Account'],
+      summary: 'Get Developer Account',
+      description:
+        "Returns the X Developer Platform account that is billed for the authenticated user's API access. A user with no such account gets a resource-not-found error entry.",
+      operationId: 'getDeveloperAccount',
+      security: [{ OAuth2UserToken: ['developer.read'] }],
+    },
+  })
+  .post('/2/account', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'EnsureAccountRequest',
+    response: { 200: 'EnsureAccountResponse', default: 'Error' },
+    detail: {
+      tags: ['Account'],
+      summary: 'Ensure Developer Account',
+      description:
+        'Creates an X Developer Platform account for the authenticated user if they do not already have one, and returns it. Idempotent: when the user already has an account it is returned unchanged with `created` false.',
+      operationId: 'ensureAccount',
+      security: [{ OAuth2UserToken: ['developer.write'] }],
+    },
+  })
+  .get('/2/account_activity/subscriptions/count', () => { throw new Error('Not implemented') }, {
+    response: { 200: 'GetAccountActivitySubscriptionCountResponse', default: 'Error' },
+    detail: {
+      tags: ['Account Activity'],
+      summary: 'Get Subscription Count',
+      description: 'Retrieves a count of currently active Account Activity subscriptions.',
+      operationId: 'getAccountActivitySubscriptionCount',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/account_activity/webhooks/:webhook_id/subscriptions/all', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.validateAccountActivitySubscriptionParams,
+    response: { 200: 'ValidateAccountActivitySubscriptionResponse', default: 'Error' },
+    detail: {
+      tags: ['Account Activity'],
+      summary: 'Validate Subscription',
+      description: "Checks a user's Account Activity subscription for a given webhook.",
+      operationId: 'validateAccountActivitySubscription',
+      security: [
+        { OAuth2UserToken: ['users.read', 'dm.read', 'dm.write', 'tweet.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .post('/2/account_activity/webhooks/:webhook_id/subscriptions/all', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.createAccountActivitySubscriptionParams,
+    body: 'CreateAccountActivitySubscriptionRequest',
+    response: { 200: 'CreateAccountActivitySubscriptionResponse', default: 'Error' },
+    detail: {
+      tags: ['Account Activity'],
+      summary: 'Create Subscription',
+      description: 'Creates an Account Activity subscription for the user and the given webhook.',
+      operationId: 'createAccountActivitySubscription',
+      security: [
+        { OAuth2UserToken: ['users.read', 'tweet.read', 'dm.write', 'dm.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/account_activity/webhooks/:webhook_id/subscriptions/all/list', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getAccountActivitySubscriptionsParams,
+    response: { 200: 'GetAccountActivitySubscriptionsResponse', default: 'Error' },
+    detail: {
+      tags: ['Account Activity'],
+      summary: 'Get Subscriptions',
+      description: 'Retrieves a list of all active subscriptions for a given webhook.',
+      operationId: 'getAccountActivitySubscriptions',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .delete(
+    '/2/account_activity/webhooks/:webhook_id/subscriptions/:user_id/all',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: _2Model.deleteAccountActivitySubscriptionParams,
+      response: { 200: 'DeleteAccountActivitySubscriptionResponse', default: 'Error' },
+      detail: {
+        tags: ['Account Activity'],
+        summary: 'Delete Subscription',
+        description: 'Deletes an Account Activity subscription for the given webhook and user ID.',
+        operationId: 'deleteAccountActivitySubscription',
+        security: [{ BearerToken: [] }],
+      },
+    },
+  )
+  .get('/2/activity/stream', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.activityStreamQuery,
+    response: { 200: 'ActivityStreamResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Activity Stream',
+      description: 'Stream of X Activities',
+      operationId: 'activityStream',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/activity/subscriptions', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getActivitySubscriptionsQuery,
+    response: { 200: 'GetActivitySubscriptionsResponse', default: 'Error' },
+    detail: {
+      tags: ['Activity'],
+      summary: 'Get X Activity Subscriptions',
+      description:
+        'Get a list of active subscriptions for XAA. Optional user_id narrows the list to subscriptions whose filter.user_id matches; with a user-context token it must identify the authenticated user.',
+      operationId: 'getActivitySubscriptions',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'like.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .post('/2/activity/subscriptions', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreateActivitySubscriptionRequest',
+    response: { 200: 'CreateActivitySubscriptionResponse', default: 'Error' },
+    detail: {
+      tags: ['Activity'],
+      summary: 'Create X Activity Subscription',
+      description:
+        'Creates a subscription for an X activity event. OAuth2 user-context tokens must hold the scope matching the requested event_type: dm.read for chat.* and dm.* events, like.read for like.* events, mute.read for mute.* events, block.read for block.* events, follows.read for subscriptions.* events, and tweet.read for all other event types. Mute and block subscriptions are actor-only: filter.user_id must identify the authenticated user and direction is not supported. subscriptions.* events require a user-context token and filter.user_id must identify the authenticated user. Optional filter.qualifiers further narrow supported chat, follow, unfollow, like, subscriptions, and trends events.',
+      operationId: 'createActivitySubscription',
+      security: [{ OAuth2UserToken: [] }, { UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .delete('/2/activity/subscriptions', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.deleteActivitySubscriptionsByIdsQuery,
+    response: { 200: 'DeleteActivitySubscriptionsByIdsResponse', default: 'Error' },
+    detail: {
+      tags: ['Activity'],
+      summary: 'Delete X Activity Subscriptions by IDs',
+      description: 'Deletes multiple subscriptions for X activity events by their IDs',
+      operationId: 'deleteActivitySubscriptionsByIds',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .put('/2/activity/subscriptions/:subscription_id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.updateActivitySubscriptionParams,
+    body: 'UpdateActivitySubscriptionRequest',
+    response: { 200: 'UpdateActivitySubscriptionResponse', default: 'Error' },
+    detail: {
+      tags: ['Activity'],
+      summary: 'Update X Activity Subscription',
+      description: 'Updates a subscription for an X activity event',
+      operationId: 'updateActivitySubscription',
+      security: [{ OAuth2UserToken: [] }, { UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .delete('/2/activity/subscriptions/:subscription_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteActivitySubscriptionParams,
+    response: { 200: 'DeleteActivitySubscriptionResponse', default: 'Error' },
+    detail: {
+      tags: ['Activity'],
+      summary: 'Delete X Activity Subscription',
+      description: 'Deletes a subscription for an X activity event',
+      operationId: 'deleteActivitySubscription',
+      security: [{ OAuth2UserToken: [] }, { UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .post('/2/articles/draft', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'ArticleCreateDraftRequest',
+    response: { 201: 'ArticleCreateDraftResponse', default: 'Error' },
+    detail: {
+      tags: ['Articles'],
+      summary: 'Create Draft Article',
+      description: 'Creates a new Article draft that can later be published.',
+      operationId: 'articleCreateDraft',
+      security: [{ OAuth2UserToken: [] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/articles/:article_id/publish', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.articlePublishParams,
+    response: { 200: 'ArticlePublishResponse', default: 'Error' },
+    detail: {
+      tags: ['Articles'],
+      summary: 'Publish Article',
+      description: 'Publishes a draft Article, making it publicly visible.',
+      operationId: 'articlePublish',
+      security: [{ OAuth2UserToken: ['tweet.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/bots', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getBotsQuery,
+    response: { 200: 'GetBotsResponse', default: 'Error' },
+    detail: {
+      tags: ['Bots'],
+      summary: 'Get Bots',
+      description:
+        "Retrieves the bot accounts in the calling app's project. meta.max_bots is the most bots the project can have.",
+      operationId: 'getBots',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .post('/2/bots', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreateBotRequest',
+    response: { 201: 'CreateBotResponse', default: 'Error' },
+    detail: {
+      tags: ['Bots'],
+      summary: 'Create a Bot',
+      description:
+        "Creates a bot account in the calling app's project and returns its bearer token. Idempotent on handle: repeating the request for a handle that already names one of the project's bots returns that bot with a freshly minted token, revoking the previous one — safe to retry when a response was lost, since the replaced token was never seen. With an OAuth 2.0 user token, the user must be an admin of the project's developer account. On API Connect, where the request bills the user's own account, the bot is created in the user's project instead; its token is still minted for the calling app.",
+      operationId: 'createBot',
+      security: [{ OAuth2UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .put('/2/bots/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.updateBotParams,
+    body: 'UpdateBotRequest',
+    response: { 200: 'UpdateBotResponse', default: 'Error' },
+    detail: {
+      tags: ['Bots'],
+      summary: 'Update Bot',
+      description: "Updates a bot's handle, display name, or who may send it Direct Messages.",
+      operationId: 'updateBot',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .delete('/2/bots/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteBotParams,
+    response: { 200: 'DeleteBotResponse', default: 'Error' },
+    detail: {
+      tags: ['Bots'],
+      summary: 'Delete Bot',
+      description:
+        "Deletes a bot account from the calling app's project. With an OAuth 2.0 user token, the user must be an admin of the project's developer account. On API Connect, where the request bills the user's own account, the bot is deleted from the user's project instead.",
+      operationId: 'deleteBot',
+      security: [{ OAuth2UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .post('/2/bots/:id/token', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.rotateBotTokenParams,
+    body: 'RotateBotTokenRequest',
+    response: { 200: 'RotateBotTokenResponse', default: 'Error' },
+    detail: {
+      tags: ['Bots'],
+      summary: 'Rotate Bot Token',
+      description:
+        'Mints a new bearer token for a bot and invalidates every token previously issued for it. The new token is returned only once.',
+      operationId: 'rotateBotToken',
+      security: [{ OAuth2UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .delete('/2/bots/:id/token', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.revokeBotTokenParams,
+    response: { 200: 'RevokeBotTokenResponse', default: 'Error' },
+    detail: {
+      tags: ['Bots'],
+      summary: 'Revoke Bot Token',
+      description:
+        "Revokes a bot's bearer token. The bot account is kept, and rotating its token mints a new one.",
+      operationId: 'revokeBotToken',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/broadcasts', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.listBroadcastsQuery,
+    response: { 200: 'ListBroadcastsResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'List Broadcasts',
+      description:
+        "Returns the authenticated user's live-video broadcasts, or selected owned broadcasts when ids are provided.\n\nAt most one of `ids`, `max_results` may be provided. At most one of `ids`, `pagination_token` may be provided.",
+      operationId: 'listBroadcasts',
+      security: [{ OAuth2UserToken: ['broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/broadcasts', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreateBroadcastRequest',
+    response: { 201: 'CreateBroadcastResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Go Live on a Source',
+      description:
+        "Takes one or more of the authenticated user's sources live and returns 201 with the new broadcast. Several sources (`source_id` plus `additional_source_ids`, one per video format) go live together as one broadcast; they must all be RTMP sources in one region, and when one of them is already live its broadcast is returned only if it holds every listed source. The broadcast goes live immediately (state `RUNNING`), even before the encoder sends video, and is ended (`TIMED_OUT`) if no video arrives within 5 minutes. It is announced in a Post unless `should_not_tweet` is true. When the source already has a live broadcast, returns 200 with that broadcast unchanged and ignores the request's `title`, `locale`, `chat_option` and `should_not_tweet`. A missing `tweet_id` means the Post hasn't been created yet, was suppressed with `should_not_tweet`, or could not be created; read it later with GET /2/broadcasts/:id. A 409 `conflict` means the source can't go live right now: either it can't take video before the encoder connects (external HLS sources, or regions where this isn't available), so retry once video is flowing, or another broadcast is live on it, so END that broadcast first. The `detail` says which, and names the live broadcast when known.",
+      operationId: 'createBroadcast',
+      security: [{ OAuth2UserToken: ['broadcast.write', 'broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/broadcasts/categories', () => { throw new Error('Not implemented') }, {
+    response: { 200: 'ListLiveCategoriesResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'List Live Categories',
+      description:
+        "Returns the live categories a host can pick when going live, in display order. Pass a category's `id` as `live_category_id` on POST /2/broadcasts. Ids are permanent; names can change, so store the id and show the current name. The whole list is returned in one response, without paging.",
+      operationId: 'listLiveCategories',
+      security: [{ OAuth2UserToken: ['broadcast.read'] }, { UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .get('/2/broadcasts/chat/moderators', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getChatModeratorsQuery,
+    response: { 200: 'GetChatModeratorsResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Get Chat Moderators',
+      description:
+        "Returns the authenticated broadcaster's persistent moderators as User resources. The list applies to all of their current and future broadcast chats.",
+      operationId: 'getChatModerators',
+      security: [
+        { OAuth2UserToken: ['users.read', 'broadcast.read', 'tweet.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .post('/2/broadcasts/chat/moderators', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'AddChatModeratorRequest',
+    response: { 200: 'AddChatModeratorResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Add a Chat Moderator',
+      description:
+        "Adds a moderator to the authenticated broadcaster's persistent list and returns the updated moderator user IDs. The list applies to all current and future broadcast chats.",
+      operationId: 'addChatModerator',
+      security: [{ OAuth2UserToken: ['broadcast.read', 'broadcast.write'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/broadcasts/chat/moderators/:user_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.removeChatModeratorParams,
+    response: { 200: 'RemoveChatModeratorResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Remove a Chat Moderator',
+      description:
+        "Removes a moderator from the authenticated broadcaster's persistent list and returns the updated moderator user IDs.",
+      operationId: 'removeChatModerator',
+      security: [{ OAuth2UserToken: ['broadcast.write', 'broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/broadcasts/chat/mutes', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getChatMutedUsersQuery,
+    response: { 200: 'GetChatMutedUsersResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Get Muted Chat Users',
+      description:
+        "Returns the users muted in the authenticated broadcaster's chat, with the expiry time of timed mutes. Mutes apply to all of their broadcasts. Expired timed mutes are omitted. Use `expansions=user_id` to include the muted users.",
+      operationId: 'getChatMutedUsers',
+      security: [{ OAuth2UserToken: ['broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/broadcasts/chat/mutes', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'MuteChatUserRequest',
+    response: { 200: 'MuteChatUserResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Mute or Time Out a User in Chat',
+      description:
+        "Prevents a user from posting messages in all of a broadcaster's chats. Without `broadcast_id`, the user is muted in the authenticated user's own chats. Moderators pass `broadcast_id` to mute the user in that broadcast host's chats. When `end_at_ms` is provided, the mute expires at that time.",
+      operationId: 'muteChatUser',
+      security: [{ OAuth2UserToken: ['broadcast.write', 'broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/broadcasts/chat/mutes/:user_id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.unmuteChatUserParams,
+    query: _2Model.unmuteChatUserQuery,
+    response: { 200: 'UnmuteChatUserResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Unmute a User in Chat',
+      description:
+        "Allows a muted user to post messages in a broadcaster's chats again. Without `broadcast_id`, the user is unmuted in the authenticated user's own chats. Moderators pass `broadcast_id` to unmute the user in that broadcast host's chats.",
+      operationId: 'unmuteChatUser',
+      security: [{ OAuth2UserToken: ['broadcast.read', 'broadcast.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/broadcasts/scheduled', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.listScheduledBroadcastsQuery,
+    response: { 200: 'ListScheduledBroadcastsResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'List Scheduled Broadcasts',
+      description: 'Returns scheduled broadcasts owned by the authenticated user.',
+      operationId: 'listScheduledBroadcasts',
+      security: [{ OAuth2UserToken: ['broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/broadcasts/scheduled', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreateScheduledBroadcastRequest',
+    response: { 201: 'CreateScheduledBroadcastResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Create a Scheduled Broadcast',
+      description:
+        "Schedules a broadcast for the authenticated user on one of their sources: `source_id` is required. Passing a stream key as `source_id` is deprecated and stops working when the /2/users/:id/sources and /2/users/:id/broadcasts routes reach end of life on January 1, 2027; pass the source's `id` from GET /2/sources instead.",
+      operationId: 'createScheduledBroadcast',
+      security: [{ OAuth2UserToken: ['broadcast.read', 'broadcast.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/broadcasts/scheduled/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getScheduledBroadcastParams,
+    response: { 200: 'GetScheduledBroadcastResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Get a Scheduled Broadcast',
+      description: 'Returns a single scheduled broadcast by its alphanumeric broadcast id.',
+      operationId: 'getScheduledBroadcast',
+      security: [{ OAuth2UserToken: ['broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .put('/2/broadcasts/scheduled/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.updateScheduledBroadcastParams,
+    body: 'UpdateScheduledBroadcastRequest',
+    response: { 200: 'UpdateScheduledBroadcastResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Update a Scheduled Broadcast',
+      description:
+        "Updates a scheduled broadcast. Path `:id` is the broadcast id; the body must include `scheduled_broadcast_id`. Re-send every field that should be kept. Passing a stream key as `source_id` is deprecated and stops working when the /2/users/:id/sources and /2/users/:id/broadcasts routes reach end of life on January 1, 2027; pass the source's `id` from GET /2/sources instead.",
+      operationId: 'updateScheduledBroadcast',
+      security: [{ OAuth2UserToken: ['broadcast.read', 'broadcast.write'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/broadcasts/scheduled/:id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteScheduledBroadcastParams,
+    query: _2Model.deleteScheduledBroadcastQuery,
+    response: { 200: 'DeleteScheduledBroadcastResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Delete a Scheduled Broadcast',
+      description: 'Deletes a scheduled broadcast by its alphanumeric broadcast id.',
+      operationId: 'deleteScheduledBroadcast',
+      security: [{ OAuth2UserToken: ['broadcast.read', 'broadcast.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/broadcasts/scheduled/:id/live', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.goLiveScheduledBroadcastParams,
+    response: { 200: 'GoLiveScheduledBroadcastResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Go Live on a Scheduled Broadcast',
+      description:
+        'Publishes a schedule that was created or updated with `manual_publish: true`. Without that flag the coordinator auto-publishes at start and this call is rejected.',
+      operationId: 'goLiveScheduledBroadcast',
+      security: [{ OAuth2UserToken: ['broadcast.write', 'broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/broadcasts/:id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getBroadcastParams,
+    query: _2Model.getBroadcastQuery,
+    response: { 200: 'GetBroadcastResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Get a Broadcast',
+      description: 'Returns a broadcast owned by the authenticated user.',
+      operationId: 'getBroadcast',
+      security: [{ OAuth2UserToken: ['broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .put('/2/broadcasts/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.updateBroadcastParams,
+    body: 'UpdateBroadcastRequest',
+    response: { 200: 'UpdateBroadcastResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Update a Broadcast',
+      description:
+        "Changes the title, chat option or live category of one of the authenticated user's broadcasts and returns the broadcast. Send at least one of `title`, `chat_option` and `live_category_id`; fields left out keep their values. A broadcast can be updated before it starts, while it is live and after it has ended. A 409 `conflict` means the broadcast can't be edited, for example because it was deleted or moderated.",
+      operationId: 'updateBroadcast',
+      security: [{ OAuth2UserToken: ['broadcast.write', 'broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/broadcasts/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteBroadcastParams,
+    response: { 200: 'DeleteBroadcastResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Delete a Broadcast',
+      description:
+        "Deletes one of the authenticated user's broadcasts, scheduled or ended, including its replay. A running broadcast must be ended first.",
+      operationId: 'deleteBroadcast',
+      security: [{ OAuth2UserToken: ['broadcast.read', 'broadcast.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/broadcasts/:id/chat', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getBroadcastChatParams,
+    query: _2Model.getBroadcastChatQuery,
+    response: { 200: 'GetBroadcastChatResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Get Broadcast Chat History',
+      description:
+        'Returns newest-first chat messages for a broadcast owned by the authenticated user.',
+      operationId: 'getBroadcastChat',
+      security: [{ OAuth2UserToken: ['broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/broadcasts/:id/chat', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.sendBroadcastChatParams,
+    body: 'SendBroadcastChatRequest',
+    response: { 200: 'SendBroadcastChatResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Send a Chat Message to a Live Broadcast',
+      description:
+        'Posts a chat message to a running broadcast, attributed to the authenticated user.',
+      operationId: 'sendBroadcastChat',
+      security: [{ OAuth2UserToken: ['broadcast.read', 'broadcast.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/broadcasts/:id/chat/mutes', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.muteBroadcastChatUserParams,
+    body: 'MuteBroadcastChatUserRequest',
+    response: { 200: 'MuteBroadcastChatUserResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Mute or Time Out a User in a Broadcast Chat',
+      description:
+        'Prevents a user from posting further messages in a running broadcast chat. When `end_at_ms` is provided, the mute expires at that time. The authenticated user must be the broadcast host or a moderator.',
+      operationId: 'muteBroadcastChatUser',
+      security: [{ OAuth2UserToken: ['broadcast.read', 'broadcast.write'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/broadcasts/:id/chat/mutes/:user_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.unmuteBroadcastChatUserParams,
+    response: { 200: 'UnmuteBroadcastChatUserResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Unmute a User in a Broadcast Chat',
+      description:
+        'Allows a muted user to post messages in a running broadcast chat again. The authenticated user must be the broadcast host or a moderator.',
+      operationId: 'unmuteBroadcastChatUser',
+      security: [{ OAuth2UserToken: ['broadcast.read', 'broadcast.write'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/broadcasts/:id/chat/:message_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteBroadcastChatMessageParams,
+    response: { 200: 'DeleteBroadcastChatMessageResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Remove a Chat Message from a Live Broadcast',
+      description:
+        'Removes a specific chat message from a running broadcast where the authenticated user is the host or a moderator.',
+      operationId: 'deleteBroadcastChatMessage',
+      security: [{ OAuth2UserToken: ['broadcast.read', 'broadcast.write'] }, { UserToken: [] }],
+    },
+  })
+  .put('/2/broadcasts/:id/state', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.updateBroadcastStateParams,
+    body: 'UpdateBroadcastStateRequest',
+    response: { 200: 'UpdateBroadcastStateResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'End a Broadcast',
+      description:
+        "Ends one of the authenticated user's broadcasts. Only `state: END` is supported.",
+      operationId: 'updateBroadcastState',
+      security: [{ OAuth2UserToken: ['broadcast.write', 'broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/calls', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreateCallRequest',
+    response: { 201: 'CreateCallResponse', default: 'Error' },
+    detail: {
+      tags: ['Calls'],
+      summary: 'Create a Call',
+      description:
+        'Starts an X call hosted by the authenticated user (typically a bot). Pass an XChat conversation_id to start the call in that conversation, or omit it for a standalone call anyone can join with the returned join_url (subject to join_policy). The call starts empty: put an agent in it with POST /2/calls/:id/join. When the host joins a conversation call, the other members are rung.',
+      operationId: 'createCall',
+      security: [{ OAuth2UserToken: ['calls.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/calls/scheduled', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.listScheduledCallsQuery,
+    response: { 200: 'ListScheduledCallsResponse', default: 'Error' },
+    detail: {
+      tags: ['Calls'],
+      summary: 'List Scheduled Calls',
+      description:
+        "Returns the X calls on the authenticated user's calendar, earliest first: events on their X Calls calendar, and events on the Microsoft Outlook calendars they linked to X whose conference is an X call. Calls still running at start_time are included. The window defaults to the next 24 hours and may span at most 7 days. Use scheduled_call.fields to select which fields are returned.\n\nWhen both are provided, `start_time` must be earlier than `end_time`.",
+      operationId: 'listScheduledCalls',
+      security: [{ OAuth2UserToken: ['calls.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/calls/scheduled', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'ScheduleCallRequest',
+    response: { 201: 'ScheduleCallResponse', default: 'Error' },
+    detail: {
+      tags: ['Calls'],
+      summary: 'Schedule a Call',
+      description:
+        "Puts an X call on the authenticated user's X Calls calendar, with them as its organizer, and invites people to it. The call exists right away: share its join_url, or put an agent in it at start time with POST /2/calls/:id/join. A recurrence (an RFC 5545 RRULE) repeats it. Invitees get an email unless notify_invitees is false.",
+      operationId: 'scheduleCall',
+      security: [{ OAuth2UserToken: ['calls.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/calls/scheduled/:id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getScheduledCallParams,
+    query: _2Model.getScheduledCallQuery,
+    response: { 200: 'GetScheduledCallResponse', default: 'Error' },
+    detail: {
+      tags: ['Calls'],
+      summary: 'Get a Scheduled Call',
+      description:
+        'Returns a scheduled call the authenticated user organizes or is invited to, at its occurrence running now or its next one within a year: its time, call, recurrence and who is invited and how they answered. Changes can take a few seconds to show here. Use scheduled_call.fields to select which fields are returned.',
+      operationId: 'getScheduledCall',
+      security: [{ OAuth2UserToken: ['calls.read'] }, { UserToken: [] }],
+    },
+  })
+  .put('/2/calls/scheduled/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.updateScheduledCallParams,
+    body: 'UpdateScheduledCallRequest',
+    response: { 200: 'UpdateScheduledCallResponse', default: 'Error' },
+    detail: {
+      tags: ['Calls'],
+      summary: 'Update a Scheduled Call',
+      description:
+        'Moves, renames or re-invites a scheduled call the authenticated user organizes. Only the fields sent change. For a recurring call, scope and occurrence_start_time pick the occurrences: all of them (the default), one, or one and every one after it.',
+      operationId: 'updateScheduledCall',
+      security: [{ OAuth2UserToken: ['calls.write'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/calls/scheduled/:id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.cancelScheduledCallParams,
+    query: _2Model.cancelScheduledCallQuery,
+    response: { 200: 'CancelScheduledCallResponse', default: 'Error' },
+    detail: {
+      tags: ['Calls'],
+      summary: 'Cancel a Scheduled Call',
+      description:
+        "Cancels a scheduled call the authenticated user organizes, and takes it off invitees' calendars. For a recurring call, scope and occurrence_start_time pick the occurrences: all of them (the default), one, or one and every one after it. Cancelling what is already cancelled succeeds.",
+      operationId: 'cancelScheduledCall',
+      security: [{ OAuth2UserToken: ['calls.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/calls/scheduled/:id/rsvp', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.respondToScheduledCallParams,
+    body: 'RespondToScheduledCallRequest',
+    response: { 200: 'RespondToScheduledCallResponse', default: 'Error' },
+    detail: {
+      tags: ['Calls'],
+      summary: 'Respond to a Scheduled Call',
+      description:
+        'Accepts, declines or tentatively accepts an invitation to a scheduled call for the authenticated user. For a recurring call, scope and occurrence_start_time pick the occurrences the answer is for: all of them (the default), one, or one and every one after it.',
+      operationId: 'respondToScheduledCall',
+      security: [{ OAuth2UserToken: ['calls.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/calls/:id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getCallParams,
+    query: _2Model.getCallQuery,
+    response: { 200: 'GetCallResponse', default: 'Error' },
+    detail: {
+      tags: ['Calls'],
+      summary: 'Get a Call',
+      description:
+        "Returns a call's title, join policy, host and participant count, and whether the authenticated user may join it without asking the host.",
+      operationId: 'getCall',
+      security: [{ OAuth2UserToken: ['calls.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/calls/:id/join', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.joinCallParams,
+    body: 'JoinCallRequest',
+    response: { 200: 'JoinCallResponse', default: 'Error' },
+    detail: {
+      tags: ['Calls'],
+      summary: 'Join a Call',
+      description:
+        'Starts a media session that takes part in the call as the authenticated user. The response carries a media_url and a short-lived media_token: open a WebSocket to media_url with the token as a Bearer credential to exchange PCM16 audio and events with the call; the user enters the call when the WebSocket connects. On a closed or trusted call the session asks the host first (admission: requires_approval).',
+      operationId: 'joinCall',
+      security: [{ OAuth2UserToken: ['calls.join'] }],
+    },
+  })
+  .post('/2/calls/:id/leave', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.leaveCallParams,
+    response: { 200: 'LeaveCallResponse', default: 'Error' },
+    detail: {
+      tags: ['Calls'],
+      summary: 'Leave a Call',
+      description:
+        "Ends the authenticated user's media session in the call (its WebSocket receives session.ended with reason left) and removes the user from the call.",
+      operationId: 'leaveCall',
+      security: [{ OAuth2UserToken: ['calls.join'] }],
+    },
+  })
+  .get('/2/chat/conversations', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getChatConversationsQuery,
+    response: { 200: 'GetChatConversationsResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Get Chat Conversations',
+      description:
+        "Retrieves a list of Chat conversations for the authenticated user's inbox, newest first: the most recently active conversation comes first. To find the chat with a particular person, start with participant_query set to their @username or name; with expansions=participant_ids, user.fields=receives_your_chat says how you can message each match. The unread, last_read_event_id and newest_event_id fields give your read state, computed from your latest read receipt and each conversation's latest notifying message. Request them with chat_conversation.fields=unread,last_read_event_id,newest_event_id.\n\nThe filters unread_only, type, is_archived, is_muted, participant_ids, participant_query, start_time and end_time are optional, and all filters must match (AND). participant_query keeps conversations where another participant's username, or a word of their display name, starts with the query, ignoring case and accents; with a leading @ it matches usernames only. It considers the 100 people who best match the query, uses only public profile information, and never matches group names, nicknames or messages. start_time and end_time apply to the time of each conversation's latest message.\n\nEach page covers max_results conversations and returns those that match, so a page can hold fewer than max_results, or none, while meta.next_token is set and has_more is true: keep paging, passing meta.next_token as pagination_token. Once a page reaches a conversation whose latest message is older than start_time, has_more is false. A pagination_token only works with the same filters as the request that returned it; with other filters, the request fails with a 400.\n\nWhen both are provided, `start_time` must be earlier than `end_time`.",
+      operationId: 'getChatConversations',
+      security: [{ OAuth2UserToken: ['dm.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/group', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreateChatConversationRequest',
+    response: { 201: 'CreateChatConversationResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Create Chat Group Conversation',
+      description:
+        'Creates a new encrypted Chat group conversation on behalf of the authenticated user.',
+      operationId: 'createChatConversation',
+      security: [{ OAuth2UserToken: ['tweet.read', 'dm.write', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/group/initialize', () => { throw new Error('Not implemented') }, {
+    response: { 200: 'InitializeChatGroupResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Initialize Chat Group',
+      description:
+        'Initializes a new Chat group conversation and returns a unique conversation ID. Use the returned conversation_id in a subsequent POST /chat/conversations/group call to fully create and configure the group.',
+      operationId: 'initializeChatGroup',
+      security: [{ OAuth2UserToken: ['dm.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/chat/conversations/:id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getChatConversationParams,
+    query: _2Model.getChatConversationQuery,
+    response: { 200: 'GetChatConversationResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Get Chat Conversation',
+      description:
+        "Returns metadata for a Chat conversation including type, muted status, group details, and your unread state. For the unread state, request chat_conversation.fields=unread,last_read_event_id,newest_event_id: those fields give your read state, computed from your latest read receipt and the conversation's latest notifying message. Use chat_conversation.fields to select which fields are returned. Use expansions to hydrate member, admin, or participant user objects. Use user.fields to control which profile fields are returned for expanded users; in a 1:1 chat, user.fields=receives_your_chat on the participant says how you can message them: encrypted, unencrypted, or none.",
+      operationId: 'getChatConversation',
+      security: [{ OAuth2UserToken: ['tweet.read', 'dm.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .put('/2/chat/conversations/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.updateChatGroupParams,
+    body: 'UpdateChatGroupRequest',
+    response: { 200: 'UpdateChatGroupResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Update a Chat Group Conversation',
+      description:
+        'Renames an encrypted Chat group conversation, changes its avatar, or sets its description. The client encrypts each value with the conversation key and lists the values it changed in modified_fields.',
+      operationId: 'updateChatGroup',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read', 'dm.write'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/chat/conversations/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteChatConversationLegacyParams,
+    body: 'DeleteChatConversationLegacyRequest',
+    response: { 200: 'DeleteChatConversationLegacyResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Delete a Chat Conversation Using the Legacy Route',
+      description:
+        "Deletes a Chat conversation for the authenticated user only; other participants keep it. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Deleting a pending message request's conversation deletes the request, like Delete in the X app. Legacy route: prefer `POST /2/chat/conversations/{id}/delete`, which takes the same request and returns the same response.",
+      operationId: 'deleteChatConversationLegacy',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read', 'dm.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/chat/conversations/:id/admin_requests', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getChatGroupAdminRequestsParams,
+    query: _2Model.getChatGroupAdminRequestsQuery,
+    response: { 200: 'GetChatGroupAdminRequestsResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Get Pending Admin Requests for a Chat Group Conversation',
+      description:
+        'Returns the users who have asked to become admins of an encrypted Chat group conversation. Only a group admin can list admin requests. Use user.fields to select which profile fields are returned.',
+      operationId: 'getChatGroupAdminRequests',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read', 'dm.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/admin_requests', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.createChatGroupAdminRequestParams,
+    body: 'CreateChatGroupAdminRequestRequest',
+    response: { 200: 'CreateChatGroupAdminRequestResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Request Admin Permissions in a Chat Group Conversation',
+      description:
+        'Asks the admins of an encrypted Chat group conversation to make the authenticated user an admin. An admin approves or rejects the request.',
+      operationId: 'createChatGroupAdminRequest',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read', 'dm.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/admin_requests/:user_id/approve', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.approveChatGroupAdminRequestParams,
+    body: 'ApproveChatGroupAdminRequestRequest',
+    response: { 200: 'ApproveChatGroupAdminRequestResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Approve an Admin Request in a Chat Group Conversation',
+      description:
+        'Makes the user who requested admin permissions an admin of an encrypted Chat group conversation. Only a group admin can approve.',
+      operationId: 'approveChatGroupAdminRequest',
+      security: [{ OAuth2UserToken: ['dm.write', 'tweet.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/admin_requests/:user_id/reject', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.rejectChatGroupAdminRequestParams,
+    body: 'RejectChatGroupAdminRequestRequest',
+    response: { 200: 'RejectChatGroupAdminRequestResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Reject an Admin Request in a Chat Group Conversation',
+      description:
+        "Declines a user's pending request for admin permissions in an encrypted Chat group conversation. Only a group admin can reject.",
+      operationId: 'rejectChatGroupAdminRequest',
+      security: [{ OAuth2UserToken: ['users.read', 'tweet.read', 'dm.write'] }, { UserToken: [] }],
+    },
+  })
+  .put('/2/chat/conversations/:id/admin_settings', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.updateChatGroupAdminSettingsParams,
+    body: 'UpdateChatGroupAdminSettingsRequest',
+    response: { 200: 'UpdateChatGroupAdminSettingsResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Update the Admin-Only Settings of a Chat Group Conversation',
+      description:
+        "Sets which actions only admins can perform in an existing encrypted Chat group conversation. A setting set to true restricts that action to admins, and false opens it to all members. Setting `send_message` to true makes the group announcement-only. Omitted settings keep their stored value. When sending `action_signatures`, sign over the full merged settings: the stored values with this request's changes applied, not only the settings in the request.",
+      operationId: 'updateChatGroupAdminSettings',
+      security: [{ OAuth2UserToken: ['tweet.read', 'dm.write', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/admins', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.addChatGroupAdminsParams,
+    body: 'AddChatGroupAdminsRequest',
+    response: { 200: 'AddChatGroupAdminsResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Add Admins to a Chat Group Conversation',
+      description:
+        'Grants admin rights to one or more members of an existing encrypted Chat group conversation.',
+      operationId: 'addChatGroupAdmins',
+      security: [{ OAuth2UserToken: ['dm.write', 'tweet.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/admins/remove', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.removeChatGroupAdminsParams,
+    body: 'RemoveChatGroupAdminsRequest',
+    response: { 200: 'RemoveChatGroupAdminsResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Remove Admins from a Chat Group Conversation',
+      description:
+        'Revokes admin rights from one or more admins of an existing encrypted Chat group conversation. They stay members of the group.',
+      operationId: 'removeChatGroupAdmins',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read', 'dm.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/archive', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.archiveChatConversationParams,
+    body: 'ArchiveChatConversationRequest',
+    response: { 200: 'ArchiveChatConversationResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Archive a Chat Conversation',
+      description:
+        "Archives a Chat conversation for the authenticated user only. Archiving an archived conversation changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+      operationId: 'archiveChatConversation',
+      security: [{ OAuth2UserToken: ['dm.write', 'users.read', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/chat/conversations/:id/archive', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.unarchiveChatConversationLegacyParams,
+    body: 'UnarchiveChatConversationLegacyRequest',
+    response: { 200: 'UnarchiveChatConversationLegacyResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Unarchive a Chat Conversation Using the Legacy Route',
+      description:
+        "Unarchives a Chat conversation for the authenticated user only. Unarchiving a conversation that is not archived changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Legacy route: prefer `POST /2/chat/conversations/{id}/unarchive`, which takes the same request and returns the same response.",
+      operationId: 'unarchiveChatConversationLegacy',
+      security: [{ OAuth2UserToken: ['dm.write', 'users.read', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/delete', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteChatConversationParams,
+    body: 'DeleteChatConversationRequest',
+    response: { 200: 'DeleteChatConversationResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Delete a Chat Conversation',
+      description:
+        "Deletes a Chat conversation for the authenticated user only; other participants keep it. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Deleting a pending message request's conversation deletes the request, like Delete in the X app.",
+      operationId: 'deleteChatConversation',
+      security: [{ OAuth2UserToken: ['dm.write', 'users.read', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/chat/conversations/:id/events', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getChatConversationEventsParams,
+    query: _2Model.getChatConversationEventsQuery,
+    response: { 200: 'GetChatConversationEventsResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Get Chat Conversation Events',
+      description:
+        "Retrieves the events of a specific Chat conversation, newest first, with pagination support: messages, key changes, group changes, and read receipts. Events with an id above the conversation's last_read_event_id are unread: they come after the point you read up to. To collect them, page until an event's id is at or below it. Only `id` and `encoded_event` are always present. Events are either end-to-end encrypted or unencrypted, such as messages sent before the conversation was encrypted. Encrypted events carry `conversation_key_version`, and usually `conversation_token` and `message_event_signature`; treat an encrypted event without `message_event_signature` as unverified. An event without `conversation_key_version` is unencrypted. Decode each `encoded_event` client-side, and decrypt it with the conversation key named by `conversation_key_version` when that is present. A page holds up to `max_results` events and can hold fewer while `has_more` is true. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+      operationId: 'getChatConversationEvents',
+      security: [{ OAuth2UserToken: ['dm.read', 'tweet.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/invite', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.enableChatGroupInviteParams,
+    body: 'EnableChatGroupInviteRequest',
+    response: { 200: 'EnableChatGroupInviteResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Enable a Chat Group Invite Link',
+      description:
+        "Turns on the invite link for an encrypted Chat group conversation and returns the link details. The client builds the link and sends it as invite_url, in the form https://x.com/i/chat/group_join/<conversation_id>/<token>, where the token is exactly 10 letters, digits, '-' or '_'. invite_url is required when action_signatures is sent. To make the link expire, send validity_duration_msec or validity_expiry_timestamp_msec. With action_signatures, send validity_expiry_timestamp_msec, because the signed payload carries the expiry. The group name and avatar sent here are stored unencrypted and shown to anyone who opens the link.",
+      operationId: 'enableChatGroupInvite',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read', 'dm.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/invite/disable', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.disableChatGroupInviteParams,
+    body: 'DisableChatGroupInviteRequest',
+    response: { 200: 'DisableChatGroupInviteResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Disable a Chat Group Invite Link',
+      description:
+        'Turns off the invite link for an encrypted Chat group conversation. The existing link stops working.',
+      operationId: 'disableChatGroupInvite',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read', 'dm.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/chat/conversations/:id/invites/:token', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getChatGroupInviteParams,
+    query: _2Model.getChatGroupInviteQuery,
+    response: { 200: 'GetChatGroupInviteResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Get a Chat Group Invite Link',
+      description:
+        "Returns the preview of an encrypted Chat group conversation from its invite link: group name, avatar, member count, and the authenticated user's join state. The conversation ID and the token both come from the invite link.",
+      operationId: 'getChatGroupInvite',
+      security: [{ OAuth2UserToken: ['tweet.read', 'dm.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/join_requests', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.createChatGroupJoinRequestParams,
+    body: 'CreateChatGroupJoinRequestRequest',
+    response: { 200: 'CreateChatGroupJoinRequestResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Request to Join a Chat Group',
+      description:
+        'Asks to join an encrypted Chat group conversation through its invite link. The request stays pending until a group admin adds the user to the group.',
+      operationId: 'createChatGroupJoinRequest',
+      security: [{ OAuth2UserToken: ['tweet.read', 'dm.write', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/join_requests/reject', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.rejectChatGroupJoinRequestsParams,
+    body: 'RejectChatGroupJoinRequestsRequest',
+    response: { 200: 'RejectChatGroupJoinRequestsResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Reject Join Requests for a Chat Group Conversation',
+      description:
+        'Rejects pending requests to join an encrypted Chat group conversation. Only group admins can reject requests. To approve a request instead, add the requesting users with addChatGroupMembers; adding a user clears their pending request.',
+      operationId: 'rejectChatGroupJoinRequests',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read', 'dm.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/keys', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.addConversationKeysParams,
+    body: 'AddConversationKeysRequest',
+    response: { 200: 'AddConversationKeysResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Add Conversation Keys',
+      description:
+        "Adds (initializes or rotates) the encryption keys for a Chat conversation. Call this before sending messages in a new 1:1 conversation, and again with a newer key version to rotate the conversation key. For 1:1 conversations, provide the recipient's user ID as the conversation id; the server constructs the canonical conversation ID from the authenticated user and recipient. The request body must contain the conversation key version and participant keys (the conversation key encrypted for each participant using their public key).",
+      operationId: 'addConversationKeys',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read', 'dm.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/members', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.addChatGroupMembersParams,
+    body: 'AddChatGroupMembersRequest',
+    response: { 200: 'AddChatGroupMembersResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Add Members to a Chat Group Conversation',
+      description:
+        'Adds one or more members to an existing encrypted Chat group conversation, rotating the conversation key. Adding a user who has a pending join request approves that request; approval needs the same key-rotation body as adding any member.',
+      operationId: 'addChatGroupMembers',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read', 'dm.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/members/remove', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.removeChatGroupMembersParams,
+    body: 'RemoveChatGroupMembersRequest',
+    response: { 200: 'RemoveChatGroupMembersResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Remove Members from a Chat Group Conversation',
+      description:
+        'Removes one or more members from an existing encrypted Chat group conversation. To leave a group, pass your own user ID. Leaving does not delete the conversation for the caller. When the removal rotates the conversation key, send group_key_rotation_data and the action signatures for the removal and the key change, in that order.',
+      operationId: 'removeChatGroupMembers',
+      security: [{ OAuth2UserToken: ['users.read', 'dm.write', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .put('/2/chat/conversations/:id/message_ttl', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.updateChatConversationMessageTtlParams,
+    body: 'UpdateChatConversationMessageTtlRequest',
+    response: { 200: 'UpdateChatConversationMessageTtlResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Turn On Disappearing Messages in a Chat Conversation',
+      description:
+        "Sets how long new messages in a 1:1 or group Chat conversation last before they disappear, for every participant. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+      operationId: 'updateChatConversationMessageTtl',
+      security: [{ OAuth2UserToken: ['users.read', 'tweet.read', 'dm.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/message_ttl/remove', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteChatConversationMessageTtlParams,
+    body: 'DeleteChatConversationMessageTtlRequest',
+    response: { 200: 'DeleteChatConversationMessageTtlResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Turn Off Disappearing Messages in a Chat Conversation',
+      description:
+        "Stops new messages in a 1:1 or group Chat conversation from disappearing, for every participant. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+      operationId: 'deleteChatConversationMessageTtl',
+      security: [{ OAuth2UserToken: ['tweet.read', 'dm.write', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/messages', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.sendChatMessageParams,
+    body: 'SendChatMessageRequest',
+    response: { 201: 'SendChatMessageResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Send Chat Message',
+      description:
+        "Sends a message or reaction to a Chat conversation, which you can find with `participant_query` on Get Chat Conversations. Send it end-to-end encrypted by default: `encoded_message_create_event`, built with the Chat XDK. Plaintext `content` is only a fallback for a 1:1 chat that X Chat can't encrypt: use it only when the recipient's `receives_your_chat` user field (`user.fields=receives_your_chat`) is `unencrypted`. When `content` is refused, nothing is sent and the problem's `detail` says why; HTTP 400 https://api.x.com/2/problems/encryption-required means the chat can be encrypted or is a group, so send it encrypted instead. A recipient you can't message (closed inbox, system account, or a block) returns HTTP 403 https://api.x.com/2/problems/recipient-not-messageable.",
+      operationId: 'sendChatMessage',
+      security: [{ OAuth2UserToken: ['users.read', 'dm.write', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/messages/delete', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteChatMessagesParams,
+    body: 'DeleteChatMessagesRequest',
+    response: { 200: 'DeleteChatMessagesResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Delete Chat Messages',
+      description:
+        "Deletes one or more messages from a Chat conversation. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Delete for all removes a message you sent (or, in groups you administer, any message) for every participant; delete for self removes any message only from your own view.",
+      operationId: 'deleteChatMessages',
+      security: [{ OAuth2UserToken: ['tweet.read', 'dm.write', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/mute', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.muteChatConversationParams,
+    body: 'MuteChatConversationRequest',
+    response: { 200: 'MuteChatConversationResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Mute a Chat Conversation',
+      description:
+        "Mutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+      operationId: 'muteChatConversation',
+      security: [{ OAuth2UserToken: ['users.read', 'dm.write', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/chat/conversations/:id/pinned_messages', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getChatConversationPinnedMessagesParams,
+    query: _2Model.getChatConversationPinnedMessagesQuery,
+    response: { 200: 'GetChatConversationPinnedMessagesResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Get Chat Conversation Pinned Messages',
+      description:
+        "Retrieves the pinned message events of a Chat conversation with pagination support. Each event is a Base64-encoded Thrift pin event whose contents are end-to-end encrypted; decode and decrypt it client-side. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+      operationId: 'getChatConversationPinnedMessages',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read', 'dm.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/read', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.markChatConversationReadParams,
+    body: 'MarkChatConversationReadRequest',
+    response: { 200: 'MarkChatConversationReadResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Mark Conversation as Read',
+      description:
+        "Marks a specific Chat conversation as read on behalf of the authenticated user. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Without action_signatures the conversation is marked read up to its newest event and the read receipt is unsigned. With one action signature over a MarkConversationReadEvent, the server sends that signed read receipt, marking the conversation read up to the event it names.",
+      operationId: 'markChatConversationRead',
+      security: [{ OAuth2UserToken: ['dm.write', 'tweet.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .put('/2/chat/conversations/:id/screen_capture', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.updateChatConversationScreenCaptureParams,
+    body: 'UpdateChatConversationScreenCaptureRequest',
+    response: { 200: 'UpdateChatConversationScreenCaptureResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Update Screen Capture Settings for a Chat Conversation',
+      description:
+        "Turns screenshot blocking or screenshot detection on or off in a Chat conversation, for every participant. In a group conversation, only admins can change these settings. Each request changes one setting: send either blocking or detection. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+      operationId: 'updateChatConversationScreenCapture',
+      security: [{ OAuth2UserToken: ['dm.write', 'tweet.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/typing', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.sendChatTypingIndicatorParams,
+    response: { 200: 'SendChatTypingIndicatorResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Send Typing Indicator',
+      description:
+        "Sends a typing indicator to a specific Chat conversation on behalf of the authenticated user. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+      operationId: 'sendChatTypingIndicator',
+      security: [{ OAuth2UserToken: ['dm.write', 'tweet.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/unarchive', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.unarchiveChatConversationParams,
+    body: 'UnarchiveChatConversationRequest',
+    response: { 200: 'UnarchiveChatConversationResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Unarchive a Chat Conversation',
+      description:
+        "Unarchives a Chat conversation for the authenticated user only. Unarchiving a conversation that is not archived changes nothing. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+      operationId: 'unarchiveChatConversation',
+      security: [{ OAuth2UserToken: ['tweet.read', 'dm.write', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/unmute', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.unmuteChatConversationParams,
+    body: 'UnmuteChatConversationRequest',
+    response: { 200: 'UnmuteChatConversationResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Unmute a Chat Conversation',
+      description:
+        "Unmutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+      operationId: 'unmuteChatConversation',
+      security: [{ OAuth2UserToken: ['dm.write', 'users.read', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/conversations/:id/unread', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.markChatConversationUnreadParams,
+    response: { 200: 'MarkChatConversationUnreadResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Mark Conversation as Unread',
+      description:
+        "Marks a specific Chat conversation as unread on behalf of the authenticated user. For 1:1 conversations, provide the recipient's user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.",
+      operationId: 'markChatConversationUnread',
+      security: [{ OAuth2UserToken: ['users.read', 'dm.write', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/media/upload/initialize', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'ChatMediaUploadInitializeRequest',
+    response: { 200: 'ChatMediaUploadInitializeResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Initialize Chat Media Upload',
+      description: 'Initializes an XChat media upload session.',
+      operationId: 'chatMediaUploadInitialize',
+      security: [{ OAuth2UserToken: ['media.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/media/upload/:id/append', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.chatMediaUploadAppendParams,
+    body: 'ChatMediaUploadAppendRequest',
+    response: { 200: 'ChatMediaUploadAppendResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Append Chat Media Upload',
+      description: 'Appends media data to an XChat upload session.',
+      operationId: 'chatMediaUploadAppend',
+      security: [{ OAuth2UserToken: ['media.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/media/upload/:id/finalize', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.chatMediaUploadFinalizeParams,
+    body: 'ChatMediaUploadFinalizeRequest',
+    response: { 200: 'ChatMediaUploadFinalizeResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Finalize Chat Media Upload',
+      description: 'Finalizes an XChat media upload session.',
+      operationId: 'chatMediaUploadFinalize',
+      security: [{ OAuth2UserToken: ['media.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/chat/media/:id/:media_hash_key', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.chatMediaDownloadParams,
+    response: { 200: t.Void(), default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Download Chat Media',
+      description:
+        'Downloads encrypted media bytes from an XChat conversation. The response body contains raw binary bytes. A media item too large to return in one response fails with a 413 problem of type `https://api.x.com/2/problems/response-too-large`, and a retry fails the same way.',
+      operationId: 'chatMediaDownload',
+      security: [{ OAuth2UserToken: ['media.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/chat/message_requests', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getChatMessageRequestsQuery,
+    response: { 200: 'GetChatMessageRequestsResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Get Chat Message Requests',
+      description:
+        "Retrieves the authenticated user's pending Chat message requests from one inbox. Message contents are end-to-end encrypted unless the conversation is unencrypted. Accepting or deleting requests between pages can skip or repeat requests, and a page can be empty while `next_token` is set.",
+      operationId: 'getChatMessageRequests',
+      security: [{ OAuth2UserToken: ['users.read', 'tweet.read', 'dm.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/chat/message_requests/:id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getChatMessageRequestParams,
+    query: _2Model.getChatMessageRequestQuery,
+    response: { 200: 'GetChatMessageRequestResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Get Chat Message Request',
+      description:
+        'Retrieves the message request state of a 1:1 Chat conversation and its newest message events. Like opening the request in an X app, reading it marks the returned messages as delivered and updates the unread badge.',
+      operationId: 'getChatMessageRequest',
+      security: [{ OAuth2UserToken: ['users.read', 'tweet.read', 'dm.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/chat/message_requests/:id/accept', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.acceptChatMessageRequestParams,
+    response: { 200: 'AcceptChatMessageRequestResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Accept a Chat Message Request',
+      description:
+        "Accepts the other user's pending message request in a 1:1 Chat conversation, which moves to the authenticated user's inbox. Without a pending request, including after a successful accept, the response is 404. Replying to a request does not accept it.",
+      operationId: 'acceptChatMessageRequest',
+      security: [{ OAuth2UserToken: ['tweet.read', 'dm.write', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/chat/settings', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getChatSettingsQuery,
+    response: { 200: 'GetChatSettingsResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Get Chat Settings',
+      description:
+        "Returns the authenticated user's Chat privacy settings: who can message them, read receipts, the message quality filter, and audio/video call permissions.",
+      operationId: 'getChatSettings',
+      security: [{ OAuth2UserToken: ['users.read', 'dm.read', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .put('/2/chat/settings', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'UpdateChatSettingsRequest',
+    response: { 200: 'UpdateChatSettingsResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Update Chat Settings',
+      description:
+        "Updates the authenticated user's Chat privacy settings: who can message them, read receipts, the message quality filter, and audio/video call permissions. allow_dms_from, dm_receipt_settings, and dm_quality_filter accept only their listed values, matched exactly and case-sensitively; anything else is a 400. av_settings must set at least one of its settings. Whether settings omitted from a partial av_settings keep their values or are reset is not yet confirmed; send every av_settings field you want to keep.",
+      operationId: 'updateChatSettings',
+      security: [{ OAuth2UserToken: ['users.read', 'dm.write', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/communities/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.searchCommunitiesQuery,
+    response: { 200: 'SearchCommunitiesResponse', default: 'Error' },
+    detail: {
+      tags: ['Communities'],
+      summary: 'Search Communities',
+      description: 'Retrieves a list of Communities matching the specified search query.',
+      operationId: 'searchCommunities',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/communities/:id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getCommunitiesByIdParams,
+    query: _2Model.getCommunitiesByIdQuery,
+    response: { 200: 'GetCommunitiesByIdResponse', default: 'Error' },
+    detail: {
+      tags: ['Communities'],
+      summary: 'Get Community by ID',
+      description: 'Retrieves details of a specific Community by its ID.',
+      operationId: 'getCommunitiesById',
+      security: [
+        { OAuth2UserToken: ['list.read', 'tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/compliance/jobs', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getComplianceJobsQuery,
+    response: { 200: 'GetComplianceJobsResponse', default: 'Error' },
+    detail: {
+      tags: ['Compliance'],
+      summary: 'Get Compliance Jobs',
+      description: 'Retrieves a list of Compliance Jobs filtered by job type and optional status.',
+      operationId: 'getComplianceJobs',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .post('/2/compliance/jobs', ({ query, body }) => { throw new Error('Not implemented') }, {
+    query: _2Model.createComplianceJobsQuery,
+    body: 'CreateComplianceJobsRequest',
+    response: { 200: 'CreateComplianceJobsResponse', default: 'Error' },
+    detail: {
+      tags: ['Compliance'],
+      summary: 'Create Compliance Job',
+      description: 'Creates a new Compliance Job for the specified job type.',
+      operationId: 'createComplianceJobs',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/compliance/jobs/:id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getComplianceJobsByIdParams,
+    query: _2Model.getComplianceJobsByIdQuery,
+    response: { 200: 'GetComplianceJobsByIdResponse', default: 'Error' },
+    detail: {
+      tags: ['Compliance'],
+      summary: 'Get Compliance Job by ID',
+      description: 'Retrieves details of a specific Compliance Job by its ID.',
+      operationId: 'getComplianceJobsById',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .delete('/2/compliance/jobs/:id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteComplianceJobsByIdParams,
+    query: _2Model.deleteComplianceJobsByIdQuery,
+    response: { 200: 'DeleteComplianceJobsByIdResponse', default: 'Error' },
+    detail: {
+      tags: ['Compliance'],
+      summary: 'Cancel Compliance Job',
+      description:
+        'Cancels a Compliance Job that has not finished processing; its status becomes failed and a new job of the same type can be created.',
+      operationId: 'deleteComplianceJobsById',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/compliance/jobs/:id/download', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.downloadComplianceJobResultsParams,
+    query: _2Model.downloadComplianceJobResultsQuery,
+    response: { 200: t.Void(), default: 'Error' },
+    detail: {
+      tags: ['Compliance'],
+      summary: 'Download Compliance Job Results',
+      description:
+        'Downloads the results file of a completed Compliance Job using the signed URL returned at job creation.',
+      operationId: 'downloadComplianceJobResults',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .put('/2/compliance/jobs/:id/upload', ({ params, query, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.uploadComplianceJobSubmissionParams,
+    query: _2Model.uploadComplianceJobSubmissionQuery,
+    body: _2Model.uploadComplianceJobSubmissionBody,
+    response: { 200: 'UploadComplianceJobSubmissionResponse', default: 'Error' },
+    detail: {
+      tags: ['Compliance'],
+      summary: 'Upload Compliance Job Submission',
+      description:
+        'Uploads the newline-delimited ID file for a Compliance Job using the signed URL returned at job creation.',
+      operationId: 'uploadComplianceJobSubmission',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/connections', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getConnectionHistoryQuery,
+    response: { 200: 'GetConnectionHistoryResponse', default: 'Error' },
+    detail: {
+      tags: ['Connections'],
+      summary: 'Get Connection History',
+      description:
+        'Returns active and historical streaming connections with disconnect reasons for the authenticated application.',
+      operationId: 'getConnectionHistory',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .delete('/2/connections', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'DeleteConnectionsByUuidsRequest',
+    response: { 200: 'DeleteConnectionsByUuidsResponse', default: 'Error' },
+    detail: {
+      tags: ['Connections'],
+      summary: 'Terminate Multiple Connections',
+      description:
+        'Terminates multiple streaming connections by their UUIDs for the authenticated application.',
+      operationId: 'deleteConnectionsByUuids',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .delete('/2/connections/all', () => { throw new Error('Not implemented') }, {
+    response: { 200: 'DeleteAllConnectionsResponse', default: 'Error' },
+    detail: {
+      tags: ['Connections'],
+      summary: 'Terminate All Connections',
+      description: 'Terminates all active streaming connections for the authenticated application.',
+      operationId: 'deleteAllConnections',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .delete('/2/connections/:endpoint_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteConnectionsByEndpointParams,
+    response: { 200: 'DeleteConnectionsByEndpointResponse', default: 'Error' },
+    detail: {
+      tags: ['Connections'],
+      summary: 'Terminate Connections by Endpoint',
+      description:
+        'Terminates all streaming connections for a specific endpoint ID for the authenticated application.',
+      operationId: 'deleteConnectionsByEndpoint',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .post('/2/dm_conversations', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreateDirectMessagesConversationRequest',
+    response: { 201: 'CreateDirectMessagesConversationResponse', default: 'Error' },
+    detail: {
+      tags: ['Direct Messages'],
+      summary: 'Create DM Conversation',
+      description: 'Initiates a new direct message conversation with specified participants.',
+      operationId: 'createDirectMessagesConversation',
+      security: [{ OAuth2UserToken: ['tweet.read', 'dm.write', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/dm_conversations/media/:dm_id/:media_id/:resource_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.dmConversationsMediaDownloadParams,
+    response: { 200: t.Void(), default: 'Error' },
+    detail: {
+      tags: ['Direct Messages'],
+      summary: 'Download DM Media',
+      description:
+        'Downloads media attached to a legacy Direct Message. The requesting user must be a participant in the conversation containing the specified DM event. The response body contains raw binary bytes.',
+      operationId: 'dmConversationsMediaDownload',
+      security: [{ OAuth2UserToken: ['dm.read'] }],
+    },
+  })
+  .get('/2/dm_conversations/with/:participant_id/dm_events', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getDirectMessagesEventsByParticipantIdParams,
+    query: _2Model.getDirectMessagesEventsByParticipantIdQuery,
+    response: { 200: 'GetDirectMessagesEventsByParticipantIdResponse', default: 'Error' },
+    detail: {
+      tags: ['Direct Messages'],
+      summary: 'Get DM Events by Participant ID',
+      description:
+        'Retrieves direct message events for the one-to-one conversation between the authenticated user and a specific participant.',
+      operationId: 'getDirectMessagesEventsByParticipantId',
+      security: [{ OAuth2UserToken: ['dm.read', 'tweet.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/dm_conversations/with/:participant_id/messages', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.createDirectMessagesByParticipantIdParams,
+    body: 'CreateDirectMessagesByParticipantIdRequest',
+    response: { 201: 'CreateDirectMessagesByParticipantIdResponse', default: 'Error' },
+    detail: {
+      tags: ['Direct Messages'],
+      summary: 'Create DM Message by Participant ID',
+      description: 'Sends a new direct message to a specific participant by their ID.',
+      operationId: 'createDirectMessagesByParticipantId',
+      security: [{ OAuth2UserToken: ['users.read', 'dm.write', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/dm_conversations/:dm_conversation_id/messages', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.createDirectMessagesByConversationIdParams,
+    body: 'CreateDirectMessagesByConversationIdRequest',
+    response: { 201: 'CreateDirectMessagesByConversationIdResponse', default: 'Error' },
+    detail: {
+      tags: ['Direct Messages'],
+      summary: 'Create DM Message by Conversation ID',
+      description: 'Sends a new direct message to a specific conversation by its ID.',
+      operationId: 'createDirectMessagesByConversationId',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read', 'dm.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/dm_conversations/:dm_conversation_id/dm_events', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getDirectMessagesEventsByConversationIdParams,
+    query: _2Model.getDirectMessagesEventsByConversationIdQuery,
+    response: { 200: 'GetDirectMessagesEventsByConversationIdResponse', default: 'Error' },
+    detail: {
+      tags: ['Direct Messages'],
+      summary: 'Get DM Events by Conversation ID',
+      description: 'Retrieves direct message events for a specific conversation by its ID.',
+      operationId: 'getDirectMessagesEventsByConversationId',
+      security: [{ OAuth2UserToken: ['dm.read', 'tweet.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/dm_events', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getDirectMessagesEventsQuery,
+    response: { 200: 'GetDirectMessagesEventsResponse', default: 'Error' },
+    detail: {
+      tags: ['Direct Messages'],
+      summary: 'Get DM Events',
+      description: 'Retrieves a list of recent direct message events across all conversations.',
+      operationId: 'getDirectMessagesEvents',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read', 'dm.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/dm_events/:event_id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getDirectMessagesEventsByIdParams,
+    query: _2Model.getDirectMessagesEventsByIdQuery,
+    response: { 200: 'GetDirectMessagesEventsByIdResponse', default: 'Error' },
+    detail: {
+      tags: ['Direct Messages'],
+      summary: 'Get DM Event by ID',
+      description: 'Retrieves details of a specific direct message event by its ID.',
+      operationId: 'getDirectMessagesEventsById',
+      security: [{ OAuth2UserToken: ['dm.read', 'tweet.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/dm_events/:event_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteDirectMessagesEventsParams,
+    response: { 200: 'DeleteDirectMessagesEventsResponse', default: 'Error' },
+    detail: {
+      tags: ['Direct Messages'],
+      summary: 'Delete DM Event',
+      description:
+        'Deletes a specific direct message event by its ID, if owned by the authenticated user.',
+      operationId: 'deleteDirectMessagesEvents',
+      security: [{ OAuth2UserToken: ['dm.read', 'dm.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/likes/compliance/stream', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.streamLikesComplianceQuery,
+    response: { 200: 'StreamLikesComplianceResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Stream Likes Compliance Data',
+      description: 'Streams all compliance data related to Likes for Users.',
+      operationId: 'streamLikesCompliance',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/likes/firehose/stream', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.streamLikesFirehoseQuery,
+    response: { 200: 'StreamLikesFirehoseResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Stream All Likes',
+      description: 'Streams all public Likes in real-time.',
+      operationId: 'streamLikesFirehose',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/likes/sample10/stream', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.streamLikesSample10Query,
+    response: { 200: 'StreamLikesSample10Response', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Stream Sampled Likes',
+      description: 'Streams a 10% sample of public Likes in real-time.',
+      operationId: 'streamLikesSample10',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .post('/2/lists', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreateListsRequest',
+    response: { 201: 'CreateListsResponse', default: 'Error' },
+    detail: {
+      tags: ['Lists'],
+      summary: 'Create List',
+      description: 'Creates a new List for the authenticated user.',
+      operationId: 'createLists',
+      security: [
+        { OAuth2UserToken: ['users.read', 'list.read', 'tweet.read', 'list.write'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/lists/:id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getListsByIdParams,
+    query: _2Model.getListsByIdQuery,
+    response: { 200: 'GetListsByIdResponse', default: 'Error' },
+    detail: {
+      tags: ['Lists'],
+      summary: 'Get List by ID',
+      description: 'Retrieves details of a specific List by its ID.',
+      operationId: 'getListsById',
+      security: [
+        { OAuth2UserToken: ['list.read', 'tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .put('/2/lists/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.updateListsParams,
+    body: 'UpdateListsRequest',
+    response: { 200: 'UpdateListsResponse', default: 'Error' },
+    detail: {
+      tags: ['Lists'],
+      summary: 'Update List',
+      description:
+        'Updates the details of a specific List owned by the authenticated user by its ID.',
+      operationId: 'updateLists',
+      security: [
+        { OAuth2UserToken: ['list.write', 'users.read', 'tweet.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .delete('/2/lists/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteListsParams,
+    response: { 200: 'DeleteListsResponse', default: 'Error' },
+    detail: {
+      tags: ['Lists'],
+      summary: 'Delete List',
+      description: 'Deletes a specific List owned by the authenticated user by its ID.',
+      operationId: 'deleteLists',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'list.write', 'users.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/lists/:id/followers', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getListsFollowersParams,
+    query: _2Model.getListsFollowersQuery,
+    response: { 200: 'GetListsFollowersResponse', default: 'Error' },
+    detail: {
+      tags: ['Lists'],
+      summary: 'Get List Followers',
+      description: 'Retrieves a list of Users who follow a specific List by its ID.',
+      operationId: 'getListsFollowers',
+      security: [
+        { OAuth2UserToken: ['users.read', 'tweet.read', 'list.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/lists/:id/members', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getListsMembersParams,
+    query: _2Model.getListsMembersQuery,
+    response: { 200: 'GetListsMembersResponse', default: 'Error' },
+    detail: {
+      tags: ['Lists'],
+      summary: 'Get List Members',
+      description: 'Retrieves a list of Users who are members of a specific List by its ID.',
+      operationId: 'getListsMembers',
+      security: [
+        { OAuth2UserToken: ['list.read', 'tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .post('/2/lists/:id/members', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.addListsMemberParams,
+    body: 'AddListsMemberRequest',
+    response: { 200: 'AddListsMemberResponse', default: 'Error' },
+    detail: {
+      tags: ['Lists'],
+      summary: 'Add List Member',
+      description: 'Adds a User to a specific List by its ID.',
+      operationId: 'addListsMember',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read', 'list.write'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .delete('/2/lists/:id/members/:user_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.removeListsMemberByUserIdParams,
+    response: { 200: 'RemoveListsMemberByUserIdResponse', default: 'Error' },
+    detail: {
+      tags: ['Lists'],
+      summary: 'Remove List Member',
+      description: 'Removes a User from a List by their ID.',
+      operationId: 'removeListsMemberByUserId',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'list.write', 'users.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/lists/:id/tweets', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getListsPostsParams,
+    query: _2Model.getListsPostsQuery,
+    response: { 200: 'GetListsPostsResponse', default: 'Error' },
+    detail: {
+      tags: ['Lists'],
+      summary: 'Get List Posts',
+      description: 'Retrieves a list of Posts associated with a specific List by its ID.',
+      operationId: 'getListsPosts',
+      security: [
+        { OAuth2UserToken: ['list.read', 'tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/media', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getMediaByMediaKeysQuery,
+    response: { 200: 'GetMediaByMediaKeysResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Get Media by Media Keys',
+      description: 'Retrieves details of Media files by their media keys.',
+      operationId: 'getMediaByMediaKeys',
+      security: [{ OAuth2UserToken: ['tweet.read'] }, { UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .post('/2/media/amplify/posts', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'AddPostToAmplifyProgramsRequest',
+    response: { 200: 'AddPostToAmplifyProgramsResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Add Post to Amplify Programs',
+      description:
+        "Publishes one of the authenticated user's video posts into one or more active Amplify pre-roll programs the user is enrolled in as a publisher.",
+      operationId: 'addPostToAmplifyPrograms',
+      security: [{ OAuth2UserToken: ['media.library.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/media/amplify/programs', () => { throw new Error('Not implemented') }, {
+    response: { 200: 'GetAmplifyProgramsResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Get Amplify Programs',
+      description:
+        'Returns the Amplify pre-roll programs the authenticated user is enrolled in as a publisher.',
+      operationId: 'getAmplifyPrograms',
+      security: [{ OAuth2UserToken: ['media.library.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/media/amplify/programs/:program_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getAmplifyProgramParams,
+    response: { 200: 'GetAmplifyProgramResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Get Amplify Program',
+      description:
+        'Returns one Amplify pre-roll program the authenticated user is enrolled in as a publisher. A program the user is not enrolled in is reported as not found.',
+      operationId: 'getAmplifyProgram',
+      security: [{ OAuth2UserToken: ['media.library.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/media/amplify/programs/:program_id/posts', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getAmplifyProgramPostsParams,
+    response: { 200: 'GetAmplifyProgramPostsResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Get Amplify Program Posts',
+      description:
+        'Returns the posts published into an Amplify pre-roll program the authenticated user is enrolled in as a publisher.',
+      operationId: 'getAmplifyProgramPosts',
+      security: [{ OAuth2UserToken: ['media.library.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/media/analytics', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getMediaAnalyticsQuery,
+    response: { 200: 'GetMediaAnalyticsResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Get Media Analytics',
+      description: 'Retrieves analytics data for media.',
+      operationId: 'getMediaAnalytics',
+      security: [{ OAuth2UserToken: ['tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/media/library', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'AddMediaToLibraryRequest',
+    response: { 201: 'AddMediaToLibraryResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Add Media to Library',
+      description:
+        "Adds previously uploaded media to the authenticated user's Media Library with its library metadata. The user must own the media. Geo restrictions, content expiry, the preview image and the audience policy are set with the Media metadata endpoint.",
+      operationId: 'addMediaToLibrary',
+      security: [{ OAuth2UserToken: ['media.library.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/media/library/categories', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getMediaLibraryCategoriesQuery,
+    response: { 200: 'GetMediaLibraryCategoriesResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Get Media Library Categories',
+      description:
+        'Returns the video categories a publisher can assign to a media library item and the advertiser categories whose ads can be blocked from running against it.',
+      operationId: 'getMediaLibraryCategories',
+      security: [{ OAuth2UserToken: ['media.library.read'] }, { UserToken: [] }],
+    },
+  })
+  .put('/2/media/library/:media_key', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.updateMediaInLibraryParams,
+    body: 'UpdateMediaInLibraryRequest',
+    response: { 200: 'UpdateMediaInLibraryResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Update Media Library Item',
+      description:
+        "Updates the library metadata of an item in the authenticated user's Media Library. Only the fields sent are changed; the others keep their values. Geo restrictions, content expiry, the preview image and the audience policy are set with the Media metadata endpoint.",
+      operationId: 'updateMediaInLibrary',
+      security: [{ OAuth2UserToken: ['media.library.write'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/media/library/:media_key', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.removeMediaFromLibraryParams,
+    body: 'RemoveMediaFromLibraryRequest',
+    response: { 200: 'RemoveMediaFromLibraryResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Remove Media Library Item',
+      description:
+        "Removes an item from the authenticated user's Media Library. Posts scheduled through the API that have not yet been published and still use the media are cancelled. Published posts and the underlying media are not affected.",
+      operationId: 'removeMediaFromLibrary',
+      security: [{ OAuth2UserToken: ['media.library.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/media/metadata', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreateMediaMetadataRequest',
+    response: { 200: 'CreateMediaMetadataResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Create Media Metadata',
+      description: 'Creates metadata for a Media file.',
+      operationId: 'createMediaMetadata',
+      security: [{ OAuth2UserToken: ['media.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/media/subtitles', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreateMediaSubtitlesRequest',
+    response: { 200: 'CreateMediaSubtitlesResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Create Media Subtitles',
+      description: 'Creates subtitles for a specific Media file.',
+      operationId: 'createMediaSubtitles',
+      security: [{ OAuth2UserToken: ['media.write'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/media/subtitles', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'DeleteMediaSubtitlesRequest',
+    response: { 200: 'DeleteMediaSubtitlesResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Delete Media Subtitles',
+      description: 'Deletes subtitles for a specific Media file.',
+      operationId: 'deleteMediaSubtitles',
+      security: [{ OAuth2UserToken: ['media.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/media/upload', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getMediaUploadStatusQuery,
+    response: { 200: 'GetMediaUploadStatusResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Get Media Upload Status',
+      description:
+        "Returns how far X has processed an uploaded media file, in processing_info.state: pending, in_progress, succeeded or failed. Call it after Finalize Media Upload returns processing_info, waiting check_after_secs between calls, until the state is succeeded. A failed state means the media can't be used.",
+      operationId: 'getMediaUploadStatus',
+      security: [{ OAuth2UserToken: ['media.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/media/upload', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'MediaUploadRequest',
+    response: { 200: 'MediaUploadResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Upload Media',
+      description:
+        'Uploads a media file in one request and returns its id. Send the file base64-encoded in media (raw bytes in multipart bodies). For a Post, set media_category to tweet_image (JPG, PNG, GIF or WEBP, up to 5 MB) or tweet_gif, then pass the returned id in media.media_ids on Create or Edit Post. DM media uses dm_image or dm_gif. For video, use Initialize Media Upload.',
+      operationId: 'mediaUpload',
+      security: [{ OAuth2UserToken: ['media.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/media/upload/initialize', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'InitializeMediaUploadRequest',
+    response: { 200: 'InitializeMediaUploadResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Initialize Media Upload',
+      description:
+        "Starts a chunked media upload and returns its id. Use it for video and for other files too large for one request. For a video on a Post, set media_category to tweet_video, media_type to the file's type (for example video/mp4) and total_bytes to the file's size. Send the file with Append Media Upload, call Finalize Media Upload, then pass the id in media.media_ids on Create or Edit Post.",
+      operationId: 'initializeMediaUpload',
+      security: [{ OAuth2UserToken: ['media.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/media/upload/:id/append', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.appendMediaUploadParams,
+    body: 'AppendMediaUploadRequest',
+    response: { 200: 'AppendMediaUploadResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Append Media Upload',
+      description:
+        'Appends one segment of the file to a chunked upload. Send the segment base64-encoded in media (raw bytes in multipart bodies) and its position in the file in segment_index, counting from 0. A segment can be up to 8 MB; in a JSON body keep it to 4 MB or less, because base64 adds a third. After the last segment, call Finalize Media Upload.',
+      operationId: 'appendMediaUpload',
+      security: [{ OAuth2UserToken: ['media.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/media/upload/:id/finalize', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.finalizeMediaUploadParams,
+    response: { 200: 'FinalizeMediaUploadResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Finalize Media Upload',
+      description:
+        'Completes a chunked upload once every segment is appended. For video the result carries processing_info: the media can go on a Post only when its state is succeeded, so call Get Media Upload Status until it is. A result without processing_info is ready to use.',
+      operationId: 'finalizeMediaUpload',
+      security: [{ OAuth2UserToken: ['media.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/media/:media_key', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getMediaByMediaKeyParams,
+    query: _2Model.getMediaByMediaKeyQuery,
+    response: { 200: 'GetMediaByMediaKeyResponse', default: 'Error' },
+    detail: {
+      tags: ['Media'],
+      summary: 'Get Media by Media Key',
+      description: 'Retrieves details of a specific Media file by its media key.',
+      operationId: 'getMediaByMediaKey',
+      security: [{ OAuth2UserToken: ['tweet.read'] }, { UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .get('/2/news/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.searchNewsQuery,
+    response: { 200: 'SearchNewsResponse', default: 'Error' },
+    detail: {
+      tags: ['News'],
+      summary: 'Search News',
+      description: 'Retrieves a list of News stories matching the specified search query.',
+      operationId: 'searchNews',
+      security: [
+        { OAuth2UserToken: ['users.read', 'tweet.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/news/:id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getNewsParams,
+    query: _2Model.getNewsQuery,
+    response: { 200: 'GetNewsResponse', default: 'Error' },
+    detail: {
+      tags: ['News'],
+      summary: 'Get News Stories by ID',
+      description: 'Retrieves news story by its ID.',
+      operationId: 'getNews',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .post('/2/notes', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreateCommunityNotesRequest',
+    response: { 201: 'CreateCommunityNotesResponse', default: 'Error' },
+    detail: {
+      tags: ['Community Notes'],
+      summary: 'Create a Community Note',
+      description:
+        'Creates a Community Note on a Post. With test_mode set to true, the note is only for testing and is not publicly visible.',
+      operationId: 'createCommunityNotes',
+      security: [{ OAuth2UserToken: ['tweet.write'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/notes/evaluate', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'EvaluateCommunityNotesRequest',
+    response: { 200: 'EvaluateCommunityNotesResponse', default: 'Error' },
+    detail: {
+      tags: ['Community Notes'],
+      summary: 'Evaluate a Community Note',
+      description:
+        'Evaluates the text of a proposed Community Note on a Post and returns its claim-opinion score.',
+      operationId: 'evaluateCommunityNotes',
+      security: [{ OAuth2UserToken: ['tweet.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/notes/search/notes_written', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.searchCommunityNotesWrittenQuery,
+    response: { 200: 'SearchCommunityNotesWrittenResponse', default: 'Error' },
+    detail: {
+      tags: ['Community Notes'],
+      summary: 'Search for Community Notes Written',
+      description: 'Retrieves the Community Notes written by the authenticated user.',
+      operationId: 'searchCommunityNotesWritten',
+      security: [{ OAuth2UserToken: ['tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/notes/search/posts_eligible_for_notes', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.searchEligiblePostsQuery,
+    response: { 200: 'SearchEligiblePostsResponse', default: 'Error' },
+    detail: {
+      tags: ['Community Notes'],
+      summary: 'Search for Posts Eligible for Community Notes',
+      description: 'Retrieves Posts that are eligible for Community Notes.',
+      operationId: 'searchEligiblePosts',
+      security: [{ OAuth2UserToken: ['tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/notes/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteCommunityNotesParams,
+    response: { 200: 'DeleteCommunityNotesResponse', default: 'Error' },
+    detail: {
+      tags: ['Community Notes'],
+      summary: 'Delete a Community Note',
+      description: 'Deletes a community note.',
+      operationId: 'deleteCommunityNotes',
+      security: [{ OAuth2UserToken: ['tweet.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/openapi.json', () => { throw new Error('Not implemented') }, {
+    response: { 200: _2Model.getOpenApiSpecResponse200 },
+    detail: {
+      tags: ['General'],
+      summary: 'Get OpenAPI Spec',
+      description:
+        'Retrieves the full OpenAPI Specification in JSON format. (See https://github.com/OAI/OpenAPI-Specification/blob/master/README.md)',
+      operationId: 'getOpenApiSpec',
+    },
+  })
+  .get('/2/posts/drafts', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getPostDraftsQuery,
+    response: { 200: 'GetPostDraftsResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Get Post Drafts',
+      description:
+        "Returns the authenticated user's Post drafts, newest first, in the fields of the Create or Edit Post body. thread holds the Posts after the first. A draft with unsupported_content is not listed in full: do not publish it from this list or delete it unless the user asks. Needs the tweet.write scope.",
+      operationId: 'getPostDrafts',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'tweet.write', 'users.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .post('/2/posts/drafts', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreatePostDraftRequest',
+    response: { 201: 'CreatePostDraftResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Create Post Draft',
+      description:
+        "Saves a Post draft to the authenticated user's X account without publishing it. Takes the body of Create or Edit Post, of which a draft stores text, media with tagged users, a reply and the AI and paid partnership disclosures. Any other field that is set is a 400 that names it.",
+      operationId: 'createPostDraft',
+      security: [
+        { OAuth2UserToken: ['tweet.write', 'tweet.read', 'users.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .delete('/2/posts/drafts/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deletePostDraftParams,
+    response: { 200: 'DeletePostDraftResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Delete Post Draft',
+      description:
+        "Deletes one of the authenticated user's Post drafts by its ID. The whole draft is deleted, including any part Get Post Drafts does not list, and cannot be restored. An ID that is not one of the user's drafts also returns deleted: true.",
+      operationId: 'deletePostDraft',
+      security: [
+        { OAuth2UserToken: ['tweet.write', 'users.read', 'tweet.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/region', () => { throw new Error('Not implemented') }, {
+    response: { 200: 'GetRegionResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Get the Ingest Region',
+      description:
+        'Returns the ingest region nearest the server handling the request. Pass it as `region` when creating a stream source to ingest there.',
+      operationId: 'getRegion',
+      security: [{ OAuth2UserToken: ['broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/sources', () => { throw new Error('Not implemented') }, {
+    response: { 200: 'ListSourcesResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'List Stream Sources',
+      description:
+        "Returns the authenticated user's RTMP/RTMPS stream sources. A source's `id` is the `source_id` that POST /2/broadcasts and scheduled broadcasts take. Stream keys are not included; read one with GET /2/sources/:id/stream_key.",
+      operationId: 'listSources',
+      security: [{ OAuth2UserToken: ['broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/sources', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreateSourceRequest',
+    response: { 201: 'CreateSourceResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Create a Stream Source',
+      description:
+        'Creates a persistent RTMP/RTMPS ingest point for the authenticated user. Push an encoder to `rtmps_url` with the returned `stream_key`. This is the only response that includes the stream key; read it later with GET /2/sources/:id/stream_key.',
+      operationId: 'createSource',
+      security: [{ OAuth2UserToken: ['broadcast.read', 'broadcast.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/sources/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getSourceParams,
+    response: { 200: 'GetSourceResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Get a Stream Source',
+      description:
+        "Returns one of the authenticated user's stream sources. Poll it after starting an encoder and wait for `is_stream_active` before going live. The stream key is not included; read it with GET /2/sources/:id/stream_key.",
+      operationId: 'getSource',
+      security: [{ OAuth2UserToken: ['broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .put('/2/sources/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.updateSourceParams,
+    body: 'UpdateSourceRequest',
+    response: { 200: 'UpdateSourceResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Rename a Stream Source',
+      description: "Renames one of the authenticated user's stream sources.",
+      operationId: 'updateSource',
+      security: [{ OAuth2UserToken: ['broadcast.write', 'broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/sources/:id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteSourceParams,
+    response: { 200: 'DeleteSourceResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Delete a Stream Source',
+      description: "Deletes one of the authenticated user's stream sources.",
+      operationId: 'deleteSource',
+      security: [{ OAuth2UserToken: ['broadcast.write', 'broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/sources/:id/stream_key', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getSourceStreamKeyParams,
+    response: { 200: 'GetSourceStreamKeyResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: "Get a Stream Source's Stream Key",
+      description:
+        "Returns the stream key of one of the authenticated user's stream sources. The stream key is a credential: anyone with it can stream to the source, so keep it out of logs, URLs and client-side code.",
+      operationId: 'getSourceStreamKey',
+      security: [{ OAuth2UserToken: ['broadcast.write', 'broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/spaces', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getSpacesByIdsQuery,
+    response: { 200: 'GetSpacesByIdsResponse', default: 'Error' },
+    detail: {
+      tags: ['Spaces'],
+      summary: 'Get Spaces by IDs',
+      description: 'Retrieves details of multiple Spaces by their IDs.',
+      operationId: 'getSpacesByIds',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'space.read', 'users.read'] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/spaces/by/creator_ids', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getSpacesByCreatorIdsQuery,
+    response: { 200: 'GetSpacesByCreatorIdsResponse', default: 'Error' },
+    detail: {
+      tags: ['Spaces'],
+      summary: 'Get Spaces by Creator IDs',
+      description: 'Retrieves details of Spaces created by specified User IDs.',
+      operationId: 'getSpacesByCreatorIds',
+      security: [
+        { OAuth2UserToken: ['space.read', 'tweet.read', 'users.read'] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/spaces/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.searchSpacesQuery,
+    response: { 200: 'SearchSpacesResponse', default: 'Error' },
+    detail: {
+      tags: ['Spaces'],
+      summary: 'Search Spaces',
+      description: 'Retrieves a list of Spaces matching the specified search query.',
+      operationId: 'searchSpaces',
+      security: [
+        { OAuth2UserToken: ['space.read', 'tweet.read', 'users.read'] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/spaces/:id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getSpacesByIdParams,
+    query: _2Model.getSpacesByIdQuery,
+    response: { 200: 'GetSpacesByIdResponse', default: 'Error' },
+    detail: {
+      tags: ['Spaces'],
+      summary: 'Get Space by ID',
+      description: 'Retrieves details of a specific Space by its ID.',
+      operationId: 'getSpacesById',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'space.read', 'users.read'] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/spaces/:id/buyers', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getSpacesBuyersParams,
+    query: _2Model.getSpacesBuyersQuery,
+    response: { 200: 'GetSpacesBuyersResponse', default: 'Error' },
+    detail: {
+      tags: ['Spaces'],
+      summary: 'Get Space Ticket Buyers',
+      description: 'Retrieves a list of Users who purchased tickets to a specific Space by its ID.',
+      operationId: 'getSpacesBuyers',
+      security: [{ OAuth2UserToken: ['tweet.read', 'space.read', 'users.read'] }],
+    },
+  })
+  .get('/2/spaces/:id/tweets', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getSpacesPostsParams,
+    query: _2Model.getSpacesPostsQuery,
+    response: { 200: 'GetSpacesPostsResponse', default: 'Error' },
+    detail: {
+      tags: ['Spaces'],
+      summary: 'Get Space Posts',
+      description: 'Retrieves a list of Posts shared in a specific Space by its ID.',
+      operationId: 'getSpacesPosts',
+      security: [
+        { OAuth2UserToken: ['space.read', 'tweet.read', 'users.read'] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/trends/by/woeid/:woeid', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getTrendsByWoeidParams,
+    query: _2Model.getTrendsByWoeidQuery,
+    response: { 200: 'GetTrendsByWoeidResponse', default: 'Error' },
+    detail: {
+      tags: ['Trends'],
+      summary: 'Get Trends by WOEID',
+      description:
+        'Retrieves trending topics for a specific location identified by its WOEID. `meta.location` describes that location: its `woeid` and `name`, and when they are known its `country`, `country_code`, `place_type` (`town`, `country` or `supername`) and `parent_id`, the WOEID of the place that contains it.',
+      operationId: 'getTrendsByWoeid',
+      security: [{ OAuth2UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .get('/2/trends/locations', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getTrendsLocationsQuery,
+    response: { 200: 'GetTrendsLocationsResponse', default: 'Error' },
+    detail: {
+      tags: ['Trends'],
+      summary: 'Get Trend Locations',
+      description:
+        'Retrieves every location that has trends. Each location has a WOEID to pass to `GET /2/trends/by/woeid/{woeid}`. The list is short and is returned whole, so the route takes no paging parameters.',
+      operationId: 'getTrendsLocations',
+      security: [{ OAuth2UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getPostsByIdsQuery,
+    response: { 200: 'GetPostsByIdsResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Get Posts by IDs',
+      description: 'Retrieves details of multiple Posts by their IDs.',
+      operationId: 'getPostsByIds',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .post('/2/tweets', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreatePostsRequest',
+    response: { 201: 'CreatePostsResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Create or Edit Post',
+      description:
+        "Creates a new Post for the authenticated user, or edits an existing Post when edit_options are provided. Media in media.media_ids is attached in the order given; get the ids by uploading each image with Upload Media, or a video with Initialize Media Upload. Supports paid partnership disclosure via the paid_partnership field. To share a clip of another Post's video, set clip to that Post's id and a range of 5 to 60 seconds.",
+      operationId: 'createPosts',
+      security: [
+        { OAuth2UserToken: ['users.read', 'tweet.read', 'tweet.write'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/tweets/analytics', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getPostsAnalyticsQuery,
+    response: { 200: 'GetPostsAnalyticsResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Get Post Analytics',
+      description: 'Retrieves analytics data for specified Posts within a defined time range.',
+      operationId: 'getPostsAnalytics',
+      security: [{ OAuth2UserToken: ['users.read', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/tweets/compliance/stream', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.streamPostsComplianceQuery,
+    response: { 200: 'StreamPostsComplianceResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Stream Posts Compliance Data',
+      description: 'Streams all compliance data related to Posts.',
+      operationId: 'streamPostsCompliance',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets/counts/all', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getPostsCountsAllQuery,
+    response: { 200: 'GetPostsCountsAllResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Get Count of All Posts',
+      description:
+        'Retrieves the count of Posts matching a search query from the full archive.\n\nAt most one of `pagination_token`, `next_token` may be provided.',
+      operationId: 'getPostsCountsAll',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets/counts/recent', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getPostsCountsRecentQuery,
+    response: { 200: 'GetPostsCountsRecentResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Get Count of Recent Posts',
+      description:
+        'Retrieves the count of Posts from the last 7 days matching a search query.\n\nAt most one of `pagination_token`, `next_token` may be provided.',
+      operationId: 'getPostsCountsRecent',
+      security: [{ OAuth2UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets/firehose/stream', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.streamPostsFirehoseQuery,
+    response: { 200: 'StreamPostsFirehoseResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Stream All Posts',
+      description: 'Streams all public Posts in real-time.',
+      operationId: 'streamPostsFirehose',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets/firehose/stream/lang/en', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.streamPostsFirehoseEnQuery,
+    response: { 200: 'StreamPostsFirehoseEnResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Stream English Posts',
+      description: 'Streams all public English-language Posts in real-time.',
+      operationId: 'streamPostsFirehoseEn',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets/firehose/stream/lang/ja', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.streamPostsFirehoseJaQuery,
+    response: { 200: 'StreamPostsFirehoseJaResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Stream Japanese Posts',
+      description: 'Streams all public Japanese-language Posts in real-time.',
+      operationId: 'streamPostsFirehoseJa',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets/firehose/stream/lang/ko', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.streamPostsFirehoseKoQuery,
+    response: { 200: 'StreamPostsFirehoseKoResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Stream Korean Posts',
+      description: 'Streams all public Korean-language Posts in real-time.',
+      operationId: 'streamPostsFirehoseKo',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets/firehose/stream/lang/pt', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.streamPostsFirehosePtQuery,
+    response: { 200: 'StreamPostsFirehosePtResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Stream Portuguese Posts',
+      description: 'Streams all public Portuguese-language Posts in real-time.',
+      operationId: 'streamPostsFirehosePt',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets/label/stream', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.streamLabelsComplianceQuery,
+    response: { 200: 'StreamLabelsComplianceResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Stream Post Labels',
+      description: 'Streams all labeling events applied to Posts.',
+      operationId: 'streamLabelsCompliance',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets/sample/stream', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.streamPostsSampleQuery,
+    response: { 200: 'StreamPostsSampleResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Stream Sampled Posts',
+      description: 'Streams a 1% sample of public Posts in real-time.',
+      operationId: 'streamPostsSample',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets/sample10/stream', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.streamPostsSample10Query,
+    response: { 200: 'StreamPostsSample10Response', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Stream 10% Sampled Posts',
+      description: 'Streams a 10% sample of public Posts in real-time.',
+      operationId: 'streamPostsSample10',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets/search/all', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.searchPostsAllQuery,
+    response: { 200: 'SearchPostsAllResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Search All Posts',
+      description:
+        'Retrieves Posts from the full archive matching a search query.\n\nAt most one of `start_time`, `since_id` may be provided. At most one of `end_time`, `until_id` may be provided. At most one of `pagination_token`, `next_token` may be provided.',
+      operationId: 'searchPostsAll',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/tweets/search/recent', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.searchPostsRecentQuery,
+    response: { 200: 'SearchPostsRecentResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Search Recent Posts',
+      description:
+        'Retrieves Posts from the last 7 days matching a search query.\n\nAt most one of `start_time`, `since_id` may be provided. At most one of `end_time`, `until_id` may be provided. At most one of `pagination_token`, `next_token` may be provided.',
+      operationId: 'searchPostsRecent',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/tweets/search/stream', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.streamPostsQuery,
+    response: { 200: 'StreamPostsResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Stream Filtered Posts',
+      description: 'Streams Posts in real-time matching the active rule set.',
+      operationId: 'streamPosts',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets/search/stream/rules', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getRulesQuery,
+    response: { 200: 'GetRulesResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Get Stream Rules',
+      description:
+        'Returns the active filtered-stream rules for the authenticated app. Provide `ids` to fetch specific rules; omit it to list all rules.',
+      operationId: 'getRules',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .post('/2/tweets/search/stream/rules', ({ query, body }) => { throw new Error('Not implemented') }, {
+    query: _2Model.updateRulesQuery,
+    body: 'UpdateRulesRequest',
+    response: { 200: 'UpdateRulesResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Update Stream Rules',
+      description:
+        'Adds or deletes rules from the active rule set for the filtered stream. Exactly one of `add`, `delete`, or `?delete_all=true` must be specified. Use `?dry_run=true` to validate without committing.',
+      operationId: 'updateRules',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets/search/stream/rules/counts', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getRuleCountsQuery,
+    response: { 200: 'GetRuleCountsResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Get Stream Rule Counts',
+      description: 'Retrieves the count of rules in the active rule set for the filtered stream.',
+      operationId: 'getRuleCounts',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets/search/webhooks', () => { throw new Error('Not implemented') }, {
+    response: { 200: 'GetWebhooksStreamLinksResponse', default: 'Error' },
+    detail: {
+      tags: ['Webhooks'],
+      summary: 'Get Stream Links',
+      description: 'Get a list of webhook links associated with a filtered stream ruleset.',
+      operationId: 'getWebhooksStreamLinks',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .post('/2/tweets/search/webhooks/:webhook_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.createWebhooksStreamLinkParams,
+    response: { 200: 'CreateWebhooksStreamLinkResponse', default: 'Error' },
+    detail: {
+      tags: ['Webhooks'],
+      summary: 'Create Stream Link',
+      description: 'Creates a link to deliver FilteredStream events to the given webhook.',
+      operationId: 'createWebhooksStreamLink',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .delete('/2/tweets/search/webhooks/:webhook_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteWebhooksStreamLinkParams,
+    response: { 200: 'DeleteWebhooksStreamLinkResponse', default: 'Error' },
+    detail: {
+      tags: ['Webhooks'],
+      summary: 'Delete Stream Link',
+      description: 'Deletes the link delivering FilteredStream events to the given webhook.',
+      operationId: 'deleteWebhooksStreamLink',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/tweets/:tweet_id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getPostsByIdParams,
+    query: _2Model.getPostsByIdQuery,
+    response: { 200: 'GetPostsByIdResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Get Post by ID',
+      description: 'Retrieves details of a specific Post by its ID.',
+      operationId: 'getPostsById',
+      security: [
+        { OAuth2UserToken: ['users.read', 'tweet.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .delete('/2/tweets/:tweet_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deletePostsParams,
+    response: { 200: 'DeletePostsResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Delete Post',
+      description: 'Deletes a specific Post by its ID, if owned by the authenticated user.',
+      operationId: 'deletePosts',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read', 'tweet.write'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/tweets/:tweet_id/liking_users', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getPostsLikingUsersParams,
+    query: _2Model.getPostsLikingUsersQuery,
+    response: { 200: 'GetPostsLikingUsersResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Get Liking Users',
+      description: 'Retrieves a list of Users who liked a specific Post by its ID.',
+      operationId: 'getPostsLikingUsers',
+      security: [{ OAuth2UserToken: ['tweet.read', 'like.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/tweets/:tweet_id/quote_tweets', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getPostsQuotedPostsParams,
+    query: _2Model.getPostsQuotedPostsQuery,
+    response: { 200: 'GetPostsQuotedPostsResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Get Quoted Posts',
+      description: 'Retrieves a list of Posts that quote a specific Post by its ID.',
+      operationId: 'getPostsQuotedPosts',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/tweets/:tweet_id/retweeted_by', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getPostsRepostedByParams,
+    query: _2Model.getPostsRepostedByQuery,
+    response: { 200: 'GetPostsRepostedByResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Get Reposted By',
+      description: 'Retrieves a list of Users who reposted a specific Post by its ID.',
+      operationId: 'getPostsRepostedBy',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/tweets/:tweet_id/retweets', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getPostsRepostsParams,
+    query: _2Model.getPostsRepostsQuery,
+    response: { 200: 'GetPostsRepostsResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Get Reposts',
+      description: 'Retrieves a list of Posts that repost a specific Post by its ID.',
+      operationId: 'getPostsReposts',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .put('/2/tweets/:tweet_id/hidden', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.hidePostsReplyParams,
+    body: 'HidePostsReplyRequest',
+    response: { 200: 'HidePostsReplyResponse', default: 'Error' },
+    detail: {
+      tags: ['Posts'],
+      summary: 'Hide Reply',
+      description: 'Hides or unhides a reply to a conversation owned by the authenticated user.',
+      operationId: 'hidePostsReply',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'tweet.moderate.write', 'users.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/usage/credits', () => { throw new Error('Not implemented') }, {
+    response: { 200: 'GetUsageCreditsResponse', default: 'Error' },
+    detail: {
+      tags: ['Usage'],
+      summary: 'Get Usage Credits',
+      description:
+        "Returns the payer's developer-platform credit balance in USD. total_balance is max(0, prepaid_balance + free_balance); prepaid_balance may be negative.",
+      operationId: 'getUsageCredits',
+      security: [{ OAuth2UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .get('/2/usage/tweets', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getUsageQuery,
+    response: { 200: 'GetUsageResponse', default: 'Error' },
+    detail: {
+      tags: ['Usage'],
+      summary: 'Get Usage',
+      description: 'Retrieves usage statistics for Posts over a specified number of days.',
+      operationId: 'getUsage',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/users', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getUsersByIdsQuery,
+    response: { 200: 'GetUsersByIdsResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Users by IDs',
+      description: 'Retrieves details of multiple Users by their IDs.',
+      operationId: 'getUsersByIds',
+      security: [
+        { OAuth2UserToken: ['users.read', 'tweet.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/by', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getUsersByUsernamesQuery,
+    response: { 200: 'GetUsersByUsernamesResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Users by Usernames',
+      description: 'Retrieves details of multiple Users by their usernames.',
+      operationId: 'getUsersByUsernames',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/by/username/:username', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersByUsernameParams,
+    query: _2Model.getUsersByUsernameQuery,
+    response: { 200: 'GetUsersByUsernameResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get User by Username',
+      description: 'Retrieves details of a specific User by their username.',
+      operationId: 'getUsersByUsername',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/compliance/stream', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.streamUsersComplianceQuery,
+    response: { 200: 'StreamUsersComplianceResponse', default: 'Error' },
+    detail: {
+      tags: ['Stream'],
+      summary: 'Stream Users Compliance Data',
+      description: 'Streams all compliance data related to Users.',
+      operationId: 'streamUsersCompliance',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .get('/2/users/me', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getUsersMeQuery,
+    response: { 200: 'GetUsersMeResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get My User',
+      description: 'Retrieves details of the authenticated user.',
+      operationId: 'getUsersMe',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/users/me/followers', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getUsersMeFollowersQuery,
+    response: { 200: 'GetUsersMeFollowersResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: "Get the Authenticated User's Followers",
+      description:
+        'Returns the Users who follow the authenticated user. Same results as `GET /2/users/{id}/followers` with your own user ID, without looking it up.',
+      operationId: 'getUsersMeFollowers',
+      security: [
+        { OAuth2UserToken: ['follows.read', 'tweet.read', 'users.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/me/following', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getUsersMeFollowingQuery,
+    response: { 200: 'GetUsersMeFollowingResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get the Users the Authenticated User Follows',
+      description:
+        'Returns the Users the authenticated user follows. Same results as `GET /2/users/{id}/following` with your own user ID, without looking it up.',
+      operationId: 'getUsersMeFollowing',
+      security: [
+        { OAuth2UserToken: ['users.read', 'follows.read', 'tweet.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/personalized_trends', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getTrendsPersonalizedTrendsQuery,
+    response: { 200: 'GetTrendsPersonalizedTrendsResponse', default: 'Error' },
+    detail: {
+      tags: ['Trends'],
+      summary: 'Get Personalized Trends',
+      description: 'Retrieves personalized trending topics for the authenticated user.',
+      operationId: 'getTrendsPersonalizedTrends',
+      security: [{ OAuth2UserToken: ['users.read', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/users/public_keys', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getUsersPublicKeysQuery,
+    response: { 200: 'GetUsersPublicKeysResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Public Keys for Multiple Users',
+      description:
+        'Returns the public keys that up to 100 users registered for X Chat encryption, looked up by numeric user ID. Each key carries the user_id of the user it belongs to.\n\nEvery key field is returned by default, so public_key.fields can be left out. It takes public_key, signing_public_key, identity_public_key_signature, public_key_version, juicebox_config and user_id.',
+      operationId: 'getUsersPublicKeys',
+      security: [{ OAuth2UserToken: ['tweet.read', 'dm.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/users/reposts_of_me', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getUsersRepostsOfMeQuery,
+    response: { 200: 'GetUsersRepostsOfMeResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Reposts of Me',
+      description: 'Retrieves a list of Posts that repost content from the authenticated user.',
+      operationId: 'getUsersRepostsOfMe',
+      security: [{ OAuth2UserToken: ['timeline.read', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/users/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.searchUsersQuery,
+    response: { 200: 'SearchUsersResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Search Users',
+      description: 'Retrieves a list of Users matching a search query.',
+      operationId: 'searchUsers',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/:source_user_id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersByIdParams,
+    query: _2Model.getUsersByIdQuery,
+    response: { 200: 'GetUsersByIdResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get User by ID',
+      description: 'Retrieves details of a specific User by their ID.',
+      operationId: 'getUsersById',
+      security: [
+        { OAuth2UserToken: ['users.read', 'tweet.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/:source_user_id/affiliates', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersAffiliatesParams,
+    query: _2Model.getUsersAffiliatesQuery,
+    response: { 200: 'GetUsersAffiliatesResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Affiliates',
+      description:
+        'Retrieves a list of Users who are affiliated with a specific organization User by their ID.',
+      operationId: 'getUsersAffiliates',
+      security: [
+        { OAuth2UserToken: ['users.read', 'tweet.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/:source_user_id/blocking', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersBlockingParams,
+    query: _2Model.getUsersBlockingQuery,
+    response: { 200: 'GetUsersBlockingResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Blocked Users',
+      description: 'Returns the Users that the given User is blocking.',
+      operationId: 'getUsersBlocking',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read', 'block.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .post('/2/users/:source_user_id/blocking', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.usersIdBlockParams,
+    body: 'UsersIdBlockRequest',
+    response: { 200: 'UsersIdBlockResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Block User',
+      description:
+        'Causes the source User to block the target User. A block also removes any follow between the two Users, in both directions, and unblocking does not restore it. Each call blocks one account: block only accounts the authenticated User named or approved, because finding or reviewing accounts is not approval to block them.',
+      operationId: 'usersIdBlock',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read', 'block.write'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/:source_user_id/bookmarks', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersBookmarksParams,
+    query: _2Model.getUsersBookmarksQuery,
+    response: { 200: 'GetUsersBookmarksResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Bookmarks',
+      description: 'Retrieves a list of Posts bookmarked by the authenticated user.',
+      operationId: 'getUsersBookmarks',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'bookmark.read', 'users.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .post('/2/users/:source_user_id/bookmarks', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.createUsersBookmarkParams,
+    body: 'CreateUsersBookmarkRequest',
+    response: { 200: 'CreateUsersBookmarkResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Create Bookmark',
+      description:
+        "Adds one or more Posts to the authenticated user's Bookmarks. Supply `tweet_id` for a single Post, or `tweet_ids` (at most 25) to bookmark several in one request. Optional `folder_id` applies to every Post in the request. Billing and rate limits still apply per HTTP request.",
+      operationId: 'createUsersBookmark',
+      security: [{ OAuth2UserToken: ['bookmark.write', 'tweet.read', 'users.read'] }],
+    },
+  })
+  .get('/2/users/:source_user_id/bookmarks/folders', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersBookmarkFoldersParams,
+    query: _2Model.getUsersBookmarkFoldersQuery,
+    response: { 200: 'GetUsersBookmarkFoldersResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Bookmark Folders',
+      description: 'Retrieves a list of Bookmark folders created by the authenticated user.',
+      operationId: 'getUsersBookmarkFolders',
+      security: [{ OAuth2UserToken: ['users.read', 'bookmark.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/users/:source_user_id/bookmarks/folders', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.createUsersBookmarkFolderParams,
+    body: 'CreateUsersBookmarkFolderRequest',
+    response: { 201: 'CreateUsersBookmarkFolderResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Create Bookmark Folder',
+      description: 'Creates a new Bookmark folder for the authenticated user.',
+      operationId: 'createUsersBookmarkFolder',
+      security: [{ OAuth2UserToken: ['bookmark.write', 'users.read'] }],
+    },
+  })
+  .get('/2/users/:source_user_id/bookmarks/folders/:folder_id', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersBookmarksByFolderIdParams,
+    query: _2Model.getUsersBookmarksByFolderIdQuery,
+    response: { 200: 'GetUsersBookmarksByFolderIdResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Bookmarks by Folder ID',
+      description:
+        'Retrieves Posts in a specific Bookmark folder by its ID for the authenticated user.',
+      operationId: 'getUsersBookmarksByFolderId',
+      security: [
+        { OAuth2UserToken: ['users.read', 'bookmark.read', 'tweet.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .delete('/2/users/:source_user_id/bookmarks/:tweet_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteUsersBookmarkParams,
+    response: { 200: 'DeleteUsersBookmarkResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Delete Bookmark',
+      description: "Removes a Post from the authenticated user's Bookmarks by its ID.",
+      operationId: 'deleteUsersBookmark',
+      security: [{ OAuth2UserToken: ['bookmark.write', 'tweet.read', 'users.read'] }],
+    },
+  })
+  .get('/2/users/:source_user_id/broadcasts', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.listUserBroadcastsParams,
+    query: _2Model.listUserBroadcastsQuery,
+    response: { 200: 'ListUserBroadcastsResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: "List a User's Broadcasts",
+      description:
+        "Returns the authenticated user's broadcasts, 100 per page. `id` must be the authenticated user. Deprecated: use GET /2/broadcasts.",
+      operationId: 'listUserBroadcasts',
+      security: [{ OAuth2UserToken: ['broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/users/:source_user_id/broadcasts', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.createUserBroadcastParams,
+    body: 'CreateUserBroadcastRequest',
+    response: { 200: 'CreateUserBroadcastResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: "Create a Broadcast on a User's Source",
+      description:
+        "Creates a broadcast on one of the authenticated user's sources. `id` must be the authenticated user. The broadcast is `NOT_STARTED` and posts nothing until it is published with PUT /2/users/:id/broadcasts/:broadcast_id/state; one that is never published is deleted after 7 days. When the source already has a running broadcast, that broadcast is returned.",
+      operationId: 'createUserBroadcast',
+      security: [{ OAuth2UserToken: ['broadcast.write', 'broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/users/:source_user_id/broadcasts/:broadcast_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUserBroadcastParams,
+    response: { 200: 'GetUserBroadcastResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: "Get a User's Broadcast",
+      description:
+        "Returns one of the authenticated user's broadcasts. `id` must be the authenticated user. Deprecated: use GET /2/broadcasts/:id.",
+      operationId: 'getUserBroadcast',
+      security: [{ OAuth2UserToken: ['broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/users/:source_user_id/broadcasts/:broadcast_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteUserBroadcastParams,
+    response: { 200: 'DeleteUserBroadcastResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: "Delete a User's Broadcast",
+      description:
+        "Deletes one of the authenticated user's broadcasts. `id` must be the authenticated user. Deprecated: use DELETE /2/broadcasts/:id.",
+      operationId: 'deleteUserBroadcast',
+      security: [{ OAuth2UserToken: ['broadcast.read', 'broadcast.write'] }, { UserToken: [] }],
+    },
+  })
+  .put('/2/users/:source_user_id/broadcasts/:broadcast_id/state', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.updateUserBroadcastStateParams,
+    body: 'UpdateUserBroadcastStateRequest',
+    response: { 200: 'UpdateUserBroadcastStateResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: "Publish or End a User's Broadcast",
+      description:
+        "Publishes or ends one of the authenticated user's broadcasts. `id` must be the authenticated user. `PUBLISH` takes a broadcast created with POST /2/users/:id/broadcasts live once its source is receiving video, and posts it unless `should_not_tweet` is true. `END` ends the broadcast. Deprecated: use PUT /2/broadcasts/:id/state to end a broadcast.",
+      operationId: 'updateUserBroadcastState',
+      security: [{ OAuth2UserToken: ['broadcast.write', 'broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/users/:source_user_id/dm/block', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.blockUsersDmsParams,
+    response: { 200: 'BlockUsersDmsResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Block DMs',
+      description:
+        'Blocks direct messages to or from a specific User by their ID for the authenticated user.',
+      operationId: 'blockUsersDms',
+      security: [{ OAuth2UserToken: ['users.read', 'dm.write', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/users/:source_user_id/dm/unblock', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.unblockUsersDmsParams,
+    response: { 200: 'UnblockUsersDmsResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Unblock DMs',
+      description:
+        'Unblocks direct messages to or from a specific User by their ID for the authenticated user.',
+      operationId: 'unblockUsersDms',
+      security: [{ OAuth2UserToken: ['tweet.read', 'users.read', 'dm.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/users/:source_user_id/followed_lists', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersFollowedListsParams,
+    query: _2Model.getUsersFollowedListsQuery,
+    response: { 200: 'GetUsersFollowedListsResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Followed Lists',
+      description: 'Retrieves a list of Lists followed by a specific User by their ID.',
+      operationId: 'getUsersFollowedLists',
+      security: [
+        { OAuth2UserToken: ['users.read', 'list.read', 'tweet.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .post('/2/users/:source_user_id/followed_lists', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.followListParams,
+    body: 'FollowListRequest',
+    response: { 200: 'FollowListResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Follow List',
+      description: 'Causes the authenticated user to follow a specific List by its ID.',
+      operationId: 'followList',
+      security: [
+        { OAuth2UserToken: ['users.read', 'tweet.read', 'list.write'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .delete('/2/users/:source_user_id/followed_lists/:list_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.unfollowListParams,
+    response: { 200: 'UnfollowListResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Unfollow List',
+      description: 'Causes the authenticated user to unfollow a List by its ID.',
+      operationId: 'unfollowList',
+      security: [
+        { OAuth2UserToken: ['list.write', 'tweet.read', 'users.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/:source_user_id/followers', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersFollowersParams,
+    query: _2Model.getUsersFollowersQuery,
+    response: { 200: 'GetUsersFollowersResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Followers',
+      description: 'Retrieves a list of Users who follow a specific User by their ID.',
+      operationId: 'getUsersFollowers',
+      security: [
+        { OAuth2UserToken: ['users.read', 'tweet.read', 'follows.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/:source_user_id/following', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersFollowingParams,
+    query: _2Model.getUsersFollowingQuery,
+    response: { 200: 'GetUsersFollowingResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Following',
+      description: 'Retrieves a list of Users followed by a specific User by their ID.',
+      operationId: 'getUsersFollowing',
+      security: [
+        { OAuth2UserToken: ['users.read', 'follows.read', 'tweet.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .post('/2/users/:source_user_id/following', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.followUserParams,
+    body: 'FollowUserRequest',
+    response: { 200: 'FollowUserResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Follow User',
+      description: 'Causes the authenticated user to follow a specific User by their ID.',
+      operationId: 'followUser',
+      security: [
+        { OAuth2UserToken: ['users.read', 'follows.write', 'tweet.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/:source_user_id/liked_tweets', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersLikedPostsParams,
+    query: _2Model.getUsersLikedPostsQuery,
+    response: { 200: 'GetUsersLikedPostsResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Liked Posts',
+      description: 'Retrieves a list of Posts liked by a specific User by their ID.',
+      operationId: 'getUsersLikedPosts',
+      security: [{ OAuth2UserToken: ['like.read', 'users.read', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/users/:source_user_id/likes', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.likePostParams,
+    body: 'LikePostRequest',
+    response: { 200: 'LikePostResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Like Post',
+      description: 'Causes the authenticated user to like a specific Post by its ID.',
+      operationId: 'likePost',
+      security: [
+        { OAuth2UserToken: ['users.read', 'like.write', 'tweet.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .delete('/2/users/:source_user_id/likes/:tweet_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.unlikePostParams,
+    response: { 200: 'UnlikePostResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Unlike Post',
+      description: 'Causes the authenticated user to unlike a specific Post by its ID.',
+      operationId: 'unlikePost',
+      security: [
+        { OAuth2UserToken: ['users.read', 'like.write', 'tweet.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/:source_user_id/list_memberships', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersListMembershipsParams,
+    query: _2Model.getUsersListMembershipsQuery,
+    response: { 200: 'GetUsersListMembershipsResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get List Memberships',
+      description: 'Retrieves a list of Lists that a specific User is a member of by their ID.',
+      operationId: 'getUsersListMemberships',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'list.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/:source_user_id/mentions', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersMentionsParams,
+    query: _2Model.getUsersMentionsQuery,
+    response: { 200: 'GetUsersMentionsResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Mentions',
+      description:
+        'Retrieves a list of Posts that mention a specific User by their ID.\n\nWhen both are provided, `start_time` must be earlier than `end_time`. When both are provided, `since_id` must be less than `until_id`.',
+      operationId: 'getUsersMentions',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/:source_user_id/muting', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersMutingParams,
+    query: _2Model.getUsersMutingQuery,
+    response: { 200: 'GetUsersMutingResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Muting',
+      description: 'Retrieves a list of Users muted by the authenticated user.',
+      operationId: 'getUsersMuting',
+      security: [{ OAuth2UserToken: ['mute.read', 'tweet.read', 'users.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/users/:source_user_id/muting', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.muteUserParams,
+    body: 'MuteUserRequest',
+    response: { 200: 'MuteUserResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Mute User',
+      description: 'Causes the authenticated user to mute a specific User by their ID.',
+      operationId: 'muteUser',
+      security: [
+        { OAuth2UserToken: ['mute.write', 'tweet.read', 'users.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/:source_user_id/owned_lists', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersOwnedListsParams,
+    query: _2Model.getUsersOwnedListsQuery,
+    response: { 200: 'GetUsersOwnedListsResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Owned Lists',
+      description: 'Retrieves a list of Lists owned by a specific User by their ID.',
+      operationId: 'getUsersOwnedLists',
+      security: [
+        { OAuth2UserToken: ['list.read', 'users.read', 'tweet.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/:source_user_id/pinned_lists', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersPinnedListsParams,
+    query: _2Model.getUsersPinnedListsQuery,
+    response: { 200: 'GetUsersPinnedListsResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Pinned Lists',
+      description: 'Retrieves a list of Lists pinned by the authenticated user.',
+      operationId: 'getUsersPinnedLists',
+      security: [{ OAuth2UserToken: ['list.read', 'users.read', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/users/:source_user_id/pinned_lists', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.pinListParams,
+    body: 'PinListRequest',
+    response: { 200: 'PinListResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Pin List',
+      description: 'Causes the authenticated user to pin a specific List by its ID.',
+      operationId: 'pinList',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'list.write', 'users.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .delete('/2/users/:source_user_id/pinned_lists/:list_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.unpinListParams,
+    response: { 200: 'UnpinListResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Unpin List',
+      description: 'Causes the authenticated user to unpin a List by its ID.',
+      operationId: 'unpinList',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'list.write', 'users.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/:source_user_id/public_keys', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersPublicKeyParams,
+    query: _2Model.getUsersPublicKeyQuery,
+    response: { 200: 'GetUsersPublicKeyResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get User Public Keys',
+      description:
+        "Returns a user's registered public keys for X Chat encryption.\n\nEvery key field is returned by default, so public_key.fields can be left out. It takes public_key, signing_public_key, identity_public_key_signature, public_key_version and juicebox_config.",
+      operationId: 'getUsersPublicKey',
+      security: [{ OAuth2UserToken: ['users.read', 'tweet.read', 'dm.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/users/:source_user_id/public_keys', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.addUserPublicKeyParams,
+    body: 'AddUserPublicKeyRequest',
+    response: { 200: 'AddUserPublicKeyResponse', default: 'Error' },
+    detail: {
+      tags: ['Chat'],
+      summary: 'Add Public Key',
+      description: "Registers a user's public key for X Chat encryption.",
+      operationId: 'addUserPublicKey',
+      security: [{ OAuth2UserToken: ['dm.write', 'users.read', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/users/:source_user_id/retweets', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.repostPostParams,
+    body: 'RepostPostRequest',
+    response: { 200: 'RepostPostResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Repost Post',
+      description: 'Causes the authenticated user to repost a specific Post by its ID.',
+      operationId: 'repostPost',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read', 'tweet.write'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .delete('/2/users/:source_user_id/retweets/:source_tweet_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.unrepostPostParams,
+    response: { 200: 'UnrepostPostResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Unrepost Post',
+      description: 'Causes the authenticated user to unrepost a specific Post by its ID.',
+      operationId: 'unrepostPost',
+      security: [
+        { OAuth2UserToken: ['users.read', 'tweet.write', 'tweet.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/users/:source_user_id/sources', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.listUserSourcesParams,
+    response: { 200: 'ListUserSourcesResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: "List a User's Stream Sources",
+      description:
+        "Returns the authenticated user's RTMP/RTMPS stream sources (empty array if none). `id` must be the authenticated user.",
+      operationId: 'listUserSources',
+      security: [{ OAuth2UserToken: ['broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .post('/2/users/:source_user_id/sources', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.createUserSourceParams,
+    body: 'CreateUserSourceRequest',
+    response: { 200: 'CreateUserSourceResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: 'Create a Stream Source for a User',
+      description:
+        'Creates a persistent RTMP/RTMPS ingest point for the authenticated user. `id` must be the authenticated user.',
+      operationId: 'createUserSource',
+      security: [{ OAuth2UserToken: ['broadcast.read', 'broadcast.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/users/:source_user_id/sources/:source_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUserSourceParams,
+    response: { 200: 'GetUserSourceResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: "Get a User's Stream Source",
+      description:
+        "Returns one of the authenticated user's stream sources. `id` must be the authenticated user.",
+      operationId: 'getUserSource',
+      security: [{ OAuth2UserToken: ['broadcast.read'] }, { UserToken: [] }],
+    },
+  })
+  .put('/2/users/:source_user_id/sources/:source_id', ({ params, body }) => { throw new Error('Not implemented') }, {
+    params: _2Model.updateUserSourceParams,
+    body: 'UpdateUserSourceRequest',
+    response: { 200: 'UpdateUserSourceResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: "Rename a User's Stream Source",
+      description:
+        "Renames one of the authenticated user's stream sources. `id` must be the authenticated user.",
+      operationId: 'updateUserSource',
+      security: [{ OAuth2UserToken: ['broadcast.read', 'broadcast.write'] }, { UserToken: [] }],
+    },
+  })
+  .delete('/2/users/:source_user_id/sources/:source_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteUserSourceParams,
+    response: { 200: 'DeleteUserSourceResponse', default: 'Error' },
+    detail: {
+      tags: ['Broadcasts'],
+      summary: "Delete a User's Stream Source",
+      description:
+        "Deletes one of the authenticated user's stream sources. `id` must be the authenticated user. Success is an empty object.",
+      operationId: 'deleteUserSource',
+      security: [{ OAuth2UserToken: ['broadcast.read', 'broadcast.write'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/users/:source_user_id/timelines/reverse_chronological', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersTimelineParams,
+    query: _2Model.getUsersTimelineQuery,
+    response: { 200: 'GetUsersTimelineResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Timeline',
+      description:
+        "Retrieves a reverse chronological list of Posts in the authenticated user's Timeline.\n\nWhen both are provided, `start_time` must be earlier than `end_time`. When both are provided, `since_id` must be less than `until_id`.",
+      operationId: 'getUsersTimeline',
+      security: [{ OAuth2UserToken: ['users.read', 'tweet.read'] }, { UserToken: [] }],
+    },
+  })
+  .get('/2/users/:source_user_id/tweets', ({ params, query }) => { throw new Error('Not implemented') }, {
+    params: _2Model.getUsersPostsParams,
+    query: _2Model.getUsersPostsQuery,
+    response: { 200: 'GetUsersPostsResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Get Posts',
+      description:
+        'Retrieves a list of Posts authored by a specific User by their ID.\n\nWhen both are provided, `start_time` must be earlier than `end_time`. When both are provided, `since_id` must be less than `until_id`.',
+      operationId: 'getUsersPosts',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read'] },
+        { UserToken: [] },
+        { BearerToken: [] },
+      ],
+    },
+  })
+  .delete('/2/users/:source_user_id/blocking/:target_user_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.usersIdUnblockParams,
+    response: { 200: 'UsersIdUnblockResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Unblock User',
+      description:
+        'Causes the source User to unblock the target User. Unblocking does not restore any follow the block removed, so blocking and then unblocking a follower removes them as a follower: do that only for followers the authenticated User approved removing.',
+      operationId: 'usersIdUnblock',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read', 'block.write'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .delete('/2/users/:source_user_id/following/:target_user_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.unfollowUserParams,
+    response: { 200: 'UnfollowUserResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Unfollow User',
+      description: 'Causes the authenticated user to unfollow a specific user by their ID.',
+      operationId: 'unfollowUser',
+      security: [
+        { OAuth2UserToken: ['follows.write', 'tweet.read', 'users.read'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .delete('/2/users/:source_user_id/muting/:target_user_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.unmuteUserParams,
+    response: { 200: 'UnmuteUserResponse', default: 'Error' },
+    detail: {
+      tags: ['Users'],
+      summary: 'Unmute User',
+      description: 'Causes the authenticated user to unmute the target user.',
+      operationId: 'unmuteUser',
+      security: [
+        { OAuth2UserToken: ['tweet.read', 'users.read', 'mute.write'] },
+        { UserToken: [] },
+      ],
+    },
+  })
+  .get('/2/webhooks', ({ query }) => { throw new Error('Not implemented') }, {
+    query: _2Model.getWebhooksQuery,
+    response: { 200: 'GetWebhooksResponse', default: 'Error' },
+    detail: {
+      tags: ['Webhooks'],
+      summary: 'Get Webhook',
+      description: 'Get a list of webhook configs associated with a client app.',
+      operationId: 'getWebhooks',
+      security: [{ OAuth2UserToken: [] }, { UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .post('/2/webhooks', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreateWebhooksRequest',
+    response: { 200: 'CreateWebhooksResponse', default: 'Error' },
+    detail: {
+      tags: ['Webhooks'],
+      summary: 'Create Webhook',
+      description: 'Creates a new webhook configuration.',
+      operationId: 'createWebhooks',
+      security: [{ OAuth2UserToken: [] }, { UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .post('/2/webhooks/replay', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CreateWebhookReplayJobRequest',
+    response: { 200: 'CreateWebhookReplayJobResponse', default: 'Error' },
+    detail: {
+      tags: ['Webhooks'],
+      summary: 'Create Replay Job for Webhook',
+      description:
+        'Creates a replay job to retrieve events from up to the past 24 hours for all events delivered or attempted to be delivered to the webhook.',
+      operationId: 'createWebhookReplayJob',
+      security: [{ BearerToken: [] }],
+    },
+  })
+  .put('/2/webhooks/:webhook_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.validateWebhooksParams,
+    response: { 200: 'ValidateWebhooksResponse', default: 'Error' },
+    detail: {
+      tags: ['Webhooks'],
+      summary: 'Validate Webhook',
+      description: 'Triggers a CRC check for a given webhook.',
+      operationId: 'validateWebhooks',
+      security: [{ OAuth2UserToken: [] }, { UserToken: [] }, { BearerToken: [] }],
+    },
+  })
+  .delete('/2/webhooks/:webhook_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: _2Model.deleteWebhooksParams,
+    response: { 200: 'DeleteWebhooksResponse', default: 'Error' },
+    detail: {
+      tags: ['Webhooks'],
+      summary: 'Delete Webhook',
+      description: 'Deletes an existing webhook configuration.',
+      operationId: 'deleteWebhooks',
+      security: [{ OAuth2UserToken: [] }, { UserToken: [] }, { BearerToken: [] }],
+    },
+  })

@@ -1,0 +1,82 @@
+import { Elysia } from 'elysia'
+import {
+  AddTagsRequestSchema,
+  AddTagsResponseSchema,
+  ChannelNotFoundExceptionSchema,
+  CloudTrailARNInvalidExceptionSchema,
+  ConflictExceptionSchema,
+  EventDataStoreNotFoundExceptionSchema,
+  InactiveEventDataStoreExceptionSchema,
+  InvalidTagParameterExceptionSchema,
+  InvalidTrailNameExceptionSchema,
+  NoManagementAccountSLRExistsExceptionSchema,
+  NotOrganizationMasterAccountExceptionSchema,
+  OperationNotPermittedExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  ResourceTypeNotSupportedExceptionSchema,
+  StringSchema,
+  TagSchema,
+  TagKeySchema,
+  TagValueSchema,
+  TagsLimitExceededExceptionSchema,
+  TagsListSchema,
+  UnsupportedOperationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetComAmazonawsCloudtrailV20131101Cloudtrail20131101AddtagsModel } from './model'
+
+export const xAmzTargetComAmazonawsCloudtrailV20131101Cloudtrail20131101Addtags = new Elysia()
+  .model({
+    AddTagsRequest: AddTagsRequestSchema,
+    AddTagsResponse: AddTagsResponseSchema,
+    ChannelNotFoundException: ChannelNotFoundExceptionSchema,
+    CloudTrailARNInvalidException: CloudTrailARNInvalidExceptionSchema,
+    ConflictException: ConflictExceptionSchema,
+    EventDataStoreNotFoundException: EventDataStoreNotFoundExceptionSchema,
+    InactiveEventDataStoreException: InactiveEventDataStoreExceptionSchema,
+    InvalidTagParameterException: InvalidTagParameterExceptionSchema,
+    InvalidTrailNameException: InvalidTrailNameExceptionSchema,
+    NoManagementAccountSLRExistsException: NoManagementAccountSLRExistsExceptionSchema,
+    NotOrganizationMasterAccountException: NotOrganizationMasterAccountExceptionSchema,
+    OperationNotPermittedException: OperationNotPermittedExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ResourceTypeNotSupportedException: ResourceTypeNotSupportedExceptionSchema,
+    String: StringSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagValue: TagValueSchema,
+    TagsLimitExceededException: TagsLimitExceededExceptionSchema,
+    TagsList: TagsListSchema,
+    UnsupportedOperationException: UnsupportedOperationExceptionSchema,
+  })
+  .post(
+    '/#X-Amz-Target=com.amazonaws.cloudtrail.v20131101.CloudTrail_20131101.AddTags',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetComAmazonawsCloudtrailV20131101Cloudtrail20131101AddtagsModel.AddTagsHeaders,
+      body: 'AddTagsRequest',
+      response: {
+        200: 'AddTagsResponse',
+        480: 'ResourceNotFoundException',
+        481: 'CloudTrailARNInvalidException',
+        482: 'ResourceTypeNotSupportedException',
+        483: 'TagsLimitExceededException',
+        484: 'InvalidTrailNameException',
+        485: 'InvalidTagParameterException',
+        486: 'InactiveEventDataStoreException',
+        487: 'EventDataStoreNotFoundException',
+        488: 'ChannelNotFoundException',
+        489: 'UnsupportedOperationException',
+        490: 'OperationNotPermittedException',
+        491: 'NotOrganizationMasterAccountException',
+        492: 'NoManagementAccountSLRExistsException',
+        493: 'ConflictException',
+      },
+      detail: {
+        tags: [],
+        description:
+          "Adds one or more tags to a trail, event data store, or channel, up to a limit of 50. Overwrites an existing tag's value when a new value is specified for an existing tag key. Tag key names must be unique; you cannot have two keys with the same name but different values. If you specify a key without a value, the tag will be created with the specified key and a value of null. You can tag a trail or event data store that applies to all Amazon Web Services Regions only from the Region in which the trail or event data store was created (also known as its home region).",
+        operationId: 'AddTags',
+      },
+    },
+  )

@@ -1,0 +1,309 @@
+import * as v from 'valibot'
+
+export const StadiumSchema = v.partial(
+  v.object({
+    Active: v.boolean(),
+    Address: v.nullable(v.string()),
+    Capacity: v.nullable(v.pipe(v.number(), v.integer())),
+    City: v.nullable(v.string()),
+    Country: v.nullable(v.string()),
+    GeoLat: v.nullable(v.number()),
+    GeoLong: v.nullable(v.number()),
+    Name: v.nullable(v.string()),
+    StadiumID: v.pipe(v.number(), v.integer()),
+    State: v.nullable(v.string()),
+    Zip: v.nullable(v.string()),
+  }),
+)
+
+export type StadiumSchema = v.InferOutput<typeof StadiumSchema>
+
+export const TeamSchema = v.partial(
+  v.object({
+    Active: v.boolean(),
+    ApRank: v.nullable(v.pipe(v.number(), v.integer())),
+    Conference: v.nullable(v.string()),
+    ConferenceID: v.nullable(v.pipe(v.number(), v.integer())),
+    ConferenceLosses: v.nullable(v.pipe(v.number(), v.integer())),
+    ConferenceWins: v.nullable(v.pipe(v.number(), v.integer())),
+    GlobalTeamID: v.pipe(v.number(), v.integer()),
+    Key: v.nullable(v.string()),
+    Losses: v.nullable(v.pipe(v.number(), v.integer())),
+    Name: v.nullable(v.string()),
+    School: v.nullable(v.string()),
+    ShortDisplayName: v.nullable(v.string()),
+    Stadium: StadiumSchema,
+    TeamID: v.pipe(v.number(), v.integer()),
+    TeamLogoUrl: v.nullable(v.string()),
+    Wins: v.nullable(v.pipe(v.number(), v.integer())),
+  }),
+)
+
+export type TeamSchema = v.InferOutput<typeof TeamSchema>
+
+export const ConferenceSchema = v.partial(
+  v.object({
+    ConferenceID: v.pipe(v.number(), v.integer()),
+    Name: v.nullable(v.string()),
+    Teams: v.array(TeamSchema),
+  }),
+)
+
+export type ConferenceSchema = v.InferOutput<typeof ConferenceSchema>
+
+export const PeriodSchema = v.partial(
+  v.object({
+    AwayScore: v.nullable(v.pipe(v.number(), v.integer())),
+    GameID: v.pipe(v.number(), v.integer()),
+    HomeScore: v.nullable(v.pipe(v.number(), v.integer())),
+    Name: v.nullable(v.string()),
+    Number: v.pipe(v.number(), v.integer()),
+    PeriodID: v.pipe(v.number(), v.integer()),
+    Type: v.nullable(v.string()),
+  }),
+)
+
+export type PeriodSchema = v.InferOutput<typeof PeriodSchema>
+
+export const GameSchema = v.partial(
+  v.object({
+    Attendance: v.nullable(v.pipe(v.number(), v.integer())),
+    AwayPointSpreadPayout: v.nullable(v.pipe(v.number(), v.integer())),
+    AwayRotationNumber: v.nullable(v.pipe(v.number(), v.integer())),
+    AwayTeam: v.nullable(v.string()),
+    AwayTeamID: v.nullable(v.pipe(v.number(), v.integer())),
+    AwayTeamMoneyLine: v.nullable(v.pipe(v.number(), v.integer())),
+    AwayTeamPreviousGameID: v.nullable(v.pipe(v.number(), v.integer())),
+    AwayTeamPreviousGlobalGameID: v.nullable(v.pipe(v.number(), v.integer())),
+    AwayTeamScore: v.nullable(v.pipe(v.number(), v.integer())),
+    AwayTeamSeed: v.nullable(v.pipe(v.number(), v.integer())),
+    BottomTeamPreviousGameId: v.nullable(v.pipe(v.number(), v.integer())),
+    Bracket: v.nullable(v.string()),
+    Channel: v.nullable(v.string()),
+    DateTime: v.nullable(v.string()),
+    DateTimeUTC: v.nullable(v.string()),
+    Day: v.nullable(v.string()),
+    GameEndDateTime: v.nullable(v.string()),
+    GameID: v.pipe(v.number(), v.integer()),
+    GlobalAwayTeamID: v.nullable(v.pipe(v.number(), v.integer())),
+    GlobalGameID: v.pipe(v.number(), v.integer()),
+    GlobalHomeTeamID: v.nullable(v.pipe(v.number(), v.integer())),
+    HomePointSpreadPayout: v.nullable(v.pipe(v.number(), v.integer())),
+    HomeRotationNumber: v.nullable(v.pipe(v.number(), v.integer())),
+    HomeTeam: v.nullable(v.string()),
+    HomeTeamID: v.nullable(v.pipe(v.number(), v.integer())),
+    HomeTeamMoneyLine: v.nullable(v.pipe(v.number(), v.integer())),
+    HomeTeamPreviousGameID: v.nullable(v.pipe(v.number(), v.integer())),
+    HomeTeamPreviousGlobalGameID: v.nullable(v.pipe(v.number(), v.integer())),
+    HomeTeamScore: v.nullable(v.pipe(v.number(), v.integer())),
+    HomeTeamSeed: v.nullable(v.pipe(v.number(), v.integer())),
+    IsClosed: v.boolean(),
+    NeutralVenue: v.nullable(v.boolean()),
+    OverPayout: v.nullable(v.pipe(v.number(), v.integer())),
+    OverUnder: v.nullable(v.number()),
+    Period: v.nullable(v.string()),
+    Periods: v.array(PeriodSchema),
+    PointSpread: v.nullable(v.number()),
+    Round: v.nullable(v.pipe(v.number(), v.integer())),
+    Season: v.pipe(v.number(), v.integer()),
+    SeasonType: v.pipe(v.number(), v.integer()),
+    Stadium: StadiumSchema,
+    Status: v.nullable(v.string()),
+    TimeRemainingMinutes: v.nullable(v.pipe(v.number(), v.integer())),
+    TimeRemainingSeconds: v.nullable(v.pipe(v.number(), v.integer())),
+    TopTeamPreviousGameId: v.nullable(v.pipe(v.number(), v.integer())),
+    TournamentDisplayOrder: v.nullable(v.pipe(v.number(), v.integer())),
+    TournamentDisplayOrderForHomeTeam: v.nullable(v.string()),
+    TournamentID: v.nullable(v.pipe(v.number(), v.integer())),
+    UnderPayout: v.nullable(v.pipe(v.number(), v.integer())),
+    Updated: v.nullable(v.string()),
+  }),
+)
+
+export type GameSchema = v.InferOutput<typeof GameSchema>
+
+export const PlayerSchema = v.partial(
+  v.object({
+    BirthCity: v.nullable(v.string()),
+    BirthState: v.nullable(v.string()),
+    Class: v.nullable(v.string()),
+    FantasyAlarmPlayerID: v.nullable(v.pipe(v.number(), v.integer())),
+    FirstName: v.nullable(v.string()),
+    GlobalTeamID: v.nullable(v.pipe(v.number(), v.integer())),
+    Height: v.nullable(v.pipe(v.number(), v.integer())),
+    HighSchool: v.nullable(v.string()),
+    InjuryBodyPart: v.nullable(v.string()),
+    InjuryNotes: v.nullable(v.string()),
+    InjuryStartDate: v.nullable(v.string()),
+    InjuryStatus: v.nullable(v.string()),
+    Jersey: v.nullable(v.pipe(v.number(), v.integer())),
+    LastName: v.nullable(v.string()),
+    PlayerID: v.pipe(v.number(), v.integer()),
+    Position: v.nullable(v.string()),
+    RotoWirePlayerID: v.nullable(v.pipe(v.number(), v.integer())),
+    RotoworldPlayerID: v.nullable(v.pipe(v.number(), v.integer())),
+    SportRadarPlayerID: v.nullable(v.string()),
+    Team: v.nullable(v.string()),
+    TeamID: v.nullable(v.pipe(v.number(), v.integer())),
+    Weight: v.nullable(v.pipe(v.number(), v.integer())),
+  }),
+)
+
+export type PlayerSchema = v.InferOutput<typeof PlayerSchema>
+
+export const SeasonSchema = v.partial(
+  v.object({
+    ApiSeason: v.nullable(v.string()),
+    Description: v.nullable(v.string()),
+    EndYear: v.pipe(v.number(), v.integer()),
+    PostSeasonStartDate: v.nullable(v.string()),
+    RegularSeasonStartDate: v.nullable(v.string()),
+    Season: v.pipe(v.number(), v.integer()),
+    StartYear: v.pipe(v.number(), v.integer()),
+  }),
+)
+
+export type SeasonSchema = v.InferOutput<typeof SeasonSchema>
+
+export const TeamGameSchema = v.partial(
+  v.object({
+    Assists: v.nullable(v.pipe(v.number(), v.integer())),
+    AssistsPercentage: v.nullable(v.number()),
+    BlockedShots: v.nullable(v.pipe(v.number(), v.integer())),
+    BlocksPercentage: v.nullable(v.number()),
+    ConferenceLosses: v.nullable(v.pipe(v.number(), v.integer())),
+    ConferenceWins: v.nullable(v.pipe(v.number(), v.integer())),
+    DateTime: v.nullable(v.string()),
+    Day: v.nullable(v.string()),
+    DefensiveRebounds: v.nullable(v.pipe(v.number(), v.integer())),
+    DefensiveReboundsPercentage: v.nullable(v.number()),
+    EffectiveFieldGoalsPercentage: v.nullable(v.number()),
+    FantasyPoints: v.nullable(v.number()),
+    FantasyPointsDraftKings: v.nullable(v.number()),
+    FantasyPointsFanDuel: v.nullable(v.number()),
+    FantasyPointsYahoo: v.nullable(v.number()),
+    FieldGoalsAttempted: v.nullable(v.pipe(v.number(), v.integer())),
+    FieldGoalsMade: v.nullable(v.pipe(v.number(), v.integer())),
+    FieldGoalsPercentage: v.nullable(v.number()),
+    FreeThrowsAttempted: v.nullable(v.pipe(v.number(), v.integer())),
+    FreeThrowsMade: v.nullable(v.pipe(v.number(), v.integer())),
+    FreeThrowsPercentage: v.nullable(v.number()),
+    GameID: v.nullable(v.pipe(v.number(), v.integer())),
+    Games: v.nullable(v.pipe(v.number(), v.integer())),
+    GlobalGameID: v.nullable(v.pipe(v.number(), v.integer())),
+    GlobalOpponentID: v.nullable(v.pipe(v.number(), v.integer())),
+    GlobalTeamID: v.nullable(v.pipe(v.number(), v.integer())),
+    HomeOrAway: v.nullable(v.string()),
+    IsGameOver: v.boolean(),
+    Losses: v.nullable(v.pipe(v.number(), v.integer())),
+    Minutes: v.nullable(v.pipe(v.number(), v.integer())),
+    Name: v.nullable(v.string()),
+    OffensiveRebounds: v.nullable(v.pipe(v.number(), v.integer())),
+    OffensiveReboundsPercentage: v.nullable(v.number()),
+    Opponent: v.nullable(v.string()),
+    OpponentID: v.nullable(v.pipe(v.number(), v.integer())),
+    PersonalFouls: v.nullable(v.pipe(v.number(), v.integer())),
+    PlayerEfficiencyRating: v.nullable(v.number()),
+    Points: v.nullable(v.pipe(v.number(), v.integer())),
+    Possessions: v.nullable(v.number()),
+    Rebounds: v.nullable(v.pipe(v.number(), v.integer())),
+    Season: v.nullable(v.pipe(v.number(), v.integer())),
+    SeasonType: v.nullable(v.pipe(v.number(), v.integer())),
+    StatID: v.pipe(v.number(), v.integer()),
+    Steals: v.nullable(v.pipe(v.number(), v.integer())),
+    StealsPercentage: v.nullable(v.number()),
+    Team: v.nullable(v.string()),
+    TeamID: v.nullable(v.pipe(v.number(), v.integer())),
+    ThreePointersAttempted: v.nullable(v.pipe(v.number(), v.integer())),
+    ThreePointersMade: v.nullable(v.pipe(v.number(), v.integer())),
+    ThreePointersPercentage: v.nullable(v.number()),
+    TotalReboundsPercentage: v.nullable(v.number()),
+    TrueShootingAttempts: v.nullable(v.number()),
+    TrueShootingPercentage: v.nullable(v.number()),
+    TurnOversPercentage: v.nullable(v.number()),
+    Turnovers: v.nullable(v.pipe(v.number(), v.integer())),
+    TwoPointersAttempted: v.nullable(v.pipe(v.number(), v.integer())),
+    TwoPointersMade: v.nullable(v.pipe(v.number(), v.integer())),
+    TwoPointersPercentage: v.nullable(v.number()),
+    Updated: v.nullable(v.string()),
+    UsageRatePercentage: v.nullable(v.number()),
+    Wins: v.nullable(v.pipe(v.number(), v.integer())),
+  }),
+)
+
+export type TeamGameSchema = v.InferOutput<typeof TeamGameSchema>
+
+export const TeamSeasonSchema = v.partial(
+  v.object({
+    Assists: v.nullable(v.pipe(v.number(), v.integer())),
+    AssistsPercentage: v.nullable(v.number()),
+    BlockedShots: v.nullable(v.pipe(v.number(), v.integer())),
+    BlocksPercentage: v.nullable(v.number()),
+    ConferenceLosses: v.nullable(v.pipe(v.number(), v.integer())),
+    ConferenceWins: v.nullable(v.pipe(v.number(), v.integer())),
+    DefensiveRebounds: v.nullable(v.pipe(v.number(), v.integer())),
+    DefensiveReboundsPercentage: v.nullable(v.number()),
+    EffectiveFieldGoalsPercentage: v.nullable(v.number()),
+    FantasyPoints: v.nullable(v.number()),
+    FantasyPointsDraftKings: v.nullable(v.number()),
+    FantasyPointsFanDuel: v.nullable(v.number()),
+    FantasyPointsYahoo: v.nullable(v.number()),
+    FieldGoalsAttempted: v.nullable(v.pipe(v.number(), v.integer())),
+    FieldGoalsMade: v.nullable(v.pipe(v.number(), v.integer())),
+    FieldGoalsPercentage: v.nullable(v.number()),
+    FreeThrowsAttempted: v.nullable(v.pipe(v.number(), v.integer())),
+    FreeThrowsMade: v.nullable(v.pipe(v.number(), v.integer())),
+    FreeThrowsPercentage: v.nullable(v.number()),
+    Games: v.nullable(v.pipe(v.number(), v.integer())),
+    GlobalTeamID: v.nullable(v.pipe(v.number(), v.integer())),
+    Losses: v.nullable(v.pipe(v.number(), v.integer())),
+    Minutes: v.nullable(v.pipe(v.number(), v.integer())),
+    Name: v.nullable(v.string()),
+    OffensiveRebounds: v.nullable(v.pipe(v.number(), v.integer())),
+    OffensiveReboundsPercentage: v.nullable(v.number()),
+    PersonalFouls: v.nullable(v.pipe(v.number(), v.integer())),
+    PlayerEfficiencyRating: v.nullable(v.number()),
+    Points: v.nullable(v.pipe(v.number(), v.integer())),
+    Possessions: v.nullable(v.number()),
+    Rebounds: v.nullable(v.pipe(v.number(), v.integer())),
+    Season: v.nullable(v.pipe(v.number(), v.integer())),
+    SeasonType: v.nullable(v.pipe(v.number(), v.integer())),
+    StatID: v.pipe(v.number(), v.integer()),
+    Steals: v.nullable(v.pipe(v.number(), v.integer())),
+    StealsPercentage: v.nullable(v.number()),
+    Team: v.nullable(v.string()),
+    TeamID: v.nullable(v.pipe(v.number(), v.integer())),
+    ThreePointersAttempted: v.nullable(v.pipe(v.number(), v.integer())),
+    ThreePointersMade: v.nullable(v.pipe(v.number(), v.integer())),
+    ThreePointersPercentage: v.nullable(v.number()),
+    TotalReboundsPercentage: v.nullable(v.number()),
+    TrueShootingAttempts: v.nullable(v.number()),
+    TrueShootingPercentage: v.nullable(v.number()),
+    TurnOversPercentage: v.nullable(v.number()),
+    Turnovers: v.nullable(v.pipe(v.number(), v.integer())),
+    TwoPointersAttempted: v.nullable(v.pipe(v.number(), v.integer())),
+    TwoPointersMade: v.nullable(v.pipe(v.number(), v.integer())),
+    TwoPointersPercentage: v.nullable(v.number()),
+    Updated: v.nullable(v.string()),
+    UsageRatePercentage: v.nullable(v.number()),
+    Wins: v.nullable(v.pipe(v.number(), v.integer())),
+  }),
+)
+
+export type TeamSeasonSchema = v.InferOutput<typeof TeamSeasonSchema>
+
+export const TournamentSchema = v.partial(
+  v.object({
+    Games: v.array(GameSchema),
+    LeftBottomBracketConference: v.nullable(v.string()),
+    LeftTopBracketConference: v.nullable(v.string()),
+    Location: v.nullable(v.string()),
+    Name: v.nullable(v.string()),
+    RightBottomBracketConference: v.nullable(v.string()),
+    RightTopBracketConference: v.nullable(v.string()),
+    Season: v.pipe(v.number(), v.integer()),
+    TournamentID: v.pipe(v.number(), v.integer()),
+  }),
+)
+
+export type TournamentSchema = v.InferOutput<typeof TournamentSchema>

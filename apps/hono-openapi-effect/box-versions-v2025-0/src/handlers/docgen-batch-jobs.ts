@@ -1,0 +1,76 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { Schema } from 'effect'
+import { ClientErrorSchema, DocGenJobsSchema } from '../components'
+
+export const docgenBatchJobsHandler = new Hono().get(
+  '/docgen_batch_jobs/:batch_id',
+  describeRoute({
+    operationId: 'get_docgen_batch_jobs_id_v2025.0',
+    summary: 'Get Box Doc Gen jobs by batch ID',
+    description: 'Lists Box Doc Gen jobs in a batch.',
+    responses: {
+      '200': {
+        description: 'Returns a list of Box Doc Gen jobs in a Box Doc Gen batch.',
+        content: {
+          'application/json': { schema: resolver(Schema.toStandardSchemaV1(DocGenJobsSchema)) },
+        },
+      },
+      '400': {
+        description: 'Returned if the user has passed in a malformed marker or limit value.',
+        content: {
+          'application/json': { schema: resolver(Schema.toStandardSchemaV1(ClientErrorSchema)) },
+        },
+      },
+      '403': {
+        description: 'The client does not have access rights to the content or resource requested.',
+        content: {
+          'application/json': { schema: resolver(Schema.toStandardSchemaV1(ClientErrorSchema)) },
+        },
+      },
+      '404': {
+        description:
+          'Returned if the batch is not found or the user does not\nhave access to the associated batch.',
+        content: {
+          'application/json': { schema: resolver(Schema.toStandardSchemaV1(ClientErrorSchema)) },
+        },
+      },
+      '429': {
+        description: 'The user has sent too many requests in a given amount of time.',
+        content: {
+          'application/json': { schema: resolver(Schema.toStandardSchemaV1(ClientErrorSchema)) },
+        },
+      },
+      default: {
+        description: 'An unexpected condition was encountered on the server.',
+        content: {
+          'application/json': { schema: resolver(Schema.toStandardSchemaV1(ClientErrorSchema)) },
+        },
+      },
+    },
+    tags: ['Box Doc Gen'],
+  }),
+  validator('param', Schema.toStandardSchemaV1(Schema.Struct({ batch_id: Schema.String }))),
+  validator(
+    'query',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        marker: Schema.optionalKey(Schema.String),
+        limit: Schema.optionalKey(
+          Schema.BigIntFromString.check(
+            Schema.isBetweenBigInt({
+              minimum: -9223372036854775808n,
+              maximum: 9223372036854775807n,
+            }),
+            Schema.isLessThanOrEqualToBigInt(1000n),
+          ),
+        ),
+      }),
+    ),
+  ),
+  validator(
+    'header',
+    Schema.toStandardSchemaV1(Schema.Struct({ 'box-version': Schema.Literal('2025.0') })),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

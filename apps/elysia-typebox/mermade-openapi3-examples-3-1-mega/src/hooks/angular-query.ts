@@ -1,0 +1,53 @@
+import { injectQuery, queryOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getPathTestKey() {
+  return ['{pathTest}'] as const
+}
+
+export function getIndexQueryKey() {
+  return ['', '/'] as const
+}
+
+export function getIndexQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.get>>['error'], null>,
+>(options?: Parameters<typeof client.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getIndexQueryKey>
+  >({
+    queryKey: getIndexQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectIndex<
+  TData = Extract<Awaited<ReturnType<typeof client.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getIndexQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getIndexQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}

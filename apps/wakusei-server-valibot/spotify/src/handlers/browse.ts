@@ -35,6 +35,7 @@ export const getBrowseFeaturedPlaylists = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -46,7 +47,7 @@ export const getBrowseFeaturedPlaylists = os
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       ),
       offset: v.optional(
@@ -55,6 +56,7 @@ export const getBrowseFeaturedPlaylists = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64,7 +66,7 @@ export const getBrowseFeaturedPlaylists = os
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       ),
     }),
@@ -100,6 +102,7 @@ export const getBrowseCategories = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111,7 +114,7 @@ export const getBrowseCategories = os
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       ),
       offset: v.optional(
@@ -120,6 +123,7 @@ export const getBrowseCategories = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -129,7 +133,7 @@ export const getBrowseCategories = os
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       ),
     }),
@@ -203,6 +207,7 @@ export const getBrowseCategoriesCategoryIdPlaylists = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -214,7 +219,7 @@ export const getBrowseCategoriesCategoryIdPlaylists = os
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       ),
       offset: v.optional(
@@ -223,6 +228,7 @@ export const getBrowseCategoriesCategoryIdPlaylists = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -232,7 +238,7 @@ export const getBrowseCategoriesCategoryIdPlaylists = os
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       ),
     }),
@@ -259,6 +265,7 @@ export const getBrowseNewReleases = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -270,7 +277,7 @@ export const getBrowseNewReleases = os
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       ),
       offset: v.optional(
@@ -279,6 +286,7 @@ export const getBrowseNewReleases = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -288,7 +296,7 @@ export const getBrowseNewReleases = os
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       ),
     }),

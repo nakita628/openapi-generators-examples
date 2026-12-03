@@ -1,0 +1,170 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+
+const t = initTRPC.create()
+
+export const whatsappRouter = t.router({
+  postWhatsappSendMessage: t.procedure
+    .input(
+      z.xor([
+        z.object({
+          contactNumbers: z
+            .array(
+              z
+                .string()
+                .meta({
+                  description: 'WhatsApp Number with country code. Example, 85264318721',
+                  examples: [919876543210],
+                }),
+            )
+            .meta({ description: 'List of phone numbers of the contacts' }),
+          params: z
+            .object({})
+            .meta({
+              description:
+                'Pass the set of attributes to customize the template. For example, {"FNAME":"Joe", "LNAME":"Doe"}.',
+              examples: [{ FNAME: 'Joe', LNAME: 'Doe' }],
+            })
+            .exactOptional(),
+          senderNumber: z
+            .string()
+            .meta({
+              description: 'WhatsApp Number with country code. Example, 85264318721',
+              examples: [919876543210],
+            }),
+          templateId: z.int().meta({ description: 'ID of the template to send', examples: [123] }),
+        }),
+        z.object({
+          contactNumbers: z
+            .array(
+              z
+                .string()
+                .meta({
+                  description: 'WhatsApp Number with country code. Example, 85264318721',
+                  examples: [919876543210],
+                }),
+            )
+            .meta({ description: 'List of phone numbers of the contacts' }),
+          senderNumber: z
+            .string()
+            .meta({
+              description: 'WhatsApp Number with country code. Example, 85264318721',
+              examples: [919876543210],
+            }),
+          text: z
+            .string()
+            .meta({
+              description:
+                'Text to be sent as message body (will be overridden if templateId is passed in the same request)',
+              examples: ['Hi! There i am a message'],
+            }),
+        }),
+      ]),
+    )
+    .output(
+      z.object({
+        messageId: z
+          .uuidv4()
+          .meta({
+            description: 'messageId of sent message',
+            examples: ['23befbae-1505-47a8-bd27-e30ef739f32c'],
+          }),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getWhatsappStatisticsEvents: t.procedure
+    .input(
+      z.object({
+        limit: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64().min(0n).max(10000n))
+          .default(2500n)
+          .exactOptional(),
+        offset: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .default(0n)
+          .exactOptional(),
+        startDate: z.string().exactOptional(),
+        endDate: z.string().exactOptional(),
+        days: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .exactOptional(),
+        contactNumber: z.string().exactOptional(),
+        event: z
+          .enum(['sent', 'delivered', 'read', 'error', 'unsubscribe', 'reply', 'soft-bounce'])
+          .exactOptional(),
+        sort: z.enum(['asc', 'desc']).default('desc').exactOptional(),
+      }),
+    )
+    .output(
+      z.object({
+        events: z
+          .array(
+            z.object({
+              body: z
+                .string()
+                .meta({
+                  description:
+                    'Text of the reply (will be there only in case of `reply` event with text)',
+                  examples: ['Hi! I am a reply'],
+                })
+                .exactOptional(),
+              contactNumber: z
+                .string()
+                .meta({
+                  description: 'WhatsApp Number with country code. Example, 85264318721',
+                  examples: [919876543210],
+                }),
+              date: z
+                .string()
+                .meta({
+                  description: 'UTC date-time on which the event has been generated',
+                  examples: ['2017-03-12T12:30:00Z'],
+                }),
+              event: z
+                .enum(['sent', 'delivered', 'read', 'error', 'unsubscribe', 'reply', 'soft-bounce'])
+                .meta({ description: 'Event which occurred', examples: ['delivered'] }),
+              mediaUrl: z
+                .url()
+                .meta({
+                  description:
+                    'Url of the media reply (will be there only in case of `reply` event with media)',
+                  examples: ['https://example.com/media.png'],
+                })
+                .exactOptional(),
+              messageId: z
+                .string()
+                .meta({
+                  description: 'Message ID which generated the event',
+                  examples: ['23befbae-1505-47a8-bd27-e30ef739f32c'],
+                }),
+              reason: z
+                .string()
+                .meta({
+                  description:
+                    'Reason for the event (will be there in case of `error` and `soft-bounce` events)',
+                  examples: ['23befbae-1505-47a8-bd27-e30ef739f32c'],
+                })
+                .exactOptional(),
+              senderNumber: z
+                .string()
+                .meta({
+                  description: 'WhatsApp Number with country code. Example, 85264318721',
+                  examples: [919876543210],
+                }),
+            }),
+          )
+          .exactOptional(),
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

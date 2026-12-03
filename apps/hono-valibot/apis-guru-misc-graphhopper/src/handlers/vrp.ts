@@ -1,0 +1,9 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as v from 'valibot'
+import { RequestSchema } from '../components'
+
+export const vrpHandler = new Hono()
+  .post('/vrp', sValidator('json', RequestSchema), (c) => { throw new Error('Not implemented') })
+  .post('/vrp/optimize', sValidator('json', RequestSchema), (c) => { throw new Error('Not implemented') })
+  .get('/vrp/solution/:jobId', sValidator('param', v.object({ jobId: v.string() })), (c) => { throw new Error('Not implemented') })

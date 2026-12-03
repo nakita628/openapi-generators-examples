@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// hashlookup CIRCL API 1.2, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/circl.lu/hashlookup/1.2/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/circl.lu/hashlookup/1.2/openapi.yaml', schema: 'valibot' })

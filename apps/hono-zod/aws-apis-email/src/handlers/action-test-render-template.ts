@@ -1,0 +1,50 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as z from 'zod'
+
+export const actionTestRenderTemplateHandler = new Hono()
+  .get(
+    '/#Action=TestRenderTemplate',
+    sValidator(
+      'query',
+      z.object({
+        TemplateName: z.string(),
+        TemplateData: z.string().max(262144),
+        Action: z.literal('TestRenderTemplate'),
+        Version: z.literal('2010-12-01'),
+      }),
+    ),
+    sValidator(
+      'header',
+      z.object({
+        'x-amz-content-sha256': z.string().exactOptional(),
+        'x-amz-date': z.string().exactOptional(),
+        'x-amz-algorithm': z.string().exactOptional(),
+        'x-amz-credential': z.string().exactOptional(),
+        'x-amz-security-token': z.string().exactOptional(),
+        'x-amz-signature': z.string().exactOptional(),
+        'x-amz-signedheaders': z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=TestRenderTemplate',
+    sValidator(
+      'query',
+      z.object({ Action: z.literal('TestRenderTemplate'), Version: z.literal('2010-12-01') }),
+    ),
+    sValidator(
+      'header',
+      z.object({
+        'x-amz-content-sha256': z.string().exactOptional(),
+        'x-amz-date': z.string().exactOptional(),
+        'x-amz-algorithm': z.string().exactOptional(),
+        'x-amz-credential': z.string().exactOptional(),
+        'x-amz-security-token': z.string().exactOptional(),
+        'x-amz-signature': z.string().exactOptional(),
+        'x-amz-signedheaders': z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

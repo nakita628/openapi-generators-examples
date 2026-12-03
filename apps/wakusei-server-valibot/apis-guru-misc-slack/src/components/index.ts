@@ -1,0 +1,614 @@
+import * as v from 'valibot'
+
+export const BlocksSchema = v.pipe(
+  v.array(v.looseObject({ type: v.string() })),
+  v.description(
+    "This is a very loose definition, in the future, we'll populate this with deeper schema in this definition namespace.",
+  ),
+)
+
+export type BlocksSchema = v.InferOutput<typeof BlocksSchema>
+
+export const DefsAppIdSchema = v.pipe(v.string(), v.regex(/^A[A-Z0-9]{1,}$/))
+
+export type DefsAppIdSchema = v.InferOutput<typeof DefsAppIdSchema>
+
+export const DefsBotIdSchema = v.pipe(v.string(), v.regex(/^B[A-Z0-9]{8,}$/))
+
+export type DefsBotIdSchema = v.InferOutput<typeof DefsBotIdSchema>
+
+export const DefsChannelSchema = v.pipe(v.string(), v.regex(/^[CGD][A-Z0-9]{8,}$/))
+
+export type DefsChannelSchema = v.InferOutput<typeof DefsChannelSchema>
+
+export const DefsChannelIdSchema = v.pipe(v.string(), v.regex(/^[C][A-Z0-9]{2,}$/))
+
+export type DefsChannelIdSchema = v.InferOutput<typeof DefsChannelIdSchema>
+
+export const DefsChannelNameSchema = v.string()
+
+export type DefsChannelNameSchema = v.InferOutput<typeof DefsChannelNameSchema>
+
+export const DefsCommentIdSchema = v.pipe(v.string(), v.regex(/^Fc[A-Z0-9]{8,}$/))
+
+export type DefsCommentIdSchema = v.InferOutput<typeof DefsCommentIdSchema>
+
+export const DefsDmIdSchema = v.pipe(v.string(), v.regex(/^[D][A-Z0-9]{8,}$/))
+
+export type DefsDmIdSchema = v.InferOutput<typeof DefsDmIdSchema>
+
+export const DefsEnterpriseIdSchema = v.pipe(v.string(), v.regex(/^[E][A-Z0-9]{8,}$/))
+
+export type DefsEnterpriseIdSchema = v.InferOutput<typeof DefsEnterpriseIdSchema>
+
+export const DefsEnterpriseNameSchema = v.string()
+
+export type DefsEnterpriseNameSchema = v.InferOutput<typeof DefsEnterpriseNameSchema>
+
+export const DefsEnterpriseUserIdSchema = v.pipe(v.string(), v.regex(/^[WU][A-Z0-9]{8,}$/))
+
+export type DefsEnterpriseUserIdSchema = v.InferOutput<typeof DefsEnterpriseUserIdSchema>
+
+export const DefsFileIdSchema = v.pipe(v.string(), v.regex(/^[F][A-Z0-9]{8,}$/))
+
+export type DefsFileIdSchema = v.InferOutput<typeof DefsFileIdSchema>
+
+export const DefsGroupIdSchema = v.pipe(v.string(), v.regex(/^[G][A-Z0-9]{8,}$/))
+
+export type DefsGroupIdSchema = v.InferOutput<typeof DefsGroupIdSchema>
+
+export const DefsOkFalseSchema = v.literal(false)
+
+export type DefsOkFalseSchema = v.InferOutput<typeof DefsOkFalseSchema>
+
+export const DefsOkTrueSchema = v.literal(true)
+
+export type DefsOkTrueSchema = v.InferOutput<typeof DefsOkTrueSchema>
+
+export const DefsOptionalAppIdSchema = v.pipe(v.string(), v.regex(/^(A[A-Z0-9]{1,})?$/))
+
+export type DefsOptionalAppIdSchema = v.InferOutput<typeof DefsOptionalAppIdSchema>
+
+export const DefsPinnedInfoSchema = v.partial(v.strictObject({}))
+
+export type DefsPinnedInfoSchema = v.InferOutput<typeof DefsPinnedInfoSchema>
+
+export const DefsReminderIdSchema = v.pipe(v.string(), v.regex(/^Rm[A-Z0-9]{8,}$/))
+
+export type DefsReminderIdSchema = v.InferOutput<typeof DefsReminderIdSchema>
+
+export const DefsSubteamIdSchema = v.pipe(v.string(), v.regex(/^S[A-Z0-9]{2,}$/))
+
+export type DefsSubteamIdSchema = v.InferOutput<typeof DefsSubteamIdSchema>
+
+export const DefsTeamSchema = v.pipe(v.string(), v.regex(/^[T][A-Z0-9]{2,}$/))
+
+export type DefsTeamSchema = v.InferOutput<typeof DefsTeamSchema>
+
+export const DefsTopicPurposeCreatorSchema = v.pipe(v.string(), v.regex(/^[UW][A-Z0-9]{8,}$|^$/))
+
+export type DefsTopicPurposeCreatorSchema = v.InferOutput<typeof DefsTopicPurposeCreatorSchema>
+
+export const DefsTsSchema = v.pipe(v.string(), v.regex(/^\d{10}\.\d{6}$/))
+
+export type DefsTsSchema = v.InferOutput<typeof DefsTsSchema>
+
+export const DefsUserIdSchema = v.pipe(v.string(), v.regex(/^[UW][A-Z0-9]{2,}$/))
+
+export type DefsUserIdSchema = v.InferOutput<typeof DefsUserIdSchema>
+
+export const DefsWorkspaceIdSchema = v.pipe(v.string(), v.regex(/^[TE][A-Z0-9]{8,}$/))
+
+export type DefsWorkspaceIdSchema = v.InferOutput<typeof DefsWorkspaceIdSchema>
+
+export const ObjsBotProfileSchema = v.strictObject({
+  app_id: DefsAppIdSchema,
+  deleted: v.boolean(),
+  icons: v.strictObject({
+    image_36: v.pipe(v.string(), v.url()),
+    image_48: v.pipe(v.string(), v.url()),
+    image_72: v.pipe(v.string(), v.url()),
+  }),
+  id: DefsBotIdSchema,
+  name: v.string(),
+  team_id: DefsTeamSchema,
+  updated: v.pipe(v.number(), v.integer()),
+})
+
+export type ObjsBotProfileSchema = v.InferOutput<typeof ObjsBotProfileSchema>
+
+export const ObjsReactionSchema = v.looseObject({
+  count: v.pipe(v.number(), v.integer()),
+  name: v.string(),
+  users: v.array(DefsUserIdSchema),
+})
+
+export type ObjsReactionSchema = v.InferOutput<typeof ObjsReactionSchema>
+
+export const ObjsCommentSchema = v.strictObject({
+  comment: v.string(),
+  created: v.pipe(v.number(), v.integer()),
+  id: DefsCommentIdSchema,
+  is_intro: v.boolean(),
+  is_starred: v.optional(v.boolean()),
+  num_stars: v.optional(v.pipe(v.number(), v.integer())),
+  pinned_info: v.optional(DefsPinnedInfoSchema),
+  pinned_to: v.optional(v.array(DefsChannelSchema)),
+  reactions: v.optional(v.array(ObjsReactionSchema)),
+  timestamp: v.pipe(v.number(), v.integer()),
+  user: DefsUserIdSchema,
+})
+
+export type ObjsCommentSchema = v.InferOutput<typeof ObjsCommentSchema>
+
+export const ObjsFileSchema = v.partial(
+  v.strictObject({
+    channels: v.pipe(
+      v.array(DefsChannelIdSchema),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+    comments_count: v.pipe(v.number(), v.integer()),
+    created: v.pipe(v.number(), v.integer()),
+    date_delete: v.pipe(v.number(), v.integer()),
+    display_as_bot: v.boolean(),
+    editable: v.boolean(),
+    editor: DefsUserIdSchema,
+    external_id: v.string(),
+    external_type: v.string(),
+    external_url: v.pipe(v.string(), v.url()),
+    filetype: v.string(),
+    groups: v.pipe(
+      v.array(DefsGroupIdSchema),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+    has_rich_preview: v.boolean(),
+    id: DefsFileIdSchema,
+    image_exif_rotation: v.pipe(v.number(), v.integer()),
+    ims: v.pipe(
+      v.array(DefsDmIdSchema),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+    is_external: v.boolean(),
+    is_public: v.boolean(),
+    is_starred: v.boolean(),
+    is_tombstoned: v.boolean(),
+    last_editor: DefsUserIdSchema,
+    mimetype: v.string(),
+    mode: v.string(),
+    name: v.string(),
+    non_owner_editable: v.boolean(),
+    num_stars: v.pipe(v.number(), v.integer()),
+    original_h: v.pipe(v.number(), v.integer()),
+    original_w: v.pipe(v.number(), v.integer()),
+    permalink: v.pipe(v.string(), v.url()),
+    permalink_public: v.pipe(v.string(), v.url()),
+    pinned_info: DefsPinnedInfoSchema,
+    pinned_to: v.array(DefsChannelSchema),
+    pretty_type: v.string(),
+    preview: v.string(),
+    public_url_shared: v.boolean(),
+    reactions: v.array(ObjsReactionSchema),
+    shares: v.partial(v.strictObject({ private: v.any(), public: v.any() })),
+    size: v.pipe(v.number(), v.integer()),
+    source_team: DefsTeamSchema,
+    state: v.string(),
+    thumb_1024: v.pipe(v.string(), v.url()),
+    thumb_1024_h: v.pipe(v.number(), v.integer()),
+    thumb_1024_w: v.pipe(v.number(), v.integer()),
+    thumb_160: v.pipe(v.string(), v.url()),
+    thumb_360: v.pipe(v.string(), v.url()),
+    thumb_360_h: v.pipe(v.number(), v.integer()),
+    thumb_360_w: v.pipe(v.number(), v.integer()),
+    thumb_480: v.pipe(v.string(), v.url()),
+    thumb_480_h: v.pipe(v.number(), v.integer()),
+    thumb_480_w: v.pipe(v.number(), v.integer()),
+    thumb_64: v.pipe(v.string(), v.url()),
+    thumb_720: v.pipe(v.string(), v.url()),
+    thumb_720_h: v.pipe(v.number(), v.integer()),
+    thumb_720_w: v.pipe(v.number(), v.integer()),
+    thumb_80: v.pipe(v.string(), v.url()),
+    thumb_800: v.pipe(v.string(), v.url()),
+    thumb_800_h: v.pipe(v.number(), v.integer()),
+    thumb_800_w: v.pipe(v.number(), v.integer()),
+    thumb_960: v.pipe(v.string(), v.url()),
+    thumb_960_h: v.pipe(v.number(), v.integer()),
+    thumb_960_w: v.pipe(v.number(), v.integer()),
+    thumb_tiny: v.string(),
+    timestamp: v.pipe(v.number(), v.integer()),
+    title: v.string(),
+    updated: v.pipe(v.number(), v.integer()),
+    url_private: v.pipe(v.string(), v.url()),
+    url_private_download: v.pipe(v.string(), v.url()),
+    user: v.string(),
+    user_team: DefsTeamSchema,
+    username: v.string(),
+  }),
+)
+
+export type ObjsFileSchema = v.InferOutput<typeof ObjsFileSchema>
+
+export const ObjsUserProfileShortSchema = v.strictObject({
+  avatar_hash: v.string(),
+  display_name: v.string(),
+  display_name_normalized: v.optional(v.string()),
+  first_name: v.nullable(v.string()),
+  image_72: v.pipe(v.string(), v.url()),
+  is_restricted: v.boolean(),
+  is_ultra_restricted: v.boolean(),
+  name: v.string(),
+  real_name: v.string(),
+  real_name_normalized: v.optional(v.string()),
+  team: DefsWorkspaceIdSchema,
+})
+
+export type ObjsUserProfileShortSchema = v.InferOutput<typeof ObjsUserProfileShortSchema>
+
+export const ObjsMessageSchema = v.strictObject({
+  attachments: v.optional(
+    v.pipe(
+      v.array(
+        v.strictObject({
+          fallback: v.optional(v.string()),
+          id: v.pipe(v.number(), v.integer()),
+          image_bytes: v.optional(v.pipe(v.number(), v.integer())),
+          image_height: v.optional(v.pipe(v.number(), v.integer())),
+          image_url: v.optional(v.string()),
+          image_width: v.optional(v.pipe(v.number(), v.integer())),
+        }),
+      ),
+      v.minLength(1),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  blocks: v.optional(BlocksSchema),
+  bot_id: v.optional(v.any()),
+  bot_profile: v.optional(ObjsBotProfileSchema),
+  client_msg_id: v.optional(v.string()),
+  comment: v.optional(ObjsCommentSchema),
+  display_as_bot: v.optional(v.boolean()),
+  file: v.optional(ObjsFileSchema),
+  files: v.optional(
+    v.pipe(
+      v.array(ObjsFileSchema),
+      v.minLength(1),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  icons: v.optional(
+    v.partial(v.strictObject({ emoji: v.string(), image_64: v.pipe(v.string(), v.url()) })),
+  ),
+  inviter: v.optional(DefsUserIdSchema),
+  is_delayed_message: v.optional(v.boolean()),
+  is_intro: v.optional(v.boolean()),
+  is_starred: v.optional(v.boolean()),
+  last_read: v.optional(DefsTsSchema),
+  latest_reply: v.optional(DefsTsSchema),
+  name: v.optional(v.string()),
+  old_name: v.optional(v.string()),
+  parent_user_id: v.optional(DefsUserIdSchema),
+  permalink: v.optional(v.pipe(v.string(), v.url())),
+  pinned_to: v.optional(v.array(DefsChannelSchema)),
+  purpose: v.optional(v.string()),
+  reactions: v.optional(v.array(ObjsReactionSchema)),
+  reply_count: v.optional(v.pipe(v.number(), v.integer())),
+  reply_users: v.optional(
+    v.pipe(
+      v.array(DefsUserIdSchema),
+      v.minLength(1),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  reply_users_count: v.optional(v.pipe(v.number(), v.integer())),
+  source_team: v.optional(DefsWorkspaceIdSchema),
+  subscribed: v.optional(v.boolean()),
+  subtype: v.optional(v.string()),
+  team: v.optional(DefsWorkspaceIdSchema),
+  text: v.string(),
+  thread_ts: v.optional(DefsTsSchema),
+  topic: v.optional(v.string()),
+  ts: DefsTsSchema,
+  type: v.string(),
+  unread_count: v.optional(v.pipe(v.number(), v.integer())),
+  upload: v.optional(v.boolean()),
+  user: v.optional(DefsUserIdSchema),
+  user_profile: v.optional(ObjsUserProfileShortSchema),
+  user_team: v.optional(DefsWorkspaceIdSchema),
+  username: v.optional(v.string()),
+})
+
+export type ObjsMessageSchema = v.InferOutput<typeof ObjsMessageSchema>
+
+export const ObjsChannelSchema = v.strictObject({
+  accepted_user: v.optional(DefsUserIdSchema),
+  created: v.pipe(v.number(), v.integer()),
+  creator: DefsUserIdSchema,
+  id: DefsChannelIdSchema,
+  is_archived: v.optional(v.boolean()),
+  is_channel: v.boolean(),
+  is_frozen: v.optional(v.boolean()),
+  is_general: v.optional(v.boolean()),
+  is_member: v.optional(v.boolean()),
+  is_moved: v.optional(v.pipe(v.number(), v.integer())),
+  is_mpim: v.boolean(),
+  is_non_threadable: v.optional(v.boolean()),
+  is_org_shared: v.boolean(),
+  is_pending_ext_shared: v.optional(v.boolean()),
+  is_private: v.boolean(),
+  is_read_only: v.optional(v.boolean()),
+  is_shared: v.boolean(),
+  is_thread_only: v.optional(v.boolean()),
+  last_read: v.optional(DefsTsSchema),
+  latest: v.optional(v.any()),
+  members: v.pipe(
+    v.array(DefsUserIdSchema),
+    v.minLength(0),
+    v.check((input) => new Set(input).size === input.length),
+  ),
+  name: v.string(),
+  name_normalized: v.string(),
+  num_members: v.optional(v.pipe(v.number(), v.integer())),
+  pending_shared: v.optional(
+    v.pipe(
+      v.array(DefsTeamSchema),
+      v.minLength(0),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  previous_names: v.optional(
+    v.pipe(
+      v.array(DefsChannelNameSchema),
+      v.minLength(0),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+  ),
+  priority: v.optional(v.number()),
+  purpose: v.strictObject({
+    creator: DefsTopicPurposeCreatorSchema,
+    last_set: v.pipe(v.number(), v.integer()),
+    value: v.string(),
+  }),
+  topic: v.strictObject({
+    creator: DefsTopicPurposeCreatorSchema,
+    last_set: v.pipe(v.number(), v.integer()),
+    value: v.string(),
+  }),
+  unlinked: v.optional(v.pipe(v.number(), v.integer())),
+  unread_count: v.optional(v.pipe(v.number(), v.integer())),
+  unread_count_display: v.optional(v.pipe(v.number(), v.integer())),
+})
+
+export type ObjsChannelSchema = v.InferOutput<typeof ObjsChannelSchema>
+
+export const ObjsCommentsSchema = v.array(v.any())
+
+export type ObjsCommentsSchema = v.InferOutput<typeof ObjsCommentsSchema>
+
+export const ObjsExternalOrgMigrationsSchema = v.object({
+  current: v.array(
+    v.object({ date_started: v.pipe(v.number(), v.integer()), team_id: v.string() }),
+  ),
+  date_updated: v.pipe(v.number(), v.integer()),
+})
+
+export type ObjsExternalOrgMigrationsSchema = v.InferOutput<typeof ObjsExternalOrgMigrationsSchema>
+
+export const ObjsIconSchema = v.partial(
+  v.object({
+    image_102: v.string(),
+    image_132: v.string(),
+    image_230: v.string(),
+    image_34: v.string(),
+    image_44: v.string(),
+    image_68: v.string(),
+    image_88: v.string(),
+    image_default: v.boolean(),
+  }),
+)
+
+export type ObjsIconSchema = v.InferOutput<typeof ObjsIconSchema>
+
+export const ObjsPrimaryOwnerSchema = v.object({ email: v.string(), id: v.string() })
+
+export type ObjsPrimaryOwnerSchema = v.InferOutput<typeof ObjsPrimaryOwnerSchema>
+
+export const ObjsTeamSchema = v.strictObject({
+  archived: v.optional(v.boolean()),
+  avatar_base_url: v.optional(v.pipe(v.string(), v.url())),
+  created: v.optional(v.pipe(v.number(), v.integer())),
+  date_create: v.optional(v.pipe(v.number(), v.integer())),
+  deleted: v.optional(v.boolean()),
+  description: v.optional(v.nullable(v.string())),
+  discoverable: v.optional(v.any()),
+  domain: v.string(),
+  email_domain: v.string(),
+  enterprise_id: v.optional(DefsEnterpriseIdSchema),
+  enterprise_name: v.optional(DefsEnterpriseNameSchema),
+  external_org_migrations: v.optional(ObjsExternalOrgMigrationsSchema),
+  has_compliance_export: v.optional(v.boolean()),
+  icon: ObjsIconSchema,
+  id: DefsWorkspaceIdSchema,
+  is_assigned: v.optional(v.boolean()),
+  is_enterprise: v.optional(v.pipe(v.number(), v.integer())),
+  is_over_storage_limit: v.optional(v.boolean()),
+  limit_ts: v.optional(v.pipe(v.number(), v.integer())),
+  locale: v.optional(v.string()),
+  messages_count: v.optional(v.pipe(v.number(), v.integer())),
+  msg_edit_window_mins: v.optional(v.pipe(v.number(), v.integer())),
+  name: v.string(),
+  over_integrations_limit: v.optional(v.boolean()),
+  over_storage_limit: v.optional(v.boolean()),
+  pay_prod_cur: v.optional(v.string()),
+  plan: v.optional(v.picklist(['', 'std', 'plus', 'compliance', 'enterprise'])),
+  primary_owner: v.optional(ObjsPrimaryOwnerSchema),
+  sso_provider: v.optional(
+    v.partial(v.object({ label: v.string(), name: v.string(), type: v.string() })),
+  ),
+})
+
+export type ObjsTeamSchema = v.InferOutput<typeof ObjsTeamSchema>
+
+export const ObjsConversationSchema = v.any()
+
+export type ObjsConversationSchema = v.InferOutput<typeof ObjsConversationSchema>
+
+export const ObjsEnterpriseUserSchema = v.strictObject({
+  enterprise_id: DefsEnterpriseIdSchema,
+  enterprise_name: DefsEnterpriseNameSchema,
+  id: DefsEnterpriseUserIdSchema,
+  is_admin: v.boolean(),
+  is_owner: v.boolean(),
+  teams: v.pipe(
+    v.array(DefsTeamSchema),
+    v.check((input) => new Set(input).size === input.length),
+  ),
+})
+
+export type ObjsEnterpriseUserSchema = v.InferOutput<typeof ObjsEnterpriseUserSchema>
+
+export const ObjsPagingSchema = v.strictObject({
+  count: v.optional(v.pipe(v.number(), v.integer())),
+  page: v.pipe(v.number(), v.integer()),
+  pages: v.optional(v.pipe(v.number(), v.integer())),
+  per_page: v.optional(v.pipe(v.number(), v.integer())),
+  spill: v.optional(v.pipe(v.number(), v.integer())),
+  total: v.pipe(v.number(), v.integer()),
+})
+
+export type ObjsPagingSchema = v.InferOutput<typeof ObjsPagingSchema>
+
+export const ObjsReminderSchema = v.strictObject({
+  complete_ts: v.optional(v.pipe(v.number(), v.integer())),
+  creator: DefsUserIdSchema,
+  id: DefsReminderIdSchema,
+  recurring: v.boolean(),
+  text: v.string(),
+  time: v.optional(v.pipe(v.number(), v.integer())),
+  user: DefsUserIdSchema,
+})
+
+export type ObjsReminderSchema = v.InferOutput<typeof ObjsReminderSchema>
+
+export const ObjsResourcesSchema = v.strictObject({
+  excluded_ids: v.optional(v.array(v.any())),
+  ids: v.array(v.any()),
+  wildcard: v.optional(v.boolean()),
+})
+
+export type ObjsResourcesSchema = v.InferOutput<typeof ObjsResourcesSchema>
+
+export const ObjsResponseMetadataSchema = v.any()
+
+export type ObjsResponseMetadataSchema = v.InferOutput<typeof ObjsResponseMetadataSchema>
+
+export const ObjsScopesSchema = v.array(v.string())
+
+export type ObjsScopesSchema = v.InferOutput<typeof ObjsScopesSchema>
+
+export const ObjsSubteamSchema = v.strictObject({
+  auto_provision: v.boolean(),
+  auto_type: v.any(),
+  channel_count: v.optional(v.pipe(v.number(), v.integer())),
+  created_by: DefsUserIdSchema,
+  date_create: v.pipe(v.number(), v.integer()),
+  date_delete: v.pipe(v.number(), v.integer()),
+  date_update: v.pipe(v.number(), v.integer()),
+  deleted_by: v.any(),
+  description: v.string(),
+  enterprise_subteam_id: v.string(),
+  handle: v.string(),
+  id: DefsSubteamIdSchema,
+  is_external: v.boolean(),
+  is_subteam: v.boolean(),
+  is_usergroup: v.boolean(),
+  name: v.string(),
+  prefs: v.strictObject({
+    channels: v.array(DefsChannelIdSchema),
+    groups: v.array(DefsGroupIdSchema),
+  }),
+  team_id: DefsTeamSchema,
+  updated_by: DefsUserIdSchema,
+  user_count: v.optional(v.pipe(v.number(), v.integer())),
+  users: v.optional(v.array(DefsUserIdSchema)),
+})
+
+export type ObjsSubteamSchema = v.InferOutput<typeof ObjsSubteamSchema>
+
+export const ObjsTeamProfileFieldOptionSchema = v.partial(
+  v.strictObject({
+    is_custom: v.nullable(v.boolean()),
+    is_multiple_entry: v.nullable(v.boolean()),
+    is_protected: v.nullable(v.boolean()),
+    is_scim: v.nullable(v.boolean()),
+  }),
+)
+
+export type ObjsTeamProfileFieldOptionSchema = v.InferOutput<
+  typeof ObjsTeamProfileFieldOptionSchema
+>
+
+export const ObjsTeamProfileFieldSchema = v.strictObject({
+  field_name: v.optional(v.nullable(v.string())),
+  hint: v.string(),
+  id: v.pipe(v.string(), v.regex(/^X[a-zA-Z0-9]{9,}$/)),
+  is_hidden: v.optional(v.boolean()),
+  label: v.string(),
+  options: v.optional(v.any()),
+  ordering: v.number(),
+  possible_values: v.optional(v.nullable(v.array(v.string()))),
+  type: v.picklist(['text', 'date', 'link', 'mailto', 'options_list', 'user']),
+})
+
+export type ObjsTeamProfileFieldSchema = v.InferOutput<typeof ObjsTeamProfileFieldSchema>
+
+export const ObjsUserProfileSchema = v.strictObject({
+  always_active: v.optional(v.boolean()),
+  api_app_id: v.optional(DefsOptionalAppIdSchema),
+  avatar_hash: v.string(),
+  bot_id: v.optional(DefsBotIdSchema),
+  display_name: v.string(),
+  display_name_normalized: v.string(),
+  email: v.optional(v.nullable(v.pipe(v.string(), v.email()))),
+  fields: v.nullable(v.union([v.object({}), v.array(v.any())])),
+  first_name: v.optional(v.nullable(v.string())),
+  guest_expiration_ts: v.optional(v.nullable(v.pipe(v.number(), v.integer()))),
+  guest_invited_by: v.optional(v.nullable(v.string())),
+  image_1024: v.optional(v.nullable(v.pipe(v.string(), v.url()))),
+  image_192: v.optional(v.nullable(v.pipe(v.string(), v.url()))),
+  image_24: v.optional(v.nullable(v.pipe(v.string(), v.url()))),
+  image_32: v.optional(v.nullable(v.pipe(v.string(), v.url()))),
+  image_48: v.optional(v.nullable(v.pipe(v.string(), v.url()))),
+  image_512: v.optional(v.nullable(v.pipe(v.string(), v.url()))),
+  image_72: v.optional(v.nullable(v.pipe(v.string(), v.url()))),
+  image_original: v.optional(v.nullable(v.pipe(v.string(), v.url()))),
+  is_app_user: v.optional(v.boolean()),
+  is_custom_image: v.optional(v.boolean()),
+  is_restricted: v.optional(v.nullable(v.boolean())),
+  is_ultra_restricted: v.optional(v.nullable(v.boolean())),
+  last_avatar_image_hash: v.optional(v.string()),
+  last_name: v.optional(v.nullable(v.string())),
+  memberships_count: v.optional(v.pipe(v.number(), v.integer())),
+  name: v.optional(v.nullable(v.string())),
+  phone: v.string(),
+  pronouns: v.optional(v.string()),
+  real_name: v.string(),
+  real_name_normalized: v.string(),
+  skype: v.string(),
+  status_default_emoji: v.optional(v.string()),
+  status_default_text: v.optional(v.string()),
+  status_default_text_canonical: v.optional(v.nullable(v.string())),
+  status_emoji: v.string(),
+  status_expiration: v.optional(v.pipe(v.number(), v.integer())),
+  status_text: v.string(),
+  status_text_canonical: v.optional(v.nullable(v.string())),
+  team: v.optional(DefsWorkspaceIdSchema),
+  title: v.string(),
+  updated: v.optional(v.pipe(v.number(), v.integer())),
+  user_id: v.optional(v.string()),
+  username: v.optional(v.nullable(v.string())),
+})
+
+export type ObjsUserProfileSchema = v.InferOutput<typeof ObjsUserProfileSchema>
+
+export const ObjsUserSchema = v.any()
+
+export type ObjsUserSchema = v.InferOutput<typeof ObjsUserSchema>

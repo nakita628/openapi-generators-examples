@@ -910,6 +910,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -917,6 +918,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -924,6 +926,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -931,6 +934,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -940,6 +944,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -954,6 +959,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1035,6 +1041,7 @@ export const v1Handler = new Hono()
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -1045,6 +1052,7 @@ export const v1Handler = new Hono()
                 estimated_worker_count: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -1069,6 +1077,7 @@ export const v1Handler = new Hono()
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -1787,6 +1796,7 @@ export const v1Handler = new Hono()
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -1815,6 +1825,7 @@ export const v1Handler = new Hono()
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -1844,6 +1855,7 @@ export const v1Handler = new Hono()
                     day: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -1851,6 +1863,7 @@ export const v1Handler = new Hono()
                     month: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -1858,6 +1871,7 @@ export const v1Handler = new Hono()
                     year: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -1871,6 +1885,7 @@ export const v1Handler = new Hono()
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -2126,6 +2141,7 @@ export const v1Handler = new Hono()
                     day: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -2133,6 +2149,7 @@ export const v1Handler = new Hono()
                     month: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -2140,6 +2157,7 @@ export const v1Handler = new Hono()
                     year: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -2202,6 +2220,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                        v.metadata({ type: 'number' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.finite(),
@@ -2259,6 +2278,7 @@ export const v1Handler = new Hono()
                         date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -2325,6 +2345,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -2334,6 +2355,7 @@ export const v1Handler = new Hono()
                         monthly_anchor: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -2347,6 +2369,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -2411,6 +2434,7 @@ export const v1Handler = new Hono()
                         date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -2434,6 +2458,7 @@ export const v1Handler = new Hono()
                 date: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -2527,6 +2552,7 @@ export const v1Handler = new Hono()
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -2537,6 +2563,7 @@ export const v1Handler = new Hono()
                 estimated_worker_count: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -2561,6 +2588,7 @@ export const v1Handler = new Hono()
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -3279,6 +3307,7 @@ export const v1Handler = new Hono()
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -3307,6 +3336,7 @@ export const v1Handler = new Hono()
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -3336,6 +3366,7 @@ export const v1Handler = new Hono()
                     day: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -3343,6 +3374,7 @@ export const v1Handler = new Hono()
                     month: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -3350,6 +3382,7 @@ export const v1Handler = new Hono()
                     year: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -3363,6 +3396,7 @@ export const v1Handler = new Hono()
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -3611,6 +3645,7 @@ export const v1Handler = new Hono()
                     day: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -3618,6 +3653,7 @@ export const v1Handler = new Hono()
                     month: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -3625,6 +3661,7 @@ export const v1Handler = new Hono()
                     year: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -3687,6 +3724,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                        v.metadata({ type: 'number' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.finite(),
@@ -3744,6 +3782,7 @@ export const v1Handler = new Hono()
                         date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -3820,6 +3859,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -3829,6 +3869,7 @@ export const v1Handler = new Hono()
                         monthly_anchor: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -3842,6 +3883,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -3906,6 +3948,7 @@ export const v1Handler = new Hono()
                         date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -3929,6 +3972,7 @@ export const v1Handler = new Hono()
                 date: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -4463,6 +4507,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4855,6 +4900,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4930,6 +4976,7 @@ export const v1Handler = new Hono()
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -4991,6 +5038,7 @@ export const v1Handler = new Hono()
                 day: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -4998,6 +5046,7 @@ export const v1Handler = new Hono()
                 month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -5005,6 +5054,7 @@ export const v1Handler = new Hono()
                 year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -5196,6 +5246,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                    v.metadata({ type: 'number' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.finite(),
@@ -5386,6 +5437,7 @@ export const v1Handler = new Hono()
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -5447,6 +5499,7 @@ export const v1Handler = new Hono()
                 day: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -5454,6 +5507,7 @@ export const v1Handler = new Hono()
                 month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -5461,6 +5515,7 @@ export const v1Handler = new Hono()
                 year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -5652,6 +5707,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                    v.metadata({ type: 'number' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.finite(),
@@ -5854,6 +5910,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -5929,6 +5986,7 @@ export const v1Handler = new Hono()
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -5990,6 +6048,7 @@ export const v1Handler = new Hono()
                 day: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -5997,6 +6056,7 @@ export const v1Handler = new Hono()
                 month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -6004,6 +6064,7 @@ export const v1Handler = new Hono()
                 year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -6195,6 +6256,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                    v.metadata({ type: 'number' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.finite(),
@@ -6385,6 +6447,7 @@ export const v1Handler = new Hono()
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -6446,6 +6509,7 @@ export const v1Handler = new Hono()
                 day: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -6453,6 +6517,7 @@ export const v1Handler = new Hono()
                 month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -6460,6 +6525,7 @@ export const v1Handler = new Hono()
                 year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -6651,6 +6717,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                    v.metadata({ type: 'number' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.finite(),
@@ -6953,6 +7020,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -7108,6 +7176,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -7115,6 +7184,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -7122,6 +7192,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -7129,6 +7200,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -7138,6 +7210,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -7152,6 +7225,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -7311,6 +7385,7 @@ export const v1Handler = new Hono()
           amount: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -7393,6 +7468,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -7431,6 +7507,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -7523,6 +7600,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -7530,6 +7608,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -7537,6 +7616,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -7544,6 +7624,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -7553,6 +7634,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -7568,6 +7650,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -7819,6 +7902,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -7871,6 +7955,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -8079,6 +8164,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -8086,6 +8172,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -8093,6 +8180,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -8100,6 +8188,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -8109,6 +8198,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -8124,6 +8214,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -8263,6 +8354,7 @@ export const v1Handler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -8284,6 +8376,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -8305,6 +8398,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -8331,6 +8425,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -8343,6 +8438,7 @@ export const v1Handler = new Hono()
                           hour: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -8350,6 +8446,7 @@ export const v1Handler = new Hono()
                           minutes: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -8431,6 +8528,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -8438,6 +8536,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -8445,6 +8544,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -8452,6 +8552,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -8461,6 +8562,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -8476,6 +8578,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -8582,6 +8685,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -8654,6 +8758,7 @@ export const v1Handler = new Hono()
               gte: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -8929,6 +9034,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -9038,6 +9144,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -9077,6 +9184,7 @@ export const v1Handler = new Hono()
                 value: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -9133,6 +9241,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -9159,6 +9268,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -9187,6 +9297,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -9270,6 +9381,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -9422,6 +9534,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -9701,6 +9814,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -9771,6 +9885,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -10024,6 +10139,7 @@ export const v1Handler = new Hono()
         end_time: v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -10040,6 +10156,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -10048,6 +10165,7 @@ export const v1Handler = new Hono()
         start_time: v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -10169,6 +10287,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -10368,6 +10487,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -10377,6 +10497,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -10684,6 +10805,7 @@ export const v1Handler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -10693,6 +10815,7 @@ export const v1Handler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -10869,6 +10992,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -11018,6 +11142,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -11025,6 +11150,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -11032,6 +11158,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -11039,6 +11166,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -11048,6 +11176,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -11063,6 +11192,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -11102,6 +11232,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -11113,6 +11244,7 @@ export const v1Handler = new Hono()
           application_fee: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -11121,6 +11253,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -11153,6 +11286,7 @@ export const v1Handler = new Hono()
                 exp_month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -11160,6 +11294,7 @@ export const v1Handler = new Hono()
                 exp_year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -11202,6 +11337,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -11289,6 +11425,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -11372,6 +11509,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -11540,6 +11678,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -11552,6 +11691,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -11562,6 +11702,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -11604,6 +11745,7 @@ export const v1Handler = new Hono()
                 amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -11971,6 +12113,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -12098,6 +12241,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -12135,6 +12279,7 @@ export const v1Handler = new Hono()
           amount: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -12330,6 +12475,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -12337,6 +12483,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -12344,6 +12491,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -12351,6 +12499,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -12360,6 +12509,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -12377,6 +12527,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -12677,6 +12828,7 @@ export const v1Handler = new Hono()
                         maximum_length: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -12684,6 +12836,7 @@ export const v1Handler = new Hono()
                         minimum_length: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -12705,6 +12858,7 @@ export const v1Handler = new Hono()
                         maximum_length: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -12712,6 +12866,7 @@ export const v1Handler = new Hono()
                         minimum_length: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -12891,6 +13046,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -12985,6 +13141,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -12994,6 +13151,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -13038,6 +13196,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -13052,6 +13211,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -13062,6 +13222,7 @@ export const v1Handler = new Hono()
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -13211,6 +13372,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -13220,6 +13382,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -13231,6 +13394,7 @@ export const v1Handler = new Hono()
                   quantity: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -13254,6 +13418,7 @@ export const v1Handler = new Hono()
                 application_fee_amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -13285,6 +13450,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -13396,6 +13562,7 @@ export const v1Handler = new Hono()
                         expires_at: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -13410,6 +13577,7 @@ export const v1Handler = new Hono()
                     expires_after_days: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -13539,6 +13707,7 @@ export const v1Handler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -13549,6 +13718,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -13568,6 +13738,7 @@ export const v1Handler = new Hono()
                     expires_after_days: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -13605,6 +13776,7 @@ export const v1Handler = new Hono()
                     expires_after_days: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -13669,6 +13841,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -13695,6 +13868,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -13730,6 +13904,7 @@ export const v1Handler = new Hono()
                     expires_after_seconds: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -13739,6 +13914,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -13810,6 +13986,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -13819,6 +13996,7 @@ export const v1Handler = new Hono()
                         end_date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -14200,6 +14378,7 @@ export const v1Handler = new Hono()
                               value: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -14210,6 +14389,7 @@ export const v1Handler = new Hono()
                               value: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -14224,6 +14404,7 @@ export const v1Handler = new Hono()
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -14236,6 +14417,7 @@ export const v1Handler = new Hono()
                                 amount: v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -14275,6 +14457,7 @@ export const v1Handler = new Hono()
                 application_fee_percent: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                  v.metadata({ type: 'number' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.finite(),
@@ -14282,6 +14465,7 @@ export const v1Handler = new Hono()
                 billing_cycle_anchor: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -14290,6 +14474,7 @@ export const v1Handler = new Hono()
                   day_of_month: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -14298,6 +14483,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -14307,6 +14493,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -14316,6 +14503,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -14325,6 +14513,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -14363,6 +14552,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -14375,6 +14565,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                      v.metadata({ type: 'number' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.finite(),
@@ -14385,6 +14576,7 @@ export const v1Handler = new Hono()
                 trial_end: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -14392,6 +14584,7 @@ export const v1Handler = new Hono()
                 trial_period_days: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -14544,6 +14737,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -14553,6 +14747,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -14598,6 +14793,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -14612,6 +14808,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -14622,6 +14819,7 @@ export const v1Handler = new Hono()
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -14670,6 +14868,7 @@ export const v1Handler = new Hono()
                                 value: v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -14680,6 +14879,7 @@ export const v1Handler = new Hono()
                                 value: v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -14694,6 +14894,7 @@ export const v1Handler = new Hono()
                             amount: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -14706,6 +14907,7 @@ export const v1Handler = new Hono()
                                   amount: v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -14837,6 +15039,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -14906,6 +15109,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -14943,6 +15147,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -15191,6 +15396,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -15296,6 +15502,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -15430,6 +15637,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -15528,6 +15736,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -15535,6 +15744,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -15542,6 +15752,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -15549,6 +15760,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -15558,6 +15770,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -15572,6 +15785,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -15609,6 +15823,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -15646,6 +15861,7 @@ export const v1Handler = new Hono()
                 amount_off: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -15666,6 +15882,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -15694,6 +15911,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -15718,6 +15936,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -15730,6 +15949,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -15806,6 +16026,7 @@ export const v1Handler = new Hono()
                 amount_off: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -15919,6 +16140,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -15926,6 +16148,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -15933,6 +16156,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -15940,6 +16164,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -15949,6 +16174,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -15966,6 +16192,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -16003,6 +16230,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -16017,6 +16245,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -16031,6 +16260,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -16077,6 +16307,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -16089,6 +16320,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -16106,6 +16338,7 @@ export const v1Handler = new Hono()
                             amount: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -16114,6 +16347,7 @@ export const v1Handler = new Hono()
                             taxable_amount: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -16141,6 +16375,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -16174,6 +16409,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -16196,6 +16432,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -16218,6 +16455,7 @@ export const v1Handler = new Hono()
                     amount_refunded: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -16271,6 +16509,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -16280,6 +16519,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -16289,6 +16529,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -16313,6 +16554,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -16325,6 +16567,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -16342,6 +16585,7 @@ export const v1Handler = new Hono()
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -16350,6 +16594,7 @@ export const v1Handler = new Hono()
                           taxable_amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -16377,6 +16622,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -16393,6 +16639,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -16405,6 +16652,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -16420,6 +16668,7 @@ export const v1Handler = new Hono()
                   amount_refunded: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -16498,6 +16747,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -16507,6 +16757,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -16516,6 +16767,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -16535,6 +16787,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -16550,6 +16803,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -16562,6 +16816,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -16579,6 +16834,7 @@ export const v1Handler = new Hono()
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -16587,6 +16843,7 @@ export const v1Handler = new Hono()
                           taxable_amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -16614,6 +16871,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -16630,6 +16888,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -16642,6 +16901,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -16657,6 +16917,7 @@ export const v1Handler = new Hono()
                   amount_refunded: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -16743,6 +17004,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -16986,6 +17248,7 @@ export const v1Handler = new Hono()
                       payment_method_redisplay_limit: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -17095,6 +17358,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -17102,6 +17366,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -17109,6 +17374,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -17116,6 +17382,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -17125,6 +17392,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -17140,6 +17408,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -17195,6 +17464,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -17298,6 +17568,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -17557,6 +17828,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -17651,6 +17923,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -17694,6 +17967,7 @@ export const v1Handler = new Hono()
                 exp_month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -17701,6 +17975,7 @@ export const v1Handler = new Hono()
                 exp_year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -17833,6 +18108,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -17975,6 +18251,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -17982,6 +18259,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -17989,6 +18267,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -17996,6 +18275,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -18005,6 +18285,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -18020,6 +18301,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -18057,6 +18339,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -18259,6 +18542,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -18330,6 +18614,7 @@ export const v1Handler = new Hono()
                 exp_month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -18337,6 +18622,7 @@ export const v1Handler = new Hono()
                 exp_year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -18620,6 +18906,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -18705,6 +18992,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -18776,6 +19064,7 @@ export const v1Handler = new Hono()
                 exp_month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -18783,6 +19072,7 @@ export const v1Handler = new Hono()
                 exp_year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -19170,6 +19460,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -19404,6 +19695,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -19573,6 +19865,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -19645,6 +19938,7 @@ export const v1Handler = new Hono()
                 exp_month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -19652,6 +19946,7 @@ export const v1Handler = new Hono()
                 exp_year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -19932,6 +20227,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -20019,6 +20315,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -20088,6 +20385,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -20100,6 +20398,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -20119,6 +20418,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -20129,6 +20429,7 @@ export const v1Handler = new Hono()
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -20156,6 +20457,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -20186,6 +20488,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -20198,6 +20501,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -20213,6 +20517,7 @@ export const v1Handler = new Hono()
                   amount_gte: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -20235,6 +20540,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -20271,6 +20577,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -20391,6 +20698,7 @@ export const v1Handler = new Hono()
                         usage_gte: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -20430,6 +20738,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -20443,6 +20752,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -20453,6 +20763,7 @@ export const v1Handler = new Hono()
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -20581,6 +20892,7 @@ export const v1Handler = new Hono()
                               expires_at: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -20599,6 +20911,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -20652,6 +20965,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -20681,6 +20995,7 @@ export const v1Handler = new Hono()
                           expires_after_seconds: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -20690,6 +21005,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -20718,6 +21034,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -20727,6 +21044,7 @@ export const v1Handler = new Hono()
                               end_date: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -20863,6 +21181,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -20887,6 +21206,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                  v.metadata({ type: 'number' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.finite(),
@@ -20904,6 +21224,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -20927,6 +21248,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -21055,6 +21377,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -21067,6 +21390,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -21086,6 +21410,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -21096,6 +21421,7 @@ export const v1Handler = new Hono()
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -21123,6 +21449,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -21164,6 +21491,7 @@ export const v1Handler = new Hono()
                   amount_gte: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -21186,6 +21514,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -21237,6 +21566,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -21357,6 +21687,7 @@ export const v1Handler = new Hono()
                         usage_gte: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -21407,6 +21738,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -21420,6 +21752,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -21430,6 +21763,7 @@ export const v1Handler = new Hono()
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -21474,6 +21808,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -21578,6 +21913,7 @@ export const v1Handler = new Hono()
                               expires_at: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -21596,6 +21932,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -21649,6 +21986,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -21678,6 +22016,7 @@ export const v1Handler = new Hono()
                           expires_after_seconds: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -21687,6 +22026,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -21715,6 +22055,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -21724,6 +22065,7 @@ export const v1Handler = new Hono()
                               end_date: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -21860,6 +22202,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -21882,6 +22225,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -21897,6 +22241,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                    v.metadata({ type: 'number' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.finite(),
@@ -21916,6 +22261,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -22138,6 +22484,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -22426,6 +22773,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -22433,6 +22781,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -22440,6 +22789,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -22447,6 +22797,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -22456,6 +22807,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -22470,6 +22822,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -22866,6 +23219,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -22978,6 +23332,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -23290,6 +23645,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -23297,6 +23653,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -23304,6 +23661,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -23311,6 +23669,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -23320,6 +23679,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -23339,6 +23699,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -23448,6 +23809,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -23676,6 +24038,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -23683,6 +24046,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -23690,6 +24054,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -23697,6 +24062,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -23706,6 +24072,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -23726,6 +24093,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -23774,6 +24142,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -23871,6 +24240,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -23947,6 +24317,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -23954,6 +24325,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -23961,6 +24333,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -23968,6 +24341,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -23977,6 +24351,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -23991,6 +24366,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -24077,6 +24453,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -24220,6 +24597,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -24366,6 +24744,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -24591,6 +24970,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -24744,6 +25124,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -24757,6 +25138,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -24764,6 +25146,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -24771,6 +25154,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -24778,6 +25162,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -24787,6 +25172,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -24890,6 +25276,7 @@ export const v1Handler = new Hono()
               gt: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -24897,6 +25284,7 @@ export const v1Handler = new Hono()
               gte: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -24904,6 +25292,7 @@ export const v1Handler = new Hono()
               lt: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -24911,6 +25300,7 @@ export const v1Handler = new Hono()
               lte: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -24926,6 +25316,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -25123,6 +25514,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -25130,6 +25522,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -25137,6 +25530,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -25144,6 +25538,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -25153,6 +25548,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -25167,6 +25563,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -25272,6 +25669,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -25279,6 +25677,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -25286,6 +25685,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -25293,6 +25693,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -25302,6 +25703,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -25316,6 +25718,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -25714,6 +26117,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -25721,6 +26125,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -25728,6 +26133,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -25735,6 +26141,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -25744,6 +26151,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -25759,6 +26167,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -25870,6 +26279,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -25913,6 +26323,7 @@ export const v1Handler = new Hono()
           version: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -26054,6 +26465,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -26061,6 +26473,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -26068,6 +26481,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -26075,6 +26489,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -26084,6 +26499,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -26101,6 +26517,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -26143,6 +26560,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -26233,6 +26651,7 @@ export const v1Handler = new Hono()
               end: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -26240,6 +26659,7 @@ export const v1Handler = new Hono()
               start: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -26258,6 +26678,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -26277,6 +26698,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -26390,6 +26812,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -26464,6 +26887,7 @@ export const v1Handler = new Hono()
               end: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -26471,6 +26895,7 @@ export const v1Handler = new Hono()
               start: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -26489,6 +26914,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -26508,6 +26934,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -26636,6 +27063,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -26643,6 +27071,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -26650,6 +27079,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -26657,6 +27087,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -26666,6 +27097,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -26679,6 +27111,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -26686,6 +27119,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -26693,6 +27127,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -26700,6 +27135,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -26709,6 +27145,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -26723,6 +27160,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -26777,6 +27215,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -26815,6 +27254,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -26865,6 +27305,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -26930,6 +27371,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -26942,6 +27384,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -27094,6 +27537,7 @@ export const v1Handler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer' }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -27136,6 +27580,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -27166,6 +27611,7 @@ export const v1Handler = new Hono()
                           expires_after_seconds: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -27183,6 +27629,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -27192,6 +27639,7 @@ export const v1Handler = new Hono()
                               end_date: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -27337,6 +27785,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -27362,6 +27811,7 @@ export const v1Handler = new Hono()
                           value: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -27372,6 +27822,7 @@ export const v1Handler = new Hono()
                           value: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -27386,6 +27837,7 @@ export const v1Handler = new Hono()
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -27398,6 +27850,7 @@ export const v1Handler = new Hono()
                             amount: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -27458,6 +27911,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -27746,6 +28200,7 @@ export const v1Handler = new Hono()
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -27781,6 +28236,7 @@ export const v1Handler = new Hono()
                       end: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -27788,6 +28244,7 @@ export const v1Handler = new Hono()
                       start: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -27804,6 +28261,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -27814,6 +28272,7 @@ export const v1Handler = new Hono()
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -27834,6 +28293,7 @@ export const v1Handler = new Hono()
                     unit_amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -27930,6 +28390,7 @@ export const v1Handler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer' }),
                                         v.transform((input) => Number(input)),
                                         v.number(),
                                         v.safeInteger(),
@@ -27946,6 +28407,7 @@ export const v1Handler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer' }),
                                         v.transform((input) => Number(input)),
                                         v.number(),
                                         v.safeInteger(),
@@ -27969,6 +28431,7 @@ export const v1Handler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer' }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -27979,6 +28442,7 @@ export const v1Handler = new Hono()
                                 quantity: v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -28002,6 +28466,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                          v.metadata({ type: 'number' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.finite(),
@@ -28030,6 +28495,7 @@ export const v1Handler = new Hono()
                               amount_gte: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -28092,6 +28558,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -28104,6 +28571,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -28127,6 +28595,7 @@ export const v1Handler = new Hono()
                             days_until_due: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -28151,6 +28620,7 @@ export const v1Handler = new Hono()
                                   usage_gte: v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -28187,6 +28657,7 @@ export const v1Handler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer' }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -28200,6 +28671,7 @@ export const v1Handler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -28210,6 +28682,7 @@ export const v1Handler = new Hono()
                               quantity: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -28238,6 +28711,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -28251,6 +28725,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                              v.metadata({ type: 'number' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.finite(),
@@ -28271,6 +28746,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -28302,6 +28778,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -28346,6 +28823,7 @@ export const v1Handler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -28357,6 +28835,7 @@ export const v1Handler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -28375,6 +28854,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -28415,6 +28895,7 @@ export const v1Handler = new Hono()
                             usage_gte: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -28465,6 +28946,7 @@ export const v1Handler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -28478,6 +28960,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -28488,6 +28971,7 @@ export const v1Handler = new Hono()
                         quantity: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -28525,6 +29009,7 @@ export const v1Handler = new Hono()
                 proration_date: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -28533,6 +29018,7 @@ export const v1Handler = new Hono()
                 start_date: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -28542,6 +29028,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -28618,6 +29105,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -28705,6 +29193,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -28743,6 +29232,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -28781,6 +29271,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -28849,6 +29340,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -28862,6 +29354,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -29007,6 +29500,7 @@ export const v1Handler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer' }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -29049,6 +29543,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -29079,6 +29574,7 @@ export const v1Handler = new Hono()
                           expires_after_seconds: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -29096,6 +29592,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -29105,6 +29602,7 @@ export const v1Handler = new Hono()
                               end_date: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -29244,6 +29742,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -29270,6 +29769,7 @@ export const v1Handler = new Hono()
                             value: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -29280,6 +29780,7 @@ export const v1Handler = new Hono()
                             value: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -29294,6 +29795,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -29306,6 +29808,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -29366,6 +29869,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -29458,6 +29962,7 @@ export const v1Handler = new Hono()
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -29492,6 +29997,7 @@ export const v1Handler = new Hono()
                     end: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -29499,6 +30005,7 @@ export const v1Handler = new Hono()
                     start: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -29538,6 +30045,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -29551,6 +30059,7 @@ export const v1Handler = new Hono()
                   quantity: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -29567,6 +30076,7 @@ export const v1Handler = new Hono()
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -29594,6 +30104,7 @@ export const v1Handler = new Hono()
                             percentage: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                              v.metadata({ type: 'number' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.finite(),
@@ -29644,6 +30155,7 @@ export const v1Handler = new Hono()
                           taxable_amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -29829,6 +30341,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -29873,6 +30386,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -29941,6 +30455,7 @@ export const v1Handler = new Hono()
               end: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -29948,6 +30463,7 @@ export const v1Handler = new Hono()
               start: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -29992,6 +30508,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -30011,6 +30528,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -30037,6 +30555,7 @@ export const v1Handler = new Hono()
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -30057,6 +30576,7 @@ export const v1Handler = new Hono()
                       percentage: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                        v.metadata({ type: 'number' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.finite(),
@@ -30107,6 +30627,7 @@ export const v1Handler = new Hono()
                     taxable_amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -30413,6 +30934,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -30453,6 +30975,7 @@ export const v1Handler = new Hono()
                     end: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -30460,6 +30983,7 @@ export const v1Handler = new Hono()
                     start: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -30501,6 +31025,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -30516,6 +31041,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -30534,6 +31060,7 @@ export const v1Handler = new Hono()
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -30561,6 +31088,7 @@ export const v1Handler = new Hono()
                             percentage: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                              v.metadata({ type: 'number' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.finite(),
@@ -30611,6 +31139,7 @@ export const v1Handler = new Hono()
                           taxable_amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -30741,6 +31270,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -30748,6 +31278,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -30755,6 +31286,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -30762,6 +31294,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -30771,6 +31304,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -30785,6 +31319,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -30902,6 +31437,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -31035,6 +31571,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -31042,6 +31579,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -31049,6 +31587,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -31056,6 +31595,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -31065,6 +31605,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -31080,6 +31621,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -31158,6 +31700,7 @@ export const v1Handler = new Hono()
                         date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -31175,6 +31718,7 @@ export const v1Handler = new Hono()
                   day: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -31182,6 +31726,7 @@ export const v1Handler = new Hono()
                   month: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -31189,6 +31734,7 @@ export const v1Handler = new Hono()
                   year: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -31899,6 +32445,7 @@ export const v1Handler = new Hono()
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -32343,6 +32890,7 @@ export const v1Handler = new Hono()
                         date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -32360,6 +32908,7 @@ export const v1Handler = new Hono()
                   day: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -32367,6 +32916,7 @@ export const v1Handler = new Hono()
                   month: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -32374,6 +32924,7 @@ export const v1Handler = new Hono()
                   year: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -33070,6 +33621,7 @@ export const v1Handler = new Hono()
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -33464,6 +34016,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -33471,6 +34024,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -33478,6 +34032,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -33485,6 +34040,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -33494,6 +34050,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -33503,6 +34060,7 @@ export const v1Handler = new Hono()
           exp_month: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -33510,6 +34068,7 @@ export const v1Handler = new Hono()
           exp_year: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -33523,6 +34082,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -33571,6 +34131,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -33585,6 +34146,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -33621,6 +34183,7 @@ export const v1Handler = new Hono()
                 payment_count: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -34363,6 +34926,7 @@ export const v1Handler = new Hono()
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -35477,6 +36041,7 @@ export const v1Handler = new Hono()
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -35875,6 +36440,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -35882,6 +36448,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -35889,6 +36456,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -35896,6 +36464,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -35905,6 +36474,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -35919,6 +36489,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -35958,6 +36529,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -35977,6 +36549,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -35999,6 +36572,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -36019,6 +36593,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -36069,6 +36644,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -36084,6 +36660,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -36114,6 +36691,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -36168,6 +36746,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -36186,6 +36765,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -36291,6 +36871,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -36310,6 +36891,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -36332,6 +36914,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -36352,6 +36935,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -36402,6 +36986,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -36417,6 +37002,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -36447,6 +37033,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -36501,6 +37088,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -36519,6 +37107,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -36660,6 +37249,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -37003,6 +37593,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -37181,6 +37772,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -37188,6 +37780,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -37195,6 +37788,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -37202,6 +37796,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -37211,6 +37806,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -37229,6 +37825,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -37377,6 +37974,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -37384,6 +37982,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -37391,6 +37990,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -37398,6 +37998,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -37407,6 +38008,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -37421,6 +38023,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -37585,6 +38188,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -37741,6 +38345,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -37887,6 +38492,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -38037,6 +38643,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -38136,6 +38743,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -38143,6 +38751,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -38150,6 +38759,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -38157,6 +38767,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -38166,6 +38777,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -38182,6 +38794,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -38334,6 +38947,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -38350,6 +38964,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -38373,6 +38988,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -38418,6 +39034,7 @@ export const v1Handler = new Hono()
                         quantity: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -38427,6 +39044,7 @@ export const v1Handler = new Hono()
                             total_tax_amount: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -38436,6 +39054,7 @@ export const v1Handler = new Hono()
                         unit_cost: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -38453,6 +39072,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -38476,6 +39096,7 @@ export const v1Handler = new Hono()
                     total_tax_amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -38493,6 +39114,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -38713,6 +39335,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -38966,6 +39589,7 @@ export const v1Handler = new Hono()
                       day: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -38973,6 +39597,7 @@ export const v1Handler = new Hono()
                       month: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -38980,6 +39605,7 @@ export const v1Handler = new Hono()
                       year: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -39139,6 +39765,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -39148,6 +39775,7 @@ export const v1Handler = new Hono()
                         end_date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -39331,6 +39959,7 @@ export const v1Handler = new Hono()
                           expires_at: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -39348,6 +39977,7 @@ export const v1Handler = new Hono()
                       expires_after_days: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -39375,6 +40005,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -39391,6 +40022,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -39401,6 +40033,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -39411,6 +40044,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -39420,6 +40054,7 @@ export const v1Handler = new Hono()
                         start_date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -39487,6 +40122,7 @@ export const v1Handler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -39621,6 +40257,7 @@ export const v1Handler = new Hono()
                           average_amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -39628,6 +40265,7 @@ export const v1Handler = new Hono()
                           maximum_amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -39635,6 +40273,7 @@ export const v1Handler = new Hono()
                           minimum_amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -39643,6 +40282,7 @@ export const v1Handler = new Hono()
                           purchase_interval_count: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -39711,6 +40351,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -39722,6 +40363,7 @@ export const v1Handler = new Hono()
                                   amount: v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -39750,6 +40392,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -39760,6 +40403,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -39834,6 +40478,7 @@ export const v1Handler = new Hono()
                       expires_after_days: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -39914,6 +40559,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -39940,6 +40586,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -39974,6 +40621,7 @@ export const v1Handler = new Hono()
                       expires_after_seconds: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -39981,6 +40629,7 @@ export const v1Handler = new Hono()
                       expires_at: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -39990,6 +40639,7 @@ export const v1Handler = new Hono()
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -40126,6 +40776,7 @@ export const v1Handler = new Hono()
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -40135,6 +40786,7 @@ export const v1Handler = new Hono()
                           end_date: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -40314,6 +40966,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -40420,6 +41073,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -40608,6 +41262,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -40624,6 +41279,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -40647,6 +41303,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -40695,6 +41352,7 @@ export const v1Handler = new Hono()
                           quantity: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -40704,6 +41362,7 @@ export const v1Handler = new Hono()
                               total_tax_amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -40713,6 +41372,7 @@ export const v1Handler = new Hono()
                           unit_cost: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -40730,6 +41390,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -40753,6 +41414,7 @@ export const v1Handler = new Hono()
                       total_tax_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -40771,6 +41433,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -41111,6 +41774,7 @@ export const v1Handler = new Hono()
                       day: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -41118,6 +41782,7 @@ export const v1Handler = new Hono()
                       month: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -41125,6 +41790,7 @@ export const v1Handler = new Hono()
                       year: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -41284,6 +41950,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -41293,6 +41960,7 @@ export const v1Handler = new Hono()
                         end_date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -41474,6 +42142,7 @@ export const v1Handler = new Hono()
                           expires_at: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -41491,6 +42160,7 @@ export const v1Handler = new Hono()
                       expires_after_days: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -41518,6 +42188,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -41534,6 +42205,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -41544,6 +42216,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -41554,6 +42227,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -41563,6 +42237,7 @@ export const v1Handler = new Hono()
                         start_date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -41630,6 +42305,7 @@ export const v1Handler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -41764,6 +42440,7 @@ export const v1Handler = new Hono()
                           average_amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -41771,6 +42448,7 @@ export const v1Handler = new Hono()
                           maximum_amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -41778,6 +42456,7 @@ export const v1Handler = new Hono()
                           minimum_amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -41786,6 +42465,7 @@ export const v1Handler = new Hono()
                           purchase_interval_count: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -41854,6 +42534,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -41865,6 +42546,7 @@ export const v1Handler = new Hono()
                                   amount: v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -41893,6 +42575,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -41903,6 +42586,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -41977,6 +42661,7 @@ export const v1Handler = new Hono()
                       expires_after_days: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -42057,6 +42742,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -42083,6 +42769,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -42117,6 +42804,7 @@ export const v1Handler = new Hono()
                       expires_after_seconds: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -42124,6 +42812,7 @@ export const v1Handler = new Hono()
                       expires_at: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -42133,6 +42822,7 @@ export const v1Handler = new Hono()
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -42269,6 +42959,7 @@ export const v1Handler = new Hono()
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -42278,6 +42969,7 @@ export const v1Handler = new Hono()
                           end_date: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -42427,6 +43119,7 @@ export const v1Handler = new Hono()
                 amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -42517,6 +43210,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -42555,6 +43249,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -42658,6 +43353,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -42681,6 +43377,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -42726,6 +43423,7 @@ export const v1Handler = new Hono()
                         quantity: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -42735,6 +43433,7 @@ export const v1Handler = new Hono()
                             total_tax_amount: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -42744,6 +43443,7 @@ export const v1Handler = new Hono()
                         unit_cost: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -42761,6 +43461,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -42784,6 +43485,7 @@ export const v1Handler = new Hono()
                     total_tax_amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -42799,6 +43501,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -42811,6 +43514,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -42898,6 +43602,7 @@ export const v1Handler = new Hono()
                 amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -43058,6 +43763,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -43081,6 +43787,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -43129,6 +43836,7 @@ export const v1Handler = new Hono()
                           quantity: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -43138,6 +43846,7 @@ export const v1Handler = new Hono()
                               total_tax_amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -43147,6 +43856,7 @@ export const v1Handler = new Hono()
                           unit_cost: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -43164,6 +43874,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -43187,6 +43898,7 @@ export const v1Handler = new Hono()
                       total_tax_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -43204,6 +43916,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -43347,6 +44060,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -43581,6 +44295,7 @@ export const v1Handler = new Hono()
                       day: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -43588,6 +44303,7 @@ export const v1Handler = new Hono()
                       month: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -43595,6 +44311,7 @@ export const v1Handler = new Hono()
                       year: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -43754,6 +44471,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -43763,6 +44481,7 @@ export const v1Handler = new Hono()
                         end_date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -43944,6 +44663,7 @@ export const v1Handler = new Hono()
                           expires_at: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -43961,6 +44681,7 @@ export const v1Handler = new Hono()
                       expires_after_days: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -43988,6 +44709,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -44004,6 +44726,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -44014,6 +44737,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -44024,6 +44748,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -44033,6 +44758,7 @@ export const v1Handler = new Hono()
                         start_date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -44100,6 +44826,7 @@ export const v1Handler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -44234,6 +44961,7 @@ export const v1Handler = new Hono()
                           average_amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -44241,6 +44969,7 @@ export const v1Handler = new Hono()
                           maximum_amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -44248,6 +44977,7 @@ export const v1Handler = new Hono()
                           minimum_amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -44256,6 +44986,7 @@ export const v1Handler = new Hono()
                           purchase_interval_count: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -44324,6 +45055,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -44335,6 +45067,7 @@ export const v1Handler = new Hono()
                                   amount: v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -44363,6 +45096,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -44373,6 +45107,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -44447,6 +45182,7 @@ export const v1Handler = new Hono()
                       expires_after_days: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -44527,6 +45263,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -44553,6 +45290,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -44587,6 +45325,7 @@ export const v1Handler = new Hono()
                       expires_after_seconds: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -44594,6 +45333,7 @@ export const v1Handler = new Hono()
                       expires_at: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -44603,6 +45343,7 @@ export const v1Handler = new Hono()
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -44739,6 +45480,7 @@ export const v1Handler = new Hono()
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -44748,6 +45490,7 @@ export const v1Handler = new Hono()
                           end_date: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -44937,6 +45680,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -44953,6 +45697,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -44976,6 +45721,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -45021,6 +45767,7 @@ export const v1Handler = new Hono()
                         quantity: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -45030,6 +45777,7 @@ export const v1Handler = new Hono()
                             total_tax_amount: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -45039,6 +45787,7 @@ export const v1Handler = new Hono()
                         unit_cost: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -45056,6 +45805,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -45079,6 +45829,7 @@ export const v1Handler = new Hono()
                     total_tax_amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -45096,6 +45847,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -45184,6 +45936,7 @@ export const v1Handler = new Hono()
                 amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -45231,6 +45984,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -45328,6 +46082,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -45386,6 +46141,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -45400,6 +46156,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -45495,6 +46252,7 @@ export const v1Handler = new Hono()
                         maximum_length: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -45502,6 +46260,7 @@ export const v1Handler = new Hono()
                         minimum_length: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -45523,6 +46282,7 @@ export const v1Handler = new Hono()
                         maximum_length: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -45530,6 +46290,7 @@ export const v1Handler = new Hono()
                         minimum_length: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -45681,6 +46442,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -45690,6 +46452,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -45735,6 +46498,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -45747,6 +46511,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -45758,6 +46523,7 @@ export const v1Handler = new Hono()
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -45853,6 +46619,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -45862,6 +46629,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -45873,6 +46641,7 @@ export const v1Handler = new Hono()
                   quantity: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -46024,6 +46793,7 @@ export const v1Handler = new Hono()
                 limit: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -46329,6 +47099,7 @@ export const v1Handler = new Hono()
                 trial_period_days: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -46365,6 +47136,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -46469,6 +47241,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -46484,6 +47257,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -46566,6 +47340,7 @@ export const v1Handler = new Hono()
                           maximum_length: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -46573,6 +47348,7 @@ export const v1Handler = new Hono()
                           minimum_length: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -46594,6 +47370,7 @@ export const v1Handler = new Hono()
                           maximum_length: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -46601,6 +47378,7 @@ export const v1Handler = new Hono()
                           minimum_length: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -46745,6 +47523,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -46754,6 +47533,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -46766,6 +47546,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -46846,6 +47627,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -46855,6 +47637,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -46866,6 +47649,7 @@ export const v1Handler = new Hono()
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -47028,6 +47812,7 @@ export const v1Handler = new Hono()
                   limit: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -47333,6 +48118,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -47372,6 +48158,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -47451,6 +48238,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -47529,6 +48317,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -49211,6 +50000,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -49461,6 +50251,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -49682,6 +50473,7 @@ export const v1Handler = new Hono()
                 exp_month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -49689,6 +50481,7 @@ export const v1Handler = new Hono()
                 exp_year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -49879,6 +50672,7 @@ export const v1Handler = new Hono()
                   day: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -49886,6 +50680,7 @@ export const v1Handler = new Hono()
                   month: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -49893,6 +50688,7 @@ export const v1Handler = new Hono()
                   year: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -50204,6 +51000,7 @@ export const v1Handler = new Hono()
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -50213,6 +51010,7 @@ export const v1Handler = new Hono()
                     end_date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -50351,6 +51149,7 @@ export const v1Handler = new Hono()
                 exp_month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -50358,6 +51157,7 @@ export const v1Handler = new Hono()
                 exp_year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -50542,6 +51342,7 @@ export const v1Handler = new Hono()
           created_after: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -50549,6 +51350,7 @@ export const v1Handler = new Hono()
           created_before: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -50562,6 +51364,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -50600,6 +51403,7 @@ export const v1Handler = new Hono()
             value: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -50613,6 +51417,7 @@ export const v1Handler = new Hono()
               canceled_at: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -50668,6 +51473,7 @@ export const v1Handler = new Hono()
               failed_at: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -50682,6 +51488,7 @@ export const v1Handler = new Hono()
               guaranteed_at: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -50694,6 +51501,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -50845,6 +51653,7 @@ export const v1Handler = new Hono()
               canceled_at: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -50879,6 +51688,7 @@ export const v1Handler = new Hono()
               failed_at: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -50893,6 +51703,7 @@ export const v1Handler = new Hono()
               guaranteed_at: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -50905,6 +51716,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -51012,6 +51824,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -51082,6 +51895,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -51140,6 +51954,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -51271,6 +52086,7 @@ export const v1Handler = new Hono()
               value: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -51298,6 +52114,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -51334,6 +52151,7 @@ export const v1Handler = new Hono()
               refunded_at: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -51401,6 +52219,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -51408,6 +52227,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -51415,6 +52235,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -51422,6 +52243,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -51431,6 +52253,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -51442,6 +52265,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -51449,6 +52273,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -51456,6 +52281,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -51463,6 +52289,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -51472,6 +52299,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -51487,6 +52315,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -51524,6 +52353,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -51822,6 +52652,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -51829,6 +52660,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -51836,6 +52668,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -51843,6 +52676,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -51852,6 +52686,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -51866,6 +52701,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -51916,6 +52752,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -51976,6 +52813,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -52059,6 +52897,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -52069,6 +52908,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -52080,6 +52920,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -52107,6 +52948,7 @@ export const v1Handler = new Hono()
               divide_by: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -52123,6 +52965,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -52238,6 +53081,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -52333,6 +53177,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -52340,6 +53185,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -52347,6 +53193,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -52354,6 +53201,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -52363,6 +53211,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -52378,6 +53227,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -52464,6 +53314,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -52473,6 +53324,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -52482,6 +53334,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -52500,6 +53353,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -52510,6 +53364,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -52521,6 +53376,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -52532,6 +53388,7 @@ export const v1Handler = new Hono()
                   unit_amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -52557,6 +53414,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -52566,6 +53424,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -52575,6 +53434,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -52668,6 +53528,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -52702,6 +53563,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -52712,6 +53574,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -52723,6 +53586,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -52762,6 +53626,7 @@ export const v1Handler = new Hono()
               divide_by: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -52778,6 +53643,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -52859,6 +53725,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -52951,6 +53818,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -52960,6 +53828,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -52969,6 +53838,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -52987,6 +53857,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -52997,6 +53868,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -53008,6 +53880,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -53019,6 +53892,7 @@ export const v1Handler = new Hono()
                     unit_amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -53142,6 +54016,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -53149,6 +54024,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -53156,6 +54032,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -53163,6 +54040,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -53172,6 +54050,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -53186,6 +54065,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -53241,6 +54121,7 @@ export const v1Handler = new Hono()
                 iterations: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -53425,6 +54306,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -53432,6 +54314,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -53439,6 +54322,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -53446,6 +54330,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -53455,6 +54340,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -53474,6 +54360,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -53542,6 +54429,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -53551,6 +54439,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -53560,6 +54449,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -53578,6 +54468,7 @@ export const v1Handler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -53588,6 +54479,7 @@ export const v1Handler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -53599,6 +54491,7 @@ export const v1Handler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -53610,6 +54503,7 @@ export const v1Handler = new Hono()
                       unit_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -53630,6 +54524,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -53639,6 +54534,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -53648,6 +54544,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -53663,6 +54560,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -53675,6 +54573,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -53761,6 +54660,7 @@ export const v1Handler = new Hono()
               height: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -53768,6 +54668,7 @@ export const v1Handler = new Hono()
               length: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -53775,6 +54676,7 @@ export const v1Handler = new Hono()
               weight: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -53782,6 +54684,7 @@ export const v1Handler = new Hono()
               width: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -53905,6 +54808,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -54050,6 +54954,7 @@ export const v1Handler = new Hono()
                 height: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                  v.metadata({ type: 'number' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.finite(),
@@ -54057,6 +54962,7 @@ export const v1Handler = new Hono()
                 length: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                  v.metadata({ type: 'number' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.finite(),
@@ -54064,6 +54970,7 @@ export const v1Handler = new Hono()
                 weight: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                  v.metadata({ type: 'number' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.finite(),
@@ -54071,6 +54978,7 @@ export const v1Handler = new Hono()
                 width: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                  v.metadata({ type: 'number' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.finite(),
@@ -54207,6 +55115,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -54390,6 +55299,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -54397,6 +55307,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -54404,6 +55315,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -54411,6 +55323,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -54420,6 +55333,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -54436,6 +55350,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -54519,6 +55434,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -54533,6 +55449,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -54568,6 +55485,7 @@ export const v1Handler = new Hono()
                       minimum_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -54583,6 +55501,7 @@ export const v1Handler = new Hono()
                 minimum_amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -54690,6 +55609,7 @@ export const v1Handler = new Hono()
                       minimum_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -54765,6 +55685,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -54805,6 +55726,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -54820,6 +55742,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -54922,6 +55845,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -54978,6 +55902,7 @@ export const v1Handler = new Hono()
                 days_until_due: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -55030,6 +55955,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -55044,6 +55970,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -55054,6 +55981,7 @@ export const v1Handler = new Hono()
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -55103,6 +56031,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -55114,6 +56043,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -55137,6 +56067,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -55146,6 +56077,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                    v.metadata({ type: 'number' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.finite(),
@@ -55224,6 +56156,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -55239,6 +56172,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -55339,6 +56273,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -55376,6 +56311,7 @@ export const v1Handler = new Hono()
                 days_until_due: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -55429,6 +56365,7 @@ export const v1Handler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -55443,6 +56380,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -55453,6 +56391,7 @@ export const v1Handler = new Hono()
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -55494,6 +56433,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -55505,6 +56445,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -55524,6 +56465,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -55533,6 +56475,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                    v.metadata({ type: 'number' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.finite(),
@@ -55684,6 +56627,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -55731,6 +56675,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -55803,6 +56748,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -55908,6 +56854,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -55915,6 +56862,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -55922,6 +56870,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -55929,6 +56878,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -55938,6 +56888,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -55952,6 +56903,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -56067,6 +57019,7 @@ export const v1Handler = new Hono()
             amount: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -56198,6 +57151,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -56205,6 +57159,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -56212,6 +57167,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -56219,6 +57175,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -56228,6 +57185,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -56246,6 +57204,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -56424,6 +57383,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -56431,6 +57391,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -56438,6 +57399,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -56445,6 +57407,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -56454,6 +57417,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -56468,6 +57432,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -56716,6 +57681,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -56723,6 +57689,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -56730,6 +57697,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -56737,6 +57705,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -56746,6 +57715,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -56760,6 +57730,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -56797,6 +57768,7 @@ export const v1Handler = new Hono()
           amount: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -57046,6 +58018,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -57053,6 +58026,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -57060,6 +58034,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -57067,6 +58042,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -57076,6 +58052,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -57090,6 +58067,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -57150,6 +58128,7 @@ export const v1Handler = new Hono()
                 interval_end: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -57157,6 +58136,7 @@ export const v1Handler = new Hono()
                 interval_start: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -58000,6 +58980,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -58007,6 +58988,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -58014,6 +58996,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -58021,6 +59004,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -58030,6 +59014,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -58044,6 +59029,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -58181,6 +59167,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -58188,6 +59175,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -58195,6 +59183,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -58202,6 +59191,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -58211,6 +59201,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -58229,6 +59220,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -58300,6 +59292,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -58307,6 +59300,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -58314,6 +59308,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -58321,6 +59316,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -58330,6 +59326,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -58346,6 +59343,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -58651,6 +59649,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -58860,6 +59859,7 @@ export const v1Handler = new Hono()
                       day: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -58867,6 +59867,7 @@ export const v1Handler = new Hono()
                       month: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -58874,6 +59875,7 @@ export const v1Handler = new Hono()
                       year: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -59033,6 +60035,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -59042,6 +60045,7 @@ export const v1Handler = new Hono()
                         end_date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -59115,6 +60119,7 @@ export const v1Handler = new Hono()
                         expires_at: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -59129,6 +60134,7 @@ export const v1Handler = new Hono()
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -59140,6 +60146,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -59150,6 +60157,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -59159,6 +60167,7 @@ export const v1Handler = new Hono()
                       start_date: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -59203,6 +60212,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -59227,6 +60237,7 @@ export const v1Handler = new Hono()
                         average_amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -59234,6 +60245,7 @@ export const v1Handler = new Hono()
                         maximum_amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -59241,6 +60253,7 @@ export const v1Handler = new Hono()
                         minimum_amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -59249,6 +60262,7 @@ export const v1Handler = new Hono()
                         purchase_interval_count: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -59316,6 +60330,7 @@ export const v1Handler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -59326,6 +60341,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -59352,6 +60368,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -59378,6 +60395,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -59413,6 +60431,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -59453,6 +60472,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -59462,6 +60482,7 @@ export const v1Handler = new Hono()
                         end_date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -59537,6 +60558,7 @@ export const v1Handler = new Hono()
               amount: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -60049,6 +61071,7 @@ export const v1Handler = new Hono()
                       day: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -60056,6 +61079,7 @@ export const v1Handler = new Hono()
                       month: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -60063,6 +61087,7 @@ export const v1Handler = new Hono()
                       year: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -60222,6 +61247,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -60231,6 +61257,7 @@ export const v1Handler = new Hono()
                         end_date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -60304,6 +61331,7 @@ export const v1Handler = new Hono()
                         expires_at: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -60318,6 +61346,7 @@ export const v1Handler = new Hono()
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -60329,6 +61358,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -60339,6 +61369,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -60348,6 +61379,7 @@ export const v1Handler = new Hono()
                       start_date: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -60392,6 +61424,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -60416,6 +61449,7 @@ export const v1Handler = new Hono()
                         average_amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -60423,6 +61457,7 @@ export const v1Handler = new Hono()
                         maximum_amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -60430,6 +61465,7 @@ export const v1Handler = new Hono()
                         minimum_amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -60438,6 +61474,7 @@ export const v1Handler = new Hono()
                         purchase_interval_count: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -60505,6 +61542,7 @@ export const v1Handler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -60515,6 +61553,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -60541,6 +61580,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -60567,6 +61607,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -60602,6 +61643,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -60642,6 +61684,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -60651,6 +61694,7 @@ export const v1Handler = new Hono()
                         end_date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -60928,6 +61972,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -61131,6 +62176,7 @@ export const v1Handler = new Hono()
                       day: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -61138,6 +62184,7 @@ export const v1Handler = new Hono()
                       month: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -61145,6 +62192,7 @@ export const v1Handler = new Hono()
                       year: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -61304,6 +62352,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -61313,6 +62362,7 @@ export const v1Handler = new Hono()
                         end_date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -61386,6 +62436,7 @@ export const v1Handler = new Hono()
                         expires_at: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -61400,6 +62451,7 @@ export const v1Handler = new Hono()
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -61411,6 +62463,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -61421,6 +62474,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -61430,6 +62484,7 @@ export const v1Handler = new Hono()
                       start_date: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -61474,6 +62529,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -61498,6 +62554,7 @@ export const v1Handler = new Hono()
                         average_amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -61505,6 +62562,7 @@ export const v1Handler = new Hono()
                         maximum_amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -61512,6 +62570,7 @@ export const v1Handler = new Hono()
                         minimum_amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -61520,6 +62579,7 @@ export const v1Handler = new Hono()
                         purchase_interval_count: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -61587,6 +62647,7 @@ export const v1Handler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -61597,6 +62658,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -61623,6 +62685,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -61649,6 +62712,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -61684,6 +62748,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -61724,6 +62789,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -61733,6 +62799,7 @@ export const v1Handler = new Hono()
                         end_date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -61850,6 +62917,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -61944,6 +63012,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -61951,6 +63020,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -61958,6 +63028,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -61965,6 +63036,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -61974,6 +63046,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -61989,6 +63062,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -62029,6 +63103,7 @@ export const v1Handler = new Hono()
                   value: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -62039,6 +63114,7 @@ export const v1Handler = new Hono()
                   value: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -62075,6 +63151,7 @@ export const v1Handler = new Hono()
               amount: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -62087,6 +63164,7 @@ export const v1Handler = new Hono()
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -62226,6 +63304,7 @@ export const v1Handler = new Hono()
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -62365,6 +63444,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -62437,6 +63517,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -62481,6 +63562,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -62494,6 +63576,7 @@ export const v1Handler = new Hono()
                         date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -62511,6 +63594,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -62587,6 +63671,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -62597,6 +63682,7 @@ export const v1Handler = new Hono()
                         quantity: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -62712,6 +63798,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -62736,6 +63823,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -62749,6 +63837,7 @@ export const v1Handler = new Hono()
                         date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -62766,6 +63855,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -62829,6 +63919,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -62839,6 +63930,7 @@ export const v1Handler = new Hono()
                         quantity: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -62969,6 +64061,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -63127,6 +64220,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -63167,6 +64261,7 @@ export const v1Handler = new Hono()
                 usage_gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63258,6 +64353,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -63269,6 +64365,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63294,6 +64391,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -63308,6 +64406,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -63403,6 +64502,7 @@ export const v1Handler = new Hono()
                 usage_gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63492,6 +64592,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -63503,6 +64604,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63524,6 +64626,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -63536,6 +64639,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -63618,6 +64722,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -63689,6 +64794,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63696,6 +64802,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63703,6 +64810,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63710,6 +64818,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63719,6 +64828,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -63730,6 +64840,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63737,6 +64848,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63744,6 +64856,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63751,6 +64864,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63760,6 +64874,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -63771,6 +64886,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63778,6 +64894,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63785,6 +64902,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63792,6 +64910,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63801,6 +64920,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -63817,6 +64937,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -63827,6 +64948,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63834,6 +64956,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63841,6 +64964,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63848,6 +64972,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63857,6 +64982,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -63923,6 +65049,7 @@ export const v1Handler = new Hono()
                 application_fee_percent: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                  v.metadata({ type: 'number' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.finite(),
@@ -63947,6 +65074,7 @@ export const v1Handler = new Hono()
                       amount_gte: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -63993,6 +65121,7 @@ export const v1Handler = new Hono()
                     days_until_due: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -64015,6 +65144,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                        v.metadata({ type: 'number' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.finite(),
@@ -64072,6 +65202,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -64113,6 +65244,7 @@ export const v1Handler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -64124,6 +65256,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -64200,6 +65333,7 @@ export const v1Handler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -64212,6 +65346,7 @@ export const v1Handler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -64235,6 +65370,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -64245,6 +65381,7 @@ export const v1Handler = new Hono()
                             quantity: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -64268,6 +65405,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                      v.metadata({ type: 'number' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.finite(),
@@ -64296,6 +65434,7 @@ export const v1Handler = new Hono()
                           amount_gte: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -64357,6 +65496,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -64368,6 +65508,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -64404,6 +65545,7 @@ export const v1Handler = new Hono()
                         days_until_due: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -64433,6 +65575,7 @@ export const v1Handler = new Hono()
                               usage_gte: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -64469,6 +65612,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -64482,6 +65626,7 @@ export const v1Handler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -64492,6 +65637,7 @@ export const v1Handler = new Hono()
                           quantity: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -64521,6 +65667,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                          v.metadata({ type: 'number' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.finite(),
@@ -64540,6 +65687,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -64557,6 +65705,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -64634,6 +65783,7 @@ export const v1Handler = new Hono()
                 application_fee_percent: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                  v.metadata({ type: 'number' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.finite(),
@@ -64658,6 +65808,7 @@ export const v1Handler = new Hono()
                       amount_gte: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -64704,6 +65855,7 @@ export const v1Handler = new Hono()
                     days_until_due: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -64726,6 +65878,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                        v.metadata({ type: 'number' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.finite(),
@@ -64779,6 +65932,7 @@ export const v1Handler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -64821,6 +65975,7 @@ export const v1Handler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer' }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -64832,6 +65987,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -64911,6 +66067,7 @@ export const v1Handler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -64923,6 +66080,7 @@ export const v1Handler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -64946,6 +66104,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -64956,6 +66115,7 @@ export const v1Handler = new Hono()
                             quantity: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -64979,6 +66139,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                      v.metadata({ type: 'number' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.finite(),
@@ -65007,6 +66168,7 @@ export const v1Handler = new Hono()
                           amount_gte: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -65067,6 +66229,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -65079,6 +66242,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -65117,6 +66281,7 @@ export const v1Handler = new Hono()
                         days_until_due: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -65146,6 +66311,7 @@ export const v1Handler = new Hono()
                               usage_gte: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -65182,6 +66348,7 @@ export const v1Handler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -65195,6 +66362,7 @@ export const v1Handler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -65205,6 +66373,7 @@ export const v1Handler = new Hono()
                           quantity: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -65233,6 +66402,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -65246,6 +66416,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                          v.metadata({ type: 'number' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.finite(),
@@ -65266,6 +66437,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -65458,6 +66630,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65465,6 +66638,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65472,6 +66646,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65479,6 +66654,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65488,6 +66664,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -65499,6 +66676,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65506,6 +66684,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65513,6 +66692,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65520,6 +66700,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65529,6 +66710,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -65540,6 +66722,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65547,6 +66730,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65554,6 +66738,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65561,6 +66746,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65570,6 +66756,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -65586,6 +66773,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -65669,6 +66857,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -65681,6 +66870,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -65700,6 +66890,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -65710,6 +66901,7 @@ export const v1Handler = new Hono()
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -65737,6 +66929,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -65767,6 +66960,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -65779,6 +66973,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -65792,6 +66987,7 @@ export const v1Handler = new Hono()
               day_of_month: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -65800,6 +66996,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65809,6 +67006,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65818,6 +67016,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65827,6 +67026,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -65878,6 +67078,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -65889,6 +67090,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -65911,6 +67113,7 @@ export const v1Handler = new Hono()
                   amount_gte: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -65933,6 +67136,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -65977,6 +67181,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -66103,6 +67308,7 @@ export const v1Handler = new Hono()
                         usage_gte: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -66142,6 +67348,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -66155,6 +67362,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -66165,6 +67373,7 @@ export const v1Handler = new Hono()
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -66299,6 +67508,7 @@ export const v1Handler = new Hono()
                               expires_at: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -66317,6 +67527,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -66370,6 +67581,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -66399,6 +67611,7 @@ export const v1Handler = new Hono()
                           expires_after_seconds: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -66408,6 +67621,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -66436,6 +67650,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -66445,6 +67660,7 @@ export const v1Handler = new Hono()
                               end_date: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -66581,6 +67797,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -66605,6 +67822,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                  v.metadata({ type: 'number' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.finite(),
@@ -66622,6 +67840,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -66645,6 +67864,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -66729,6 +67949,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -66839,6 +68060,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -66851,6 +68073,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -66870,6 +68093,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -66880,6 +68104,7 @@ export const v1Handler = new Hono()
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -66907,6 +68132,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -66971,6 +68197,7 @@ export const v1Handler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -66982,6 +68209,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -67007,6 +68235,7 @@ export const v1Handler = new Hono()
                   amount_gte: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -67029,6 +68258,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -67080,6 +68310,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -67206,6 +68437,7 @@ export const v1Handler = new Hono()
                         usage_gte: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -67256,6 +68488,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -67269,6 +68502,7 @@ export const v1Handler = new Hono()
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -67279,6 +68513,7 @@ export const v1Handler = new Hono()
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -67329,6 +68564,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -67433,6 +68669,7 @@ export const v1Handler = new Hono()
                               expires_at: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -67451,6 +68688,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -67504,6 +68742,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -67533,6 +68772,7 @@ export const v1Handler = new Hono()
                           expires_after_seconds: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -67542,6 +68782,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -67570,6 +68811,7 @@ export const v1Handler = new Hono()
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -67579,6 +68821,7 @@ export const v1Handler = new Hono()
                               end_date: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -67715,6 +68958,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -67737,6 +68981,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -67752,6 +68997,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                    v.metadata({ type: 'number' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.finite(),
@@ -67771,6 +69017,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -68073,6 +69320,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -68335,6 +69583,7 @@ export const v1Handler = new Hono()
                 amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -68346,6 +69595,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -68393,6 +69643,7 @@ export const v1Handler = new Hono()
                 amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -68410,6 +69661,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -68523,6 +69775,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -68597,6 +69850,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -68766,6 +70020,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -68804,6 +70059,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -69531,6 +70787,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -69606,6 +70863,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -69631,6 +70889,7 @@ export const v1Handler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -69789,6 +71048,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -69846,6 +71106,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -69867,6 +71128,7 @@ export const v1Handler = new Hono()
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -69874,6 +71136,7 @@ export const v1Handler = new Hono()
                   amount_tax: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -69884,6 +71147,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -69926,6 +71190,7 @@ export const v1Handler = new Hono()
               amount: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -69933,6 +71198,7 @@ export const v1Handler = new Hono()
               amount_tax: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -70044,6 +71310,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -70116,6 +71383,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -70218,6 +71486,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -70523,6 +71792,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -70530,6 +71800,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -70537,6 +71808,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -70544,6 +71816,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -70553,6 +71826,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -70572,6 +71846,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -70675,6 +71950,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -70921,6 +72197,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -71010,6 +72287,7 @@ export const v1Handler = new Hono()
               end_hour: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -71017,6 +72295,7 @@ export const v1Handler = new Hono()
               start_hour: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -71053,6 +72332,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71068,6 +72348,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71077,6 +72358,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71094,6 +72376,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71109,6 +72392,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71118,6 +72402,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71135,6 +72420,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71150,6 +72436,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71159,6 +72446,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71176,6 +72464,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71191,6 +72480,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71200,6 +72490,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71217,6 +72508,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71232,6 +72524,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71241,6 +72534,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71258,6 +72552,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71273,6 +72568,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71282,6 +72578,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71299,6 +72596,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71314,6 +72612,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71323,6 +72622,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71340,6 +72640,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71355,6 +72656,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71364,6 +72666,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71381,6 +72684,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71396,6 +72700,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71405,6 +72710,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71422,6 +72728,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71437,6 +72744,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71446,6 +72754,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71463,6 +72772,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71478,6 +72788,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71487,6 +72798,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71504,6 +72816,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71519,6 +72832,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71528,6 +72842,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71545,6 +72860,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71560,6 +72876,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71569,6 +72886,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71586,6 +72904,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71601,6 +72920,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71610,6 +72930,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71627,6 +72948,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71642,6 +72964,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71651,6 +72974,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71668,6 +72992,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71683,6 +73008,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71692,6 +73018,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71709,6 +73036,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71724,6 +73052,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71733,6 +73062,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71750,6 +73080,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71765,6 +73096,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71774,6 +73106,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71791,6 +73124,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71806,6 +73140,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71815,6 +73150,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71832,6 +73168,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71847,6 +73184,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71856,6 +73194,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71873,6 +73212,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71888,6 +73228,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -71897,6 +73238,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72109,6 +73451,7 @@ export const v1Handler = new Hono()
                 end_hour: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -72116,6 +73459,7 @@ export const v1Handler = new Hono()
                 start_hour: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -72160,6 +73504,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72175,6 +73520,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72184,6 +73530,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72201,6 +73548,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72216,6 +73564,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72225,6 +73574,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72242,6 +73592,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72257,6 +73608,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72266,6 +73618,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72283,6 +73636,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72298,6 +73652,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72307,6 +73662,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72324,6 +73680,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72339,6 +73696,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72348,6 +73706,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72365,6 +73724,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72380,6 +73740,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72389,6 +73750,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72406,6 +73768,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72421,6 +73784,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72430,6 +73794,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72447,6 +73812,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72462,6 +73828,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72471,6 +73838,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72488,6 +73856,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72503,6 +73872,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72512,6 +73882,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72529,6 +73900,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72544,6 +73916,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72553,6 +73926,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72570,6 +73944,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72585,6 +73960,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72594,6 +73970,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72611,6 +73988,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72626,6 +74004,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72635,6 +74014,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72652,6 +74032,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72667,6 +74048,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72676,6 +74058,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72693,6 +74076,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72708,6 +74092,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72717,6 +74102,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72734,6 +74120,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72749,6 +74136,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72758,6 +74146,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72775,6 +74164,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72790,6 +74180,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72799,6 +74190,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72816,6 +74208,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72831,6 +74224,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72840,6 +74234,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72857,6 +74252,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72872,6 +74268,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72881,6 +74278,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72898,6 +74296,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72913,6 +74312,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72922,6 +74322,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72939,6 +74340,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72954,6 +74356,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72963,6 +74366,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -72980,6 +74384,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -72995,6 +74400,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -73004,6 +74410,7 @@ export const v1Handler = new Hono()
                       smart_tip_threshold: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -73225,6 +74632,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -73654,6 +75062,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -74031,6 +75440,7 @@ export const v1Handler = new Hono()
                     amount_eligible: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -74173,6 +75583,7 @@ export const v1Handler = new Hono()
                     amount_eligible: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -74281,6 +75692,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -74388,6 +75800,7 @@ export const v1Handler = new Hono()
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -74396,6 +75809,7 @@ export const v1Handler = new Hono()
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -74407,6 +75821,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -74415,6 +75830,7 @@ export const v1Handler = new Hono()
               total: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -74684,6 +76100,7 @@ export const v1Handler = new Hono()
                       day: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -74691,6 +76108,7 @@ export const v1Handler = new Hono()
                       month: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -74698,6 +76116,7 @@ export const v1Handler = new Hono()
                       year: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -74857,6 +76276,7 @@ export const v1Handler = new Hono()
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -74866,6 +76286,7 @@ export const v1Handler = new Hono()
                         end_date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -74902,6 +76323,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -74975,6 +76397,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -75038,6 +76461,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -75054,6 +76478,7 @@ export const v1Handler = new Hono()
                 atm_fee: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -75061,6 +76486,7 @@ export const v1Handler = new Hono()
                 cashback_amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -75112,6 +76538,7 @@ export const v1Handler = new Hono()
                     odometer: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -75198,6 +76625,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -75549,6 +76977,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -75558,6 +76987,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -75585,6 +77015,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                      v.metadata({ type: 'number' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.finite(),
@@ -75596,6 +77027,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -75684,6 +77116,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -75723,6 +77156,7 @@ export const v1Handler = new Hono()
                         odometer: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -75761,6 +77195,7 @@ export const v1Handler = new Hono()
                     departure_at: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -75825,6 +77260,7 @@ export const v1Handler = new Hono()
                     check_in_at: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -75832,6 +77268,7 @@ export const v1Handler = new Hono()
                     nights: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -75851,6 +77288,7 @@ export const v1Handler = new Hono()
                         total: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -75858,6 +77296,7 @@ export const v1Handler = new Hono()
                         unit_cost: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -75953,6 +77392,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -75971,6 +77411,7 @@ export const v1Handler = new Hono()
                     odometer: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -76121,6 +77562,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -76181,6 +77623,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -76577,6 +78020,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -76608,6 +78052,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -76619,6 +78064,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -76644,6 +78090,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -76656,6 +78103,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -76729,6 +78177,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -77088,6 +78537,7 @@ export const v1Handler = new Hono()
                         odometer: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -77126,6 +78576,7 @@ export const v1Handler = new Hono()
                     departure_at: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -77190,6 +78641,7 @@ export const v1Handler = new Hono()
                     check_in_at: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -77197,6 +78649,7 @@ export const v1Handler = new Hono()
                     nights: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -77216,6 +78669,7 @@ export const v1Handler = new Hono()
                         total: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -77223,6 +78677,7 @@ export const v1Handler = new Hono()
                         unit_cost: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -77268,6 +78723,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -77627,6 +79083,7 @@ export const v1Handler = new Hono()
                         odometer: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -77665,6 +79122,7 @@ export const v1Handler = new Hono()
                     departure_at: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -77729,6 +79187,7 @@ export const v1Handler = new Hono()
                     check_in_at: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -77736,6 +79195,7 @@ export const v1Handler = new Hono()
                     nights: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -77755,6 +79215,7 @@ export const v1Handler = new Hono()
                         total: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -77762,6 +79223,7 @@ export const v1Handler = new Hono()
                         unit_cost: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -77818,6 +79280,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77895,6 +79358,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77907,6 +79371,7 @@ export const v1Handler = new Hono()
               exp_month: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -77914,6 +79379,7 @@ export const v1Handler = new Hono()
               exp_year: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -78090,6 +79556,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -78146,6 +79613,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -78254,6 +79722,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -78801,6 +80270,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -78889,6 +80359,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -79010,6 +80481,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -79017,6 +80489,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -79024,6 +80497,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -79031,6 +80505,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -79040,6 +80515,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -79054,6 +80530,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -79114,6 +80591,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -79132,6 +80610,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -79156,6 +80635,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -79165,6 +80645,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -79174,6 +80655,7 @@ export const v1Handler = new Hono()
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -79250,6 +80732,7 @@ export const v1Handler = new Hono()
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -79263,6 +80746,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -79271,6 +80755,7 @@ export const v1Handler = new Hono()
                   number: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -79282,6 +80767,7 @@ export const v1Handler = new Hono()
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -79295,6 +80781,7 @@ export const v1Handler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -79357,6 +80844,7 @@ export const v1Handler = new Hono()
                   exp_month: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -79364,6 +80852,7 @@ export const v1Handler = new Hono()
                   exp_year: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -79634,6 +81123,7 @@ export const v1Handler = new Hono()
                         date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -79662,6 +81152,7 @@ export const v1Handler = new Hono()
                         date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -79696,6 +81187,7 @@ export const v1Handler = new Hono()
                         day: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -79703,6 +81195,7 @@ export const v1Handler = new Hono()
                         month: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -79710,6 +81203,7 @@ export const v1Handler = new Hono()
                         year: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -79723,6 +81217,7 @@ export const v1Handler = new Hono()
                         date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -79811,6 +81306,7 @@ export const v1Handler = new Hono()
                         day: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -79818,6 +81314,7 @@ export const v1Handler = new Hono()
                         month: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -79825,6 +81322,7 @@ export const v1Handler = new Hono()
                         year: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -79887,6 +81385,7 @@ export const v1Handler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                            v.metadata({ type: 'number' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.finite(),
@@ -79994,6 +81493,7 @@ export const v1Handler = new Hono()
                         date: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -80044,6 +81544,7 @@ export const v1Handler = new Hono()
                     day: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -80051,6 +81552,7 @@ export const v1Handler = new Hono()
                     month: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -80058,6 +81560,7 @@ export const v1Handler = new Hono()
                     year: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -80174,6 +81677,7 @@ export const v1Handler = new Hono()
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                        v.metadata({ type: 'number' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.finite(),
@@ -80371,6 +81875,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -80378,6 +81883,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -80385,6 +81891,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -80392,6 +81899,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -80401,6 +81909,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -80412,6 +81921,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -80419,6 +81929,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -80426,6 +81937,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -80433,6 +81945,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -80442,6 +81955,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -80456,6 +81970,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -80492,6 +82007,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -80751,6 +82267,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -80758,6 +82275,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -80765,6 +82283,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -80772,6 +82291,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -80781,6 +82301,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -80796,6 +82317,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -80834,6 +82356,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -80973,6 +82496,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -81011,6 +82535,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -81293,6 +82818,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -81451,6 +82977,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -81604,6 +83131,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -81611,6 +83139,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -81618,6 +83147,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -81625,6 +83155,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -81634,6 +83165,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -81648,6 +83180,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -82309,6 +83842,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -82345,6 +83879,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -82537,6 +84072,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -82544,6 +84080,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -82551,6 +84088,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -82558,6 +84096,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -82567,6 +84106,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -82587,6 +84127,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -82623,6 +84164,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -82901,6 +84443,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -82937,6 +84480,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -83160,6 +84704,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -83280,6 +84825,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -83387,6 +84933,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -83394,6 +84941,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -83401,6 +84949,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -83408,6 +84957,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -83417,6 +84967,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -83430,6 +84981,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -83437,6 +84989,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -83444,6 +84997,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -83451,6 +85005,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -83460,6 +85015,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -83479,6 +85035,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -83582,6 +85139,7 @@ export const v1Handler = new Hono()
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -83589,6 +85147,7 @@ export const v1Handler = new Hono()
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -83596,6 +85155,7 @@ export const v1Handler = new Hono()
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -83603,6 +85163,7 @@ export const v1Handler = new Hono()
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -83612,6 +85173,7 @@ export const v1Handler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -83631,6 +85193,7 @@ export const v1Handler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -83648,6 +85211,7 @@ export const v1Handler = new Hono()
                     gt: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -83655,6 +85219,7 @@ export const v1Handler = new Hono()
                     gte: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -83662,6 +85227,7 @@ export const v1Handler = new Hono()
                     lt: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -83669,6 +85235,7 @@ export const v1Handler = new Hono()
                     lte: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -83678,6 +85245,7 @@ export const v1Handler = new Hono()
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -83785,6 +85353,7 @@ export const v1Handler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),

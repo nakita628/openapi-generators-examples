@@ -1,0 +1,652 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import {
+  ArnSchema,
+  BooleanSchema,
+  CancelJournalKinesisStreamResponseSchema,
+  CreateLedgerResponseSchema,
+  DescribeJournalKinesisStreamResponseSchema,
+  DescribeJournalS3ExportResponseSchema,
+  DescribeLedgerResponseSchema,
+  ExportJournalToS3ResponseSchema,
+  GetBlockResponseSchema,
+  GetDigestResponseSchema,
+  GetRevisionResponseSchema,
+  IonTextSchema,
+  ListJournalKinesisStreamsForLedgerResponseSchema,
+  ListJournalS3ExportsForLedgerResponseSchema,
+  ListLedgersResponseSchema,
+  S3BucketSchema,
+  S3EncryptionConfigurationSchema,
+  S3PrefixSchema,
+  StreamJournalToKinesisResponseSchema,
+  TagValueSchema,
+  UpdateLedgerPermissionsModeResponseSchema,
+  UpdateLedgerResponseSchema,
+} from '../components'
+
+export const getLedgersNameJournalKinesisStreamsStreamId = os
+  .route({
+    method: 'GET',
+    path: '/ledgers/{name}/journal-kinesis-streams/{streamId}',
+    description:
+      '<p>Returns detailed information about a given Amazon QLDB journal stream. The output includes the Amazon Resource Name (ARN), stream name, current status, creation time, and the parameters of the original stream creation request.</p> <p>This action does not return any expired journal streams. For more information, see <a href="https://docs.aws.amazon.com/qldb/latest/developerguide/streams.create.html#streams.create.states.expiration">Expiration for terminal streams</a> in the <i>Amazon QLDB Developer Guide</i>.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32),
+      streamId: z
+        .string()
+        .regex(/^[A-Za-z-0-9]+$/)
+        .length(22),
+    }),
+  )
+  .output(DescribeJournalKinesisStreamResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteLedgersNameJournalKinesisStreamsStreamId = os
+  .route({
+    method: 'DELETE',
+    path: '/ledgers/{name}/journal-kinesis-streams/{streamId}',
+    description:
+      "<p>Ends a given Amazon QLDB journal stream. Before a stream can be canceled, its current status must be <code>ACTIVE</code>.</p> <p>You can't restart a stream after you cancel it. Canceled QLDB stream resources are subject to a 7-day retention period, so they are automatically deleted after this limit expires.</p>",
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32),
+      streamId: z
+        .string()
+        .regex(/^[A-Za-z-0-9]+$/)
+        .length(22),
+    }),
+  )
+  .output(CancelJournalKinesisStreamResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getLedgers = os
+  .route({
+    method: 'GET',
+    path: '/ledgers',
+    description:
+      '<p>Returns an array of ledger summaries that are associated with the current Amazon Web Services account and Region.</p> <p>This action returns a maximum of 100 items and is paginated so that you can retrieve all the items by calling <code>ListLedgers</code> multiple times.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      max_results: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(1).max(100),
+        )
+        .exactOptional(),
+      next_token: z
+        .string()
+        .regex(/^[A-Za-z-0-9+\/=]+$/)
+        .min(4)
+        .max(1024)
+        .exactOptional(),
+      MaxResults: z.string().exactOptional(),
+      NextToken: z.string().exactOptional(),
+    }),
+  )
+  .output(ListLedgersResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postLedgers = os
+  .route({
+    method: 'POST',
+    path: '/ledgers',
+    description: 'Creates a new ledger in your Amazon Web Services account in the current Region.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      Name: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32)
+        .meta({
+          description:
+            '<p>The name of the ledger that you want to create. The name must be unique among all of the ledgers in your Amazon Web Services account in the current Region.</p> <p>Naming constraints for ledger names are defined in <a href="https://docs.aws.amazon.com/qldb/latest/developerguide/limits.html#limits.naming">Quotas in Amazon QLDB</a> in the <i>Amazon QLDB Developer Guide</i>.</p>',
+        }),
+      Tags: z
+        .record(z.string(), TagValueSchema)
+        .meta({
+          description:
+            'The key-value pairs to add as tags to the ledger that you want to create. Tag keys are case sensitive. Tag values are case sensitive and can be null.',
+        })
+        .exactOptional(),
+      PermissionsMode: z
+        .enum(['ALLOW_ALL', 'STANDARD'])
+        .meta({
+          description:
+            '<p>The permissions mode to assign to the ledger that you want to create. This parameter can have one of the following values:</p> <ul> <li> <p> <code>ALLOW_ALL</code>: A legacy permissions mode that enables access control with API-level granularity for ledgers.</p> <p>This mode allows users who have the <code>SendCommand</code> API permission for this ledger to run all PartiQL commands (hence, <code>ALLOW_ALL</code>) on any tables in the specified ledger. This mode disregards any table-level or command-level IAM permissions policies that you create for the ledger.</p> </li> <li> <p> <code>STANDARD</code>: (<i>Recommended</i>) A permissions mode that enables access control with finer granularity for ledgers, tables, and PartiQL commands.</p> <p>By default, this mode denies all user requests to run any PartiQL commands on any tables in this ledger. To allow PartiQL commands to run, you must create IAM permissions policies for specific table resources and PartiQL actions, in addition to the <code>SendCommand</code> API permission for the ledger. For information, see <a href="https://docs.aws.amazon.com/qldb/latest/developerguide/getting-started-standard-mode.html">Getting started with the standard permissions mode</a> in the <i>Amazon QLDB Developer Guide</i>.</p> </li> </ul> <note> <p>We strongly recommend using the <code>STANDARD</code> permissions mode to maximize the security of your ledger data.</p> </note>',
+        }),
+      DeletionProtection: z
+        .boolean()
+        .meta({
+          description:
+            '<p>The flag that prevents a ledger from being deleted by any user. If not provided on ledger creation, this feature is enabled (<code>true</code>) by default.</p> <p>If deletion protection is enabled, you must first disable it before you can delete the ledger. You can disable it by calling the <code>UpdateLedger</code> operation to set the flag to <code>false</code>.</p>',
+        })
+        .exactOptional(),
+      KmsKey: z
+        .string()
+        .max(1600)
+        .meta({
+          description:
+            '<p>The key in Key Management Service (KMS) to use for encryption of data at rest in the ledger. For more information, see <a href="https://docs.aws.amazon.com/qldb/latest/developerguide/encryption-at-rest.html">Encryption at rest</a> in the <i>Amazon QLDB Developer Guide</i>.</p> <p>Use one of the following options to specify this parameter:</p> <ul> <li> <p> <code>AWS_OWNED_KMS_KEY</code>: Use an KMS key that is owned and managed by Amazon Web Services on your behalf.</p> </li> <li> <p> <b>Undefined</b>: By default, use an Amazon Web Services owned KMS key.</p> </li> <li> <p> <b>A valid symmetric customer managed KMS key</b>: Use the specified KMS key in your account that you create, own, and manage.</p> <p>Amazon QLDB does not support asymmetric keys. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html">Using symmetric and asymmetric keys</a> in the <i>Key Management Service Developer Guide</i>.</p> </li> </ul> <p>To specify a customer managed KMS key, you can use its key ID, Amazon Resource Name (ARN), alias name, or alias ARN. When using an alias name, prefix it with <code>"alias/"</code>. To specify a key in a different Amazon Web Services account, you must use the key ARN or alias ARN.</p> <p>For example:</p> <ul> <li> <p>Key ID: <code>1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>Key ARN: <code>arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>Alias name: <code>alias/ExampleAlias</code> </p> </li> <li> <p>Alias ARN: <code>arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias</code> </p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id">Key identifiers (KeyId)</a> in the <i>Key Management Service Developer Guide</i>.</p>',
+        })
+        .exactOptional(),
+    }),
+  )
+  .output(CreateLedgerResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getLedgersName = os
+  .route({
+    method: 'GET',
+    path: '/ledgers/{name}',
+    description:
+      'Returns information about a ledger, including its state, permissions mode, encryption at rest settings, and when it was created.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32),
+    }),
+  )
+  .output(DescribeLedgerResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteLedgersName = os
+  .route({
+    method: 'DELETE',
+    path: '/ledgers/{name}',
+    description:
+      '<p>Deletes a ledger and all of its contents. This action is irreversible.</p> <p>If deletion protection is enabled, you must first disable it before you can delete the ledger. You can disable it by calling the <code>UpdateLedger</code> operation to set the flag to <code>false</code>.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchLedgersName = os
+  .route({
+    method: 'PATCH',
+    path: '/ledgers/{name}',
+    description: 'Updates properties on a ledger.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32),
+      DeletionProtection: z
+        .boolean()
+        .meta({
+          description:
+            '<p>The flag that prevents a ledger from being deleted by any user. If not provided on ledger creation, this feature is enabled (<code>true</code>) by default.</p> <p>If deletion protection is enabled, you must first disable it before you can delete the ledger. You can disable it by calling the <code>UpdateLedger</code> operation to set the flag to <code>false</code>.</p>',
+        })
+        .exactOptional(),
+      KmsKey: z
+        .string()
+        .max(1600)
+        .meta({
+          description:
+            '<p>The key in Key Management Service (KMS) to use for encryption of data at rest in the ledger. For more information, see <a href="https://docs.aws.amazon.com/qldb/latest/developerguide/encryption-at-rest.html">Encryption at rest</a> in the <i>Amazon QLDB Developer Guide</i>.</p> <p>Use one of the following options to specify this parameter:</p> <ul> <li> <p> <code>AWS_OWNED_KMS_KEY</code>: Use an KMS key that is owned and managed by Amazon Web Services on your behalf.</p> </li> <li> <p> <b>Undefined</b>: Make no changes to the KMS key of the ledger.</p> </li> <li> <p> <b>A valid symmetric customer managed KMS key</b>: Use the specified KMS key in your account that you create, own, and manage.</p> <p>Amazon QLDB does not support asymmetric keys. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html">Using symmetric and asymmetric keys</a> in the <i>Key Management Service Developer Guide</i>.</p> </li> </ul> <p>To specify a customer managed KMS key, you can use its key ID, Amazon Resource Name (ARN), alias name, or alias ARN. When using an alias name, prefix it with <code>"alias/"</code>. To specify a key in a different Amazon Web Services account, you must use the key ARN or alias ARN.</p> <p>For example:</p> <ul> <li> <p>Key ID: <code>1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>Key ARN: <code>arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>Alias name: <code>alias/ExampleAlias</code> </p> </li> <li> <p>Alias ARN: <code>arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias</code> </p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id">Key identifiers (KeyId)</a> in the <i>Key Management Service Developer Guide</i>.</p>',
+        })
+        .exactOptional(),
+    }),
+  )
+  .output(UpdateLedgerResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getLedgersNameJournalS3ExportsExportId = os
+  .route({
+    method: 'GET',
+    path: '/ledgers/{name}/journal-s3-exports/{exportId}',
+    description:
+      '<p>Returns information about a journal export job, including the ledger name, export ID, creation time, current status, and the parameters of the original export creation request.</p> <p>This action does not return any expired export jobs. For more information, see <a href="https://docs.aws.amazon.com/qldb/latest/developerguide/export-journal.request.html#export-journal.request.expiration">Export job expiration</a> in the <i>Amazon QLDB Developer Guide</i>.</p> <p>If the export job with the given <code>ExportId</code> doesn\'t exist, then throws <code>ResourceNotFoundException</code>.</p> <p>If the ledger with the given <code>Name</code> doesn\'t exist, then throws <code>ResourceNotFoundException</code>.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32),
+      exportId: z
+        .string()
+        .regex(/^[A-Za-z-0-9]+$/)
+        .length(22),
+    }),
+  )
+  .output(DescribeJournalS3ExportResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getLedgersNameJournalS3Exports = os
+  .route({
+    method: 'GET',
+    path: '/ledgers/{name}/journal-s3-exports',
+    description:
+      '<p>Returns an array of journal export job descriptions for a specified ledger.</p> <p>This action returns a maximum of <code>MaxResults</code> items, and is paginated so that you can retrieve all the items by calling <code>ListJournalS3ExportsForLedger</code> multiple times.</p> <p>This action does not return any expired export jobs. For more information, see <a href="https://docs.aws.amazon.com/qldb/latest/developerguide/export-journal.request.html#export-journal.request.expiration">Export job expiration</a> in the <i>Amazon QLDB Developer Guide</i>.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32),
+      max_results: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(1).max(100),
+        )
+        .exactOptional(),
+      next_token: z
+        .string()
+        .regex(/^[A-Za-z-0-9+\/=]+$/)
+        .min(4)
+        .max(1024)
+        .exactOptional(),
+      MaxResults: z.string().exactOptional(),
+      NextToken: z.string().exactOptional(),
+    }),
+  )
+  .output(ListJournalS3ExportsForLedgerResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postLedgersNameJournalS3Exports = os
+  .route({
+    method: 'POST',
+    path: '/ledgers/{name}/journal-s3-exports',
+    description:
+      '<p>Exports journal contents within a date and time range from a ledger into a specified Amazon Simple Storage Service (Amazon S3) bucket. A journal export job can write the data objects in either the text or binary representation of Amazon Ion format, or in <i>JSON Lines</i> text format.</p> <p>In JSON Lines format, each journal block in the exported data object is a valid JSON object that is delimited by a newline. You can use this format to easily integrate JSON exports with analytics tools such as Glue and Amazon Athena because these services can parse newline-delimited JSON automatically. For more information about the format, see <a href="https://jsonlines.org/">JSON Lines</a>.</p> <p>If the ledger with the given <code>Name</code> doesn\'t exist, then throws <code>ResourceNotFoundException</code>.</p> <p>If the ledger with the given <code>Name</code> is in <code>CREATING</code> status, then throws <code>ResourcePreconditionNotMetException</code>.</p> <p>You can initiate up to two concurrent journal export requests for each ledger. Beyond this limit, journal export requests throw <code>LimitExceededException</code>.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32),
+      InclusiveStartTime: z.iso
+        .datetime({ offset: true })
+        .meta({
+          description:
+            "<p>The inclusive start date and time for the range of journal contents to export.</p> <p>The <code>InclusiveStartTime</code> must be in <code>ISO 8601</code> date and time format and in Universal Coordinated Time (UTC). For example: <code>2019-06-13T21:36:34Z</code>.</p> <p>The <code>InclusiveStartTime</code> must be before <code>ExclusiveEndTime</code>.</p> <p>If you provide an <code>InclusiveStartTime</code> that is before the ledger's <code>CreationDateTime</code>, Amazon QLDB defaults it to the ledger's <code>CreationDateTime</code>.</p>",
+        }),
+      ExclusiveEndTime: z.iso
+        .datetime({ offset: true })
+        .meta({
+          description:
+            '<p>The exclusive end date and time for the range of journal contents to export.</p> <p>The <code>ExclusiveEndTime</code> must be in <code>ISO 8601</code> date and time format and in Universal Coordinated Time (UTC). For example: <code>2019-06-13T21:36:34Z</code>.</p> <p>The <code>ExclusiveEndTime</code> must be less than or equal to the current UTC date and time.</p>',
+        }),
+      S3ExportConfiguration: z
+        .object({
+          Bucket: z
+            .intersection(
+              S3BucketSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    '<p>The Amazon S3 bucket name in which a journal export job writes the journal contents.</p> <p>The bucket name must comply with the Amazon S3 bucket naming conventions. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/BucketRestrictions.html">Bucket Restrictions and Limitations</a> in the <i>Amazon S3 Developer Guide</i>.</p>',
+                }),
+            )
+            .exactOptional(),
+          Prefix: z
+            .intersection(
+              S3PrefixSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    '<p>The prefix for the Amazon S3 bucket in which a journal export job writes the journal contents.</p> <p>The prefix must comply with Amazon S3 key naming rules and restrictions. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingMetadata.html">Object Key and Metadata</a> in the <i>Amazon S3 Developer Guide</i>.</p> <p>The following are examples of valid <code>Prefix</code> values:</p> <ul> <li> <p> <code>JournalExports-ForMyLedger/Testing/</code> </p> </li> <li> <p> <code>JournalExports</code> </p> </li> <li> <p> <code>My:Tests/</code> </p> </li> </ul>',
+                }),
+            )
+            .exactOptional(),
+          EncryptionConfiguration: z
+            .intersection(
+              S3EncryptionConfigurationSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'The encryption settings that are used by a journal export job to write data in an Amazon S3 bucket.',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({
+          description:
+            'The Amazon Simple Storage Service (Amazon S3) bucket location in which a journal export job writes the journal contents.',
+        }),
+      RoleArn: z
+        .string()
+        .min(20)
+        .max(1600)
+        .meta({
+          description:
+            '<p>The Amazon Resource Name (ARN) of the IAM role that grants QLDB permissions for a journal export job to do the following:</p> <ul> <li> <p>Write objects into your Amazon Simple Storage Service (Amazon S3) bucket.</p> </li> <li> <p>(Optional) Use your customer managed key in Key Management Service (KMS) for server-side encryption of your exported data.</p> </li> </ul> <p>To pass a role to QLDB when requesting a journal export, you must have permissions to perform the <code>iam:PassRole</code> action on the IAM role resource. This is required for all journal export requests.</p>',
+        }),
+      OutputFormat: z
+        .enum(['ION_BINARY', 'ION_TEXT', 'JSON'])
+        .meta({
+          description:
+            'The output format of your exported journal data. If this parameter is not specified, the exported data defaults to <code>ION_TEXT</code> format.',
+        })
+        .exactOptional(),
+    }),
+  )
+  .output(ExportJournalToS3ResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postLedgersNameBlock = os
+  .route({
+    method: 'POST',
+    path: '/ledgers/{name}/block',
+    description:
+      '<p>Returns a block object at a specified address in a journal. Also returns a proof of the specified block for verification if <code>DigestTipAddress</code> is provided.</p> <p>For information about the data contents in a block, see <a href="https://docs.aws.amazon.com/qldb/latest/developerguide/journal-contents.html">Journal contents</a> in the <i>Amazon QLDB Developer Guide</i>.</p> <p>If the specified ledger doesn\'t exist or is in <code>DELETING</code> status, then throws <code>ResourceNotFoundException</code>.</p> <p>If the specified ledger is in <code>CREATING</code> status, then throws <code>ResourcePreconditionNotMetException</code>.</p> <p>If no block exists with the specified address, then throws <code>InvalidParameterException</code>.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32),
+      BlockAddress: z
+        .object({
+          IonText: z
+            .intersection(
+              IonTextSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'An Amazon Ion plaintext value contained in a <code>ValueHolder</code> structure.',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({
+          description: 'A structure that can contain a value in multiple encoding formats.',
+        }),
+      DigestTipAddress: z
+        .object({
+          IonText: z
+            .intersection(
+              IonTextSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'An Amazon Ion plaintext value contained in a <code>ValueHolder</code> structure.',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({ description: 'A structure that can contain a value in multiple encoding formats.' })
+        .exactOptional(),
+    }),
+  )
+  .output(GetBlockResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postLedgersNameDigest = os
+  .route({
+    method: 'POST',
+    path: '/ledgers/{name}/digest',
+    description:
+      'Returns the digest of a ledger at the latest committed block in the journal. The response includes a 256-bit hash value and a block address.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32),
+    }),
+  )
+  .output(GetDigestResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postLedgersNameRevision = os
+  .route({
+    method: 'POST',
+    path: '/ledgers/{name}/revision',
+    description:
+      'Returns a revision data object for a specified document ID and block address. Also returns a proof of the specified revision for verification if <code>DigestTipAddress</code> is provided.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32),
+      BlockAddress: z
+        .object({
+          IonText: z
+            .intersection(
+              IonTextSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'An Amazon Ion plaintext value contained in a <code>ValueHolder</code> structure.',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({
+          description: 'A structure that can contain a value in multiple encoding formats.',
+        }),
+      DocumentId: z
+        .string()
+        .regex(/^[A-Za-z-0-9]+$/)
+        .length(22)
+        .meta({
+          description:
+            'The UUID (represented in Base62-encoded text) of the document to be verified.',
+        }),
+      DigestTipAddress: z
+        .object({
+          IonText: z
+            .intersection(
+              IonTextSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'An Amazon Ion plaintext value contained in a <code>ValueHolder</code> structure.',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({ description: 'A structure that can contain a value in multiple encoding formats.' })
+        .exactOptional(),
+    }),
+  )
+  .output(GetRevisionResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getLedgersNameJournalKinesisStreams = os
+  .route({
+    method: 'GET',
+    path: '/ledgers/{name}/journal-kinesis-streams',
+    description:
+      '<p>Returns an array of all Amazon QLDB journal stream descriptors for a given ledger. The output of each stream descriptor includes the same details that are returned by <code>DescribeJournalKinesisStream</code>.</p> <p>This action does not return any expired journal streams. For more information, see <a href="https://docs.aws.amazon.com/qldb/latest/developerguide/streams.create.html#streams.create.states.expiration">Expiration for terminal streams</a> in the <i>Amazon QLDB Developer Guide</i>.</p> <p>This action returns a maximum of <code>MaxResults</code> items. It is paginated so that you can retrieve all the items by calling <code>ListJournalKinesisStreamsForLedger</code> multiple times.</p>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32),
+      max_results: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(1).max(100),
+        )
+        .exactOptional(),
+      next_token: z
+        .string()
+        .regex(/^[A-Za-z-0-9+\/=]+$/)
+        .min(4)
+        .max(1024)
+        .exactOptional(),
+      MaxResults: z.string().exactOptional(),
+      NextToken: z.string().exactOptional(),
+    }),
+  )
+  .output(ListJournalKinesisStreamsForLedgerResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postLedgersNameJournalKinesisStreams = os
+  .route({
+    method: 'POST',
+    path: '/ledgers/{name}/journal-kinesis-streams',
+    description:
+      "Creates a journal stream for a given Amazon QLDB ledger. The stream captures every document revision that is committed to the ledger's journal and delivers the data to a specified Amazon Kinesis Data Streams resource.",
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32),
+      RoleArn: z
+        .string()
+        .min(20)
+        .max(1600)
+        .meta({
+          description:
+            '<p>The Amazon Resource Name (ARN) of the IAM role that grants QLDB permissions for a journal stream to write data records to a Kinesis Data Streams resource.</p> <p>To pass a role to QLDB when requesting a journal stream, you must have permissions to perform the <code>iam:PassRole</code> action on the IAM role resource. This is required for all journal stream requests.</p>',
+        }),
+      Tags: z
+        .record(z.string(), TagValueSchema)
+        .meta({
+          description:
+            'The key-value pairs to add as tags to the stream that you want to create. Tag keys are case sensitive. Tag values are case sensitive and can be null.',
+        })
+        .exactOptional(),
+      InclusiveStartTime: z.iso
+        .datetime({ offset: true })
+        .meta({
+          description:
+            "<p>The inclusive start date and time from which to start streaming journal data. This parameter must be in <code>ISO 8601</code> date and time format and in Universal Coordinated Time (UTC). For example: <code>2019-06-13T21:36:34Z</code>.</p> <p>The <code>InclusiveStartTime</code> cannot be in the future and must be before <code>ExclusiveEndTime</code>.</p> <p>If you provide an <code>InclusiveStartTime</code> that is before the ledger's <code>CreationDateTime</code>, QLDB effectively defaults it to the ledger's <code>CreationDateTime</code>.</p>",
+        }),
+      ExclusiveEndTime: z.iso
+        .datetime({ offset: true })
+        .meta({
+          description:
+            "<p>The exclusive date and time that specifies when the stream ends. If you don't define this parameter, the stream runs indefinitely until you cancel it.</p> <p>The <code>ExclusiveEndTime</code> must be in <code>ISO 8601</code> date and time format and in Universal Coordinated Time (UTC). For example: <code>2019-06-13T21:36:34Z</code>.</p>",
+        })
+        .exactOptional(),
+      KinesisConfiguration: z
+        .object({
+          StreamArn: z
+            .intersection(
+              ArnSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'The Amazon Resource Name (ARN) of the Kinesis Data Streams resource.',
+                }),
+            )
+            .exactOptional(),
+          AggregationEnabled: z
+            .intersection(
+              BooleanSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    '<p>Enables QLDB to publish multiple data records in a single Kinesis Data Streams record, increasing the number of records sent per API call.</p> <p> <i>This option is enabled by default.</i> Record aggregation has important implications for processing records and requires de-aggregation in your stream consumer. To learn more, see <a href="https://docs.aws.amazon.com/streams/latest/dev/kinesis-kpl-concepts.html">KPL Key Concepts</a> and <a href="https://docs.aws.amazon.com/streams/latest/dev/kinesis-kpl-consumer-deaggregation.html">Consumer De-aggregation</a> in the <i>Amazon Kinesis Data Streams Developer Guide</i>.</p>',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({
+          description:
+            'The configuration settings of the Amazon Kinesis Data Streams destination for an Amazon QLDB journal stream.',
+        }),
+      StreamName: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32)
+        .meta({
+          description:
+            '<p>The name that you want to assign to the QLDB journal stream. User-defined names can help identify and indicate the purpose of a stream.</p> <p>Your stream name must be unique among other <i>active</i> streams for a given ledger. Stream names have the same naming constraints as ledger names, as defined in <a href="https://docs.aws.amazon.com/qldb/latest/developerguide/limits.html#limits.naming">Quotas in Amazon QLDB</a> in the <i>Amazon QLDB Developer Guide</i>.</p>',
+        }),
+    }),
+  )
+  .output(StreamJournalToKinesisResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchLedgersNamePermissionsMode = os
+  .route({
+    method: 'PATCH',
+    path: '/ledgers/{name}/permissions-mode',
+    description:
+      '<p>Updates the permissions mode of a ledger.</p> <important> <p>Before you switch to the <code>STANDARD</code> permissions mode, you must first create all required IAM policies and table tags to avoid disruption to your users. To learn more, see <a href="https://docs.aws.amazon.com/qldb/latest/developerguide/ledger-management.basics.html#ledger-mgmt.basics.update-permissions.migrating">Migrating to the standard permissions mode</a> in the <i>Amazon QLDB Developer Guide</i>.</p> </important>',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      name: z
+        .string()
+        .regex(/(?!^.*--)(?!^[0-9]+$)(?!^-)(?!.*-$)^[A-Za-z0-9-]+$/)
+        .min(1)
+        .max(32),
+      PermissionsMode: z
+        .enum(['ALLOW_ALL', 'STANDARD'])
+        .meta({
+          description:
+            '<p>The permissions mode to assign to the ledger. This parameter can have one of the following values:</p> <ul> <li> <p> <code>ALLOW_ALL</code>: A legacy permissions mode that enables access control with API-level granularity for ledgers.</p> <p>This mode allows users who have the <code>SendCommand</code> API permission for this ledger to run all PartiQL commands (hence, <code>ALLOW_ALL</code>) on any tables in the specified ledger. This mode disregards any table-level or command-level IAM permissions policies that you create for the ledger.</p> </li> <li> <p> <code>STANDARD</code>: (<i>Recommended</i>) A permissions mode that enables access control with finer granularity for ledgers, tables, and PartiQL commands.</p> <p>By default, this mode denies all user requests to run any PartiQL commands on any tables in this ledger. To allow PartiQL commands to run, you must create IAM permissions policies for specific table resources and PartiQL actions, in addition to the <code>SendCommand</code> API permission for the ledger. For information, see <a href="https://docs.aws.amazon.com/qldb/latest/developerguide/getting-started-standard-mode.html">Getting started with the standard permissions mode</a> in the <i>Amazon QLDB Developer Guide</i>.</p> </li> </ul> <note> <p>We strongly recommend using the <code>STANDARD</code> permissions mode to maximize the security of your ledger data.</p> </note>',
+        }),
+    }),
+  )
+  .output(UpdateLedgerPermissionsModeResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

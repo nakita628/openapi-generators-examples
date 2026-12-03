@@ -1,0 +1,51 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const WorkerTracksModel = {
+  worker_tracks_listQuery: t.Object({
+    created_at__date: t.Optional(t.Date()),
+    created_at__date_or_isnull: t.Optional(t.Date()),
+    created_at__gt: t.Optional(t.String()),
+    created_at__gt_or_isnull: t.Optional(t.String()),
+    created_at__gte: t.Optional(t.String()),
+    created_at__gte_or_isnull: t.Optional(t.String()),
+    created_at__lt: t.Optional(t.String()),
+    created_at__lt_or_isnull: t.Optional(t.String()),
+    created_at__lte: t.Optional(t.String()),
+    created_at__lte_or_isnull: t.Optional(t.String()),
+    end_time__date: t.Optional(t.Date()),
+    end_time__date_or_isnull: t.Optional(t.Date()),
+    end_time__gt: t.Optional(t.String()),
+    end_time__gt_or_isnull: t.Optional(t.String()),
+    end_time__gte: t.Optional(t.String()),
+    end_time__gte_or_isnull: t.Optional(t.String()),
+    end_time__lt: t.Optional(t.String()),
+    end_time__lt_or_isnull: t.Optional(t.String()),
+    end_time__lte: t.Optional(t.String()),
+    end_time__lte_or_isnull: t.Optional(t.String()),
+    format: t.Optional(t.UnionEnum(['json', 'xlsx'], { default: undefined })),
+    start_time__date: t.Optional(t.Date()),
+    start_time__date_or_isnull: t.Optional(t.Date()),
+    start_time__gt: t.Optional(t.String()),
+    start_time__gt_or_isnull: t.Optional(t.String()),
+    start_time__gte: t.Optional(t.String()),
+    start_time__gte_or_isnull: t.Optional(t.String()),
+    start_time__lt: t.Optional(t.String()),
+    start_time__lt_or_isnull: t.Optional(t.String()),
+    start_time__lte: t.Optional(t.String()),
+    start_time__lte_or_isnull: t.Optional(t.String()),
+    updated_at__date: t.Optional(t.Date()),
+    updated_at__date_or_isnull: t.Optional(t.Date()),
+    updated_at__gt: t.Optional(t.String()),
+    updated_at__gt_or_isnull: t.Optional(t.String()),
+    updated_at__gte: t.Optional(t.String()),
+    updated_at__gte_or_isnull: t.Optional(t.String()),
+    updated_at__lt: t.Optional(t.String()),
+    updated_at__lt_or_isnull: t.Optional(t.String()),
+    updated_at__lte: t.Optional(t.String()),
+    updated_at__lte_or_isnull: t.Optional(t.String()),
+  }),
+} as const
+
+export type WorkerTracksModel = {
+  [k in keyof typeof WorkerTracksModel]: UnwrapSchema<(typeof WorkerTracksModel)[k]>
+}

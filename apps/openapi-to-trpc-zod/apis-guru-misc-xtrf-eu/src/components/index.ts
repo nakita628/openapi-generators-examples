@@ -1,0 +1,3084 @@
+import * as z from 'zod'
+
+export const AccessDTOSchema = z.object({
+  change: z.boolean().exactOptional(),
+  delete: z.boolean().exactOptional(),
+})
+
+export type AccessDTOSchema = z.infer<typeof AccessDTOSchema>
+
+export const AccessTokenDTOSchema = z.object({
+  token: z.string().exactOptional(),
+  url: z.string().exactOptional(),
+})
+
+export type AccessTokenDTOSchema = z.infer<typeof AccessTokenDTOSchema>
+
+export const AccessTokenRequestDTOSchema = z.object({ loginOrEmail: z.string().exactOptional() })
+
+export type AccessTokenRequestDTOSchema = z.infer<typeof AccessTokenRequestDTOSchema>
+
+export const ActionDTOSchema = z.object({
+  header: z.string().exactOptional(),
+  name: z.string().exactOptional(),
+})
+
+export type ActionDTOSchema = z.infer<typeof ActionDTOSchema>
+
+export const ActionStartedDTOSchema = z.object({
+  actionId: z.string().exactOptional(),
+  resultUrl: z.string().exactOptional(),
+  statusUrl: z.string().exactOptional(),
+})
+
+export type ActionStartedDTOSchema = z.infer<typeof ActionStartedDTOSchema>
+
+export const ActiveSubscriptionDTOSchema = z.object({
+  embed: z
+    .string()
+    .meta({ description: 'additional fields which should be embedded in the event' })
+    .exactOptional(),
+  event: z.string().meta({ description: 'event to which you want to subscribe' }).exactOptional(),
+  filter: z
+    .string()
+    .meta({ description: "filter expression in the form 'attribute=value'" })
+    .exactOptional(),
+  subscriptionId: z.string().meta({ description: 'subscription identifier' }).exactOptional(),
+  url: z
+    .string()
+    .meta({ description: 'url that will be invoked by XTRF on event' })
+    .exactOptional(),
+})
+
+export type ActiveSubscriptionDTOSchema = z.infer<typeof ActiveSubscriptionDTOSchema>
+
+export const ExternalInfoSchema = z.object({
+  steps: z.array(z.record(z.string(), z.string())).exactOptional(),
+})
+
+export type ExternalInfoSchema = z.infer<typeof ExternalInfoSchema>
+
+export const AddJobToProcessDTOSchema = z.object({
+  externalInfo: ExternalInfoSchema.exactOptional(),
+  externalProjectId: z.string().exactOptional(),
+  previousStepNumber: z.int32().exactOptional(),
+  stepTypeId: z.string().exactOptional(),
+})
+
+export type AddJobToProcessDTOSchema = z.infer<typeof AddJobToProcessDTOSchema>
+
+export const AddressDTOSchema = z.object({
+  addressLine1: z.string().meta({ description: 'first line of address' }).exactOptional(),
+  addressLine2: z.string().meta({ description: 'second line of address' }).exactOptional(),
+  city: z.string().meta({ description: 'city' }).exactOptional(),
+  countryId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'country' })
+    .exactOptional(),
+  postalCode: z.string().meta({ description: 'postal code' }).exactOptional(),
+  provinceId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'province' })
+    .exactOptional(),
+  sameAsBillingAddress: z
+    .boolean()
+    .meta({ description: 'should billing address be used instead of this one' })
+    .exactOptional(),
+})
+
+export type AddressDTOSchema = z.infer<typeof AddressDTOSchema>
+
+export const AssignVendorDTOSchema = z.object({
+  recalculateRates: z.boolean().exactOptional(),
+  vendorPriceProfileId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type AssignVendorDTOSchema = z.infer<typeof AssignVendorDTOSchema>
+
+export const BigDecimalDTOSchema = z.object({ value: z.number().exactOptional() })
+
+export type BigDecimalDTOSchema = z.infer<typeof BigDecimalDTOSchema>
+
+export const ContentDispositionSchema = z.object({
+  creationDate: z.iso.datetime({ offset: true }).exactOptional(),
+  fileName: z.string().exactOptional(),
+  modificationDate: z.iso.datetime({ offset: true }).exactOptional(),
+  parameters: z.record(z.string(), z.string()).exactOptional(),
+  readDate: z.iso.datetime({ offset: true }).exactOptional(),
+  size: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  type: z.string().exactOptional(),
+})
+
+export type ContentDispositionSchema = z.infer<typeof ContentDispositionSchema>
+
+export const MessageBodyWorkersSchema = z.object({})
+
+export type MessageBodyWorkersSchema = z.infer<typeof MessageBodyWorkersSchema>
+
+export const ParameterizedHeaderSchema = z.object({
+  parameters: z.record(z.string(), z.string()).exactOptional(),
+  value: z.string().exactOptional(),
+})
+
+export type ParameterizedHeaderSchema = z.infer<typeof ParameterizedHeaderSchema>
+
+type BodyPartType = {
+  contentDisposition?: z.infer<typeof ContentDispositionSchema>
+  entity?: { [key: string]: unknown }
+  headers?: { empty?: boolean; [key: string]: string[] }
+  mediaType?: {
+    parameters?: { [key: string]: string }
+    subtype?: string
+    type?: string
+    wildcardSubtype?: boolean
+    wildcardType?: boolean
+  }
+  messageBodyWorkers?: z.infer<typeof MessageBodyWorkersSchema>
+  parameterizedHeaders?: {
+    empty?: boolean
+    [key: string]: z.infer<typeof ParameterizedHeaderSchema>[]
+  }
+  parent?: z.infer<typeof MultiPartSchema>
+  providers?: { [key: string]: unknown }
+}
+
+export const BodyPartSchema: z.ZodType<BodyPartType> = z.object({
+  contentDisposition: ContentDispositionSchema.exactOptional(),
+  entity: z.object({}).exactOptional(),
+  headers: z
+    .looseObject({ empty: z.boolean().exactOptional() })
+    .refine((val) =>
+      Object.entries(val).every(
+        ([key, value]) => ['empty'].includes(key) || z.array(z.string()).safeParse(value).success,
+      ),
+    )
+    .exactOptional(),
+  mediaType: z
+    .object({
+      parameters: z.record(z.string(), z.string()).exactOptional(),
+      subtype: z.string().exactOptional(),
+      type: z.string().exactOptional(),
+      wildcardSubtype: z.boolean().exactOptional(),
+      wildcardType: z.boolean().exactOptional(),
+    })
+    .exactOptional(),
+  messageBodyWorkers: MessageBodyWorkersSchema.exactOptional(),
+  parameterizedHeaders: z
+    .looseObject({ empty: z.boolean().exactOptional() })
+    .refine((val) =>
+      Object.entries(val).every(
+        ([key, value]) =>
+          ['empty'].includes(key) || z.array(ParameterizedHeaderSchema).safeParse(value).success,
+      ),
+    )
+    .exactOptional(),
+  parent: z.lazy(() => MultiPartSchema).exactOptional(),
+  providers: z.object({}).exactOptional(),
+})
+
+export type BodyPartSchema = z.infer<typeof BodyPartSchema>
+
+type MultiPartType = {
+  bodyParts?: z.infer<typeof BodyPartSchema>[]
+  contentDisposition?: z.infer<typeof ContentDispositionSchema>
+  entity?: { [key: string]: unknown }
+  headers?: { empty?: boolean; [key: string]: string[] }
+  mediaType?: {
+    parameters?: { [key: string]: string }
+    subtype?: string
+    type?: string
+    wildcardSubtype?: boolean
+    wildcardType?: boolean
+  }
+  messageBodyWorkers?: z.infer<typeof MessageBodyWorkersSchema>
+  parameterizedHeaders?: {
+    empty?: boolean
+    [key: string]: z.infer<typeof ParameterizedHeaderSchema>[]
+  }
+  parent?: MultiPartType
+  providers?: { [key: string]: unknown }
+}
+
+export const MultiPartSchema: z.ZodType<MultiPartType> = z.object({
+  bodyParts: z.array(z.lazy(() => BodyPartSchema)).exactOptional(),
+  contentDisposition: ContentDispositionSchema.exactOptional(),
+  entity: z.object({}).exactOptional(),
+  headers: z
+    .looseObject({ empty: z.boolean().exactOptional() })
+    .refine((val) =>
+      Object.entries(val).every(
+        ([key, value]) => ['empty'].includes(key) || z.array(z.string()).safeParse(value).success,
+      ),
+    )
+    .exactOptional(),
+  mediaType: z
+    .object({
+      parameters: z.record(z.string(), z.string()).exactOptional(),
+      subtype: z.string().exactOptional(),
+      type: z.string().exactOptional(),
+      wildcardSubtype: z.boolean().exactOptional(),
+      wildcardType: z.boolean().exactOptional(),
+    })
+    .exactOptional(),
+  messageBodyWorkers: MessageBodyWorkersSchema.exactOptional(),
+  parameterizedHeaders: z
+    .looseObject({ empty: z.boolean().exactOptional() })
+    .refine((val) =>
+      Object.entries(val).every(
+        ([key, value]) =>
+          ['empty'].includes(key) || z.array(ParameterizedHeaderSchema).safeParse(value).success,
+      ),
+    )
+    .exactOptional(),
+  parent: z.lazy(() => MultiPartSchema).exactOptional(),
+  providers: z.object({}).exactOptional(),
+})
+
+export type MultiPartSchema = z.infer<typeof MultiPartSchema>
+
+export const CATToolProjectDTOSchema = z.object({
+  projectCreatedInCatToolOrCreationIsQueued: z.boolean().exactOptional(),
+})
+
+export type CATToolProjectDTOSchema = z.infer<typeof CATToolProjectDTOSchema>
+
+export const CalculationUnitDTOSchema = z.object({
+  active: z
+    .boolean()
+    .meta({ description: 'should this value be available on the XTRF selection lists' })
+    .exactOptional(),
+  canBeUsedInCatAnalysis: z.boolean().exactOptional(),
+  catQuantityConversionExpression: z.string().exactOptional(),
+  default: z
+    .boolean()
+    .meta({ description: 'should this value be set by default in XTRF selection lists' })
+    .exactOptional(),
+  exchangeRatio: z.number().exactOptional(),
+  fileStatsConversionExpression: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'internal identifier' })
+    .exactOptional(),
+  jobTypeIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+  name: z
+    .string()
+    .meta({ description: "localised name (formatted in the current user's locale)" })
+    .exactOptional(),
+  preferred: z
+    .boolean()
+    .meta({
+      description:
+        'should this value be available on the top of XTRF selection lists, in the Preferred section',
+    })
+    .exactOptional(),
+  symbol: z.string().exactOptional(),
+  timeToQuantityConversionExpression: z.string().exactOptional(),
+  type: z.enum(['TIME', 'VOLUME', 'PERCENT']).exactOptional(),
+})
+
+export type CalculationUnitDTOSchema = z.infer<typeof CalculationUnitDTOSchema>
+
+export const CategoriesDTOSchema = z.object({ empty: z.boolean().exactOptional() })
+
+export type CategoriesDTOSchema = z.infer<typeof CategoriesDTOSchema>
+
+export const CategoryDTOSchema = z
+  .object({
+    active: z
+      .boolean()
+      .meta({ description: 'should this value be available on the XTRF selection lists' })
+      .exactOptional(),
+    default: z
+      .boolean()
+      .meta({ description: 'should this value be set by default in XTRF selection lists' })
+      .exactOptional(),
+    id: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'internal identifier' })
+      .exactOptional(),
+    name: z
+      .string()
+      .meta({ description: "localised name (formatted in the current user's locale)" })
+      .exactOptional(),
+    preferred: z
+      .boolean()
+      .meta({
+        description:
+          'should this value be available on the top of XTRF selection lists, in the Preferred section',
+      })
+      .exactOptional(),
+    supportedClasses: z
+      .array(
+        z
+          .enum([
+            'PROJECT',
+            'QUOTE',
+            'QUOTE_TASK',
+            'TASK',
+            'PROVIDER',
+            'CUSTOMER',
+            'CUSTOMER_PERSON',
+            'PROVIDER_PERSON',
+            'FINANCIAL_REPORT',
+            'REMINDER',
+            'PROVIDER_INVOICE',
+            'CUSTOMER_INVOICE',
+            'PROJECT_GROUP',
+          ])
+          .meta({ description: 'set of types for which this category can be selected' }),
+      )
+      .refine((val) => new Set(val).size === val.length)
+      .meta({ description: 'set of types for which this category can be selected' })
+      .exactOptional(),
+  })
+  .meta({
+    description:
+      'group of things (ie. customers or projects) similar in some way (ie. VIP customers)',
+  })
+
+export type CategoryDTOSchema = z.infer<typeof CategoryDTOSchema>
+
+export const ChargeLanguageCombinationDTOSchema = z.object({
+  sourceLanguageId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  targetLanguageId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type ChargeLanguageCombinationDTOSchema = z.infer<typeof ChargeLanguageCombinationDTOSchema>
+
+export const ChargeDTOSchema = z.object({
+  calculationUnitId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  currencyId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  description: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  ignoreMinimumCharge: z.boolean().exactOptional(),
+  invoiceId: z.string().exactOptional(),
+  jobTypeId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  languageCombination: ChargeLanguageCombinationDTOSchema.exactOptional(),
+  languageCombinationIdNumber: z.string().exactOptional(),
+  minimumCharge: z.number().exactOptional(),
+  rateOrigin: z
+    .enum(['PRICE_PROFILE', 'PRICE_LIST', 'FILLED_MANUALLY', 'AUTOCALCULATED'])
+    .exactOptional(),
+  total: z.number().exactOptional(),
+  type: z.enum(['SIMPLE', 'CAT']).exactOptional(),
+})
+
+export type ChargeDTOSchema = z.infer<typeof ChargeDTOSchema>
+
+export const ContactsDTOSchema = z.object({
+  additionalIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+  primaryId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  sendBackToId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type ContactsDTOSchema = z.infer<typeof ContactsDTOSchema>
+
+export const ResponsiblePersonsDTOSchema = z.object({
+  projectCoordinatorId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  projectManagerId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type ResponsiblePersonsDTOSchema = z.infer<typeof ResponsiblePersonsDTOSchema>
+
+export const ClassicPeopleDTOSchema = z
+  .object({
+    customerContacts: ContactsDTOSchema.exactOptional(),
+    responsiblePersons: ResponsiblePersonsDTOSchema.exactOptional(),
+  })
+  .meta({ description: 'people' })
+
+export type ClassicPeopleDTOSchema = z.infer<typeof ClassicPeopleDTOSchema>
+
+export const TimeDTOSchema = z.object({
+  value: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type TimeDTOSchema = z.infer<typeof TimeDTOSchema>
+
+export const ProjectDatesDTOSchema = z.object({
+  actualDeliveryDate: TimeDTOSchema.exactOptional(),
+  actualStartDate: TimeDTOSchema.exactOptional(),
+  deadline: TimeDTOSchema.exactOptional(),
+  startDate: TimeDTOSchema.exactOptional(),
+})
+
+export type ProjectDatesDTOSchema = z.infer<typeof ProjectDatesDTOSchema>
+
+export const TaskFileDTOSchema = z
+  .object({
+    category: z
+      .enum(['WORKFILE', 'TM', 'DICTIONARY', 'REF', 'LOG_FILE'])
+      .meta({ description: 'file category' })
+      .exactOptional(),
+    content: z.string().exactOptional(),
+    name: z.string().exactOptional(),
+    token: z.string().exactOptional(),
+    url: z.string().exactOptional(),
+  })
+  .meta({
+    description: 'describes files; remember that either url, content or token should be filled',
+  })
+
+export type TaskFileDTOSchema = z.infer<typeof TaskFileDTOSchema>
+
+export const InstructionsDTOSchema = z.object({
+  forProvider: z.string().exactOptional(),
+  fromCustomer: z.string().exactOptional(),
+  internal: z.string().exactOptional(),
+  notes: z.string().exactOptional(),
+  paymentNoteForCustomer: z.string().exactOptional(),
+  paymentNoteForVendor: z.string().exactOptional(),
+})
+
+export type InstructionsDTOSchema = z.infer<typeof InstructionsDTOSchema>
+
+export const ClassicProjectCreateDTOSchema = z.object({
+  categoriesIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64())
+        .meta({ description: 'list of language categories' }),
+    )
+    .meta({ description: 'list of language categories' })
+    .exactOptional(),
+  customerId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64()),
+  dates: ProjectDatesDTOSchema.exactOptional(),
+  inputFiles: z.array(TaskFileDTOSchema).meta({ description: 'input files' }).exactOptional(),
+  instructions: InstructionsDTOSchema.exactOptional(),
+  name: z.string().exactOptional(),
+  people: ClassicPeopleDTOSchema.exactOptional(),
+  serviceId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64()),
+  sourceLanguageId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  specializationId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64()),
+  targetLanguagesIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+})
+
+export type ClassicProjectCreateDTOSchema = z.infer<typeof ClassicProjectCreateDTOSchema>
+
+export const JsonNodeSchema = z.object({})
+
+export type JsonNodeSchema = z.infer<typeof JsonNodeSchema>
+
+export const ColumnDTOSchema = z.object({
+  name: z.string().exactOptional(),
+  settings: JsonNodeSchema.exactOptional(),
+})
+
+export type ColumnDTOSchema = z.infer<typeof ColumnDTOSchema>
+
+export const CommonLanguageCombinationDTOSchema = z
+  .object({
+    sourceLanguageId: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .exactOptional(),
+    targetLanguageId: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .exactOptional(),
+  })
+  .meta({ description: 'language combination (ie. PL -> EN)' })
+
+export type CommonLanguageCombinationDTOSchema = z.infer<typeof CommonLanguageCombinationDTOSchema>
+
+export const CompetenciesDTOSchema = z.object({
+  languageCombinations: z.array(CommonLanguageCombinationDTOSchema).exactOptional(),
+})
+
+export type CompetenciesDTOSchema = z.infer<typeof CompetenciesDTOSchema>
+
+export const CustomerContactEmailsDTOSchema = z
+  .object({
+    additional: z
+      .array(z.string().meta({ description: 'additional e-mails addresses' }))
+      .meta({ description: 'additional e-mails addresses' })
+      .exactOptional(),
+    cc: z
+      .array(z.string().meta({ description: 'e-mails which will be included in the CC list' }))
+      .meta({ description: 'e-mails which will be included in the CC list' })
+      .exactOptional(),
+    primary: z.string().meta({ description: 'primary e-mail' }),
+  })
+  .meta({ description: 'emails' })
+
+export type CustomerContactEmailsDTOSchema = z.infer<typeof CustomerContactEmailsDTOSchema>
+
+export const ContactDTOSchema = z.object({
+  emails: CustomerContactEmailsDTOSchema.exactOptional(),
+  fax: z.string().meta({ description: 'fax number' }).exactOptional(),
+  phones: z
+    .array(z.string().meta({ description: "phones' numbers" }))
+    .meta({ description: "phones' numbers" })
+    .exactOptional(),
+  sms: z
+    .string()
+    .meta({ description: 'mobile phone for which SMS notifications will be sent (if configured)' })
+    .exactOptional(),
+  websites: z
+    .array(z.string().meta({ description: 'websites' }))
+    .meta({ description: 'websites' })
+    .exactOptional(),
+})
+
+export type ContactDTOSchema = z.infer<typeof ContactDTOSchema>
+
+export const CountryDTOSchema = z
+  .object({
+    active: z
+      .boolean()
+      .meta({ description: 'should this value be available on the XTRF selection lists' })
+      .exactOptional(),
+    default: z
+      .boolean()
+      .meta({ description: 'should this value be set by default in XTRF selection lists' })
+      .exactOptional(),
+    id: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'internal identifier' })
+      .exactOptional(),
+    name: z
+      .string()
+      .meta({ description: "localised name (formatted in the current user's locale)" })
+      .exactOptional(),
+    preferred: z
+      .boolean()
+      .meta({
+        description:
+          'should this value be available on the top of XTRF selection lists, in the Preferred section',
+      })
+      .exactOptional(),
+    symbol: z.string().meta({ description: 'specific symbol or abbreviation' }).exactOptional(),
+  })
+  .meta({ description: 'distinct entity in political geography (ie. Poland)' })
+
+export type CountryDTOSchema = z.infer<typeof CountryDTOSchema>
+
+export const CurrencyDTOSchema = z
+  .object({
+    active: z
+      .boolean()
+      .meta({ description: 'should this value be available on the XTRF selection lists' })
+      .exactOptional(),
+    default: z
+      .boolean()
+      .meta({ description: 'should this value be set by default in XTRF selection lists' })
+      .exactOptional(),
+    id: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'internal identifier' })
+      .exactOptional(),
+    isoCode: z
+      .string()
+      .meta({ description: '<a href="http://en.wikipedia.org/wiki/ISO_4217">ISO 4217 code</a>' })
+      .exactOptional(),
+    name: z
+      .string()
+      .meta({ description: "localised name (formatted in the current user's locale)" })
+      .exactOptional(),
+    preferred: z
+      .boolean()
+      .meta({
+        description:
+          'should this value be available on the top of XTRF selection lists, in the Preferred section',
+      })
+      .exactOptional(),
+    symbol: z.string().meta({ description: 'specific symbol or abbreviation' }).exactOptional(),
+  })
+  .meta({ description: 'medium of money exchange (ie. euro or dollar)' })
+
+export type CurrencyDTOSchema = z.infer<typeof CurrencyDTOSchema>
+
+export const CurrencyHistoryDTOSchema = z.object({
+  dateFrom: TimeDTOSchema.exactOptional(),
+  exchangeRate: z.string().exactOptional(),
+  lastModification: TimeDTOSchema.exactOptional(),
+  originDetails: z.string().exactOptional(),
+  publicationDate: TimeDTOSchema.exactOptional(),
+})
+
+export type CurrencyHistoryDTOSchema = z.infer<typeof CurrencyHistoryDTOSchema>
+
+export const CustomFieldDTOSchema = z.object({
+  key: z.string().exactOptional(),
+  name: z.string().exactOptional(),
+  type: z
+    .enum(['TEXT', 'DATE', 'DATE_AND_TIME', 'NUMBER', 'CHECKBOX', 'SELECTION', 'MULTI_SELECTION'])
+    .exactOptional(),
+  value: z.object({}).exactOptional(),
+})
+
+export type CustomFieldDTOSchema = z.infer<typeof CustomFieldDTOSchema>
+
+export const CustomFieldsDTOSchema = z.object({
+  customFields: z.array(CustomFieldDTOSchema).exactOptional(),
+  empty: z.boolean().exactOptional(),
+})
+
+export type CustomFieldsDTOSchema = z.infer<typeof CustomFieldsDTOSchema>
+
+export const CustomerTaxNoDTOSchema = z.object({
+  number: z.string().meta({ description: 'tax number' }).exactOptional(),
+  type: z
+    .string()
+    .meta({ description: 'type (ie. NIP, VAT Reg No, P.IVA) or empty value if unknown' })
+    .exactOptional(),
+})
+
+export type CustomerTaxNoDTOSchema = z.infer<typeof CustomerTaxNoDTOSchema>
+
+export const CustomerAccountingDTOSchema = z.object({
+  taxNumbers: z.array(CustomerTaxNoDTOSchema).exactOptional(),
+})
+
+export type CustomerAccountingDTOSchema = z.infer<typeof CustomerAccountingDTOSchema>
+
+export const PersonContactEmailsDTOSchema = z
+  .object({
+    additional: z
+      .array(z.string().meta({ description: 'additional e-mails addresses' }))
+      .meta({ description: 'additional e-mails addresses' })
+      .exactOptional(),
+    primary: z.string().meta({ description: 'primary e-mail' }),
+  })
+  .meta({ description: 'emails' })
+
+export type PersonContactEmailsDTOSchema = z.infer<typeof PersonContactEmailsDTOSchema>
+
+export const PersonContactDTOSchema = z.object({
+  emails: PersonContactEmailsDTOSchema.exactOptional(),
+  fax: z.string().meta({ description: 'fax number' }).exactOptional(),
+  phones: z
+    .array(z.string().meta({ description: "phones' numbers" }))
+    .meta({ description: "phones' numbers" })
+    .exactOptional(),
+  sms: z
+    .string()
+    .meta({ description: 'mobile phone for which SMS notifications will be sent (if configured)' })
+    .exactOptional(),
+})
+
+export type PersonContactDTOSchema = z.infer<typeof PersonContactDTOSchema>
+
+export const CustomerPersonDTOSchema = z
+  .object({
+    active: z.boolean().exactOptional(),
+    contact: PersonContactDTOSchema.exactOptional(),
+    customFields: z
+      .object({
+        customFields: z.array(CustomFieldDTOSchema).exactOptional(),
+        empty: z.boolean().exactOptional(),
+      })
+      .exactOptional(),
+    customerId: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .exactOptional(),
+    firstProjectDate: z.iso.datetime({ offset: true }).exactOptional(),
+    firstQuoteDate: z.iso.datetime({ offset: true }).exactOptional(),
+    gender: z.enum(['FEMALE', 'MALE']).exactOptional(),
+    id: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .exactOptional(),
+    lastName: z.string().exactOptional(),
+    lastProjectDate: z.iso.datetime({ offset: true }).exactOptional(),
+    lastQuoteDate: z.iso.datetime({ offset: true }).exactOptional(),
+    motherTonguesIds: z
+      .array(
+        z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64()),
+      )
+      .refine((val) => new Set(val).size === val.length)
+      .exactOptional(),
+    name: z.string().exactOptional(),
+    numberOfProjects: z.int32().exactOptional(),
+    numberOfQuotes: z.int32().exactOptional(),
+    positionId: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .exactOptional(),
+  })
+  .meta({ description: 'CustomerPerson' })
+
+export type CustomerPersonDTOSchema = z.infer<typeof CustomerPersonDTOSchema>
+
+export const CustomerResponsiblePersonsDTOSchema = z.object({
+  accountManagerId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'account manager' })
+    .exactOptional(),
+  projectCoordinatorId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'project coordinator' })
+    .exactOptional(),
+  projectManagerId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'project manager' }),
+  salesPersonId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'sales person' }),
+})
+
+export type CustomerResponsiblePersonsDTOSchema = z.infer<
+  typeof CustomerResponsiblePersonsDTOSchema
+>
+
+export const CustomerDTOSchema = z.object({
+  accountOnCustomerServer: z.string().exactOptional(),
+  accounting: CustomerAccountingDTOSchema.exactOptional(),
+  billingAddress: AddressDTOSchema.exactOptional(),
+  branchId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  categoriesIds: z.object({ empty: z.boolean().exactOptional() }).exactOptional(),
+  clientFirstProjectDate: z.iso.datetime({ offset: true }).exactOptional(),
+  clientFirstQuoteDate: z.iso.datetime({ offset: true }).exactOptional(),
+  clientLastProjectDate: z.iso.datetime({ offset: true }).exactOptional(),
+  clientLastQuoteDate: z.iso.datetime({ offset: true }).exactOptional(),
+  clientNumberOfProjects: z.int32().exactOptional(),
+  clientNumberOfQuotes: z.int32().exactOptional(),
+  contact: ContactDTOSchema.exactOptional(),
+  contractNumber: z.string().exactOptional(),
+  correspondenceAddress: AddressDTOSchema.exactOptional(),
+  customFields: z
+    .object({
+      customFields: z.array(CustomFieldDTOSchema).exactOptional(),
+      empty: z.boolean().exactOptional(),
+    })
+    .exactOptional(),
+  fullName: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  idNumber: z.string().exactOptional(),
+  industriesIds: z.object({ empty: z.boolean().exactOptional() }).exactOptional(),
+  leadSourceId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  limitAccessToPeopleResponsible: z.boolean().exactOptional(),
+  name: z.string().exactOptional(),
+  notes: z.string().exactOptional(),
+  persons: z.array(CustomerPersonDTOSchema).exactOptional(),
+  responsiblePersons: CustomerResponsiblePersonsDTOSchema.exactOptional(),
+  salesNotes: z.string().exactOptional(),
+  status: z.enum(['ACTIVE', 'INACTIVE', 'POTENTIAL']).exactOptional(),
+})
+
+export type CustomerDTOSchema = z.infer<typeof CustomerDTOSchema>
+
+export const CustomerDetailsDTOSchema = z.object({
+  addressLine: z.string().exactOptional(),
+  city: z.string().exactOptional(),
+  country: z.string().exactOptional(),
+  countryId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  name: z.string().exactOptional(),
+  postalCode: z.string().exactOptional(),
+  vatUE: z.string().exactOptional(),
+})
+
+export type CustomerDetailsDTOSchema = z.infer<typeof CustomerDetailsDTOSchema>
+
+export const CustomerInvoiceCreateDTOSchema = z.object({
+  prepaymentsIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+  tasksIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+  type: z.enum(['FINAL', 'DRAFT', 'CREDIT_NOTE']).exactOptional(),
+})
+
+export type CustomerInvoiceCreateDTOSchema = z.infer<typeof CustomerInvoiceCreateDTOSchema>
+
+export const CustomerInvoiceCreateResultDTOSchema = z.object({
+  invoiceUrl: z.string().exactOptional(),
+  invoicesIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+})
+
+export type CustomerInvoiceCreateResultDTOSchema = z.infer<
+  typeof CustomerInvoiceCreateResultDTOSchema
+>
+
+export const CustomerInvoiceDatesDTOSchema = z.object({
+  draftDate: TimeDTOSchema.exactOptional(),
+  finalDate: TimeDTOSchema.exactOptional(),
+  invoiceDate: TimeDTOSchema.exactOptional(),
+  paymentDueDate: TimeDTOSchema.exactOptional(),
+})
+
+export type CustomerInvoiceDatesDTOSchema = z.infer<typeof CustomerInvoiceDatesDTOSchema>
+
+export const PaymentTermsDTOSchema = z.object({
+  description: z.string().exactOptional(),
+  name: z.string().exactOptional(),
+})
+
+export type PaymentTermsDTOSchema = z.infer<typeof PaymentTermsDTOSchema>
+
+export const TaskFinanceDTOSchema = z
+  .object({
+    invoiceable: z
+      .boolean()
+      .meta({ description: 'is this task invoiceable or not' })
+      .exactOptional(),
+  })
+  .meta({ description: 'finance' })
+
+export type TaskFinanceDTOSchema = z.infer<typeof TaskFinanceDTOSchema>
+
+export const TaskJobsDTOSchema = z.object({
+  jobCount: z.int32().exactOptional(),
+  jobIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+})
+
+export type TaskJobsDTOSchema = z.infer<typeof TaskJobsDTOSchema>
+
+export const TaskDTOSchema = z.object({
+  clientTaskPONumber: z.string().meta({ description: 'client task PO number' }).exactOptional(),
+  customFields: z
+    .object({
+      customFields: z.array(CustomFieldDTOSchema).exactOptional(),
+      empty: z.boolean().exactOptional(),
+    })
+    .exactOptional(),
+  dates: ProjectDatesDTOSchema.exactOptional(),
+  finance: TaskFinanceDTOSchema.exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'internal identifier' })
+    .exactOptional(),
+  idNumber: z.string().meta({ description: 'identifier' }).exactOptional(),
+  instructions: InstructionsDTOSchema.exactOptional(),
+  jobs: TaskJobsDTOSchema.exactOptional(),
+  languageCombination: CommonLanguageCombinationDTOSchema.exactOptional(),
+  name: z.string().meta({ description: 'name' }).exactOptional(),
+  people: ClassicPeopleDTOSchema.exactOptional(),
+  projectId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: "project's internal identifier" })
+    .exactOptional(),
+  quoteId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: "quote's internal identifier" })
+    .exactOptional(),
+})
+
+export type TaskDTOSchema = z.infer<typeof TaskDTOSchema>
+
+export const CustomerInvoiceDTOSchema = z.object({
+  currencyId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  customerDetails: CustomerDetailsDTOSchema.exactOptional(),
+  customerId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  dates: CustomerInvoiceDatesDTOSchema.exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  invoiceNumber: z.string().exactOptional(),
+  paymentMethodId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  paymentTerms: PaymentTermsDTOSchema.exactOptional(),
+  status: z.enum(['NOT_READY', 'READY', 'SENT']).exactOptional(),
+  tasks: z.array(TaskDTOSchema).exactOptional(),
+  tasksValue: z.number().exactOptional(),
+  totalGross: z.number().exactOptional(),
+  totalInWords: z.string().exactOptional(),
+  totalNetto: z.number().exactOptional(),
+  type: z.enum(['FINAL', 'DRAFT', 'CREDIT_NOTE']).exactOptional(),
+  vatCalculationRule: z.enum(['SUM_ITEMS', 'BY_NET_TOTAL']).exactOptional(),
+})
+
+export type CustomerInvoiceDTOSchema = z.infer<typeof CustomerInvoiceDTOSchema>
+
+export const EventSchema = z.object({
+  raiseTime: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ writeOnly: true })
+    .exactOptional(),
+})
+
+export type EventSchema = z.infer<typeof EventSchema>
+
+export const EventsQueueSchema = z.object({
+  all: z.array(EventSchema).exactOptional(),
+  empty: z.boolean().exactOptional(),
+  readyToBeDispatched: z.boolean().exactOptional(),
+})
+
+export type EventsQueueSchema = z.infer<typeof EventsQueueSchema>
+
+export const IdentifierSchema = z.object({
+  compoundId: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type IdentifierSchema = z.infer<typeof IdentifierSchema>
+
+export const DictionaryEntitySchema = z.object({
+  active: z.boolean().exactOptional(),
+  andClearEventsQueue: EventsQueueSchema.exactOptional(),
+  auditDisplayName: z.string().exactOptional(),
+  auditPath: z.string().exactOptional(),
+  classNameKey: z.string().exactOptional(),
+  classSimpleName: z.string().exactOptional(),
+  compoundId: z.string().exactOptional(),
+  defaultEntity: z.boolean().exactOptional(),
+  displayName: z.string().exactOptional(),
+  entityMarkedAsNotSupposedToBePersisted: z.boolean().exactOptional(),
+  eventsQueueReadyToBeDispatched: z.boolean().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  identifier: IdentifierSchema.exactOptional(),
+  internalDescription: z.string().exactOptional(),
+  lastModificationDate: z.iso.datetime({ offset: true }).exactOptional(),
+  name: z.string(),
+  packedCompoundId: z.string().exactOptional(),
+  preferedEntity: z.boolean(),
+  preferred: z.boolean().exactOptional(),
+  version: z.int32().exactOptional(),
+})
+
+export type DictionaryEntitySchema = z.infer<typeof DictionaryEntitySchema>
+
+export const DocumentsDTOSchema = z.object({
+  projectConfirmationStatus: z.string().exactOptional(),
+})
+
+export type DocumentsDTOSchema = z.infer<typeof DocumentsDTOSchema>
+
+export const DownloadDocumentsRequestDTOSchema = z.object({
+  ids: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+})
+
+export type DownloadDocumentsRequestDTOSchema = z.infer<typeof DownloadDocumentsRequestDTOSchema>
+
+export const EntityWithNameDTOSchema = z.object({
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  name: z.string().exactOptional(),
+})
+
+export type EntityWithNameDTOSchema = z.infer<typeof EntityWithNameDTOSchema>
+
+export const ExportRequestDTOSchema = z.object({
+  ids: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+})
+
+export type ExportRequestDTOSchema = z.infer<typeof ExportRequestDTOSchema>
+
+export const LanguageCombinationDtoSchema = z.object({
+  sourceLanguageId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  targetLanguageId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type LanguageCombinationDtoSchema = z.infer<typeof LanguageCombinationDtoSchema>
+
+export const ExternalFileDtoSchema = z.object({
+  category: z.string().exactOptional(),
+  externalInfo: z.record(z.string(), z.string()).exactOptional(),
+  filename: z.string().exactOptional(),
+  languageCombinationIds: z.array(LanguageCombinationDtoSchema).exactOptional(),
+  languageIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+})
+
+export type ExternalFileDtoSchema = z.infer<typeof ExternalFileDtoSchema>
+
+export const FileCategorizationDtoSchema = z.object({
+  category: z.string().exactOptional(),
+  fileId: z.string().exactOptional(),
+  languageCombinationIds: z.array(LanguageCombinationDtoSchema).exactOptional(),
+  languageIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+})
+
+export type FileCategorizationDtoSchema = z.infer<typeof FileCategorizationDtoSchema>
+
+export const FileCategorizationsDtoSchema = z.object({
+  files: z.array(FileCategorizationDtoSchema).exactOptional(),
+})
+
+export type FileCategorizationsDtoSchema = z.infer<typeof FileCategorizationsDtoSchema>
+
+export const FileDTOSchema = z.object({
+  content: z.string().exactOptional(),
+  name: z.string().exactOptional(),
+  token: z.string().exactOptional(),
+  url: z.string().exactOptional(),
+})
+
+export type FileDTOSchema = z.infer<typeof FileDTOSchema>
+
+export const FileDtoSchema = z.object({ fileId: z.string().exactOptional() })
+
+export type FileDtoSchema = z.infer<typeof FileDtoSchema>
+
+export const FileLinkCategorizationDtoSchema = z.object({
+  category: z.string().exactOptional(),
+  externalInfo: z.record(z.string(), z.string()).exactOptional(),
+  filename: z.string().exactOptional(),
+  languageCombinationIds: z.array(LanguageCombinationDtoSchema).exactOptional(),
+  languageIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+  toBeGenerated: z.boolean().exactOptional(),
+  url: z.string().exactOptional(),
+})
+
+export type FileLinkCategorizationDtoSchema = z.infer<typeof FileLinkCategorizationDtoSchema>
+
+export const FileLinkCategorizationsDtoSchema = z.object({
+  fileLinks: z.array(FileLinkCategorizationDtoSchema).exactOptional(),
+})
+
+export type FileLinkCategorizationsDtoSchema = z.infer<typeof FileLinkCategorizationsDtoSchema>
+
+export const FileMetadataDTOSchema = z.object({
+  categoryKey: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  lastModifiedOn: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  name: z.string().exactOptional(),
+  size: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type FileMetadataDTOSchema = z.infer<typeof FileMetadataDTOSchema>
+
+export const FileShareStatusDtoSchema = z.object({
+  fileId: z.string().exactOptional(),
+  message: z.string().exactOptional(),
+  successful: z.boolean().exactOptional(),
+})
+
+export type FileShareStatusDtoSchema = z.infer<typeof FileShareStatusDtoSchema>
+
+export const FileToUploadDtoSchema = z.object({ file: z.file().exactOptional() })
+
+export type FileToUploadDtoSchema = z.infer<typeof FileToUploadDtoSchema>
+
+export const FilesArchiveDtoSchema = z.object({ archiveUrl: z.string().exactOptional() })
+
+export type FilesArchiveDtoSchema = z.infer<typeof FilesArchiveDtoSchema>
+
+export const FilesDtoSchema = z.object({
+  files: z
+    .array(z.string())
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+})
+
+export type FilesDtoSchema = z.infer<typeof FilesDtoSchema>
+
+export const FilesShareStatusDtoSchema = z.object({
+  statuses: z
+    .array(FileShareStatusDtoSchema)
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+})
+
+export type FilesShareStatusDtoSchema = z.infer<typeof FilesShareStatusDtoSchema>
+
+export const FilterDTOSchema = z.object({ properties: z.array(z.object({})).exactOptional() })
+
+export type FilterDTOSchema = z.infer<typeof FilterDTOSchema>
+
+export const FilterPropertyDTOSchema = z.object({
+  name: z.string().exactOptional(),
+  settings: z.object({}).exactOptional(),
+  settingsPresent: z.boolean().exactOptional(),
+  type: z.string().exactOptional(),
+})
+
+export type FilterPropertyDTOSchema = z.infer<typeof FilterPropertyDTOSchema>
+
+export const FinanceDTOSchema = z.object({
+  ROI: z.number().exactOptional(),
+  currencyId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  margin: z.number().exactOptional(),
+  payables: z.array(ChargeDTOSchema).exactOptional(),
+  profit: z.number().exactOptional(),
+  receivables: z.array(ChargeDTOSchema).exactOptional(),
+  totalAgreed: z.number().exactOptional(),
+  totalCost: z.number().exactOptional(),
+})
+
+export type FinanceDTOSchema = z.infer<typeof FinanceDTOSchema>
+
+export const FormDataContentDispositionSchema = z.object({
+  creationDate: z.iso.datetime({ offset: true }).exactOptional(),
+  fileName: z.string().exactOptional(),
+  modificationDate: z.iso.datetime({ offset: true }).exactOptional(),
+  name: z.string().exactOptional(),
+  parameters: z.record(z.string(), z.string()).exactOptional(),
+  readDate: z.iso.datetime({ offset: true }).exactOptional(),
+  size: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  type: z.string().exactOptional(),
+})
+
+export type FormDataContentDispositionSchema = z.infer<typeof FormDataContentDispositionSchema>
+
+export const FormDataBodyPartSchema = z.object({
+  contentDisposition: ContentDispositionSchema.exactOptional(),
+  entity: z.object({}).exactOptional(),
+  formDataContentDisposition: FormDataContentDispositionSchema.exactOptional(),
+  headers: z
+    .looseObject({ empty: z.boolean().exactOptional() })
+    .refine((val) =>
+      Object.entries(val).every(
+        ([key, value]) => ['empty'].includes(key) || z.array(z.string()).safeParse(value).success,
+      ),
+    )
+    .exactOptional(),
+  mediaType: z
+    .object({
+      parameters: z.record(z.string(), z.string()).exactOptional(),
+      subtype: z.string().exactOptional(),
+      type: z.string().exactOptional(),
+      wildcardSubtype: z.boolean().exactOptional(),
+      wildcardType: z.boolean().exactOptional(),
+    })
+    .exactOptional(),
+  messageBodyWorkers: MessageBodyWorkersSchema.exactOptional(),
+  name: z.string().exactOptional(),
+  parameterizedHeaders: z
+    .looseObject({ empty: z.boolean().exactOptional() })
+    .refine((val) =>
+      Object.entries(val).every(
+        ([key, value]) =>
+          ['empty'].includes(key) || z.array(ParameterizedHeaderSchema).safeParse(value).success,
+      ),
+    )
+    .exactOptional(),
+  parent: MultiPartSchema.exactOptional(),
+  providers: z.object({}).exactOptional(),
+  simple: z.boolean().exactOptional(),
+  value: z.string().exactOptional(),
+})
+
+export type FormDataBodyPartSchema = z.infer<typeof FormDataBodyPartSchema>
+
+export const FormDataMultiPartSchema = z.object({
+  bodyParts: z.array(BodyPartSchema).exactOptional(),
+  contentDisposition: ContentDispositionSchema.exactOptional(),
+  entity: z.object({}).exactOptional(),
+  fields: z.record(z.string(), z.array(FormDataBodyPartSchema)).exactOptional(),
+  headers: z
+    .looseObject({ empty: z.boolean().exactOptional() })
+    .refine((val) =>
+      Object.entries(val).every(
+        ([key, value]) => ['empty'].includes(key) || z.array(z.string()).safeParse(value).success,
+      ),
+    )
+    .exactOptional(),
+  mediaType: z
+    .object({
+      parameters: z.record(z.string(), z.string()).exactOptional(),
+      subtype: z.string().exactOptional(),
+      type: z.string().exactOptional(),
+      wildcardSubtype: z.boolean().exactOptional(),
+      wildcardType: z.boolean().exactOptional(),
+    })
+    .exactOptional(),
+  messageBodyWorkers: MessageBodyWorkersSchema.exactOptional(),
+  parameterizedHeaders: z
+    .looseObject({ empty: z.boolean().exactOptional() })
+    .refine((val) =>
+      Object.entries(val).every(
+        ([key, value]) =>
+          ['empty'].includes(key) || z.array(ParameterizedHeaderSchema).safeParse(value).success,
+      ),
+    )
+    .exactOptional(),
+  parent: MultiPartSchema.exactOptional(),
+  providers: z.object({}).exactOptional(),
+})
+
+export type FormDataMultiPartSchema = z.infer<typeof FormDataMultiPartSchema>
+
+export const ParameterSchema = z.object({
+  type: z.string().exactOptional(),
+  value: z.string().exactOptional(),
+})
+
+export type ParameterSchema = z.infer<typeof ParameterSchema>
+
+export const GetLicenseResultSchema = z.object({
+  clientId: z.string().exactOptional(),
+  parameters: z.record(z.string(), ParameterSchema).exactOptional(),
+})
+
+export type GetLicenseResultSchema = z.infer<typeof GetLicenseResultSchema>
+
+export const ImportRequestDTOSchema = z.object({ fileToken: z.string().exactOptional() })
+
+export type ImportRequestDTOSchema = z.infer<typeof ImportRequestDTOSchema>
+
+export const ImportResultDTOSchema = z.object({
+  currentSystemVersion: z.string().exactOptional(),
+  importedReportsNames: z.array(z.string()).exactOptional(),
+  invalidReportsNames: z.array(z.string()).exactOptional(),
+  targetSystemVersion: z.string().exactOptional(),
+})
+
+export type ImportResultDTOSchema = z.infer<typeof ImportResultDTOSchema>
+
+export const IndustriesDTOSchema = z.object({ empty: z.boolean().exactOptional() })
+
+export type IndustriesDTOSchema = z.infer<typeof IndustriesDTOSchema>
+
+export const IndustryDTOSchema = z
+  .object({
+    active: z
+      .boolean()
+      .meta({ description: 'should this value be available on the XTRF selection lists' })
+      .exactOptional(),
+    default: z
+      .boolean()
+      .meta({ description: 'should this value be set by default in XTRF selection lists' })
+      .exactOptional(),
+    id: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'internal identifier' })
+      .exactOptional(),
+    name: z
+      .string()
+      .meta({ description: "localised name (formatted in the current user's locale)" })
+      .exactOptional(),
+    preferred: z
+      .boolean()
+      .meta({
+        description:
+          'should this value be available on the top of XTRF selection lists, in the Preferred section',
+      })
+      .exactOptional(),
+  })
+  .meta({ description: 'industry related with translation (ie. biotechnology)' })
+
+export type IndustryDTOSchema = z.infer<typeof IndustryDTOSchema>
+
+export const InputFilesDTOSchema = z.object({
+  logFiles: z.array(FileDTOSchema).exactOptional(),
+  referenceFiles: z.array(FileDTOSchema).exactOptional(),
+  terminology: z.array(FileDTOSchema).exactOptional(),
+  tm: z.array(FileDTOSchema).exactOptional(),
+  workFiles: z.array(FileDTOSchema).exactOptional(),
+})
+
+export type InputFilesDTOSchema = z.infer<typeof InputFilesDTOSchema>
+
+export const InvitationStatisticsDTOSchema = z.object({
+  alreadyRegisteredPersonsCount: z.int32().exactOptional(),
+  invitedPersonsCount: z.int32().exactOptional(),
+  providersWithAlreadyRegisteredPersonCount: z.int32().exactOptional(),
+  providersWithInvitedPersonCount: z.int32().exactOptional(),
+  providersWithoutPersonCount: z.int32().exactOptional(),
+})
+
+export type InvitationStatisticsDTOSchema = z.infer<typeof InvitationStatisticsDTOSchema>
+
+export const JobCommunicationDtoSchema = z.object({
+  instructionsForAllJobs: z.string().exactOptional(),
+  instructionsForJob: z.string().exactOptional(),
+  noteFromVendor: z.string().exactOptional(),
+})
+
+export type JobCommunicationDtoSchema = z.infer<typeof JobCommunicationDtoSchema>
+
+export const JobFilesDTOSchema = z.object({
+  inputFiles: z.array(FileDTOSchema).exactOptional(),
+  outputFiles: z.array(FileDTOSchema).exactOptional(),
+})
+
+export type JobFilesDTOSchema = z.infer<typeof JobFilesDTOSchema>
+
+export const JobDTOSchema = z.object({
+  files: JobFilesDTOSchema.exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  idNumber: z.string().exactOptional(),
+  name: z.string().exactOptional(),
+})
+
+export type JobDTOSchema = z.infer<typeof JobDTOSchema>
+
+export const JobDatesDtoSchema = z.object({
+  actualEndDate: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  actualStartDate: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  deadline: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  startDate: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type JobDatesDtoSchema = z.infer<typeof JobDatesDtoSchema>
+
+export const JobDocumentsDtoSchema = z.object({ purchaseOrderStatus: z.string().exactOptional() })
+
+export type JobDocumentsDtoSchema = z.infer<typeof JobDocumentsDtoSchema>
+
+export const JobFilesDtoSchema = z.object({
+  deliveredInJobFiles: z
+    .array(z.string())
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+  sharedReferenceFiles: z
+    .array(z.string())
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+  sharedWorkFiles: z
+    .array(z.string())
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+})
+
+export type JobFilesDtoSchema = z.infer<typeof JobFilesDtoSchema>
+
+export const JobLanguageCombinationDtoSchema = z.object({
+  sourceLanguageId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  specializationId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  targetLanguageId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type JobLanguageCombinationDtoSchema = z.infer<typeof JobLanguageCombinationDtoSchema>
+
+export const StepTypeSemanticsDtoSchema = z.object({
+  canVerifyFiles: z.boolean().exactOptional(),
+  isScripted: z.boolean().exactOptional(),
+})
+
+export type StepTypeSemanticsDtoSchema = z.infer<typeof StepTypeSemanticsDtoSchema>
+
+export const StepTypeDtoSchema = z.object({
+  id: z.string().exactOptional(),
+  jobTypeId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  name: z.string().exactOptional(),
+  semantics: StepTypeSemanticsDtoSchema.exactOptional(),
+})
+
+export type StepTypeDtoSchema = z.infer<typeof StepTypeDtoSchema>
+
+export const JobDtoSchema = z.object({
+  communication: JobCommunicationDtoSchema.exactOptional(),
+  dates: JobDatesDtoSchema.exactOptional(),
+  documents: JobDocumentsDtoSchema.exactOptional(),
+  files: JobFilesDtoSchema.exactOptional(),
+  id: z.string().exactOptional(),
+  idNumber: z.string().exactOptional(),
+  languages: z.array(JobLanguageCombinationDtoSchema).exactOptional(),
+  name: z.string().exactOptional(),
+  status: z.string().exactOptional(),
+  stepNumber: z.int32().exactOptional(),
+  stepType: StepTypeDtoSchema.exactOptional(),
+  vendorId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  vendorPriceProfileId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type JobDtoSchema = z.infer<typeof JobDtoSchema>
+
+export const JobStatusDTOSchema = z.object({
+  externalId: z.string().exactOptional(),
+  status: z.string().exactOptional(),
+})
+
+export type JobStatusDTOSchema = z.infer<typeof JobStatusDTOSchema>
+
+export const JobTypeDTOSchema = z.object({
+  active: z
+    .boolean()
+    .meta({ description: 'should this value be available on the XTRF selection lists' })
+    .exactOptional(),
+  calculationUnitIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+  default: z
+    .boolean()
+    .meta({ description: 'should this value be set by default in XTRF selection lists' })
+    .exactOptional(),
+  filesNeeded: z.boolean().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'internal identifier' })
+    .exactOptional(),
+  name: z
+    .string()
+    .meta({ description: "localised name (formatted in the current user's locale)" })
+    .exactOptional(),
+  preferred: z
+    .boolean()
+    .meta({
+      description:
+        'should this value be available on the top of XTRF selection lists, in the Preferred section',
+    })
+    .exactOptional(),
+  providedByClient: z.boolean().exactOptional(),
+  relationToLanguage: z
+    .enum([
+      'LANGUAGE_COMBINATION_RELATED',
+      'SOURCE_LANGUAGE_RELATED_ONLY',
+      'TARGET_LANGUAGE_RELATED_ONLY',
+      'LANGUAGE_INDEPENDENT',
+    ])
+    .exactOptional(),
+  vendorProductivity: z.number().exactOptional(),
+  vendorProductivityCalculationUnitId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type JobTypeDTOSchema = z.infer<typeof JobTypeDTOSchema>
+
+export const LanguageCombinationDTOSchema = z.object({
+  sourceLanguageId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  specializationId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  targetLanguageId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type LanguageCombinationDTOSchema = z.infer<typeof LanguageCombinationDTOSchema>
+
+export const LanguageDTOSchema = z
+  .object({
+    active: z
+      .boolean()
+      .meta({ description: 'should this value be available on the XTRF selection lists' })
+      .exactOptional(),
+    default: z
+      .boolean()
+      .meta({ description: 'should this value be set by default in XTRF selection lists' })
+      .exactOptional(),
+    id: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'internal identifier' })
+      .exactOptional(),
+    iso6391: z
+      .string()
+      .meta({
+        description:
+          '<a href="http://en.wikipedia.org/wiki/List_of_ISO_639-1_codes">ISO 639-1 code</a>',
+      })
+      .exactOptional(),
+    iso6392: z
+      .string()
+      .meta({
+        description:
+          '<a href="http://en.wikipedia.org/wiki/List_of_ISO_639-2_codes">ISO 639-2 code</a>',
+      })
+      .exactOptional(),
+    name: z
+      .string()
+      .meta({ description: "localised name (formatted in the current user's locale)" })
+      .exactOptional(),
+    preferred: z
+      .boolean()
+      .meta({
+        description:
+          'should this value be available on the top of XTRF selection lists, in the Preferred section',
+      })
+      .exactOptional(),
+    symbol: z.string().meta({ description: 'specific symbol or abbreviation' }).exactOptional(),
+  })
+  .meta({ description: 'language (ie. Polish)' })
+
+export type LanguageDTOSchema = z.infer<typeof LanguageDTOSchema>
+
+export const LanguageRelationDtoSchema = z.object({
+  languageCombinations: z.array(LanguageCombinationDtoSchema).exactOptional(),
+  languages: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+})
+
+export type LanguageRelationDtoSchema = z.infer<typeof LanguageRelationDtoSchema>
+
+export const LanguageSpecializationDTOSchema = z
+  .object({
+    active: z
+      .boolean()
+      .meta({ description: 'should this value be available on the XTRF selection lists' })
+      .exactOptional(),
+    default: z
+      .boolean()
+      .meta({ description: 'should this value be set by default in XTRF selection lists' })
+      .exactOptional(),
+    id: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'internal identifier' })
+      .exactOptional(),
+    name: z
+      .string()
+      .meta({ description: "localised name (formatted in the current user's locale)" })
+      .exactOptional(),
+    preferred: z
+      .boolean()
+      .meta({
+        description:
+          'should this value be available on the top of XTRF selection lists, in the Preferred section',
+      })
+      .exactOptional(),
+  })
+  .meta({ description: 'language specialization (ie. railways)' })
+
+export type LanguageSpecializationDTOSchema = z.infer<typeof LanguageSpecializationDTOSchema>
+
+export const LastModificationDTOSchema = z.object({
+  date: z.string().exactOptional(),
+  modifier: z.string().exactOptional(),
+})
+
+export type LastModificationDTOSchema = z.infer<typeof LastModificationDTOSchema>
+
+export const LeadSourceDTOSchema = z
+  .object({
+    active: z
+      .boolean()
+      .meta({ description: 'should this value be available on the XTRF selection lists' })
+      .exactOptional(),
+    availableForCustomer: z
+      .boolean()
+      .meta({ description: 'should be available for customer' })
+      .exactOptional(),
+    availableForProvider: z
+      .boolean()
+      .meta({ description: 'should be available for provider' })
+      .exactOptional(),
+    default: z
+      .boolean()
+      .meta({ description: 'should this value be set by default in XTRF selection lists' })
+      .exactOptional(),
+    id: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'internal identifier' })
+      .exactOptional(),
+    name: z
+      .string()
+      .meta({ description: "localised name (formatted in the current user's locale)" })
+      .exactOptional(),
+    preferred: z
+      .boolean()
+      .meta({
+        description:
+          'should this value be available on the top of XTRF selection lists, in the Preferred section',
+      })
+      .exactOptional(),
+  })
+  .meta({ description: 'origin of a customer (ie. recomendation from another customer)' })
+
+export type LeadSourceDTOSchema = z.infer<typeof LeadSourceDTOSchema>
+
+export const LocalSettingsDTOSchema = z.object({
+  maxLinesInRow: z.int32().exactOptional(),
+  maxRows: z.int32().exactOptional(),
+})
+
+export type LocalSettingsDTOSchema = z.infer<typeof LocalSettingsDTOSchema>
+
+export const LongDTOSchema = z.object({
+  value: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type LongDTOSchema = z.infer<typeof LongDTOSchema>
+
+export const MacroRequestDTOSchema = z.object({
+  async: z
+    .boolean()
+    .meta({
+      description:
+        'indicates whether the macro should be executed asynchronously or synchronously (default: false)',
+    })
+    .exactOptional(),
+  ids: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64())
+        .meta({
+          description:
+            'list of internal identifiers of elements to be processed by the macro, can be empty for certain macros',
+        }),
+    )
+    .meta({
+      description:
+        'list of internal identifiers of elements to be processed by the macro, can be empty for certain macros',
+    })
+    .exactOptional(),
+  params: z
+    .record(
+      z.string(),
+      z
+        .object({})
+        .meta({
+          description:
+            'map of custom key-value pairs that can optionally parametrize the macro execution',
+        }),
+    )
+    .meta({
+      description:
+        'map of custom key-value pairs that can optionally parametrize the macro execution',
+    })
+    .exactOptional(),
+})
+
+export type MacroRequestDTOSchema = z.infer<typeof MacroRequestDTOSchema>
+
+export const PersonDepartmentDTOSchema = z
+  .object({
+    active: z
+      .boolean()
+      .meta({ description: 'should this value be available on the XTRF selection lists' })
+      .exactOptional(),
+    default: z
+      .boolean()
+      .meta({ description: 'should this value be set by default in XTRF selection lists' })
+      .exactOptional(),
+    id: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'internal identifier' })
+      .exactOptional(),
+    name: z
+      .string()
+      .meta({ description: "localised name (formatted in the current user's locale)" })
+      .exactOptional(),
+    preferred: z
+      .boolean()
+      .meta({
+        description:
+          'should this value be available on the top of XTRF selection lists, in the Preferred section',
+      })
+      .exactOptional(),
+  })
+  .meta({ description: "person's department (ie. human resources)" })
+
+export type PersonDepartmentDTOSchema = z.infer<typeof PersonDepartmentDTOSchema>
+
+export const PersonPositionDTOSchema = z
+  .object({
+    active: z
+      .boolean()
+      .meta({ description: 'should this value be available on the XTRF selection lists' })
+      .exactOptional(),
+    default: z
+      .boolean()
+      .meta({ description: 'should this value be set by default in XTRF selection lists' })
+      .exactOptional(),
+    id: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'internal identifier' })
+      .exactOptional(),
+    name: z
+      .string()
+      .meta({ description: "localised name (formatted in the current user's locale)" })
+      .exactOptional(),
+    preferred: z
+      .boolean()
+      .meta({
+        description:
+          'should this value be available on the top of XTRF selection lists, in the Preferred section',
+      })
+      .exactOptional(),
+  })
+  .meta({ description: "person's position (ie. proofreader)" })
+
+export type PersonPositionDTOSchema = z.infer<typeof PersonPositionDTOSchema>
+
+export const ProvinceDTOSchema = z
+  .object({
+    active: z
+      .boolean()
+      .meta({ description: 'should this value be available on the XTRF selection lists' })
+      .exactOptional(),
+    countryId: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: "country's identifier" })
+      .exactOptional(),
+    default: z
+      .boolean()
+      .meta({ description: 'should this value be set by default in XTRF selection lists' })
+      .exactOptional(),
+    id: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'internal identifier' })
+      .exactOptional(),
+    name: z
+      .string()
+      .meta({ description: "localised name (formatted in the current user's locale)" })
+      .exactOptional(),
+    preferred: z
+      .boolean()
+      .meta({
+        description:
+          'should this value be available on the top of XTRF selection lists, in the Preferred section',
+      })
+      .exactOptional(),
+  })
+  .meta({ description: 'territorial unit within a country (ie. Nebraska)' })
+
+export type ProvinceDTOSchema = z.infer<typeof ProvinceDTOSchema>
+
+export const ManyValuesPerTypeDTOSchema = z.object({
+  calculationUnit: z.array(CalculationUnitDTOSchema).exactOptional(),
+  category: z.array(CategoryDTOSchema).exactOptional(),
+  country: z.array(CountryDTOSchema).exactOptional(),
+  currency: z.array(CurrencyDTOSchema).exactOptional(),
+  industry: z.array(IndustryDTOSchema).exactOptional(),
+  jobType: z.array(JobTypeDTOSchema).exactOptional(),
+  language: z.array(LanguageDTOSchema).exactOptional(),
+  leadSource: z.array(LeadSourceDTOSchema).exactOptional(),
+  personDepartment: z.array(PersonDepartmentDTOSchema).exactOptional(),
+  personPosition: z.array(PersonPositionDTOSchema).exactOptional(),
+  province: z.array(ProvinceDTOSchema).exactOptional(),
+  specialization: z.array(LanguageSpecializationDTOSchema).exactOptional(),
+})
+
+export type ManyValuesPerTypeDTOSchema = z.infer<typeof ManyValuesPerTypeDTOSchema>
+
+export const OrderDTOSchema = z.object({
+  column: z.string().exactOptional(),
+  type: z.string().exactOptional(),
+})
+
+export type OrderDTOSchema = z.infer<typeof OrderDTOSchema>
+
+export const PayableCreateDTOSchema = z.object({
+  calculationUnitId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  catLogFile: FileDTOSchema.exactOptional(),
+  currencyId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  description: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  ignoreMinimumCharge: z.boolean().exactOptional(),
+  invoiceId: z.string().exactOptional(),
+  jobId: z.object({}).exactOptional(),
+  jobTypeId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  languageCombination: ChargeLanguageCombinationDTOSchema.exactOptional(),
+  languageCombinationIdNumber: z.string().exactOptional(),
+  minimumCharge: z.number().exactOptional(),
+  quantity: z.number().exactOptional(),
+  rate: z.number().exactOptional(),
+  rateOrigin: z
+    .enum(['PRICE_PROFILE', 'PRICE_LIST', 'FILLED_MANUALLY', 'AUTOCALCULATED'])
+    .exactOptional(),
+  total: z.number().exactOptional(),
+  type: z.enum(['SIMPLE', 'CAT']).exactOptional(),
+})
+
+export type PayableCreateDTOSchema = z.infer<typeof PayableCreateDTOSchema>
+
+export const PayableDTOSchema = z.object({
+  calculationUnitId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  currencyId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  description: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  ignoreMinimumCharge: z.boolean().exactOptional(),
+  invoiceId: z.string().exactOptional(),
+  jobId: z.object({}).exactOptional(),
+  jobTypeId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  languageCombination: ChargeLanguageCombinationDTOSchema.exactOptional(),
+  languageCombinationIdNumber: z.string().exactOptional(),
+  minimumCharge: z.number().exactOptional(),
+  quantity: z.number().exactOptional(),
+  rate: z.number().exactOptional(),
+  rateOrigin: z
+    .enum(['PRICE_PROFILE', 'PRICE_LIST', 'FILLED_MANUALLY', 'AUTOCALCULATED'])
+    .exactOptional(),
+  total: z.number().exactOptional(),
+  type: z.enum(['SIMPLE', 'CAT']).exactOptional(),
+})
+
+export type PayableDTOSchema = z.infer<typeof PayableDTOSchema>
+
+export const PaymentDTOSchema = z.object({
+  amount: z.number().exactOptional(),
+  notes: z.string().exactOptional(),
+  paymentDate: TimeDTOSchema.exactOptional(),
+  paymentMethodId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type PaymentDTOSchema = z.infer<typeof PaymentDTOSchema>
+
+export const PeopleDTOSchema = z.object({
+  projectManagerId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type PeopleDTOSchema = z.infer<typeof PeopleDTOSchema>
+
+export const PermissionsDTOSchema = z.object({
+  sharedGroups: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+})
+
+export type PermissionsDTOSchema = z.infer<typeof PermissionsDTOSchema>
+
+export const PreferredRequestDTOSchema = z.object({ preferred: z.boolean().exactOptional() })
+
+export type PreferredRequestDTOSchema = z.infer<typeof PreferredRequestDTOSchema>
+
+export const ProjectCreateDTOSchema = z.object({
+  clientId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  externalId: z.string().exactOptional(),
+  name: z.string().exactOptional(),
+  serviceId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type ProjectCreateDTOSchema = z.infer<typeof ProjectCreateDTOSchema>
+
+export const ProjectDTOv1Schema = z.object({
+  categoriesIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+  contactPersonId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  contacts: ContactsDTOSchema.exactOptional(),
+  customFields: z
+    .object({
+      customFields: z.array(CustomFieldDTOSchema).exactOptional(),
+      empty: z.boolean().exactOptional(),
+    })
+    .exactOptional(),
+  customerId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  dates: ProjectDatesDTOSchema.exactOptional(),
+  finance: FinanceDTOSchema.exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  idNumber: z.string().exactOptional(),
+  instructions: InstructionsDTOSchema.exactOptional(),
+  isClassicProject: z.boolean().exactOptional(),
+  name: z.string().exactOptional(),
+  projectId: z.string().exactOptional(),
+  projectManagerId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  specializationId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  status: z.enum(['REQUESTED_PROJECT', 'OPENED', 'CLOSED', 'CANCELLED', 'CLAIM']).exactOptional(),
+  tasks: z.array(TaskDTOSchema).exactOptional(),
+})
+
+export type ProjectDTOv1Schema = z.infer<typeof ProjectDTOv1Schema>
+
+export const ProjectLanguagesDTOSchema = z.object({
+  languageCombinations: z.array(LanguageCombinationDTOSchema).exactOptional(),
+  sourceLanguageId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  specializationId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  targetLanguageIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+})
+
+export type ProjectLanguagesDTOSchema = z.infer<typeof ProjectLanguagesDTOSchema>
+
+export const VolumeDTOSchema = z.object({
+  unitId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  value: z.number().exactOptional(),
+})
+
+export type VolumeDTOSchema = z.infer<typeof VolumeDTOSchema>
+
+export const ProjectDTOv2Schema = z.object({
+  budgetCode: z.string().exactOptional(),
+  categoryIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+  clientDeadline: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  clientId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  clientNotes: z.string().exactOptional(),
+  clientReferenceNumber: z.string().exactOptional(),
+  documents: DocumentsDTOSchema.exactOptional(),
+  id: z.string().exactOptional(),
+  instructionsForAllJobs: z.string().exactOptional(),
+  internalNotes: z.string().exactOptional(),
+  isClassicProject: z.boolean().exactOptional(),
+  languages: ProjectLanguagesDTOSchema.exactOptional(),
+  name: z.string().exactOptional(),
+  orderedOn: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  origin: z.string().exactOptional(),
+  people: PeopleDTOSchema.exactOptional(),
+  projectId: z.string().exactOptional(),
+  projectIdNumber: z.string().exactOptional(),
+  quoteIdNumber: z.string().exactOptional(),
+  serviceId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  status: z.string().exactOptional(),
+  volume: VolumeDTOSchema.exactOptional(),
+})
+
+export type ProjectDTOv2Schema = z.infer<typeof ProjectDTOv2Schema>
+
+export const ProjectFileAddedByDtoSchema = z.object({
+  userType: z.string().exactOptional(),
+  vendorId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type ProjectFileAddedByDtoSchema = z.infer<typeof ProjectFileAddedByDtoSchema>
+
+export const RemoteCATToolReferencesDtoSchema = z.object({
+  catResourceId: z.string().exactOptional(),
+  catToolDocumentId: z.string().exactOptional(),
+  editorUrl: z.string().exactOptional(),
+})
+
+export type RemoteCATToolReferencesDtoSchema = z.infer<typeof RemoteCATToolReferencesDtoSchema>
+
+export const ProjectFileDtoSchema = z.object({
+  addedBy: ProjectFileAddedByDtoSchema.exactOptional(),
+  addedInJob: z.string().exactOptional(),
+  addedInLastStep: z.boolean().exactOptional(),
+  addedInStep: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  categoryKey: z.string().exactOptional(),
+  id: z.string().exactOptional(),
+  isAccepted: z.boolean().exactOptional(),
+  isLink: z.boolean().exactOptional(),
+  isRemote: z.boolean().exactOptional(),
+  languageRelation: LanguageRelationDtoSchema.exactOptional(),
+  lastModifiedOn: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  name: z.string().exactOptional(),
+  remoteCATToolReferences: RemoteCATToolReferencesDtoSchema.exactOptional(),
+  sharedWithJobs: z
+    .array(z.string())
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+  size: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  url: z.string().exactOptional(),
+})
+
+export type ProjectFileDtoSchema = z.infer<typeof ProjectFileDtoSchema>
+
+export const ProjectStatusDTOSchema = z.object({ status: z.string().exactOptional() })
+
+export type ProjectStatusDTOSchema = z.infer<typeof ProjectStatusDTOSchema>
+
+export const ProviderPersonDTOSchema = z.object({
+  active: z.boolean().exactOptional(),
+  contact: PersonContactDTOSchema.exactOptional(),
+  customFields: z
+    .object({
+      customFields: z.array(CustomFieldDTOSchema).exactOptional(),
+      empty: z.boolean().exactOptional(),
+    })
+    .exactOptional(),
+  gender: z.enum(['FEMALE', 'MALE']).exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  lastName: z.string().exactOptional(),
+  motherTonguesIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+  name: z.string().exactOptional(),
+  positionId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  providerId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type ProviderPersonDTOSchema = z.infer<typeof ProviderPersonDTOSchema>
+
+export const ProviderDTOSchema = z.object({
+  billingAddress: AddressDTOSchema.exactOptional(),
+  branchId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  competencies: CompetenciesDTOSchema.exactOptional(),
+  contact: ContactDTOSchema.exactOptional(),
+  correspondenceAddress: AddressDTOSchema.exactOptional(),
+  customFields: z
+    .object({
+      customFields: z.array(CustomFieldDTOSchema).exactOptional(),
+      empty: z.boolean().exactOptional(),
+    })
+    .exactOptional(),
+  fullName: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  idNumber: z.string().exactOptional(),
+  leadSourceId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  name: z.string().exactOptional(),
+  notes: z.string().exactOptional(),
+  persons: z.array(ProviderPersonDTOSchema).exactOptional(),
+  status: z
+    .enum([
+      'ACTIVE',
+      'INACTIVE',
+      'WAITING_FOR_APPROVAL',
+      'REJECTED',
+      'TOO_EXPENSIVE',
+      'INCOMPLETE_DATA',
+      'POTENTIAL',
+      'NOT_CONFIRMED',
+    ])
+    .exactOptional(),
+})
+
+export type ProviderDTOSchema = z.infer<typeof ProviderDTOSchema>
+
+export const ProviderInvoiceCreateDTOSchema = z.object({
+  jobsIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+})
+
+export type ProviderInvoiceCreateDTOSchema = z.infer<typeof ProviderInvoiceCreateDTOSchema>
+
+export const ProviderInvoiceCreateResultDTOSchema = z.object({
+  invoiceUrl: z.string().exactOptional(),
+  invoicesIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+})
+
+export type ProviderInvoiceCreateResultDTOSchema = z.infer<
+  typeof ProviderInvoiceCreateResultDTOSchema
+>
+
+export const ProviderInvoiceDatesDTOSchema = z.object({
+  draftDate: TimeDTOSchema.exactOptional(),
+  finalDate: TimeDTOSchema.exactOptional(),
+  invoiceUploadedDate: TimeDTOSchema.exactOptional(),
+  paymentDueDate: TimeDTOSchema.exactOptional(),
+})
+
+export type ProviderInvoiceDatesDTOSchema = z.infer<typeof ProviderInvoiceDatesDTOSchema>
+
+export const ProviderInvoiceDTOSchema = z.object({
+  currencyId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  dates: ProviderInvoiceDatesDTOSchema.exactOptional(),
+  draftNumber: z.string().exactOptional(),
+  finalNumber: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  internalNumber: z.string().exactOptional(),
+  jobsNetValue: z.number().exactOptional(),
+  notesFromProvider: z.string().exactOptional(),
+  paymentStatus: z
+    .enum(['NOT_PAID', 'FULLY_PAID', 'IRRECOVERABLE', 'PARTIALLY_PAID'])
+    .exactOptional(),
+  providerId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  status: z.enum(['POSTPONED', 'TO_BE_SENT', 'SENT', 'CONFIRMED', 'BILL_CREATED']).exactOptional(),
+  totalGross: z.number().exactOptional(),
+  totalGrossInWords: z.string().exactOptional(),
+  totalNetto: z.number().exactOptional(),
+})
+
+export type ProviderInvoiceDTOSchema = z.infer<typeof ProviderInvoiceDTOSchema>
+
+export const QuoteCreateDTOSchema = z.object({
+  clientId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  name: z.string().exactOptional(),
+  opportunityOfferId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  serviceId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type QuoteCreateDTOSchema = z.infer<typeof QuoteCreateDTOSchema>
+
+export const QuoteDatesDTOSchema = z.object({
+  createdOn: TimeDTOSchema.exactOptional(),
+  deadline: TimeDTOSchema.exactOptional(),
+  offerExpiry: TimeDTOSchema.exactOptional(),
+  startDate: TimeDTOSchema.exactOptional(),
+})
+
+export type QuoteDatesDTOSchema = z.infer<typeof QuoteDatesDTOSchema>
+
+export const QuoteDTOv1Schema = z.object({
+  automaticallyAcceptSentQuote: z.boolean().exactOptional(),
+  categoriesIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+  contactPersonId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  customFields: z
+    .object({
+      customFields: z.array(CustomFieldDTOSchema).exactOptional(),
+      empty: z.boolean().exactOptional(),
+    })
+    .exactOptional(),
+  customerId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  dates: QuoteDatesDTOSchema.exactOptional(),
+  finance: FinanceDTOSchema.exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  idNumber: z.string().exactOptional(),
+  instructions: InstructionsDTOSchema.exactOptional(),
+  isClassicQuote: z.boolean().exactOptional(),
+  name: z.string().exactOptional(),
+  quoteId: z.string().exactOptional(),
+  salesPersonId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  status: z.string().exactOptional(),
+  tasks: z.array(TaskDTOSchema).exactOptional(),
+})
+
+export type QuoteDTOv1Schema = z.infer<typeof QuoteDTOv1Schema>
+
+export const QuoteDTOv2Schema = z.object({
+  budgetCode: z.string().exactOptional(),
+  businessDays: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  categoryIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+  clientDeadline: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  clientId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  clientNotes: z.string().exactOptional(),
+  clientReferenceNumber: z.string().exactOptional(),
+  createdOn: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  documents: DocumentsDTOSchema.exactOptional(),
+  expectedDeliveryDate: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  id: z.string().exactOptional(),
+  instructionsForAllJobs: z.string().exactOptional(),
+  internalNotes: z.string().exactOptional(),
+  isClassicQuote: z.boolean().exactOptional(),
+  languages: ProjectLanguagesDTOSchema.exactOptional(),
+  name: z.string().exactOptional(),
+  origin: z.string().exactOptional(),
+  people: PeopleDTOSchema.exactOptional(),
+  quoteExpiry: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  quoteId: z.string().exactOptional(),
+  quoteIdNumber: z.string().exactOptional(),
+  serviceId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  status: z.string().exactOptional(),
+  volume: VolumeDTOSchema.exactOptional(),
+})
+
+export type QuoteDTOv2Schema = z.infer<typeof QuoteDTOv2Schema>
+
+export const ReceivableCreateDTOSchema = z.object({
+  calculationUnitId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  catLogFile: FileDTOSchema.exactOptional(),
+  currencyId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  description: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  ignoreMinimumCharge: z.boolean().exactOptional(),
+  invoiceId: z.string().exactOptional(),
+  jobTypeId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  languageCombination: ChargeLanguageCombinationDTOSchema.exactOptional(),
+  languageCombinationIdNumber: z.string().exactOptional(),
+  minimumCharge: z.number().exactOptional(),
+  quantity: z.number().exactOptional(),
+  rate: z.number().exactOptional(),
+  rateOrigin: z
+    .enum(['PRICE_PROFILE', 'PRICE_LIST', 'FILLED_MANUALLY', 'AUTOCALCULATED'])
+    .exactOptional(),
+  taskId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  total: z.number().exactOptional(),
+  type: z.enum(['SIMPLE', 'CAT']).exactOptional(),
+})
+
+export type ReceivableCreateDTOSchema = z.infer<typeof ReceivableCreateDTOSchema>
+
+export const ReceivableDTOSchema = z.object({
+  calculationUnitId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  currencyId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  description: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  ignoreMinimumCharge: z.boolean().exactOptional(),
+  invoiceId: z.string().exactOptional(),
+  jobTypeId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  languageCombination: ChargeLanguageCombinationDTOSchema.exactOptional(),
+  languageCombinationIdNumber: z.string().exactOptional(),
+  minimumCharge: z.number().exactOptional(),
+  quantity: z.number().exactOptional(),
+  rate: z.number().exactOptional(),
+  rateOrigin: z
+    .enum(['PRICE_PROFILE', 'PRICE_LIST', 'FILLED_MANUALLY', 'AUTOCALCULATED'])
+    .exactOptional(),
+  taskId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  total: z.number().exactOptional(),
+  type: z.enum(['SIMPLE', 'CAT']).exactOptional(),
+})
+
+export type ReceivableDTOSchema = z.infer<typeof ReceivableDTOSchema>
+
+export const ReportResultDTOSchema = z.object({ url: z.string().exactOptional() })
+
+export type ReportResultDTOSchema = z.infer<typeof ReportResultDTOSchema>
+
+export const SendRemindersRequestDTOSchema = z.object({
+  ids: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+})
+
+export type SendRemindersRequestDTOSchema = z.infer<typeof SendRemindersRequestDTOSchema>
+
+export const SendRemindersResponseDTOSchema = z.object({
+  numberOfSentEmails: z.int32().exactOptional(),
+})
+
+export type SendRemindersResponseDTOSchema = z.infer<typeof SendRemindersResponseDTOSchema>
+
+export const ServiceDTOSchema = z.object({
+  active: z
+    .boolean()
+    .meta({ description: 'should this value be available on the XTRF selection lists' })
+    .exactOptional(),
+  default: z
+    .boolean()
+    .meta({ description: 'should this value be set by default in XTRF selection lists' })
+    .exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'internal identifier' })
+    .exactOptional(),
+  name: z
+    .string()
+    .meta({ description: "localised name (formatted in the current user's locale)" })
+    .exactOptional(),
+  preferred: z
+    .boolean()
+    .meta({
+      description:
+        'should this value be available on the top of XTRF selection lists, in the Preferred section',
+    })
+    .exactOptional(),
+})
+
+export type ServiceDTOSchema = z.infer<typeof ServiceDTOSchema>
+
+export const SettingsDTOSchema = z.object({
+  local: LocalSettingsDTOSchema.exactOptional(),
+  name: z.string().exactOptional(),
+})
+
+export type SettingsDTOSchema = z.infer<typeof SettingsDTOSchema>
+
+export const SmartContactsDTOSchema = z.object({
+  additionalIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+  primaryId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type SmartContactsDTOSchema = z.infer<typeof SmartContactsDTOSchema>
+
+export const SmartCustomFieldDTOSchema = z.object({ value: z.object({}).exactOptional() })
+
+export type SmartCustomFieldDTOSchema = z.infer<typeof SmartCustomFieldDTOSchema>
+
+export const SourceLanguageDTOSchema = z.object({
+  sourceLanguageId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type SourceLanguageDTOSchema = z.infer<typeof SourceLanguageDTOSchema>
+
+export const SpecializationDTOSchema = z.object({
+  specializationId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type SpecializationDTOSchema = z.infer<typeof SpecializationDTOSchema>
+
+export const StatusRequestDTOSchema = z.object({
+  status: z.enum(['POSTPONED', 'TO_BE_SENT', 'SENT', 'CONFIRMED', 'BILL_CREATED']).exactOptional(),
+})
+
+export type StatusRequestDTOSchema = z.infer<typeof StatusRequestDTOSchema>
+
+export const StringDTOSchema = z.object({ value: z.string().exactOptional() })
+
+export type StringDTOSchema = z.infer<typeof StringDTOSchema>
+
+export const SubscriptionDTOSchema = z.object({
+  embed: z
+    .string()
+    .meta({ description: 'additional fields which should be embedded in the event' })
+    .exactOptional(),
+  event: z.string().meta({ description: 'event to which you want to subscribe' }).exactOptional(),
+  filter: z
+    .string()
+    .meta({ description: "filter expression in the form 'attribute=value'" })
+    .exactOptional(),
+  url: z
+    .string()
+    .meta({ description: 'url that will be invoked by XTRF on event' })
+    .exactOptional(),
+})
+
+export type SubscriptionDTOSchema = z.infer<typeof SubscriptionDTOSchema>
+
+export const TargetLanguagesDTOSchema = z.object({
+  targetLanguageIds: z
+    .array(
+      z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64()),
+    )
+    .exactOptional(),
+})
+
+export type TargetLanguagesDTOSchema = z.infer<typeof TargetLanguagesDTOSchema>
+
+export const TaskCreateDTOSchema = z.object({
+  clientTaskPONumber: z.string().meta({ description: 'client task PO number' }).exactOptional(),
+  dates: ProjectDatesDTOSchema.exactOptional(),
+  files: z.array(TaskFileDTOSchema).meta({ description: 'files' }).exactOptional(),
+  instructions: InstructionsDTOSchema.exactOptional(),
+  languageCombination: CommonLanguageCombinationDTOSchema.exactOptional(),
+  name: z.string().meta({ description: 'name' }).exactOptional(),
+  people: ClassicPeopleDTOSchema.exactOptional(),
+  specializationId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'specialization' })
+    .exactOptional(),
+  workflowId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'workflow' })
+    .exactOptional(),
+})
+
+export type TaskCreateDTOSchema = z.infer<typeof TaskCreateDTOSchema>
+
+export const TaskFilesDTOSchema = z.object({
+  bundles: z.record(z.string(), z.array(FileDTOSchema)).exactOptional(),
+  inputFiles: InputFilesDTOSchema.exactOptional(),
+  jobs: z.array(JobDTOSchema).exactOptional(),
+  outputFiles: z.array(FileDTOSchema).exactOptional(),
+})
+
+export type TaskFilesDTOSchema = z.infer<typeof TaskFilesDTOSchema>
+
+export const TaskProgressDTOSchema = z.object({
+  phase: z.string().exactOptional(),
+  status: z.string().exactOptional(),
+})
+
+export type TaskProgressDTOSchema = z.infer<typeof TaskProgressDTOSchema>
+
+export const TimeZoneDTOSchema = z.object({
+  displayName: z.string().exactOptional(),
+  id: z.string().exactOptional(),
+  offset: z.int32().exactOptional(),
+})
+
+export type TimeZoneDTOSchema = z.infer<typeof TimeZoneDTOSchema>
+
+export const UrlResultDTOSchema = z.object({ url: z.string().exactOptional() })
+
+export type UrlResultDTOSchema = z.infer<typeof UrlResultDTOSchema>
+
+export const UserDTOSchema = z.object({
+  customFields: z
+    .object({
+      customFields: z.array(CustomFieldDTOSchema).exactOptional(),
+      empty: z.boolean().exactOptional(),
+    })
+    .exactOptional(),
+  email: z.string().exactOptional(),
+  firstName: z.string().exactOptional(),
+  gender: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  lastName: z.string().exactOptional(),
+  login: z.string().exactOptional(),
+  mobilePhone: z.string().exactOptional(),
+  phone: z.string().exactOptional(),
+  positionName: z.string().exactOptional(),
+  timeZoneId: z.string().exactOptional(),
+  userGroupName: z.string().exactOptional(),
+})
+
+export type UserDTOSchema = z.infer<typeof UserDTOSchema>
+
+export const VendorPriceProfileDTOSchema = z.object({
+  vendorPriceProfileId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type VendorPriceProfileDTOSchema = z.infer<typeof VendorPriceProfileDTOSchema>
+
+export const ViewBriefDTOSchema = z.object({
+  access: AccessDTOSchema.exactOptional(),
+  current: z.boolean().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  lastModification: LastModificationDTOSchema.exactOptional(),
+  mine: z.boolean().exactOptional(),
+  name: z.string().exactOptional(),
+  owner: z.string().exactOptional(),
+})
+
+export type ViewBriefDTOSchema = z.infer<typeof ViewBriefDTOSchema>
+
+export const ViewDTOSchema = z.object({
+  columns: z.array(ColumnDTOSchema).exactOptional(),
+  order: OrderDTOSchema.exactOptional(),
+  permissions: PermissionsDTOSchema.exactOptional(),
+  settings: SettingsDTOSchema.exactOptional(),
+})
+
+export type ViewDTOSchema = z.infer<typeof ViewDTOSchema>
+
+export const ViewDetailsDTOSchema = z.object({
+  access: AccessDTOSchema.exactOptional(),
+  actions: z.array(ActionDTOSchema).exactOptional(),
+  filter: FilterDTOSchema.exactOptional(),
+  view: ViewDTOSchema.exactOptional(),
+  viewId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type ViewDetailsDTOSchema = z.infer<typeof ViewDetailsDTOSchema>
+
+export const ViewWithIdDTOSchema = z.object({
+  columns: z.array(ColumnDTOSchema).exactOptional(),
+  order: OrderDTOSchema.exactOptional(),
+  permissions: PermissionsDTOSchema.exactOptional(),
+  settings: SettingsDTOSchema.exactOptional(),
+  viewId: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type ViewWithIdDTOSchema = z.infer<typeof ViewWithIdDTOSchema>
+
+export const ViewsBriefDTOSchema = z.object({
+  access: AccessDTOSchema.exactOptional(),
+  list: z.array(ViewBriefDTOSchema).exactOptional(),
+})
+
+export type ViewsBriefDTOSchema = z.infer<typeof ViewsBriefDTOSchema>

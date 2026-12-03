@@ -1,0 +1,106 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetGlobalacceleratorV20180706Addcustomroutingendpoints } from './modules/xAmzTargetGlobalacceleratorV20180706Addcustomroutingendpoints'
+import { xAmzTargetGlobalacceleratorV20180706Addendpoints } from './modules/xAmzTargetGlobalacceleratorV20180706Addendpoints'
+import { xAmzTargetGlobalacceleratorV20180706Advertisebyoipcidr } from './modules/xAmzTargetGlobalacceleratorV20180706Advertisebyoipcidr'
+import { xAmzTargetGlobalacceleratorV20180706Allowcustomroutingtraffic } from './modules/xAmzTargetGlobalacceleratorV20180706Allowcustomroutingtraffic'
+import { xAmzTargetGlobalacceleratorV20180706Createaccelerator } from './modules/xAmzTargetGlobalacceleratorV20180706Createaccelerator'
+import { xAmzTargetGlobalacceleratorV20180706Createcustomroutingaccelerator } from './modules/xAmzTargetGlobalacceleratorV20180706Createcustomroutingaccelerator'
+import { xAmzTargetGlobalacceleratorV20180706Createcustomroutingendpointgroup } from './modules/xAmzTargetGlobalacceleratorV20180706Createcustomroutingendpointgroup'
+import { xAmzTargetGlobalacceleratorV20180706Createcustomroutinglistener } from './modules/xAmzTargetGlobalacceleratorV20180706Createcustomroutinglistener'
+import { xAmzTargetGlobalacceleratorV20180706Createendpointgroup } from './modules/xAmzTargetGlobalacceleratorV20180706Createendpointgroup'
+import { xAmzTargetGlobalacceleratorV20180706Createlistener } from './modules/xAmzTargetGlobalacceleratorV20180706Createlistener'
+import { xAmzTargetGlobalacceleratorV20180706Deleteaccelerator } from './modules/xAmzTargetGlobalacceleratorV20180706Deleteaccelerator'
+import { xAmzTargetGlobalacceleratorV20180706Deletecustomroutingaccelerator } from './modules/xAmzTargetGlobalacceleratorV20180706Deletecustomroutingaccelerator'
+import { xAmzTargetGlobalacceleratorV20180706Deletecustomroutingendpointgroup } from './modules/xAmzTargetGlobalacceleratorV20180706Deletecustomroutingendpointgroup'
+import { xAmzTargetGlobalacceleratorV20180706Deletecustomroutinglistener } from './modules/xAmzTargetGlobalacceleratorV20180706Deletecustomroutinglistener'
+import { xAmzTargetGlobalacceleratorV20180706Deleteendpointgroup } from './modules/xAmzTargetGlobalacceleratorV20180706Deleteendpointgroup'
+import { xAmzTargetGlobalacceleratorV20180706Deletelistener } from './modules/xAmzTargetGlobalacceleratorV20180706Deletelistener'
+import { xAmzTargetGlobalacceleratorV20180706Denycustomroutingtraffic } from './modules/xAmzTargetGlobalacceleratorV20180706Denycustomroutingtraffic'
+import { xAmzTargetGlobalacceleratorV20180706Deprovisionbyoipcidr } from './modules/xAmzTargetGlobalacceleratorV20180706Deprovisionbyoipcidr'
+import { xAmzTargetGlobalacceleratorV20180706Describeaccelerator } from './modules/xAmzTargetGlobalacceleratorV20180706Describeaccelerator'
+import { xAmzTargetGlobalacceleratorV20180706Describeacceleratorattributes } from './modules/xAmzTargetGlobalacceleratorV20180706Describeacceleratorattributes'
+import { xAmzTargetGlobalacceleratorV20180706Describecustomroutingaccelerator } from './modules/xAmzTargetGlobalacceleratorV20180706Describecustomroutingaccelerator'
+import { xAmzTargetGlobalacceleratorV20180706Describecustomroutingacceleratorattributes } from './modules/xAmzTargetGlobalacceleratorV20180706Describecustomroutingacceleratorattributes'
+import { xAmzTargetGlobalacceleratorV20180706Describecustomroutingendpointgroup } from './modules/xAmzTargetGlobalacceleratorV20180706Describecustomroutingendpointgroup'
+import { xAmzTargetGlobalacceleratorV20180706Describecustomroutinglistener } from './modules/xAmzTargetGlobalacceleratorV20180706Describecustomroutinglistener'
+import { xAmzTargetGlobalacceleratorV20180706Describeendpointgroup } from './modules/xAmzTargetGlobalacceleratorV20180706Describeendpointgroup'
+import { xAmzTargetGlobalacceleratorV20180706Describelistener } from './modules/xAmzTargetGlobalacceleratorV20180706Describelistener'
+import { xAmzTargetGlobalacceleratorV20180706Listaccelerators } from './modules/xAmzTargetGlobalacceleratorV20180706Listaccelerators'
+import { xAmzTargetGlobalacceleratorV20180706Listbyoipcidrs } from './modules/xAmzTargetGlobalacceleratorV20180706Listbyoipcidrs'
+import { xAmzTargetGlobalacceleratorV20180706Listcustomroutingaccelerators } from './modules/xAmzTargetGlobalacceleratorV20180706Listcustomroutingaccelerators'
+import { xAmzTargetGlobalacceleratorV20180706Listcustomroutingendpointgroups } from './modules/xAmzTargetGlobalacceleratorV20180706Listcustomroutingendpointgroups'
+import { xAmzTargetGlobalacceleratorV20180706Listcustomroutinglisteners } from './modules/xAmzTargetGlobalacceleratorV20180706Listcustomroutinglisteners'
+import { xAmzTargetGlobalacceleratorV20180706Listcustomroutingportmappings } from './modules/xAmzTargetGlobalacceleratorV20180706Listcustomroutingportmappings'
+import { xAmzTargetGlobalacceleratorV20180706Listcustomroutingportmappingsbydestination } from './modules/xAmzTargetGlobalacceleratorV20180706Listcustomroutingportmappingsbydestination'
+import { xAmzTargetGlobalacceleratorV20180706Listendpointgroups } from './modules/xAmzTargetGlobalacceleratorV20180706Listendpointgroups'
+import { xAmzTargetGlobalacceleratorV20180706Listlisteners } from './modules/xAmzTargetGlobalacceleratorV20180706Listlisteners'
+import { xAmzTargetGlobalacceleratorV20180706Listtagsforresource } from './modules/xAmzTargetGlobalacceleratorV20180706Listtagsforresource'
+import { xAmzTargetGlobalacceleratorV20180706Provisionbyoipcidr } from './modules/xAmzTargetGlobalacceleratorV20180706Provisionbyoipcidr'
+import { xAmzTargetGlobalacceleratorV20180706Removecustomroutingendpoints } from './modules/xAmzTargetGlobalacceleratorV20180706Removecustomroutingendpoints'
+import { xAmzTargetGlobalacceleratorV20180706Removeendpoints } from './modules/xAmzTargetGlobalacceleratorV20180706Removeendpoints'
+import { xAmzTargetGlobalacceleratorV20180706Tagresource } from './modules/xAmzTargetGlobalacceleratorV20180706Tagresource'
+import { xAmzTargetGlobalacceleratorV20180706Untagresource } from './modules/xAmzTargetGlobalacceleratorV20180706Untagresource'
+import { xAmzTargetGlobalacceleratorV20180706Updateaccelerator } from './modules/xAmzTargetGlobalacceleratorV20180706Updateaccelerator'
+import { xAmzTargetGlobalacceleratorV20180706Updateacceleratorattributes } from './modules/xAmzTargetGlobalacceleratorV20180706Updateacceleratorattributes'
+import { xAmzTargetGlobalacceleratorV20180706Updatecustomroutingaccelerator } from './modules/xAmzTargetGlobalacceleratorV20180706Updatecustomroutingaccelerator'
+import { xAmzTargetGlobalacceleratorV20180706Updatecustomroutingacceleratorattributes } from './modules/xAmzTargetGlobalacceleratorV20180706Updatecustomroutingacceleratorattributes'
+import { xAmzTargetGlobalacceleratorV20180706Updatecustomroutinglistener } from './modules/xAmzTargetGlobalacceleratorV20180706Updatecustomroutinglistener'
+import { xAmzTargetGlobalacceleratorV20180706Updateendpointgroup } from './modules/xAmzTargetGlobalacceleratorV20180706Updateendpointgroup'
+import { xAmzTargetGlobalacceleratorV20180706Updatelistener } from './modules/xAmzTargetGlobalacceleratorV20180706Updatelistener'
+import { xAmzTargetGlobalacceleratorV20180706Withdrawbyoipcidr } from './modules/xAmzTargetGlobalacceleratorV20180706Withdrawbyoipcidr'
+
+export const app = new Elysia()
+  .use(xAmzTargetGlobalacceleratorV20180706Addcustomroutingendpoints)
+  .use(xAmzTargetGlobalacceleratorV20180706Addendpoints)
+  .use(xAmzTargetGlobalacceleratorV20180706Advertisebyoipcidr)
+  .use(xAmzTargetGlobalacceleratorV20180706Allowcustomroutingtraffic)
+  .use(xAmzTargetGlobalacceleratorV20180706Createaccelerator)
+  .use(xAmzTargetGlobalacceleratorV20180706Createcustomroutingaccelerator)
+  .use(xAmzTargetGlobalacceleratorV20180706Createcustomroutingendpointgroup)
+  .use(xAmzTargetGlobalacceleratorV20180706Createcustomroutinglistener)
+  .use(xAmzTargetGlobalacceleratorV20180706Createendpointgroup)
+  .use(xAmzTargetGlobalacceleratorV20180706Createlistener)
+  .use(xAmzTargetGlobalacceleratorV20180706Deleteaccelerator)
+  .use(xAmzTargetGlobalacceleratorV20180706Deletecustomroutingaccelerator)
+  .use(xAmzTargetGlobalacceleratorV20180706Deletecustomroutingendpointgroup)
+  .use(xAmzTargetGlobalacceleratorV20180706Deletecustomroutinglistener)
+  .use(xAmzTargetGlobalacceleratorV20180706Deleteendpointgroup)
+  .use(xAmzTargetGlobalacceleratorV20180706Deletelistener)
+  .use(xAmzTargetGlobalacceleratorV20180706Denycustomroutingtraffic)
+  .use(xAmzTargetGlobalacceleratorV20180706Deprovisionbyoipcidr)
+  .use(xAmzTargetGlobalacceleratorV20180706Describeaccelerator)
+  .use(xAmzTargetGlobalacceleratorV20180706Describeacceleratorattributes)
+  .use(xAmzTargetGlobalacceleratorV20180706Describecustomroutingaccelerator)
+  .use(xAmzTargetGlobalacceleratorV20180706Describecustomroutingacceleratorattributes)
+  .use(xAmzTargetGlobalacceleratorV20180706Describecustomroutingendpointgroup)
+  .use(xAmzTargetGlobalacceleratorV20180706Describecustomroutinglistener)
+  .use(xAmzTargetGlobalacceleratorV20180706Describeendpointgroup)
+  .use(xAmzTargetGlobalacceleratorV20180706Describelistener)
+  .use(xAmzTargetGlobalacceleratorV20180706Listaccelerators)
+  .use(xAmzTargetGlobalacceleratorV20180706Listbyoipcidrs)
+  .use(xAmzTargetGlobalacceleratorV20180706Listcustomroutingaccelerators)
+  .use(xAmzTargetGlobalacceleratorV20180706Listcustomroutingendpointgroups)
+  .use(xAmzTargetGlobalacceleratorV20180706Listcustomroutinglisteners)
+  .use(xAmzTargetGlobalacceleratorV20180706Listcustomroutingportmappings)
+  .use(xAmzTargetGlobalacceleratorV20180706Listcustomroutingportmappingsbydestination)
+  .use(xAmzTargetGlobalacceleratorV20180706Listendpointgroups)
+  .use(xAmzTargetGlobalacceleratorV20180706Listlisteners)
+  .use(xAmzTargetGlobalacceleratorV20180706Listtagsforresource)
+  .use(xAmzTargetGlobalacceleratorV20180706Provisionbyoipcidr)
+  .use(xAmzTargetGlobalacceleratorV20180706Removecustomroutingendpoints)
+  .use(xAmzTargetGlobalacceleratorV20180706Removeendpoints)
+  .use(xAmzTargetGlobalacceleratorV20180706Tagresource)
+  .use(xAmzTargetGlobalacceleratorV20180706Untagresource)
+  .use(xAmzTargetGlobalacceleratorV20180706Updateaccelerator)
+  .use(xAmzTargetGlobalacceleratorV20180706Updateacceleratorattributes)
+  .use(xAmzTargetGlobalacceleratorV20180706Updatecustomroutingaccelerator)
+  .use(xAmzTargetGlobalacceleratorV20180706Updatecustomroutingacceleratorattributes)
+  .use(xAmzTargetGlobalacceleratorV20180706Updatecustomroutinglistener)
+  .use(xAmzTargetGlobalacceleratorV20180706Updateendpointgroup)
+  .use(xAmzTargetGlobalacceleratorV20180706Updatelistener)
+  .use(xAmzTargetGlobalacceleratorV20180706Withdrawbyoipcidr)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

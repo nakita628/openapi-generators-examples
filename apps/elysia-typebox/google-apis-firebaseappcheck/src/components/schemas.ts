@@ -1,0 +1,637 @@
+import { t } from 'elysia'
+
+export const GoogleFirebaseAppcheckV1AppAttestConfigSchema = t.Object(
+  {
+    name: t.Optional(
+      t.String({
+        description:
+          'Required. The relative resource name of the App Attest configuration object, in the format: ``` projects/{project_number}/apps/{app_id}/appAttestConfig ```',
+      }),
+    ),
+    tokenTtl: t.Optional(
+      t.String({
+        description:
+          'Specifies the duration for which App Check tokens exchanged from App Attest artifacts will be valid. If unset, a default value of 1 hour is assumed. Must be between 30 minutes and 7 days, inclusive.',
+      }),
+    ),
+  },
+  {
+    description:
+      "An app's App Attest configuration object. This configuration controls certain properties of the `AppCheckToken` returned by ExchangeAppAttestAttestation and ExchangeAppAttestAssertion, such as its ttl. Note that the Team ID registered with your app is used as part of the validation process. Please register it via the Firebase Console or programmatically via the [Firebase Management Service](https://firebase.google.com/docs/projects/api/reference/rest/v11/projects.iosApps/patch).",
+  },
+)
+
+export const GoogleFirebaseAppcheckV1AppCheckTokenSchema = t.Object(
+  {
+    token: t.Optional(
+      t.String({
+        description:
+          'The App Check token. App Check tokens are signed [JWTs](https://tools.ietf.org/html/rfc7519) containing claims that identify the attested app and Firebase project. This token is used to access Firebase services protected by App Check. These tokens can also be [verified by your own custom backends](https://firebase.google.com/docs/app-check/custom-resource-backend) using the Firebase Admin SDK.',
+      }),
+    ),
+    ttl: t.Optional(
+      t.String({
+        description:
+          'The duration from the time this token is minted until its expiration. This field is intended to ease client-side token management, since the client may have clock skew, but is still able to accurately measure a duration.',
+      }),
+    ),
+  },
+  {
+    description:
+      'Encapsulates an *App Check token*, which are used to access Firebase services protected by App Check.',
+  },
+)
+
+export const GoogleFirebaseAppcheckV1BatchGetAppAttestConfigsResponseSchema = t.Object(
+  {
+    configs: t.Optional(
+      t.Array(GoogleFirebaseAppcheckV1AppAttestConfigSchema, {
+        description: 'AppAttestConfigs retrieved.',
+      }),
+    ),
+  },
+  { description: 'Response message for the BatchGetAppAttestConfigs method.' },
+)
+
+export const GoogleFirebaseAppcheckV1DeviceCheckConfigSchema = t.Object(
+  {
+    keyId: t.Optional(
+      t.String({
+        description:
+          'Required. The key identifier of a private key enabled with DeviceCheck, created in your Apple Developer account.',
+      }),
+    ),
+    name: t.Optional(
+      t.String({
+        description:
+          'Required. The relative resource name of the DeviceCheck configuration object, in the format: ``` projects/{project_number}/apps/{app_id}/deviceCheckConfig ```',
+      }),
+    ),
+    privateKey: t.Optional(
+      t.String({
+        description:
+          'Required. Input only. The contents of the private key (`.p8`) file associated with the key specified by `key_id`. For security reasons, this field will never be populated in any response.',
+      }),
+    ),
+    privateKeySet: t.ReadonlyOptional(
+      t.Boolean({
+        description:
+          'Output only. Whether the `private_key` field was previously set. Since we will never return the `private_key` field, this field is the only way to find out whether it was previously set.',
+        readOnly: true,
+      }),
+    ),
+    tokenTtl: t.Optional(
+      t.String({
+        description:
+          'Specifies the duration for which App Check tokens exchanged from DeviceCheck tokens will be valid. If unset, a default value of 1 hour is assumed. Must be between 30 minutes and 7 days, inclusive.',
+      }),
+    ),
+  },
+  {
+    description:
+      "An app's DeviceCheck configuration object. This configuration is used by ExchangeDeviceCheckToken to validate device tokens issued to apps by DeviceCheck. It also controls certain properties of the returned `AppCheckToken`, such as its ttl. Note that the Team ID registered with your app is used as part of the validation process. Please register it via the Firebase Console or programmatically via the [Firebase Management Service](https://firebase.google.com/docs/projects/api/reference/rest/v11/projects.iosApps/patch).",
+  },
+)
+
+export const GoogleFirebaseAppcheckV1BatchGetDeviceCheckConfigsResponseSchema = t.Object(
+  {
+    configs: t.Optional(
+      t.Array(GoogleFirebaseAppcheckV1DeviceCheckConfigSchema, {
+        description: 'DeviceCheckConfigs retrieved.',
+      }),
+    ),
+  },
+  { description: 'Response message for the BatchGetDeviceCheckConfigs method.' },
+)
+
+export const GoogleFirebaseAppcheckV1PlayIntegrityConfigSchema = t.Object(
+  {
+    name: t.Optional(
+      t.String({
+        description:
+          'Required. The relative resource name of the Play Integrity configuration object, in the format: ``` projects/{project_number}/apps/{app_id}/playIntegrityConfig ```',
+      }),
+    ),
+    tokenTtl: t.Optional(
+      t.String({
+        description:
+          'Specifies the duration for which App Check tokens exchanged from Play Integrity tokens will be valid. If unset, a default value of 1 hour is assumed. Must be between 30 minutes and 7 days, inclusive.',
+      }),
+    ),
+  },
+  {
+    description:
+      "An app's Play Integrity configuration object. This configuration controls certain properties of the `AppCheckToken` returned by ExchangePlayIntegrityToken, such as its ttl. Note that your registered SHA-256 certificate fingerprints are used to validate tokens issued by the Play Integrity API; please register them via the Firebase Console or programmatically via the [Firebase Management Service](https://firebase.google.com/docs/projects/api/reference/rest/v1beta1/projects.androidApps.sha/create).",
+  },
+)
+
+export const GoogleFirebaseAppcheckV1BatchGetPlayIntegrityConfigsResponseSchema = t.Object(
+  {
+    configs: t.Optional(
+      t.Array(GoogleFirebaseAppcheckV1PlayIntegrityConfigSchema, {
+        description: 'PlayIntegrityConfigs retrieved.',
+      }),
+    ),
+  },
+  { description: 'Response message for the BatchGetPlayIntegrityConfigs method.' },
+)
+
+export const GoogleFirebaseAppcheckV1RecaptchaEnterpriseConfigSchema = t.Object(
+  {
+    name: t.Optional(
+      t.String({
+        description:
+          'Required. The relative resource name of the reCAPTCHA Enterprise configuration object, in the format: ``` projects/{project_number}/apps/{app_id}/recaptchaEnterpriseConfig ```',
+      }),
+    ),
+    siteKey: t.Optional(
+      t.String({
+        description:
+          'The score-based site key [created in reCAPTCHA Enterprise](https://cloud.google.com/recaptcha-enterprise/docs/create-key#creating_a_site_key) used to [invoke reCAPTCHA and generate the reCAPTCHA tokens](https://cloud.google.com/recaptcha-enterprise/docs/instrument-web-pages) for your application. Important: This is *not* the `site_secret` (as it is in reCAPTCHA v3), but rather your score-based reCAPTCHA Enterprise site key.',
+      }),
+    ),
+    tokenTtl: t.Optional(
+      t.String({
+        description:
+          'Specifies the duration for which App Check tokens exchanged from reCAPTCHA Enterprise tokens will be valid. If unset, a default value of 1 hour is assumed. Must be between 30 minutes and 7 days, inclusive.',
+      }),
+    ),
+  },
+  {
+    description:
+      "An app's reCAPTCHA Enterprise configuration object. This configuration is used by ExchangeRecaptchaEnterpriseToken to validate reCAPTCHA tokens issued to apps by reCAPTCHA Enterprise. It also controls certain properties of the returned `AppCheckToken`, such as its ttl.",
+  },
+)
+
+export const GoogleFirebaseAppcheckV1BatchGetRecaptchaEnterpriseConfigsResponseSchema = t.Object(
+  {
+    configs: t.Optional(
+      t.Array(GoogleFirebaseAppcheckV1RecaptchaEnterpriseConfigSchema, {
+        description: 'RecaptchaEnterpriseConfigs retrieved.',
+      }),
+    ),
+  },
+  { description: 'Response message for the BatchGetRecaptchaEnterpriseConfigs method.' },
+)
+
+export const GoogleFirebaseAppcheckV1RecaptchaV3ConfigSchema = t.Object(
+  {
+    name: t.Optional(
+      t.String({
+        description:
+          'Required. The relative resource name of the reCAPTCHA v3 configuration object, in the format: ``` projects/{project_number}/apps/{app_id}/recaptchaV3Config ```',
+      }),
+    ),
+    siteSecret: t.Optional(
+      t.String({
+        description:
+          'Required. Input only. The site secret used to identify your service for reCAPTCHA v3 verification. For security reasons, this field will never be populated in any response.',
+      }),
+    ),
+    siteSecretSet: t.ReadonlyOptional(
+      t.Boolean({
+        description:
+          'Output only. Whether the `site_secret` field was previously set. Since we will never return the `site_secret` field, this field is the only way to find out whether it was previously set.',
+        readOnly: true,
+      }),
+    ),
+    tokenTtl: t.Optional(
+      t.String({
+        description:
+          'Specifies the duration for which App Check tokens exchanged from reCAPTCHA tokens will be valid. If unset, a default value of 1 day is assumed. Must be between 30 minutes and 7 days, inclusive.',
+      }),
+    ),
+  },
+  {
+    description:
+      "An app's reCAPTCHA v3 configuration object. This configuration is used by ExchangeRecaptchaV3Token to validate reCAPTCHA tokens issued to apps by reCAPTCHA v3. It also controls certain properties of the returned `AppCheckToken`, such as its ttl.",
+  },
+)
+
+export const GoogleFirebaseAppcheckV1BatchGetRecaptchaV3ConfigsResponseSchema = t.Object(
+  {
+    configs: t.Optional(
+      t.Array(GoogleFirebaseAppcheckV1RecaptchaV3ConfigSchema, {
+        description: 'RecaptchaV3Configs retrieved.',
+      }),
+    ),
+  },
+  { description: 'Response message for the BatchGetRecaptchaV3Configs method.' },
+)
+
+export const GoogleFirebaseAppcheckV1SafetyNetConfigSchema = t.Object(
+  {
+    name: t.Optional(
+      t.String({
+        description:
+          'Required. The relative resource name of the SafetyNet configuration object, in the format: ``` projects/{project_number}/apps/{app_id}/safetyNetConfig ```',
+      }),
+    ),
+    tokenTtl: t.Optional(
+      t.String({
+        description:
+          'Specifies the duration for which App Check tokens exchanged from SafetyNet tokens will be valid. If unset, a default value of 1 hour is assumed. Must be between 30 minutes and 7 days, inclusive.',
+      }),
+    ),
+  },
+  {
+    description:
+      "An app's SafetyNet configuration object. This configuration controls certain properties of the `AppCheckToken` returned by ExchangeSafetyNetToken, such as its ttl. Note that your registered SHA-256 certificate fingerprints are used to validate tokens issued by SafetyNet; please register them via the Firebase Console or programmatically via the [Firebase Management Service](https://firebase.google.com/docs/projects/api/reference/rest/v11/projects.androidApps.sha/create).",
+  },
+)
+
+export const GoogleFirebaseAppcheckV1BatchGetSafetyNetConfigsResponseSchema = t.Object(
+  {
+    configs: t.Optional(
+      t.Array(GoogleFirebaseAppcheckV1SafetyNetConfigSchema, {
+        description: 'SafetyNetConfigs retrieved.',
+      }),
+    ),
+  },
+  { description: 'Response message for the BatchGetSafetyNetConfigs method.' },
+)
+
+export const GoogleFirebaseAppcheckV1ServiceSchema = t.Object(
+  {
+    enforcementMode: t.Optional(
+      t.UnionEnum(['OFF', 'UNENFORCED', 'ENFORCED'], {
+        description: 'Required. The App Check enforcement mode for this service.',
+        default: undefined,
+      }),
+    ),
+    name: t.Optional(
+      t.String({
+        description:
+          'Required. The relative resource name of the service configuration object, in the format: ``` projects/{project_number}/services/{service_id} ``` Note that the `service_id` element must be a supported service ID. Currently, the following service IDs are supported: * `firebasestorage.googleapis.com` (Cloud Storage for Firebase) * `firebasedatabase.googleapis.com` (Firebase Realtime Database) * `firestore.googleapis.com` (Cloud Firestore)',
+      }),
+    ),
+  },
+  { description: 'The enforcement configuration for a Firebase service supported by App Check.' },
+)
+
+export const GoogleFirebaseAppcheckV1UpdateServiceRequestSchema = t.Object(
+  {
+    service: t.Optional(GoogleFirebaseAppcheckV1ServiceSchema),
+    updateMask: t.Optional(
+      t.String({
+        description:
+          'Required. A comma-separated list of names of fields in the Service to update. Example: `enforcement_mode`.',
+      }),
+    ),
+  },
+  {
+    description:
+      'Request message for the UpdateService method as well as an individual update message for the BatchUpdateServices method.',
+  },
+)
+
+export const GoogleFirebaseAppcheckV1BatchUpdateServicesRequestSchema = t.Object(
+  {
+    requests: t.Optional(
+      t.Array(GoogleFirebaseAppcheckV1UpdateServiceRequestSchema, {
+        description:
+          'Required. The request messages specifying the Services to update. A maximum of 100 objects can be updated in a batch.',
+      }),
+    ),
+    updateMask: t.Optional(
+      t.String({
+        description:
+          'Optional. A comma-separated list of names of fields in the Services to update. Example: `display_name`. If the `update_mask` field is set in both this request and any of the UpdateServiceRequest messages, they must match or the entire batch fails and no updates will be committed.',
+      }),
+    ),
+  },
+  { description: 'Request message for the BatchUpdateServices method.' },
+)
+
+export const GoogleFirebaseAppcheckV1BatchUpdateServicesResponseSchema = t.Object(
+  {
+    services: t.Optional(
+      t.Array(GoogleFirebaseAppcheckV1ServiceSchema, {
+        description: 'Service objects after the updates have been applied.',
+      }),
+    ),
+  },
+  { description: 'Response message for the BatchUpdateServices method.' },
+)
+
+export const GoogleFirebaseAppcheckV1DebugTokenSchema = t.Object(
+  {
+    displayName: t.Optional(
+      t.String({
+        description: 'Required. A human readable display name used to identify this debug token.',
+      }),
+    ),
+    name: t.Optional(
+      t.String({
+        description:
+          'Required. The relative resource name of the debug token, in the format: ``` projects/{project_number}/apps/{app_id}/debugTokens/{debug_token_id} ```',
+      }),
+    ),
+    token: t.Optional(
+      t.String({
+        description:
+          'Required. Input only. Immutable. The secret token itself. Must be provided during creation, and must be a UUID4, case insensitive. This field is immutable once set, and cannot be provided during an UpdateDebugToken request. You can, however, delete this debug token using DeleteDebugToken to revoke it. For security reasons, this field will never be populated in any response.',
+      }),
+    ),
+  },
+  {
+    description:
+      'A *debug token* is a secret used during the development or integration testing of an app. It essentially allows the development or integration testing to bypass app attestation while still allowing App Check to enforce protection on supported production Firebase services.',
+  },
+)
+
+export const GoogleFirebaseAppcheckV1ExchangeAppAttestAssertionRequestSchema = t.Object(
+  {
+    artifact: t.Optional(
+      t.String({
+        format: 'byte',
+        description:
+          'Required. The artifact returned by a previous call to ExchangeAppAttestAttestation.',
+      }),
+    ),
+    assertion: t.Optional(
+      t.String({
+        format: 'byte',
+        description:
+          'Required. The CBOR-encoded assertion returned by the client-side App Attest API.',
+      }),
+    ),
+    challenge: t.Optional(
+      t.String({
+        format: 'byte',
+        description:
+          'Required. A one-time challenge returned by an immediately prior call to GenerateAppAttestChallenge.',
+      }),
+    ),
+  },
+  { description: 'Request message for the ExchangeAppAttestAssertion method.' },
+)
+
+export const GoogleFirebaseAppcheckV1ExchangeAppAttestAttestationRequestSchema = t.Object(
+  {
+    attestationStatement: t.Optional(
+      t.String({
+        format: 'byte',
+        description:
+          'Required. The App Attest statement returned by the client-side App Attest API. This is a base64url encoded CBOR object in the JSON response.',
+      }),
+    ),
+    challenge: t.Optional(
+      t.String({
+        format: 'byte',
+        description:
+          'Required. A one-time challenge returned by an immediately prior call to GenerateAppAttestChallenge.',
+      }),
+    ),
+    keyId: t.Optional(
+      t.String({
+        format: 'byte',
+        description: 'Required. The key ID generated by App Attest for the client app.',
+      }),
+    ),
+  },
+  { description: 'Request message for the ExchangeAppAttestAttestation method.' },
+)
+
+export const GoogleFirebaseAppcheckV1ExchangeAppAttestAttestationResponseSchema = t.Object(
+  {
+    appCheckToken: t.Optional(GoogleFirebaseAppcheckV1AppCheckTokenSchema),
+    artifact: t.Optional(
+      t.String({
+        format: 'byte',
+        description: 'An artifact that can be used in future calls to ExchangeAppAttestAssertion.',
+      }),
+    ),
+  },
+  { description: 'Response message for the ExchangeAppAttestAttestation method.' },
+)
+
+export const GoogleFirebaseAppcheckV1ExchangeCustomTokenRequestSchema = t.Object(
+  {
+    customToken: t.Optional(
+      t.String({
+        description:
+          "Required. A custom token signed using your project's Admin SDK service account credentials.",
+      }),
+    ),
+  },
+  { description: 'Request message for the ExchangeCustomToken method.' },
+)
+
+export const GoogleFirebaseAppcheckV1ExchangeDebugTokenRequestSchema = t.Object(
+  {
+    debugToken: t.Optional(
+      t.String({
+        description:
+          'Required. A debug token secret. This string must match a debug token secret previously created using CreateDebugToken.',
+      }),
+    ),
+  },
+  { description: 'Request message for the ExchangeDebugToken method.' },
+)
+
+export const GoogleFirebaseAppcheckV1ExchangeDeviceCheckTokenRequestSchema = t.Object(
+  {
+    deviceToken: t.Optional(
+      t.String({
+        description:
+          "Required. The `device_token` as returned by Apple's client-side [DeviceCheck API](https://developer.apple.com/documentation/devicecheck/dcdevice). This is the base64 encoded `Data` (Swift) or `NSData` (ObjC) object.",
+      }),
+    ),
+  },
+  { description: 'Request message for the ExchangeDeviceCheckToken method.' },
+)
+
+export const GoogleFirebaseAppcheckV1ExchangePlayIntegrityTokenRequestSchema = t.Object(
+  {
+    playIntegrityToken: t.Optional(
+      t.String({
+        description:
+          'Required. The [integrity verdict response token from Play Integrity](https://developer.android.com/google/play/integrity/verdict#decrypt-verify) issued to your app.',
+      }),
+    ),
+  },
+  { description: 'Request message for the ExchangePlayIntegrityToken method.' },
+)
+
+export const GoogleFirebaseAppcheckV1ExchangeRecaptchaEnterpriseTokenRequestSchema = t.Object(
+  {
+    recaptchaEnterpriseToken: t.Optional(
+      t.String({
+        description:
+          'Required. The reCAPTCHA token as returned by the [reCAPTCHA Enterprise JavaScript API](https://cloud.google.com/recaptcha-enterprise/docs/instrument-web-pages).',
+      }),
+    ),
+  },
+  { description: 'Request message for the ExchangeRecaptchaEnterpriseToken method.' },
+)
+
+export const GoogleFirebaseAppcheckV1ExchangeRecaptchaV3TokenRequestSchema = t.Object(
+  {
+    recaptchaV3Token: t.Optional(
+      t.String({
+        description:
+          'Required. The reCAPTCHA token as returned by the [reCAPTCHA v3 JavaScript API](https://developers.google.com/recaptcha/docs/v3).',
+      }),
+    ),
+  },
+  { description: 'Request message for the ExchangeRecaptchaV3Token method.' },
+)
+
+export const GoogleFirebaseAppcheckV1ExchangeSafetyNetTokenRequestSchema = t.Object(
+  {
+    safetyNetToken: t.Optional(
+      t.String({
+        description:
+          'Required. The [SafetyNet attestation response](https://developer.android.com/training/safetynet/attestation#request-attestation-step) issued to your app.',
+      }),
+    ),
+  },
+  { description: 'Request message for the ExchangeSafetyNetToken method.' },
+)
+
+export const GoogleFirebaseAppcheckV1GenerateAppAttestChallengeRequestSchema = t.Object(
+  {},
+  { description: 'Request message for the GenerateAppAttestChallenge method.' },
+)
+
+export const GoogleFirebaseAppcheckV1GenerateAppAttestChallengeResponseSchema = t.Object(
+  {
+    challenge: t.Optional(
+      t.String({
+        format: 'byte',
+        description: 'A one-time use challenge for the client to pass to the App Attest API.',
+      }),
+    ),
+    ttl: t.Optional(
+      t.String({
+        description:
+          'The duration from the time this challenge is minted until its expiration. This field is intended to ease client-side token management, since the client may have clock skew, but is still able to accurately measure a duration.',
+      }),
+    ),
+  },
+  { description: 'Response message for the GenerateAppAttestChallenge method.' },
+)
+
+export const GoogleFirebaseAppcheckV1GeneratePlayIntegrityChallengeRequestSchema = t.Object(
+  {},
+  { description: 'Request message for the GeneratePlayIntegrityChallenge method.' },
+)
+
+export const GoogleFirebaseAppcheckV1GeneratePlayIntegrityChallengeResponseSchema = t.Object(
+  {
+    challenge: t.Optional(
+      t.String({
+        description:
+          'A one-time use [challenge](https://developer.android.com/google/play/integrity/verdict#protect-against-replay-attacks) for the client to pass to the Play Integrity API.',
+      }),
+    ),
+    ttl: t.Optional(
+      t.String({
+        description:
+          'The duration from the time this challenge is minted until its expiration. This field is intended to ease client-side token management, since the client may have clock skew, but is still able to accurately measure a duration.',
+      }),
+    ),
+  },
+  { description: 'Response message for the GeneratePlayIntegrityChallenge method.' },
+)
+
+export const GoogleFirebaseAppcheckV1ListDebugTokensResponseSchema = t.Object(
+  {
+    debugTokens: t.Optional(
+      t.Array(GoogleFirebaseAppcheckV1DebugTokenSchema, {
+        description: 'The DebugTokens retrieved.',
+      }),
+    ),
+    nextPageToken: t.Optional(
+      t.String({
+        description:
+          'If the result list is too large to fit in a single response, then a token is returned. If the string is empty or omitted, then this response is the last page of results. This token can be used in a subsequent call to ListDebugTokens to find the next group of DebugTokens. Page tokens are short-lived and should not be persisted.',
+      }),
+    ),
+  },
+  { description: 'Response message for the ListDebugTokens method.' },
+)
+
+export const GoogleFirebaseAppcheckV1ListServicesResponseSchema = t.Object(
+  {
+    nextPageToken: t.Optional(
+      t.String({
+        description:
+          'If the result list is too large to fit in a single response, then a token is returned. If the string is empty or omitted, then this response is the last page of results. This token can be used in a subsequent call to ListServices to find the next group of Services. Page tokens are short-lived and should not be persisted.',
+      }),
+    ),
+    services: t.Optional(
+      t.Array(GoogleFirebaseAppcheckV1ServiceSchema, { description: 'The Services retrieved.' }),
+    ),
+  },
+  { description: 'Response message for the ListServices method.' },
+)
+
+export const GoogleFirebaseAppcheckV1PublicJwkSchema = t.Object(
+  {
+    alg: t.Optional(
+      t.String({
+        description:
+          'See [section 4.4 of RFC 7517](https://tools.ietf.org/html/rfc7517#section-4.4).',
+      }),
+    ),
+    e: t.Optional(
+      t.String({
+        description:
+          'See [section 6.3.1.2 of RFC 7518](https://tools.ietf.org/html/rfc7518#section-6.3.1.2).',
+      }),
+    ),
+    kid: t.Optional(
+      t.String({
+        description:
+          'See [section 4.5 of RFC 7517](https://tools.ietf.org/html/rfc7517#section-4.5).',
+      }),
+    ),
+    kty: t.Optional(
+      t.String({
+        description:
+          'See [section 4.1 of RFC 7517](https://tools.ietf.org/html/rfc7517#section-4.1).',
+      }),
+    ),
+    n: t.Optional(
+      t.String({
+        description:
+          'See [section 6.3.1.1 of RFC 7518](https://tools.ietf.org/html/rfc7518#section-6.3.1.1).',
+      }),
+    ),
+    use: t.Optional(
+      t.String({
+        description:
+          'See [section 4.2 of RFC 7517](https://tools.ietf.org/html/rfc7517#section-4.2).',
+      }),
+    ),
+  },
+  {
+    description:
+      'A JWK as specified by [section 4 of RFC 7517](https://tools.ietf.org/html/rfc7517#section-4) and [section 6.3.1 of RFC 7518](https://tools.ietf.org/html/rfc7518#section-6.3.1).',
+  },
+)
+
+export const GoogleFirebaseAppcheckV1PublicJwkSetSchema = t.Object(
+  {
+    keys: t.Optional(
+      t.Array(GoogleFirebaseAppcheckV1PublicJwkSchema, {
+        description:
+          'The set of public keys. See [section 5.1 of RFC 7517](https://tools.ietf.org/html/rfc7517#section-5).',
+      }),
+    ),
+  },
+  {
+    description:
+      'The currently active set of public keys that can be used to verify App Check tokens. This object is a JWK set as specified by [section 5 of RFC 7517](https://tools.ietf.org/html/rfc7517#section-5). For security, the response **must not** be cached for longer than six hours.',
+  },
+)
+
+export const GoogleProtobufEmptySchema = t.Object(
+  {},
+  {
+    description:
+      'A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }',
+  },
+)

@@ -1,0 +1,63 @@
+import { Elysia } from 'elysia'
+import {
+  DescribeMaintenanceWindowsRequestSchema,
+  DescribeMaintenanceWindowsResultSchema,
+  InternalServerErrorSchema,
+  MaintenanceWindowCutoffSchema,
+  MaintenanceWindowDescriptionSchema,
+  MaintenanceWindowDurationHoursSchema,
+  MaintenanceWindowEnabledSchema,
+  MaintenanceWindowFilterSchema,
+  MaintenanceWindowFilterKeySchema,
+  MaintenanceWindowFilterListSchema,
+  MaintenanceWindowFilterValueSchema,
+  MaintenanceWindowFilterValuesSchema,
+  MaintenanceWindowIdSchema,
+  MaintenanceWindowIdentitySchema,
+  MaintenanceWindowIdentityListSchema,
+  MaintenanceWindowMaxResultsSchema,
+  MaintenanceWindowNameSchema,
+  MaintenanceWindowOffsetSchema,
+  MaintenanceWindowScheduleSchema,
+  MaintenanceWindowStringDateTimeSchema,
+  MaintenanceWindowTimezoneSchema,
+  NextTokenSchema,
+} from '../../components/schemas'
+import { XAmzTargetAmazonssmDescribemaintenancewindowsModel } from './model'
+
+export const xAmzTargetAmazonssmDescribemaintenancewindows = new Elysia()
+  .model({
+    DescribeMaintenanceWindowsRequest: DescribeMaintenanceWindowsRequestSchema,
+    DescribeMaintenanceWindowsResult: DescribeMaintenanceWindowsResultSchema,
+    InternalServerError: InternalServerErrorSchema,
+    MaintenanceWindowCutoff: MaintenanceWindowCutoffSchema,
+    MaintenanceWindowDescription: MaintenanceWindowDescriptionSchema,
+    MaintenanceWindowDurationHours: MaintenanceWindowDurationHoursSchema,
+    MaintenanceWindowEnabled: MaintenanceWindowEnabledSchema,
+    MaintenanceWindowFilter: MaintenanceWindowFilterSchema,
+    MaintenanceWindowFilterKey: MaintenanceWindowFilterKeySchema,
+    MaintenanceWindowFilterList: MaintenanceWindowFilterListSchema,
+    MaintenanceWindowFilterValue: MaintenanceWindowFilterValueSchema,
+    MaintenanceWindowFilterValues: MaintenanceWindowFilterValuesSchema,
+    MaintenanceWindowId: MaintenanceWindowIdSchema,
+    MaintenanceWindowIdentity: MaintenanceWindowIdentitySchema,
+    MaintenanceWindowIdentityList: MaintenanceWindowIdentityListSchema,
+    MaintenanceWindowMaxResults: MaintenanceWindowMaxResultsSchema,
+    MaintenanceWindowName: MaintenanceWindowNameSchema,
+    MaintenanceWindowOffset: MaintenanceWindowOffsetSchema,
+    MaintenanceWindowSchedule: MaintenanceWindowScheduleSchema,
+    MaintenanceWindowStringDateTime: MaintenanceWindowStringDateTimeSchema,
+    MaintenanceWindowTimezone: MaintenanceWindowTimezoneSchema,
+    NextToken: NextTokenSchema,
+  })
+  .post('/#X-Amz-Target=AmazonSSM.DescribeMaintenanceWindows', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetAmazonssmDescribemaintenancewindowsModel.DescribeMaintenanceWindowsQuery,
+    headers: XAmzTargetAmazonssmDescribemaintenancewindowsModel.DescribeMaintenanceWindowsHeaders,
+    body: 'DescribeMaintenanceWindowsRequest',
+    response: { 200: 'DescribeMaintenanceWindowsResult', 480: 'InternalServerError' },
+    detail: {
+      tags: [],
+      description: 'Retrieves the maintenance windows in an Amazon Web Services account.',
+      operationId: 'DescribeMaintenanceWindows',
+    },
+  })

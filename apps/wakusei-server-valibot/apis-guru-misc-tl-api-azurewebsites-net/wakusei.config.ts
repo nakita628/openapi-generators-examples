@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// API 2020-08-10_6-22, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/tl-api.azurewebsites.net/2020-08-10_6-22/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/tl-api.azurewebsites.net/2020-08-10_6-22/openapi.yaml', output: '.', mode: 'server', schema: 'valibot' })

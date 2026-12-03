@@ -1,0 +1,137 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import { GenericResponseSchema } from '../components'
+
+export const getRecordingsStorage = os
+  .route({
+    method: 'GET',
+    path: '/recordings/storage',
+    tags: ['Recordings'],
+    summary: 'Get Recordings Storage Usage',
+    description: '**Access:** Admin role required.',
+    successDescription: 'Successful Response',
+  })
+  .output(type('unknown'))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getRecordingsSummary = os
+  .route({
+    method: 'GET',
+    path: '/recordings/summary',
+    tags: ['Recordings'],
+    summary: 'All Recordings Summary',
+    description:
+      '**Access:** Any authenticated user.\n\nReturns true/false by day indicating if recordings exist',
+    successDescription: 'Successful Response',
+  })
+  .input(
+    type({
+      'timezone?': type('string'),
+      'cameras?': type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('unknown')
+            .pipe((data) => (data === 'null' ? null : data))
+            .to('null'),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+    }),
+  )
+  .output(type('unknown'))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getRecordingsUnavailable = os
+  .route({
+    method: 'GET',
+    path: '/recordings/unavailable',
+    tags: ['Recordings'],
+    summary: 'No Recordings',
+    description: '**Access:** Any authenticated user.\n\nGet time ranges with no recordings.',
+    successDescription: 'Successful Response',
+  })
+  .input(
+    type({
+      'cameras?': type('string'),
+      'before?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+          ? Number(data)
+          : Number.NaN
+        return Number.isFinite(value) ? value : ctx.error('a number')
+      }),
+      'after?': type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+          ? Number(data)
+          : Number.NaN
+        return Number.isFinite(value) ? value : ctx.error('a number')
+      }),
+      'scale?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1'),
+    }),
+  )
+  .output(type('unknown[]'))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteRecordingsStartStartEndEnd = os
+  .route({
+    method: 'DELETE',
+    path: '/recordings/start/{start}/end/{end}',
+    tags: ['Recordings'],
+    summary: 'Delete recordings',
+    description:
+      '**Access:** Admin role required.\n\nDeletes recordings within the specified time range.\n    Recordings can be filtered by cameras and kept based on motion, objects, or audio attributes.',
+    successDescription: 'Successful Response',
+  })
+  .input(
+    type({
+      start: type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+            ? Number(data)
+            : Number.NaN
+          return Number.isFinite(value) ? value : ctx.error('a number')
+        })
+        .describe('Start timestamp (unix)'),
+      end: type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+            ? Number(data)
+            : Number.NaN
+          return Number.isFinite(value) ? value : ctx.error('a number')
+        })
+        .describe('End timestamp (unix)'),
+      'keep?': type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('unknown')
+            .pipe((data) => (data === 'null' ? null : data))
+            .to('null'),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      'cameras?': type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('unknown')
+            .pipe((data) => (data === 'null' ? null : data))
+            .to('null'),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+    }),
+  )
+  .output(GenericResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

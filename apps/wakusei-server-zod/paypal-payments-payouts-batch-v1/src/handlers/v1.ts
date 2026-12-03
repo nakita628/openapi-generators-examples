@@ -1,0 +1,88 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import {
+  CreatePayoutRequestSchema,
+  PayoutBatchSchema,
+  PayoutItemSchema,
+  PayoutSchema,
+} from '../components'
+
+export const postV1PaymentsPayouts = os
+  .route({
+    method: 'POST',
+    path: '/v1/payments/payouts',
+    tags: ['payouts'],
+    summary: 'Create batch payout',
+    description:
+      'Creates a batch payout. In the JSON request body, pass a `sender_batch_header` and an `items` array. The `sender_batch_header` defines how to handle the payout. The `items` array defines the payout items.<br/>You can make payouts to one or more recipients.<blockquote><strong>Notes:</strong> <ul><li><p>PayPal does not process duplicate payouts. If you specify a <code>sender_batch_id</code> that was used in the last 30 days, the API rejects the request with an error message that shows the duplicate <code>sender_batch_id</code> and includes a HATEOAS link to the original payout with the same <code>sender_batch_id</code>.</p><p>If you receive an HTTP <code>5<i>nn</i></code> status code, you can safely retry the request with the same <code>sender_batch_id</code>.</p></li><li><p>The Payouts API does not support build notation (BN) codes. In a future Payouts release, you can optionally provide BN codes in the <code>PayPal-Partner-Attribution-Id</code> request header.</p><p>For information about the <code>PayPal-Partner-Attribution-Id</code> header, see <a href="/api/rest/requests/#http-request-headers">HTTP request headers</a>. To learn about or request a BN code, contact your partner manager or see <a href="https://www.paypal.com/us/webapps/mpp/partner-program">PayPal Partner Program</a>.</p></li></ul></blockquote>',
+    successStatus: 201,
+    successDescription:
+      'A successful request returns the HTTP <code>201 Created</code> status code and a JSON response body that shows the ID for the payout and payout details. To show payout status, use the <code>payout_batch_id</code> value that appears in the response. If the initial scan that checks for syntax errors, missing or duplicated keywords, and more succeeds, the <code>batch_status</code> is <code>PENDING</code>. The initial scan checks for syntax errors and missing or duplicated keywords. The API does not immediately validate some payout item values, such as the receiver phone numbers.',
+  })
+  .input(CreatePayoutRequestSchema)
+  .output(PayoutSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1PaymentsPayoutsId = os
+  .route({
+    method: 'GET',
+    path: '/v1/payments/payouts/{id}',
+    tags: ['payouts'],
+    summary: 'Show payout batch details',
+    description:
+      'Shows the latest status of a batch payout. Includes the transaction status and other data for individual payout items.',
+    successDescription:
+      'A successful request returns the HTTP `200 OK` status code and a JSON response body that shows batch payout details.',
+  })
+  .input(
+    z.object({
+      id: z.string().regex(/^.*$/).min(1).max(1000),
+      fields: z.string().regex(/^.*$/).min(1).max(1000).exactOptional(),
+      page: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(0).max(1000),
+        )
+        .default(1)
+        .exactOptional(),
+      page_size: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(0).max(1000),
+        )
+        .exactOptional(),
+      total_required: z.stringbool().default(false).exactOptional(),
+    }),
+  )
+  .output(PayoutBatchSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1PaymentsPayoutsItemPayoutItemId = os
+  .route({
+    method: 'GET',
+    path: '/v1/payments/payouts-item/{payout_item_id}',
+    tags: ['payouts-item'],
+    summary: 'Show payout item details',
+    description:
+      'Shows details for a payout item, by ID. A <code>payout_item_id</code> helps you identify denied payments. If a payment is denied, you can use the <code>payout_item_id</code> to identify the payment even if it lacks a <code>transaction_id</code>.',
+    successDescription:
+      'A successful request returns the HTTP <code>200 OK</code> status code and a JSON response body with a <code>payout_item_details</code> object, which contains data about a payout item including the transaction status.',
+  })
+  .input(z.object({ payout_item_id: z.string().regex(/^.*$/).min(1).max(32) }))
+  .output(PayoutItemSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1PaymentsPayoutsItemPayoutItemIdCancel = os
+  .route({
+    method: 'POST',
+    path: '/v1/payments/payouts-item/{payout_item_id}/cancel',
+    tags: ['payouts-item'],
+    summary: 'Cancel unclaimed payout item',
+    description:
+      'Cancels an unclaimed payout item, by ID. If no one claims the unclaimed item within 30 days, the API automatically returns the funds to the sender. Use this call to cancel the unclaimed item before the automatic 30-day refund. You can cancel payout items with a <code>transaction_status</code> of <code>UNCLAIMED</code>.',
+    successDescription:
+      'A successful request returns the HTTP `200 OK` status code with a JSON response body that shows payout item details.',
+  })
+  .input(z.object({ payout_item_id: z.string().regex(/^.*$/).min(1).max(32) }))
+  .output(PayoutItemSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -1,0 +1,14 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import { ListServicesOutputSchema } from '../components'
+
+export const postXAmzTargetAwsProton20200720ListServices = os
+  .route({
+    method: 'POST',
+    path: '/#X-Amz-Target=AwsProton20200720.ListServices',
+    description: 'List services with summaries of detail data.',
+    successDescription: 'Success',
+  })
+  .input(v.object({ maxResults: v.optional(v.string()), nextToken: v.optional(v.string()) }))
+  .output(ListServicesOutputSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -1,0 +1,139 @@
+import { Hono } from 'hono'
+import { tbValidator } from '@hono/typebox-validator'
+import { Type, Codec } from 'typebox'
+
+export const accountInfoHandler = new Hono()
+  .get(
+    '/account-info/2026-09/activity/audit-logs',
+    tbValidator(
+      'query',
+      Type.Object({
+        actingUserId: Type.Optional(
+          Type.Array(
+            Codec(
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
+              .Decode((value) => Number(value))
+              .Encode((value) => String(value)),
+            { examples: [null] },
+          ),
+        ),
+        after: Type.Optional(Type.String({ examples: [null] })),
+        fillFinalTimestamp: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        limit: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        occurredAfter: Type.Optional(Type.String({ format: 'date-time', examples: [null] })),
+        occurredBefore: Type.Optional(Type.String({ format: 'date-time', examples: [null] })),
+        sort: Type.Optional(Type.Array(Type.String({ examples: [null] }), { examples: [null] })),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/account-info/2026-09/activity/login',
+    tbValidator(
+      'query',
+      Type.Object({
+        after: Type.Optional(Type.String({ examples: [null] })),
+        limit: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        userId: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/account-info/2026-09/activity/security',
+    tbValidator(
+      'query',
+      Type.Object({
+        after: Type.Optional(Type.String({ examples: [null] })),
+        fromTimestamp: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        limit: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        toTimestamp: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        userId: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

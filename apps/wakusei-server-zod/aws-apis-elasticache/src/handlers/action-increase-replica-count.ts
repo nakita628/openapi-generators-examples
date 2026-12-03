@@ -1,0 +1,44 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import { ConfigureShardSchema } from '../components'
+
+export const getActionIncreaseReplicaCount = os
+  .route({
+    method: 'GET',
+    path: '/#Action=IncreaseReplicaCount',
+    description:
+      'Dynamically increases the number of replicas in a Redis (cluster mode disabled) replication group or the number of replica nodes in one or more node groups (shards) of a Redis (cluster mode enabled) replication group. This operation is performed with no cluster down time.',
+    successDescription: 'Success',
+  })
+  .input(
+    z.object({
+      ReplicationGroupId: z.string(),
+      NewReplicaCount: z
+        .preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        )
+        .exactOptional(),
+      ReplicaConfiguration: z
+        .preprocess(
+          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+          z.array(z.intersection(ConfigureShardSchema, z.any())),
+        )
+        .exactOptional(),
+      ApplyImmediately: z.stringbool(),
+      Action: z.literal('IncreaseReplicaCount'),
+      Version: z.literal('2015-02-02'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postActionIncreaseReplicaCount = os
+  .route({
+    method: 'POST',
+    path: '/#Action=IncreaseReplicaCount',
+    description:
+      'Dynamically increases the number of replicas in a Redis (cluster mode disabled) replication group or the number of replica nodes in one or more node groups (shards) of a Redis (cluster mode enabled) replication group. This operation is performed with no cluster down time.',
+    successDescription: 'Success',
+  })
+  .input(z.object({ Action: z.literal('IncreaseReplicaCount'), Version: z.literal('2015-02-02') }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

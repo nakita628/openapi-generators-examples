@@ -1,0 +1,28 @@
+import { oc } from '@orpc/contract'
+import { type } from 'arktype'
+import { ConsentArtifactSchemaSchema } from './components'
+
+export const contract = {
+  postNncerCertificate: oc
+    .route({
+      method: 'POST',
+      path: '/nncer/certificate',
+      tags: ['APIs'],
+      summary: 'Non-Encumbrance Certificate',
+      description: 'API to verify Non-Encumbrance Certificate.',
+      successDescription:
+        'The certificate data in response body in PDF, XML or JSON format as requested in format parameter.',
+    })
+    .input(
+      type({
+        'certificateParameters?': type({
+          RefNo: type('string').describe('Application Reference No'),
+        }),
+        'consentArtifact?': ConsentArtifactSchemaSchema,
+        format: type("'pdf'").describe('The format of the certificate in response.'),
+        txnId: type('string.uuid').describe(
+          'A unique transaction id for this request in UUID format. It is used for tracking the request.',
+        ),
+      }),
+    ),
+}

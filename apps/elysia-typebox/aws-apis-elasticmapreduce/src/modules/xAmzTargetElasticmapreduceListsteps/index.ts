@@ -1,0 +1,72 @@
+import { Elysia } from 'elysia'
+import {
+  ActionOnFailureSchema,
+  ClusterIdSchema,
+  DateSchema,
+  FailureDetailsSchema,
+  HadoopStepConfigSchema,
+  InternalServerExceptionSchema,
+  InvalidRequestExceptionSchema,
+  ListStepsInputSchema,
+  ListStepsOutputSchema,
+  MarkerSchema,
+  StepIdSchema,
+  StepStateSchema,
+  StepStateChangeReasonSchema,
+  StepStateChangeReasonCodeSchema,
+  StepStateListSchema,
+  StepStatusSchema,
+  StepSummarySchema,
+  StepSummaryListSchema,
+  StepTimelineSchema,
+  StringSchema,
+  StringListSchema,
+  StringMapSchema,
+  XmlStringSchema,
+  XmlStringListSchema,
+} from '../../components/schemas'
+import { XAmzTargetElasticmapreduceListstepsModel } from './model'
+
+export const xAmzTargetElasticmapreduceListsteps = new Elysia()
+  .model({
+    ActionOnFailure: ActionOnFailureSchema,
+    ClusterId: ClusterIdSchema,
+    Date: DateSchema,
+    FailureDetails: FailureDetailsSchema,
+    HadoopStepConfig: HadoopStepConfigSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    ListStepsInput: ListStepsInputSchema,
+    ListStepsOutput: ListStepsOutputSchema,
+    Marker: MarkerSchema,
+    StepId: StepIdSchema,
+    StepState: StepStateSchema,
+    StepStateChangeReason: StepStateChangeReasonSchema,
+    StepStateChangeReasonCode: StepStateChangeReasonCodeSchema,
+    StepStateList: StepStateListSchema,
+    StepStatus: StepStatusSchema,
+    StepSummary: StepSummarySchema,
+    StepSummaryList: StepSummaryListSchema,
+    StepTimeline: StepTimelineSchema,
+    String: StringSchema,
+    StringList: StringListSchema,
+    StringMap: StringMapSchema,
+    XmlString: XmlStringSchema,
+    XmlStringList: XmlStringListSchema,
+  })
+  .post('/#X-Amz-Target=ElasticMapReduce.ListSteps', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetElasticmapreduceListstepsModel.ListStepsQuery,
+    headers: XAmzTargetElasticmapreduceListstepsModel.ListStepsHeaders,
+    body: 'ListStepsInput',
+    response: {
+      200: 'ListStepsOutput',
+      480: 'InternalServerException',
+      481: 'InvalidRequestException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Provides a list of steps for the cluster in reverse order unless you specify <code>stepIds</code> with the request or filter by <code>StepStates</code>. You can specify a maximum of 10 <code>stepIDs</code>. The CLI automatically paginates results to return a list greater than 50 steps. To return more than 50 steps using the CLI, specify a <code>Marker</code>, which is a pagination token that indicates the next set of steps to retrieve.',
+      operationId: 'ListSteps',
+    },
+  })

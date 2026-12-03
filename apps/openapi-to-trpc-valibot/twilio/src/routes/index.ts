@@ -1,5 +1,5 @@
 import { initTRPC } from '@trpc/server'
-import { _20100401Router } from './_20100401'
+import { _20100401Router } from './20100401'
 
 const t = initTRPC.create()
 

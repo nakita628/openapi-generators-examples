@@ -439,6 +439,7 @@ export const lobbiesHandler = new Hono()
           limit: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 200 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -500,6 +501,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', minimum: 0, maximum: 16777215 }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -551,6 +553,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer' }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -564,6 +567,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer' }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -578,6 +582,11 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        maximum: 2147483647,
+                                      }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -627,6 +636,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer' }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -640,6 +650,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer' }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -654,6 +665,11 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        maximum: 2147483647,
+                                      }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -767,6 +783,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer' }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -780,6 +797,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer' }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -794,6 +812,11 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        maximum: 2147483647,
+                                      }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -993,6 +1016,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [1] }),
                             v.transform((input) => Number(input)),
                             v.literal(1),
                           ),
@@ -1002,6 +1026,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [2] }),
                             v.transform((input) => Number(input)),
                             v.literal(2),
                           ),
@@ -1011,6 +1036,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [3] }),
                             v.transform((input) => Number(input)),
                             v.literal(3),
                           ),
@@ -1020,6 +1046,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [4] }),
                             v.transform((input) => Number(input)),
                             v.literal(4),
                           ),
@@ -1029,6 +1056,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [5] }),
                             v.transform((input) => Number(input)),
                             v.literal(5),
                           ),
@@ -1038,6 +1066,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [6] }),
                             v.transform((input) => Number(input)),
                             v.literal(6),
                           ),
@@ -1047,6 +1076,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [7] }),
                             v.transform((input) => Number(input)),
                             v.literal(7),
                           ),
@@ -1056,6 +1086,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [8] }),
                             v.transform((input) => Number(input)),
                             v.literal(8),
                           ),
@@ -1065,6 +1096,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [9] }),
                             v.transform((input) => Number(input)),
                             v.literal(9),
                           ),
@@ -1074,6 +1106,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [10] }),
                             v.transform((input) => Number(input)),
                             v.literal(10),
                           ),
@@ -1083,6 +1116,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [11] }),
                             v.transform((input) => Number(input)),
                             v.literal(11),
                           ),
@@ -1092,6 +1126,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [12] }),
                             v.transform((input) => Number(input)),
                             v.literal(12),
                           ),
@@ -1101,6 +1136,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [13] }),
                             v.transform((input) => Number(input)),
                             v.literal(13),
                           ),
@@ -1110,6 +1146,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [14] }),
                             v.transform((input) => Number(input)),
                             v.literal(14),
                           ),
@@ -1119,6 +1156,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [17] }),
                             v.transform((input) => Number(input)),
                             v.literal(17),
                           ),
@@ -1128,6 +1166,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [18] }),
                             v.transform((input) => Number(input)),
                             v.literal(18),
                           ),
@@ -1137,6 +1176,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [19] }),
                             v.transform((input) => Number(input)),
                             v.literal(19),
                           ),
@@ -1146,6 +1186,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [21] }),
                             v.transform((input) => Number(input)),
                             v.literal(21),
                           ),
@@ -1155,6 +1196,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [22] }),
                             v.transform((input) => Number(input)),
                             v.literal(22),
                           ),
@@ -1164,6 +1206,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [23] }),
                             v.transform((input) => Number(input)),
                             v.literal(23),
                           ),
@@ -1178,6 +1221,7 @@ export const lobbiesHandler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -1201,6 +1245,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [1] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(1),
                                   ),
@@ -1210,6 +1255,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [2] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(2),
                                   ),
@@ -1219,6 +1265,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [3] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(3),
                                   ),
@@ -1230,6 +1277,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [4] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(4),
                                   ),
@@ -1239,6 +1287,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [5] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(5),
                                   ),
@@ -1248,6 +1297,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [6] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(6),
                                   ),
@@ -1257,6 +1307,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [7] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(7),
                                   ),
@@ -1266,6 +1317,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [8] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(8),
                                   ),
@@ -1275,6 +1327,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [9] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(9),
                                   ),
@@ -1284,6 +1337,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [10] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(10),
                                   ),
@@ -1293,6 +1347,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [11] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(11),
                                   ),
@@ -1302,6 +1357,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [12] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(12),
                                   ),
@@ -1311,6 +1367,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [13] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(13),
                                   ),
@@ -1320,6 +1377,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [14] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(14),
                                   ),
@@ -1329,6 +1387,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [17] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(17),
                                   ),
@@ -1338,6 +1397,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [18] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(18),
                                   ),
@@ -1347,6 +1407,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [19] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(19),
                                   ),
@@ -1356,6 +1417,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [21] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(21),
                                   ),
@@ -1365,6 +1427,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [22] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(22),
                                   ),
@@ -1374,6 +1437,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [23] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(23),
                                   ),
@@ -1388,6 +1452,11 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        maximum: 2147483647,
+                                      }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -1407,36 +1476,42 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [1] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(1),
                                 ),
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [2] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(2),
                                 ),
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [3] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(3),
                                 ),
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [4] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(4),
                                 ),
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [5] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(5),
                                 ),
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [6] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(6),
                                 ),
@@ -1525,6 +1600,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [1] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(1),
                                   ),
@@ -1534,6 +1610,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [2] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(2),
                                   ),
@@ -1543,6 +1620,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [3] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(3),
                                   ),
@@ -1554,6 +1632,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [4] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(4),
                                   ),
@@ -1563,6 +1642,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [5] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(5),
                                   ),
@@ -1572,6 +1652,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [6] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(6),
                                   ),
@@ -1581,6 +1662,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [7] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(7),
                                   ),
@@ -1590,6 +1672,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [8] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(8),
                                   ),
@@ -1599,6 +1682,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [9] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(9),
                                   ),
@@ -1608,6 +1692,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [10] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(10),
                                   ),
@@ -1617,6 +1702,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [11] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(11),
                                   ),
@@ -1626,6 +1712,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [12] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(12),
                                   ),
@@ -1635,6 +1722,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [13] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(13),
                                   ),
@@ -1644,6 +1732,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [14] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(14),
                                   ),
@@ -1653,6 +1742,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [17] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(17),
                                   ),
@@ -1662,6 +1752,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [18] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(18),
                                   ),
@@ -1671,6 +1762,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [19] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(19),
                                   ),
@@ -1680,6 +1772,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [21] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(21),
                                   ),
@@ -1689,6 +1782,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [22] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(22),
                                   ),
@@ -1698,6 +1792,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [23] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(23),
                                   ),
@@ -1712,6 +1807,11 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        maximum: 2147483647,
+                                      }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -1738,6 +1838,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', minimum: 0, maximum: 25 }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -1755,6 +1856,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', minimum: 1, maximum: 25 }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -1834,6 +1936,7 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({ type: 'integer', enum: [1] }),
                                               v.transform((input) => Number(input)),
                                               v.literal(1),
                                             ),
@@ -1843,6 +1946,7 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({ type: 'integer', enum: [3] }),
                                               v.transform((input) => Number(input)),
                                               v.literal(3),
                                             ),
@@ -1854,6 +1958,7 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({ type: 'integer', enum: [0] }),
                                               v.transform((input) => Number(input)),
                                               v.literal(0),
                                             ),
@@ -1863,6 +1968,7 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({ type: 'integer', enum: [2] }),
                                               v.transform((input) => Number(input)),
                                               v.literal(2),
                                             ),
@@ -1872,6 +1978,7 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({ type: 'integer', enum: [4] }),
                                               v.transform((input) => Number(input)),
                                               v.literal(4),
                                             ),
@@ -1883,6 +1990,7 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({ type: 'integer', enum: [5] }),
                                               v.transform((input) => Number(input)),
                                               v.literal(5),
                                             ),
@@ -1894,6 +2002,7 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({ type: 'integer', enum: [10] }),
                                               v.transform((input) => Number(input)),
                                               v.literal(10),
                                             ),
@@ -1905,6 +2014,7 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({ type: 'integer', enum: [11] }),
                                               v.transform((input) => Number(input)),
                                               v.literal(11),
                                             ),
@@ -1916,6 +2026,7 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({ type: 'integer', enum: [12] }),
                                               v.transform((input) => Number(input)),
                                               v.literal(12),
                                             ),
@@ -1927,6 +2038,7 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({ type: 'integer', enum: [13] }),
                                               v.transform((input) => Number(input)),
                                               v.literal(13),
                                             ),
@@ -1938,6 +2050,7 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({ type: 'integer', enum: [14] }),
                                               v.transform((input) => Number(input)),
                                               v.literal(14),
                                             ),
@@ -1949,6 +2062,7 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({ type: 'integer', enum: [15] }),
                                               v.transform((input) => Number(input)),
                                               v.literal(15),
                                             ),
@@ -1968,6 +2082,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [1] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(1),
                                   ),
@@ -1977,6 +2092,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [2] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(2),
                                   ),
@@ -1986,6 +2102,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [3] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(3),
                                   ),
@@ -1997,6 +2114,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [4] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(4),
                                   ),
@@ -2006,6 +2124,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [5] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(5),
                                   ),
@@ -2015,6 +2134,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [6] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(6),
                                   ),
@@ -2024,6 +2144,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [7] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(7),
                                   ),
@@ -2033,6 +2154,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [8] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(8),
                                   ),
@@ -2042,6 +2164,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [9] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(9),
                                   ),
@@ -2051,6 +2174,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [10] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(10),
                                   ),
@@ -2060,6 +2184,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [11] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(11),
                                   ),
@@ -2069,6 +2194,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [12] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(12),
                                   ),
@@ -2078,6 +2204,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [13] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(13),
                                   ),
@@ -2087,6 +2214,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [14] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(14),
                                   ),
@@ -2096,6 +2224,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [17] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(17),
                                   ),
@@ -2105,6 +2234,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [18] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(18),
                                   ),
@@ -2114,6 +2244,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [19] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(19),
                                   ),
@@ -2123,6 +2254,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [21] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(21),
                                   ),
@@ -2132,6 +2264,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [22] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(22),
                                   ),
@@ -2141,6 +2274,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [23] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(23),
                                   ),
@@ -2155,6 +2289,11 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        maximum: 2147483647,
+                                      }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -2181,6 +2320,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', minimum: 0, maximum: 25 }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -2198,6 +2338,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', minimum: 1, maximum: 25 }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -2271,6 +2412,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [1] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(1),
                                   ),
@@ -2280,6 +2422,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [2] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(2),
                                   ),
@@ -2289,6 +2432,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [3] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(3),
                                   ),
@@ -2300,6 +2444,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [4] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(4),
                                   ),
@@ -2309,6 +2454,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [5] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(5),
                                   ),
@@ -2318,6 +2464,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [6] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(6),
                                   ),
@@ -2327,6 +2474,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [7] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(7),
                                   ),
@@ -2336,6 +2484,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [8] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(8),
                                   ),
@@ -2345,6 +2494,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [9] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(9),
                                   ),
@@ -2354,6 +2504,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [10] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(10),
                                   ),
@@ -2363,6 +2514,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [11] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(11),
                                   ),
@@ -2372,6 +2524,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [12] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(12),
                                   ),
@@ -2381,6 +2534,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [13] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(13),
                                   ),
@@ -2390,6 +2544,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [14] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(14),
                                   ),
@@ -2399,6 +2554,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [17] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(17),
                                   ),
@@ -2408,6 +2564,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [18] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(18),
                                   ),
@@ -2417,6 +2574,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [19] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(19),
                                   ),
@@ -2426,6 +2584,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [21] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(21),
                                   ),
@@ -2435,6 +2594,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [22] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(22),
                                   ),
@@ -2444,6 +2604,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [23] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(23),
                                   ),
@@ -2458,6 +2619,11 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        maximum: 2147483647,
+                                      }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -2484,6 +2650,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', minimum: 0, maximum: 25 }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -2501,6 +2668,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', minimum: 1, maximum: 25 }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -2569,6 +2737,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [1] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(1),
                                   ),
@@ -2578,6 +2747,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [2] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(2),
                                   ),
@@ -2587,6 +2757,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [3] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(3),
                                   ),
@@ -2598,6 +2769,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [4] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(4),
                                   ),
@@ -2607,6 +2779,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [5] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(5),
                                   ),
@@ -2616,6 +2789,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [6] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(6),
                                   ),
@@ -2625,6 +2799,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [7] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(7),
                                   ),
@@ -2634,6 +2809,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [8] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(8),
                                   ),
@@ -2643,6 +2819,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [9] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(9),
                                   ),
@@ -2652,6 +2829,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [10] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(10),
                                   ),
@@ -2661,6 +2839,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [11] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(11),
                                   ),
@@ -2670,6 +2849,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [12] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(12),
                                   ),
@@ -2679,6 +2859,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [13] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(13),
                                   ),
@@ -2688,6 +2869,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [14] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(14),
                                   ),
@@ -2697,6 +2879,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [17] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(17),
                                   ),
@@ -2706,6 +2889,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [18] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(18),
                                   ),
@@ -2715,6 +2899,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [19] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(19),
                                   ),
@@ -2724,6 +2909,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [21] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(21),
                                   ),
@@ -2733,6 +2919,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [22] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(22),
                                   ),
@@ -2742,6 +2929,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [23] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(23),
                                   ),
@@ -2756,6 +2944,11 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        maximum: 2147483647,
+                                      }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -2782,6 +2975,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', minimum: 0, maximum: 25 }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -2799,6 +2993,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', minimum: 1, maximum: 25 }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -2931,6 +3126,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [1] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(1),
                                   ),
@@ -2940,6 +3136,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [2] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(2),
                                   ),
@@ -2949,6 +3146,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [3] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(3),
                                   ),
@@ -2960,6 +3158,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [4] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(4),
                                   ),
@@ -2969,6 +3168,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [5] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(5),
                                   ),
@@ -2978,6 +3178,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [6] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(6),
                                   ),
@@ -2987,6 +3188,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [7] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(7),
                                   ),
@@ -2996,6 +3198,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [8] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(8),
                                   ),
@@ -3005,6 +3208,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [9] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(9),
                                   ),
@@ -3014,6 +3218,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [10] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(10),
                                   ),
@@ -3023,6 +3228,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [11] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(11),
                                   ),
@@ -3032,6 +3238,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [12] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(12),
                                   ),
@@ -3041,6 +3248,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [13] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(13),
                                   ),
@@ -3050,6 +3258,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [14] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(14),
                                   ),
@@ -3059,6 +3268,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [17] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(17),
                                   ),
@@ -3068,6 +3278,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [18] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(18),
                                   ),
@@ -3077,6 +3288,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [19] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(19),
                                   ),
@@ -3086,6 +3298,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [21] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(21),
                                   ),
@@ -3095,6 +3308,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [22] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(22),
                                   ),
@@ -3104,6 +3318,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [23] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(23),
                                   ),
@@ -3118,6 +3333,11 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        maximum: 2147483647,
+                                      }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -3144,6 +3364,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', minimum: 0, maximum: 25 }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -3161,6 +3382,7 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', minimum: 1, maximum: 25 }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -3235,6 +3457,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [1] }),
                             v.transform((input) => Number(input)),
                             v.literal(1),
                           ),
@@ -3244,6 +3467,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [2] }),
                             v.transform((input) => Number(input)),
                             v.literal(2),
                           ),
@@ -3253,6 +3477,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [3] }),
                             v.transform((input) => Number(input)),
                             v.literal(3),
                           ),
@@ -3262,6 +3487,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [4] }),
                             v.transform((input) => Number(input)),
                             v.literal(4),
                           ),
@@ -3271,6 +3497,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [5] }),
                             v.transform((input) => Number(input)),
                             v.literal(5),
                           ),
@@ -3280,6 +3507,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [6] }),
                             v.transform((input) => Number(input)),
                             v.literal(6),
                           ),
@@ -3289,6 +3517,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [7] }),
                             v.transform((input) => Number(input)),
                             v.literal(7),
                           ),
@@ -3298,6 +3527,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [8] }),
                             v.transform((input) => Number(input)),
                             v.literal(8),
                           ),
@@ -3307,6 +3537,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [9] }),
                             v.transform((input) => Number(input)),
                             v.literal(9),
                           ),
@@ -3316,6 +3547,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [10] }),
                             v.transform((input) => Number(input)),
                             v.literal(10),
                           ),
@@ -3325,6 +3557,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [11] }),
                             v.transform((input) => Number(input)),
                             v.literal(11),
                           ),
@@ -3334,6 +3567,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [12] }),
                             v.transform((input) => Number(input)),
                             v.literal(12),
                           ),
@@ -3343,6 +3577,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [13] }),
                             v.transform((input) => Number(input)),
                             v.literal(13),
                           ),
@@ -3352,6 +3587,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [14] }),
                             v.transform((input) => Number(input)),
                             v.literal(14),
                           ),
@@ -3361,6 +3597,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [17] }),
                             v.transform((input) => Number(input)),
                             v.literal(17),
                           ),
@@ -3370,6 +3607,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [18] }),
                             v.transform((input) => Number(input)),
                             v.literal(18),
                           ),
@@ -3379,6 +3617,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [19] }),
                             v.transform((input) => Number(input)),
                             v.literal(19),
                           ),
@@ -3388,6 +3627,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [21] }),
                             v.transform((input) => Number(input)),
                             v.literal(21),
                           ),
@@ -3397,6 +3637,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [22] }),
                             v.transform((input) => Number(input)),
                             v.literal(22),
                           ),
@@ -3406,6 +3647,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [23] }),
                             v.transform((input) => Number(input)),
                             v.literal(23),
                           ),
@@ -3420,6 +3662,7 @@ export const lobbiesHandler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -3438,6 +3681,7 @@ export const lobbiesHandler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer', minimum: 0, maximum: 16777215 }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -3460,6 +3704,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [1] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(1),
                                   ),
@@ -3469,6 +3714,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [2] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(2),
                                   ),
@@ -3478,6 +3724,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [3] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(3),
                                   ),
@@ -3489,6 +3736,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [4] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(4),
                                   ),
@@ -3498,6 +3746,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [5] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(5),
                                   ),
@@ -3507,6 +3756,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [6] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(6),
                                   ),
@@ -3516,6 +3766,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [7] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(7),
                                   ),
@@ -3525,6 +3776,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [8] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(8),
                                   ),
@@ -3534,6 +3786,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [9] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(9),
                                   ),
@@ -3543,6 +3796,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [10] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(10),
                                   ),
@@ -3552,6 +3806,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [11] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(11),
                                   ),
@@ -3561,6 +3816,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [12] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(12),
                                   ),
@@ -3570,6 +3826,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [13] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(13),
                                   ),
@@ -3579,6 +3836,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [14] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(14),
                                   ),
@@ -3588,6 +3846,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [17] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(17),
                                   ),
@@ -3597,6 +3856,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [18] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(18),
                                   ),
@@ -3606,6 +3866,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [19] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(19),
                                   ),
@@ -3615,6 +3876,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [21] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(21),
                                   ),
@@ -3624,6 +3886,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [22] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(22),
                                   ),
@@ -3633,6 +3896,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [23] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(23),
                                   ),
@@ -3647,6 +3911,11 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        maximum: 2147483647,
+                                      }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -3670,6 +3939,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [1] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(1),
                                           ),
@@ -3679,6 +3949,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [2] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(2),
                                           ),
@@ -3688,6 +3959,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [3] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(3),
                                           ),
@@ -3699,6 +3971,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [4] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(4),
                                           ),
@@ -3708,6 +3981,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [5] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(5),
                                           ),
@@ -3717,6 +3991,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [6] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(6),
                                           ),
@@ -3726,6 +4001,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [7] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(7),
                                           ),
@@ -3737,6 +4013,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [8] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(8),
                                           ),
@@ -3746,6 +4023,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [9] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(9),
                                           ),
@@ -3755,6 +4033,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [10] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(10),
                                           ),
@@ -3764,6 +4043,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [11] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(11),
                                           ),
@@ -3773,6 +4053,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [12] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(12),
                                           ),
@@ -3782,6 +4063,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [13] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(13),
                                           ),
@@ -3791,6 +4073,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [14] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(14),
                                           ),
@@ -3800,6 +4083,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [17] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(17),
                                           ),
@@ -3809,6 +4093,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [18] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(18),
                                           ),
@@ -3818,6 +4103,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [19] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(19),
                                           ),
@@ -3827,6 +4113,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [21] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(21),
                                           ),
@@ -3836,6 +4123,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [22] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(22),
                                           ),
@@ -3845,6 +4133,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [23] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(23),
                                           ),
@@ -3859,6 +4148,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 0,
+                                                maximum: 2147483647,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -3882,36 +4176,42 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [1] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(1),
                                         ),
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [2] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(2),
                                         ),
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [3] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(3),
                                         ),
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [4] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(4),
                                         ),
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [5] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(5),
                                         ),
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [6] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(6),
                                         ),
@@ -4006,6 +4306,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [1] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(1),
                                           ),
@@ -4015,6 +4316,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [2] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(2),
                                           ),
@@ -4024,6 +4326,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [3] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(3),
                                           ),
@@ -4035,6 +4338,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [4] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(4),
                                           ),
@@ -4044,6 +4348,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [5] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(5),
                                           ),
@@ -4053,6 +4358,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [6] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(6),
                                           ),
@@ -4062,6 +4368,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [7] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(7),
                                           ),
@@ -4073,6 +4380,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [8] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(8),
                                           ),
@@ -4082,6 +4390,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [9] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(9),
                                           ),
@@ -4091,6 +4400,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [10] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(10),
                                           ),
@@ -4100,6 +4410,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [11] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(11),
                                           ),
@@ -4109,6 +4420,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [12] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(12),
                                           ),
@@ -4118,6 +4430,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [13] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(13),
                                           ),
@@ -4127,6 +4440,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [14] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(14),
                                           ),
@@ -4136,6 +4450,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [17] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(17),
                                           ),
@@ -4145,6 +4460,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [18] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(18),
                                           ),
@@ -4154,6 +4470,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [19] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(19),
                                           ),
@@ -4163,6 +4480,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [21] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(21),
                                           ),
@@ -4172,6 +4490,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [22] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(22),
                                           ),
@@ -4181,6 +4500,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [23] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(23),
                                           ),
@@ -4195,6 +4515,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 0,
+                                                maximum: 2147483647,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -4221,6 +4546,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 0,
+                                                maximum: 25,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -4238,6 +4568,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 1,
+                                                maximum: 25,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -4317,6 +4652,7 @@ export const lobbiesHandler = new Hono()
                                                     v.pipe(
                                                       v.string(),
                                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                                      v.metadata({ type: 'integer', enum: [1] }),
                                                       v.transform((input) => Number(input)),
                                                       v.literal(1),
                                                     ),
@@ -4326,6 +4662,7 @@ export const lobbiesHandler = new Hono()
                                                     v.pipe(
                                                       v.string(),
                                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                                      v.metadata({ type: 'integer', enum: [3] }),
                                                       v.transform((input) => Number(input)),
                                                       v.literal(3),
                                                     ),
@@ -4337,6 +4674,7 @@ export const lobbiesHandler = new Hono()
                                                     v.pipe(
                                                       v.string(),
                                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                                      v.metadata({ type: 'integer', enum: [0] }),
                                                       v.transform((input) => Number(input)),
                                                       v.literal(0),
                                                     ),
@@ -4346,6 +4684,7 @@ export const lobbiesHandler = new Hono()
                                                     v.pipe(
                                                       v.string(),
                                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                                      v.metadata({ type: 'integer', enum: [2] }),
                                                       v.transform((input) => Number(input)),
                                                       v.literal(2),
                                                     ),
@@ -4357,6 +4696,7 @@ export const lobbiesHandler = new Hono()
                                                     v.pipe(
                                                       v.string(),
                                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                                      v.metadata({ type: 'integer', enum: [4] }),
                                                       v.transform((input) => Number(input)),
                                                       v.literal(4),
                                                     ),
@@ -4368,6 +4708,7 @@ export const lobbiesHandler = new Hono()
                                                     v.pipe(
                                                       v.string(),
                                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                                      v.metadata({ type: 'integer', enum: [5] }),
                                                       v.transform((input) => Number(input)),
                                                       v.literal(5),
                                                     ),
@@ -4379,6 +4720,7 @@ export const lobbiesHandler = new Hono()
                                                     v.pipe(
                                                       v.string(),
                                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                                      v.metadata({ type: 'integer', enum: [10] }),
                                                       v.transform((input) => Number(input)),
                                                       v.literal(10),
                                                     ),
@@ -4390,6 +4732,7 @@ export const lobbiesHandler = new Hono()
                                                     v.pipe(
                                                       v.string(),
                                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                                      v.metadata({ type: 'integer', enum: [11] }),
                                                       v.transform((input) => Number(input)),
                                                       v.literal(11),
                                                     ),
@@ -4401,6 +4744,7 @@ export const lobbiesHandler = new Hono()
                                                     v.pipe(
                                                       v.string(),
                                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                                      v.metadata({ type: 'integer', enum: [12] }),
                                                       v.transform((input) => Number(input)),
                                                       v.literal(12),
                                                     ),
@@ -4412,6 +4756,7 @@ export const lobbiesHandler = new Hono()
                                                     v.pipe(
                                                       v.string(),
                                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                                      v.metadata({ type: 'integer', enum: [13] }),
                                                       v.transform((input) => Number(input)),
                                                       v.literal(13),
                                                     ),
@@ -4423,6 +4768,7 @@ export const lobbiesHandler = new Hono()
                                                     v.pipe(
                                                       v.string(),
                                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                                      v.metadata({ type: 'integer', enum: [14] }),
                                                       v.transform((input) => Number(input)),
                                                       v.literal(14),
                                                     ),
@@ -4434,6 +4780,7 @@ export const lobbiesHandler = new Hono()
                                                     v.pipe(
                                                       v.string(),
                                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                                      v.metadata({ type: 'integer', enum: [15] }),
                                                       v.transform((input) => Number(input)),
                                                       v.literal(15),
                                                     ),
@@ -4457,6 +4804,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [1] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(1),
                                           ),
@@ -4466,6 +4814,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [2] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(2),
                                           ),
@@ -4475,6 +4824,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [3] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(3),
                                           ),
@@ -4486,6 +4836,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [4] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(4),
                                           ),
@@ -4495,6 +4846,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [5] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(5),
                                           ),
@@ -4504,6 +4856,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [6] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(6),
                                           ),
@@ -4513,6 +4866,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [7] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(7),
                                           ),
@@ -4524,6 +4878,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [8] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(8),
                                           ),
@@ -4533,6 +4888,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [9] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(9),
                                           ),
@@ -4542,6 +4898,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [10] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(10),
                                           ),
@@ -4551,6 +4908,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [11] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(11),
                                           ),
@@ -4560,6 +4918,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [12] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(12),
                                           ),
@@ -4569,6 +4928,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [13] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(13),
                                           ),
@@ -4578,6 +4938,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [14] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(14),
                                           ),
@@ -4587,6 +4948,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [17] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(17),
                                           ),
@@ -4596,6 +4958,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [18] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(18),
                                           ),
@@ -4605,6 +4968,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [19] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(19),
                                           ),
@@ -4614,6 +4978,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [21] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(21),
                                           ),
@@ -4623,6 +4988,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [22] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(22),
                                           ),
@@ -4632,6 +4998,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [23] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(23),
                                           ),
@@ -4646,6 +5013,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 0,
+                                                maximum: 2147483647,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -4672,6 +5044,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 0,
+                                                maximum: 25,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -4689,6 +5066,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 1,
+                                                maximum: 25,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -4762,6 +5144,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [1] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(1),
                                           ),
@@ -4771,6 +5154,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [2] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(2),
                                           ),
@@ -4780,6 +5164,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [3] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(3),
                                           ),
@@ -4791,6 +5176,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [4] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(4),
                                           ),
@@ -4800,6 +5186,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [5] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(5),
                                           ),
@@ -4809,6 +5196,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [6] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(6),
                                           ),
@@ -4818,6 +5206,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [7] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(7),
                                           ),
@@ -4829,6 +5218,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [8] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(8),
                                           ),
@@ -4838,6 +5228,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [9] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(9),
                                           ),
@@ -4847,6 +5238,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [10] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(10),
                                           ),
@@ -4856,6 +5248,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [11] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(11),
                                           ),
@@ -4865,6 +5258,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [12] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(12),
                                           ),
@@ -4874,6 +5268,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [13] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(13),
                                           ),
@@ -4883,6 +5278,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [14] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(14),
                                           ),
@@ -4892,6 +5288,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [17] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(17),
                                           ),
@@ -4901,6 +5298,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [18] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(18),
                                           ),
@@ -4910,6 +5308,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [19] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(19),
                                           ),
@@ -4919,6 +5318,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [21] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(21),
                                           ),
@@ -4928,6 +5328,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [22] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(22),
                                           ),
@@ -4937,6 +5338,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [23] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(23),
                                           ),
@@ -4951,6 +5353,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 0,
+                                                maximum: 2147483647,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -4977,6 +5384,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 0,
+                                                maximum: 25,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -4994,6 +5406,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 1,
+                                                maximum: 25,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -5062,6 +5479,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [1] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(1),
                                           ),
@@ -5071,6 +5489,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [2] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(2),
                                           ),
@@ -5080,6 +5499,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [3] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(3),
                                           ),
@@ -5091,6 +5511,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [4] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(4),
                                           ),
@@ -5100,6 +5521,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [5] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(5),
                                           ),
@@ -5109,6 +5531,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [6] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(6),
                                           ),
@@ -5118,6 +5541,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [7] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(7),
                                           ),
@@ -5129,6 +5553,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [8] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(8),
                                           ),
@@ -5138,6 +5563,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [9] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(9),
                                           ),
@@ -5147,6 +5573,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [10] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(10),
                                           ),
@@ -5156,6 +5583,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [11] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(11),
                                           ),
@@ -5165,6 +5593,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [12] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(12),
                                           ),
@@ -5174,6 +5603,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [13] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(13),
                                           ),
@@ -5183,6 +5613,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [14] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(14),
                                           ),
@@ -5192,6 +5623,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [17] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(17),
                                           ),
@@ -5201,6 +5633,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [18] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(18),
                                           ),
@@ -5210,6 +5643,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [19] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(19),
                                           ),
@@ -5219,6 +5653,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [21] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(21),
                                           ),
@@ -5228,6 +5663,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [22] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(22),
                                           ),
@@ -5237,6 +5673,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [23] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(23),
                                           ),
@@ -5251,6 +5688,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 0,
+                                                maximum: 2147483647,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -5277,6 +5719,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 0,
+                                                maximum: 25,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -5294,6 +5741,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 1,
+                                                maximum: 25,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -5432,6 +5884,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [1] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(1),
                                           ),
@@ -5441,6 +5894,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [2] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(2),
                                           ),
@@ -5450,6 +5904,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [3] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(3),
                                           ),
@@ -5461,6 +5916,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [4] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(4),
                                           ),
@@ -5470,6 +5926,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [5] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(5),
                                           ),
@@ -5479,6 +5936,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [6] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(6),
                                           ),
@@ -5488,6 +5946,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [7] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(7),
                                           ),
@@ -5499,6 +5958,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [8] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(8),
                                           ),
@@ -5508,6 +5968,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [9] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(9),
                                           ),
@@ -5517,6 +5978,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [10] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(10),
                                           ),
@@ -5526,6 +5988,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [11] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(11),
                                           ),
@@ -5535,6 +5998,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [12] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(12),
                                           ),
@@ -5544,6 +6008,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [13] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(13),
                                           ),
@@ -5553,6 +6018,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [14] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(14),
                                           ),
@@ -5562,6 +6028,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [17] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(17),
                                           ),
@@ -5571,6 +6038,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [18] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(18),
                                           ),
@@ -5580,6 +6048,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [19] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(19),
                                           ),
@@ -5589,6 +6058,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [21] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(21),
                                           ),
@@ -5598,6 +6068,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [22] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(22),
                                           ),
@@ -5607,6 +6078,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [23] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(23),
                                           ),
@@ -5621,6 +6093,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 0,
+                                                maximum: 2147483647,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -5647,6 +6124,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 0,
+                                                maximum: 25,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -5664,6 +6146,11 @@ export const lobbiesHandler = new Hono()
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                minimum: 1,
+                                                maximum: 25,
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -5738,6 +6225,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [1] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(1),
                                   ),
@@ -5747,6 +6235,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [2] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(2),
                                   ),
@@ -5756,6 +6245,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [3] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(3),
                                   ),
@@ -5767,6 +6257,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [4] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(4),
                                   ),
@@ -5776,6 +6267,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [5] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(5),
                                   ),
@@ -5785,6 +6277,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [6] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(6),
                                   ),
@@ -5794,6 +6287,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [7] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(7),
                                   ),
@@ -5803,6 +6297,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [8] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(8),
                                   ),
@@ -5812,6 +6307,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [9] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(9),
                                   ),
@@ -5821,6 +6317,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [10] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(10),
                                   ),
@@ -5830,6 +6327,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [11] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(11),
                                   ),
@@ -5839,6 +6337,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [12] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(12),
                                   ),
@@ -5848,6 +6347,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [13] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(13),
                                   ),
@@ -5857,6 +6357,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [14] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(14),
                                   ),
@@ -5866,6 +6367,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [17] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(17),
                                   ),
@@ -5875,6 +6377,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [18] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(18),
                                   ),
@@ -5884,6 +6387,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [19] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(19),
                                   ),
@@ -5893,6 +6397,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [21] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(21),
                                   ),
@@ -5902,6 +6407,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [22] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(22),
                                   ),
@@ -5911,6 +6417,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [23] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(23),
                                   ),
@@ -5925,6 +6432,11 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        maximum: 2147483647,
+                                      }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -5960,6 +6472,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [1] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(1),
                                   ),
@@ -5969,6 +6482,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [2] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(2),
                                   ),
@@ -5978,6 +6492,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [3] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(3),
                                   ),
@@ -5989,6 +6504,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [4] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(4),
                                   ),
@@ -5998,6 +6514,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [5] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(5),
                                   ),
@@ -6007,6 +6524,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [6] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(6),
                                   ),
@@ -6016,6 +6534,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [7] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(7),
                                   ),
@@ -6025,6 +6544,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [8] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(8),
                                   ),
@@ -6034,6 +6554,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [9] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(9),
                                   ),
@@ -6043,6 +6564,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [10] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(10),
                                   ),
@@ -6052,6 +6574,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [11] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(11),
                                   ),
@@ -6061,6 +6584,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [12] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(12),
                                   ),
@@ -6070,6 +6594,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [13] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(13),
                                   ),
@@ -6079,6 +6604,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [14] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(14),
                                   ),
@@ -6088,6 +6614,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [17] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(17),
                                   ),
@@ -6097,6 +6624,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [18] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(18),
                                   ),
@@ -6106,6 +6634,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [19] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(19),
                                   ),
@@ -6115,6 +6644,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [21] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(21),
                                   ),
@@ -6124,6 +6654,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [22] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(22),
                                   ),
@@ -6133,6 +6664,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [23] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(23),
                                   ),
@@ -6147,6 +6679,11 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        maximum: 2147483647,
+                                      }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -6203,6 +6740,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [1] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(1),
                                   ),
@@ -6212,6 +6750,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [2] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(2),
                                   ),
@@ -6221,6 +6760,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [3] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(3),
                                   ),
@@ -6232,6 +6772,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [4] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(4),
                                   ),
@@ -6241,6 +6782,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [5] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(5),
                                   ),
@@ -6250,6 +6792,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [6] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(6),
                                   ),
@@ -6259,6 +6802,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [7] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(7),
                                   ),
@@ -6268,6 +6812,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [8] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(8),
                                   ),
@@ -6277,6 +6822,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [9] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(9),
                                   ),
@@ -6286,6 +6832,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [10] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(10),
                                   ),
@@ -6295,6 +6842,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [11] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(11),
                                   ),
@@ -6304,6 +6852,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [12] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(12),
                                   ),
@@ -6313,6 +6862,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [13] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(13),
                                   ),
@@ -6322,6 +6872,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [14] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(14),
                                   ),
@@ -6331,6 +6882,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [17] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(17),
                                   ),
@@ -6340,6 +6892,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [18] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(18),
                                   ),
@@ -6349,6 +6902,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [19] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(19),
                                   ),
@@ -6358,6 +6912,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [21] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(21),
                                   ),
@@ -6367,6 +6922,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [22] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(22),
                                   ),
@@ -6376,6 +6932,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [23] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(23),
                                   ),
@@ -6390,6 +6947,11 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        maximum: 2147483647,
+                                      }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -6412,6 +6974,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [1] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(1),
                                         ),
@@ -6421,6 +6984,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [2] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(2),
                                         ),
@@ -6430,6 +6994,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [3] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(3),
                                         ),
@@ -6441,6 +7006,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [4] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(4),
                                         ),
@@ -6450,6 +7016,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [5] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(5),
                                         ),
@@ -6459,6 +7026,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [6] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(6),
                                         ),
@@ -6468,6 +7036,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [7] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(7),
                                         ),
@@ -6479,6 +7048,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [8] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(8),
                                         ),
@@ -6488,6 +7058,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [9] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(9),
                                         ),
@@ -6497,6 +7068,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [10] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(10),
                                         ),
@@ -6506,6 +7078,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [11] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(11),
                                         ),
@@ -6515,6 +7088,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [12] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(12),
                                         ),
@@ -6524,6 +7098,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [13] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(13),
                                         ),
@@ -6533,6 +7108,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [14] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(14),
                                         ),
@@ -6542,6 +7118,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [17] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(17),
                                         ),
@@ -6551,6 +7128,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [18] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(18),
                                         ),
@@ -6560,6 +7138,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [19] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(19),
                                         ),
@@ -6569,6 +7148,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [21] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(21),
                                         ),
@@ -6578,6 +7158,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [22] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(22),
                                         ),
@@ -6587,6 +7168,7 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({ type: 'integer', enum: [23] }),
                                           v.transform((input) => Number(input)),
                                           v.literal(23),
                                         ),
@@ -6601,6 +7183,11 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({
+                                              type: 'integer',
+                                              minimum: 0,
+                                              maximum: 2147483647,
+                                            }),
                                             v.transform((input) => Number(input)),
                                             v.number(),
                                             v.safeInteger(),
@@ -6628,6 +7215,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [1] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(1),
                                       ),
@@ -6637,6 +7225,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [2] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(2),
                                       ),
@@ -6646,6 +7235,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [3] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(3),
                                       ),
@@ -6657,6 +7247,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [4] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(4),
                                       ),
@@ -6666,6 +7257,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [5] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(5),
                                       ),
@@ -6675,6 +7267,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [6] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(6),
                                       ),
@@ -6684,6 +7277,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [7] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(7),
                                       ),
@@ -6695,6 +7289,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [8] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(8),
                                       ),
@@ -6704,6 +7299,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [9] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(9),
                                       ),
@@ -6713,6 +7309,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [10] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(10),
                                       ),
@@ -6722,6 +7319,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [11] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(11),
                                       ),
@@ -6731,6 +7329,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [12] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(12),
                                       ),
@@ -6740,6 +7339,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [13] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(13),
                                       ),
@@ -6749,6 +7349,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [14] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(14),
                                       ),
@@ -6758,6 +7359,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [17] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(17),
                                       ),
@@ -6767,6 +7369,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [18] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(18),
                                       ),
@@ -6776,6 +7379,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [19] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(19),
                                       ),
@@ -6785,6 +7389,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [21] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(21),
                                       ),
@@ -6794,6 +7399,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [22] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(22),
                                       ),
@@ -6803,6 +7409,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [23] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(23),
                                       ),
@@ -6817,6 +7424,11 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({
+                                            type: 'integer',
+                                            minimum: 0,
+                                            maximum: 2147483647,
+                                          }),
                                           v.transform((input) => Number(input)),
                                           v.number(),
                                           v.safeInteger(),
@@ -6836,36 +7448,42 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', enum: [1] }),
                                       v.transform((input) => Number(input)),
                                       v.literal(1),
                                     ),
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', enum: [2] }),
                                       v.transform((input) => Number(input)),
                                       v.literal(2),
                                     ),
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', enum: [3] }),
                                       v.transform((input) => Number(input)),
                                       v.literal(3),
                                     ),
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', enum: [4] }),
                                       v.transform((input) => Number(input)),
                                       v.literal(4),
                                     ),
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', enum: [5] }),
                                       v.transform((input) => Number(input)),
                                       v.literal(5),
                                     ),
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({ type: 'integer', enum: [6] }),
                                       v.transform((input) => Number(input)),
                                       v.literal(6),
                                     ),
@@ -6958,6 +7576,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [1] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(1),
                                       ),
@@ -6967,6 +7586,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [2] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(2),
                                       ),
@@ -6976,6 +7596,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [3] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(3),
                                       ),
@@ -6987,6 +7608,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [4] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(4),
                                       ),
@@ -6996,6 +7618,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [5] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(5),
                                       ),
@@ -7005,6 +7628,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [6] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(6),
                                       ),
@@ -7014,6 +7638,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [7] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(7),
                                       ),
@@ -7025,6 +7650,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [8] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(8),
                                       ),
@@ -7034,6 +7660,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [9] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(9),
                                       ),
@@ -7043,6 +7670,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [10] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(10),
                                       ),
@@ -7052,6 +7680,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [11] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(11),
                                       ),
@@ -7061,6 +7690,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [12] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(12),
                                       ),
@@ -7070,6 +7700,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [13] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(13),
                                       ),
@@ -7079,6 +7710,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [14] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(14),
                                       ),
@@ -7088,6 +7720,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [17] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(17),
                                       ),
@@ -7097,6 +7730,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [18] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(18),
                                       ),
@@ -7106,6 +7740,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [19] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(19),
                                       ),
@@ -7115,6 +7750,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [21] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(21),
                                       ),
@@ -7124,6 +7760,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [22] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(22),
                                       ),
@@ -7133,6 +7770,7 @@ export const lobbiesHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                        v.metadata({ type: 'integer', enum: [23] }),
                                         v.transform((input) => Number(input)),
                                         v.literal(23),
                                       ),
@@ -7147,6 +7785,11 @@ export const lobbiesHandler = new Hono()
                                         v.pipe(
                                           v.string(),
                                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({
+                                            type: 'integer',
+                                            minimum: 0,
+                                            maximum: 2147483647,
+                                          }),
                                           v.transform((input) => Number(input)),
                                           v.number(),
                                           v.safeInteger(),
@@ -7189,6 +7832,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [1] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(1),
                                   ),
@@ -7198,6 +7842,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [2] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(2),
                                   ),
@@ -7207,6 +7852,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [3] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(3),
                                   ),
@@ -7218,6 +7864,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [4] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(4),
                                   ),
@@ -7227,6 +7874,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [5] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(5),
                                   ),
@@ -7236,6 +7884,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [6] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(6),
                                   ),
@@ -7245,6 +7894,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [7] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(7),
                                   ),
@@ -7254,6 +7904,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [8] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(8),
                                   ),
@@ -7263,6 +7914,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [9] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(9),
                                   ),
@@ -7272,6 +7924,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [10] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(10),
                                   ),
@@ -7281,6 +7934,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [11] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(11),
                                   ),
@@ -7290,6 +7944,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [12] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(12),
                                   ),
@@ -7299,6 +7954,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [13] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(13),
                                   ),
@@ -7308,6 +7964,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [14] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(14),
                                   ),
@@ -7317,6 +7974,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [17] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(17),
                                   ),
@@ -7326,6 +7984,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [18] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(18),
                                   ),
@@ -7335,6 +7994,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [19] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(19),
                                   ),
@@ -7344,6 +8004,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [21] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(21),
                                   ),
@@ -7353,6 +8014,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [22] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(22),
                                   ),
@@ -7362,6 +8024,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [23] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(23),
                                   ),
@@ -7376,6 +8039,11 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        maximum: 2147483647,
+                                      }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -7402,6 +8070,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [1] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(1),
                                           ),
@@ -7411,6 +8080,7 @@ export const lobbiesHandler = new Hono()
                                           v.pipe(
                                             v.string(),
                                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                            v.metadata({ type: 'integer', enum: [2] }),
                                             v.transform((input) => Number(input)),
                                             v.literal(2),
                                           ),
@@ -7445,6 +8115,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [1] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(1),
                                   ),
@@ -7454,6 +8125,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [2] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(2),
                                   ),
@@ -7463,6 +8135,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [3] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(3),
                                   ),
@@ -7474,6 +8147,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [4] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(4),
                                   ),
@@ -7483,6 +8157,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [5] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(5),
                                   ),
@@ -7492,6 +8167,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [6] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(6),
                                   ),
@@ -7501,6 +8177,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [7] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(7),
                                   ),
@@ -7510,6 +8187,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [8] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(8),
                                   ),
@@ -7519,6 +8197,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [9] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(9),
                                   ),
@@ -7528,6 +8207,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [10] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(10),
                                   ),
@@ -7537,6 +8217,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [11] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(11),
                                   ),
@@ -7546,6 +8227,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [12] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(12),
                                   ),
@@ -7555,6 +8237,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [13] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(13),
                                   ),
@@ -7564,6 +8247,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [14] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(14),
                                   ),
@@ -7573,6 +8257,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [17] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(17),
                                   ),
@@ -7582,6 +8267,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [18] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(18),
                                   ),
@@ -7591,6 +8277,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [19] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(19),
                                   ),
@@ -7600,6 +8287,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [21] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(21),
                                   ),
@@ -7609,6 +8297,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [22] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(22),
                                   ),
@@ -7618,6 +8307,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [23] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(23),
                                   ),
@@ -7632,6 +8322,11 @@ export const lobbiesHandler = new Hono()
                                     v.pipe(
                                       v.string(),
                                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        maximum: 2147483647,
+                                      }),
                                       v.transform((input) => Number(input)),
                                       v.number(),
                                       v.safeInteger(),
@@ -7673,6 +8368,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [1] }),
                             v.transform((input) => Number(input)),
                             v.literal(1),
                           ),
@@ -7682,6 +8378,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [2] }),
                             v.transform((input) => Number(input)),
                             v.literal(2),
                           ),
@@ -7691,6 +8388,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [3] }),
                             v.transform((input) => Number(input)),
                             v.literal(3),
                           ),
@@ -7700,6 +8398,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [4] }),
                             v.transform((input) => Number(input)),
                             v.literal(4),
                           ),
@@ -7709,6 +8408,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [5] }),
                             v.transform((input) => Number(input)),
                             v.literal(5),
                           ),
@@ -7718,6 +8418,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [6] }),
                             v.transform((input) => Number(input)),
                             v.literal(6),
                           ),
@@ -7727,6 +8428,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [7] }),
                             v.transform((input) => Number(input)),
                             v.literal(7),
                           ),
@@ -7736,6 +8438,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [8] }),
                             v.transform((input) => Number(input)),
                             v.literal(8),
                           ),
@@ -7745,6 +8448,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [9] }),
                             v.transform((input) => Number(input)),
                             v.literal(9),
                           ),
@@ -7754,6 +8458,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [10] }),
                             v.transform((input) => Number(input)),
                             v.literal(10),
                           ),
@@ -7763,6 +8468,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [11] }),
                             v.transform((input) => Number(input)),
                             v.literal(11),
                           ),
@@ -7772,6 +8478,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [12] }),
                             v.transform((input) => Number(input)),
                             v.literal(12),
                           ),
@@ -7781,6 +8488,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [13] }),
                             v.transform((input) => Number(input)),
                             v.literal(13),
                           ),
@@ -7790,6 +8498,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [14] }),
                             v.transform((input) => Number(input)),
                             v.literal(14),
                           ),
@@ -7799,6 +8508,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [17] }),
                             v.transform((input) => Number(input)),
                             v.literal(17),
                           ),
@@ -7808,6 +8518,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [18] }),
                             v.transform((input) => Number(input)),
                             v.literal(18),
                           ),
@@ -7817,6 +8528,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [19] }),
                             v.transform((input) => Number(input)),
                             v.literal(19),
                           ),
@@ -7826,6 +8538,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [21] }),
                             v.transform((input) => Number(input)),
                             v.literal(21),
                           ),
@@ -7835,6 +8548,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [22] }),
                             v.transform((input) => Number(input)),
                             v.literal(22),
                           ),
@@ -7844,6 +8558,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [23] }),
                             v.transform((input) => Number(input)),
                             v.literal(23),
                           ),
@@ -7858,6 +8573,7 @@ export const lobbiesHandler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -7889,6 +8605,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [1] }),
                             v.transform((input) => Number(input)),
                             v.literal(1),
                           ),
@@ -7898,6 +8615,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [2] }),
                             v.transform((input) => Number(input)),
                             v.literal(2),
                           ),
@@ -7907,6 +8625,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [3] }),
                             v.transform((input) => Number(input)),
                             v.literal(3),
                           ),
@@ -7916,6 +8635,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [4] }),
                             v.transform((input) => Number(input)),
                             v.literal(4),
                           ),
@@ -7925,6 +8645,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [5] }),
                             v.transform((input) => Number(input)),
                             v.literal(5),
                           ),
@@ -7934,6 +8655,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [6] }),
                             v.transform((input) => Number(input)),
                             v.literal(6),
                           ),
@@ -7943,6 +8665,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [7] }),
                             v.transform((input) => Number(input)),
                             v.literal(7),
                           ),
@@ -7952,6 +8675,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [8] }),
                             v.transform((input) => Number(input)),
                             v.literal(8),
                           ),
@@ -7961,6 +8685,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [9] }),
                             v.transform((input) => Number(input)),
                             v.literal(9),
                           ),
@@ -7970,6 +8695,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [10] }),
                             v.transform((input) => Number(input)),
                             v.literal(10),
                           ),
@@ -7979,6 +8705,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [11] }),
                             v.transform((input) => Number(input)),
                             v.literal(11),
                           ),
@@ -7988,6 +8715,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [12] }),
                             v.transform((input) => Number(input)),
                             v.literal(12),
                           ),
@@ -7997,6 +8725,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [13] }),
                             v.transform((input) => Number(input)),
                             v.literal(13),
                           ),
@@ -8006,6 +8735,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [14] }),
                             v.transform((input) => Number(input)),
                             v.literal(14),
                           ),
@@ -8015,6 +8745,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [17] }),
                             v.transform((input) => Number(input)),
                             v.literal(17),
                           ),
@@ -8024,6 +8755,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [18] }),
                             v.transform((input) => Number(input)),
                             v.literal(18),
                           ),
@@ -8033,6 +8765,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [19] }),
                             v.transform((input) => Number(input)),
                             v.literal(19),
                           ),
@@ -8042,6 +8775,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [21] }),
                             v.transform((input) => Number(input)),
                             v.literal(21),
                           ),
@@ -8051,6 +8785,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [22] }),
                             v.transform((input) => Number(input)),
                             v.literal(22),
                           ),
@@ -8060,6 +8795,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [23] }),
                             v.transform((input) => Number(input)),
                             v.literal(23),
                           ),
@@ -8074,6 +8810,7 @@ export const lobbiesHandler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -8126,6 +8863,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [1] }),
                             v.transform((input) => Number(input)),
                             v.literal(1),
                           ),
@@ -8135,6 +8873,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [2] }),
                             v.transform((input) => Number(input)),
                             v.literal(2),
                           ),
@@ -8144,6 +8883,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [3] }),
                             v.transform((input) => Number(input)),
                             v.literal(3),
                           ),
@@ -8153,6 +8893,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [4] }),
                             v.transform((input) => Number(input)),
                             v.literal(4),
                           ),
@@ -8162,6 +8903,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [5] }),
                             v.transform((input) => Number(input)),
                             v.literal(5),
                           ),
@@ -8171,6 +8913,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [6] }),
                             v.transform((input) => Number(input)),
                             v.literal(6),
                           ),
@@ -8180,6 +8923,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [7] }),
                             v.transform((input) => Number(input)),
                             v.literal(7),
                           ),
@@ -8189,6 +8933,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [8] }),
                             v.transform((input) => Number(input)),
                             v.literal(8),
                           ),
@@ -8198,6 +8943,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [9] }),
                             v.transform((input) => Number(input)),
                             v.literal(9),
                           ),
@@ -8207,6 +8953,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [10] }),
                             v.transform((input) => Number(input)),
                             v.literal(10),
                           ),
@@ -8216,6 +8963,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [11] }),
                             v.transform((input) => Number(input)),
                             v.literal(11),
                           ),
@@ -8225,6 +8973,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [12] }),
                             v.transform((input) => Number(input)),
                             v.literal(12),
                           ),
@@ -8234,6 +8983,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [13] }),
                             v.transform((input) => Number(input)),
                             v.literal(13),
                           ),
@@ -8243,6 +8993,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [14] }),
                             v.transform((input) => Number(input)),
                             v.literal(14),
                           ),
@@ -8252,6 +9003,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [17] }),
                             v.transform((input) => Number(input)),
                             v.literal(17),
                           ),
@@ -8261,6 +9013,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [18] }),
                             v.transform((input) => Number(input)),
                             v.literal(18),
                           ),
@@ -8270,6 +9023,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [19] }),
                             v.transform((input) => Number(input)),
                             v.literal(19),
                           ),
@@ -8279,6 +9033,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [21] }),
                             v.transform((input) => Number(input)),
                             v.literal(21),
                           ),
@@ -8288,6 +9043,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [22] }),
                             v.transform((input) => Number(input)),
                             v.literal(22),
                           ),
@@ -8297,6 +9053,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [23] }),
                             v.transform((input) => Number(input)),
                             v.literal(23),
                           ),
@@ -8311,6 +9068,7 @@ export const lobbiesHandler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -8333,6 +9091,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [1] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(1),
                                 ),
@@ -8342,6 +9101,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [2] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(2),
                                 ),
@@ -8351,6 +9111,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [3] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(3),
                                 ),
@@ -8360,6 +9121,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [4] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(4),
                                 ),
@@ -8369,6 +9131,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [5] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(5),
                                 ),
@@ -8378,6 +9141,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [6] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(6),
                                 ),
@@ -8387,6 +9151,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [7] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(7),
                                 ),
@@ -8396,6 +9161,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [8] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(8),
                                 ),
@@ -8405,6 +9171,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [9] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(9),
                                 ),
@@ -8414,6 +9181,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [10] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(10),
                                 ),
@@ -8423,6 +9191,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [11] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(11),
                                 ),
@@ -8432,6 +9201,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [12] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(12),
                                 ),
@@ -8441,6 +9211,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [13] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(13),
                                 ),
@@ -8450,6 +9221,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [14] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(14),
                                 ),
@@ -8459,6 +9231,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [17] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(17),
                                 ),
@@ -8468,6 +9241,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [18] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(18),
                                 ),
@@ -8477,6 +9251,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [19] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(19),
                                 ),
@@ -8486,6 +9261,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [21] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(21),
                                 ),
@@ -8495,6 +9271,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [22] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(22),
                                 ),
@@ -8504,6 +9281,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [23] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(23),
                                 ),
@@ -8518,6 +9296,11 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({
+                                      type: 'integer',
+                                      minimum: 0,
+                                      maximum: 2147483647,
+                                    }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -8541,6 +9324,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [1] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(1),
                               ),
@@ -8550,6 +9334,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [2] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(2),
                               ),
@@ -8559,6 +9344,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [3] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(3),
                               ),
@@ -8568,6 +9354,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [4] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(4),
                               ),
@@ -8577,6 +9364,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [5] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(5),
                               ),
@@ -8586,6 +9374,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [6] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(6),
                               ),
@@ -8595,6 +9384,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [7] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(7),
                               ),
@@ -8604,6 +9394,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [8] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(8),
                               ),
@@ -8613,6 +9404,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [9] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(9),
                               ),
@@ -8622,6 +9414,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [10] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(10),
                               ),
@@ -8631,6 +9424,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [11] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(11),
                               ),
@@ -8640,6 +9434,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [12] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(12),
                               ),
@@ -8649,6 +9444,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [13] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(13),
                               ),
@@ -8658,6 +9454,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [14] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(14),
                               ),
@@ -8667,6 +9464,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [17] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(17),
                               ),
@@ -8676,6 +9474,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [18] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(18),
                               ),
@@ -8685,6 +9484,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [19] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(19),
                               ),
@@ -8694,6 +9494,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [21] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(21),
                               ),
@@ -8703,6 +9504,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [22] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(22),
                               ),
@@ -8712,6 +9514,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [23] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(23),
                               ),
@@ -8726,6 +9529,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -8745,36 +9549,42 @@ export const lobbiesHandler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer', enum: [1] }),
                               v.transform((input) => Number(input)),
                               v.literal(1),
                             ),
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer', enum: [2] }),
                               v.transform((input) => Number(input)),
                               v.literal(2),
                             ),
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer', enum: [3] }),
                               v.transform((input) => Number(input)),
                               v.literal(3),
                             ),
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer', enum: [4] }),
                               v.transform((input) => Number(input)),
                               v.literal(4),
                             ),
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer', enum: [5] }),
                               v.transform((input) => Number(input)),
                               v.literal(5),
                             ),
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer', enum: [6] }),
                               v.transform((input) => Number(input)),
                               v.literal(6),
                             ),
@@ -8859,6 +9669,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [1] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(1),
                               ),
@@ -8868,6 +9679,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [2] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(2),
                               ),
@@ -8877,6 +9689,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [3] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(3),
                               ),
@@ -8886,6 +9699,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [4] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(4),
                               ),
@@ -8895,6 +9709,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [5] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(5),
                               ),
@@ -8904,6 +9719,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [6] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(6),
                               ),
@@ -8913,6 +9729,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [7] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(7),
                               ),
@@ -8922,6 +9739,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [8] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(8),
                               ),
@@ -8931,6 +9749,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [9] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(9),
                               ),
@@ -8940,6 +9759,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [10] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(10),
                               ),
@@ -8949,6 +9769,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [11] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(11),
                               ),
@@ -8958,6 +9779,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [12] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(12),
                               ),
@@ -8967,6 +9789,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [13] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(13),
                               ),
@@ -8976,6 +9799,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [14] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(14),
                               ),
@@ -8985,6 +9809,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [17] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(17),
                               ),
@@ -8994,6 +9819,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [18] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(18),
                               ),
@@ -9003,6 +9829,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [19] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(19),
                               ),
@@ -9012,6 +9839,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [21] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(21),
                               ),
@@ -9021,6 +9849,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [22] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(22),
                               ),
@@ -9030,6 +9859,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [23] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(23),
                               ),
@@ -9044,6 +9874,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -9086,6 +9917,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [1] }),
                             v.transform((input) => Number(input)),
                             v.literal(1),
                           ),
@@ -9095,6 +9927,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [2] }),
                             v.transform((input) => Number(input)),
                             v.literal(2),
                           ),
@@ -9104,6 +9937,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [3] }),
                             v.transform((input) => Number(input)),
                             v.literal(3),
                           ),
@@ -9113,6 +9947,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [4] }),
                             v.transform((input) => Number(input)),
                             v.literal(4),
                           ),
@@ -9122,6 +9957,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [5] }),
                             v.transform((input) => Number(input)),
                             v.literal(5),
                           ),
@@ -9131,6 +9967,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [6] }),
                             v.transform((input) => Number(input)),
                             v.literal(6),
                           ),
@@ -9140,6 +9977,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [7] }),
                             v.transform((input) => Number(input)),
                             v.literal(7),
                           ),
@@ -9149,6 +9987,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [8] }),
                             v.transform((input) => Number(input)),
                             v.literal(8),
                           ),
@@ -9158,6 +9997,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [9] }),
                             v.transform((input) => Number(input)),
                             v.literal(9),
                           ),
@@ -9167,6 +10007,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [10] }),
                             v.transform((input) => Number(input)),
                             v.literal(10),
                           ),
@@ -9176,6 +10017,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [11] }),
                             v.transform((input) => Number(input)),
                             v.literal(11),
                           ),
@@ -9185,6 +10027,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [12] }),
                             v.transform((input) => Number(input)),
                             v.literal(12),
                           ),
@@ -9194,6 +10037,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [13] }),
                             v.transform((input) => Number(input)),
                             v.literal(13),
                           ),
@@ -9203,6 +10047,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [14] }),
                             v.transform((input) => Number(input)),
                             v.literal(14),
                           ),
@@ -9212,6 +10057,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [17] }),
                             v.transform((input) => Number(input)),
                             v.literal(17),
                           ),
@@ -9221,6 +10067,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [18] }),
                             v.transform((input) => Number(input)),
                             v.literal(18),
                           ),
@@ -9230,6 +10077,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [19] }),
                             v.transform((input) => Number(input)),
                             v.literal(19),
                           ),
@@ -9239,6 +10087,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [21] }),
                             v.transform((input) => Number(input)),
                             v.literal(21),
                           ),
@@ -9248,6 +10097,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [22] }),
                             v.transform((input) => Number(input)),
                             v.literal(22),
                           ),
@@ -9257,6 +10107,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [23] }),
                             v.transform((input) => Number(input)),
                             v.literal(23),
                           ),
@@ -9271,6 +10122,7 @@ export const lobbiesHandler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -9297,6 +10149,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [1] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(1),
                                   ),
@@ -9306,6 +10159,7 @@ export const lobbiesHandler = new Hono()
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer', enum: [2] }),
                                     v.transform((input) => Number(input)),
                                     v.literal(2),
                                   ),
@@ -9336,6 +10190,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [1] }),
                             v.transform((input) => Number(input)),
                             v.literal(1),
                           ),
@@ -9345,6 +10200,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [2] }),
                             v.transform((input) => Number(input)),
                             v.literal(2),
                           ),
@@ -9354,6 +10210,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [3] }),
                             v.transform((input) => Number(input)),
                             v.literal(3),
                           ),
@@ -9363,6 +10220,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [4] }),
                             v.transform((input) => Number(input)),
                             v.literal(4),
                           ),
@@ -9372,6 +10230,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [5] }),
                             v.transform((input) => Number(input)),
                             v.literal(5),
                           ),
@@ -9381,6 +10240,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [6] }),
                             v.transform((input) => Number(input)),
                             v.literal(6),
                           ),
@@ -9390,6 +10250,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [7] }),
                             v.transform((input) => Number(input)),
                             v.literal(7),
                           ),
@@ -9399,6 +10260,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [8] }),
                             v.transform((input) => Number(input)),
                             v.literal(8),
                           ),
@@ -9408,6 +10270,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [9] }),
                             v.transform((input) => Number(input)),
                             v.literal(9),
                           ),
@@ -9417,6 +10280,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [10] }),
                             v.transform((input) => Number(input)),
                             v.literal(10),
                           ),
@@ -9426,6 +10290,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [11] }),
                             v.transform((input) => Number(input)),
                             v.literal(11),
                           ),
@@ -9435,6 +10300,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [12] }),
                             v.transform((input) => Number(input)),
                             v.literal(12),
                           ),
@@ -9444,6 +10310,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [13] }),
                             v.transform((input) => Number(input)),
                             v.literal(13),
                           ),
@@ -9453,6 +10320,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [14] }),
                             v.transform((input) => Number(input)),
                             v.literal(14),
                           ),
@@ -9462,6 +10330,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [17] }),
                             v.transform((input) => Number(input)),
                             v.literal(17),
                           ),
@@ -9471,6 +10340,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [18] }),
                             v.transform((input) => Number(input)),
                             v.literal(18),
                           ),
@@ -9480,6 +10350,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [19] }),
                             v.transform((input) => Number(input)),
                             v.literal(19),
                           ),
@@ -9489,6 +10360,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [21] }),
                             v.transform((input) => Number(input)),
                             v.literal(21),
                           ),
@@ -9498,6 +10370,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [22] }),
                             v.transform((input) => Number(input)),
                             v.literal(22),
                           ),
@@ -9507,6 +10380,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', enum: [23] }),
                             v.transform((input) => Number(input)),
                             v.literal(23),
                           ),
@@ -9521,6 +10395,7 @@ export const lobbiesHandler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -9546,6 +10421,7 @@ export const lobbiesHandler = new Hono()
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -9576,6 +10452,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                            v.metadata({ type: 'number', minimum: 0, maximum: 2147483647 }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.finite(),
@@ -9819,6 +10696,7 @@ export const lobbiesHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer', enum: [1] }),
                                   v.transform((input) => Number(input)),
                                   v.literal(1),
                                 ),
@@ -9840,6 +10718,7 @@ export const lobbiesHandler = new Hono()
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer', minimum: 1, maximum: 768 }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -9882,6 +10761,7 @@ export const lobbiesHandler = new Hono()
                   gradient_angle: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer', minimum: 0, maximum: 360 }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -9893,6 +10773,7 @@ export const lobbiesHandler = new Hono()
                   base_mix: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -9917,6 +10798,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [0] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(0),
                               ),
@@ -9926,6 +10808,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [1] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(1),
                               ),
@@ -9935,6 +10818,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [2] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(2),
                               ),
@@ -9944,6 +10828,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [3] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(3),
                               ),
@@ -9953,6 +10838,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [4] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(4),
                               ),
@@ -10040,6 +10926,7 @@ export const lobbiesHandler = new Hono()
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer', enum: [0] }),
                                 v.transform((input) => Number(input)),
                                 v.literal(0),
                               ),

@@ -12,7 +12,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -55,7 +59,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -70,7 +78,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -85,7 +97,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -100,7 +116,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -115,7 +135,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -130,7 +154,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -142,17 +170,35 @@ export const recommendationsHandler = new Hono()
             .Encode((value) => String(value)),
         ),
         min_duration_ms: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
         max_duration_ms: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
         target_duration_ms: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
@@ -160,7 +206,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -175,7 +225,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -190,7 +244,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -205,7 +263,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -220,7 +282,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -235,7 +301,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -250,7 +320,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -265,7 +339,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -280,7 +358,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -295,7 +377,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -310,7 +396,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -325,7 +415,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -337,17 +431,35 @@ export const recommendationsHandler = new Hono()
             .Encode((value) => String(value)),
         ),
         min_loudness: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
         max_loudness: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
         target_loudness: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
@@ -355,7 +467,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -370,7 +486,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -385,7 +505,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -400,7 +524,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -415,7 +543,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -430,7 +562,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -445,7 +581,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -460,7 +600,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -475,7 +619,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -487,24 +635,46 @@ export const recommendationsHandler = new Hono()
             .Encode((value) => String(value)),
         ),
         min_tempo: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
         max_tempo: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
         target_tempo: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+              (value) => Number.isFinite(Number(value)),
+              () => 'must be a finite number',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
         min_time_signature: Type.Optional(
           Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
               (value) => Number(value) <= 11,
               () => 'must be <= 11',
             ),
@@ -513,12 +683,24 @@ export const recommendationsHandler = new Hono()
             .Encode((value) => String(value)),
         ),
         max_time_signature: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
         target_time_signature: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
         ),
@@ -526,7 +708,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -541,7 +727,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -556,7 +746,11 @@ export const recommendationsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$' }),
+                  (value) => Number.isFinite(Number(value)),
+                  () => 'must be a finite number',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),

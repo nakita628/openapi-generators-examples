@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Service Directory API v1beta1, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/googleapis.com/servicedirectory/v1beta1/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/servicedirectory/v1beta1/openapi.yaml', schema: 'typebox' })

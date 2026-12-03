@@ -1,0 +1,1771 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as z from 'zod'
+import { UsagenotificationRequestSchema } from '../components'
+
+export const apiHandler = new Hono()
+  .post(
+    '/api/rnb/pub/notifications',
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    sValidator('json', UsagenotificationRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/api/rnb/pvt/archive/benefits/calculatorConfiguration',
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/api/rnb/pvt/archive/calculatorConfiguration/:idCalculatorConfiguration',
+    sValidator(
+      'param',
+      z.object({
+        idCalculatorConfiguration: z
+          .string()
+          .meta({ examples: ['d8a1cd2e-b667-4054-b3ae-b79124c7218e'] }),
+      }),
+    ),
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/api/rnb/pvt/archive/coupon/:couponCode',
+    sValidator('param', z.object({ couponCode: z.string().meta({ examples: ['promo10'] }) })),
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/api/rnb/pvt/archive/coupon/:couponCode',
+    sValidator('param', z.object({ couponCode: z.string().meta({ examples: ['test'] }) })),
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/api/rnb/pvt/archive/taxes/calculatorConfiguration',
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/api/rnb/pvt/benefits/calculatorconfiguration',
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/api/rnb/pvt/calculatorconfiguration',
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    sValidator(
+      'json',
+      z.object({
+        absoluteShippingDiscountValue: z
+          .number()
+          .meta({ description: 'Maximum shipping value.', examples: [0] })
+          .exactOptional(),
+        accumulateWithManualPrice: z
+          .boolean()
+          .meta({
+            description:
+              'Allows the promotion to apply to products whose prices have been manually added by a call-center operator.',
+            examples: [false],
+          })
+          .exactOptional(),
+        activateGiftsMultiplier: z
+          .boolean()
+          .meta({
+            description: 'If set as `true`, it activates gifts Multiplier.',
+            examples: [false],
+          })
+          .exactOptional(),
+        activeDaysOfWeek: z
+          .array(
+            z
+              .string()
+              .meta({
+                description: 'Day of the week that the Promotion or Tax will be valid.',
+                examples: ['Monday'],
+              }),
+          )
+          .meta({
+            description: 'Defines which days of the week the Promotion or Tax will applied.',
+          })
+          .exactOptional(),
+        affiliates: z
+          .array(
+            z
+              .object({
+                id: z
+                  .string()
+                  .meta({ description: 'Affiliate ID.', examples: ['1'] })
+                  .exactOptional(),
+                name: z
+                  .string()
+                  .meta({ description: 'Affiliate Name.', examples: ['Amazon'] })
+                  .exactOptional(),
+              })
+              .meta({ description: 'Object with information of the affiliate.' }),
+          )
+          .meta({
+            description:
+              'Marketplace order identifier. The discount will apply to selected affiliates.',
+          })
+          .exactOptional(),
+        applyToAllShippings: z
+          .boolean()
+          .meta({
+            description: 'Promotion or Tax will be applied to all kind of shipping.',
+            examples: [false],
+          })
+          .exactOptional(),
+        areSalesChannelIdsExclusive: z
+          .boolean()
+          .meta({
+            description:
+              'If set to `false`, this Promotion or Tax will be applied to any trade policies present on the `idsSalesChannel` field. If set to `true`, trade policies present on that field will make this Promotion or Tax not to be applied.',
+            examples: [false],
+          })
+          .exactOptional(),
+        beginDateUtc: z
+          .string()
+          .meta({
+            description: 'Promotion or Tax Begin Date (UTC).',
+            examples: ['2020-05-01T18:47:15.89Z'],
+          })
+          .exactOptional(),
+        brands: z
+          .array(
+            z
+              .object({
+                id: z
+                  .string()
+                  .meta({ description: 'Brand ID.', examples: ['1'] })
+                  .exactOptional(),
+                name: z
+                  .string()
+                  .meta({ description: 'Brand Name.', examples: ['Brand (1)'] })
+                  .exactOptional(),
+              })
+              .meta({ description: 'Object with information of the brand.' }),
+          )
+          .meta({
+            description:
+              'Object composed by the brands that will activate or deactivate the Promotion or Tax.',
+          })
+          .exactOptional(),
+        brandsAreInclusive: z
+          .boolean()
+          .meta({
+            description:
+              'If set to `true`, this Promotion or Tax will be applied to any brand present on the `brands` field. If set to `false`, brands present on that field will make this Promotion or Tax not to be applied.',
+            examples: [true],
+          })
+          .exactOptional(),
+        campaigns: z
+          .array(z.any())
+          .meta({
+            description: 'Campaign Audiences that activate this Promotion or Tax.',
+            examples: [['Campaign Audience test']],
+          })
+          .exactOptional(),
+        cardIssuers: z.array(z.any()).meta({ deprecated: true }).exactOptional(),
+        categories: z
+          .array(
+            z
+              .object({
+                id: z
+                  .string()
+                  .meta({ description: 'Category ID.', examples: ['1'] })
+                  .exactOptional(),
+                name: z
+                  .string()
+                  .meta({ description: 'Category Name.', examples: ['Vinhos Tintos (1)'] })
+                  .exactOptional(),
+              })
+              .meta({ description: 'Object with information of the category.' }),
+          )
+          .meta({
+            description:
+              'Object composed by the categories that will activate or deactivate the Promotion or Tax.',
+          })
+          .exactOptional(),
+        categoriesAreInclusive: z
+          .boolean()
+          .meta({
+            description:
+              'If set to `true`, this Promotion or Tax will be applied to any category present on the `categories` field. If set to `false`, categories present on that field will make this Promotion or Tax not to be applied.',
+            examples: [true],
+          })
+          .exactOptional(),
+        clusterExpressions: z
+          .array(
+            z.string().meta({ description: 'Cluster expression.', examples: ['birthday=true'] }),
+          )
+          .meta({ description: 'An expression to use with clusters.' })
+          .exactOptional(),
+        collections: z
+          .array(
+            z
+              .object({
+                id: z
+                  .string()
+                  .meta({ description: 'Collection ID.', examples: ['1'] })
+                  .exactOptional(),
+                name: z
+                  .string()
+                  .meta({ description: 'Collection Name.', examples: ['Collection (1)'] })
+                  .exactOptional(),
+              })
+              .meta({ description: 'Object with information of the collection.' }),
+          )
+          .meta({
+            description:
+              'Object composed by the collections that will activate or deactivate the Promotion or Tax.',
+          })
+          .exactOptional(),
+        collections1BuyTogether: z
+          .array(z.string().meta({ description: 'Collection ID.', examples: ['1'] }))
+          .meta({
+            description:
+              'Collections that will generate the Promotion, type **Buy Together**, **More for less**, **Progressive Discount**, **Buy One Get One**.',
+          })
+          .exactOptional(),
+        collections2BuyTogether: z.array(z.any()).meta({ deprecated: true }).exactOptional(),
+        collectionsIsInclusive: z
+          .boolean()
+          .meta({
+            description:
+              'If set to `true`, this Promotion or Tax will be applied to any collection present on the `collections` field. If set to `false`, collections present on that field will make this Promotion or Tax not to be applied.',
+            examples: [false],
+          })
+          .exactOptional(),
+        compareListPriceAndPrice: z
+          .boolean()
+          .meta({
+            description: 'If the **List Price** and **Price** are the same.',
+            examples: [false],
+          })
+          .exactOptional(),
+        conditionsIds: z
+          .array(z.string().meta({ description: 'Condition ID.', examples: ['1'] }))
+          .meta({ description: 'Array with conditions IDs.' })
+          .exactOptional(),
+        coupon: z.array(z.any()).meta({ deprecated: true }).exactOptional(),
+        cumulative: z
+          .boolean()
+          .meta({
+            description:
+              'Defines if a Promotion or Tax can accumulate with another one. (`true`) or not (`false`).',
+            examples: [false],
+          })
+          .exactOptional(),
+        daysAgoOfPurchases: z
+          .int()
+          .meta({
+            description: 'Number of days that are considered to add the purchase history.',
+            examples: [0],
+          })
+          .exactOptional(),
+        description: z
+          .string()
+          .meta({
+            description: 'Internal description of the Promotion or Tax.',
+            examples: ['Description of the promotion.'],
+          })
+          .exactOptional(),
+        disableDeal: z.boolean().meta({ deprecated: true }).exactOptional(),
+        discountType: z
+          .string()
+          .meta({
+            description: 'The type of discount that will apply to the promotion.',
+            examples: ['percentual'],
+          })
+          .exactOptional(),
+        enableBuyTogetherPerSku: z
+          .boolean()
+          .meta({ description: 'Enable **Buy Together** per SKU.', examples: [false] })
+          .exactOptional(),
+        endDateUtc: z
+          .string()
+          .meta({
+            description: 'Promotion or Tax End Date (UTC).',
+            examples: ['2020-05-01T18:47:15.89Z'],
+          })
+          .exactOptional(),
+        firstBuyIsProfileOptimistic: z
+          .boolean()
+          .meta({
+            description: 'Applies the discount even if the user is not logged.',
+            examples: [false],
+          })
+          .exactOptional(),
+        giftListTypes: z
+          .array(z.string().meta({ description: 'Gift List Type.', examples: ['Gift SKU'] }))
+          .meta({ description: 'Gifts List Type.' })
+          .exactOptional(),
+        idCalculatorConfiguration: z
+          .string()
+          .meta({
+            description: 'Promotion ID or Tax ID.',
+            examples: ['ba087fa9-8587-44b3-8ef1-ade8d053e9e9'],
+          })
+          .exactOptional(),
+        idSeller: z
+          .string()
+          .meta({ description: 'Seller Name.', examples: ['1'] })
+          .exactOptional(),
+        idSellerIsInclusive: z
+          .boolean()
+          .meta({
+            description:
+              'If set to `true`, this Promotion or Tax will be applied to any seller present on the `idSeller` field. If set to `false`, sellers present on that field will make this Promotion or Tax not to be applied.',
+            examples: [false],
+          })
+          .exactOptional(),
+        idsSalesChannel: z
+          .array(z.string().meta({ description: 'Trade Policy ID.', examples: ['Principal'] }))
+          .meta({ description: 'List of Trade Policies that activate this Promotion or Tax.' })
+          .exactOptional(),
+        installment: z.int().meta({ deprecated: true }).exactOptional(),
+        isActive: z
+          .boolean()
+          .meta({
+            description:
+              'If set as `true` the Promotion or Tax is activated. If set as `false` the Promotion or Tax is deactivated.',
+            examples: [true],
+          })
+          .exactOptional(),
+        isArchived: z
+          .boolean()
+          .meta({
+            description:
+              'If set as `true` the Promotion or Tax is archived. If set as `false` the Promotion or Tax is not archived.',
+            examples: [false],
+          })
+          .exactOptional(),
+        isDifferentListPriceAndPrice: z
+          .boolean()
+          .meta({
+            description:
+              'Applies the Promotion or Tax only if the list price and price is different.',
+            examples: [false],
+          })
+          .exactOptional(),
+        isFeatured: z
+          .boolean()
+          .meta({
+            description:
+              "Insert a flag with the promotion name used in the product's window display and page.",
+            examples: [true],
+          })
+          .exactOptional(),
+        isFirstBuy: z
+          .boolean()
+          .meta({
+            description: "Applies the discount only if it's a first buy.",
+            examples: [false],
+          })
+          .exactOptional(),
+        isMinMaxInstallments: z
+          .boolean()
+          .meta({
+            description:
+              'Set if the Promotion or Tax will be applied considering a minimum and maximum values for installments.',
+            examples: [false],
+          })
+          .exactOptional(),
+        isSlaSelected: z
+          .boolean()
+          .meta({
+            description:
+              'Applies selected discount only when one of the defined shipping method is selected by the customer.',
+            examples: [false],
+          })
+          .exactOptional(),
+        itemMaxPrice: z
+          .number()
+          .meta({ description: 'Maximum price of the item.', examples: [0] })
+          .exactOptional(),
+        itemMinPrice: z
+          .number()
+          .meta({ description: 'Minimum price of the item.', examples: [0] })
+          .exactOptional(),
+        lastModified: z
+          .string()
+          .meta({
+            description: 'Date when the Promotion or Tax was last modified.',
+            examples: ['2021-02-23T20:58:38.7963862Z'],
+          })
+          .exactOptional(),
+        listSku1BuyTogether: z
+          .array(z.any())
+          .meta({
+            description: 'SKU first list for the promotion **Buy Together**.',
+            examples: [['SKU']],
+          })
+          .exactOptional(),
+        listSku2BuyTogether: z
+          .array(z.any())
+          .meta({
+            description: 'SKU second list for the promotion **Buy Together**.',
+            examples: [['SKU']],
+          })
+          .exactOptional(),
+        marketingTags: z
+          .array(
+            z.string().meta({ description: 'Promotion or Tax Marketing tag.', examples: ['MKT1'] }),
+          )
+          .meta({ description: 'Promotion or Tax Marketing tags.' })
+          .exactOptional(),
+        marketingTagsAreNotInclusive: z
+          .boolean()
+          .meta({
+            description:
+              'If set to `false`, this Promotion or Tax will be applied to any marketing tag present on the `marketingTags` field. If set to `true`, marketing tags present on that field will make this Promotion or Tax not to be applied.',
+            examples: [false],
+          })
+          .exactOptional(),
+        maxInstallment: z
+          .int()
+          .meta({ description: 'Maximum value for installment.', examples: [0] })
+          .exactOptional(),
+        maxNumberOfAffectedItems: z
+          .int()
+          .meta({
+            description: 'The maximum number of affected items for a promotion.',
+            examples: [0],
+          })
+          .exactOptional(),
+        maxNumberOfAffectedItemsGroupKey: z
+          .string()
+          .meta({
+            description: 'The maximum number of affected items by group key for a promotion.',
+            examples: ['perCart'],
+          })
+          .exactOptional(),
+        maxPricesPerItems: z.array(z.any()).meta({ deprecated: true }).exactOptional(),
+        maxUsage: z
+          .int()
+          .meta({
+            description: 'Defines how many times the Promotion or Tax can be used.',
+            examples: [0],
+          })
+          .exactOptional(),
+        maxUsagePerClient: z
+          .int()
+          .meta({
+            description: 'Defines if the promotion can be used multiple times per client.',
+            examples: [0],
+          })
+          .exactOptional(),
+        maximumUnitPriceDiscount: z
+          .number()
+          .meta({
+            description:
+              'The maximum price for each item of the purchase will be the price set up.',
+            examples: [0],
+          })
+          .exactOptional(),
+        merchants: z.array(z.any()).meta({ deprecated: true }).exactOptional(),
+        minInstallment: z
+          .int()
+          .meta({ description: 'Minimum value for installment.', examples: [0] })
+          .exactOptional(),
+        minimumQuantityBuyTogether: z
+          .int()
+          .meta({ description: 'Minimum quantity for **Buy Together** promotion.', examples: [0] })
+          .exactOptional(),
+        multipleUsePerClient: z
+          .boolean()
+          .meta({
+            description: 'Defines if the promotion can be used multiple times per client.',
+            examples: [false],
+          })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({
+            description: 'Promotion name or Tax name.',
+            examples: ['Promoção Social Seller'],
+          })
+          .exactOptional(),
+        newOffset: z
+          .number()
+          .meta({ description: 'New time offset from UTC in seconds.', examples: [-3] })
+          .exactOptional(),
+        nominalDiscountValue: z
+          .number()
+          .meta({
+            description: 'Exact discount to be applied for the total purchase value.',
+            examples: [0],
+          })
+          .exactOptional(),
+        nominalRewardValue: z
+          .number()
+          .meta({ description: 'Nominal value for rewards program.', examples: [0] })
+          .exactOptional(),
+        nominalShippingDiscountValue: z
+          .number()
+          .meta({
+            description: 'Exact discount to be applied for the shipping value.',
+            examples: [0],
+          })
+          .exactOptional(),
+        nominalTax: z
+          .number()
+          .meta({ description: 'Nominal Tax.', examples: [0] })
+          .exactOptional(),
+        offset: z
+          .int()
+          .meta({ description: 'Time offset from UTC in seconds.', examples: [-3] })
+          .exactOptional(),
+        orderStatusRewardValue: z
+          .string()
+          .meta({ description: 'Order status reward value.', examples: ['invoiced'] })
+          .exactOptional(),
+        origin: z
+          .string()
+          .meta({
+            description:
+              'Origin of the Promotion or Tax, `marketplace` or `Fulfillment`.  Read [Difference between orders with marketplace and fulfillment sources](https://help.vtex.com/en/tutorial/what-are-orders-with-marketplace-source-and-orders-with-fulfillment-source--6eVYrmUAwMOeKICU2KuG06) for more information.',
+            examples: ['marketplace'],
+          })
+          .exactOptional(),
+        paymentsMethods: z
+          .array(
+            z
+              .object({
+                id: z
+                  .string()
+                  .meta({ description: 'Payment Method ID.', examples: ['2'] })
+                  .exactOptional(),
+                name: z
+                  .string()
+                  .meta({ description: 'Payment Method Name.', examples: ['Visa (2)'] })
+                  .exactOptional(),
+              })
+              .meta({ description: 'Object with information of the Payment Method.' }),
+          )
+          .meta({
+            description:
+              'Array composed by all the Payments Methods that activate this Promotion or Tax.',
+          })
+          .exactOptional(),
+        paymentsRules: z.array(z.any()).meta({ deprecated: true }).exactOptional(),
+        percentualDiscountValue: z
+          .number()
+          .meta({
+            description: 'Percentage discount to be applied for total purchase value.',
+            examples: [10],
+          })
+          .exactOptional(),
+        percentualDiscountValueList: z
+          .array(z.number().meta({ description: 'Percentual discount value.', examples: [10] }))
+          .meta({ description: 'Percentual discount value list.' })
+          .exactOptional(),
+        percentualDiscountValueList1: z
+          .number()
+          .meta({
+            description:
+              'Valid discounts for the SKUs in `listSku1BuyTogether`, discount list used for Buy Together Promotions.',
+            examples: [0],
+          })
+          .exactOptional(),
+        percentualDiscountValueList2: z
+          .number()
+          .meta({ description: 'Equivalent to `percentualDiscountValueList1`.', examples: [0] })
+          .exactOptional(),
+        percentualRewardValue: z
+          .number()
+          .meta({ description: 'Percentage value for rewards program.', examples: [0] })
+          .exactOptional(),
+        percentualShippingDiscountValue: z
+          .number()
+          .meta({
+            description: 'Percentage discount to be applied for shipping value.',
+            examples: [0],
+          })
+          .exactOptional(),
+        percentualTax: z
+          .number()
+          .meta({ description: 'Percentual Tax over purchase total value.', examples: [0] })
+          .exactOptional(),
+        products: z
+          .array(
+            z
+              .object({
+                id: z
+                  .string()
+                  .meta({ description: 'Product ID.', examples: ['1'] })
+                  .exactOptional(),
+                name: z
+                  .string()
+                  .meta({ description: 'Product Name.', examples: ['Vinho (1)'] })
+                  .exactOptional(),
+              })
+              .meta({ description: 'Object with information of the product.' }),
+          )
+          .meta({
+            description:
+              'Object composed by the products that will activate or deactivate the Promotion or Tax.',
+          })
+          .exactOptional(),
+        productsAreInclusive: z
+          .boolean()
+          .meta({
+            description:
+              'If set to `true`, this Promotion or Tax will be applied to any product present on the `products` field. If set to `false`, products present on that field will make this Promotion or Tax not to be applied.',
+            examples: [true],
+          })
+          .exactOptional(),
+        productsSpecifications: z.array(z.any()).meta({ deprecated: true }).exactOptional(),
+        quantityToAffectBuyTogether: z
+          .int()
+          .meta({ description: 'Quantity to affect **Buy Together** promotion.', examples: [0] })
+          .exactOptional(),
+        rebatePercentualDiscountValue: z
+          .number()
+          .meta({ description: 'Percentual Shipping Discount Value.', examples: [0] })
+          .exactOptional(),
+        restrictionsBins: z
+          .array(z.string().meta({ description: "Card's BIN.", examples: ['1234'] }))
+          .meta({ description: "The discount will be granted if the card's BIN is given." })
+          .exactOptional(),
+        shippingPercentualTax: z
+          .number()
+          .meta({
+            description: 'Shipping Percentual Tax over purchase total value.',
+            examples: [0],
+          })
+          .exactOptional(),
+        shouldDistributeDiscountAmongMatchedItems: z
+          .boolean()
+          .meta({
+            description: 'Should distribute discount among matched items.',
+            examples: [false],
+          })
+          .exactOptional(),
+        skus: z
+          .array(
+            z
+              .object({
+                id: z
+                  .string()
+                  .meta({ description: 'SKU ID.', examples: ['1'] })
+                  .exactOptional(),
+                name: z
+                  .string()
+                  .meta({ description: 'SKU Name.', examples: ['Vinho tinto (1)'] })
+                  .exactOptional(),
+              })
+              .meta({ description: 'Object with information of the SKU.' }),
+          )
+          .meta({
+            description:
+              'Object composed by the SKUs that will activate or deactivate the Promotion or Tax.',
+          })
+          .exactOptional(),
+        skusAreInclusive: z
+          .boolean()
+          .meta({
+            description:
+              'If set to `true`, this Promotion or Tax will be applied to any SKU present on the `skus` field. If set to `false`, SKUs present on that field will make this Promotion or Tax not to be applied.',
+            examples: [true],
+          })
+          .exactOptional(),
+        skusGift: z
+          .object({
+            gifts: z
+              .array(z.any())
+              .meta({ description: 'Array with SKU Gifts IDs.', examples: [['SKU']] })
+              .exactOptional(),
+            quantitySelectable: z
+              .int()
+              .meta({ description: 'Quantity of SKU Gifts.', examples: [0] })
+              .exactOptional(),
+          })
+          .meta({
+            description: 'SKU Gift Object. Total discount on the product value set as a gift.',
+          })
+          .exactOptional(),
+        slasIds: z
+          .array(z.string().meta({ description: 'Shipping method.', examples: ['Express'] }))
+          .meta({
+            description:
+              'The discount will be granted if the shipping method is the same as the one given.',
+          })
+          .exactOptional(),
+        stores: z.array(z.any()).meta({ deprecated: true }).exactOptional(),
+        storesAreInclusive: z.boolean().meta({ deprecated: true }).exactOptional(),
+        totalValueCeling: z
+          .number()
+          .meta({
+            description: 'Maximum chart value to activate the Promotion or Tax.',
+            examples: [0],
+          })
+          .exactOptional(),
+        totalValueFloor: z
+          .number()
+          .meta({
+            description: 'Minimum chart value to activate the Promotion or Tax.',
+            examples: [0],
+          })
+          .exactOptional(),
+        totalValueIncludeAllItems: z.boolean().meta({ deprecated: true }).exactOptional(),
+        totalValueMode: z
+          .string()
+          .meta({
+            description:
+              'Defines if products that already are receiving a promotion will be considered on the chart total value. There are three options available: `IncludeMatchedItems`, `ExcludeMatchedItems`, `AllItems`.',
+            examples: ['IncludeMatchedItems'],
+          })
+          .exactOptional(),
+        totalValuePurchase: z
+          .number()
+          .meta({
+            description:
+              'Total value a client must have in past orders to activate the Promotion or Tax.',
+            examples: [0],
+          })
+          .exactOptional(),
+        type: z
+          .string()
+          .meta({
+            description:
+              'Defines what is the type of the promotion or indicates if it is a tax. Possible values: `regular` ([Regular Promotion](https://help.vtex.com/tutorial/regular-promotion--tutorials_327)), `combo` ([Buy Together](https://help.vtex.com/en/tutorial/buy-together--tutorials_323)), `forThePriceOf` ([More for Less](https://help.vtex.com/en/tutorial/creating-a-more-for-less-promotion--tutorials_325)), `progressive` ([Progressive Discount](https://help.vtex.com/en/tutorial/progressive-discount--tutorials_324)), `buyAndWin` ([Buy One Get One](https://help.vtex.com/en/tutorial/buy-one-get-one--tutorials_322)), `maxPricePerItem` (Deprecated), `campaign` ([Campaign Promotion](https://help.vtex.com/en/tutorial/campaign-promotion--1ChYXhK2AQGuS6wAqS8Ume)), `tax` (Tax), `multipleEffects` (Multiple Effects).',
+            examples: ['regular'],
+          })
+          .exactOptional(),
+        useNewProgressiveAlgorithm: z
+          .boolean()
+          .meta({ description: 'Use new progressive algorithm.', examples: [false] })
+          .exactOptional(),
+        utmCampaign: z
+          .string()
+          .meta({ description: 'Coupon utmCampaign code.', examples: ['testSource'] })
+          .exactOptional(),
+        utmSource: z
+          .string()
+          .meta({ description: 'Coupon utmSource code.', examples: ['testSource'] })
+          .exactOptional(),
+        zipCodeRanges: z
+          .array(
+            z
+              .object({
+                inclusive: z
+                  .boolean()
+                  .meta({
+                    description: 'Defines if the zip code applies the promotion.',
+                    examples: [false],
+                  })
+                  .exactOptional(),
+              })
+              .meta({ description: 'Zip code that applies the promotion.' }),
+          )
+          .meta({ description: 'Range of the zip code that applies the promotion.' })
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/api/rnb/pvt/calculatorconfiguration/:idCalculatorConfiguration',
+    sValidator(
+      'param',
+      z.object({
+        idCalculatorConfiguration: z
+          .string()
+          .meta({ examples: ['d8a1cd2e-b667-4054-b3ae-b79124c7218e'] }),
+      }),
+    ),
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/api/rnb/pvt/campaignConfiguration',
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().meta({ examples: ['application/json'] }),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/api/rnb/pvt/campaignConfiguration',
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    sValidator(
+      'json',
+      z.object({
+        beginDateUtc: z
+          .string()
+          .meta({
+            description: 'Start date of the campaign audience in UTC format.',
+            examples: ['2020-05-01T21:30:00Z'],
+          })
+          .exactOptional(),
+        endDateUtc: z
+          .string()
+          .meta({
+            description: 'End date of the campaign audience in UTC format.',
+            examples: ['2020-05-02T01:30:00Z'],
+          })
+          .exactOptional(),
+        id: z
+          .string()
+          .meta({
+            description: 'Campaign audience ID.',
+            examples: ['dd270d06-1ed1-47fc-b04e-a2431121b5a4'],
+          })
+          .exactOptional(),
+        isActive: z
+          .boolean()
+          .meta({
+            description: 'Defines if the campaign audience is active (`true`) or not (`false`).',
+            examples: [true],
+          })
+          .exactOptional(),
+        isAndOperator: z
+          .boolean()
+          .meta({
+            description:
+              'When `true`, determines that all the `targetConfigurations` need to be valid for the campaign audience to be active. When `false`, determines that if at least one of the `targetConfigurations` is valid, the campaign audience will be active.',
+            examples: [true],
+          })
+          .exactOptional(),
+        isArchived: z
+          .boolean()
+          .meta({
+            description: 'Defines if the campaign audience is archived (`true`) or not (`false`).',
+            examples: [false],
+          })
+          .exactOptional(),
+        lastModified: z
+          .object({
+            dateUtc: z
+              .string()
+              .meta({
+                description: 'Date of the last update in UTC format.',
+                examples: ['2020-05-01T21:22:01.807398Z'],
+              })
+              .exactOptional(),
+            user: z
+              .string()
+              .meta({
+                description: 'Email of the user who made the last update.',
+                examples: ['email@email.com'],
+              })
+              .exactOptional(),
+          })
+          .meta({
+            description: 'Object with information about the last update of the campaign audience.',
+          })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({ description: 'Campaign audience name.', examples: ['Interna'] })
+          .exactOptional(),
+        targetConfigurations: z
+          .array(
+            z
+              .object({
+                affiliates: z
+                  .array(
+                    z
+                      .object({
+                        id: z
+                          .string()
+                          .meta({ description: 'Affiliate ID.', examples: ['1'] })
+                          .exactOptional(),
+                        name: z
+                          .string()
+                          .meta({ description: 'Affiliate Name.', examples: ['Amazon'] })
+                          .exactOptional(),
+                      })
+                      .meta({ description: 'Object with information of the affiliate.' }),
+                  )
+                  .meta({
+                    description:
+                      'Marketplace order identifier. The discount will apply to selected affiliates.',
+                  })
+                  .exactOptional(),
+                areSalesChannelIdsExclusive: z
+                  .boolean()
+                  .meta({
+                    description: 'Shows if the trade policy IDs are exclusive.',
+                    examples: [false],
+                  })
+                  .exactOptional(),
+                brands: z
+                  .array(
+                    z
+                      .object({
+                        id: z
+                          .string()
+                          .meta({ description: 'Brand ID.', examples: ['1'] })
+                          .exactOptional(),
+                        name: z
+                          .string()
+                          .meta({ description: 'Brand Name.', examples: ['Brand (1)'] })
+                          .exactOptional(),
+                      })
+                      .meta({ description: 'Object with information of the brand.' }),
+                  )
+                  .meta({
+                    description:
+                      'Object composed by the brands that will activate or deactivate the campaign audience.',
+                  })
+                  .exactOptional(),
+                brandsAreInclusive: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'If set to `true`, this campaign audience will be applied to any brand present on the `brands` field. If set to `false`, brands present on that field will make this campaign audience not to be applied.',
+                    examples: [true],
+                  })
+                  .exactOptional(),
+                campaigns: z
+                  .array(z.any())
+                  .meta({
+                    description: 'Campaign Audiences that activate this promotion.',
+                    examples: [[]],
+                  })
+                  .exactOptional(),
+                cardIssuers: z.array(z.any()).meta({ deprecated: true }).exactOptional(),
+                categories: z
+                  .array(
+                    z
+                      .object({
+                        id: z
+                          .string()
+                          .meta({ description: 'Category ID.', examples: ['1'] })
+                          .exactOptional(),
+                        name: z
+                          .string()
+                          .meta({ description: 'Category Name.', examples: ['Vinhos Tintos (1)'] })
+                          .exactOptional(),
+                      })
+                      .meta({ description: 'Object with information of the category.' }),
+                  )
+                  .meta({
+                    description:
+                      'Object composed by the categories that will activate or deactivate the campaign audience.',
+                  })
+                  .exactOptional(),
+                categoriesAreInclusive: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'If set to `true`, this campaign audience will be applied to any category present on the `categories` field. If set to `false`, categories present on that field will make this campaign audience not to be applied.',
+                    examples: [true],
+                  })
+                  .exactOptional(),
+                clusterExpressions: z
+                  .array(
+                    z
+                      .string()
+                      .meta({ description: 'Cluster expression.', examples: ['birthday=true'] }),
+                  )
+                  .meta({ description: 'An expression to use with clusters.' })
+                  .exactOptional(),
+                clusterOperator: z.string().meta({ deprecated: true }).exactOptional(),
+                collections: z
+                  .array(
+                    z
+                      .object({
+                        id: z
+                          .string()
+                          .meta({ description: 'Collection ID.', examples: ['1'] })
+                          .exactOptional(),
+                        name: z
+                          .string()
+                          .meta({ description: 'Collection Name.', examples: ['Collection (1)'] })
+                          .exactOptional(),
+                      })
+                      .meta({ description: 'Object with information of the collection.' }),
+                  )
+                  .meta({
+                    description:
+                      'Object composed by the collections that will activate or deactivate the campaign audience.',
+                  })
+                  .exactOptional(),
+                collections1BuyTogether: z
+                  .array(z.string().meta({ description: 'Collection ID.', examples: ['1'] }))
+                  .meta({
+                    description:
+                      'Collections that will generate the promotion, type **Buy Together**, **More for less**, **Progressive Discount**, **Buy One Get One**.',
+                  })
+                  .exactOptional(),
+                collections2BuyTogether: z
+                  .array(z.any())
+                  .meta({ deprecated: true })
+                  .exactOptional(),
+                collectionsIsInclusive: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'If set to `true`, this campaign audience will be applied to any collection present on the `collections` field. If set to `false`, collections present on that field will make this campaign audience not to be applied.',
+                    examples: [true],
+                  })
+                  .exactOptional(),
+                compareListPriceAndPrice: z
+                  .boolean()
+                  .meta({
+                    description: 'If the **List Price** and **Price** are the same.',
+                    examples: [false],
+                  })
+                  .exactOptional(),
+                coupon: z.array(z.any()).meta({ deprecated: true }).exactOptional(),
+                daysAgoOfPurchases: z
+                  .int()
+                  .meta({
+                    description: 'Number of days that are considered to add the purchase history.',
+                    examples: [0],
+                  })
+                  .exactOptional(),
+                enableBuyTogetherPerSku: z
+                  .boolean()
+                  .meta({ description: 'Enable **Buy Together** per SKU.', examples: [false] })
+                  .exactOptional(),
+                featured: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'Defines if the target audience is featured (`true`) or not (`false`).',
+                    examples: [false],
+                  })
+                  .exactOptional(),
+                firstBuyIsProfileOptimistic: z
+                  .boolean()
+                  .meta({
+                    description: 'Applies the discount even if the user is not logged.',
+                    examples: [false],
+                  })
+                  .exactOptional(),
+                giftListTypes: z
+                  .array(
+                    z.string().meta({ description: 'Gift List Type.', examples: ['Wishlist'] }),
+                  )
+                  .meta({ description: 'Gifts List Type.' })
+                  .exactOptional(),
+                id: z
+                  .string()
+                  .meta({
+                    description: 'Target audience ID.',
+                    examples: ['77ae1e4c-a216-4b15-a4a3-ae64ec298988'],
+                  })
+                  .exactOptional(),
+                idSellerIsInclusive: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'Shows if at least one of the sellers must be valid to active the campaign audience.',
+                    examples: [false],
+                  })
+                  .exactOptional(),
+                idsSalesChannel: z
+                  .array(
+                    z.string().meta({ description: 'Trade policy ID.', examples: ['Principal'] }),
+                  )
+                  .meta({
+                    description: 'Shows the trade policies that active the campaign audience.',
+                  })
+                  .exactOptional(),
+                installment: z.int().meta({ deprecated: true }).exactOptional(),
+                isDifferentListPriceAndPrice: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'Applies the campaign audience only if the list price and price is different.',
+                    examples: [false],
+                  })
+                  .exactOptional(),
+                isFirstBuy: z
+                  .boolean()
+                  .meta({
+                    description: "Applies the discount only if it's a first buy.",
+                    examples: [false],
+                  })
+                  .exactOptional(),
+                isMinMaxInstallments: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'Set if the campaign audience will be applied considering a minimum and maximum values for installments.',
+                    examples: [false],
+                  })
+                  .exactOptional(),
+                isSlaSelected: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'Applies selected discount only when one of the defined shipping method is selected by the customer.',
+                    examples: [false],
+                  })
+                  .exactOptional(),
+                itemMaxPrice: z
+                  .number()
+                  .meta({ description: 'Maximum price of the item.', examples: [0] })
+                  .exactOptional(),
+                itemMinPrice: z
+                  .number()
+                  .meta({ description: 'Minimum price of the item.', examples: [0] })
+                  .exactOptional(),
+                listBrand1BuyTogether: z
+                  .array(z.any())
+                  .meta({
+                    description: 'Brand first list for the promotion **Buy Together.',
+                    examples: [[]],
+                  })
+                  .exactOptional(),
+                listCategory1BuyTogether: z
+                  .array(
+                    z.object({
+                      id: z
+                        .string()
+                        .meta({ description: 'Category ID.', examples: ['1'] })
+                        .exactOptional(),
+                      name: z
+                        .string()
+                        .meta({ description: 'Category name.', examples: ['Vinhos Tintos (1)'] })
+                        .exactOptional(),
+                    }),
+                  )
+                  .meta({ description: 'Category first list for the promotion **Buy Together**.' })
+                  .exactOptional(),
+                listSku1BuyTogether: z
+                  .array(z.any())
+                  .meta({
+                    description: 'SKU first list for the promotion **Buy Together**.',
+                    examples: [[]],
+                  })
+                  .exactOptional(),
+                listSku2BuyTogether: z
+                  .array(z.any())
+                  .meta({
+                    description: 'SKU second list for the promotion **Buy Together**.',
+                    examples: [[]],
+                  })
+                  .exactOptional(),
+                marketingTags: z
+                  .array(
+                    z
+                      .string()
+                      .meta({
+                        description: 'Campaign audience marketing tags.',
+                        examples: ['MKT1'],
+                      }),
+                  )
+                  .meta({ description: "Array with all campaign audience's marketing tags." })
+                  .exactOptional(),
+                marketingTagsAreNotInclusive: z
+                  .boolean()
+                  .meta({
+                    description: 'Shows if marketing tags are not inclusive.',
+                    examples: [false],
+                  })
+                  .exactOptional(),
+                maxInstallment: z
+                  .int()
+                  .meta({ description: 'Maximum value for installment.', examples: [0] })
+                  .exactOptional(),
+                maxUsage: z
+                  .int()
+                  .meta({
+                    description: 'Defines how many times the campaign audience can be used.',
+                    examples: [0],
+                  })
+                  .exactOptional(),
+                maxUsagePerClient: z
+                  .int()
+                  .meta({
+                    description:
+                      'Defines if the campaign audience can be used multiple times per client.',
+                    examples: [0],
+                  })
+                  .exactOptional(),
+                merchants: z.array(z.any()).meta({ deprecated: true }).exactOptional(),
+                minInstallment: z
+                  .int()
+                  .meta({ description: 'Minimum value for installment.', examples: [0] })
+                  .exactOptional(),
+                minimumQuantityBuyTogether: z
+                  .int()
+                  .meta({
+                    description: 'Minimum quantity for **Buy Together** promotion.',
+                    examples: [1],
+                  })
+                  .exactOptional(),
+                multipleUsePerClient: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'Defines if the campaign audience can be used multiple times per client.',
+                    examples: [false],
+                  })
+                  .exactOptional(),
+                name: z
+                  .string()
+                  .meta({ description: 'Target audience name.', examples: ['Social Sellers'] })
+                  .exactOptional(),
+                origin: z
+                  .string()
+                  .meta({
+                    description:
+                      'Shows the campaign audience origin, `Marketplace` or `Fulfillment`.  Read [Difference between orders with marketplace and fulfillment sources](https://help.vtex.com/en/tutorial/what-are-orders-with-marketplace-source-and-orders-with-fulfillment-source--6eVYrmUAwMOeKICU2KuG06) for more information.',
+                    examples: ['Marketplace'],
+                  })
+                  .exactOptional(),
+                paymentsMethods: z
+                  .array(
+                    z
+                      .object({
+                        id: z
+                          .string()
+                          .meta({ description: 'Payment Method ID.', examples: ['2'] })
+                          .exactOptional(),
+                        name: z
+                          .string()
+                          .meta({ description: 'Payment Method Name.', examples: ['Visa (2)'] })
+                          .exactOptional(),
+                      })
+                      .meta({ description: 'Object with information of the Payment Method.' }),
+                  )
+                  .meta({ description: 'Array composed by all the Payments Methods.' })
+                  .exactOptional(),
+                paymentsRules: z.array(z.any()).meta({ deprecated: true }).exactOptional(),
+                percentualDiscountValueList: z
+                  .array(
+                    z.number().meta({ description: 'Percentual discount value.', examples: [0] }),
+                  )
+                  .meta({ description: 'Percentual discount value list.' })
+                  .exactOptional(),
+                products: z
+                  .array(
+                    z
+                      .object({
+                        id: z
+                          .string()
+                          .meta({ description: 'Product ID.', examples: ['1'] })
+                          .exactOptional(),
+                        name: z
+                          .string()
+                          .meta({ description: 'Product Name.', examples: ['Vinho (1)'] })
+                          .exactOptional(),
+                      })
+                      .meta({ description: 'Object with information of the product.' }),
+                  )
+                  .meta({
+                    description:
+                      'Object composed by the products that will activate or deactivate the campaign audience.',
+                  })
+                  .exactOptional(),
+                productsAreInclusive: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'If set to `true`, this campaign audience will be applied to any product present on the `products` field. If set to `false`, products present on that field will make this campaign audience not to be applied.',
+                    examples: [true],
+                  })
+                  .exactOptional(),
+                productsSpecifications: z.array(z.any()).meta({ deprecated: true }).exactOptional(),
+                quantityToAffectBuyTogether: z
+                  .int()
+                  .meta({
+                    description: 'Quantity to affect **Buy Together** promotion.',
+                    examples: [0],
+                  })
+                  .exactOptional(),
+                restrictionsBins: z
+                  .array(z.string().meta({ description: "Card's BIN.", examples: ['1234'] }))
+                  .meta({ description: "The discount will be granted if the card's BIN is given." })
+                  .exactOptional(),
+                shouldDistributeDiscountAmongMatchedItems: z
+                  .boolean()
+                  .meta({
+                    description: 'Should distribute discount among matched items.',
+                    examples: [false],
+                  })
+                  .exactOptional(),
+                skus: z
+                  .array(
+                    z
+                      .object({
+                        id: z
+                          .string()
+                          .meta({ description: 'SKU ID.', examples: ['1'] })
+                          .exactOptional(),
+                        name: z
+                          .string()
+                          .meta({ description: 'SKU Name.', examples: ['Vinho tinto (1)'] })
+                          .exactOptional(),
+                      })
+                      .meta({ description: 'Object with information of the SKU.' }),
+                  )
+                  .meta({
+                    description:
+                      'Object composed by the SKUs that will activate or deactivate the campaign audience.',
+                  })
+                  .exactOptional(),
+                skusAreInclusive: z
+                  .boolean()
+                  .meta({
+                    description:
+                      'If set to `true`, this campaign audience will be applied to any SKU present on the `skus` field. If set to `false`, SKUs present on that field will make this campaign audience not to be applied.',
+                    examples: [true],
+                  })
+                  .exactOptional(),
+                slasIds: z
+                  .array(
+                    z.string().meta({ description: 'Shipping method.', examples: ['Express'] }),
+                  )
+                  .meta({
+                    description:
+                      'The discount will be granted if the shipping method is the same as the one given.',
+                  })
+                  .exactOptional(),
+                stores: z.array(z.any()).meta({ deprecated: true }).exactOptional(),
+                storesAreInclusive: z.boolean().meta({ deprecated: true }).exactOptional(),
+                totalValueCeling: z
+                  .number()
+                  .meta({
+                    description: 'Maximum chart value to active the campaign audience.',
+                    examples: [0],
+                  })
+                  .exactOptional(),
+                totalValueFloor: z
+                  .number()
+                  .meta({
+                    description: 'Minimum chart value to active the campaign audience.',
+                    examples: [40],
+                  })
+                  .exactOptional(),
+                totalValueIncludeAllItems: z.boolean().meta({ deprecated: true }).exactOptional(),
+                totalValueMode: z
+                  .string()
+                  .meta({
+                    description: 'Total chart value to active the campaign audience.',
+                    examples: ['IncludeMatchedItems'],
+                  })
+                  .exactOptional(),
+                totalValuePurchase: z
+                  .number()
+                  .meta({
+                    description:
+                      'Total value a client must have in past orders to active the campaign audience.',
+                    examples: [0],
+                  })
+                  .exactOptional(),
+                useNewProgressiveAlgorithm: z
+                  .boolean()
+                  .meta({ description: 'Use new progressive algorithm.', examples: [false] })
+                  .exactOptional(),
+                zipCodeRanges: z
+                  .array(
+                    z
+                      .object({
+                        inclusive: z
+                          .boolean()
+                          .meta({
+                            description: 'Defines if the zip code applies the campaign audience.',
+                            examples: [false],
+                          })
+                          .exactOptional(),
+                      })
+                      .meta({ description: 'Zip code that applies the campaign audience.' }),
+                  )
+                  .meta({
+                    description: 'Range of the zip code that applies the campaign audience.',
+                  })
+                  .exactOptional(),
+              })
+              .meta({ description: 'Object with information about the target audience.' }),
+          )
+          .meta({
+            description:
+              'Array that contains all target audience that the campaign audience will be valid.',
+          })
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/api/rnb/pvt/campaignConfiguration/:campaignId',
+    sValidator(
+      'param',
+      z.object({
+        campaignId: z.string().meta({ examples: ['dd270d06-1ed1-47fc-b04e-a2431121b5a4'] }),
+      }),
+    ),
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/api/rnb/pvt/coupon',
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/api/rnb/pvt/coupon',
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    sValidator(
+      'json',
+      z.object({
+        couponCode: z.string().meta({ description: 'Coupon code.', examples: ['test'] }),
+        expirationIntervalPerUse: z
+          .string()
+          .meta({ description: 'Coupon expiration interval per use.', examples: ['00:00:00'] }),
+        isArchived: z
+          .boolean()
+          .meta({
+            description: 'Defines if the coupon is archived (`true`) or not (`false`).',
+            examples: [false],
+          }),
+        maxItemsPerClient: z
+          .int()
+          .meta({
+            description: 'Maximum items per client that the coupon can be applied.',
+            examples: [10],
+          }),
+        utmCampaign: z.string().meta({ description: 'UTM campaign code.', examples: ['coupon3'] }),
+        utmSource: z.string().meta({ description: 'UTM source code.', examples: ['coupon3'] }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/api/rnb/pvt/coupon/',
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    sValidator(
+      'json',
+      z.object({
+        couponCode: z.string().meta({ description: 'Coupon code.', examples: ['summersale10'] }),
+        expirationIntervalPerUse: z
+          .string()
+          .meta({ description: 'Coupon expiration interval per use.', examples: ['00:00:00'] }),
+        maxItemsPerClient: z
+          .int()
+          .meta({
+            description: 'Maximum items per client that the coupon can be applied.',
+            examples: [10],
+          }),
+        utmCampaign: z
+          .string()
+          .meta({ description: 'UTM campaign code.', examples: ['summer'] })
+          .exactOptional(),
+        utmSource: z.string().meta({ description: 'UTM source code.', examples: ['email'] }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/api/rnb/pvt/coupon/usage/:couponCode',
+    sValidator('param', z.object({ couponCode: z.string().meta({ examples: ['test'] }) })),
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/api/rnb/pvt/coupon/:couponCode',
+    sValidator('param', z.object({ couponCode: z.string().meta({ examples: ['promo10'] }) })),
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/api/rnb/pvt/coupons',
+    sValidator(
+      'query',
+      z.object({
+        quantity: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .meta({ examples: [10] }),
+      }),
+    ),
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    sValidator(
+      'json',
+      z.object({
+        couponCode: z.string().meta({ description: 'Coupon code.', examples: ['ctest'] }),
+        expirationIntervalPerUse: z
+          .string()
+          .meta({ description: 'Coupon expiration interval per use.', examples: ['00:00:00'] }),
+        maxItemsPerClient: z
+          .int()
+          .meta({
+            description: 'Defines if the coupon is archived (`true`) or not (`false`).',
+            examples: [1],
+          }),
+        utmCampaign: z.string().meta({ description: 'UTM campaign code.', examples: ['cupom3'] }),
+        utmSource: z.string().meta({ description: 'UTM source code.', examples: ['cupom3'] }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/api/rnb/pvt/import/calculatorConfiguration',
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().meta({ examples: ['text/csv'] }),
+        accept: z.string().default('application/json'),
+        'x-vtex-calculator-name': z.string().meta({ examples: ['Test'] }),
+        'x-vtex-cumulative': z
+          .stringbool()
+          .meta({ examples: [false] })
+          .exactOptional(),
+        'x-vtex-cluster-operator': z
+          .string()
+          .meta({ examples: ['any'] })
+          .exactOptional(),
+        'x-vtex-cluster-expression': z
+          .string()
+          .meta({ examples: ['cluster_name=true'] })
+          .exactOptional(),
+        'x-vtex-start-date': z.string().meta({ examples: ['2020-08-18T16:00:00+3:00'] }),
+        'x-vtex-end-date': z.string().meta({ examples: ['2020-08-18T16:30:00+3:00'] }),
+        'x-vtex-accumulate-with-manual-prices': z.stringbool().meta({ examples: [false] }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/api/rnb/pvt/import/calculatorConfiguration/:promotionId',
+    sValidator(
+      'param',
+      z.object({
+        promotionId: z.string().meta({ examples: ['dc6b6f59-ec2b-4a13-8490-0d1e0c53ddf9'] }),
+      }),
+    ),
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().meta({ examples: ['text/csv'] }),
+        accept: z.string().default('application/json'),
+        'x-vtex-calculator-name': z.string().meta({ examples: ['Test'] }),
+        'x-vtex-cumulative': z
+          .stringbool()
+          .meta({ examples: [false] })
+          .exactOptional(),
+        'x-vtex-cluster-operator': z
+          .string()
+          .meta({ examples: ['any'] })
+          .exactOptional(),
+        'x-vtex-cluster-expression': z
+          .string()
+          .meta({ examples: ['cluster_name=true'] })
+          .exactOptional(),
+        'x-vtex-start-date': z.string().meta({ examples: ['2020-08-18T16:00:00+3:00'] }),
+        'x-vtex-end-date': z.string().meta({ examples: ['2020-08-18T16:30:00+3:00'] }),
+        'x-vtex-accumulate-with-manual-prices': z.stringbool().meta({ examples: [false] }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/api/rnb/pvt/multiple-coupons',
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    sValidator(
+      'json',
+      z.array(
+        z.object({
+          couponConfiguration: z
+            .object({
+              couponCode: z.string().meta({ description: 'Coupon code.', examples: ['test'] }),
+              expirationIntervalPerUse: z
+                .string()
+                .meta({
+                  description: 'Coupon expiration interval per use.',
+                  examples: ['00:00:00'],
+                }),
+              isArchived: z
+                .boolean()
+                .meta({
+                  description: 'Defines if the coupon is archived (`true`) or not (`false`).',
+                  examples: [false],
+                })
+                .exactOptional(),
+              maxItemsPerClient: z
+                .int()
+                .meta({
+                  description: 'Maximum items per client that the coupon can be applied.',
+                  examples: [10],
+                }),
+              utmCampaign: z.string().meta({ description: 'utmCampaign code.', examples: [''] }),
+              utmSource: z.string().meta({ description: 'utmSource code.', examples: ['coupon3'] }),
+            })
+            .meta({
+              description: 'Object that contains all coupon configuration.',
+              examples: [
+                {
+                  couponCode: 'test',
+                  expirationIntervalPerUse: '00:00:00',
+                  maxItemsPerClient: 10,
+                  utmCampaign: '',
+                  utmSource: 'coupon3',
+                },
+              ],
+            }),
+          quantity: z
+            .int()
+            .meta({
+              description:
+                'Quantity of coupons created. The value must be a minimum of `1` and at maximum `1000`. If the amount is `1`, the coupon code will be the value of the `couponCode` parameter. If the value is greater than `1`, the coupon code will receive a random suffix.',
+              examples: [1],
+            }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/api/rnb/pvt/taxes/calculatorconfiguration',
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/api/rnb/pvt/unarchive/calculatorConfiguration/:idCalculatorConfiguration',
+    sValidator(
+      'param',
+      z.object({
+        idCalculatorConfiguration: z
+          .string()
+          .meta({ examples: ['d8a1cd2e-b667-4054-b3ae-b79124c7218e'] }),
+      }),
+    ),
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/api/rnb/pvt/unarchive/coupon/:couponCode',
+    sValidator('param', z.object({ couponCode: z.string().meta({ examples: ['test'] }) })),
+    sValidator(
+      'header',
+      z.object({
+        'content-type': z.string().default('application/json'),
+        accept: z.string().default('application/json'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

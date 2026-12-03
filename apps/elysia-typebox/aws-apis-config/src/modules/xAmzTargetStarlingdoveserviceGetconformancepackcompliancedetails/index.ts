@@ -1,0 +1,85 @@
+import { Elysia } from 'elysia'
+import {
+  AnnotationSchema,
+  BaseResourceIdSchema,
+  ConfigRuleNameSchema,
+  ConformancePackComplianceResourceIdsSchema,
+  ConformancePackComplianceTypeSchema,
+  ConformancePackConfigRuleNamesSchema,
+  ConformancePackEvaluationFiltersSchema,
+  ConformancePackEvaluationResultSchema,
+  ConformancePackNameSchema,
+  ConformancePackRuleEvaluationResultsListSchema,
+  DateSchema,
+  EvaluationModeSchema,
+  EvaluationResultIdentifierSchema,
+  EvaluationResultQualifierSchema,
+  GetConformancePackComplianceDetailsLimitSchema,
+  GetConformancePackComplianceDetailsRequestSchema,
+  GetConformancePackComplianceDetailsResponseSchema,
+  InvalidLimitExceptionSchema,
+  InvalidNextTokenExceptionSchema,
+  InvalidParameterValueExceptionSchema,
+  NextTokenSchema,
+  NoSuchConfigRuleInConformancePackExceptionSchema,
+  NoSuchConformancePackExceptionSchema,
+  ResourceEvaluationIdSchema,
+  StringWithCharLimit256Schema,
+  StringWithCharLimit64Schema,
+} from '../../components/schemas'
+import { XAmzTargetStarlingdoveserviceGetconformancepackcompliancedetailsModel } from './model'
+
+export const xAmzTargetStarlingdoveserviceGetconformancepackcompliancedetails = new Elysia()
+  .model({
+    Annotation: AnnotationSchema,
+    BaseResourceId: BaseResourceIdSchema,
+    ConfigRuleName: ConfigRuleNameSchema,
+    ConformancePackComplianceResourceIds: ConformancePackComplianceResourceIdsSchema,
+    ConformancePackComplianceType: ConformancePackComplianceTypeSchema,
+    ConformancePackConfigRuleNames: ConformancePackConfigRuleNamesSchema,
+    ConformancePackEvaluationFilters: ConformancePackEvaluationFiltersSchema,
+    ConformancePackEvaluationResult: ConformancePackEvaluationResultSchema,
+    ConformancePackName: ConformancePackNameSchema,
+    ConformancePackRuleEvaluationResultsList: ConformancePackRuleEvaluationResultsListSchema,
+    Date: DateSchema,
+    EvaluationMode: EvaluationModeSchema,
+    EvaluationResultIdentifier: EvaluationResultIdentifierSchema,
+    EvaluationResultQualifier: EvaluationResultQualifierSchema,
+    GetConformancePackComplianceDetailsLimit: GetConformancePackComplianceDetailsLimitSchema,
+    GetConformancePackComplianceDetailsRequest: GetConformancePackComplianceDetailsRequestSchema,
+    GetConformancePackComplianceDetailsResponse: GetConformancePackComplianceDetailsResponseSchema,
+    InvalidLimitException: InvalidLimitExceptionSchema,
+    InvalidNextTokenException: InvalidNextTokenExceptionSchema,
+    InvalidParameterValueException: InvalidParameterValueExceptionSchema,
+    NextToken: NextTokenSchema,
+    NoSuchConfigRuleInConformancePackException: NoSuchConfigRuleInConformancePackExceptionSchema,
+    NoSuchConformancePackException: NoSuchConformancePackExceptionSchema,
+    ResourceEvaluationId: ResourceEvaluationIdSchema,
+    StringWithCharLimit256: StringWithCharLimit256Schema,
+    StringWithCharLimit64: StringWithCharLimit64Schema,
+  })
+  .post(
+    '/#X-Amz-Target=StarlingDoveService.GetConformancePackComplianceDetails',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query:
+        XAmzTargetStarlingdoveserviceGetconformancepackcompliancedetailsModel.GetConformancePackComplianceDetailsQuery,
+      headers:
+        XAmzTargetStarlingdoveserviceGetconformancepackcompliancedetailsModel.GetConformancePackComplianceDetailsHeaders,
+      body: 'GetConformancePackComplianceDetailsRequest',
+      response: {
+        200: 'GetConformancePackComplianceDetailsResponse',
+        480: 'InvalidLimitException',
+        481: 'InvalidNextTokenException',
+        482: 'NoSuchConformancePackException',
+        483: 'NoSuchConfigRuleInConformancePackException',
+        484: 'InvalidParameterValueException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Returns compliance details of a conformance pack for all Amazon Web Services resources that are monitered by conformance pack.',
+        operationId: 'GetConformancePackComplianceDetails',
+      },
+    },
+  )

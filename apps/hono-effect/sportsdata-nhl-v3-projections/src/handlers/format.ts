@@ -1,0 +1,80 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { Effect, Schema } from 'effect'
+
+export const formatHandler = new Hono()
+  .get(
+    '/:format/DfsSlatesByDate/:date',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          format: Schema.Literals(['XML', 'JSON']).pipe(
+            Schema.withDecodingDefaultType(Effect.succeed('XML')),
+          ),
+          date: Schema.String,
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/InjuredPlayers',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          format: Schema.Literals(['XML', 'JSON']).pipe(
+            Schema.withDecodingDefaultType(Effect.succeed('XML')),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameProjectionStatsByDate/:date',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          format: Schema.Literals(['XML', 'JSON']).pipe(
+            Schema.withDecodingDefaultType(Effect.succeed('XML')),
+          ),
+          date: Schema.String,
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/PlayerGameProjectionStatsByPlayer/:date/:playerid',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          format: Schema.Literals(['XML', 'JSON']).pipe(
+            Schema.withDecodingDefaultType(Effect.succeed('XML')),
+          ),
+          date: Schema.String,
+          playerid: Schema.String,
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/:format/StartingGoaltendersByDate/:date',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          format: Schema.Literals(['XML', 'JSON']).pipe(
+            Schema.withDecodingDefaultType(Effect.succeed('XML')),
+          ),
+          date: Schema.String,
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

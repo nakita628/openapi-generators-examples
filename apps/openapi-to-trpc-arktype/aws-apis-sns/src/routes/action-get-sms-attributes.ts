@@ -1,0 +1,24 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import { StringSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const ActionGetSMSAttributesRouter = t.router({
+  getActionGetSMSAttributes: t.procedure
+    .input(
+      type({
+        'attributes?': type(StringSchema).array(),
+        Action: "'GetSMSAttributes'",
+        Version: "'2010-03-31'",
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postActionGetSMSAttributes: t.procedure
+    .input(type({ Action: "'GetSMSAttributes'", Version: "'2010-03-31'" }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

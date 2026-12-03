@@ -1,0 +1,75 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ClientRequestTokenSchema,
+  IdempotentParameterMismatchExceptionSchema,
+  InternalServerErrorSchema,
+  InvalidParameterExceptionSchema,
+  InvalidS3ObjectExceptionSchema,
+  JobIdSchema,
+  JobTagSchema,
+  LimitExceededExceptionSchema,
+  NotificationChannelSchema,
+  ProvisionedThroughputExceededExceptionSchema,
+  RoleArnSchema,
+  S3BucketSchema,
+  S3ObjectSchema,
+  S3ObjectNameSchema,
+  S3ObjectVersionSchema,
+  SNSTopicArnSchema,
+  StartCelebrityRecognitionRequestSchema,
+  StartCelebrityRecognitionResponseSchema,
+  ThrottlingExceptionSchema,
+  VideoSchema,
+  VideoTooLargeExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetRekognitionserviceStartcelebrityrecognitionModel } from './model'
+
+export const xAmzTargetRekognitionserviceStartcelebrityrecognition = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ClientRequestToken: ClientRequestTokenSchema,
+    IdempotentParameterMismatchException: IdempotentParameterMismatchExceptionSchema,
+    InternalServerError: InternalServerErrorSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    InvalidS3ObjectException: InvalidS3ObjectExceptionSchema,
+    JobId: JobIdSchema,
+    JobTag: JobTagSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    NotificationChannel: NotificationChannelSchema,
+    ProvisionedThroughputExceededException: ProvisionedThroughputExceededExceptionSchema,
+    RoleArn: RoleArnSchema,
+    S3Bucket: S3BucketSchema,
+    S3Object: S3ObjectSchema,
+    S3ObjectName: S3ObjectNameSchema,
+    S3ObjectVersion: S3ObjectVersionSchema,
+    SNSTopicArn: SNSTopicArnSchema,
+    StartCelebrityRecognitionRequest: StartCelebrityRecognitionRequestSchema,
+    StartCelebrityRecognitionResponse: StartCelebrityRecognitionResponseSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Video: VideoSchema,
+    VideoTooLargeException: VideoTooLargeExceptionSchema,
+  })
+  .post('/#X-Amz-Target=RekognitionService.StartCelebrityRecognition', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers:
+      XAmzTargetRekognitionserviceStartcelebrityrecognitionModel.StartCelebrityRecognitionHeaders,
+    body: 'StartCelebrityRecognitionRequest',
+    response: {
+      200: 'StartCelebrityRecognitionResponse',
+      480: 'AccessDeniedException',
+      481: 'IdempotentParameterMismatchException',
+      482: 'InvalidParameterException',
+      483: 'InvalidS3ObjectException',
+      484: 'InternalServerError',
+      485: 'VideoTooLargeException',
+      486: 'ProvisionedThroughputExceededException',
+      487: 'LimitExceededException',
+      488: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Starts asynchronous recognition of celebrities in a stored video.</p> <p>Amazon Rekognition Video can detect celebrities in a video must be stored in an Amazon S3 bucket. Use <a>Video</a> to specify the bucket name and the filename of the video. <code>StartCelebrityRecognition</code> returns a job identifier (<code>JobId</code>) which you use to get the results of the analysis. When celebrity recognition analysis is finished, Amazon Rekognition Video publishes a completion status to the Amazon Simple Notification Service topic that you specify in <code>NotificationChannel</code>. To get the results of the celebrity recognition analysis, first check that the status value published to the Amazon SNS topic is <code>SUCCEEDED</code>. If so, call <a>GetCelebrityRecognition</a> and pass the job identifier (<code>JobId</code>) from the initial call to <code>StartCelebrityRecognition</code>. </p> <p>For more information, see Recognizing celebrities in the Amazon Rekognition Developer Guide.</p>',
+      operationId: 'StartCelebrityRecognition',
+    },
+  })

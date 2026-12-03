@@ -1,0 +1,1017 @@
+import { oc } from '@orpc/contract'
+import * as z from 'zod'
+import {
+  APIClassifierTaxonomyOutSchema,
+  APIClassifiersStatusOutSchema,
+  APIKeyOutSchema,
+  APIPeriodUsageOutSchema,
+  APIServicesOutSchema,
+  APIUsageAggregatedOutSchema,
+  APIUsageHistoryOutSchema,
+  BatchCorridorInSchema,
+  BatchCorridorOutSchema,
+  BatchFirstLastNameDiasporaedOutSchema,
+  BatchFirstLastNameGenderInSchema,
+  BatchFirstLastNameGenderedOutSchema,
+  BatchFirstLastNameGeoInSchema,
+  BatchFirstLastNameGeoSubclassificationOutSchema,
+  BatchFirstLastNameGeoZippedInSchema,
+  BatchFirstLastNameInSchema,
+  BatchFirstLastNameOriginedOutSchema,
+  BatchFirstLastNamePhoneCodedOutSchema,
+  BatchFirstLastNamePhoneNumberGeoInSchema,
+  BatchFirstLastNamePhoneNumberInSchema,
+  BatchFirstLastNameUSRaceEthnicityOutSchema,
+  BatchMatchPersonalFirstLastNameInSchema,
+  BatchNameGeoInSchema,
+  BatchNameInSchema,
+  BatchNameMatchCandidatesOutSchema,
+  BatchNameMatchedOutSchema,
+  BatchPersonalNameCastegroupOutSchema,
+  BatchPersonalNameGenderedOutSchema,
+  BatchPersonalNameGeoInSchema,
+  BatchPersonalNameGeoOutSchema,
+  BatchPersonalNameGeoSubdivisionInSchema,
+  BatchPersonalNameInSchema,
+  BatchPersonalNameParsedOutSchema,
+  BatchPersonalNameReligionedOutSchema,
+  BatchPersonalNameSubdivisionInSchema,
+  BatchProperNounCategorizedOutSchema,
+  CorridorOutSchema,
+  FeedbackLoopOutSchema,
+  FirstLastNameDiasporaedOutSchema,
+  FirstLastNameGenderedOutSchema,
+  FirstLastNameGeoSubclassificationOutSchema,
+  FirstLastNameOriginedOutSchema,
+  FirstLastNamePhoneCodedOutSchema,
+  FirstLastNameUSRaceEthnicityOutSchema,
+  NameMatchCandidatesOutSchema,
+  NameMatchedOutSchema,
+  PersonalNameCastegroupOutSchema,
+  PersonalNameGenderedOutSchema,
+  PersonalNameGeoOutSchema,
+  PersonalNameParsedOutSchema,
+  PersonalNameReligionedOutSchema,
+  ProperNounCategorizedOutSchema,
+  RegionOutSchema,
+  SoftwareVersionOutSchema,
+} from './components'
+
+export const contract = {
+  getApi2JsonAnonymizeSourceAnonymizedToken: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/anonymize/{source}/{anonymized}/{token}',
+      tags: ['admin'],
+      summary: 'Activate/deactivate anonymization for a source.',
+      successDescription: 'Anonymization of a source.',
+    })
+    .input(z.object({ source: z.string(), anonymized: z.stringbool(), token: z.string() }))
+    .output(APIKeyOutSchema),
+  getApi2JsonApiKeyInfo: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/apiKeyInfo',
+      tags: ['admin'],
+      summary: 'Read API Key info.',
+      successDescription: 'Read API Key (uncached, i.e. DB read)',
+    })
+    .output(APIKeyOutSchema),
+  getApi2JsonApiServices: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/apiServices',
+      tags: ['admin'],
+      summary:
+        'List of classification services and usage cost in Units per classification (default is 1=ONE Unit). Some API endpoints (ex. Corridor) combine multiple classifiers.',
+      successDescription: 'Available services',
+    })
+    .output(APIServicesOutSchema),
+  getApi2JsonApiStatus: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/apiStatus',
+      tags: ['admin'],
+      summary:
+        'Prints the current status of the classifiers. A classifier name in apiStatus corresponds to a service name in apiServices.',
+      successDescription: 'Available classifiers and status',
+    })
+    .output(APIClassifiersStatusOutSchema),
+  getApi2JsonApiUsage: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/apiUsage',
+      tags: ['admin'],
+      summary: 'Print current API usage.',
+      successDescription: 'Print current API usage.',
+    })
+    .output(APIPeriodUsageOutSchema),
+  getApi2JsonApiUsageHistory: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/apiUsageHistory',
+      tags: ['admin'],
+      summary: 'Print historical API usage.',
+      successDescription: 'Print historical API usage (NB. new output format form v2.0.15)',
+    })
+    .output(APIUsageHistoryOutSchema),
+  getApi2JsonApiUsageHistoryAggregate: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/apiUsageHistoryAggregate',
+      tags: ['admin'],
+      summary: 'Print historical API usage (in an aggregated view, by service, by day/hour/min).',
+      successDescription: 'Print historical API usage.',
+    })
+    .output(APIUsageAggregatedOutSchema),
+  getApi2JsonCastegroupIndianFullSubDivisionIso31662PersonalNameFull: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/castegroupIndianFull/{subDivisionIso31662}/{personalNameFull}',
+      tags: ['indian'],
+      summary:
+        '[USES 10 UNITS PER NAME] Infer the likely Indian name castegroup of a personal full name.',
+      successDescription: 'A castegroup-coded name.',
+    })
+    .input(z.object({ subDivisionIso31662: z.string(), personalNameFull: z.string() }))
+    .output(PersonalNameCastegroupOutSchema),
+  postApi2JsonCastegroupIndianFullBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/castegroupIndianFullBatch',
+      tags: ['indian'],
+      summary:
+        '[USES 10 UNITS PER NAME] Infer the likely Indian name castegroup of up to 100 personal full names. ',
+      successDescription: 'A list of castegroup-coded names.',
+    })
+    .input(BatchPersonalNameSubdivisionInSchema)
+    .output(BatchPersonalNameCastegroupOutSchema),
+  getApi2JsonChineseNameCandidatesChineseSurnameLatinChineseGivenNameLatin: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/chineseNameCandidates/{chineseSurnameLatin}/{chineseGivenNameLatin}',
+      tags: ['chinese'],
+      summary: 'Identify Chinese name candidates, based on the romanized name ex. Wang Xiaoming',
+      successDescription: 'A romanized name.',
+    })
+    .input(z.object({ chineseSurnameLatin: z.string(), chineseGivenNameLatin: z.string() }))
+    .output(NameMatchCandidatesOutSchema),
+  postApi2JsonChineseNameCandidatesBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/chineseNameCandidatesBatch',
+      tags: ['chinese'],
+      summary:
+        'Identify Chinese name candidates, based on the romanized name (firstName = chineseGivenName; lastName=chineseSurname), ex. Wang Xiaoming',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchFirstLastNameInSchema)
+    .output(BatchNameMatchCandidatesOutSchema),
+  postApi2JsonChineseNameCandidatesGenderBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/chineseNameCandidatesGenderBatch',
+      tags: ['chinese'],
+      summary:
+        'Identify Chinese name candidates, based on the romanized name (firstName = chineseGivenName; lastName=chineseSurname) ex. Wang Xiaoming.',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchFirstLastNameGenderInSchema)
+    .output(BatchNameMatchCandidatesOutSchema),
+  getApi2JsonChineseNameGenderCandidatesChineseSurnameLatinChineseGivenNameLatinKnownGender: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/chineseNameGenderCandidates/{chineseSurnameLatin}/{chineseGivenNameLatin}/{knownGender}',
+      tags: ['chinese'],
+      summary:
+        "Identify Chinese name candidates, based on the romanized name ex. Wang Xiaoming - having a known gender ('male' or 'female')",
+      successDescription: 'A romanized name.',
+    })
+    .input(
+      z.object({
+        chineseSurnameLatin: z.string(),
+        chineseGivenNameLatin: z.string(),
+        knownGender: z.string(),
+      }),
+    )
+    .output(NameMatchCandidatesOutSchema),
+  getApi2JsonChineseNameMatchChineseSurnameLatinChineseGivenNameLatinChineseName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/chineseNameMatch/{chineseSurnameLatin}/{chineseGivenNameLatin}/{chineseName}',
+      tags: ['chinese'],
+      summary:
+        'Return a score for matching Chinese name ex. 王晓明 with a romanized name ex. Wang Xiaoming',
+      successDescription: 'A romanized name.',
+    })
+    .input(
+      z.object({
+        chineseSurnameLatin: z.string(),
+        chineseGivenNameLatin: z.string(),
+        chineseName: z.string(),
+      }),
+    )
+    .output(NameMatchedOutSchema),
+  postApi2JsonChineseNameMatchBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/chineseNameMatchBatch',
+      tags: ['chinese'],
+      summary:
+        'Identify Chinese name candidates, based on the romanized name (firstName = chineseGivenName; lastName=chineseSurname), ex. Wang Xiaoming',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchMatchPersonalFirstLastNameInSchema)
+    .output(BatchNameMatchedOutSchema),
+  getApi2JsonCorridorCountryIso2FromFirstNameFromLastNameFromCountryIso2ToFirstNameToLastNameTo: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/corridor/{countryIso2From}/{firstNameFrom}/{lastNameFrom}/{countryIso2To}/{firstNameTo}/{lastNameTo}',
+      tags: ['personal'],
+      summary:
+        '[USES 20 UNITS PER NAME COUPLE] Infer several classifications for a cross border interaction between names (ex. remit, travel, intl com)',
+      successDescription: 'Two classified names.',
+    })
+    .input(
+      z.object({
+        countryIso2From: z.string(),
+        firstNameFrom: z.string(),
+        lastNameFrom: z.string(),
+        countryIso2To: z.string(),
+        firstNameTo: z.string(),
+        lastNameTo: z.string(),
+      }),
+    )
+    .output(CorridorOutSchema),
+  postApi2JsonCorridorBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/corridorBatch',
+      tags: ['personal'],
+      summary:
+        '[USES 20 UNITS PER NAME PAIR] Infer several classifications for up to 100 cross border interaction between names (ex. remit, travel, intl com)',
+      successDescription: 'A list of classified name pairs.',
+    })
+    .input(BatchCorridorInSchema)
+    .output(BatchCorridorOutSchema),
+  getApi2JsonCountryPersonalNameFull: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/country/{personalNameFull}',
+      tags: ['personal'],
+      summary:
+        '[USES 10 UNITS PER NAME] Infer the likely country of residence of a personal full name, or one surname. Assumes names as they are in the country of residence OR the country of origin.',
+      successDescription: 'A origined name.',
+    })
+    .input(z.object({ personalNameFull: z.string() }))
+    .output(PersonalNameGeoOutSchema),
+  postApi2JsonCountryBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/countryBatch',
+      tags: ['personal'],
+      summary:
+        '[USES 10 UNITS PER NAME] Infer the likely country of residence of up to 100 personal full names, or surnames. Assumes names as they are in the country of residence OR the country of origin.',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchPersonalNameInSchema)
+    .output(BatchPersonalNameGeoOutSchema),
+  getApi2JsonDiasporaCountryIso2FirstNameLastName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/diaspora/{countryIso2}/{firstName}/{lastName}',
+      tags: ['personal'],
+      summary:
+        '[USES 20 UNITS PER NAME] Infer the likely ethnicity/diaspora of a personal name, given a country of residence ISO2 code (ex. US, CA, AU, NZ etc.)',
+      successDescription: 'A diaspora / ethnicity for given name and geography.',
+    })
+    .input(z.object({ countryIso2: z.string(), firstName: z.string(), lastName: z.string() }))
+    .output(FirstLastNameDiasporaedOutSchema),
+  postApi2JsonDiasporaBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/diasporaBatch',
+      tags: ['personal'],
+      summary:
+        '[USES 20 UNITS PER NAME] Infer the likely ethnicity/diaspora of up to 100 personal names, given a country of residence ISO2 code (ex. US, CA, AU, NZ etc.)',
+      successDescription: 'A list of diaspora / ethnicity given a name and residency.',
+    })
+    .input(BatchFirstLastNameGeoInSchema)
+    .output(BatchFirstLastNameDiasporaedOutSchema),
+  getApi2JsonGenderFirstName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/gender/{firstName}',
+      tags: ['personal'],
+      summary:
+        "Infer the likely gender of a just a fiven name, assuming default 'US' local context. Please use preferably full names and local geographic context for better accuracy.",
+      successDescription: 'A genderized name.',
+    })
+    .input(z.object({ firstName: z.string() }))
+    .output(FirstLastNameGenderedOutSchema),
+  getApi2JsonGenderFirstNameLastName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/gender/{firstName}/{lastName}',
+      tags: ['personal'],
+      summary: 'Infer the likely gender of a name.',
+      successDescription: 'A genderized name.',
+    })
+    .input(z.object({ firstName: z.string(), lastName: z.string() }))
+    .output(FirstLastNameGenderedOutSchema),
+  postApi2JsonGenderBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/genderBatch',
+      tags: ['personal'],
+      summary:
+        'Infer the likely gender of up to 100 names, detecting automatically the cultural context.',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchFirstLastNameInSchema)
+    .output(BatchFirstLastNameGenderedOutSchema),
+  getApi2JsonGenderChineseNameChineseName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/genderChineseName/{chineseName}',
+      tags: ['chinese'],
+      summary: 'Infer the likely gender of a Chinese full name ex. 王晓明',
+      successDescription: 'A genderized name.',
+    })
+    .input(z.object({ chineseName: z.string() }))
+    .output(PersonalNameGenderedOutSchema),
+  postApi2JsonGenderChineseNameBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/genderChineseNameBatch',
+      tags: ['chinese'],
+      summary: 'Infer the likely gender of up to 100 full names ex. 王晓明',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchPersonalNameInSchema)
+    .output(BatchPersonalNameGenderedOutSchema),
+  getApi2JsonGenderChineseNamePinyinChineseSurnameLatinChineseGivenNameLatin: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/genderChineseNamePinyin/{chineseSurnameLatin}/{chineseGivenNameLatin}',
+      tags: ['chinese'],
+      summary: 'Infer the likely gender of a Chinese name in LATIN (Pinyin).',
+      successDescription: 'A genderized name.',
+    })
+    .input(z.object({ chineseSurnameLatin: z.string(), chineseGivenNameLatin: z.string() }))
+    .output(FirstLastNameGenderedOutSchema),
+  postApi2JsonGenderChineseNamePinyinBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/genderChineseNamePinyinBatch',
+      tags: ['chinese'],
+      summary: 'Infer the likely gender of up to 100 Chinese names in LATIN (Pinyin).',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchFirstLastNameInSchema)
+    .output(BatchFirstLastNameGenderedOutSchema),
+  getApi2JsonGenderFullFullName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/genderFull/{fullName}',
+      tags: ['personal'],
+      summary: 'Infer the likely gender of a full name, ex. John H. Smith',
+      successDescription: 'A genderized name.',
+    })
+    .input(z.object({ fullName: z.string() }))
+    .output(PersonalNameGenderedOutSchema),
+  postApi2JsonGenderFullBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/genderFullBatch',
+      tags: ['personal'],
+      summary:
+        'Infer the likely gender of up to 100 full names, detecting automatically the cultural context.',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchPersonalNameInSchema)
+    .output(BatchPersonalNameGenderedOutSchema),
+  getApi2JsonGenderFullGeoFullNameCountryIso2: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/genderFullGeo/{fullName}/{countryIso2}',
+      tags: ['personal'],
+      summary: 'Infer the likely gender of a full name, given a local context (ISO2 country code).',
+      successDescription: 'A genderized name.',
+    })
+    .input(z.object({ fullName: z.string(), countryIso2: z.string() }))
+    .output(PersonalNameGenderedOutSchema),
+  postApi2JsonGenderFullGeoBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/genderFullGeoBatch',
+      tags: ['personal'],
+      summary:
+        'Infer the likely gender of up to 100 full names, with a given cultural context (country ISO2 code).',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchPersonalNameGeoInSchema)
+    .output(BatchPersonalNameGenderedOutSchema),
+  getApi2JsonGenderGeoFirstNameLastNameCountryIso2: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/genderGeo/{firstName}/{lastName}/{countryIso2}',
+      tags: ['personal'],
+      summary: 'Infer the likely gender of a name, given a local context (ISO2 country code).',
+      successDescription: 'A genderized name.',
+    })
+    .input(z.object({ firstName: z.string(), lastName: z.string(), countryIso2: z.string() }))
+    .output(FirstLastNameGenderedOutSchema),
+  postApi2JsonGenderGeoBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/genderGeoBatch',
+      tags: ['personal'],
+      summary:
+        'Infer the likely gender of up to 100 names, each given a local context (ISO2 country code).',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchFirstLastNameGeoInSchema)
+    .output(BatchFirstLastNameGenderedOutSchema),
+  getApi2JsonGenderJapaneseNameJapaneseSurnameJapaneseGivenName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/genderJapaneseName/{japaneseSurname}/{japaneseGivenName}',
+      tags: ['japanese'],
+      summary: 'Infer the likely gender of a Japanese name in LATIN (Pinyin).',
+      successDescription: 'A genderized name.',
+    })
+    .input(z.object({ japaneseSurname: z.string(), japaneseGivenName: z.string() }))
+    .output(FirstLastNameGenderedOutSchema),
+  postApi2JsonGenderJapaneseNameBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/genderJapaneseNameBatch',
+      tags: ['japanese'],
+      summary: 'Infer the likely gender of up to 100 Japanese names in LATIN (Pinyin).',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchFirstLastNameInSchema)
+    .output(BatchFirstLastNameGenderedOutSchema),
+  getApi2JsonGenderJapaneseNameFullJapaneseName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/genderJapaneseNameFull/{japaneseName}',
+      tags: ['japanese'],
+      summary: 'Infer the likely gender of a Japanese full name ex. 王晓明',
+      successDescription: 'A genderized name.',
+    })
+    .input(z.object({ japaneseName: z.string() }))
+    .output(PersonalNameGenderedOutSchema),
+  postApi2JsonGenderJapaneseNameFullBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/genderJapaneseNameFullBatch',
+      tags: ['japanese'],
+      summary: 'Infer the likely gender of up to 100 full names',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchPersonalNameInSchema)
+    .output(BatchPersonalNameGenderedOutSchema),
+  postApi2JsonJapaneseNameGenderKanjiCandidatesBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/japaneseNameGenderKanjiCandidatesBatch',
+      tags: ['japanese'],
+      summary:
+        'Identify japanese name candidates in KANJI, based on the romanized name (firstName = japaneseGivenName; lastName=japaneseSurname) with KNOWN gender, ex. Yamamoto Sanae',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchFirstLastNameGenderInSchema)
+    .output(BatchNameMatchCandidatesOutSchema),
+  getApi2JsonJapaneseNameKanjiCandidatesJapaneseSurnameLatinJapaneseGivenNameLatin: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/japaneseNameKanjiCandidates/{japaneseSurnameLatin}/{japaneseGivenNameLatin}',
+      tags: ['japanese'],
+      summary:
+        'Identify japanese name candidates in KANJI, based on the romanized name ex. Yamamoto Sanae',
+      successDescription: 'A romanized name.',
+    })
+    .input(z.object({ japaneseSurnameLatin: z.string(), japaneseGivenNameLatin: z.string() }))
+    .output(NameMatchCandidatesOutSchema),
+  getApi2JsonJapaneseNameKanjiCandidatesJapaneseSurnameLatinJapaneseGivenNameLatinKnownGender: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/japaneseNameKanjiCandidates/{japaneseSurnameLatin}/{japaneseGivenNameLatin}/{knownGender}',
+      tags: ['japanese'],
+      summary:
+        'Identify japanese name candidates in KANJI, based on the romanized name ex. Yamamoto Sanae - and a known gender.',
+      successDescription: 'A romanized name.',
+    })
+    .input(
+      z.object({
+        japaneseSurnameLatin: z.string(),
+        japaneseGivenNameLatin: z.string(),
+        knownGender: z.string(),
+      }),
+    )
+    .output(NameMatchCandidatesOutSchema),
+  postApi2JsonJapaneseNameKanjiCandidatesBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/japaneseNameKanjiCandidatesBatch',
+      tags: ['japanese'],
+      summary:
+        'Identify japanese name candidates in KANJI, based on the romanized name (firstName = japaneseGivenName; lastName=japaneseSurname), ex. Yamamoto Sanae',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchFirstLastNameInSchema)
+    .output(BatchNameMatchCandidatesOutSchema),
+  getApi2JsonJapaneseNameLatinCandidatesJapaneseSurnameKanjiJapaneseGivenNameKanji: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/japaneseNameLatinCandidates/{japaneseSurnameKanji}/{japaneseGivenNameKanji}',
+      tags: ['japanese'],
+      summary: 'Romanize japanese name, based on the name in Kanji.',
+      successDescription: 'A romanized name.',
+    })
+    .input(z.object({ japaneseSurnameKanji: z.string(), japaneseGivenNameKanji: z.string() }))
+    .output(NameMatchCandidatesOutSchema),
+  postApi2JsonJapaneseNameLatinCandidatesBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/japaneseNameLatinCandidatesBatch',
+      tags: ['japanese'],
+      summary: 'Romanize japanese names, based on the name in KANJI',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchFirstLastNameInSchema)
+    .output(BatchNameMatchCandidatesOutSchema),
+  getApi2JsonJapaneseNameMatchJapaneseSurnameLatinJapaneseGivenNameLatinJapaneseName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/japaneseNameMatch/{japaneseSurnameLatin}/{japaneseGivenNameLatin}/{japaneseName}',
+      tags: ['japanese'],
+      summary:
+        'Return a score for matching Japanese name in KANJI ex. 山本 早苗 with a romanized name ex. Yamamoto Sanae',
+      successDescription: 'A romanized name.',
+    })
+    .input(
+      z.object({
+        japaneseSurnameLatin: z.string(),
+        japaneseGivenNameLatin: z.string(),
+        japaneseName: z.string(),
+      }),
+    )
+    .output(NameMatchedOutSchema),
+  postApi2JsonJapaneseNameMatchBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/japaneseNameMatchBatch',
+      tags: ['japanese'],
+      summary:
+        'Return a score for matching a list of Japanese names in KANJI ex. 山本 早苗 with romanized names ex. Yamamoto Sanae',
+      successDescription: 'A list of matched names.',
+    })
+    .input(BatchMatchPersonalFirstLastNameInSchema)
+    .output(BatchNameMatchedOutSchema),
+  getApi2JsonJapaneseNameMatchFeedbackLoopJapaneseSurnameLatinJapaneseGivenNameLatinJapaneseName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/japaneseNameMatchFeedbackLoop/{japaneseSurnameLatin}/{japaneseGivenNameLatin}/{japaneseName}',
+      tags: ['japanese'],
+      summary:
+        '[CREDITS 1 UNIT] Feedback loop to better perform matching Japanese name in KANJI ex. 山本 早苗 with a romanized name ex. Yamamoto Sanae',
+      successDescription: 'A romanized name.',
+    })
+    .input(
+      z.object({
+        japaneseSurnameLatin: z.string(),
+        japaneseGivenNameLatin: z.string(),
+        japaneseName: z.string(),
+      }),
+    )
+    .output(FeedbackLoopOutSchema),
+  getApi2JsonLearnableSourceLearnableToken: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/learnable/{source}/{learnable}/{token}',
+      tags: ['admin'],
+      summary: 'Activate/deactivate learning from a source.',
+      successDescription: 'Set learning from source.',
+    })
+    .input(z.object({ source: z.string(), learnable: z.stringbool(), token: z.string() }))
+    .output(APIKeyOutSchema),
+  getApi2JsonNameTypeProperNoun: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/nameType/{properNoun}',
+      tags: ['general'],
+      summary:
+        'Infer the likely type of a proper noun (personal name, brand name, place name etc.)',
+      successDescription: 'A typed name.',
+    })
+    .input(z.object({ properNoun: z.string() }))
+    .output(ProperNounCategorizedOutSchema),
+  postApi2JsonNameTypeBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/nameTypeBatch',
+      tags: ['general'],
+      summary:
+        'Infer the likely common type of up to 100 proper nouns (personal name, brand name, place name etc.)',
+      successDescription: 'A list of commonTypeized names.',
+    })
+    .input(BatchNameInSchema)
+    .output(BatchProperNounCategorizedOutSchema),
+  getApi2JsonNameTypeGeoProperNounCountryIso2: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/nameTypeGeo/{properNoun}/{countryIso2}',
+      tags: ['general'],
+      summary:
+        'Infer the likely type of a proper noun (personal name, brand name, place name etc.)',
+      successDescription: 'A typed name.',
+    })
+    .input(z.object({ properNoun: z.string(), countryIso2: z.string() }))
+    .output(ProperNounCategorizedOutSchema),
+  postApi2JsonNameTypeGeoBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/nameTypeGeoBatch',
+      tags: ['general'],
+      summary:
+        'Infer the likely common type of up to 100 proper nouns (personal name, brand name, place name etc.)',
+      successDescription: 'A list of commonTypeized names.',
+    })
+    .input(BatchNameGeoInSchema)
+    .output(BatchProperNounCategorizedOutSchema),
+  getApi2JsonOriginFirstNameLastName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/origin/{firstName}/{lastName}',
+      tags: ['personal'],
+      summary:
+        "[USES 10 UNITS PER NAME] Infer the likely country of origin of a personal name. Assumes names as they are in the country of origin. For US, CA, AU, NZ and other melting-pots : use 'diaspora' instead.",
+      successDescription: 'A origined name.',
+    })
+    .input(z.object({ firstName: z.string(), lastName: z.string() }))
+    .output(FirstLastNameOriginedOutSchema),
+  postApi2JsonOriginBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/originBatch',
+      tags: ['personal'],
+      summary:
+        '[USES 10 UNITS PER NAME] Infer the likely country of origin of up to 100 names, detecting automatically the cultural context.',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchFirstLastNameInSchema)
+    .output(BatchFirstLastNameOriginedOutSchema),
+  getApi2JsonParseChineseNameChineseName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/parseChineseName/{chineseName}',
+      tags: ['chinese'],
+      summary:
+        'Infer the likely first/last name structure of a name, ex. 王晓明 -> 王(surname) 晓明(given name)',
+      successDescription: 'A origined name.',
+    })
+    .input(z.object({ chineseName: z.string() }))
+    .output(PersonalNameParsedOutSchema),
+  postApi2JsonParseChineseNameBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/parseChineseNameBatch',
+      tags: ['chinese'],
+      summary:
+        'Infer the likely first/last name structure of a name, ex. 王晓明 -> 王(surname) 晓明(given name).',
+      successDescription: 'A list of parsed names.',
+    })
+    .input(BatchPersonalNameInSchema)
+    .output(BatchPersonalNameParsedOutSchema),
+  getApi2JsonParseJapaneseNameJapaneseName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/parseJapaneseName/{japaneseName}',
+      tags: ['japanese'],
+      summary:
+        'Infer the likely first/last name structure of a name, ex. 山本 早苗 or Yamamoto Sanae',
+      successDescription: 'A origined name.',
+    })
+    .input(z.object({ japaneseName: z.string() }))
+    .output(PersonalNameParsedOutSchema),
+  postApi2JsonParseJapaneseNameBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/parseJapaneseNameBatch',
+      tags: ['japanese'],
+      summary:
+        'Infer the likely first/last name structure of a name, ex. 山本 早苗 or Yamamoto Sanae ',
+      successDescription: 'A list of parsed names.',
+    })
+    .input(BatchPersonalNameInSchema)
+    .output(BatchPersonalNameParsedOutSchema),
+  getApi2JsonParseNameNameFull: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/parseName/{nameFull}',
+      tags: ['personal'],
+      summary:
+        'Infer the likely first/last name structure of a name, ex. John Smith or SMITH, John or SMITH; John. ',
+      successDescription: 'A origined name.',
+    })
+    .input(z.object({ nameFull: z.string() }))
+    .output(PersonalNameParsedOutSchema),
+  getApi2JsonParseNameNameFullCountryIso2: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/parseName/{nameFull}/{countryIso2}',
+      tags: ['personal'],
+      summary:
+        'Infer the likely first/last name structure of a name, ex. John Smith or SMITH, John or SMITH; John. For better accuracy, provide a geographic context.',
+      successDescription: 'A origined name.',
+    })
+    .input(z.object({ nameFull: z.string(), countryIso2: z.string() }))
+    .output(PersonalNameParsedOutSchema),
+  postApi2JsonParseNameBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/parseNameBatch',
+      tags: ['personal'],
+      summary:
+        'Infer the likely first/last name structure of a name, ex. John Smith or SMITH, John or SMITH; John.',
+      successDescription: 'A list of parsed names.',
+    })
+    .input(BatchPersonalNameInSchema)
+    .output(BatchPersonalNameParsedOutSchema),
+  postApi2JsonParseNameGeoBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/parseNameGeoBatch',
+      tags: ['personal'],
+      summary:
+        'Infer the likely first/last name structure of a name, ex. John Smith or SMITH, John or SMITH; John. Giving a local context improves precision. ',
+      successDescription: 'A list of parsed names.',
+    })
+    .input(BatchPersonalNameGeoInSchema)
+    .output(BatchPersonalNameParsedOutSchema),
+  getApi2JsonPhoneCodeFirstNameLastNamePhoneNumber: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/phoneCode/{firstName}/{lastName}/{phoneNumber}',
+      tags: ['social'],
+      summary:
+        '[USES 11 UNITS PER NAME] Infer the likely country and phone prefix, given a personal name and formatted / unformatted phone number.',
+      successDescription: 'A name with country and phone code.',
+    })
+    .input(z.object({ firstName: z.string(), lastName: z.string(), phoneNumber: z.string() }))
+    .output(FirstLastNamePhoneCodedOutSchema),
+  postApi2JsonPhoneCodeBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/phoneCodeBatch',
+      tags: ['social'],
+      summary:
+        '[USES 11 UNITS PER NAME] Infer the likely country and phone prefix, of up to 100 personal names, detecting automatically the local context given a name and formatted / unformatted phone number.',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchFirstLastNamePhoneNumberInSchema)
+    .output(BatchFirstLastNamePhoneCodedOutSchema),
+  getApi2JsonPhoneCodeGeoFirstNameLastNamePhoneNumberCountryIso2: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/phoneCodeGeo/{firstName}/{lastName}/{phoneNumber}/{countryIso2}',
+      tags: ['social'],
+      summary:
+        '[USES 11 UNITS PER NAME] Infer the likely phone prefix, given a personal name and formatted / unformatted phone number, with a local context (ISO2 country of residence).',
+      successDescription: 'A name with country and phone code.',
+    })
+    .input(
+      z.object({
+        firstName: z.string(),
+        lastName: z.string(),
+        phoneNumber: z.string(),
+        countryIso2: z.string(),
+      }),
+    )
+    .output(FirstLastNamePhoneCodedOutSchema),
+  postApi2JsonPhoneCodeGeoBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/phoneCodeGeoBatch',
+      tags: ['social'],
+      summary:
+        '[USES 11 UNITS PER NAME] Infer the likely country and phone prefix, of up to 100 personal names, with a local context (ISO2 country of residence).',
+      successDescription: 'A list of genderized names.',
+    })
+    .input(BatchFirstLastNamePhoneNumberGeoInSchema)
+    .output(BatchFirstLastNamePhoneCodedOutSchema),
+  getApi2JsonPhoneCodeGeoFeedbackLoopFirstNameLastNamePhoneNumberPhoneNumberE164CountryIso2: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/phoneCodeGeoFeedbackLoop/{firstName}/{lastName}/{phoneNumber}/{phoneNumberE164}/{countryIso2}',
+      tags: ['social'],
+      summary:
+        '[CREDITS 1 UNIT] Feedback loop to better infer the likely phone prefix, given a personal name and formatted / unformatted phone number, with a local context (ISO2 country of residence).',
+      successDescription: 'A name with country and phone code.',
+    })
+    .input(
+      z.object({
+        firstName: z.string(),
+        lastName: z.string(),
+        phoneNumber: z.string(),
+        phoneNumberE164: z.string(),
+        countryIso2: z.string(),
+      }),
+    )
+    .output(FirstLastNamePhoneCodedOutSchema),
+  getApi2JsonPinyinChineseNameChineseName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/pinyinChineseName/{chineseName}',
+      tags: ['chinese'],
+      summary:
+        'Romanize the Chinese name to Pinyin, ex. 王晓明 -> Wang (surname) Xiaoming (given name)',
+      successDescription: 'A pinyin name.',
+    })
+    .input(z.object({ chineseName: z.string() }))
+    .output(PersonalNameParsedOutSchema),
+  postApi2JsonPinyinChineseNameBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/pinyinChineseNameBatch',
+      tags: ['chinese'],
+      summary:
+        'Romanize a list of Chinese name to Pinyin, ex. 王晓明 -> Wang (surname) Xiaoming (given name).',
+      successDescription: 'A list of Pinyin names.',
+    })
+    .input(BatchPersonalNameInSchema)
+    .output(BatchPersonalNameParsedOutSchema),
+  getApi2JsonRegions: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/regions',
+      tags: ['admin'],
+      summary: 'Print basic source statistics.',
+      successDescription: 'List of countries and regions.',
+    })
+    .output(RegionOutSchema),
+  getApi2JsonReligionFullCountryIso2SubDivisionIso31662PersonalNameFull: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/religionFull/{countryIso2}/{subDivisionIso31662}/{personalNameFull}',
+      tags: ['personal'],
+      summary:
+        '[USES 10 UNITS PER NAME] Infer the likely religion of a personal full name. NB: only for INDIA (as of current version).',
+      successDescription: 'A religion-coded name.',
+    })
+    .input(
+      z.object({
+        countryIso2: z.string(),
+        subDivisionIso31662: z.string(),
+        personalNameFull: z.string(),
+      }),
+    )
+    .output(PersonalNameReligionedOutSchema),
+  postApi2JsonReligionFullBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/religionFullBatch',
+      tags: ['personal'],
+      summary:
+        '[USES 10 UNITS PER NAME] Infer the likely religion of up to 100 personal full names. NB: only for India as of currently.',
+      successDescription: 'A list of religion-coded names.',
+    })
+    .input(BatchPersonalNameGeoSubdivisionInSchema)
+    .output(BatchPersonalNameReligionedOutSchema),
+  getApi2JsonReligionIndianFullSubDivisionIso31662PersonalNameFull: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/religionIndianFull/{subDivisionIso31662}/{personalNameFull}',
+      tags: ['indian'],
+      summary:
+        '[USES 10 UNITS PER NAME] Infer the likely religion of a personal Indian full name, provided the Indian state or Union territory (NB/ this can be inferred using the subclassification endpoint).',
+      successDescription: 'A religion-coded name.',
+    })
+    .input(z.object({ subDivisionIso31662: z.string(), personalNameFull: z.string() }))
+    .output(PersonalNameReligionedOutSchema),
+  postApi2JsonReligionIndianFullBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/religionIndianFullBatch',
+      tags: ['indian'],
+      summary:
+        '[USES 10 UNITS PER NAME] Infer the likely religion of up to 100 personal full Indian names, provided the subclassification at State or Union territory level (NB/ can be inferred using the subclassification endpoint).',
+      successDescription: 'A list of religion-coded names.',
+    })
+    .input(BatchPersonalNameSubdivisionInSchema)
+    .output(BatchPersonalNameReligionedOutSchema),
+  getApi2JsonSoftwareVersion: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/softwareVersion',
+      tags: ['admin'],
+      summary: 'Get the current software version',
+      successDescription: 'The current software version',
+    })
+    .output(SoftwareVersionOutSchema),
+  getApi2JsonSubclassificationCountryIso2FirstNameLastName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/subclassification/{countryIso2}/{firstName}/{lastName}',
+      tags: ['personal'],
+      summary:
+        "[USES 10 UNITS PER NAME] Infer the likely origin of a name at a country subclassification level (state or regeion). Initially, this is only supported for India (ISO2 code 'IN').",
+      successDescription: 'A classified name at a sub-country level.',
+    })
+    .input(z.object({ countryIso2: z.string(), firstName: z.string(), lastName: z.string() }))
+    .output(FirstLastNameGeoSubclassificationOutSchema),
+  postApi2JsonSubclassificationBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/subclassificationBatch',
+      tags: ['personal'],
+      summary:
+        "[USES 10 UNITS PER NAME] Infer the likely origin of a list of up to 100 names at a country subclassification level (state or regeion). Initially, this is only supported for India (ISO2 code 'IN').",
+      successDescription: 'A list of classified names at a sub-country level.',
+    })
+    .input(BatchFirstLastNameGeoInSchema)
+    .output(BatchFirstLastNameGeoSubclassificationOutSchema),
+  getApi2JsonSubclassificationIndianFirstNameLastName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/subclassificationIndian/{firstName}/{lastName}',
+      tags: ['indian'],
+      summary:
+        '[USES 10 UNITS PER NAME] Infer the likely Indian state of Union territory according to ISO 3166-2:IN based on the name.',
+      successDescription: 'A classified name at a sub-country level.',
+    })
+    .input(z.object({ firstName: z.string(), lastName: z.string() }))
+    .output(FirstLastNameGeoSubclassificationOutSchema),
+  postApi2JsonSubclassificationIndianBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/subclassificationIndianBatch',
+      tags: ['indian'],
+      summary:
+        '[USES 10 UNITS PER NAME] Infer the likely Indian state of Union territory according to ISO 3166-2:IN based on a list of up to 100 names.',
+      successDescription: 'A list of classified names at a subcountry level.',
+    })
+    .input(BatchFirstLastNameGeoInSchema)
+    .output(BatchFirstLastNameGeoSubclassificationOutSchema),
+  getApi2JsonTaxonomyClassesClassifierName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/taxonomyClasses/{classifierName}',
+      tags: ['admin'],
+      summary: 'Print the taxonomy classes valid for the given classifier.',
+      successDescription: 'Available plans',
+    })
+    .input(z.object({ classifierName: z.string() }))
+    .output(APIClassifierTaxonomyOutSchema),
+  getApi2JsonUsRaceEthnicityFirstNameLastName: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/usRaceEthnicity/{firstName}/{lastName}',
+      tags: ['personal'],
+      summary:
+        "[USES 10 UNITS PER NAME] Infer a US resident's likely race/ethnicity according to US Census taxonomy W_NL (white, non latino), HL (hispano latino),  A (asian, non latino), B_NL (black, non latino). Optionally add header X-OPTION-USRACEETHNICITY-TAXONOMY: USRACEETHNICITY-6CLASSES for two additional classes, AI_AN (American Indian or Alaskan Native) and PI (Pacific Islander).",
+      successDescription:
+        "a US resident's likely race/ethnicity : W_NL (white, non latino), HL (hispano latino),  A (asian, non latino), B_NL (black, non latino), AI_AN (American Indian or Alaskan Native*) and PI (Pacific Islander*). *optionally",
+    })
+    .input(z.object({ firstName: z.string(), lastName: z.string() }))
+    .output(FirstLastNameUSRaceEthnicityOutSchema),
+  postApi2JsonUsRaceEthnicityBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/usRaceEthnicityBatch',
+      tags: ['personal'],
+      summary:
+        "[USES 10 UNITS PER NAME] Infer up-to 100 US resident's likely race/ethnicity according to US Census taxonomy. Output is W_NL (white, non latino), HL (hispano latino),  A (asian, non latino), B_NL (black, non latino). Optionally add header X-OPTION-USRACEETHNICITY-TAXONOMY: USRACEETHNICITY-6CLASSES for two additional classes, AI_AN (American Indian or Alaskan Native) and PI (Pacific Islander).",
+      successDescription:
+        "A list of US resident's likely race/ethnicity. W_NL (white, non latino), HL (hispano latino),  A (asian, non latino), B_NL (black, non latino), AI_AN (American Indian or Alaskan Native*) and PI (Pacific Islander*). *optionally",
+    })
+    .input(BatchFirstLastNameGeoInSchema)
+    .output(BatchFirstLastNameUSRaceEthnicityOutSchema),
+  getApi2JsonUsRaceEthnicityZIP5FirstNameLastNameZip5Code: oc
+    .route({
+      method: 'GET',
+      path: '/api2/json/usRaceEthnicityZIP5/{firstName}/{lastName}/{zip5Code}',
+      tags: ['personal'],
+      summary:
+        "[USES 10 UNITS PER NAME] Infer a US resident's likely race/ethnicity according to US Census taxonomy, using (optional) ZIP5 code info. Output is W_NL (white, non latino), HL (hispano latino),  A (asian, non latino), B_NL (black, non latino). Optionally add header X-OPTION-USRACEETHNICITY-TAXONOMY: USRACEETHNICITY-6CLASSES for two additional classes, AI_AN (American Indian or Alaskan Native) and PI (Pacific Islander).",
+      successDescription:
+        "a US resident's likely race/ethnicity : W_NL (white, non latino), HL (hispano latino),  A (asian, non latino), B_NL (black, non latino), AI_AN (American Indian or Alaskan Native*) and PI (Pacific Islander*). *optionally",
+    })
+    .input(z.object({ firstName: z.string(), lastName: z.string(), zip5Code: z.string() }))
+    .output(FirstLastNameUSRaceEthnicityOutSchema),
+  postApi2JsonUsZipRaceEthnicityBatch: oc
+    .route({
+      method: 'POST',
+      path: '/api2/json/usZipRaceEthnicityBatch',
+      tags: ['personal'],
+      summary:
+        "[USES 10 UNITS PER NAME] Infer up-to 100 US resident's likely race/ethnicity according to US Census taxonomy, with (optional) ZIP code. Output is W_NL (white, non latino), HL (hispano latino),  A (asian, non latino), B_NL (black, non latino). Optionally add header X-OPTION-USRACEETHNICITY-TAXONOMY: USRACEETHNICITY-6CLASSES for two additional classes, AI_AN (American Indian or Alaskan Native) and PI (Pacific Islander).",
+      successDescription:
+        "A list of US resident's likely race/ethnicity. W_NL (white, non latino), HL (hispano latino),  A (asian, non latino), B_NL (black, non latino), AI_AN (American Indian or Alaskan Native*) and PI (Pacific Islander*). *optionally",
+    })
+    .input(BatchFirstLastNameGeoZippedInSchema)
+    .output(BatchFirstLastNameUSRaceEthnicityOutSchema),
+}

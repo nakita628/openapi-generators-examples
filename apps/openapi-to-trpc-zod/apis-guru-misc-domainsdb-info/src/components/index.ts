@@ -1,0 +1,95 @@
+import * as z from 'zod'
+
+export const APIKeyInfoSchema = z.object({
+  customer_email: z.string().meta({ description: 'State' }).exactOptional(),
+  customer_name: z.string().meta({ description: 'State' }).exactOptional(),
+  expires: z.string().meta({ description: 'State' }).exactOptional(),
+  item_id: z.string().meta({ description: 'State' }).exactOptional(),
+  item_name: z.string().meta({ description: 'State' }).exactOptional(),
+  license: z.string().meta({ description: 'State' }).exactOptional(),
+  license_limit: z.string().meta({ description: 'State' }).exactOptional(),
+  price_id: z.string().meta({ description: 'State' }).exactOptional(),
+  success: z.string().meta({ description: 'State' }).exactOptional(),
+})
+
+export type APIKeyInfoSchema = z.infer<typeof APIKeyInfoSchema>
+
+export const MXRecordsSchema = z.object({
+  exchange: z.string().meta({ description: 'MX domain' }).exactOptional(),
+  priority: z.int().exactOptional(),
+})
+
+export type MXRecordsSchema = z.infer<typeof MXRecordsSchema>
+
+export const DomainsSchema = z.object({
+  A: z.array(z.string().meta({ description: 'A record' })).exactOptional(),
+  CNAME: z.array(z.string().meta({ description: 'CNAME record' })).exactOptional(),
+  MX: z.array(MXRecordsSchema).exactOptional(),
+  NS: z.array(z.string().meta({ description: 'NS record' })).exactOptional(),
+  TXT: z.array(z.string().meta({ description: 'TXT record' })).exactOptional(),
+  country: z.string().meta({ description: 'Hosting Country' }).exactOptional(),
+  create_date: z.iso
+    .datetime({ offset: true })
+    .meta({ description: 'Domain creation date' })
+    .exactOptional(),
+  domain: z.string().meta({ description: 'Domain name' }).exactOptional(),
+  isDead: z.string().meta({ description: 'If Domain is Dead' }).exactOptional(),
+  update_date: z.iso
+    .datetime({ offset: true })
+    .meta({ description: 'Domain last update date' })
+    .exactOptional(),
+})
+
+export type DomainsSchema = z.infer<typeof DomainsSchema>
+
+export const ResponseParametersSchema = z.object({
+  next_page: z.string().meta({ description: 'Next page id' }).exactOptional(),
+  time: z.string().meta({ description: 'Time took' }),
+  total: z.int().meta({ description: 'Total days reported' }).exactOptional(),
+})
+
+export type ResponseParametersSchema = z.infer<typeof ResponseParametersSchema>
+
+export const SearchResultsSchema = z.intersection(
+  ResponseParametersSchema,
+  z.object({ domains: z.array(DomainsSchema).exactOptional() }),
+)
+
+export type SearchResultsSchema = z.infer<typeof SearchResultsSchema>
+
+export const UpdateModelSchema = z.object({
+  added: z.string().meta({ description: 'Updates added list' }).exactOptional(),
+  added_download: z.string().meta({ description: 'Download link for added' }).exactOptional(),
+  date: z.string().meta({ description: 'Update date' }).exactOptional(),
+  deleted: z.string().meta({ description: 'Updates deleted list' }).exactOptional(),
+  deleted_download: z.string().meta({ description: 'Download link for deleted' }).exactOptional(),
+})
+
+export type UpdateModelSchema = z.infer<typeof UpdateModelSchema>
+
+export const ZoneInfoSchema = z.object({
+  description: z.array(z.string().meta({ description: 'Sub TLDs included' })).exactOptional(),
+  in_bundles: z.array(z.string().meta({ description: 'Sub TLDs included' })).exactOptional(),
+  includes: z.array(z.string().meta({ description: 'Sub TLDs included' })).exactOptional(),
+  type: z.string().meta({ description: 'TLD type' }),
+  zone: z.string().meta({ description: 'TLD name' }),
+})
+
+export type ZoneInfoSchema = z.infer<typeof ZoneInfoSchema>
+
+export const ZoneStatisticsSchema = z.object({
+  date: z.iso.datetime({ offset: true }).meta({ description: 'Report Date' }),
+  dec: z.int().meta({ description: 'Increase' }),
+  inc: z.int().meta({ description: 'Decrease' }),
+  total: z.int().meta({ description: 'Total number of records' }),
+  zone: z.string().meta({ description: 'TLD name' }),
+})
+
+export type ZoneStatisticsSchema = z.infer<typeof ZoneStatisticsSchema>
+
+export const ZoneStatsSchema = z.intersection(
+  ResponseParametersSchema,
+  z.object({ statistics: z.array(ZoneStatisticsSchema).exactOptional() }),
+)
+
+export type ZoneStatsSchema = z.infer<typeof ZoneStatsSchema>

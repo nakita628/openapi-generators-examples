@@ -1,0 +1,82 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const FaxLineModel = {
+  faxLineAreaCodeGetQuery: t.Object({
+    country: t.UnionEnum(['CA', 'US', 'UK'], { example: 'US', default: undefined }),
+    state: t.Optional(
+      t.UnionEnum(
+        [
+          'AK',
+          'AL',
+          'AR',
+          'AZ',
+          'CA',
+          'CO',
+          'CT',
+          'DC',
+          'DE',
+          'FL',
+          'GA',
+          'HI',
+          'IA',
+          'ID',
+          'IL',
+          'IN',
+          'KS',
+          'KY',
+          'LA',
+          'MA',
+          'MD',
+          'ME',
+          'MI',
+          'MN',
+          'MO',
+          'MS',
+          'MT',
+          'NC',
+          'ND',
+          'NE',
+          'NH',
+          'NJ',
+          'NM',
+          'NV',
+          'NY',
+          'OH',
+          'OK',
+          'OR',
+          'PA',
+          'RI',
+          'SC',
+          'SD',
+          'TN',
+          'TX',
+          'UT',
+          'VA',
+          'VT',
+          'WA',
+          'WI',
+          'WV',
+          'WY',
+        ],
+        { default: undefined },
+      ),
+    ),
+    province: t.Optional(
+      t.UnionEnum(['AB', 'BC', 'MB', 'NB', 'NL', 'NT', 'NS', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT'], {
+        default: undefined,
+      }),
+    ),
+    city: t.Optional(t.String()),
+  }),
+  faxLineGetQuery: t.Object({ number: t.String({ example: '123-123-1234' }) }),
+  faxLineListQuery: t.Object({
+    account_id: t.Optional(t.String({ example: 'ab55cd14a97219e36b5ff5fe23f2f9329b0c1e97' })),
+    page: t.Optional(t.Integer({ maximum: 9007199254740991, example: 1, default: 1 })),
+    page_size: t.Optional(t.Integer({ maximum: 9007199254740991, example: 20, default: 20 })),
+    show_team_lines: t.Optional(t.Boolean()),
+  }),
+} as const
+
+export type FaxLineModel = {
+  [k in keyof typeof FaxLineModel]: UnwrapSchema<(typeof FaxLineModel)[k]>
+}

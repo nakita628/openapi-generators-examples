@@ -1,0 +1,64 @@
+import { createMutation, mutationOptions } from '@tanstack/svelte-query'
+import type { CreateMutationOptions, QueryClient } from '@tanstack/svelte-query'
+import { client } from '../lib'
+
+export function getSkcerKey() {
+  return ['skcer'] as const
+}
+
+export function getPostSkcerCertificateMutationKey() {
+  return ['skcer', '/skcer/certificate', 'POST'] as const
+}
+
+export function getPostSkcerCertificateMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.skcer.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.skcer.certificate.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.skcer.certificate.post>[0]
+      options?: Parameters<typeof client.skcer.certificate.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostSkcerCertificateMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.skcer.certificate.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createPostSkcerCertificate<
+  TError = Exclude<Awaited<ReturnType<typeof client.skcer.certificate.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.skcer.certificate.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.skcer.certificate.post>[0]
+          options?: Parameters<typeof client.skcer.certificate.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostSkcerCertificateMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}

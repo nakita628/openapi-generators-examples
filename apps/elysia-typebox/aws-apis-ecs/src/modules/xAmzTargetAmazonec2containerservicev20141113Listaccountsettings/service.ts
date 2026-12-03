@@ -1,0 +1,1 @@
+export abstract class XAmzTargetAmazonec2containerservicev20141113Listaccountsettings {}

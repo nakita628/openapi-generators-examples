@@ -1,0 +1,67 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AnomalyGroupSchema,
+  ColumnNameSchema,
+  ContributionMatrixSchema,
+  DimensionContributionSchema,
+  DimensionContributionListSchema,
+  DimensionValueSchema,
+  DimensionValueContributionSchema,
+  DimensionValueContributionListSchema,
+  GetAnomalyGroupResponseSchema,
+  IntegerSchema,
+  InternalServerExceptionSchema,
+  MetricLevelImpactSchema,
+  MetricLevelImpactListSchema,
+  MetricNameSchema,
+  ResourceNotFoundExceptionSchema,
+  ScoreSchema,
+  TimestampStringSchema,
+  TooManyRequestsExceptionSchema,
+  UUIDSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { GetanomalygroupModel } from './model'
+
+export const getanomalygroup = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AnomalyGroup: AnomalyGroupSchema,
+    ColumnName: ColumnNameSchema,
+    ContributionMatrix: ContributionMatrixSchema,
+    DimensionContribution: DimensionContributionSchema,
+    DimensionContributionList: DimensionContributionListSchema,
+    DimensionValue: DimensionValueSchema,
+    DimensionValueContribution: DimensionValueContributionSchema,
+    DimensionValueContributionList: DimensionValueContributionListSchema,
+    GetAnomalyGroupResponse: GetAnomalyGroupResponseSchema,
+    Integer: IntegerSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    MetricLevelImpact: MetricLevelImpactSchema,
+    MetricLevelImpactList: MetricLevelImpactListSchema,
+    MetricName: MetricNameSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Score: ScoreSchema,
+    TimestampString: TimestampStringSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    UUID: UUIDSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/GetAnomalyGroup', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: GetanomalygroupModel.GetAnomalyGroupHeaders,
+    body: GetanomalygroupModel.GetAnomalyGroupBody,
+    response: {
+      200: 'GetAnomalyGroupResponse',
+      480: 'ResourceNotFoundException',
+      481: 'ValidationException',
+      482: 'InternalServerException',
+      483: 'AccessDeniedException',
+      484: 'TooManyRequestsException',
+    },
+    detail: {
+      tags: [],
+      description: 'Returns details about a group of anomalous metrics.',
+      operationId: 'GetAnomalyGroup',
+    },
+  })

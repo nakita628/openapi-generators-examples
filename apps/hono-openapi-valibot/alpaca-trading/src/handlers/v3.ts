@@ -1,0 +1,97 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import {
+  ClockRespSchema,
+  MarketSchema,
+  PublicCalendarRespSchema,
+  _400Response,
+  _429Response,
+  _500Response,
+} from '../components'
+
+export const v3Handler = new Hono()
+  .get(
+    '/v3/calendar/:market',
+    describeRoute({
+      description: 'This endpoint returns the market calendar.',
+      operationId: 'Calendar',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(PublicCalendarRespSchema) } },
+          description: 'OK',
+          headers: {
+            'X-RateLimit-Limit': { $ref: '#/components/headers/ratelimit_limit' },
+            'X-RateLimit-Remaining': { $ref: '#/components/headers/ratelimit_remaining' },
+            'X-RateLimit-Reset': { $ref: '#/components/headers/ratelimit_reset' },
+          },
+        },
+        '400': _400Response,
+        '429': _429Response,
+        '500': _500Response,
+      },
+      summary: 'Get Market Calendar',
+      tags: ['Calendar'],
+    }),
+    validator('param', v.object({ market: MarketSchema })),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          start: v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          ),
+          end: v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+            ),
+          ),
+          timezone: v.literal('UTC'),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/v3/clock',
+    describeRoute({
+      description:
+        "This API serves information about multiple markets: the current time, if it's a market day, the current phase of the market, etc.\n",
+      operationId: 'Clock',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ClockRespSchema) } },
+          description: 'OK',
+          headers: {
+            'X-RateLimit-Limit': { $ref: '#/components/headers/ratelimit_limit' },
+            'X-RateLimit-Remaining': { $ref: '#/components/headers/ratelimit_remaining' },
+            'X-RateLimit-Reset': { $ref: '#/components/headers/ratelimit_reset' },
+          },
+        },
+        '400': _400Response,
+        '429': _429Response,
+        '500': _500Response,
+      },
+      summary: 'Get Market Clock',
+      tags: ['Calendar'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          markets: v.string(),
+          time: v.pipe(
+            v.string(),
+            v.regex(
+              /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+            ),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

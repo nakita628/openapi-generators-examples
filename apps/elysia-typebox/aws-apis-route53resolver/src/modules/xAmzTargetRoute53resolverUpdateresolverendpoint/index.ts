@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  ArnSchema,
+  CreatorRequestIdSchema,
+  InternalServiceErrorExceptionSchema,
+  InvalidParameterExceptionSchema,
+  InvalidRequestExceptionSchema,
+  IpAddressCountSchema,
+  Ipv6Schema,
+  NameSchema,
+  ResolverEndpointSchema,
+  ResolverEndpointDirectionSchema,
+  ResolverEndpointStatusSchema,
+  ResolverEndpointTypeSchema,
+  ResourceIdSchema,
+  ResourceNotFoundExceptionSchema,
+  Rfc3339TimeStringSchema,
+  SecurityGroupIdsSchema,
+  StatusMessageSchema,
+  ThrottlingExceptionSchema,
+  UpdateIpAddressSchema,
+  UpdateIpAddressesSchema,
+  UpdateResolverEndpointRequestSchema,
+  UpdateResolverEndpointResponseSchema,
+} from '../../components/schemas'
+import { XAmzTargetRoute53resolverUpdateresolverendpointModel } from './model'
+
+export const xAmzTargetRoute53resolverUpdateresolverendpoint = new Elysia()
+  .model({
+    Arn: ArnSchema,
+    CreatorRequestId: CreatorRequestIdSchema,
+    InternalServiceErrorException: InternalServiceErrorExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    IpAddressCount: IpAddressCountSchema,
+    Ipv6: Ipv6Schema,
+    Name: NameSchema,
+    ResolverEndpoint: ResolverEndpointSchema,
+    ResolverEndpointDirection: ResolverEndpointDirectionSchema,
+    ResolverEndpointStatus: ResolverEndpointStatusSchema,
+    ResolverEndpointType: ResolverEndpointTypeSchema,
+    ResourceId: ResourceIdSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Rfc3339TimeString: Rfc3339TimeStringSchema,
+    SecurityGroupIds: SecurityGroupIdsSchema,
+    StatusMessage: StatusMessageSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    UpdateIpAddress: UpdateIpAddressSchema,
+    UpdateIpAddresses: UpdateIpAddressesSchema,
+    UpdateResolverEndpointRequest: UpdateResolverEndpointRequestSchema,
+    UpdateResolverEndpointResponse: UpdateResolverEndpointResponseSchema,
+  })
+  .post('/#X-Amz-Target=Route53Resolver.UpdateResolverEndpoint', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetRoute53resolverUpdateresolverendpointModel.UpdateResolverEndpointHeaders,
+    body: 'UpdateResolverEndpointRequest',
+    response: {
+      200: 'UpdateResolverEndpointResponse',
+      480: 'ResourceNotFoundException',
+      481: 'InvalidParameterException',
+      482: 'InvalidRequestException',
+      483: 'InternalServiceErrorException',
+      484: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description:
+        "Updates the name, or enpoint type for an inbound or an outbound Resolver endpoint. You can only update between IPV4 and DUALSTACK, IPV6 endpoint type can't be updated to other type. ",
+      operationId: 'UpdateResolverEndpoint',
+    },
+  })

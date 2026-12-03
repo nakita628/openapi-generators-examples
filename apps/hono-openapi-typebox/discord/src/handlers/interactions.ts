@@ -111,7 +111,10 @@ export const interactionsHandler = new Hono().post(
       Type.Object({
         with_response: Type.Optional(
           Codec(
-            Type.String({ pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i }),
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
           )
             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
             .Encode((value) => (value ? 'true' : 'false')),
@@ -161,7 +164,11 @@ export const interactionsHandler = new Hono().post(
                         value: Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
                               (value) => Number(value) >= -9007199254740991,
                               () => 'must be >= -9007199254740991',
                             ),
@@ -198,9 +205,13 @@ export const interactionsHandler = new Hono().post(
                           ]),
                         ),
                         value: Codec(
-                          Type.String({
-                            pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
-                          }),
+                          Type.Refine(
+                            Type.String({
+                              pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                            }),
+                            (value) => Number.isFinite(Number(value)),
+                            () => 'must be a finite number',
+                          ),
                         )
                           .Decode((value) => Number(value))
                           .Encode((value) => String(value)),
@@ -243,7 +254,11 @@ export const interactionsHandler = new Hono().post(
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -275,7 +290,13 @@ export const interactionsHandler = new Hono().post(
                               ),
                               width: Type.Optional(
                                 Type.Union([
-                                  Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                                  Codec(
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                  )
                                     .Decode((value) => Number(value))
                                     .Encode((value) => String(value)),
                                   Type.Null(),
@@ -283,7 +304,13 @@ export const interactionsHandler = new Hono().post(
                               ),
                               height: Type.Optional(
                                 Type.Union([
-                                  Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                                  Codec(
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                  )
                                     .Decode((value) => Number(value))
                                     .Encode((value) => String(value)),
                                   Type.Null(),
@@ -297,7 +324,11 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -315,7 +346,7 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -341,7 +372,13 @@ export const interactionsHandler = new Hono().post(
                               ),
                               width: Type.Optional(
                                 Type.Union([
-                                  Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                                  Codec(
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                  )
                                     .Decode((value) => Number(value))
                                     .Encode((value) => String(value)),
                                   Type.Null(),
@@ -349,7 +386,13 @@ export const interactionsHandler = new Hono().post(
                               ),
                               height: Type.Optional(
                                 Type.Union([
-                                  Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                                  Codec(
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                  )
                                     .Decode((value) => Number(value))
                                     .Encode((value) => String(value)),
                                   Type.Null(),
@@ -363,7 +406,11 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -381,7 +428,7 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -407,7 +454,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -436,7 +483,13 @@ export const interactionsHandler = new Hono().post(
                               ),
                               width: Type.Optional(
                                 Type.Union([
-                                  Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                                  Codec(
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                  )
                                     .Decode((value) => Number(value))
                                     .Encode((value) => String(value)),
                                   Type.Null(),
@@ -444,7 +497,13 @@ export const interactionsHandler = new Hono().post(
                               ),
                               height: Type.Optional(
                                 Type.Union([
-                                  Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                                  Codec(
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                  )
                                     .Decode((value) => Number(value))
                                     .Encode((value) => String(value)),
                                   Type.Null(),
@@ -458,7 +517,11 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -476,7 +539,7 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -532,7 +595,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -553,7 +617,11 @@ export const interactionsHandler = new Hono().post(
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -571,7 +639,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -596,7 +668,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -625,7 +697,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -644,7 +720,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -662,7 +742,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 1,
                                           () => 'must be >= 1',
                                         ),
@@ -680,7 +764,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -695,7 +779,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -724,7 +808,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -743,7 +831,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -761,7 +853,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 1,
                                           () => 'must be >= 1',
                                         ),
@@ -779,7 +875,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -794,7 +890,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -823,7 +919,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -842,7 +942,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -860,7 +964,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 1,
                                           () => 'must be >= 1',
                                         ),
@@ -878,7 +986,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -893,7 +1001,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -916,7 +1024,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -935,7 +1047,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -953,7 +1069,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 1,
                                           () => 'must be >= 1',
                                         ),
@@ -971,7 +1091,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -986,7 +1106,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -1008,7 +1128,7 @@ export const interactionsHandler = new Hono().post(
                                         Codec(
                                           Type.String({
                                             pattern:
-                                              /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                              '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                           }),
                                         )
                                           .Decode((value) =>
@@ -1031,7 +1151,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -1050,7 +1174,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -1068,7 +1196,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 1,
                                           () => 'must be >= 1',
                                         ),
@@ -1086,7 +1218,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -1101,7 +1233,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -1128,7 +1260,11 @@ export const interactionsHandler = new Hono().post(
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -1143,7 +1279,11 @@ export const interactionsHandler = new Hono().post(
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -1164,7 +1304,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -1182,7 +1326,11 @@ export const interactionsHandler = new Hono().post(
                                         Type.Union([
                                           Codec(
                                             Type.Refine(
-                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              Type.Refine(
+                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                (value) => Number.isSafeInteger(Number(value)),
+                                                () => 'must be a safe integer',
+                                              ),
                                               (value) => Number(value) >= 0,
                                               () => 'must be >= 0',
                                             ),
@@ -1207,7 +1355,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -1236,7 +1384,11 @@ export const interactionsHandler = new Hono().post(
                                         Type.Union([
                                           Codec(
                                             Type.Refine(
-                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              Type.Refine(
+                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                (value) => Number.isSafeInteger(Number(value)),
+                                                () => 'must be a safe integer',
+                                              ),
                                               (value) => Number(value) >= 0,
                                               () => 'must be >= 0',
                                             ),
@@ -1255,7 +1407,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 0,
                                                 () => 'must be >= 0',
                                               ),
@@ -1273,7 +1429,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 1,
                                                 () => 'must be >= 1',
                                               ),
@@ -1291,7 +1451,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -1306,7 +1466,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -1337,7 +1497,11 @@ export const interactionsHandler = new Hono().post(
                                         Type.Union([
                                           Codec(
                                             Type.Refine(
-                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              Type.Refine(
+                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                (value) => Number.isSafeInteger(Number(value)),
+                                                () => 'must be a safe integer',
+                                              ),
                                               (value) => Number(value) >= 0,
                                               () => 'must be >= 0',
                                             ),
@@ -1356,7 +1520,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 0,
                                                 () => 'must be >= 0',
                                               ),
@@ -1374,7 +1542,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 1,
                                                 () => 'must be >= 1',
                                               ),
@@ -1392,7 +1564,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -1407,7 +1579,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -1436,7 +1608,11 @@ export const interactionsHandler = new Hono().post(
                                         Type.Union([
                                           Codec(
                                             Type.Refine(
-                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              Type.Refine(
+                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                (value) => Number.isSafeInteger(Number(value)),
+                                                () => 'must be a safe integer',
+                                              ),
                                               (value) => Number(value) >= 0,
                                               () => 'must be >= 0',
                                             ),
@@ -1455,7 +1631,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 0,
                                                 () => 'must be >= 0',
                                               ),
@@ -1473,7 +1653,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 1,
                                                 () => 'must be >= 1',
                                               ),
@@ -1491,7 +1675,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -1506,7 +1690,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -1531,7 +1715,11 @@ export const interactionsHandler = new Hono().post(
                                         Type.Union([
                                           Codec(
                                             Type.Refine(
-                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              Type.Refine(
+                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                (value) => Number.isSafeInteger(Number(value)),
+                                                () => 'must be a safe integer',
+                                              ),
                                               (value) => Number(value) >= 0,
                                               () => 'must be >= 0',
                                             ),
@@ -1550,7 +1738,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 0,
                                                 () => 'must be >= 0',
                                               ),
@@ -1568,7 +1760,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 1,
                                                 () => 'must be >= 1',
                                               ),
@@ -1586,7 +1782,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -1601,7 +1797,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -1626,7 +1822,7 @@ export const interactionsHandler = new Hono().post(
                                               Codec(
                                                 Type.String({
                                                   pattern:
-                                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                                 }),
                                               )
                                                 .Decode((value) =>
@@ -1652,7 +1848,11 @@ export const interactionsHandler = new Hono().post(
                                         Type.Union([
                                           Codec(
                                             Type.Refine(
-                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              Type.Refine(
+                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                (value) => Number.isSafeInteger(Number(value)),
+                                                () => 'must be a safe integer',
+                                              ),
                                               (value) => Number(value) >= 0,
                                               () => 'must be >= 0',
                                             ),
@@ -1671,7 +1871,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 0,
                                                 () => 'must be >= 0',
                                               ),
@@ -1689,7 +1893,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 1,
                                                 () => 'must be >= 1',
                                               ),
@@ -1707,7 +1915,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -1722,7 +1930,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -1751,7 +1959,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -1766,7 +1978,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -1784,7 +1996,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -1807,7 +2023,7 @@ export const interactionsHandler = new Hono().post(
                                         Codec(
                                           Type.String({
                                             pattern:
-                                              /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                              '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                           }),
                                         )
                                           .Decode((value) =>
@@ -1828,7 +2044,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -1845,7 +2065,11 @@ export const interactionsHandler = new Hono().post(
                                       Type.Union([
                                         Codec(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 0,
                                             () => 'must be >= 0',
                                           ),
@@ -1866,7 +2090,11 @@ export const interactionsHandler = new Hono().post(
                                       Type.Union([
                                         Codec(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 0,
                                             () => 'must be >= 0',
                                           ),
@@ -1891,7 +2119,7 @@ export const interactionsHandler = new Hono().post(
                                         Codec(
                                           Type.String({
                                             pattern:
-                                              /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                              '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                           }),
                                         )
                                           .Decode((value) =>
@@ -1920,7 +2148,11 @@ export const interactionsHandler = new Hono().post(
                                       Type.Union([
                                         Codec(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 0,
                                             () => 'must be >= 0',
                                           ),
@@ -1941,7 +2173,7 @@ export const interactionsHandler = new Hono().post(
                                         Codec(
                                           Type.String({
                                             pattern:
-                                              /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                              '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                           }),
                                         )
                                           .Decode((value) =>
@@ -1961,7 +2193,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -1982,7 +2218,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -1999,7 +2235,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -2019,7 +2259,7 @@ export const interactionsHandler = new Hono().post(
                               Codec(
                                 Type.String({
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2034,7 +2274,11 @@ export const interactionsHandler = new Hono().post(
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -2049,7 +2293,7 @@ export const interactionsHandler = new Hono().post(
                               Codec(
                                 Type.String({
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2065,7 +2309,11 @@ export const interactionsHandler = new Hono().post(
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -2088,7 +2336,7 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2107,7 +2355,11 @@ export const interactionsHandler = new Hono().post(
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -2124,7 +2376,11 @@ export const interactionsHandler = new Hono().post(
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -2145,7 +2401,11 @@ export const interactionsHandler = new Hono().post(
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -2170,7 +2430,7 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2195,7 +2455,11 @@ export const interactionsHandler = new Hono().post(
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -2216,7 +2480,7 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2234,7 +2498,11 @@ export const interactionsHandler = new Hono().post(
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -2252,7 +2520,7 @@ export const interactionsHandler = new Hono().post(
                               Codec(
                                 Type.String({
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2267,7 +2535,11 @@ export const interactionsHandler = new Hono().post(
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -2301,9 +2573,13 @@ export const interactionsHandler = new Hono().post(
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({
-                                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
-                                  }),
+                                  Type.Refine(
+                                    Type.String({
+                                      pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                                    }),
+                                    (value) => Number.isFinite(Number(value)),
+                                    () => 'must be a finite number',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -2326,7 +2602,8 @@ export const interactionsHandler = new Hono().post(
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2381,7 +2658,7 @@ export const interactionsHandler = new Hono().post(
                                       Codec(
                                         Type.String({
                                           pattern:
-                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                         }),
                                       )
                                         .Decode((value) =>
@@ -2438,7 +2715,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -2467,7 +2744,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2485,7 +2763,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 1,
                                 () => 'must be >= 1',
                               ),
@@ -2505,7 +2787,8 @@ export const interactionsHandler = new Hono().post(
                   Type.Union([
                     Codec(
                       Type.String({
-                        pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                        pattern:
+                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                       }),
                     )
                       .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2515,7 +2798,13 @@ export const interactionsHandler = new Hono().post(
                 ),
                 flags: Type.Optional(
                   Type.Union([
-                    Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                    Codec(
+                      Type.Refine(
+                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                        (value) => Number.isSafeInteger(Number(value)),
+                        () => 'must be a safe integer',
+                      ),
+                    )
                       .Decode((value) => Number(value))
                       .Encode((value) => String(value)),
                     Type.Null(),
@@ -2539,7 +2828,11 @@ export const interactionsHandler = new Hono().post(
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                            (value) => Number.isSafeInteger(Number(value)),
+                            () => 'must be a safe integer',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -2556,7 +2849,11 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -2581,7 +2878,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2594,7 +2892,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -2612,7 +2914,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 1,
                                 () => 'must be >= 1',
                               ),
@@ -2635,7 +2941,11 @@ export const interactionsHandler = new Hono().post(
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                            (value) => Number.isSafeInteger(Number(value)),
+                            () => 'must be a safe integer',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -2656,7 +2966,11 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -2675,7 +2989,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -2693,7 +3011,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 1,
                                 () => 'must be >= 1',
                               ),
@@ -2710,7 +3032,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2722,7 +3045,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2749,7 +3073,11 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -2764,7 +3092,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2779,7 +3108,11 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -2795,7 +3128,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -2813,7 +3150,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 1,
                                 () => 'must be >= 1',
                               ),
@@ -2830,7 +3171,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2850,7 +3192,7 @@ export const interactionsHandler = new Hono().post(
                               Codec(
                                 Type.String({
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2868,7 +3210,11 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -2884,7 +3230,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -2902,7 +3252,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 1,
                                 () => 'must be >= 1',
                               ),
@@ -2919,7 +3273,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2943,7 +3298,11 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -2962,7 +3321,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -2980,7 +3343,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 1,
                                 () => 'must be >= 1',
                               ),
@@ -2997,7 +3364,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3009,7 +3377,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3036,7 +3405,11 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -3051,7 +3424,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3071,7 +3445,7 @@ export const interactionsHandler = new Hono().post(
                               Codec(
                                 Type.String({
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3089,7 +3463,11 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -3108,7 +3486,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -3126,7 +3508,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 1,
                                 () => 'must be >= 1',
                               ),
@@ -3143,7 +3529,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3155,7 +3542,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3176,7 +3564,11 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -3195,7 +3587,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -3213,7 +3609,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 1,
                                 () => 'must be >= 1',
                               ),
@@ -3230,7 +3630,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3242,7 +3643,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3262,7 +3664,7 @@ export const interactionsHandler = new Hono().post(
                               Codec(
                                 Type.String({
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3283,7 +3685,11 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -3308,7 +3714,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3321,7 +3728,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -3339,7 +3750,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 1,
                                 () => 'must be >= 1',
                               ),
@@ -3359,7 +3774,11 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -3378,7 +3797,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -3396,7 +3819,11 @@ export const interactionsHandler = new Hono().post(
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 1,
                                 () => 'must be >= 1',
                               ),
@@ -3413,7 +3840,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3425,7 +3853,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3448,7 +3877,11 @@ export const interactionsHandler = new Hono().post(
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                            (value) => Number.isSafeInteger(Number(value)),
+                            () => 'must be a safe integer',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -3470,7 +3903,10 @@ export const interactionsHandler = new Hono().post(
           type: InteractionCallbackTypesSchema,
           data: Type.Object({
             eligible: Codec(
-              Type.String({ pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i }),
+              Type.String({
+                pattern:
+                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+              }),
             )
               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
               .Encode((value) => (value ? 'true' : 'false')),
@@ -3510,7 +3946,11 @@ export const interactionsHandler = new Hono().post(
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -3542,7 +3982,13 @@ export const interactionsHandler = new Hono().post(
                               ),
                               width: Type.Optional(
                                 Type.Union([
-                                  Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                                  Codec(
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                  )
                                     .Decode((value) => Number(value))
                                     .Encode((value) => String(value)),
                                   Type.Null(),
@@ -3550,7 +3996,13 @@ export const interactionsHandler = new Hono().post(
                               ),
                               height: Type.Optional(
                                 Type.Union([
-                                  Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                                  Codec(
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                  )
                                     .Decode((value) => Number(value))
                                     .Encode((value) => String(value)),
                                   Type.Null(),
@@ -3564,7 +4016,11 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -3582,7 +4038,7 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3608,7 +4064,13 @@ export const interactionsHandler = new Hono().post(
                               ),
                               width: Type.Optional(
                                 Type.Union([
-                                  Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                                  Codec(
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                  )
                                     .Decode((value) => Number(value))
                                     .Encode((value) => String(value)),
                                   Type.Null(),
@@ -3616,7 +4078,13 @@ export const interactionsHandler = new Hono().post(
                               ),
                               height: Type.Optional(
                                 Type.Union([
-                                  Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                                  Codec(
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                  )
                                     .Decode((value) => Number(value))
                                     .Encode((value) => String(value)),
                                   Type.Null(),
@@ -3630,7 +4098,11 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -3648,7 +4120,7 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3674,7 +4146,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -3703,7 +4175,13 @@ export const interactionsHandler = new Hono().post(
                               ),
                               width: Type.Optional(
                                 Type.Union([
-                                  Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                                  Codec(
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                  )
                                     .Decode((value) => Number(value))
                                     .Encode((value) => String(value)),
                                   Type.Null(),
@@ -3711,7 +4189,13 @@ export const interactionsHandler = new Hono().post(
                               ),
                               height: Type.Optional(
                                 Type.Union([
-                                  Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                                  Codec(
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                  )
                                     .Decode((value) => Number(value))
                                     .Encode((value) => String(value)),
                                   Type.Null(),
@@ -3725,7 +4209,11 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -3743,7 +4231,7 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3799,7 +4287,8 @@ export const interactionsHandler = new Hono().post(
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3820,7 +4309,11 @@ export const interactionsHandler = new Hono().post(
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -3838,7 +4331,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -3863,7 +4360,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -3892,7 +4389,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -3911,7 +4412,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -3929,7 +4434,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 1,
                                           () => 'must be >= 1',
                                         ),
@@ -3947,7 +4456,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -3962,7 +4471,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -3991,7 +4500,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -4010,7 +4523,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -4028,7 +4545,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 1,
                                           () => 'must be >= 1',
                                         ),
@@ -4046,7 +4567,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -4061,7 +4582,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -4090,7 +4611,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -4109,7 +4634,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -4127,7 +4656,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 1,
                                           () => 'must be >= 1',
                                         ),
@@ -4145,7 +4678,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -4160,7 +4693,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -4183,7 +4716,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -4202,7 +4739,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -4220,7 +4761,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 1,
                                           () => 'must be >= 1',
                                         ),
@@ -4238,7 +4783,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -4253,7 +4798,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -4275,7 +4820,7 @@ export const interactionsHandler = new Hono().post(
                                         Codec(
                                           Type.String({
                                             pattern:
-                                              /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                              '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                           }),
                                         )
                                           .Decode((value) =>
@@ -4298,7 +4843,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -4317,7 +4866,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -4335,7 +4888,11 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.Refine(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
                                           (value) => Number(value) >= 1,
                                           () => 'must be >= 1',
                                         ),
@@ -4353,7 +4910,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -4368,7 +4925,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -4395,7 +4952,11 @@ export const interactionsHandler = new Hono().post(
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -4410,7 +4971,11 @@ export const interactionsHandler = new Hono().post(
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -4431,7 +4996,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -4449,7 +5018,11 @@ export const interactionsHandler = new Hono().post(
                                         Type.Union([
                                           Codec(
                                             Type.Refine(
-                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              Type.Refine(
+                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                (value) => Number.isSafeInteger(Number(value)),
+                                                () => 'must be a safe integer',
+                                              ),
                                               (value) => Number(value) >= 0,
                                               () => 'must be >= 0',
                                             ),
@@ -4474,7 +5047,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -4503,7 +5076,11 @@ export const interactionsHandler = new Hono().post(
                                         Type.Union([
                                           Codec(
                                             Type.Refine(
-                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              Type.Refine(
+                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                (value) => Number.isSafeInteger(Number(value)),
+                                                () => 'must be a safe integer',
+                                              ),
                                               (value) => Number(value) >= 0,
                                               () => 'must be >= 0',
                                             ),
@@ -4522,7 +5099,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 0,
                                                 () => 'must be >= 0',
                                               ),
@@ -4540,7 +5121,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 1,
                                                 () => 'must be >= 1',
                                               ),
@@ -4558,7 +5143,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -4573,7 +5158,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -4604,7 +5189,11 @@ export const interactionsHandler = new Hono().post(
                                         Type.Union([
                                           Codec(
                                             Type.Refine(
-                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              Type.Refine(
+                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                (value) => Number.isSafeInteger(Number(value)),
+                                                () => 'must be a safe integer',
+                                              ),
                                               (value) => Number(value) >= 0,
                                               () => 'must be >= 0',
                                             ),
@@ -4623,7 +5212,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 0,
                                                 () => 'must be >= 0',
                                               ),
@@ -4641,7 +5234,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 1,
                                                 () => 'must be >= 1',
                                               ),
@@ -4659,7 +5256,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -4674,7 +5271,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -4703,7 +5300,11 @@ export const interactionsHandler = new Hono().post(
                                         Type.Union([
                                           Codec(
                                             Type.Refine(
-                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              Type.Refine(
+                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                (value) => Number.isSafeInteger(Number(value)),
+                                                () => 'must be a safe integer',
+                                              ),
                                               (value) => Number(value) >= 0,
                                               () => 'must be >= 0',
                                             ),
@@ -4722,7 +5323,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 0,
                                                 () => 'must be >= 0',
                                               ),
@@ -4740,7 +5345,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 1,
                                                 () => 'must be >= 1',
                                               ),
@@ -4758,7 +5367,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -4773,7 +5382,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -4798,7 +5407,11 @@ export const interactionsHandler = new Hono().post(
                                         Type.Union([
                                           Codec(
                                             Type.Refine(
-                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              Type.Refine(
+                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                (value) => Number.isSafeInteger(Number(value)),
+                                                () => 'must be a safe integer',
+                                              ),
                                               (value) => Number(value) >= 0,
                                               () => 'must be >= 0',
                                             ),
@@ -4817,7 +5430,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 0,
                                                 () => 'must be >= 0',
                                               ),
@@ -4835,7 +5452,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 1,
                                                 () => 'must be >= 1',
                                               ),
@@ -4853,7 +5474,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -4868,7 +5489,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -4893,7 +5514,7 @@ export const interactionsHandler = new Hono().post(
                                               Codec(
                                                 Type.String({
                                                   pattern:
-                                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                                 }),
                                               )
                                                 .Decode((value) =>
@@ -4919,7 +5540,11 @@ export const interactionsHandler = new Hono().post(
                                         Type.Union([
                                           Codec(
                                             Type.Refine(
-                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              Type.Refine(
+                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                (value) => Number.isSafeInteger(Number(value)),
+                                                () => 'must be a safe integer',
+                                              ),
                                               (value) => Number(value) >= 0,
                                               () => 'must be >= 0',
                                             ),
@@ -4938,7 +5563,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 0,
                                                 () => 'must be >= 0',
                                               ),
@@ -4956,7 +5585,11 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.Refine(
                                               Type.Refine(
-                                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                Type.Refine(
+                                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                                  (value) => Number.isSafeInteger(Number(value)),
+                                                  () => 'must be a safe integer',
+                                                ),
                                                 (value) => Number(value) >= 1,
                                                 () => 'must be >= 1',
                                               ),
@@ -4974,7 +5607,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -4989,7 +5622,7 @@ export const interactionsHandler = new Hono().post(
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -5018,7 +5651,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -5033,7 +5670,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -5051,7 +5688,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -5074,7 +5715,7 @@ export const interactionsHandler = new Hono().post(
                                         Codec(
                                           Type.String({
                                             pattern:
-                                              /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                              '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                           }),
                                         )
                                           .Decode((value) =>
@@ -5095,7 +5736,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -5112,7 +5757,11 @@ export const interactionsHandler = new Hono().post(
                                       Type.Union([
                                         Codec(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 0,
                                             () => 'must be >= 0',
                                           ),
@@ -5133,7 +5782,11 @@ export const interactionsHandler = new Hono().post(
                                       Type.Union([
                                         Codec(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 0,
                                             () => 'must be >= 0',
                                           ),
@@ -5158,7 +5811,7 @@ export const interactionsHandler = new Hono().post(
                                         Codec(
                                           Type.String({
                                             pattern:
-                                              /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                              '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                           }),
                                         )
                                           .Decode((value) =>
@@ -5187,7 +5840,11 @@ export const interactionsHandler = new Hono().post(
                                       Type.Union([
                                         Codec(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 0,
                                             () => 'must be >= 0',
                                           ),
@@ -5208,7 +5865,7 @@ export const interactionsHandler = new Hono().post(
                                         Codec(
                                           Type.String({
                                             pattern:
-                                              /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                              '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                           }),
                                         )
                                           .Decode((value) =>
@@ -5228,7 +5885,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -5249,7 +5910,7 @@ export const interactionsHandler = new Hono().post(
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -5266,7 +5927,11 @@ export const interactionsHandler = new Hono().post(
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -5286,7 +5951,7 @@ export const interactionsHandler = new Hono().post(
                               Codec(
                                 Type.String({
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5301,7 +5966,11 @@ export const interactionsHandler = new Hono().post(
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -5316,7 +5985,7 @@ export const interactionsHandler = new Hono().post(
                               Codec(
                                 Type.String({
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5332,7 +6001,11 @@ export const interactionsHandler = new Hono().post(
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -5355,7 +6028,7 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5374,7 +6047,11 @@ export const interactionsHandler = new Hono().post(
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -5391,7 +6068,11 @@ export const interactionsHandler = new Hono().post(
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -5412,7 +6093,11 @@ export const interactionsHandler = new Hono().post(
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -5437,7 +6122,7 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5462,7 +6147,11 @@ export const interactionsHandler = new Hono().post(
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -5483,7 +6172,7 @@ export const interactionsHandler = new Hono().post(
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5501,7 +6190,11 @@ export const interactionsHandler = new Hono().post(
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -5519,7 +6212,7 @@ export const interactionsHandler = new Hono().post(
                               Codec(
                                 Type.String({
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5534,7 +6227,11 @@ export const interactionsHandler = new Hono().post(
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -5568,9 +6265,13 @@ export const interactionsHandler = new Hono().post(
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({
-                                    pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
-                                  }),
+                                  Type.Refine(
+                                    Type.String({
+                                      pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                                    }),
+                                    (value) => Number.isFinite(Number(value)),
+                                    () => 'must be a finite number',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -5593,7 +6294,8 @@ export const interactionsHandler = new Hono().post(
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5609,7 +6311,13 @@ export const interactionsHandler = new Hono().post(
                 ),
                 flags: Type.Optional(
                   Type.Union([
-                    Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                    Codec(
+                      Type.Refine(
+                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                        (value) => Number.isSafeInteger(Number(value)),
+                        () => 'must be a safe integer',
+                      ),
+                    )
                       .Decode((value) => Number(value))
                       .Encode((value) => String(value)),
                     Type.Null(),

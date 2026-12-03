@@ -1,0 +1,60 @@
+import { Elysia } from 'elysia'
+import {
+  BooleanSchema,
+  CatalogEntriesSchema,
+  CatalogEntrySchema,
+  CodeGenArgNameSchema,
+  CodeGenArgValueSchema,
+  CodeGenNodeArgSchema,
+  CodeGenNodeArgsSchema,
+  EntityNotFoundExceptionSchema,
+  FieldTypeSchema,
+  GetMappingRequestSchema,
+  GetMappingResponseSchema,
+  InternalServiceExceptionSchema,
+  InvalidInputExceptionSchema,
+  LocationSchema,
+  MappingEntrySchema,
+  MappingListSchema,
+  NameStringSchema,
+  OperationTimeoutExceptionSchema,
+  SchemaPathStringSchema,
+  TableNameSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsglueGetmappingModel } from './model'
+
+export const xAmzTargetAwsglueGetmapping = new Elysia()
+  .model({
+    Boolean: BooleanSchema,
+    CatalogEntries: CatalogEntriesSchema,
+    CatalogEntry: CatalogEntrySchema,
+    CodeGenArgName: CodeGenArgNameSchema,
+    CodeGenArgValue: CodeGenArgValueSchema,
+    CodeGenNodeArg: CodeGenNodeArgSchema,
+    CodeGenNodeArgs: CodeGenNodeArgsSchema,
+    EntityNotFoundException: EntityNotFoundExceptionSchema,
+    FieldType: FieldTypeSchema,
+    GetMappingRequest: GetMappingRequestSchema,
+    GetMappingResponse: GetMappingResponseSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    Location: LocationSchema,
+    MappingEntry: MappingEntrySchema,
+    MappingList: MappingListSchema,
+    NameString: NameStringSchema,
+    OperationTimeoutException: OperationTimeoutExceptionSchema,
+    SchemaPathString: SchemaPathStringSchema,
+    TableName: TableNameSchema,
+  })
+  .post('/#X-Amz-Target=AWSGlue.GetMapping', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsglueGetmappingModel.GetMappingHeaders,
+    body: 'GetMappingRequest',
+    response: {
+      200: 'GetMappingResponse',
+      480: 'InvalidInputException',
+      481: 'InternalServiceException',
+      482: 'OperationTimeoutException',
+      483: 'EntityNotFoundException',
+    },
+    detail: { tags: [], description: 'Creates mappings.', operationId: 'GetMapping' },
+  })

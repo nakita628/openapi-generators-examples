@@ -1,0 +1,23 @@
+import {
+  ApiCoreDtoDatapointsDatapointSchema,
+  ApiCoreDtoGroupsGroupSchema,
+  ApiCoreDtoRetargetingRetargetingScriptSchema,
+  ApiCoreRequestsGenericTextPatchSchema,
+  ApiCoreRequestsPatchBodySchema,
+  ApiCoreRequestsPermissionPatchRequestSchema,
+} from './schemas'
+
+export const ApiCoreDtoDatapointsDatapointRequestBodySchema = ApiCoreDtoDatapointsDatapointSchema
+
+export const ApiCoreDtoGroupsGroupRequestBodySchema = ApiCoreDtoGroupsGroupSchema
+
+export const ApiCoreDtoRetargetingRetargetingScriptRequestBodySchema =
+  ApiCoreDtoRetargetingRetargetingScriptSchema
+
+export const ApiCoreRequestsGenericTextPatchRequestBodySchema =
+  ApiCoreRequestsGenericTextPatchSchema
+
+export const ApiCoreRequestsPatchBodyRequestBodySchema = ApiCoreRequestsPatchBodySchema
+
+export const ApiCoreRequestsPermissionPatchRequestRequestBodySchema =
+  ApiCoreRequestsPermissionPatchRequestSchema

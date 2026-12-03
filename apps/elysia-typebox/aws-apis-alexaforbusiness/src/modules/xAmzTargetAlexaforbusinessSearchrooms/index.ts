@@ -1,0 +1,61 @@
+import { Elysia } from 'elysia'
+import {
+  ArnSchema,
+  FilterSchema,
+  FilterKeySchema,
+  FilterListSchema,
+  FilterValueSchema,
+  FilterValueListSchema,
+  MaxResultsSchema,
+  NextTokenSchema,
+  ProfileNameSchema,
+  ProviderCalendarIdSchema,
+  RoomDataSchema,
+  RoomDataListSchema,
+  RoomDescriptionSchema,
+  RoomNameSchema,
+  SearchRoomsRequestSchema,
+  SearchRoomsResponseSchema,
+  SortSchema,
+  SortKeySchema,
+  SortListSchema,
+  SortValueSchema,
+  TotalCountSchema,
+} from '../../components/schemas'
+import { XAmzTargetAlexaforbusinessSearchroomsModel } from './model'
+
+export const xAmzTargetAlexaforbusinessSearchrooms = new Elysia()
+  .model({
+    Arn: ArnSchema,
+    Filter: FilterSchema,
+    FilterKey: FilterKeySchema,
+    FilterList: FilterListSchema,
+    FilterValue: FilterValueSchema,
+    FilterValueList: FilterValueListSchema,
+    MaxResults: MaxResultsSchema,
+    NextToken: NextTokenSchema,
+    ProfileName: ProfileNameSchema,
+    ProviderCalendarId: ProviderCalendarIdSchema,
+    RoomData: RoomDataSchema,
+    RoomDataList: RoomDataListSchema,
+    RoomDescription: RoomDescriptionSchema,
+    RoomName: RoomNameSchema,
+    SearchRoomsRequest: SearchRoomsRequestSchema,
+    SearchRoomsResponse: SearchRoomsResponseSchema,
+    Sort: SortSchema,
+    SortKey: SortKeySchema,
+    SortList: SortListSchema,
+    SortValue: SortValueSchema,
+    TotalCount: TotalCountSchema,
+  })
+  .post('/#X-Amz-Target=AlexaForBusiness.SearchRooms', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetAlexaforbusinessSearchroomsModel.SearchRoomsQuery,
+    headers: XAmzTargetAlexaforbusinessSearchroomsModel.SearchRoomsHeaders,
+    body: 'SearchRoomsRequest',
+    response: { 200: 'SearchRoomsResponse' },
+    detail: {
+      tags: [],
+      description: 'Searches rooms and lists the ones that meet a set of filter and sort criteria.',
+      operationId: 'SearchRooms',
+    },
+  })

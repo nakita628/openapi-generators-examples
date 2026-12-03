@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// Canva REST APIs 2024-06-18, official OpenAPI spec:
+// https://github.com/canva-sdks/canva-connect-api-starter-kit/blob/0491ec87a65c016293410a7f6e136268d9d66d80/openapi/spec.yml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/canva-sdks/canva-connect-api-starter-kit/main/openapi/spec.yml', output: '.', mode: 'server', schema: 'zod' })

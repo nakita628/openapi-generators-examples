@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  CreateDatasetRequestSchema,
+  CreateDatasetResponseSchema,
+  DatasetArnSchema,
+  DatasetSourceSchema,
+  DatasetTypeSchema,
+  GroundTruthManifestSchema,
+  InternalServerErrorSchema,
+  InvalidParameterExceptionSchema,
+  InvalidS3ObjectExceptionSchema,
+  LimitExceededExceptionSchema,
+  ProjectArnSchema,
+  ProvisionedThroughputExceededExceptionSchema,
+  ResourceAlreadyExistsExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  S3BucketSchema,
+  S3ObjectSchema,
+  S3ObjectNameSchema,
+  S3ObjectVersionSchema,
+  ThrottlingExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetRekognitionserviceCreatedatasetModel } from './model'
+
+export const xAmzTargetRekognitionserviceCreatedataset = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    CreateDatasetRequest: CreateDatasetRequestSchema,
+    CreateDatasetResponse: CreateDatasetResponseSchema,
+    DatasetArn: DatasetArnSchema,
+    DatasetSource: DatasetSourceSchema,
+    DatasetType: DatasetTypeSchema,
+    GroundTruthManifest: GroundTruthManifestSchema,
+    InternalServerError: InternalServerErrorSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    InvalidS3ObjectException: InvalidS3ObjectExceptionSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    ProjectArn: ProjectArnSchema,
+    ProvisionedThroughputExceededException: ProvisionedThroughputExceededExceptionSchema,
+    ResourceAlreadyExistsException: ResourceAlreadyExistsExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    S3Bucket: S3BucketSchema,
+    S3Object: S3ObjectSchema,
+    S3ObjectName: S3ObjectNameSchema,
+    S3ObjectVersion: S3ObjectVersionSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+  })
+  .post('/#X-Amz-Target=RekognitionService.CreateDataset', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetRekognitionserviceCreatedatasetModel.CreateDatasetHeaders,
+    body: 'CreateDatasetRequest',
+    response: {
+      200: 'CreateDatasetResponse',
+      480: 'InternalServerError',
+      481: 'ThrottlingException',
+      482: 'ProvisionedThroughputExceededException',
+      483: 'InvalidParameterException',
+      484: 'AccessDeniedException',
+      485: 'LimitExceededException',
+      486: 'InvalidS3ObjectException',
+      487: 'ResourceAlreadyExistsException',
+      488: 'ResourceNotFoundException',
+    },
+    detail: {
+      tags: [],
+      description:
+        "<p>Creates a new Amazon Rekognition Custom Labels dataset. You can create a dataset by using an Amazon Sagemaker format manifest file or by copying an existing Amazon Rekognition Custom Labels dataset.</p> <p>To create a training dataset for a project, specify <code>TRAIN</code> for the value of <code>DatasetType</code>. To create the test dataset for a project, specify <code>TEST</code> for the value of <code>DatasetType</code>. </p> <p>The response from <code>CreateDataset</code> is the Amazon Resource Name (ARN) for the dataset. Creating a dataset takes a while to complete. Use <a>DescribeDataset</a> to check the current status. The dataset created successfully if the value of <code>Status</code> is <code>CREATE_COMPLETE</code>. </p> <p>To check if any non-terminal errors occurred, call <a>ListDatasetEntries</a> and check for the presence of <code>errors</code> lists in the JSON Lines.</p> <p>Dataset creation fails if a terminal error occurs (<code>Status</code> = <code>CREATE_FAILED</code>). Currently, you can't access the terminal error information. </p> <p>For more information, see Creating dataset in the <i>Amazon Rekognition Custom Labels Developer Guide</i>.</p> <p>This operation requires permissions to perform the <code>rekognition:CreateDataset</code> action. If you want to copy an existing dataset, you also require permission to perform the <code>rekognition:ListDatasetEntries</code> action.</p>",
+      operationId: 'CreateDataset',
+    },
+  })

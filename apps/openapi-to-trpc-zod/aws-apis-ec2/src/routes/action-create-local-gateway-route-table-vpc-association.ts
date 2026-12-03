@@ -1,0 +1,32 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import { TagSpecificationSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const ActionCreateLocalGatewayRouteTableVpcAssociationRouter = t.router({
+  getActionCreateLocalGatewayRouteTableVpcAssociation: t.procedure
+    .input(
+      z.object({
+        LocalGatewayRouteTableId: z.string(),
+        VpcId: z.string(),
+        TagSpecification: z.array(z.intersection(TagSpecificationSchema, z.any())).exactOptional(),
+        DryRun: z.boolean().exactOptional(),
+        Action: z.literal('CreateLocalGatewayRouteTableVpcAssociation'),
+        Version: z.literal('2016-11-15'),
+      }),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postActionCreateLocalGatewayRouteTableVpcAssociation: t.procedure
+    .input(
+      z.object({
+        Action: z.literal('CreateLocalGatewayRouteTableVpcAssociation'),
+        Version: z.literal('2016-11-15'),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

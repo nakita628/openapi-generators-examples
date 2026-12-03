@@ -1,0 +1,1 @@
+export abstract class XAmzTargetAwscloud9workspacemanagementserviceListenvironments {}

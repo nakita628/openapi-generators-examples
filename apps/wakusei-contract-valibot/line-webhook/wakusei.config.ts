@@ -1,3 +1,5 @@
 import { defineConfig } from 'wakusei'
 
-export default defineConfig({ input: '../../../openapi/line-webhook.yaml', output: '.', mode: 'contract', schema: 'valibot', template: { output: 'src/handlers' } })
+// Webhook Type Definition 1.0.0, official OpenAPI spec:
+// https://github.com/line/line-openapi/blob/967498a4e192914679ad0571d5845b29aa9755de/webhook.yml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/line/line-openapi/main/webhook.yml', output: '.', mode: 'contract', schema: 'valibot', template: { output: 'src/handlers' } })

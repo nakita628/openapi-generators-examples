@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// Interzoid Convert Currency Rate API 1.0.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/interzoid.com/convertcurrency/1.0.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/interzoid.com/convertcurrency/1.0.0/openapi.yaml', schema: 'zod' })

@@ -1,0 +1,176 @@
+import { Elysia, t } from 'elysia'
+import {
+  ARNSchema,
+  ContactFlowIdSchema,
+  CreateQuickConnectResponseSchema,
+  DescribeQuickConnectResponseSchema,
+  DuplicateResourceExceptionSchema,
+  InternalServiceExceptionSchema,
+  InvalidParameterExceptionSchema,
+  InvalidRequestExceptionSchema,
+  LimitExceededExceptionSchema,
+  ListQuickConnectsResponseSchema,
+  NextTokenSchema,
+  PhoneNumberSchema,
+  PhoneNumberQuickConnectConfigSchema,
+  QueueIdSchema,
+  QueueQuickConnectConfigSchema,
+  QuickConnectSchema,
+  QuickConnectConfigSchema,
+  QuickConnectDescriptionSchema,
+  QuickConnectIdSchema,
+  QuickConnectNameSchema,
+  QuickConnectSummarySchema,
+  QuickConnectSummaryListSchema,
+  QuickConnectTypeSchema,
+  ResourceNotFoundExceptionSchema,
+  TagMapSchema,
+  TagValueSchema,
+  ThrottlingExceptionSchema,
+  UserIdSchema,
+  UserQuickConnectConfigSchema,
+} from '../../components/schemas'
+import { QuickConnectsModel } from './model'
+
+export const quickConnects = new Elysia()
+  .model({
+    ARN: ARNSchema,
+    ContactFlowId: ContactFlowIdSchema,
+    CreateQuickConnectResponse: CreateQuickConnectResponseSchema,
+    DescribeQuickConnectResponse: DescribeQuickConnectResponseSchema,
+    DuplicateResourceException: DuplicateResourceExceptionSchema,
+    InternalServiceException: InternalServiceExceptionSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    ListQuickConnectsResponse: ListQuickConnectsResponseSchema,
+    NextToken: NextTokenSchema,
+    PhoneNumber: PhoneNumberSchema,
+    PhoneNumberQuickConnectConfig: PhoneNumberQuickConnectConfigSchema,
+    QueueId: QueueIdSchema,
+    QueueQuickConnectConfig: QueueQuickConnectConfigSchema,
+    QuickConnect: QuickConnectSchema,
+    QuickConnectConfig: QuickConnectConfigSchema,
+    QuickConnectDescription: QuickConnectDescriptionSchema,
+    QuickConnectId: QuickConnectIdSchema,
+    QuickConnectName: QuickConnectNameSchema,
+    QuickConnectSummary: QuickConnectSummarySchema,
+    QuickConnectSummaryList: QuickConnectSummaryListSchema,
+    QuickConnectType: QuickConnectTypeSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    TagMap: TagMapSchema,
+    TagValue: TagValueSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    UserId: UserIdSchema,
+    UserQuickConnectConfig: UserQuickConnectConfigSchema,
+  })
+  .get('/quick-connects/:InstanceId', ({ params, query, headers }) => { throw new Error('Not implemented') }, {
+    params: QuickConnectsModel.ListQuickConnectsParams,
+    query: QuickConnectsModel.ListQuickConnectsQuery,
+    headers: QuickConnectsModel.ListQuickConnectsHeaders,
+    response: {
+      200: 'ListQuickConnectsResponse',
+      480: 'InvalidRequestException',
+      481: 'InvalidParameterException',
+      482: 'ResourceNotFoundException',
+      483: 'ThrottlingException',
+      484: 'InternalServiceException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Provides information about the quick connects for the specified Amazon Connect instance. ',
+      operationId: 'ListQuickConnects',
+    },
+  })
+  .put('/quick-connects/:InstanceId', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: QuickConnectsModel.CreateQuickConnectParams,
+    headers: QuickConnectsModel.CreateQuickConnectHeaders,
+    body: QuickConnectsModel.CreateQuickConnectBody,
+    response: {
+      200: 'CreateQuickConnectResponse',
+      480: 'InvalidRequestException',
+      481: 'InvalidParameterException',
+      482: 'DuplicateResourceException',
+      483: 'ResourceNotFoundException',
+      484: 'LimitExceededException',
+      485: 'ThrottlingException',
+      486: 'InternalServiceException',
+    },
+    detail: {
+      tags: [],
+      description: 'Creates a quick connect for the specified Amazon Connect instance.',
+      operationId: 'CreateQuickConnect',
+    },
+  })
+  .get('/quick-connects/:InstanceId/:QuickConnectId', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: QuickConnectsModel.DescribeQuickConnectParams,
+    headers: QuickConnectsModel.DescribeQuickConnectHeaders,
+    response: {
+      200: 'DescribeQuickConnectResponse',
+      480: 'InvalidRequestException',
+      481: 'InvalidParameterException',
+      482: 'ResourceNotFoundException',
+      483: 'ThrottlingException',
+      484: 'InternalServiceException',
+    },
+    detail: {
+      tags: [],
+      description: 'Describes the quick connect.',
+      operationId: 'DescribeQuickConnect',
+    },
+  })
+  .delete('/quick-connects/:InstanceId/:QuickConnectId', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: QuickConnectsModel.DeleteQuickConnectParams,
+    headers: QuickConnectsModel.DeleteQuickConnectHeaders,
+    response: {
+      200: t.Void(),
+      480: 'InvalidRequestException',
+      481: 'InvalidParameterException',
+      482: 'ResourceNotFoundException',
+      483: 'ThrottlingException',
+      484: 'InternalServiceException',
+    },
+    detail: {
+      tags: [],
+      description: 'Deletes a quick connect.',
+      operationId: 'DeleteQuickConnect',
+    },
+  })
+  .post('/quick-connects/:InstanceId/:QuickConnectId/config', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: QuickConnectsModel.UpdateQuickConnectConfigParams,
+    headers: QuickConnectsModel.UpdateQuickConnectConfigHeaders,
+    body: QuickConnectsModel.UpdateQuickConnectConfigBody,
+    response: {
+      200: t.Void(),
+      480: 'InvalidRequestException',
+      481: 'InvalidParameterException',
+      482: 'ResourceNotFoundException',
+      483: 'ThrottlingException',
+      484: 'InternalServiceException',
+    },
+    detail: {
+      tags: [],
+      description: 'Updates the configuration settings for the specified quick connect.',
+      operationId: 'UpdateQuickConnectConfig',
+    },
+  })
+  .post('/quick-connects/:InstanceId/:QuickConnectId/name', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: QuickConnectsModel.UpdateQuickConnectNameParams,
+    headers: QuickConnectsModel.UpdateQuickConnectNameHeaders,
+    body: QuickConnectsModel.UpdateQuickConnectNameBody,
+    response: {
+      200: t.Void(),
+      480: 'InvalidRequestException',
+      481: 'InvalidParameterException',
+      482: 'ResourceNotFoundException',
+      483: 'ThrottlingException',
+      484: 'InternalServiceException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Updates the name and description of a quick connect. The request accepts the following data in JSON format. At least <code>Name</code> or <code>Description</code> must be provided.',
+      operationId: 'UpdateQuickConnectName',
+    },
+  })

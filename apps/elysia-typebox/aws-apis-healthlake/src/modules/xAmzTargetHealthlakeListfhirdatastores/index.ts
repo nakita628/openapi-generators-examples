@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  CmkTypeSchema,
+  DatastoreArnSchema,
+  DatastoreFilterSchema,
+  DatastoreIdSchema,
+  DatastoreNameSchema,
+  DatastorePropertiesSchema,
+  DatastorePropertiesListSchema,
+  DatastoreStatusSchema,
+  EncryptionKeyIDSchema,
+  FHIRVersionSchema,
+  InternalServerExceptionSchema,
+  KmsEncryptionConfigSchema,
+  ListFHIRDatastoresRequestSchema,
+  ListFHIRDatastoresResponseSchema,
+  MaxResultsIntegerSchema,
+  NextTokenSchema,
+  PreloadDataConfigSchema,
+  PreloadDataTypeSchema,
+  SseConfigurationSchema,
+  StringSchema,
+  ThrottlingExceptionSchema,
+  TimestampSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetHealthlakeListfhirdatastoresModel } from './model'
+
+export const xAmzTargetHealthlakeListfhirdatastores = new Elysia()
+  .model({
+    CmkType: CmkTypeSchema,
+    DatastoreArn: DatastoreArnSchema,
+    DatastoreFilter: DatastoreFilterSchema,
+    DatastoreId: DatastoreIdSchema,
+    DatastoreName: DatastoreNameSchema,
+    DatastoreProperties: DatastorePropertiesSchema,
+    DatastorePropertiesList: DatastorePropertiesListSchema,
+    DatastoreStatus: DatastoreStatusSchema,
+    EncryptionKeyID: EncryptionKeyIDSchema,
+    FHIRVersion: FHIRVersionSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    KmsEncryptionConfig: KmsEncryptionConfigSchema,
+    ListFHIRDatastoresRequest: ListFHIRDatastoresRequestSchema,
+    ListFHIRDatastoresResponse: ListFHIRDatastoresResponseSchema,
+    MaxResultsInteger: MaxResultsIntegerSchema,
+    NextToken: NextTokenSchema,
+    PreloadDataConfig: PreloadDataConfigSchema,
+    PreloadDataType: PreloadDataTypeSchema,
+    SseConfiguration: SseConfigurationSchema,
+    String: StringSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Timestamp: TimestampSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=HealthLake.ListFHIRDatastores', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetHealthlakeListfhirdatastoresModel.ListFHIRDatastoresQuery,
+    headers: XAmzTargetHealthlakeListfhirdatastoresModel.ListFHIRDatastoresHeaders,
+    body: 'ListFHIRDatastoresRequest',
+    response: {
+      200: 'ListFHIRDatastoresResponse',
+      480: 'ValidationException',
+      481: 'ThrottlingException',
+      482: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Lists all FHIR Data Stores that are in the user’s account, regardless of Data Store status.',
+      operationId: 'ListFHIRDatastores',
+    },
+  })

@@ -1,0 +1,142 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { Type, Codec, type StaticDecode, type StaticEncode, type TSchema } from 'typebox'
+import { Compile } from 'typebox/compile'
+import {
+  ApiBadRequestErrorResponseBodySchema,
+  ApiForbiddenErrorResponseBodySchema,
+  ApiInternalServerErrorResponseBodySchema,
+  ApiNotFoundErrorResponseBodySchema,
+  ApiParameterTooLongErrorResponseBodySchema,
+  ApiTooManyRequestsErrorResponseBodySchema,
+  ApiUnauthorizedErrorResponseBodySchema,
+  GetRevenueEstimate200ResponseSchema,
+} from '../components'
+
+const toStandardSchemaV1 = <T extends TSchema>(schema: T) => {
+  const validator = Compile(schema)
+  return Object.assign(validator, {
+    '~standard': {
+      version: 1 as const,
+      vendor: 'typebox',
+      validate: (value: unknown) =>
+        validator.Check(value)
+          ? { value: validator.Decode(value) }
+          : {
+              issues: validator.Errors(value).map((error) => ({
+                message: error.message,
+                path: error.instancePath
+                  .split('/')
+                  .slice(1)
+                  .map((key) => key.replaceAll('~1', '/').replaceAll('~0', '~')),
+              })),
+            },
+      types: undefined as
+        | { readonly input: StaticEncode<T>; readonly output: StaticDecode<T> }
+        | undefined,
+    },
+  })
+}
+
+export const revenueEstimateHandler = new Hono().get(
+  '/revenue_estimate',
+  describeRoute({
+    description:
+      "The revenue estimate endpoint provides a company's projected quarterly and annual revenue figures based on analysts' estimates. This data is useful for users seeking insights into expected company performance, allowing them to compare forecasted sales with historical data or other companies' estimates.",
+    operationId: 'GetRevenueEstimate',
+    responses: {
+      '200': {
+        content: {
+          'application/json': {
+            schema: resolver(toStandardSchemaV1(GetRevenueEstimate200ResponseSchema)),
+          },
+        },
+        description: '',
+      },
+      '400': {
+        content: {
+          'application/json': {
+            schema: resolver(toStandardSchemaV1(ApiBadRequestErrorResponseBodySchema)),
+          },
+        },
+        description: '',
+      },
+      '401': {
+        content: {
+          'application/json': {
+            schema: resolver(toStandardSchemaV1(ApiUnauthorizedErrorResponseBodySchema)),
+          },
+        },
+        description: '',
+      },
+      '403': {
+        content: {
+          'application/json': {
+            schema: resolver(toStandardSchemaV1(ApiForbiddenErrorResponseBodySchema)),
+          },
+        },
+        description: '',
+      },
+      '404': {
+        content: {
+          'application/json': {
+            schema: resolver(toStandardSchemaV1(ApiNotFoundErrorResponseBodySchema)),
+          },
+        },
+        description: '',
+      },
+      '414': {
+        content: {
+          'application/json': {
+            schema: resolver(toStandardSchemaV1(ApiParameterTooLongErrorResponseBodySchema)),
+          },
+        },
+        description: '',
+      },
+      '429': {
+        content: {
+          'application/json': {
+            schema: resolver(toStandardSchemaV1(ApiTooManyRequestsErrorResponseBodySchema)),
+          },
+        },
+        description: '',
+      },
+      '500': {
+        content: {
+          'application/json': {
+            schema: resolver(toStandardSchemaV1(ApiInternalServerErrorResponseBodySchema)),
+          },
+        },
+        description: '',
+      },
+    },
+    summary: 'Revenue estimate',
+    tags: ['analysis'],
+  }),
+  validator(
+    'query',
+    toStandardSchemaV1(
+      Type.Object({
+        symbol: Type.Optional(Type.String()),
+        figi: Type.Optional(Type.String()),
+        isin: Type.Optional(Type.String()),
+        cusip: Type.Optional(Type.String()),
+        country: Type.Optional(Type.String()),
+        exchange: Type.Optional(Type.String()),
+        mic_code: Type.Optional(Type.String()),
+        dp: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '5' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+      }),
+    ),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

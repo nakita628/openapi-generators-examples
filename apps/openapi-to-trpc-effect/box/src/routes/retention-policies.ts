@@ -1,0 +1,250 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Schema, SchemaTransformation } from 'effect'
+import {
+  RetentionPoliciesSchema,
+  RetentionPolicyAssignmentsSchema,
+  RetentionPolicyMaxExtensionLengthRequestSchema,
+  RetentionPolicySchema,
+  UserBaseSchema,
+  UserMiniSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const retentionPoliciesRouter = t.router({
+  getRetentionPolicies: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          policy_name: Schema.optionalKey(Schema.String),
+          policy_type: Schema.optionalKey(Schema.Literals(['finite', 'indefinite'])),
+          created_by_user_id: Schema.optionalKey(Schema.String),
+          fields: Schema.optionalKey(Schema.Array(Schema.String)),
+          limit: Schema.optionalKey(
+            Schema.Union([
+              Schema.BigInt,
+              Schema.Number.check(Schema.isInt()),
+              Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+            ])
+              .pipe(
+                Schema.decodeTo(
+                  Schema.BigInt,
+                  SchemaTransformation.transform({
+                    decode: (input) => BigInt(input),
+                    encode: (output) => output,
+                  }),
+                ),
+              )
+              .check(
+                Schema.isBetweenBigInt({
+                  minimum: -9223372036854775808n,
+                  maximum: 9223372036854775807n,
+                }),
+                Schema.isLessThanOrEqualToBigInt(1000n),
+              ),
+          ),
+          marker: Schema.optionalKey(Schema.String),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(RetentionPoliciesSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postRetentionPolicies: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          policy_name: Schema.String.annotate({
+            description: 'The name for the retention policy.',
+            jsonSchemaExamples: ['Some Policy Name'],
+          }),
+          description: Schema.optionalKey(
+            Schema.String.annotate({
+              description: 'The additional text description of the retention policy.',
+              jsonSchemaExamples: ['Policy to retain all reports for at least one month'],
+            }),
+          ),
+          policy_type: Schema.Literals(['finite', 'indefinite']).annotate({
+            description:
+              'The type of the retention policy. A retention\npolicy type can either be `finite`, where a\nspecific amount of time to retain the content is known\nupfront, or `indefinite`, where the amount of time\nto retain the content is still unknown.',
+            jsonSchemaExamples: ['finite'],
+          }),
+          disposition_action: Schema.Literals(['permanently_delete', 'remove_retention']).annotate({
+            description:
+              'The disposition action of the retention policy.\n`permanently_delete` deletes the content\nretained by the policy permanently.\n`remove_retention` lifts retention policy\nfrom the content, allowing it to be deleted\nby users once the retention policy has expired.',
+            jsonSchemaExamples: ['permanently_delete'],
+          }),
+          retention_length: Schema.optionalKey(
+            Schema.Union([Schema.NullOr(Schema.String), Schema.Number]).annotate({
+              description:
+                'The length of the retention policy. This value\nspecifies the duration in days that the retention\npolicy will be active for after being assigned to\ncontent.  If the policy has a `policy_type` of\n`indefinite`, the `retention_length` will also be\n`indefinite`.',
+              jsonSchemaExamples: ['365'],
+            }),
+          ),
+          retention_type: Schema.optionalKey(
+            Schema.Literals(['modifiable', 'non_modifiable']).annotate({
+              description:
+                'Specifies the retention type:\n\n* `modifiable`: You can modify the retention policy. For example,\nyou can add or remove folders, shorten or lengthen\nthe policy duration, or delete the assignment.\nUse this type if your retention policy\nis not related to any regulatory purposes.\n\n* `non_modifiable`: You can modify the retention policy\nonly in a limited way: add a folder, lengthen the duration,\nretire the policy, change the disposition action\nor notification settings. You cannot perform other actions,\nsuch as deleting the assignment or shortening the\npolicy duration. Use this type to ensure\ncompliance with regulatory retention policies.',
+              jsonSchemaExamples: ['modifiable'],
+            }),
+          ),
+          can_owner_extend_retention: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: 'Whether the owner of a file will be allowed to\nextend the retention.',
+              jsonSchemaExamples: [true],
+            }),
+          ),
+          max_extension_length: Schema.optionalKey(RetentionPolicyMaxExtensionLengthRequestSchema),
+          are_owners_notified: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description:
+                'Whether owner and co-owners of a file are notified\nwhen the policy nears expiration.',
+              jsonSchemaExamples: [true],
+            }),
+          ),
+          custom_notification_recipients: Schema.optionalKey(
+            Schema.Array(UserMiniSchema).annotate({
+              description:
+                'A list of users notified when\nthe retention policy duration is about to end.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(RetentionPolicySchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getRetentionPoliciesRetentionPolicyId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          retention_policy_id: Schema.String,
+          fields: Schema.optionalKey(Schema.Array(Schema.String)),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(RetentionPolicySchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putRetentionPoliciesRetentionPolicyId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          retention_policy_id: Schema.String,
+          policy_name: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description: 'The name for the retention policy.',
+              jsonSchemaExamples: ['Some Policy Name'],
+            }),
+          ),
+          description: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description: 'The additional text description of the retention policy.',
+              jsonSchemaExamples: ['Policy to retain all reports for at least one month'],
+            }),
+          ),
+          disposition_action: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literals(['permanently_delete', 'remove_retention']),
+              Schema.NullOr(Schema.String.check(Schema.isPattern(/.^/))),
+            ]).annotate({
+              description:
+                "The disposition action of the retention policy.\nThis action can be `permanently_delete`, which\nwill cause the content retained by the policy\nto be permanently deleted, or `remove_retention`,\nwhich will lift the retention policy from the content,\nallowing it to be deleted by users,\nonce the retention policy has expired.\nYou can use `null` if you don't want to change `disposition_action`.",
+              jsonSchemaExamples: ['permanently_delete'],
+            }),
+          ),
+          retention_type: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description:
+                'Specifies the retention type:\n\n* `modifiable`: You can modify the retention policy. For example,\nyou can add or remove folders, shorten or lengthen\nthe policy duration, or delete the assignment.\nUse this type if your retention policy\nis not related to any regulatory purposes.\n* `non-modifiable`: You can modify the retention policy\nonly in a limited way: add a folder, lengthen the duration,\nretire the policy, change the disposition action\nor notification settings. You cannot perform other actions,\nsuch as deleting the assignment or shortening the\npolicy duration. Use this type to ensure\ncompliance with regulatory retention policies.\n\nWhen updating a retention policy, you can use\n`non-modifiable` type only. You can convert a\n`modifiable` policy to `non-modifiable`, but\nnot the other way around.',
+              jsonSchemaExamples: ['non-modifiable'],
+            }),
+          ),
+          retention_length: Schema.optionalKey(
+            Schema.Union([Schema.NullOr(Schema.String), Schema.Number]).annotate({
+              description:
+                'The length of the retention policy. This value\nspecifies the duration in days that the retention\npolicy will be active for after being assigned to\ncontent.  If the policy has a `policy_type` of\n`indefinite`, the `retention_length` will also be\n`indefinite`.',
+              jsonSchemaExamples: ['365'],
+            }),
+          ),
+          status: Schema.optionalKey(
+            Schema.NullOr(Schema.String).annotate({
+              description:
+                'Used to retire a retention policy.\n\nIf not retiring a policy, do not include this parameter\nor set it to `null`.',
+              jsonSchemaExamples: ['retired'],
+            }),
+          ),
+          can_owner_extend_retention: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description:
+                'Determines if the owner of items under the policy\ncan extend the retention when the original retention\nduration is about to end.',
+              jsonSchemaExamples: [false],
+            }),
+          ),
+          max_extension_length: Schema.optionalKey(RetentionPolicyMaxExtensionLengthRequestSchema),
+          are_owners_notified: Schema.optionalKey(
+            Schema.NullOr(Schema.Boolean).annotate({
+              description:
+                'Determines if owners and co-owners of items\nunder the policy are notified when\nthe retention duration is about to end.',
+              jsonSchemaExamples: [false],
+            }),
+          ),
+          custom_notification_recipients: Schema.optionalKey(
+            Schema.NullOr(Schema.Array(UserBaseSchema)).annotate({
+              description: 'A list of users notified when the retention duration is about to end.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(RetentionPolicySchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteRetentionPoliciesRetentionPolicyId: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ retention_policy_id: Schema.String })))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getRetentionPoliciesRetentionPolicyIdAssignments: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          retention_policy_id: Schema.String,
+          type: Schema.optionalKey(Schema.Literals(['folder', 'enterprise', 'metadata_template'])),
+          fields: Schema.optionalKey(Schema.Array(Schema.String)),
+          marker: Schema.optionalKey(Schema.String),
+          limit: Schema.optionalKey(
+            Schema.Union([
+              Schema.BigInt,
+              Schema.Number.check(Schema.isInt()),
+              Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+            ])
+              .pipe(
+                Schema.decodeTo(
+                  Schema.BigInt,
+                  SchemaTransformation.transform({
+                    decode: (input) => BigInt(input),
+                    encode: (output) => output,
+                  }),
+                ),
+              )
+              .check(
+                Schema.isBetweenBigInt({
+                  minimum: -9223372036854775808n,
+                  maximum: 9223372036854775807n,
+                }),
+                Schema.isLessThanOrEqualToBigInt(1000n),
+              ),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(RetentionPolicyAssignmentsSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

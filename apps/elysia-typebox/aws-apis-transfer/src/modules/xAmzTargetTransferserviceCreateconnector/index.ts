@@ -1,0 +1,73 @@
+import { Elysia } from 'elysia'
+import {
+  As2ConnectorConfigSchema,
+  CompressionEnumSchema,
+  ConnectorIdSchema,
+  CreateConnectorRequestSchema,
+  CreateConnectorResponseSchema,
+  EncryptionAlgSchema,
+  InternalServiceErrorSchema,
+  InvalidRequestExceptionSchema,
+  MdnResponseSchema,
+  MdnSigningAlgSchema,
+  MessageSubjectSchema,
+  ProfileIdSchema,
+  ResourceExistsExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  RoleSchema,
+  ServiceUnavailableExceptionSchema,
+  SigningAlgSchema,
+  TagSchema,
+  TagKeySchema,
+  TagValueSchema,
+  TagsSchema,
+  ThrottlingExceptionSchema,
+  UrlSchema,
+} from '../../components/schemas'
+import { XAmzTargetTransferserviceCreateconnectorModel } from './model'
+
+export const xAmzTargetTransferserviceCreateconnector = new Elysia()
+  .model({
+    As2ConnectorConfig: As2ConnectorConfigSchema,
+    CompressionEnum: CompressionEnumSchema,
+    ConnectorId: ConnectorIdSchema,
+    CreateConnectorRequest: CreateConnectorRequestSchema,
+    CreateConnectorResponse: CreateConnectorResponseSchema,
+    EncryptionAlg: EncryptionAlgSchema,
+    InternalServiceError: InternalServiceErrorSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    MdnResponse: MdnResponseSchema,
+    MdnSigningAlg: MdnSigningAlgSchema,
+    MessageSubject: MessageSubjectSchema,
+    ProfileId: ProfileIdSchema,
+    ResourceExistsException: ResourceExistsExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Role: RoleSchema,
+    ServiceUnavailableException: ServiceUnavailableExceptionSchema,
+    SigningAlg: SigningAlgSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagValue: TagValueSchema,
+    Tags: TagsSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Url: UrlSchema,
+  })
+  .post('/#X-Amz-Target=TransferService.CreateConnector', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetTransferserviceCreateconnectorModel.CreateConnectorHeaders,
+    body: 'CreateConnectorRequest',
+    response: {
+      200: 'CreateConnectorResponse',
+      480: 'ServiceUnavailableException',
+      481: 'InternalServiceError',
+      482: 'InvalidRequestException',
+      483: 'ResourceExistsException',
+      484: 'ResourceNotFoundException',
+      485: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Creates the connector, which captures the parameters for an outbound connection for the AS2 protocol. The connector is required for sending files to an externally hosted AS2 server. For more details about connectors, see <a href="https://docs.aws.amazon.com/transfer/latest/userguide/create-b2b-server.html#configure-as2-connector">Create AS2 connectors</a>.',
+      operationId: 'CreateConnector',
+    },
+  })

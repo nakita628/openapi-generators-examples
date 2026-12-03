@@ -1,0 +1,264 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import {
+  ClusterTypesComponentTemplateSchema,
+  IndicesPutIndexTemplateIndexTemplateMappingSchema,
+  TypesAcknowledgedResponseBaseSchema,
+  TypesDurationSchema,
+  TypesMetadataSchema,
+  TypesNameSchema,
+  TypesNamesSchema,
+  TypesVersionNumberSchema,
+} from '../components'
+
+export const getComponentTemplateName = os
+  .route({
+    method: 'GET',
+    path: '/_component_template/{name}',
+    tags: ['indices'],
+    summary: 'Get component templates',
+    description:
+      'Get information about component templates.\n\n## Required authorization\n\n* Cluster privileges: `manage_index_templates`\n',
+  })
+  .input(
+    v.object({
+      name: TypesNameSchema,
+      flat_settings: v.optional(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          'false',
+        ),
+      ),
+      settings_filter: v.optional(
+        v.union([
+          v.string(),
+          v.pipe(
+            v.unknown(),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+        ]),
+      ),
+      include_defaults: v.optional(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          'false',
+        ),
+      ),
+      local: v.optional(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          'false',
+        ),
+      ),
+      master_timeout: v.optional(v.optional(TypesDurationSchema, '30s')),
+    }),
+  )
+  .output(v.object({ component_templates: v.array(ClusterTypesComponentTemplateSchema) }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postComponentTemplateName = os
+  .route({
+    method: 'POST',
+    path: '/_component_template/{name}',
+    tags: ['indices'],
+    summary: 'Create or update a component template',
+    description:
+      "Component templates are building blocks for constructing index templates that specify index mappings, settings, and aliases.\n\nAn index template can be composed of multiple component templates.\nTo use a component template, specify it in an index template’s `composed_of` list.\nComponent templates are only applied to new data streams and indices as part of a matching index template.\n\nSettings and mappings specified directly in the index template or the create index request override any settings or mappings specified in a component template.\n\nComponent templates are only used during index creation.\nFor data streams, this includes data stream creation and the creation of a stream’s backing indices.\nChanges to component templates do not affect existing indices, including a stream’s backing indices.\n\nYou can use C-style `/* *\\/` block comments in component templates.\nYou can include comments anywhere in the request body except before the opening curly bracket.\n\n**Applying component templates**\n\nYou cannot directly apply a component template to a data stream or index.\nTo be applied, a component template must be included in an index template's `composed_of` list.\n\n## Required authorization\n\n* Cluster privileges: `manage_index_templates`\n",
+  })
+  .input(
+    v.object({
+      name: TypesNameSchema,
+      create: v.optional(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          'false',
+        ),
+      ),
+      cause: v.optional(v.optional(v.string(), 'api')),
+      master_timeout: v.optional(v.optional(TypesDurationSchema, '30s')),
+      template: v.pipe(
+        IndicesPutIndexTemplateIndexTemplateMappingSchema,
+        v.description(
+          'The template to be applied which includes mappings, settings, or aliases configuration.',
+        ),
+      ),
+      version: v.optional(
+        v.pipe(
+          TypesVersionNumberSchema,
+          v.description(
+            "Version number used to manage component templates externally.\nThis number isn't automatically generated or incremented by Elasticsearch.\nTo unset a version, replace the template without specifying a version.",
+          ),
+        ),
+      ),
+      _meta: v.optional(
+        v.pipe(
+          TypesMetadataSchema,
+          v.description(
+            'Optional user metadata about the component template.\nIt may have any contents. This map is not automatically generated by Elasticsearch.\nThis information is stored in the cluster state, so keeping it short is preferable.\nTo unset `_meta`, replace the template without specifying this information.',
+          ),
+        ),
+      ),
+      deprecated: v.optional(
+        v.pipe(
+          v.boolean(),
+          v.description(
+            'Marks this index template as deprecated. When creating or updating a non-deprecated index template\nthat uses deprecated components, Elasticsearch will emit a deprecation warning.',
+          ),
+        ),
+      ),
+    }),
+  )
+  .output(TypesAcknowledgedResponseBaseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putComponentTemplateName = os
+  .route({
+    method: 'PUT',
+    path: '/_component_template/{name}',
+    tags: ['indices'],
+    summary: 'Create or update a component template',
+    description:
+      "Component templates are building blocks for constructing index templates that specify index mappings, settings, and aliases.\n\nAn index template can be composed of multiple component templates.\nTo use a component template, specify it in an index template’s `composed_of` list.\nComponent templates are only applied to new data streams and indices as part of a matching index template.\n\nSettings and mappings specified directly in the index template or the create index request override any settings or mappings specified in a component template.\n\nComponent templates are only used during index creation.\nFor data streams, this includes data stream creation and the creation of a stream’s backing indices.\nChanges to component templates do not affect existing indices, including a stream’s backing indices.\n\nYou can use C-style `/* *\\/` block comments in component templates.\nYou can include comments anywhere in the request body except before the opening curly bracket.\n\n**Applying component templates**\n\nYou cannot directly apply a component template to a data stream or index.\nTo be applied, a component template must be included in an index template's `composed_of` list.\n\n## Required authorization\n\n* Cluster privileges: `manage_index_templates`\n",
+  })
+  .input(
+    v.object({
+      name: TypesNameSchema,
+      create: v.optional(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          'false',
+        ),
+      ),
+      cause: v.optional(v.optional(v.string(), 'api')),
+      master_timeout: v.optional(v.optional(TypesDurationSchema, '30s')),
+      template: v.pipe(
+        IndicesPutIndexTemplateIndexTemplateMappingSchema,
+        v.description(
+          'The template to be applied which includes mappings, settings, or aliases configuration.',
+        ),
+      ),
+      version: v.optional(
+        v.pipe(
+          TypesVersionNumberSchema,
+          v.description(
+            "Version number used to manage component templates externally.\nThis number isn't automatically generated or incremented by Elasticsearch.\nTo unset a version, replace the template without specifying a version.",
+          ),
+        ),
+      ),
+      _meta: v.optional(
+        v.pipe(
+          TypesMetadataSchema,
+          v.description(
+            'Optional user metadata about the component template.\nIt may have any contents. This map is not automatically generated by Elasticsearch.\nThis information is stored in the cluster state, so keeping it short is preferable.\nTo unset `_meta`, replace the template without specifying this information.',
+          ),
+        ),
+      ),
+      deprecated: v.optional(
+        v.pipe(
+          v.boolean(),
+          v.description(
+            'Marks this index template as deprecated. When creating or updating a non-deprecated index template\nthat uses deprecated components, Elasticsearch will emit a deprecation warning.',
+          ),
+        ),
+      ),
+    }),
+  )
+  .output(TypesAcknowledgedResponseBaseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteComponentTemplateName = os
+  .route({
+    method: 'DELETE',
+    path: '/_component_template/{name}',
+    tags: ['indices'],
+    summary: 'Delete component templates',
+    description:
+      'Component templates are building blocks for constructing index templates that specify index mappings, settings, and aliases.\n\n## Required authorization\n\n* Cluster privileges: `manage_index_templates`\n',
+  })
+  .input(
+    v.object({
+      name: TypesNamesSchema,
+      master_timeout: v.optional(v.optional(TypesDurationSchema, '30s')),
+      timeout: v.optional(v.optional(TypesDurationSchema, '30s')),
+    }),
+  )
+  .output(TypesAcknowledgedResponseBaseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getComponentTemplate = os
+  .route({
+    method: 'GET',
+    path: '/_component_template',
+    tags: ['indices'],
+    summary: 'Get component templates',
+    description:
+      'Get information about component templates.\n\n## Required authorization\n\n* Cluster privileges: `manage_index_templates`\n',
+  })
+  .input(
+    v.object({
+      flat_settings: v.optional(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          'false',
+        ),
+      ),
+      settings_filter: v.optional(
+        v.union([
+          v.string(),
+          v.pipe(
+            v.unknown(),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.string()),
+          ),
+        ]),
+      ),
+      include_defaults: v.optional(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          'false',
+        ),
+      ),
+      local: v.optional(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          'false',
+        ),
+      ),
+      master_timeout: v.optional(v.optional(TypesDurationSchema, '30s')),
+    }),
+  )
+  .output(v.object({ component_templates: v.array(ClusterTypesComponentTemplateSchema) }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

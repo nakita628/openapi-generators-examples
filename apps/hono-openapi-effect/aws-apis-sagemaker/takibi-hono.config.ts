@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Amazon SageMaker Service 2017-07-24, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/amazonaws.com/sagemaker/2017-07-24/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/amazonaws.com/sagemaker/2017-07-24/openapi.yaml', schema: 'effect', openapi: true })

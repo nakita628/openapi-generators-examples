@@ -1,0 +1,23 @@
+import { Hono } from 'hono'
+import { tbValidator } from '@hono/typebox-validator'
+import { Type } from 'typebox'
+import { DeleteResourcePolicyRequestSchema } from '../components'
+
+export const xAmzTargetSecretsmanagerDeleteResourcePolicyHandler = new Hono().post(
+  '/#X-Amz-Target=secretsmanager.DeleteResourcePolicy',
+  tbValidator(
+    'header',
+    Type.Object({
+      'x-amz-content-sha256': Type.Optional(Type.String()),
+      'x-amz-date': Type.Optional(Type.String()),
+      'x-amz-algorithm': Type.Optional(Type.String()),
+      'x-amz-credential': Type.Optional(Type.String()),
+      'x-amz-security-token': Type.Optional(Type.String()),
+      'x-amz-signature': Type.Optional(Type.String()),
+      'x-amz-signedheaders': Type.Optional(Type.String()),
+      'x-amz-target': Type.Literal('secretsmanager.DeleteResourcePolicy'),
+    }),
+  ),
+  tbValidator('json', DeleteResourcePolicyRequestSchema),
+  (c) => { throw new Error('Not implemented') },
+)

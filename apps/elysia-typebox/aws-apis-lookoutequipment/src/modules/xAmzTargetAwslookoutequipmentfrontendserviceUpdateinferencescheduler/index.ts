@@ -1,0 +1,75 @@
+import { Elysia, t } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ComponentTimestampDelimiterSchema,
+  ConflictExceptionSchema,
+  DataDelayOffsetInMinutesSchema,
+  DataUploadFrequencySchema,
+  FileNameTimestampFormatSchema,
+  IamRoleArnSchema,
+  InferenceInputConfigurationSchema,
+  InferenceInputNameConfigurationSchema,
+  InferenceOutputConfigurationSchema,
+  InferenceS3InputConfigurationSchema,
+  InferenceS3OutputConfigurationSchema,
+  InferenceSchedulerIdentifierSchema,
+  InternalServerExceptionSchema,
+  NameOrArnSchema,
+  ResourceNotFoundExceptionSchema,
+  S3BucketSchema,
+  S3PrefixSchema,
+  ThrottlingExceptionSchema,
+  TimeZoneOffsetSchema,
+  UpdateInferenceSchedulerRequestSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwslookoutequipmentfrontendserviceUpdateinferenceschedulerModel } from './model'
+
+export const xAmzTargetAwslookoutequipmentfrontendserviceUpdateinferencescheduler = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    ComponentTimestampDelimiter: ComponentTimestampDelimiterSchema,
+    ConflictException: ConflictExceptionSchema,
+    DataDelayOffsetInMinutes: DataDelayOffsetInMinutesSchema,
+    DataUploadFrequency: DataUploadFrequencySchema,
+    FileNameTimestampFormat: FileNameTimestampFormatSchema,
+    IamRoleArn: IamRoleArnSchema,
+    InferenceInputConfiguration: InferenceInputConfigurationSchema,
+    InferenceInputNameConfiguration: InferenceInputNameConfigurationSchema,
+    InferenceOutputConfiguration: InferenceOutputConfigurationSchema,
+    InferenceS3InputConfiguration: InferenceS3InputConfigurationSchema,
+    InferenceS3OutputConfiguration: InferenceS3OutputConfigurationSchema,
+    InferenceSchedulerIdentifier: InferenceSchedulerIdentifierSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    NameOrArn: NameOrArnSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    S3Bucket: S3BucketSchema,
+    S3Prefix: S3PrefixSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    TimeZoneOffset: TimeZoneOffsetSchema,
+    UpdateInferenceSchedulerRequest: UpdateInferenceSchedulerRequestSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AWSLookoutEquipmentFrontendService.UpdateInferenceScheduler',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetAwslookoutequipmentfrontendserviceUpdateinferenceschedulerModel.UpdateInferenceSchedulerHeaders,
+      body: 'UpdateInferenceSchedulerRequest',
+      response: {
+        200: t.Void(),
+        480: 'ConflictException',
+        481: 'ResourceNotFoundException',
+        482: 'ValidationException',
+        483: 'ThrottlingException',
+        484: 'AccessDeniedException',
+        485: 'InternalServerException',
+      },
+      detail: {
+        tags: [],
+        description: 'Updates an inference scheduler. ',
+        operationId: 'UpdateInferenceScheduler',
+      },
+    },
+  )

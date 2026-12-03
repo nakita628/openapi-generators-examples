@@ -1,0 +1,80 @@
+import { Elysia } from 'elysia'
+import {
+  AnyLengthStringSchema,
+  ComprehendMedicalAsyncJobFilterSchema,
+  ComprehendMedicalAsyncJobPropertiesSchema,
+  ComprehendMedicalAsyncJobPropertiesListSchema,
+  IamRoleArnSchema,
+  InputDataConfigSchema,
+  InternalServerExceptionSchema,
+  InvalidRequestExceptionSchema,
+  JobIdSchema,
+  JobNameSchema,
+  JobStatusSchema,
+  KMSKeySchema,
+  LanguageCodeSchema,
+  ListPHIDetectionJobsRequestSchema,
+  ListPHIDetectionJobsResponseSchema,
+  ManifestFilePathSchema,
+  MaxResultsIntegerSchema,
+  ModelVersionSchema,
+  OutputDataConfigSchema,
+  S3BucketSchema,
+  S3KeySchema,
+  StringSchema,
+  TimestampSchema,
+  TooManyRequestsExceptionSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetComprehendmedical20181030ListphidetectionjobsModel } from './model'
+
+export const xAmzTargetComprehendmedical20181030Listphidetectionjobs = new Elysia()
+  .model({
+    AnyLengthString: AnyLengthStringSchema,
+    ComprehendMedicalAsyncJobFilter: ComprehendMedicalAsyncJobFilterSchema,
+    ComprehendMedicalAsyncJobProperties: ComprehendMedicalAsyncJobPropertiesSchema,
+    ComprehendMedicalAsyncJobPropertiesList: ComprehendMedicalAsyncJobPropertiesListSchema,
+    IamRoleArn: IamRoleArnSchema,
+    InputDataConfig: InputDataConfigSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    JobId: JobIdSchema,
+    JobName: JobNameSchema,
+    JobStatus: JobStatusSchema,
+    KMSKey: KMSKeySchema,
+    LanguageCode: LanguageCodeSchema,
+    ListPHIDetectionJobsRequest: ListPHIDetectionJobsRequestSchema,
+    ListPHIDetectionJobsResponse: ListPHIDetectionJobsResponseSchema,
+    ManifestFilePath: ManifestFilePathSchema,
+    MaxResultsInteger: MaxResultsIntegerSchema,
+    ModelVersion: ModelVersionSchema,
+    OutputDataConfig: OutputDataConfigSchema,
+    S3Bucket: S3BucketSchema,
+    S3Key: S3KeySchema,
+    String: StringSchema,
+    Timestamp: TimestampSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post(
+    '/#X-Amz-Target=ComprehendMedical_20181030.ListPHIDetectionJobs',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetComprehendmedical20181030ListphidetectionjobsModel.ListPHIDetectionJobsHeaders,
+      body: 'ListPHIDetectionJobsRequest',
+      response: {
+        200: 'ListPHIDetectionJobsResponse',
+        480: 'InvalidRequestException',
+        481: 'ValidationException',
+        482: 'TooManyRequestsException',
+        483: 'InternalServerException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Gets a list of protected health information (PHI) detection jobs that you have submitted.',
+        operationId: 'ListPHIDetectionJobs',
+      },
+    },
+  )

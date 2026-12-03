@@ -1,0 +1,17 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+
+const t = initTRPC.create()
+
+export const ActionListAvailableSolutionStacksRouter = t.router({
+  getActionListAvailableSolutionStacks: t.procedure
+    .input(type({ Action: "'ListAvailableSolutionStacks'", Version: "'2010-12-01'" }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postActionListAvailableSolutionStacks: t.procedure
+    .input(type({ Action: "'ListAvailableSolutionStacks'", Version: "'2010-12-01'" }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

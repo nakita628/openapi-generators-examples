@@ -1,0 +1,273 @@
+import { Elysia, t } from 'elysia'
+import {
+  AutoQRCodeSchema,
+  BackgroundStyleSchema,
+  ContactDataSchema,
+  ContactQRCodeSchema,
+  CryptoPaymentDataSchema,
+  CryptoPaymentQRCodeSchema,
+  CryptocurrencySchema,
+  ECLevelSchema,
+  EmailDataSchema,
+  EmailQRCodeSchema,
+  EmbeddedImageSchema,
+  FormatSchema,
+  GenericErrorSchema,
+  GeolocationDataSchema,
+  GeolocationQRCodeSchema,
+  GeolocationUriFormatSchema,
+  GradientSchema,
+  GradientStopSchema,
+  HTTPValidationErrorSchema,
+  IconSchema,
+  IconsSchema,
+  InnerEyeShapesSchema,
+  InnerEyeStyleSchema,
+  LinearGradientSchema,
+  MeCardDataSchema,
+  ModuleShapesSchema,
+  ModuleStyleSchema,
+  OuterEyeShapesSchema,
+  OuterEyeStyleSchema,
+  OutputFileSchema,
+  PhoneDataSchema,
+  PhoneQRCodeSchema,
+  RadialGradientSchema,
+  RecipientSchema,
+  SMSDataSchema,
+  SMSQRCodeSchema,
+  SizeSchema,
+  StorageSchema,
+  StyleSchema,
+  TextDataSchema,
+  TextQRCodeSchema,
+  URLSchema,
+  VCardDataSchema,
+  ValidationErrorSchema,
+  WiFiDataSchema,
+  WiFiQRCodeSchema,
+  WiFiSecuritySchema,
+} from '../../components/schemas'
+import { QrcodeModel } from './model'
+
+export const qrcode = new Elysia()
+  .model({
+    AutoQRCode: AutoQRCodeSchema,
+    BackgroundStyle: BackgroundStyleSchema,
+    ContactData: ContactDataSchema,
+    ContactQRCode: ContactQRCodeSchema,
+    CryptoPaymentData: CryptoPaymentDataSchema,
+    CryptoPaymentQRCode: CryptoPaymentQRCodeSchema,
+    Cryptocurrency: CryptocurrencySchema,
+    ECLevel: ECLevelSchema,
+    EmailData: EmailDataSchema,
+    EmailQRCode: EmailQRCodeSchema,
+    EmbeddedImage: EmbeddedImageSchema,
+    Format: FormatSchema,
+    GenericError: GenericErrorSchema,
+    GeolocationData: GeolocationDataSchema,
+    GeolocationQRCode: GeolocationQRCodeSchema,
+    GeolocationUriFormat: GeolocationUriFormatSchema,
+    Gradient: GradientSchema,
+    GradientStop: GradientStopSchema,
+    HTTPValidationError: HTTPValidationErrorSchema,
+    Icon: IconSchema,
+    Icons: IconsSchema,
+    InnerEyeShapes: InnerEyeShapesSchema,
+    InnerEyeStyle: InnerEyeStyleSchema,
+    LinearGradient: LinearGradientSchema,
+    MeCardData: MeCardDataSchema,
+    ModuleShapes: ModuleShapesSchema,
+    ModuleStyle: ModuleStyleSchema,
+    OuterEyeShapes: OuterEyeShapesSchema,
+    OuterEyeStyle: OuterEyeStyleSchema,
+    OutputFile: OutputFileSchema,
+    PhoneData: PhoneDataSchema,
+    PhoneQRCode: PhoneQRCodeSchema,
+    RadialGradient: RadialGradientSchema,
+    Recipient: RecipientSchema,
+    SMSData: SMSDataSchema,
+    SMSQRCode: SMSQRCodeSchema,
+    Size: SizeSchema,
+    Storage: StorageSchema,
+    Style: StyleSchema,
+    TextData: TextDataSchema,
+    TextQRCode: TextQRCodeSchema,
+    URL: URLSchema,
+    VCardData: VCardDataSchema,
+    ValidationError: ValidationErrorSchema,
+    WiFiData: WiFiDataSchema,
+    WiFiQRCode: WiFiQRCodeSchema,
+    WiFiSecurity: WiFiSecuritySchema,
+  })
+  .post('/qrcode', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'AutoQRCode',
+    response: {
+      200: t.Void(),
+      400: 'GenericError',
+      415: 'GenericError',
+      422: 'HTTPValidationError',
+      424: 'GenericError',
+      500: t.Void(),
+    },
+    detail: {
+      tags: ['Single QR Code'],
+      summary: 'Arbitrary data type QR Code',
+      description:
+        'This endpoint aggregates the functionality of all other endpoints in the group. The data type in the `data` field is recognized automatically and the data is encoded in an appropriate way.',
+      operationId: 'dispatcher_qrcode_post',
+      security: [{ Byvalue: [] }, { RapidAPI: [] }],
+    },
+  })
+  .post('/qrcode/contact', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'ContactQRCode',
+    response: {
+      200: t.Void(),
+      400: 'GenericError',
+      415: 'GenericError',
+      422: 'HTTPValidationError',
+      424: 'GenericError',
+      500: t.Void(),
+    },
+    detail: {
+      tags: ['Single QR Code'],
+      summary: 'Contact QR Code',
+      description:
+        'This endpoint allows you to create a QR Code that allows user to quickly add contact information to the phone book. The code contains an appropriately encoded electronic business card. After scanning, the device prompts to save the contact in the phone book.',
+      operationId: 'dispatcher_qrcode_contact_post',
+      security: [{ Byvalue: [] }, { RapidAPI: [] }],
+    },
+  })
+  .post('/qrcode/crypto', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'CryptoPaymentQRCode',
+    response: {
+      200: t.Void(),
+      400: 'GenericError',
+      415: 'GenericError',
+      422: 'HTTPValidationError',
+      424: 'GenericError',
+      500: t.Void(),
+    },
+    detail: {
+      tags: ['Single QR Code'],
+      summary: 'Cryptocurrency payment QR Code',
+      description:
+        'This endpoint allows you to create a QR Code that allows user to make a quick cryptocurrency transfer. The code contains appropriately encoded data for the payment. After scanning the code, the cryptocurrency wallet application asks user to perform the transfer without rewriting all necessary data.',
+      operationId: 'dispatcher_qrcode_crypto_post',
+      security: [{ Byvalue: [] }, { RapidAPI: [] }],
+    },
+  })
+  .post('/qrcode/email', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'EmailQRCode',
+    response: {
+      200: t.Void(),
+      400: 'GenericError',
+      415: 'GenericError',
+      422: 'HTTPValidationError',
+      424: 'GenericError',
+      500: t.Void(),
+    },
+    detail: {
+      tags: ['Single QR Code'],
+      summary: 'Email QR Code',
+      description:
+        'This endpoint allows the creation of a QR Code allowing the user to quickly send an email. The code contains an appropriately encoded message template. After scanning, the device starts the e-mail client with pre-filled specified fields.',
+      operationId: 'dispatcher_qrcode_email_post',
+      security: [{ Byvalue: [] }, { RapidAPI: [] }],
+    },
+  })
+  .post('/qrcode/geo', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'GeolocationQRCode',
+    response: {
+      200: t.Void(),
+      400: 'GenericError',
+      415: 'GenericError',
+      422: 'HTTPValidationError',
+      424: 'GenericError',
+      500: t.Void(),
+    },
+    detail: {
+      tags: ['Single QR Code'],
+      summary: 'Geolocation QR Code',
+      description:
+        'This endpoint allows you to create a QR Code that allows to share location with the user. The code contains appropriately encoded geographic coordinates. After scanning the code, device maps application is invoked, pointing to the selected location (address).',
+      operationId: 'dispatcher_qrcode_geo_post',
+      security: [{ Byvalue: [] }, { RapidAPI: [] }],
+    },
+  })
+  .post('/qrcode/phone', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'PhoneQRCode',
+    response: {
+      200: t.Void(),
+      400: 'GenericError',
+      415: 'GenericError',
+      422: 'HTTPValidationError',
+      424: 'GenericError',
+      500: t.Void(),
+    },
+    detail: {
+      tags: ['Single QR Code'],
+      summary: 'Telephone QR Code',
+      description:
+        'This endpoint allows you to create a QR Code that allows user to make quick telephone call. The code contains appropriately encoded telephone number. After scanning the code, device dialer is invoked with prefilled phone number. To make a call, the user only needs to press the green phone key.',
+      operationId: 'dispatcher_qrcode_phone_post',
+      security: [{ Byvalue: [] }, { RapidAPI: [] }],
+    },
+  })
+  .post('/qrcode/sms', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'SMSQRCode',
+    response: {
+      200: t.Void(),
+      400: 'GenericError',
+      415: 'GenericError',
+      422: 'HTTPValidationError',
+      424: 'GenericError',
+      500: t.Void(),
+    },
+    detail: {
+      tags: ['Single QR Code'],
+      summary: 'SMS QR Code',
+      description:
+        'This endpoint allows you to create a QR Code that allows user to quickly send SMS. The code contains appropriately encoded recipient number and message template. After scanning the code, device message application is invoked with prefilled phone number and text, ready to be sent. To send a SMS, the user only needs to press *Send* button.',
+      operationId: 'dispatcher_qrcode_sms_post',
+      security: [{ Byvalue: [] }, { RapidAPI: [] }],
+    },
+  })
+  .post('/qrcode/text', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'TextQRCode',
+    response: {
+      200: t.Void(),
+      400: 'GenericError',
+      415: 'GenericError',
+      422: 'HTTPValidationError',
+      424: 'GenericError',
+      500: t.Void(),
+    },
+    detail: {
+      tags: ['Single QR Code'],
+      summary: 'Text QR Code',
+      description:
+        'This endpoint allows you to create a QR Code containing any text, in particular, an URL that may redirect the user to the website. After QR code is scanned, website will be displayed to the user.',
+      operationId: 'dispatcher_qrcode_text_post',
+      security: [{ Byvalue: [] }, { RapidAPI: [] }],
+    },
+  })
+  .post('/qrcode/wifi', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'WiFiQRCode',
+    response: {
+      200: t.Void(),
+      400: 'GenericError',
+      415: 'GenericError',
+      422: 'HTTPValidationError',
+      424: 'GenericError',
+      500: t.Void(),
+    },
+    detail: {
+      tags: ['Single QR Code'],
+      summary: 'WiFi QR Code',
+      description:
+        'This endpoint allows you to create a QR Code that allows user to quickly connect to a WiFi network. The code contains properly encoded network credentials. After scanning, the device can automatically connect to the network without having to enter the password manually.',
+      operationId: 'dispatcher_qrcode_wifi_post',
+      security: [{ Byvalue: [] }, { RapidAPI: [] }],
+    },
+  })

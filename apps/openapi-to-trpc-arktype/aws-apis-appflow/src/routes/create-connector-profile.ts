@@ -1,0 +1,92 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import {
+  ConnectorProfileCredentialsSchema,
+  ConnectorProfilePropertiesSchema,
+  CreateConnectorProfileResponseSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const createConnectorProfileRouter = t.router({
+  postCreateConnectorProfile: t.procedure
+    .input(
+      type({
+        connectorProfileName: type('string')
+          .and(/[\w\/!@#+=.-]+/)
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe(
+            ' The name of the connector profile. The name is unique for each <code>ConnectorProfile</code> in your Amazon Web Services account. ',
+          ),
+        'kmsArn?': type('string')
+          .and(/arn:aws:kms:.*:[0-9]+:.*/)
+          .narrow((data, ctx) => [...data].length >= 20 || ctx.mustBe('at least 20 characters'))
+          .narrow((data, ctx) => [...data].length <= 2048 || ctx.mustBe('at most 2048 characters'))
+          .describe(
+            " The ARN (Amazon Resource Name) of the Key Management Service (KMS) key you provide for encryption. This is required if you do not want to use the Amazon AppFlow-managed KMS key. If you don't provide anything here, Amazon AppFlow uses the Amazon AppFlow-managed KMS key. ",
+          ),
+        connectorType: type
+          .enumerated(
+            'Salesforce',
+            'Singular',
+            'Slack',
+            'Redshift',
+            'S3',
+            'Marketo',
+            'Googleanalytics',
+            'Zendesk',
+            'Servicenow',
+            'Datadog',
+            'Trendmicro',
+            'Snowflake',
+            'Dynatrace',
+            'Infornexus',
+            'Amplitude',
+            'Veeva',
+            'EventBridge',
+            'LookoutMetrics',
+            'Upsolver',
+            'Honeycode',
+            'CustomerProfiles',
+            'SAPOData',
+            'CustomConnector',
+            'Pardot',
+          )
+          .describe(' The type of connector, such as Salesforce, Amplitude, and so on. '),
+        'connectorLabel?': type('string')
+          .and(/[a-zA-Z0-9][\w!@#.-]+/)
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe(
+            'The label of the connector. The label is unique for each <code>ConnectorRegistration</code> in your Amazon Web Services account. Only needed if calling for CUSTOMCONNECTOR connector type/.',
+          ),
+        connectionMode: type("'Public' | 'Private'").describe(
+          ' Indicates the connection mode and specifies whether it is public or private. Private flows use Amazon Web Services PrivateLink to route data over Amazon Web Services infrastructure without exposing it to the public internet. ',
+        ),
+        connectorProfileConfig: type({
+          'connectorProfileProperties?': type(ConnectorProfilePropertiesSchema).and(
+            type('unknown').describe(
+              ' The connector-specific properties of the profile configuration. ',
+            ),
+          ),
+          'connectorProfileCredentials?': type(ConnectorProfileCredentialsSchema).and(
+            type('unknown').describe(
+              ' The connector-specific credentials required by each connector. ',
+            ),
+          ),
+        }).describe(
+          ' Defines the connector-specific configuration and credentials for the connector profile. ',
+        ),
+        'clientToken?': type('string')
+          .and(/[ -~]+/)
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
+          .describe(
+            "<p>The <code>clientToken</code> parameter is an idempotency token. It ensures that your <code>CreateConnectorProfile</code> request completes only once. You choose the value to pass. For example, if you don't receive a response from your request, you can safely retry the request with the same <code>clientToken</code> parameter value.</p> <p>If you omit a <code>clientToken</code> value, the Amazon Web Services SDK that you are using inserts a value for you. This way, the SDK can safely retry requests multiple times after a network error. You must provide your own value for other use cases.</p> <p>If you specify input parameters that differ from your first request, an error occurs. If you use a different value for <code>clientToken</code>, Amazon AppFlow considers it a new call to <code>CreateConnectorProfile</code>. The token is active for 8 hours.</p>",
+          ),
+      }),
+    )
+    .output(CreateConnectorProfileResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

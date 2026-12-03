@@ -1,0 +1,120 @@
+import { Elysia, t } from 'elysia'
+import {
+  AcknowledgeLogEntrySchema,
+  AgentReferenceSchema,
+  AnnotateLogEntrySchema,
+  AssignLogEntrySchema,
+  ChannelSchema,
+  ContextSchema,
+  DelegateLogEntrySchema,
+  EscalateLogEntrySchema,
+  ExhaustEscalationPathLogEntrySchema,
+  IncidentActionSchema,
+  IncidentReferenceSchema,
+  LogEntrySchema,
+  NotificationSchema,
+  NotifyLogEntrySchema,
+  PaginationSchema,
+  ReachAckLimitLogEntrySchema,
+  ReachTriggerLimitLogEntrySchema,
+  ReferenceSchema,
+  RepeatEscalationPathLogEntrySchema,
+  ResolveLogEntrySchema,
+  ServiceReferenceSchema,
+  SnoozeLogEntrySchema,
+  TeamReferenceSchema,
+  TriggerLogEntrySchema,
+  UnacknowledgeLogEntrySchema,
+  UrgencyChangeLogEntrySchema,
+  UserReferenceSchema,
+} from '../../components/schemas'
+import { LogEntriesModel } from './model'
+
+export const logEntries = new Elysia()
+  .model({
+    AcknowledgeLogEntry: AcknowledgeLogEntrySchema,
+    AgentReference: AgentReferenceSchema,
+    AnnotateLogEntry: AnnotateLogEntrySchema,
+    AssignLogEntry: AssignLogEntrySchema,
+    Channel: ChannelSchema,
+    Context: ContextSchema,
+    DelegateLogEntry: DelegateLogEntrySchema,
+    EscalateLogEntry: EscalateLogEntrySchema,
+    ExhaustEscalationPathLogEntry: ExhaustEscalationPathLogEntrySchema,
+    IncidentAction: IncidentActionSchema,
+    IncidentReference: IncidentReferenceSchema,
+    LogEntry: LogEntrySchema,
+    Notification: NotificationSchema,
+    NotifyLogEntry: NotifyLogEntrySchema,
+    Pagination: PaginationSchema,
+    ReachAckLimitLogEntry: ReachAckLimitLogEntrySchema,
+    ReachTriggerLimitLogEntry: ReachTriggerLimitLogEntrySchema,
+    Reference: ReferenceSchema,
+    RepeatEscalationPathLogEntry: RepeatEscalationPathLogEntrySchema,
+    ResolveLogEntry: ResolveLogEntrySchema,
+    ServiceReference: ServiceReferenceSchema,
+    SnoozeLogEntry: SnoozeLogEntrySchema,
+    TeamReference: TeamReferenceSchema,
+    TriggerLogEntry: TriggerLogEntrySchema,
+    UnacknowledgeLogEntry: UnacknowledgeLogEntrySchema,
+    UrgencyChangeLogEntry: UrgencyChangeLogEntrySchema,
+    UserReference: UserReferenceSchema,
+  })
+  .get('/log_entries', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: LogEntriesModel.listLogEntriesQuery,
+    headers: LogEntriesModel.listLogEntriesHeaders,
+    response: {
+      200: LogEntriesModel.listLogEntriesResponse200,
+      400: LogEntriesModel.listLogEntriesResponse400,
+      401: LogEntriesModel.listLogEntriesResponse401,
+      403: LogEntriesModel.listLogEntriesResponse403,
+      429: LogEntriesModel.listLogEntriesResponse429,
+    },
+    detail: {
+      tags: ['Log Entries'],
+      summary: 'List log entries',
+      description:
+        'List all of the incident log entries across the entire account.\n\nA log of all the events that happen to an Incident, and these are exposed as Log Entries.\n\nFor more information see the [API Concepts Document](../../api-reference/a47605517c19a-api-concepts#log-entries)\n\nScoped OAuth requires: `incidents.read`\n',
+      operationId: 'listLogEntries',
+    },
+  })
+  .get('/log_entries/:id', ({ params, query, headers }) => { throw new Error('Not implemented') }, {
+    params: LogEntriesModel.getLogEntryParams,
+    query: LogEntriesModel.getLogEntryQuery,
+    headers: LogEntriesModel.getLogEntryHeaders,
+    response: {
+      200: LogEntriesModel.getLogEntryResponse200,
+      400: LogEntriesModel.getLogEntryResponse400,
+      401: LogEntriesModel.getLogEntryResponse401,
+      403: LogEntriesModel.getLogEntryResponse403,
+      404: LogEntriesModel.getLogEntryResponse404,
+      429: LogEntriesModel.getLogEntryResponse429,
+    },
+    detail: {
+      tags: ['Log Entries'],
+      summary: 'Get a log entry',
+      description:
+        'Get details for a specific incident log entry. This method provides additional information you can use to get at raw event data.\n\nA log of all the events that happen to an Incident, and these are exposed as Log Entries.\n\nFor more information see the [API Concepts Document](../../api-reference/a47605517c19a-api-concepts#log-entries)\n\nScoped OAuth requires: `incidents.read`\n',
+      operationId: 'getLogEntry',
+    },
+  })
+  .put('/log_entries/:id/channel', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: LogEntriesModel.updateLogEntryChannelParams,
+    headers: LogEntriesModel.updateLogEntryChannelHeaders,
+    body: LogEntriesModel.updateLogEntryChannelBody,
+    response: {
+      202: t.Void(),
+      400: LogEntriesModel.updateLogEntryChannelResponse400,
+      401: LogEntriesModel.updateLogEntryChannelResponse401,
+      403: LogEntriesModel.updateLogEntryChannelResponse403,
+      404: LogEntriesModel.updateLogEntryChannelResponse404,
+      429: LogEntriesModel.updateLogEntryChannelResponse429,
+    },
+    detail: {
+      tags: ['Log Entries'],
+      summary: 'Update log entry channel information.',
+      description:
+        'Update an existing incident log entry channel.\n\nFor more information see the [API Concepts Document](../../api-reference/a47605517c19a-api-concepts#log-entries)\n\nScoped OAuth requires: `incidents.write`\n',
+      operationId: 'updateLogEntryChannel',
+    },
+  })

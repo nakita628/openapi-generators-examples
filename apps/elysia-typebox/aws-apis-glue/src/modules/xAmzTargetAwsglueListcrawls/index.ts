@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  CrawlIdSchema,
+  CrawlerHistorySchema,
+  CrawlerHistoryListSchema,
+  CrawlerHistoryStateSchema,
+  CrawlsFilterSchema,
+  CrawlsFilterListSchema,
+  DescriptionStringSchema,
+  EntityNotFoundExceptionSchema,
+  FieldNameSchema,
+  FilterOperatorSchema,
+  GenericStringSchema,
+  InvalidInputExceptionSchema,
+  ListCrawlsRequestSchema,
+  ListCrawlsResponseSchema,
+  LogGroupSchema,
+  LogStreamSchema,
+  MessagePrefixSchema,
+  NameStringSchema,
+  NonNegativeDoubleSchema,
+  OperationTimeoutExceptionSchema,
+  PageSizeSchema,
+  TimestampSchema,
+  TokenSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsglueListcrawlsModel } from './model'
+
+export const xAmzTargetAwsglueListcrawls = new Elysia()
+  .model({
+    CrawlId: CrawlIdSchema,
+    CrawlerHistory: CrawlerHistorySchema,
+    CrawlerHistoryList: CrawlerHistoryListSchema,
+    CrawlerHistoryState: CrawlerHistoryStateSchema,
+    CrawlsFilter: CrawlsFilterSchema,
+    CrawlsFilterList: CrawlsFilterListSchema,
+    DescriptionString: DescriptionStringSchema,
+    EntityNotFoundException: EntityNotFoundExceptionSchema,
+    FieldName: FieldNameSchema,
+    FilterOperator: FilterOperatorSchema,
+    GenericString: GenericStringSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    ListCrawlsRequest: ListCrawlsRequestSchema,
+    ListCrawlsResponse: ListCrawlsResponseSchema,
+    LogGroup: LogGroupSchema,
+    LogStream: LogStreamSchema,
+    MessagePrefix: MessagePrefixSchema,
+    NameString: NameStringSchema,
+    NonNegativeDouble: NonNegativeDoubleSchema,
+    OperationTimeoutException: OperationTimeoutExceptionSchema,
+    PageSize: PageSizeSchema,
+    Timestamp: TimestampSchema,
+    Token: TokenSchema,
+  })
+  .post('/#X-Amz-Target=AWSGlue.ListCrawls', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsglueListcrawlsModel.ListCrawlsHeaders,
+    body: 'ListCrawlsRequest',
+    response: {
+      200: 'ListCrawlsResponse',
+      480: 'EntityNotFoundException',
+      481: 'OperationTimeoutException',
+      482: 'InvalidInputException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Returns all the crawls of a specified crawler. Returns only the crawls that have occurred since the launch date of the crawler history feature, and only retains up to 12 months of crawls. Older crawls will not be returned.</p> <p>You may use this API to:</p> <ul> <li> <p>Retrive all the crawls of a specified crawler.</p> </li> <li> <p>Retrieve all the crawls of a specified crawler within a limited count.</p> </li> <li> <p>Retrieve all the crawls of a specified crawler in a specific time range.</p> </li> <li> <p>Retrieve all the crawls of a specified crawler with a particular state, crawl ID, or DPU hour value.</p> </li> </ul>',
+      operationId: 'ListCrawls',
+    },
+  })

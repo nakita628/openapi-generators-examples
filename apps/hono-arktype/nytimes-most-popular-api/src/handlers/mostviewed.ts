@@ -1,0 +1,52 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+
+export const mostviewedHandler = new Hono().get(
+  '/mostviewed/:section/:time-period.json',
+  sValidator(
+    'param',
+    type({
+      section: type.enumerated(
+        'Arts',
+        'Automobiles',
+        'Blogs',
+        'Books',
+        'Business Day',
+        'Education',
+        'Fashion & Style',
+        'Food',
+        'Health',
+        'Job Market',
+        'Magazine',
+        'membercenter',
+        'Movies',
+        'Multimedia',
+        'N.Y.%20%2F%20Region',
+        'NYT Now',
+        'Obituaries',
+        'Open',
+        'Opinion',
+        'Public Editor',
+        'Real Estate',
+        'Science',
+        'Sports',
+        'Style',
+        'Sunday Review',
+        'T Magazine',
+        'Technology',
+        'The Upshot',
+        'Theater',
+        'Times Insider',
+        'Today’s Paper',
+        'Travel',
+        'U.S.',
+        'World',
+        'Your Money',
+        'all-sections',
+      ),
+      'time-period': "'1' | '7' | '30'",
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

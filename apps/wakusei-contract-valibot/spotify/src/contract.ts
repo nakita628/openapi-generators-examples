@@ -142,6 +142,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -153,7 +154,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -162,6 +163,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -171,7 +173,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),
@@ -266,6 +268,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 0, maximum: 10 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -277,7 +280,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 5. Minimum: 1. Maximum: 10.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 5 }),
           ),
         ),
         offset: v.optional(
@@ -286,6 +289,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -295,7 +299,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),
@@ -452,6 +456,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -463,7 +468,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -472,6 +477,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -481,7 +487,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),
@@ -650,6 +656,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -661,7 +668,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -670,6 +677,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -679,7 +687,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),
@@ -703,6 +711,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -714,7 +723,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -723,6 +732,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -732,7 +742,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),
@@ -993,6 +1003,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 10 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1002,7 +1013,7 @@ export const contract = {
               '5',
             ),
             v.description('The maximum number of results to return in each item type.\n'),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 5 }),
           ),
         ),
         offset: v.optional(
@@ -1011,6 +1022,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 0, maximum: 1000 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1022,7 +1034,7 @@ export const contract = {
             v.description(
               'The index of the first result to return. Use\nwith limit to get the next page of search results.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
         include_external: v.optional(
@@ -1201,6 +1213,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1212,7 +1225,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 100.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -1221,6 +1234,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1230,7 +1244,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
         additional_types: v.optional(
@@ -1270,6 +1284,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1443,6 +1458,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1454,7 +1470,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -1463,6 +1479,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1472,7 +1489,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
         additional_types: v.optional(
@@ -1510,6 +1527,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1654,6 +1672,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1665,7 +1684,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -1674,6 +1693,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1683,7 +1703,7 @@ export const contract = {
             v.description(
               "'The index of the first playlist to return. Default:\n0 (the first object). Maximum offset: 100.000\\. Use with `limit` to get the\nnext set of playlists.'\n",
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),
@@ -1832,6 +1852,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1843,7 +1864,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -1852,6 +1873,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1861,7 +1883,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
         market: v.optional(
@@ -1976,6 +1998,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -1987,7 +2010,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -1996,6 +2019,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2005,7 +2029,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),
@@ -2135,6 +2159,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2146,7 +2171,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -2155,6 +2180,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2164,7 +2190,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),
@@ -2257,6 +2283,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2268,7 +2295,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -2277,6 +2304,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2286,7 +2314,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),
@@ -2415,6 +2443,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2426,7 +2455,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -2435,6 +2464,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2444,7 +2474,7 @@ export const contract = {
             v.description(
               'The index of the first playlist to return. Default:\n0 (the first object). Maximum offset: 100.000\\. Use with `limit` to get the\nnext set of playlists.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),
@@ -2584,6 +2614,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2595,7 +2626,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -2604,6 +2635,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2613,7 +2645,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),
@@ -2647,6 +2679,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2658,7 +2691,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -2667,6 +2700,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2676,7 +2710,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),
@@ -2746,6 +2780,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2757,7 +2792,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -2766,6 +2801,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2775,7 +2811,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),
@@ -2842,6 +2878,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2853,7 +2890,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -2862,6 +2899,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2871,7 +2909,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),
@@ -2906,6 +2944,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2917,7 +2956,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
       }),
@@ -3134,6 +3173,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -3145,7 +3185,7 @@ export const contract = {
             v.description(
               'The target size of the list of recommended tracks. For seeds with unusually small pools or when highly restrictive filtering is applied, it may be impossible to generate the requested number of recommended tracks. Debugging information for such cases is available in the response. Default: 20\\. Minimum: 1\\. Maximum: 100.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         market: v.optional(
@@ -3189,6 +3229,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3205,6 +3246,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3221,6 +3263,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3237,6 +3280,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3253,6 +3297,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3269,6 +3314,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3285,6 +3331,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3299,6 +3346,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3313,6 +3361,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3325,6 +3374,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3341,6 +3391,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3357,6 +3408,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3373,6 +3425,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3389,6 +3442,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3405,6 +3459,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3421,6 +3476,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 11 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3437,6 +3493,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 11 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3453,6 +3510,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 11 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3469,6 +3527,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3485,6 +3544,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3501,6 +3561,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3517,6 +3578,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3531,6 +3593,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3545,6 +3608,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3559,6 +3623,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3575,6 +3640,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3591,6 +3657,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3607,6 +3674,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3623,6 +3691,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3639,6 +3708,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3655,6 +3725,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3671,6 +3742,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3687,6 +3759,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3703,6 +3776,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3717,6 +3791,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3731,6 +3806,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3743,6 +3819,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', maximum: 11 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3758,6 +3835,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3772,6 +3850,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3786,6 +3865,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3802,6 +3882,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -3818,6 +3899,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -4099,6 +4181,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4167,6 +4250,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4238,6 +4322,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -4249,7 +4334,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         after: v.optional(
@@ -4257,6 +4342,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -4272,6 +4358,7 @@ export const contract = {
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -4368,6 +4455,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -4379,7 +4467,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -4388,6 +4476,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -4397,7 +4486,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),
@@ -4429,6 +4518,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -4440,7 +4530,7 @@ export const contract = {
             v.description(
               'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
             ),
-            v.metadata({ examples: [10] }),
+            v.metadata({ examples: [10], default: 20 }),
           ),
         ),
         offset: v.optional(
@@ -4449,6 +4539,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -4458,7 +4549,7 @@ export const contract = {
             v.description(
               'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
             ),
-            v.metadata({ examples: [5] }),
+            v.metadata({ examples: [5], default: 0 }),
           ),
         ),
       }),

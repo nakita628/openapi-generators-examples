@@ -1,0 +1,2872 @@
+import { resolver } from 'hono-openapi'
+import * as z from 'zod'
+
+export const ActivitySchema = z
+  .object({
+    EstimationId: z.int32().exactOptional(),
+    EstimationNumber: z.string().exactOptional(),
+    Id: z.int32().exactOptional(),
+    InvoiceId: z.int32().exactOptional(),
+    InvoiceNumber: z.string().exactOptional(),
+    Link: z.string().exactOptional(),
+    Message: z.string().exactOptional(),
+    OrderId: z.int32().exactOptional(),
+    OrderNumber: z.string().exactOptional(),
+    Type: z
+      .enum([
+        'Created',
+        'Draft',
+        'Cloned',
+        'SentViaEmail',
+        'SentViaSms',
+        'SentReminderViaEmail',
+        'SentReminderViaSms',
+        'Opened',
+        'Viewed',
+        'Rejected',
+        'Updated',
+        'Paid',
+        'Unpaid',
+        'Overdue',
+        'NewManualPayment',
+        'NewPaymentWithPaypal',
+        'NewPaymentWithStripe',
+        'NewPaymentWithPayoneer',
+        'SentToAccountant',
+        'DownloadedAsPdf',
+        'MarkAsPaidByTheClient',
+        'OpenedAttachment',
+        'NewPaymentWithSquare',
+        'NewPaymentWithKlikAndPay',
+        'NewPaymentWithRazorpay',
+        'NewPaymentWithWepay',
+        'NewPaymentWithHalkbank',
+        'ChangeStatus',
+        'OrderUpdated',
+        'OrderCreated',
+        'NewPaymentWithTwoCheckout',
+        'NewPaymentWithPaymentWall',
+        'NewPaymentWithBamboraEU',
+        'NewPaymentWithBamboraNA',
+        'Void',
+        'NewPaymentWithNlb',
+        'NewPaymentWithAuthorizeNet',
+        'NewPaymentWithBraintree',
+        'EstimationCreated',
+        'EstimationDraft',
+        'EstimationCloned',
+        'EstimationSentViaEmail',
+        'EstimationOpened',
+        'EstimationViewed',
+        'EstimationAccepted',
+        'EstimationRejected',
+        'EstimationUpdated',
+        'EstimationDownloadedAsPdf',
+        'InvoiceDigitallySigned',
+      ])
+      .exactOptional(),
+    UserId: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'Activity' })
+
+export type Activity = z.infer<typeof ActivitySchema>
+
+export const ClientSchema = z
+  .object({
+    Address: z.string().exactOptional(),
+    ClientCountryId: z.int32().exactOptional(),
+    ClientCurrencyId: z.int32().exactOptional(),
+    CompanyRegistrationNumber: z.string().exactOptional(),
+    DefaultDueDateInDays: z.int32().exactOptional(),
+    Email: z.string().exactOptional(),
+    Id: z.int32().exactOptional(),
+    Name: z.string().exactOptional(),
+    PhoneNumber: z.string().exactOptional(),
+    UiLanguageId: z.int32().exactOptional(),
+    UserId: z.int32().exactOptional(),
+    Vat: z.string().exactOptional(),
+  })
+  .meta({ ref: 'Client' })
+
+export type Client = z.infer<typeof ClientSchema>
+
+export const AdditionalClientEmailSchema = z
+  .object({
+    Client: ClientSchema.exactOptional(),
+    ClientId: z.int32().exactOptional(),
+    Email: z.string().exactOptional(),
+    Id: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'AdditionalClientEmail' })
+
+export type AdditionalClientEmail = z.infer<typeof AdditionalClientEmailSchema>
+
+export const AdditionalClientEmailApiModelSchema = z
+  .object({ Email: z.string().meta({ description: 'CC' }).exactOptional() })
+  .meta({ ref: 'AdditionalClientEmailApiModel' })
+
+export type AdditionalClientEmailApiModel = z.infer<typeof AdditionalClientEmailApiModelSchema>
+
+export const ChangeOrderStatusApiModelSchema = z
+  .object({
+    Id: z.int32().meta({ description: 'Order Id' }).exactOptional(),
+    Reason: z.string().meta({ description: 'Reason for status change' }).exactOptional(),
+    Status: z
+      .enum([
+        'PendingPayment',
+        'Processing',
+        'Shipped',
+        'Completed',
+        'OnHold',
+        'Cancelled',
+        'Refunded',
+        'Failed',
+      ])
+      .meta({ description: 'New status of the order' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'ChangeOrderStatusApiModel' })
+
+export type ChangeOrderStatusApiModel = z.infer<typeof ChangeOrderStatusApiModelSchema>
+
+export const ChangeStatusApiModelSchema = z
+  .object({
+    Id: z.int32().meta({ description: 'Invoice Id' }).exactOptional(),
+    Status: z
+      .enum(['Draft', 'Paid', 'Unpaid', 'Overdue', 'Void'])
+      .meta({ description: 'New status of the invoice' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'ChangeStatusApiModel' })
+
+export type ChangeStatusApiModel = z.infer<typeof ChangeStatusApiModelSchema>
+
+export const ClientCreateApiModelSchema = z
+  .object({
+    AdditionalEmails: z
+      .array(AdditionalClientEmailApiModelSchema)
+      .meta({ description: 'Client additional emails contact for CC' })
+      .exactOptional(),
+    Address: z.string().meta({ description: 'Client business address' }).exactOptional(),
+    ClientCountryId: z
+      .int32()
+      .meta({ description: 'Indicates the country where the clients is from' })
+      .exactOptional(),
+    ClientCurrencyId: z
+      .int32()
+      .meta({
+        description: 'Indicates the default system currency used by the user for the client',
+      })
+      .exactOptional(),
+    CompanyRegistrationNumber: z
+      .string()
+      .meta({ description: "Client's Company Registration Number" })
+      .exactOptional(),
+    DefaultDueDateInDays: z
+      .int32()
+      .meta({ description: 'Client custom payment terms' })
+      .exactOptional(),
+    Email: z.string().meta({ description: 'Client email' }).exactOptional(),
+    Name: z.string().meta({ description: 'Name of the client' }).exactOptional(),
+    PhoneNumber: z.string().meta({ description: 'Client phone numer' }).exactOptional(),
+    UiLanguageId: z
+      .int32()
+      .meta({ description: 'Hold a value of the language in which the invoice will be sent' })
+      .exactOptional(),
+    Vat: z.string().meta({ description: "Client's VAT number" }).exactOptional(),
+  })
+  .meta({ ref: 'ClientCreateApiModel' })
+
+export type ClientCreateApiModel = z.infer<typeof ClientCreateApiModelSchema>
+
+export const ClientDeleteApiModelSchema = z
+  .object({ Id: z.int32().meta({ description: 'Id of client to be deleted' }).exactOptional() })
+  .meta({ ref: 'ClientDeleteApiModel' })
+
+export type ClientDeleteApiModel = z.infer<typeof ClientDeleteApiModelSchema>
+
+export const ClientDetailsApiModelSchema = z
+  .object({
+    AdditionalEmails: z
+      .array(AdditionalClientEmailApiModelSchema)
+      .meta({ description: 'Client additional emails contact for CC' })
+      .exactOptional(),
+    Address: z.string().meta({ description: 'Client business address' }).exactOptional(),
+    ClientCountryId: z
+      .int32()
+      .meta({ description: 'Indicates the country where the clients is from' })
+      .exactOptional(),
+    ClientCurrencyId: z
+      .int32()
+      .meta({
+        description: 'Indicates the default system currency used by the user for the client',
+      })
+      .exactOptional(),
+    CompanyRegistrationNumber: z
+      .string()
+      .meta({ description: "Client's Company Registration Number" })
+      .exactOptional(),
+    CreatedOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Date of creation' })
+      .exactOptional(),
+    DefaultDueDateInDays: z
+      .int32()
+      .meta({ description: 'Client custom payment terms' })
+      .exactOptional(),
+    Email: z.string().meta({ description: 'Client email' }).exactOptional(),
+    Id: z.int32().meta({ description: 'Entity id' }).exactOptional(),
+    Name: z.string().meta({ description: 'Name of the client' }).exactOptional(),
+    PhoneNumber: z.string().meta({ description: 'Client phone numer' }).exactOptional(),
+    UiLanguageId: z
+      .int32()
+      .meta({ description: 'Hold a value of the language in which the invoice will be sent' })
+      .exactOptional(),
+    Vat: z.string().meta({ description: "Client's VAT number" }).exactOptional(),
+  })
+  .meta({ ref: 'ClientDetailsApiModel' })
+
+export type ClientDetailsApiModel = z.infer<typeof ClientDetailsApiModelSchema>
+
+export const ClientUpdateApiModelSchema = z
+  .object({
+    AdditionalEmails: z
+      .array(AdditionalClientEmailApiModelSchema)
+      .meta({ description: 'Client additional emails contact for CC' })
+      .exactOptional(),
+    Address: z.string().meta({ description: 'Client business address' }).exactOptional(),
+    ClientCountryId: z
+      .int32()
+      .meta({ description: 'Indicates the country where the clients is from' })
+      .exactOptional(),
+    ClientCurrencyId: z
+      .int32()
+      .meta({
+        description: 'Indicates the default system currency used by the user for the client',
+      })
+      .exactOptional(),
+    CompanyRegistrationNumber: z
+      .string()
+      .meta({ description: "Client's Company Registration Number" })
+      .exactOptional(),
+    DefaultDueDateInDays: z
+      .int32()
+      .meta({ description: 'Client custom payment terms' })
+      .exactOptional(),
+    Email: z.string().meta({ description: 'Client email' }).exactOptional(),
+    Id: z.int32().meta({ description: 'Entity id' }).exactOptional(),
+    Name: z.string().meta({ description: 'Name of the client' }).exactOptional(),
+    PhoneNumber: z.string().meta({ description: 'Client phone numer' }).exactOptional(),
+    UiLanguageId: z
+      .int32()
+      .meta({ description: 'Hold a value of the language in which the invoice will be sent' })
+      .exactOptional(),
+    Vat: z.string().meta({ description: "Client's VAT number" }).exactOptional(),
+  })
+  .meta({ ref: 'ClientUpdateApiModel' })
+
+export type ClientUpdateApiModel = z.infer<typeof ClientUpdateApiModelSchema>
+
+export const CountrySchema = z
+  .object({
+    Id: z.int32().exactOptional(),
+    Name: z.string().exactOptional(),
+    Value: z.string().exactOptional(),
+  })
+  .meta({ ref: 'Country' })
+
+export type Country = z.infer<typeof CountrySchema>
+
+export const CountryDetailsApiModelSchema = z
+  .object({
+    Id: z.int32().meta({ description: 'Entity id' }).exactOptional(),
+    Name: z.string().meta({ description: 'Name of the country' }).exactOptional(),
+    Value: z.string().meta({ description: 'Country short code' }).exactOptional(),
+  })
+  .meta({ ref: 'CountryDetailsApiModel' })
+
+export type CountryDetailsApiModel = z.infer<typeof CountryDetailsApiModelSchema>
+
+export const CurrencySchema = z
+  .object({
+    Code: z.string().exactOptional(),
+    Id: z.int32().exactOptional(),
+    Name: z.string().exactOptional(),
+    Symbol: z.string().exactOptional(),
+    Value: z.string().exactOptional(),
+  })
+  .meta({ ref: 'Currency' })
+
+export type Currency = z.infer<typeof CurrencySchema>
+
+export const CurrencyApiModelSchema = z
+  .object({
+    Name: z.string().meta({ description: 'Name of the currency' }).exactOptional(),
+    Value: z.string().meta({ description: 'Currency short code' }).exactOptional(),
+  })
+  .meta({ ref: 'CurrencyApiModel' })
+
+export type CurrencyApiModel = z.infer<typeof CurrencyApiModelSchema>
+
+export const CurrencyDetailsApiModelSchema = z
+  .object({
+    Code: z.string().meta({ description: 'Currency short numeric code' }).exactOptional(),
+    Id: z.int32().meta({ description: 'Entity id' }).exactOptional(),
+    Name: z.string().meta({ description: 'Name of the country' }).exactOptional(),
+    Symbol: z.string().meta({ description: 'Currency symbol' }).exactOptional(),
+    Value: z.string().meta({ description: 'Currency short alpha code' }).exactOptional(),
+  })
+  .meta({ ref: 'CurrencyDetailsApiModel' })
+
+export type CurrencyDetailsApiModel = z.infer<typeof CurrencyDetailsApiModelSchema>
+
+export const EstimationActivityApiModelSchema = z
+  .object({
+    EstimationNumber: z
+      .string()
+      .meta({ description: 'Indicates to which estimation this activity refers to' })
+      .exactOptional(),
+    Id: z.int32().meta({ description: 'Id of estimation activity' }).exactOptional(),
+    Link: z
+      .string()
+      .meta({
+        description:
+          'Url which point out to a certain activity action. Ex: Click to view the payment',
+      })
+      .exactOptional(),
+    Message: z
+      .string()
+      .meta({ description: 'Message associated with the activity' })
+      .exactOptional(),
+    Type: z
+      .enum([
+        'Created',
+        'Draft',
+        'Cloned',
+        'SentViaEmail',
+        'SentViaSms',
+        'SentReminderViaEmail',
+        'SentReminderViaSms',
+        'Opened',
+        'Viewed',
+        'Rejected',
+        'Updated',
+        'Paid',
+        'Unpaid',
+        'Overdue',
+        'NewManualPayment',
+        'NewPaymentWithPaypal',
+        'NewPaymentWithStripe',
+        'NewPaymentWithPayoneer',
+        'SentToAccountant',
+        'DownloadedAsPdf',
+        'MarkAsPaidByTheClient',
+        'OpenedAttachment',
+        'NewPaymentWithSquare',
+        'NewPaymentWithKlikAndPay',
+        'NewPaymentWithRazorpay',
+        'NewPaymentWithWepay',
+        'NewPaymentWithHalkbank',
+        'ChangeStatus',
+        'OrderUpdated',
+        'OrderCreated',
+        'NewPaymentWithTwoCheckout',
+        'NewPaymentWithPaymentWall',
+        'NewPaymentWithBamboraEU',
+        'NewPaymentWithBamboraNA',
+        'Void',
+        'NewPaymentWithNlb',
+        'NewPaymentWithAuthorizeNet',
+        'NewPaymentWithBraintree',
+        'EstimationCreated',
+        'EstimationDraft',
+        'EstimationCloned',
+        'EstimationSentViaEmail',
+        'EstimationOpened',
+        'EstimationViewed',
+        'EstimationAccepted',
+        'EstimationRejected',
+        'EstimationUpdated',
+        'EstimationDownloadedAsPdf',
+        'InvoiceDigitallySigned',
+      ])
+      .meta({ description: 'Type of the activity' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'EstimationActivityApiModel' })
+
+export type EstimationActivityApiModel = z.infer<typeof EstimationActivityApiModelSchema>
+
+export const EstimationAttachmentApiModelSchema = z
+  .object({
+    Id: z.int32().meta({ description: 'Id of estimation attachment' }).exactOptional(),
+    Link: z.string().meta({ description: 'Link to the file' }).exactOptional(),
+    ObfuscatedFileName: z
+      .string()
+      .meta({ description: 'Hashed file name to avoid url wildguessing' })
+      .exactOptional(),
+    OriginalFileName: z.string().meta({ description: 'Name of the file' }).exactOptional(),
+    Size: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'File size number in bytes' })
+      .exactOptional(),
+    Type: z
+      .enum(['External', 'Uploaded'])
+      .meta({ description: 'Type of the link (Attached or external)' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'EstimationAttachmentApiModel' })
+
+export type EstimationAttachmentApiModel = z.infer<typeof EstimationAttachmentApiModelSchema>
+
+export const EstimationChangeStatusApiModelSchema = z
+  .object({
+    Id: z.int32().meta({ description: 'Estimation Id' }).exactOptional(),
+    Status: z
+      .enum(['Draft', 'Accepted', 'Rejected'])
+      .meta({ description: 'New status of the estimation' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'EstimationChangeStatusApiModel' })
+
+export type EstimationChangeStatusApiModel = z.infer<typeof EstimationChangeStatusApiModelSchema>
+
+export const EstimationCreateAttachmentApiModelSchema = z
+  .object({
+    Link: z.string().meta({ description: 'Link to the file' }).exactOptional(),
+    ObfuscatedFileName: z
+      .string()
+      .meta({ description: 'Hashed file name to avoid url wildguessing' })
+      .exactOptional(),
+    OriginalFileName: z.string().meta({ description: 'Name of the file' }).exactOptional(),
+    Size: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'File size number in bytes' })
+      .exactOptional(),
+    Type: z
+      .enum(['External', 'Uploaded'])
+      .meta({ description: 'Type of the link (Attached or external)' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'EstimationCreateAttachmentApiModel' })
+
+export type EstimationCreateAttachmentApiModel = z.infer<
+  typeof EstimationCreateAttachmentApiModelSchema
+>
+
+export const EstimationCreateItemApiModelSchema = z
+  .object({
+    Cost: z.number().meta({ description: 'Amount per unit' }).exactOptional(),
+    Description: z
+      .string()
+      .meta({ description: 'Additional description attached to the estimation item' })
+      .exactOptional(),
+    DiscountPercentage: z
+      .number()
+      .meta({ description: 'Discount percentage for the overall amount' })
+      .exactOptional(),
+    Quantity: z
+      .number()
+      .meta({ description: 'Quantity in total used for the work type' })
+      .exactOptional(),
+    TaxId: z.int32().meta({ description: 'Tax applied on the item' }).exactOptional(),
+    TaxPercentage: z.number().meta({ description: 'Task percentage. Ex: 18%' }).exactOptional(),
+    WorkTypeId: z.int32().meta({ description: 'Work type (Name of the service)' }).exactOptional(),
+  })
+  .meta({ ref: 'EstimationCreateItemApiModel' })
+
+export type EstimationCreateItemApiModel = z.infer<typeof EstimationCreateItemApiModelSchema>
+
+export const EstimationGatewayApiModelSchema = z
+  .object({ Name: z.string().meta({ description: 'Name of the payment gateway' }).exactOptional() })
+  .meta({ ref: 'EstimationGatewayApiModel' })
+
+export type EstimationGatewayApiModel = z.infer<typeof EstimationGatewayApiModelSchema>
+
+export const EstimationCreateApiModelSchema = z
+  .object({
+    Attachments: z
+      .array(EstimationCreateAttachmentApiModelSchema)
+      .meta({ description: 'List of estimation attachments' })
+      .exactOptional(),
+    ClientId: z
+      .int32()
+      .meta({ description: 'The client to whom this estimation is assigned' })
+      .exactOptional(),
+    ClonedFromId: z
+      .int32()
+      .meta({ description: 'Indicate from which estimation this estimation has been cloned from' })
+      .exactOptional(),
+    CurrencyId: z
+      .int32()
+      .meta({ description: 'Id of the currency for the estimation amounts' })
+      .exactOptional(),
+    ExpiresOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the estimation will be proclamed as due' })
+      .exactOptional(),
+    IssuedOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the estimation was issued' })
+      .exactOptional(),
+    Items: z
+      .array(EstimationCreateItemApiModelSchema)
+      .meta({ description: 'List of estimation items' })
+      .exactOptional(),
+    Notes: z
+      .string()
+      .meta({ description: 'Internal note regarding the estimation' })
+      .exactOptional(),
+    Number: z.string().meta({ description: 'Unique estimation number' }).exactOptional(),
+    PaymentGateways: z
+      .array(EstimationGatewayApiModelSchema)
+      .meta({ description: 'List of enabled payment gateways for this estimation' })
+      .exactOptional(),
+    PoNumber: z
+      .string()
+      .meta({ description: 'Unique number generated by the buyer' })
+      .exactOptional(),
+    Status: z
+      .enum(['Draft', 'Accepted', 'Rejected'])
+      .meta({ description: 'Indicate the status of the estimation (paid/unpaid/overdue)' })
+      .exactOptional(),
+    Terms: z.string().meta({ description: 'Terms of agreement' }).exactOptional(),
+  })
+  .meta({ ref: 'EstimationCreateApiModel' })
+
+export type EstimationCreateApiModel = z.infer<typeof EstimationCreateApiModelSchema>
+
+export const EstimationDeleteApiModelSchema = z
+  .object({ Id: z.int32().meta({ description: 'Id of estimation to be deleted' }).exactOptional() })
+  .meta({ ref: 'EstimationDeleteApiModel' })
+
+export type EstimationDeleteApiModel = z.infer<typeof EstimationDeleteApiModelSchema>
+
+export const EstimationDetailsApiModelSchema = z
+  .object({
+    AccessToken: z
+      .string()
+      .meta({ description: 'Security access token used for accessing the estimation anonymously' })
+      .exactOptional(),
+    Client: ClientDetailsApiModelSchema.exactOptional(),
+    ClonedFromId: z
+      .int32()
+      .meta({ description: 'Indicate from which estimation this estimation has been cloned from' })
+      .exactOptional(),
+    Currency: CurrencyDetailsApiModelSchema.exactOptional(),
+    DiscountAmount: z
+      .number()
+      .meta({ description: 'Amount that goes as a discount' })
+      .exactOptional(),
+    ExpiresOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the estimation will be proclamed as due' })
+      .exactOptional(),
+    Id: z.int32().meta({ description: 'Estimation id' }).exactOptional(),
+    IssuedOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the estimation was issued' })
+      .exactOptional(),
+    Notes: z
+      .string()
+      .meta({ description: 'Internal note regarding the estimation' })
+      .exactOptional(),
+    Number: z.string().meta({ description: 'Unique estimation number' }).exactOptional(),
+    PoNumber: z
+      .string()
+      .meta({ description: 'Unique number generated by the buyer' })
+      .exactOptional(),
+    Status: z
+      .enum(['Draft', 'Accepted', 'Rejected'])
+      .meta({ description: 'Indicate the status of the estimation (paid/unpaid/overdue)' })
+      .exactOptional(),
+    SubTotalAmount: z
+      .number()
+      .meta({ description: 'Total amount of the estimation without tax' })
+      .exactOptional(),
+    TaxAmount: z.number().meta({ description: 'Amount that goes to the tax' }).exactOptional(),
+    Terms: z.string().meta({ description: 'Terms of agreement' }).exactOptional(),
+    TotalAmount: z
+      .number()
+      .meta({ description: 'Total amount of the estimation with tax' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'EstimationDetailsApiModel' })
+
+export type EstimationDetailsApiModel = z.infer<typeof EstimationDetailsApiModelSchema>
+
+export const EstimationItemApiModelSchema = z
+  .object({
+    Cost: z.number().meta({ description: 'Amount per unit' }).exactOptional(),
+    Description: z
+      .string()
+      .meta({ description: 'Additional description attached to the estimation item' })
+      .exactOptional(),
+    DiscountAmount: z
+      .number()
+      .meta({ description: 'Amount that goes as a discount' })
+      .exactOptional(),
+    DiscountPercentage: z
+      .number()
+      .meta({ description: 'Discount percentage for the overall amount' })
+      .exactOptional(),
+    Id: z.int32().meta({ description: 'Id of estimation item' }).exactOptional(),
+    Quantity: z
+      .number()
+      .meta({ description: 'Quantity in total used for the work type' })
+      .exactOptional(),
+    SubTotalAmount: z
+      .number()
+      .meta({ description: 'Sub-Total amount of the estimation item (Amount without tax)' })
+      .exactOptional(),
+    TaxAmount: z.number().meta({ description: 'Amount that goes to the tax' }).exactOptional(),
+    TaxId: z.int32().meta({ description: 'Tax applied on the item' }).exactOptional(),
+    TaxPercentage: z.number().meta({ description: 'Task percentage. Ex: 18%' }).exactOptional(),
+    TotalAmount: z
+      .number()
+      .meta({ description: 'Total amount of the estimation item' })
+      .exactOptional(),
+    WorkTypeId: z.int32().meta({ description: 'Work type (Name of the service)' }).exactOptional(),
+  })
+  .meta({ ref: 'EstimationItemApiModel' })
+
+export type EstimationItemApiModel = z.infer<typeof EstimationItemApiModelSchema>
+
+export const EstimationFullDetailsApiModelSchema = z
+  .object({
+    AccessToken: z
+      .string()
+      .meta({ description: 'Security access token used for accessing the estimation anonymously' })
+      .exactOptional(),
+    Activities: z
+      .array(EstimationActivityApiModelSchema)
+      .meta({ description: 'List of estimation activities. estimation audit log' })
+      .exactOptional(),
+    Attachments: z
+      .array(EstimationAttachmentApiModelSchema)
+      .meta({ description: 'List of estimation attachments' })
+      .exactOptional(),
+    Client: ClientDetailsApiModelSchema.exactOptional(),
+    ClonedFromId: z
+      .int32()
+      .meta({ description: 'Indicate from which estimation this estimation has been cloned from' })
+      .exactOptional(),
+    Currency: CurrencyDetailsApiModelSchema.exactOptional(),
+    DiscountAmount: z
+      .number()
+      .meta({ description: 'Amount that goes as a discount' })
+      .exactOptional(),
+    ExpiresOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the estimation will be proclamed as due' })
+      .exactOptional(),
+    Id: z.int32().meta({ description: 'Estimation id' }).exactOptional(),
+    IssuedOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the estimation was issued' })
+      .exactOptional(),
+    Items: z
+      .array(EstimationItemApiModelSchema)
+      .meta({ description: 'List of estimation items' })
+      .exactOptional(),
+    Notes: z
+      .string()
+      .meta({ description: 'Internal note regarding the estimation' })
+      .exactOptional(),
+    Number: z.string().meta({ description: 'Unique estimation number' }).exactOptional(),
+    PaymentGateways: z
+      .array(EstimationGatewayApiModelSchema)
+      .meta({ description: 'List of enabled payment gateways for this estimation' })
+      .exactOptional(),
+    PoNumber: z
+      .string()
+      .meta({ description: 'Unique number generated by the buyer' })
+      .exactOptional(),
+    Status: z
+      .enum(['Draft', 'Accepted', 'Rejected'])
+      .meta({ description: 'Indicate the status of the estimation (paid/unpaid/overdue)' })
+      .exactOptional(),
+    SubTotalAmount: z
+      .number()
+      .meta({ description: 'Total amount of the estimation without tax' })
+      .exactOptional(),
+    TaxAmount: z.number().meta({ description: 'Amount that goes to the tax' }).exactOptional(),
+    Terms: z.string().meta({ description: 'Terms of agreement' }).exactOptional(),
+    TotalAmount: z
+      .number()
+      .meta({ description: 'Total amount of the estimation with tax' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'EstimationFullDetailsApiModel' })
+
+export type EstimationFullDetailsApiModel = z.infer<typeof EstimationFullDetailsApiModelSchema>
+
+export const EstimationUpdateAttachmentApiModelSchema = z
+  .object({
+    Id: z.int32().meta({ description: 'Id of estimation attachment' }).exactOptional(),
+    Link: z.string().meta({ description: 'Link to the file' }).exactOptional(),
+    ObfuscatedFileName: z
+      .string()
+      .meta({ description: 'Hashed file name to avoid url wildguessing' })
+      .exactOptional(),
+    OriginalFileName: z.string().meta({ description: 'Name of the file' }).exactOptional(),
+    Size: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'File size number in bytes' })
+      .exactOptional(),
+    Type: z
+      .enum(['External', 'Uploaded'])
+      .meta({ description: 'Type of the link (Attached or external)' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'EstimationUpdateAttachmentApiModel' })
+
+export type EstimationUpdateAttachmentApiModel = z.infer<
+  typeof EstimationUpdateAttachmentApiModelSchema
+>
+
+export const EstimationUpdateItemApiModelSchema = z
+  .object({
+    Cost: z.number().meta({ description: 'Amount per unit' }).exactOptional(),
+    Description: z
+      .string()
+      .meta({ description: 'Additional description attached to the estimation item' })
+      .exactOptional(),
+    DiscountPercentage: z
+      .number()
+      .meta({ description: 'Discount percentage for the overall amount' })
+      .exactOptional(),
+    Id: z.int32().meta({ description: 'Id of estimation item' }).exactOptional(),
+    Quantity: z
+      .number()
+      .meta({ description: 'Quantity in total used for the work type' })
+      .exactOptional(),
+    TaxId: z.int32().meta({ description: 'Tax applied on the item' }).exactOptional(),
+    TaxPercentage: z.number().meta({ description: 'Task percentage. Ex: 18%' }).exactOptional(),
+    WorkTypeId: z.int32().meta({ description: 'Work type (Name of the service)' }).exactOptional(),
+  })
+  .meta({ ref: 'EstimationUpdateItemApiModel' })
+
+export type EstimationUpdateItemApiModel = z.infer<typeof EstimationUpdateItemApiModelSchema>
+
+export const EstimationUpdateApiModelSchema = z
+  .object({
+    Attachments: z
+      .array(EstimationUpdateAttachmentApiModelSchema)
+      .meta({ description: 'List of estimation attachments' })
+      .exactOptional(),
+    ClientId: z
+      .int32()
+      .meta({ description: 'The client to whom this estimation is assigned' })
+      .exactOptional(),
+    ClonedFromId: z
+      .int32()
+      .meta({ description: 'Indicate from which estimation this estimation has been cloned from' })
+      .exactOptional(),
+    CurrencyId: z
+      .int32()
+      .meta({ description: 'Id of the currency for the estimation amounts' })
+      .exactOptional(),
+    ExpiresOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the estimation will be proclamed as due' })
+      .exactOptional(),
+    Id: z.int32().meta({ description: 'estimation id' }).exactOptional(),
+    IssuedOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the estimation was issued' })
+      .exactOptional(),
+    Items: z
+      .array(EstimationUpdateItemApiModelSchema)
+      .meta({ description: 'List of estimation items' })
+      .exactOptional(),
+    Notes: z
+      .string()
+      .meta({ description: 'Internal note regarding the estimation' })
+      .exactOptional(),
+    Number: z.string().meta({ description: 'Unique estimation number' }).exactOptional(),
+    PaymentGateways: z
+      .array(EstimationGatewayApiModelSchema)
+      .meta({ description: 'List of enabled payment gateways for this estimation' })
+      .exactOptional(),
+    PoNumber: z
+      .string()
+      .meta({ description: 'Unique number generated by the buyer' })
+      .exactOptional(),
+    Status: z
+      .enum(['Draft', 'Accepted', 'Rejected'])
+      .meta({ description: 'Indicate the status of the estimation (paid/unpaid/overdue)' })
+      .exactOptional(),
+    Terms: z.string().meta({ description: 'Terms of agreement' }).exactOptional(),
+  })
+  .meta({ ref: 'EstimationUpdateApiModel' })
+
+export type EstimationUpdateApiModel = z.infer<typeof EstimationUpdateApiModelSchema>
+
+export const EstimationUriApiModelSchema = z
+  .object({
+    Link: z.string().meta({ description: 'Unique link to the estimation' }).exactOptional(),
+  })
+  .meta({ ref: 'EstimationUriApiModel' })
+
+export type EstimationUriApiModel = z.infer<typeof EstimationUriApiModelSchema>
+
+export const ExternalConnectionSchema = z
+  .object({
+    AccessToken: z.string().exactOptional(),
+    AccessTokenSecret: z.string().exactOptional(),
+    Data: z.string().exactOptional(),
+    ExpiresOn: z.iso.datetime({ offset: true }).exactOptional(),
+    ExternalUserId: z.string().exactOptional(),
+    ExternalUsername: z.string().exactOptional(),
+    Id: z.int32().exactOptional(),
+    Provider: z.string().exactOptional(),
+    UserId: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'ExternalConnection' })
+
+export type ExternalConnection = z.infer<typeof ExternalConnectionSchema>
+
+export const IErrorInfoSchema = z
+  .object({
+    Code: z.string().meta({ readOnly: true }).exactOptional(),
+    FaultMessage: z.string().meta({ readOnly: true }).exactOptional(),
+    Group: z.string().meta({ readOnly: true }).exactOptional(),
+    UserVisibleMessage: z.string().meta({ readOnly: true }).exactOptional(),
+  })
+  .meta({ ref: 'IErrorInfo' })
+
+export type IErrorInfo = z.infer<typeof IErrorInfoSchema>
+
+export const InvoiceAttachmentSchema = z
+  .object({
+    Id: z.int32().exactOptional(),
+    InvoiceId: z.int32().exactOptional(),
+    Link: z.string().exactOptional(),
+    ObfuscatedFileName: z.string().exactOptional(),
+    OriginalFileName: z.string().exactOptional(),
+    Size: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .exactOptional(),
+    Type: z.enum(['External', 'Uploaded']).exactOptional(),
+  })
+  .meta({ ref: 'InvoiceAttachment' })
+
+export type InvoiceAttachment = z.infer<typeof InvoiceAttachmentSchema>
+
+export const InvoiceItemSchema = z
+  .object({
+    Cost: z.number().exactOptional(),
+    Description: z.string().exactOptional(),
+    DiscountAmount: z.number().exactOptional(),
+    DiscountPercentage: z.number().exactOptional(),
+    Id: z.int32().exactOptional(),
+    InvoiceId: z.int32().exactOptional(),
+    Quantity: z.number().exactOptional(),
+    SubTotalAmount: z.number().exactOptional(),
+    TaxAmount: z.number().exactOptional(),
+    TaxId: z.int32().exactOptional(),
+    TaxPercentage: z.number().exactOptional(),
+    TotalAmount: z.number().exactOptional(),
+    WorkTypeId: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'InvoiceItem' })
+
+export type InvoiceItem = z.infer<typeof InvoiceItemSchema>
+
+export const PaymentGatewayForInvoiceSchema = z
+  .object({ Id: z.int32().exactOptional(), Name: z.string().exactOptional() })
+  .meta({ ref: 'PaymentGatewayForInvoice' })
+
+export type PaymentGatewayForInvoice = z.infer<typeof PaymentGatewayForInvoiceSchema>
+
+type InvoiceType = {
+  AccessToken?: string
+  Activities?: z.infer<typeof ActivitySchema>[]
+  Attachments?: z.infer<typeof InvoiceAttachmentSchema>[]
+  ClientId?: number
+  ClonedFromId?: number
+  CurrencyId?: number
+  DiscountAmount?: number
+  Duedate?: string
+  EnablePartialPayments?: boolean
+  EstimationId?: number
+  Id?: number
+  InvoiceCategoryId?: number
+  IsDigitallySigned?: boolean
+  IssuedOn?: string
+  Items?: z.infer<typeof InvoiceItemSchema>[]
+  Notes?: string
+  Number?: string
+  OrderId?: number
+  PaymentGateways?: z.infer<typeof PaymentGatewayForInvoiceSchema>[]
+  PaymentLinkId?: number
+  Payments?: z.infer<typeof PaymentSchema>[]
+  PoNumber?: string
+  RecurringProfileId?: number
+  ShouldSendReminders?: boolean
+  Status?: 'Draft' | 'Paid' | 'Unpaid' | 'Overdue' | 'Void'
+  SubTotalAmount?: number
+  TaxAmount?: number
+  Terms?: string
+  TotalAmount?: number
+  UserId?: number
+}
+
+export const InvoiceSchema: z.ZodType<InvoiceType> = z
+  .object({
+    AccessToken: z.string().exactOptional(),
+    Activities: z.array(ActivitySchema).exactOptional(),
+    Attachments: z.array(InvoiceAttachmentSchema).exactOptional(),
+    ClientId: z.int32().exactOptional(),
+    ClonedFromId: z.int32().exactOptional(),
+    CurrencyId: z.int32().exactOptional(),
+    DiscountAmount: z.number().exactOptional(),
+    Duedate: z.iso.datetime({ offset: true }).exactOptional(),
+    EnablePartialPayments: z.boolean().exactOptional(),
+    EstimationId: z.int32().exactOptional(),
+    Id: z.int32().exactOptional(),
+    InvoiceCategoryId: z.int32().exactOptional(),
+    IsDigitallySigned: z.boolean().exactOptional(),
+    IssuedOn: z.iso.datetime({ offset: true }).exactOptional(),
+    Items: z.array(InvoiceItemSchema).exactOptional(),
+    Notes: z.string().exactOptional(),
+    Number: z.string().exactOptional(),
+    OrderId: z.int32().exactOptional(),
+    PaymentGateways: z.array(PaymentGatewayForInvoiceSchema).exactOptional(),
+    PaymentLinkId: z.int32().exactOptional(),
+    Payments: z.array(z.lazy(() => PaymentSchema)).exactOptional(),
+    PoNumber: z.string().exactOptional(),
+    RecurringProfileId: z.int32().exactOptional(),
+    ShouldSendReminders: z.boolean().exactOptional(),
+    Status: z.enum(['Draft', 'Paid', 'Unpaid', 'Overdue', 'Void']).exactOptional(),
+    SubTotalAmount: z.number().exactOptional(),
+    TaxAmount: z.number().exactOptional(),
+    Terms: z.string().exactOptional(),
+    TotalAmount: z.number().exactOptional(),
+    UserId: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'Invoice' })
+
+export type Invoice = z.infer<typeof InvoiceSchema>
+
+type PaymentType = {
+  Amount?: number
+  Id?: number
+  Invoice?: z.infer<typeof InvoiceSchema>
+  InvoiceId?: number
+  IsAutomatic?: boolean
+  Note?: string
+  PaidOn?: string
+  ReferenceId?: string
+  Type?:
+    | 'Other'
+    | 'Paypal'
+    | 'Stripe'
+    | 'Payoneer'
+    | 'Bank'
+    | 'Cash'
+    | 'Cheque'
+    | 'Ach'
+    | 'Sepa'
+    | 'Square'
+    | 'KlikAndPay'
+    | 'Razorpay'
+    | 'Wepay'
+    | 'Halkbank'
+    | 'TwoCheckout'
+    | 'PaymentWall'
+    | 'BamboraEU'
+    | 'BamboraNA'
+    | 'Nlb'
+    | 'AuthorizeNet'
+    | 'Braintree'
+}
+
+export const PaymentSchema: z.ZodType<PaymentType> = z
+  .object({
+    Amount: z.number().exactOptional(),
+    Id: z.int32().exactOptional(),
+    Invoice: z.lazy(() => InvoiceSchema).exactOptional(),
+    InvoiceId: z.int32().exactOptional(),
+    IsAutomatic: z.boolean().exactOptional(),
+    Note: z.string().exactOptional(),
+    PaidOn: z.iso.datetime({ offset: true }).exactOptional(),
+    ReferenceId: z.string().exactOptional(),
+    Type: z
+      .enum([
+        'Other',
+        'Paypal',
+        'Stripe',
+        'Payoneer',
+        'Bank',
+        'Cash',
+        'Cheque',
+        'Ach',
+        'Sepa',
+        'Square',
+        'KlikAndPay',
+        'Razorpay',
+        'Wepay',
+        'Halkbank',
+        'TwoCheckout',
+        'PaymentWall',
+        'BamboraEU',
+        'BamboraNA',
+        'Nlb',
+        'AuthorizeNet',
+        'Braintree',
+      ])
+      .exactOptional(),
+  })
+  .meta({ ref: 'Payment' })
+
+export type Payment = z.infer<typeof PaymentSchema>
+
+export const InvoiceActivityApiModelSchema = z
+  .object({
+    Id: z.int32().meta({ description: 'Id of invoice activity' }).exactOptional(),
+    InvoiceNumber: z
+      .string()
+      .meta({ description: 'Indicates to which invoice this activity refers to' })
+      .exactOptional(),
+    Link: z
+      .string()
+      .meta({
+        description:
+          'Url which point out to a certain activity action. Ex: Click to view the payment',
+      })
+      .exactOptional(),
+    Message: z
+      .string()
+      .meta({ description: 'Message associated with the activity' })
+      .exactOptional(),
+    Type: z
+      .enum([
+        'Created',
+        'Draft',
+        'Cloned',
+        'SentViaEmail',
+        'SentViaSms',
+        'SentReminderViaEmail',
+        'SentReminderViaSms',
+        'Opened',
+        'Viewed',
+        'Rejected',
+        'Updated',
+        'Paid',
+        'Unpaid',
+        'Overdue',
+        'NewManualPayment',
+        'NewPaymentWithPaypal',
+        'NewPaymentWithStripe',
+        'NewPaymentWithPayoneer',
+        'SentToAccountant',
+        'DownloadedAsPdf',
+        'MarkAsPaidByTheClient',
+        'OpenedAttachment',
+        'NewPaymentWithSquare',
+        'NewPaymentWithKlikAndPay',
+        'NewPaymentWithRazorpay',
+        'NewPaymentWithWepay',
+        'NewPaymentWithHalkbank',
+        'ChangeStatus',
+        'OrderUpdated',
+        'OrderCreated',
+        'NewPaymentWithTwoCheckout',
+        'NewPaymentWithPaymentWall',
+        'NewPaymentWithBamboraEU',
+        'NewPaymentWithBamboraNA',
+        'Void',
+        'NewPaymentWithNlb',
+        'NewPaymentWithAuthorizeNet',
+        'NewPaymentWithBraintree',
+        'EstimationCreated',
+        'EstimationDraft',
+        'EstimationCloned',
+        'EstimationSentViaEmail',
+        'EstimationOpened',
+        'EstimationViewed',
+        'EstimationAccepted',
+        'EstimationRejected',
+        'EstimationUpdated',
+        'EstimationDownloadedAsPdf',
+        'InvoiceDigitallySigned',
+      ])
+      .meta({ description: 'Type of the activity' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'InvoiceActivityApiModel' })
+
+export type InvoiceActivityApiModel = z.infer<typeof InvoiceActivityApiModelSchema>
+
+export const InvoiceAttachmentApiModelSchema = z
+  .object({
+    Id: z.int32().meta({ description: 'Id of invoice attachment' }).exactOptional(),
+    Link: z.string().meta({ description: 'Link to the file' }).exactOptional(),
+    ObfuscatedFileName: z
+      .string()
+      .meta({ description: 'Hashed file name to avoid url wildguessing' })
+      .exactOptional(),
+    OriginalFileName: z.string().meta({ description: 'Name of the file' }).exactOptional(),
+    Size: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'File size number in bytes' })
+      .exactOptional(),
+    Type: z
+      .enum(['External', 'Uploaded'])
+      .meta({ description: 'Type of the link (Attached or external)' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'InvoiceAttachmentApiModel' })
+
+export type InvoiceAttachmentApiModel = z.infer<typeof InvoiceAttachmentApiModelSchema>
+
+export const InvoiceCategoryApiModelSchema = z
+  .object({
+    Id: z.int32().meta({ description: 'Entity id' }).exactOptional(),
+    Name: z.string().meta({ description: 'Category name' }).exactOptional(),
+  })
+  .meta({ ref: 'InvoiceCategoryApiModel' })
+
+export type InvoiceCategoryApiModel = z.infer<typeof InvoiceCategoryApiModelSchema>
+
+export const InvoiceCategoryCreateApiModelSchema = z
+  .object({ Name: z.string().meta({ description: 'Category name' }).exactOptional() })
+  .meta({ ref: 'InvoiceCategoryCreateApiModel' })
+
+export type InvoiceCategoryCreateApiModel = z.infer<typeof InvoiceCategoryCreateApiModelSchema>
+
+export const InvoiceCategoryDeleteApiModelSchema = z
+  .object({ Id: z.int32().exactOptional() })
+  .meta({ ref: 'InvoiceCategoryDeleteApiModel' })
+
+export type InvoiceCategoryDeleteApiModel = z.infer<typeof InvoiceCategoryDeleteApiModelSchema>
+
+export const InvoiceCategoryUpdateApiModelSchema = z
+  .object({
+    Id: z.int32().meta({ description: 'Entity id' }).exactOptional(),
+    Name: z.string().meta({ description: 'Category name' }).exactOptional(),
+  })
+  .meta({ ref: 'InvoiceCategoryUpdateApiModel' })
+
+export type InvoiceCategoryUpdateApiModel = z.infer<typeof InvoiceCategoryUpdateApiModelSchema>
+
+export const InvoiceCreateAttachmentApiModelSchema = z
+  .object({
+    Link: z.string().meta({ description: 'Link to the file' }).exactOptional(),
+    ObfuscatedFileName: z
+      .string()
+      .meta({ description: 'Hashed file name to avoid url wildguessing' })
+      .exactOptional(),
+    OriginalFileName: z.string().meta({ description: 'Name of the file' }).exactOptional(),
+    Size: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'File size number in bytes' })
+      .exactOptional(),
+    Type: z
+      .enum(['External', 'Uploaded'])
+      .meta({ description: 'Type of the link (Attached or external)' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'InvoiceCreateAttachmentApiModel' })
+
+export type InvoiceCreateAttachmentApiModel = z.infer<typeof InvoiceCreateAttachmentApiModelSchema>
+
+export const InvoiceCreateItemApiModelSchema = z
+  .object({
+    Cost: z.number().meta({ description: 'Amount per unit' }).exactOptional(),
+    Description: z
+      .string()
+      .meta({ description: 'Additional description attached to the invoice item' })
+      .exactOptional(),
+    DiscountPercentage: z
+      .number()
+      .meta({ description: 'Discount percentage for the overall amount' })
+      .exactOptional(),
+    Quantity: z
+      .number()
+      .meta({ description: 'Quantity in total used for the work type' })
+      .exactOptional(),
+    TaxId: z.int32().meta({ description: 'Tax applied on the item' }).exactOptional(),
+    TaxPercentage: z.number().meta({ description: 'Task percentage. Ex: 18%' }).exactOptional(),
+    WorkTypeId: z.int32().meta({ description: 'Work type (Name of the service)' }).exactOptional(),
+  })
+  .meta({ ref: 'InvoiceCreateItemApiModel' })
+
+export type InvoiceCreateItemApiModel = z.infer<typeof InvoiceCreateItemApiModelSchema>
+
+export const InvoiceGatewayApiModelSchema = z
+  .object({ Name: z.string().meta({ description: 'Name of the payment gateway' }).exactOptional() })
+  .meta({ ref: 'InvoiceGatewayApiModel' })
+
+export type InvoiceGatewayApiModel = z.infer<typeof InvoiceGatewayApiModelSchema>
+
+export const InvoiceRecurringApiModelSchema = z
+  .object({
+    DayOfMonth: z
+      .int32()
+      .meta({ description: 'Day of month when the recurrance should happen' })
+      .exactOptional(),
+    DayOfWeek: z
+      .enum(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])
+      .meta({ description: 'Day when the recurrance should happen' })
+      .exactOptional(),
+    DueDateInDays: z
+      .int32()
+      .meta({
+        description: 'Total number of days for the client to pay the invoice after issuing it',
+      })
+      .exactOptional(),
+    EndOfRecurrance: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indcate the date when the recurrance should stop' })
+      .exactOptional(),
+    Month: z
+      .int32()
+      .meta({ description: 'Month when the recurrance should happen' })
+      .exactOptional(),
+    RecurrancePattern: z
+      .enum(['Daily', 'Weekly', 'Monthly', 'Yearly'])
+      .meta({ description: 'How often the recurrance occurs' })
+      .exactOptional(),
+    RecurranceValue: z
+      .int32()
+      .meta({ description: 'Recurring every [value] RecurrancePattern\r\nEx: Recur every 1 week' })
+      .exactOptional(),
+    StartOfRecurrance: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indcate the date when the recurrance has started' })
+      .exactOptional(),
+    Status: z
+      .enum(['Pending', 'Active', 'Cancelled', 'Finished'])
+      .meta({ description: 'The status of the recurrance' })
+      .exactOptional(),
+    Title: z
+      .string()
+      .meta({
+        description:
+          'Title of the recurring profile. \r\nEx: BRAND PACKAGE - 2017-08-16 - 2018-08-16',
+      })
+      .exactOptional(),
+  })
+  .meta({ description: 'Definition of invoice recurring profile' })
+  .meta({ ref: 'InvoiceRecurringApiModel' })
+
+export type InvoiceRecurringApiModel = z.infer<typeof InvoiceRecurringApiModelSchema>
+
+export const InvoiceCreateApiModelSchema = z
+  .object({
+    Attachments: z
+      .array(InvoiceCreateAttachmentApiModelSchema)
+      .meta({ description: 'List of invoice attachments' })
+      .exactOptional(),
+    ClientId: z
+      .int32()
+      .meta({ description: 'The client to whom this invoice is assigned' })
+      .exactOptional(),
+    ClonedFromId: z
+      .int32()
+      .meta({ description: 'Indicate from which invoice this invoice has been cloned from' })
+      .exactOptional(),
+    CurrencyId: z
+      .int32()
+      .meta({ description: 'Id of the currency for the invoice amounts' })
+      .exactOptional(),
+    Duedate: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the invoice will be proclamed as due' })
+      .exactOptional(),
+    InvoiceCategoryId: z
+      .int32()
+      .meta({ description: 'Hold the id of the invoice category' })
+      .exactOptional(),
+    IssuedOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the invoice was issued' })
+      .exactOptional(),
+    Items: z
+      .array(InvoiceCreateItemApiModelSchema)
+      .meta({ description: 'List of invoice items' })
+      .exactOptional(),
+    Notes: z.string().meta({ description: 'Internal note regarding the invoice' }).exactOptional(),
+    Number: z.string().meta({ description: 'Unique invoice number' }).exactOptional(),
+    PaymentGateways: z
+      .array(InvoiceGatewayApiModelSchema)
+      .meta({ description: 'List of enabled payment gateways for this invoice' })
+      .exactOptional(),
+    PoNumber: z
+      .string()
+      .meta({ description: 'Unique number generated by the buyer' })
+      .exactOptional(),
+    RecurringProfile: InvoiceRecurringApiModelSchema.exactOptional(),
+    RecurringProfileId: z
+      .int32()
+      .meta({ description: 'Hold the id of the recurring profile' })
+      .exactOptional(),
+    ShouldSendReminders: z
+      .boolean()
+      .meta({ description: 'Should send email reminders to client?' })
+      .exactOptional(),
+    Status: z
+      .enum(['Draft', 'Paid', 'Unpaid', 'Overdue', 'Void'])
+      .meta({ description: 'Indicate the status of the invoice (paid/unpaid/overdue)' })
+      .exactOptional(),
+    Terms: z.string().meta({ description: 'Terms of agreement' }).exactOptional(),
+  })
+  .meta({ ref: 'InvoiceCreateApiModel' })
+
+export type InvoiceCreateApiModel = z.infer<typeof InvoiceCreateApiModelSchema>
+
+export const InvoiceDeleteApiModelSchema = z
+  .object({ Id: z.int32().meta({ description: 'Id of invoice to be deleted' }).exactOptional() })
+  .meta({ ref: 'InvoiceDeleteApiModel' })
+
+export type InvoiceDeleteApiModel = z.infer<typeof InvoiceDeleteApiModelSchema>
+
+export const InvoiceDetailsApiModelSchema = z
+  .object({
+    AccessToken: z
+      .string()
+      .meta({ description: 'Security access token used for accessing the invoice anonymously' })
+      .exactOptional(),
+    Client: ClientDetailsApiModelSchema.exactOptional(),
+    ClonedFromId: z
+      .int32()
+      .meta({ description: 'Indicate from which invoice this invoice has been cloned from' })
+      .exactOptional(),
+    Currency: CurrencyDetailsApiModelSchema.exactOptional(),
+    DiscountAmount: z
+      .number()
+      .meta({ description: 'Amount that goes as a discount' })
+      .exactOptional(),
+    Duedate: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the invoice will be proclamed as due' })
+      .exactOptional(),
+    EnablePartialPayments: z
+      .boolean()
+      .meta({
+        description: 'Indicate that the invoice allows the user to pay the invoice partially',
+      })
+      .exactOptional(),
+    Id: z.int32().meta({ description: 'Invoice id' }).exactOptional(),
+    InvoiceCategoryId: z
+      .int32()
+      .meta({ description: 'Hold the id of the invoice category' })
+      .exactOptional(),
+    IssuedOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the invoice was issued' })
+      .exactOptional(),
+    Notes: z.string().meta({ description: 'Internal note regarding the invoice' }).exactOptional(),
+    Number: z.string().meta({ description: 'Unique invoice number' }).exactOptional(),
+    PoNumber: z
+      .string()
+      .meta({ description: 'Unique number generated by the buyer' })
+      .exactOptional(),
+    RecurringProfile: InvoiceRecurringApiModelSchema.exactOptional(),
+    RecurringProfileId: z
+      .int32()
+      .meta({ description: 'Hold the id of the recurring profile' })
+      .exactOptional(),
+    ShouldSendReminders: z
+      .boolean()
+      .meta({ description: 'Should send email reminders to client?' })
+      .exactOptional(),
+    Status: z
+      .enum(['Draft', 'Paid', 'Unpaid', 'Overdue', 'Void'])
+      .meta({ description: 'Indicate the status of the invoice (paid/unpaid/overdue)' })
+      .exactOptional(),
+    SubTotalAmount: z
+      .number()
+      .meta({ description: 'Total amount of the invoice without tax' })
+      .exactOptional(),
+    TaxAmount: z.number().meta({ description: 'Amount that goes to the tax' }).exactOptional(),
+    Terms: z.string().meta({ description: 'Terms of agreement' }).exactOptional(),
+    TotalAmount: z
+      .number()
+      .meta({ description: 'Total amount of the invoice with tax' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'InvoiceDetailsApiModel' })
+
+export type InvoiceDetailsApiModel = z.infer<typeof InvoiceDetailsApiModelSchema>
+
+export const InvoiceItemApiModelSchema = z
+  .object({
+    Cost: z.number().meta({ description: 'Amount per unit' }).exactOptional(),
+    Description: z
+      .string()
+      .meta({ description: 'Additional description attached to the invoice item' })
+      .exactOptional(),
+    DiscountAmount: z
+      .number()
+      .meta({ description: 'Amount that goes as a discount' })
+      .exactOptional(),
+    DiscountPercentage: z
+      .number()
+      .meta({ description: 'Discount percentage for the overall amount' })
+      .exactOptional(),
+    Id: z.int32().meta({ description: 'Id of invoice item' }).exactOptional(),
+    Quantity: z
+      .number()
+      .meta({ description: 'Quantity in total used for the work type' })
+      .exactOptional(),
+    SubTotalAmount: z
+      .number()
+      .meta({ description: 'Sub-Total amount of the invoice item (Amount without tax)' })
+      .exactOptional(),
+    TaxAmount: z.number().meta({ description: 'Amount that goes to the tax' }).exactOptional(),
+    TaxId: z.int32().meta({ description: 'Tax applied on the item' }).exactOptional(),
+    TaxPercentage: z.number().meta({ description: 'Task percentage. Ex: 18%' }).exactOptional(),
+    TotalAmount: z
+      .number()
+      .meta({ description: 'Total amount of the invoice item' })
+      .exactOptional(),
+    WorkTypeId: z.int32().meta({ description: 'Work type (Name of the service)' }).exactOptional(),
+  })
+  .meta({ ref: 'InvoiceItemApiModel' })
+
+export type InvoiceItemApiModel = z.infer<typeof InvoiceItemApiModelSchema>
+
+export const InvoicePaymentApiModelSchema = z
+  .object({
+    Amount: z.number().meta({ description: 'Total amount of the payment' }).exactOptional(),
+    Id: z.int32().meta({ description: 'Id of invoice payment' }).exactOptional(),
+    IsAutomatic: z
+      .boolean()
+      .meta({ description: 'Indicate if the payment is automatic or manual' })
+      .exactOptional(),
+    Note: z.string().meta({ description: 'Internal payment note' }).exactOptional(),
+    PaidOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'When the payment was done by the client' })
+      .exactOptional(),
+    ReferenceId: z.string().meta({ description: 'Id of the payment' }).exactOptional(),
+    Type: z
+      .enum([
+        'Other',
+        'Paypal',
+        'Stripe',
+        'Payoneer',
+        'Bank',
+        'Cash',
+        'Cheque',
+        'Ach',
+        'Sepa',
+        'Square',
+        'KlikAndPay',
+        'Razorpay',
+        'Wepay',
+        'Halkbank',
+        'TwoCheckout',
+        'PaymentWall',
+        'BamboraEU',
+        'BamboraNA',
+        'Nlb',
+        'AuthorizeNet',
+        'Braintree',
+      ])
+      .meta({ description: 'Type of payment' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'InvoicePaymentApiModel' })
+
+export type InvoicePaymentApiModel = z.infer<typeof InvoicePaymentApiModelSchema>
+
+export const InvoiceFullDetailsApiModelSchema = z
+  .object({
+    AccessToken: z
+      .string()
+      .meta({ description: 'Security access token used for accessing the invoice anonymously' })
+      .exactOptional(),
+    Activities: z
+      .array(InvoiceActivityApiModelSchema)
+      .meta({ description: 'List of invoice activities. Invoice audit log' })
+      .exactOptional(),
+    Attachments: z
+      .array(InvoiceAttachmentApiModelSchema)
+      .meta({ description: 'List of invoice attachments' })
+      .exactOptional(),
+    Client: ClientDetailsApiModelSchema.exactOptional(),
+    ClonedFromId: z
+      .int32()
+      .meta({ description: 'Indicate from which invoice this invoice has been cloned from' })
+      .exactOptional(),
+    Currency: CurrencyDetailsApiModelSchema.exactOptional(),
+    DiscountAmount: z
+      .number()
+      .meta({ description: 'Amount that goes as a discount' })
+      .exactOptional(),
+    Duedate: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the invoice will be proclamed as due' })
+      .exactOptional(),
+    EnablePartialPayments: z
+      .boolean()
+      .meta({
+        description: 'Indicate that the invoice allows the user to pay the invoice partially',
+      })
+      .exactOptional(),
+    Id: z.int32().meta({ description: 'Invoice id' }).exactOptional(),
+    InvoiceCategoryId: z
+      .int32()
+      .meta({ description: 'Hold the id of the invoice category' })
+      .exactOptional(),
+    IssuedOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the invoice was issued' })
+      .exactOptional(),
+    Items: z
+      .array(InvoiceItemApiModelSchema)
+      .meta({ description: 'List of invoice items' })
+      .exactOptional(),
+    Notes: z.string().meta({ description: 'Internal note regarding the invoice' }).exactOptional(),
+    Number: z.string().meta({ description: 'Unique invoice number' }).exactOptional(),
+    PaymentGateways: z
+      .array(InvoiceGatewayApiModelSchema)
+      .meta({ description: 'List of enabled payment gateways for this invoice' })
+      .exactOptional(),
+    Payments: z
+      .array(InvoicePaymentApiModelSchema)
+      .meta({ description: 'List of invoice payments' })
+      .exactOptional(),
+    PoNumber: z
+      .string()
+      .meta({ description: 'Unique number generated by the buyer' })
+      .exactOptional(),
+    RecurringProfile: InvoiceRecurringApiModelSchema.exactOptional(),
+    RecurringProfileId: z
+      .int32()
+      .meta({ description: 'Hold the id of the recurring profile' })
+      .exactOptional(),
+    ShouldSendReminders: z
+      .boolean()
+      .meta({ description: 'Should send email reminders to client?' })
+      .exactOptional(),
+    Status: z
+      .enum(['Draft', 'Paid', 'Unpaid', 'Overdue', 'Void'])
+      .meta({ description: 'Indicate the status of the invoice (paid/unpaid/overdue)' })
+      .exactOptional(),
+    SubTotalAmount: z
+      .number()
+      .meta({ description: 'Total amount of the invoice without tax' })
+      .exactOptional(),
+    TaxAmount: z.number().meta({ description: 'Amount that goes to the tax' }).exactOptional(),
+    Terms: z.string().meta({ description: 'Terms of agreement' }).exactOptional(),
+    TotalAmount: z
+      .number()
+      .meta({ description: 'Total amount of the invoice with tax' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'InvoiceFullDetailsApiModel' })
+
+export type InvoiceFullDetailsApiModel = z.infer<typeof InvoiceFullDetailsApiModelSchema>
+
+export const InvoiceMessageSchema = z
+  .object({
+    AttachPdf: z.boolean().exactOptional(),
+    Id: z.int32().exactOptional(),
+    InvoiceId: z.int32().exactOptional(),
+    Message: z.string().exactOptional(),
+    SendToSelf: z.boolean().exactOptional(),
+    Subject: z.string().exactOptional(),
+    Type: z.enum(['SendInvoice', 'SendInvoiceReminder']).exactOptional(),
+  })
+  .meta({ ref: 'InvoiceMessage' })
+
+export type InvoiceMessage = z.infer<typeof InvoiceMessageSchema>
+
+export const InvoiceUpdateAttachmentApiModelSchema = z
+  .object({
+    Id: z.int32().meta({ description: 'Id of invoice attachment' }).exactOptional(),
+    Link: z.string().meta({ description: 'Link to the file' }).exactOptional(),
+    ObfuscatedFileName: z
+      .string()
+      .meta({ description: 'Hashed file name to avoid url wildguessing' })
+      .exactOptional(),
+    OriginalFileName: z.string().meta({ description: 'Name of the file' }).exactOptional(),
+    Size: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'File size number in bytes' })
+      .exactOptional(),
+    Type: z
+      .enum(['External', 'Uploaded'])
+      .meta({ description: 'Type of the link (Attached or external)' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'InvoiceUpdateAttachmentApiModel' })
+
+export type InvoiceUpdateAttachmentApiModel = z.infer<typeof InvoiceUpdateAttachmentApiModelSchema>
+
+export const InvoiceUpdateItemApiModelSchema = z
+  .object({
+    Cost: z.number().meta({ description: 'Amount per unit' }).exactOptional(),
+    Description: z
+      .string()
+      .meta({ description: 'Additional description attached to the invoice item' })
+      .exactOptional(),
+    DiscountPercentage: z
+      .number()
+      .meta({ description: 'Discount percentage for the overall amount' })
+      .exactOptional(),
+    Id: z.int32().meta({ description: 'Id of invoice item' }).exactOptional(),
+    Quantity: z
+      .number()
+      .meta({ description: 'Quantity in total used for the work type' })
+      .exactOptional(),
+    TaxId: z.int32().meta({ description: 'Tax applied on the item' }).exactOptional(),
+    TaxPercentage: z.number().meta({ description: 'Task percentage. Ex: 18%' }).exactOptional(),
+    WorkTypeId: z.int32().meta({ description: 'Work type (Name of the service)' }).exactOptional(),
+  })
+  .meta({ ref: 'InvoiceUpdateItemApiModel' })
+
+export type InvoiceUpdateItemApiModel = z.infer<typeof InvoiceUpdateItemApiModelSchema>
+
+export const InvoiceUpdateApiModelSchema = z
+  .object({
+    Attachments: z
+      .array(InvoiceUpdateAttachmentApiModelSchema)
+      .meta({ description: 'List of invoice attachments' })
+      .exactOptional(),
+    ClientId: z
+      .int32()
+      .meta({ description: 'The client to whom this invoice is assigned' })
+      .exactOptional(),
+    ClonedFromId: z
+      .int32()
+      .meta({ description: 'Indicate from which invoice this invoice has been cloned from' })
+      .exactOptional(),
+    CurrencyId: z
+      .int32()
+      .meta({ description: 'Id of the currency for the invoice amounts' })
+      .exactOptional(),
+    Duedate: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the invoice will be proclamed as due' })
+      .exactOptional(),
+    Id: z.int32().meta({ description: 'Invoice id' }).exactOptional(),
+    InvoiceCategoryId: z
+      .int32()
+      .meta({ description: 'Hold the id of the invoice category' })
+      .exactOptional(),
+    IssuedOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Indicates when the invoice was issued' })
+      .exactOptional(),
+    Items: z
+      .array(InvoiceUpdateItemApiModelSchema)
+      .meta({ description: 'List of invoice items' })
+      .exactOptional(),
+    Notes: z.string().meta({ description: 'Internal note regarding the invoice' }).exactOptional(),
+    Number: z.string().meta({ description: 'Unique invoice number' }).exactOptional(),
+    PaymentGateways: z
+      .array(InvoiceGatewayApiModelSchema)
+      .meta({ description: 'List of enabled payment gateways for this invoice' })
+      .exactOptional(),
+    PoNumber: z
+      .string()
+      .meta({ description: 'Unique number generated by the buyer' })
+      .exactOptional(),
+    RecurringProfile: InvoiceRecurringApiModelSchema.exactOptional(),
+    RecurringProfileId: z
+      .int32()
+      .meta({ description: 'Hold the id of the recurring profile' })
+      .exactOptional(),
+    ShouldSendReminders: z
+      .boolean()
+      .meta({ description: 'Should send email reminders to client?' })
+      .exactOptional(),
+    Status: z
+      .enum(['Draft', 'Paid', 'Unpaid', 'Overdue', 'Void'])
+      .meta({ description: 'Indicate the status of the invoice (paid/unpaid/overdue)' })
+      .exactOptional(),
+    Terms: z.string().meta({ description: 'Terms of agreement' }).exactOptional(),
+  })
+  .meta({ ref: 'InvoiceUpdateApiModel' })
+
+export type InvoiceUpdateApiModel = z.infer<typeof InvoiceUpdateApiModelSchema>
+
+export const InvoiceUriApiModelSchema = z
+  .object({ Link: z.string().meta({ description: 'Unique link to the invoice' }).exactOptional() })
+  .meta({ ref: 'InvoiceUriApiModel' })
+
+export type InvoiceUriApiModel = z.infer<typeof InvoiceUriApiModelSchema>
+
+export const ListResultEstimationDetailsApiModelSchema = z
+  .object({
+    Count: z.int32().meta({ readOnly: true }).exactOptional(),
+    ErrorMessages: z.array(IErrorInfoSchema).exactOptional(),
+    IsFaulted: z.boolean().exactOptional(),
+    Result: z.array(EstimationDetailsApiModelSchema).exactOptional(),
+    TotalCount: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'ListResult_EstimationDetailsApiModel_' })
+
+export type ListResultEstimationDetailsApiModel = z.infer<
+  typeof ListResultEstimationDetailsApiModelSchema
+>
+
+export const ListResultInvoiceCategoryApiModelSchema = z
+  .object({
+    Count: z.int32().meta({ readOnly: true }).exactOptional(),
+    ErrorMessages: z.array(IErrorInfoSchema).exactOptional(),
+    IsFaulted: z.boolean().exactOptional(),
+    Result: z.array(InvoiceCategoryApiModelSchema).exactOptional(),
+    TotalCount: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'ListResult_InvoiceCategoryApiModel_' })
+
+export type ListResultInvoiceCategoryApiModel = z.infer<
+  typeof ListResultInvoiceCategoryApiModelSchema
+>
+
+export const ListResultInvoiceDetailsApiModelSchema = z
+  .object({
+    Count: z.int32().meta({ readOnly: true }).exactOptional(),
+    ErrorMessages: z.array(IErrorInfoSchema).exactOptional(),
+    IsFaulted: z.boolean().exactOptional(),
+    Result: z.array(InvoiceDetailsApiModelSchema).exactOptional(),
+    TotalCount: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'ListResult_InvoiceDetailsApiModel_' })
+
+export type ListResultInvoiceDetailsApiModel = z.infer<
+  typeof ListResultInvoiceDetailsApiModelSchema
+>
+
+export const OrderBillingDetailsApiModelSchema = z
+  .object({
+    Address: z.string().meta({ description: 'Client street and number' }).exactOptional(),
+    CountryId: z.int32().meta({ description: 'Client country id' }).exactOptional(),
+    Email: z.string().meta({ description: 'Client email' }).exactOptional(),
+    Name: z.string().meta({ description: 'Client name' }).exactOptional(),
+    PhoneNumber: z.string().meta({ description: 'Client phone number' }).exactOptional(),
+  })
+  .meta({ ref: 'OrderBillingDetailsApiModel' })
+
+export type OrderBillingDetailsApiModel = z.infer<typeof OrderBillingDetailsApiModelSchema>
+
+export const OrderShippingDetailsApiModelSchema = z
+  .object({
+    Address: z.string().meta({ description: 'Client street and number' }).exactOptional(),
+    CountryId: z.int32().meta({ description: 'Client country id' }).exactOptional(),
+    Email: z.string().meta({ description: 'Client email' }).exactOptional(),
+    Name: z.string().meta({ description: 'Client name' }).exactOptional(),
+    PhoneNumber: z.string().meta({ description: 'Client phone number' }).exactOptional(),
+  })
+  .meta({ ref: 'OrderShippingDetailsApiModel' })
+
+export type OrderShippingDetailsApiModel = z.infer<typeof OrderShippingDetailsApiModelSchema>
+
+export const OrderDetailsApiModelSchema = z
+  .object({
+    AccessToken: z.string().meta({ description: 'Product short link' }).exactOptional(),
+    AfterPaymentDescription: z
+      .string()
+      .meta({ description: 'After payment description' })
+      .exactOptional(),
+    CouponCode: z
+      .string()
+      .meta({ description: 'Coupon to apply in order to get the discount' })
+      .exactOptional(),
+    Currency: CurrencyDetailsApiModelSchema.exactOptional(),
+    CurrencyId: z.int32().meta({ description: 'Foreign key Currency' }).exactOptional(),
+    Description: z.string().meta({ description: 'Product description' }).exactOptional(),
+    DiscountAmount: z.number().meta({ description: 'Discount amount' }).exactOptional(),
+    Id: z.int32().meta({ description: 'Order id' }).exactOptional(),
+    Name: z.string().meta({ description: 'Product alias' }).exactOptional(),
+    Note: z.string().meta({ description: 'Customer note to seller' }).exactOptional(),
+    OrderBillingDetails: OrderBillingDetailsApiModelSchema.exactOptional(),
+    OrderShippingDetails: OrderShippingDetailsApiModelSchema.exactOptional(),
+    ProductId: z.int32().meta({ description: 'Product id' }).exactOptional(),
+    Referral: z
+      .string()
+      .meta({ description: 'Represent the referral for this order' })
+      .exactOptional(),
+    ShippingAmount: z
+      .number()
+      .meta({ description: 'Cost for shipping the product' })
+      .exactOptional(),
+    ShippingDescription: z
+      .string()
+      .meta({ description: 'Client instructions for shipping' })
+      .exactOptional(),
+    Status: z
+      .enum([
+        'PendingPayment',
+        'Processing',
+        'Shipped',
+        'Completed',
+        'OnHold',
+        'Cancelled',
+        'Refunded',
+        'Failed',
+      ])
+      .meta({ description: 'Order status' })
+      .exactOptional(),
+    SubTotalAmount: z.number().meta({ description: 'Sub total amount' }).exactOptional(),
+    TaxAmount: z.number().meta({ description: 'Tax amount' }).exactOptional(),
+    TotalAmount: z.number().meta({ description: 'Total amount' }).exactOptional(),
+    TotalWithShipping: z
+      .number()
+      .meta({ description: 'Total amount with shipping' })
+      .exactOptional(),
+    WhatHappensNextDescription: z
+      .string()
+      .meta({ description: 'What happens next description' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'OrderDetailsApiModel' })
+
+export type OrderDetailsApiModel = z.infer<typeof OrderDetailsApiModelSchema>
+
+export const ListResultOrderDetailsApiModelSchema = z
+  .object({
+    Count: z.int32().meta({ readOnly: true }).exactOptional(),
+    ErrorMessages: z.array(IErrorInfoSchema).exactOptional(),
+    IsFaulted: z.boolean().exactOptional(),
+    Result: z.array(OrderDetailsApiModelSchema).exactOptional(),
+    TotalCount: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'ListResult_OrderDetailsApiModel_' })
+
+export type ListResultOrderDetailsApiModel = z.infer<typeof ListResultOrderDetailsApiModelSchema>
+
+export const TaxSchema = z
+  .object({
+    Id: z.int32().exactOptional(),
+    Name: z.string().exactOptional(),
+    Percentage: z.number().exactOptional(),
+    UserId: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'Tax' })
+
+export type Tax = z.infer<typeof TaxSchema>
+
+export const WorkTypeSchema = z
+  .object({
+    Id: z.int32().exactOptional(),
+    Title: z.string().exactOptional(),
+    UserId: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'WorkType' })
+
+export type WorkType = z.infer<typeof WorkTypeSchema>
+
+export const PaymentLinkItemSchema = z
+  .object({
+    Cost: z.number().exactOptional(),
+    DiscountAmount: z.number().exactOptional(),
+    DiscountPercentage: z.number().exactOptional(),
+    Id: z.int32().exactOptional(),
+    PaymentLinkId: z.int32().exactOptional(),
+    Quantity: z.number().exactOptional(),
+    SubTotalAmount: z.number().exactOptional(),
+    Tax: TaxSchema.exactOptional(),
+    TaxAmount: z.number().exactOptional(),
+    TaxId: z.int32().exactOptional(),
+    TaxPercentage: z.number().exactOptional(),
+    TotalAmount: z.number().exactOptional(),
+    WorkType: WorkTypeSchema.exactOptional(),
+    WorkTypeId: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'PaymentLinkItem' })
+
+export type PaymentLinkItem = z.infer<typeof PaymentLinkItemSchema>
+
+export const UiLanguageSchema = z
+  .object({
+    Id: z.int32().exactOptional(),
+    Name: z.string().exactOptional(),
+    UiCulture: z.string().exactOptional(),
+  })
+  .meta({ ref: 'UiLanguage' })
+
+export type UiLanguage = z.infer<typeof UiLanguageSchema>
+
+export const UserSettingsSchema = z
+  .object({
+    AccountantEmail: z.string().exactOptional(),
+    Address: z.string().exactOptional(),
+    ApiKey: z.string().exactOptional(),
+    ApiSecret: z.string().exactOptional(),
+    BackgroundImage: z.string().exactOptional(),
+    Bank: z.string().exactOptional(),
+    BankAccount: z.string().exactOptional(),
+    Cname: z.string().exactOptional(),
+    CompanyRegistrationNumber: z.string().exactOptional(),
+    Country: CountrySchema.exactOptional(),
+    CountryId: z.int32().exactOptional(),
+    Currency: CurrencySchema.exactOptional(),
+    CurrencyId: z.int32().exactOptional(),
+    CurrencySymbol: z.string().exactOptional(),
+    DefaultDateFormat: z.string().exactOptional(),
+    DefaultDueDateInDays: z.int32().exactOptional(),
+    DoNotTrack: z.boolean().exactOptional(),
+    EnableClientPortal: z.boolean().exactOptional(),
+    EnablePredictiveInvoicing: z.boolean().exactOptional(),
+    EnableRecurringInvoicing: z.boolean().exactOptional(),
+    HasInvoiceLogo: z.boolean().exactOptional(),
+    Iban: z.string().exactOptional(),
+    Id: z.int32().exactOptional(),
+    InvoiceTemplate: z.enum(['Default', 'Template1', 'Template2']).exactOptional(),
+    InvoiceTemplateColorHex: z.string().exactOptional(),
+    PhoneNumber: z.string().exactOptional(),
+    Profession: z
+      .enum([
+        'Other',
+        'DesignAndCreative',
+        'SoftwareDevelopment',
+        'ContentWritingAndMarketing',
+        'Freelancers',
+        'Consultants',
+        'Smes',
+        'Enterprise',
+        'ECommerce',
+        'Individual',
+      ])
+      .exactOptional(),
+    ReceiveSmsNotifications: z.boolean().exactOptional(),
+    ReferralProgram: z.enum(['Enabled', 'Disabled']).exactOptional(),
+    StoreCheckoutFields: z.enum(['ShowMinimumRequiredFields', 'ShowAllFields']).exactOptional(),
+    StoreColorHex: z.string().exactOptional(),
+    StoreCurrency: CurrencySchema.exactOptional(),
+    StoreCurrencyId: z.int32().exactOptional(),
+    StoreCustomJavaScript: z.string().exactOptional(),
+    StoreDescription: z.string().exactOptional(),
+    StoreEmail: z.string().exactOptional(),
+    StoreLanguage: UiLanguageSchema.exactOptional(),
+    StoreLanguageId: z.int32().exactOptional(),
+    StoreName: z.string().exactOptional(),
+    StorePurchaseEmailMessage: z.string().exactOptional(),
+    StorePurchaseThankYouMessage: z.string().exactOptional(),
+    StoreTextColorHex: z.string().exactOptional(),
+    StoreUrl: z.string().exactOptional(),
+    SubscribeToProductEmails: z.boolean().exactOptional(),
+    Swift: z.string().exactOptional(),
+    Terms: z.string().exactOptional(),
+    UserId: z.int32().exactOptional(),
+    UserSignature: z.string().exactOptional(),
+    VatNumber: z.string().exactOptional(),
+    YearsOfExperience: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'UserSettings' })
+
+export type UserSettings = z.infer<typeof UserSettingsSchema>
+
+export const SubscriptionPlanSchema = z
+  .object({
+    CancellatedOn: z.iso.datetime({ offset: true }).exactOptional(),
+    CouponCode: z.string().exactOptional(),
+    CurrencyCode: z.string().exactOptional(),
+    ExternalIdentifier: z.string().exactOptional(),
+    Features: z
+      .array(z.enum(['Api', 'Teams', 'Clients', 'Shop', 'PaymentLinks', 'Cname']))
+      .exactOptional(),
+    HasDuePayment: z.boolean().exactOptional(),
+    HasDuePaymentSince: z.iso.datetime({ offset: true }).exactOptional(),
+    Id: z.int32().exactOptional(),
+    Identifier: z.string().exactOptional(),
+    IsActive: z.boolean().exactOptional(),
+    IsLifetime: z.boolean().exactOptional(),
+    LastPaymentOn: z.iso.datetime({ offset: true }).exactOptional(),
+    MaxClients: z.int32().exactOptional(),
+    Name: z.string().exactOptional(),
+    OnHold: z.boolean().exactOptional(),
+    OrderIdentifier: z.string().exactOptional(),
+    Price: z.number().exactOptional(),
+    Recurrence: z.enum(['Monthly', 'Yearly']).exactOptional(),
+    SaleId: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .exactOptional(),
+    Status: z
+      .enum(['ActiveTrial', 'ExpiredTrial', 'Active', 'Canceled', 'Fraudlent'])
+      .exactOptional(),
+    SystemCancelationReason: z.enum(['FailToCaptureFee', 'Fraud']).exactOptional(),
+    TrialEndsOn: z.iso.datetime({ offset: true }).exactOptional(),
+    TrialNumberOfDays: z.int32().exactOptional(),
+    TrialStartsOn: z.iso.datetime({ offset: true }).exactOptional(),
+    UserId: z.int32().exactOptional(),
+    Version: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'SubscriptionPlan' })
+
+export type SubscriptionPlan = z.infer<typeof SubscriptionPlanSchema>
+
+export const UserSchema = z
+  .object({
+    ActionNotificationsLastReadOn: z.iso.datetime({ offset: true }).exactOptional(),
+    Email: z.string().exactOptional(),
+    ExternalConnections: z.array(ExternalConnectionSchema).exactOptional(),
+    HasBeenOnboarded: z.boolean().exactOptional(),
+    Id: z.int32().exactOptional(),
+    IsLocked: z.boolean().exactOptional(),
+    IsVerified: z.boolean().exactOptional(),
+    KnowledgeNotificationsLastReadOn: z.iso.datetime({ offset: true }).exactOptional(),
+    LastSeenOn: z.iso.datetime({ offset: true }).exactOptional(),
+    Name: z.string().exactOptional(),
+    Password: z.string().exactOptional(),
+    PasswordSalt: z.string().exactOptional(),
+    ReferralPath: z.string().exactOptional(),
+    ReferredUsers: z.int32().exactOptional(),
+    ReferrerKey: z.string().exactOptional(),
+    Settings: UserSettingsSchema.exactOptional(),
+    Status: z.enum(['Normal', 'Fraudlent', 'Locked']).exactOptional(),
+    SubscriptionPlan: SubscriptionPlanSchema.exactOptional(),
+    Type: z.enum(['Anonymous', 'Customer', 'SystemAdministrator', 'Collaborator']).exactOptional(),
+    Username: z.string().exactOptional(),
+    VerifiedOn: z.iso.datetime({ offset: true }).exactOptional(),
+    YearsOfExperience: z.enum(['One', 'OneToThree', 'ThreeToFive', 'SixPlus']).exactOptional(),
+  })
+  .meta({ ref: 'User' })
+
+export type User = z.infer<typeof UserSchema>
+
+export const PaymentLinkSchema = z
+  .object({
+    AccessToken: z.string().exactOptional(),
+    Client: ClientSchema.exactOptional(),
+    ClientId: z.int32().exactOptional(),
+    Currency: CurrencySchema.exactOptional(),
+    CurrencyId: z.int32().exactOptional(),
+    DiscountAmount: z.number().exactOptional(),
+    Id: z.int32().exactOptional(),
+    Invoice: InvoiceSchema.exactOptional(),
+    Items: z.array(PaymentLinkItemSchema).exactOptional(),
+    Number: z.string().exactOptional(),
+    SubTotalAmount: z.number().exactOptional(),
+    TaxAmount: z.number().exactOptional(),
+    TotalAmount: z.number().exactOptional(),
+    User: UserSchema.exactOptional(),
+    UserId: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'PaymentLink' })
+
+export type PaymentLink = z.infer<typeof PaymentLinkSchema>
+
+export const ListResultPaymentLinkSchema = z
+  .object({
+    Count: z.int32().meta({ readOnly: true }).exactOptional(),
+    ErrorMessages: z.array(IErrorInfoSchema).exactOptional(),
+    IsFaulted: z.boolean().exactOptional(),
+    Result: z.array(PaymentLinkSchema).exactOptional(),
+    TotalCount: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'ListResult_PaymentLink_' })
+
+export type ListResultPaymentLink = z.infer<typeof ListResultPaymentLinkSchema>
+
+export const ProductDetailsApiModelSchema = z
+  .object({
+    AccessToken: z.string().meta({ description: 'Product short link' }).exactOptional(),
+    AfterPaymentDescription: z
+      .string()
+      .meta({ description: 'After payment description' })
+      .exactOptional(),
+    ButtonCallToAction: z
+      .string()
+      .meta({ description: 'Default button call to action\r\nEx: Buy now, subscribe, ...' })
+      .exactOptional(),
+    Currency: CurrencyDetailsApiModelSchema.exactOptional(),
+    CurrencyId: z.int32().meta({ description: 'Foreign key Currency' }).exactOptional(),
+    Description: z.string().meta({ description: 'Product description' }).exactOptional(),
+    Id: z.int32().meta({ description: 'Product id' }).exactOptional(),
+    IsFeatured: z
+      .boolean()
+      .meta({ description: 'Indicate that the product is set as featured' })
+      .exactOptional(),
+    Name: z.string().meta({ description: 'Product alias' }).exactOptional(),
+    ShippingAmount: z
+      .number()
+      .meta({ description: 'Cost for shipping the product' })
+      .exactOptional(),
+    ShippingDescription: z
+      .string()
+      .meta({ description: 'Client instructions for shipping' })
+      .exactOptional(),
+    Status: z
+      .enum(['Active', 'NotAvailable', 'Inactive'])
+      .meta({ description: 'Product availability status' })
+      .exactOptional(),
+    SubTotalAmount: z.number().meta({ description: 'Subtotal amount of product' }).exactOptional(),
+    TotalAmount: z.number().meta({ description: 'Total amount of product' }).exactOptional(),
+    TotalWithShipping: z
+      .number()
+      .meta({ description: 'Total amount of product with shipping' })
+      .exactOptional(),
+    WhatHappensNextDescription: z
+      .string()
+      .meta({ description: 'What happens next description' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'ProductDetailsApiModel' })
+
+export type ProductDetailsApiModel = z.infer<typeof ProductDetailsApiModelSchema>
+
+export const ListResultProductDetailsApiModelSchema = z
+  .object({
+    Count: z.int32().meta({ readOnly: true }).exactOptional(),
+    ErrorMessages: z.array(IErrorInfoSchema).exactOptional(),
+    IsFaulted: z.boolean().exactOptional(),
+    Result: z.array(ProductDetailsApiModelSchema).exactOptional(),
+    TotalCount: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'ListResult_ProductDetailsApiModel_' })
+
+export type ListResultProductDetailsApiModel = z.infer<
+  typeof ListResultProductDetailsApiModelSchema
+>
+
+export const OrderAttachmentApiModelSchema = z
+  .object({
+    Link: z.string().meta({ description: 'Link to the file' }).exactOptional(),
+    ObfuscatedFileName: z
+      .string()
+      .meta({ description: 'Hashed file name to avoid url wildguessing' })
+      .exactOptional(),
+    OriginalFileName: z.string().meta({ description: 'Name of the file' }).exactOptional(),
+    Size: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'File size number in bytes' })
+      .exactOptional(),
+    Type: z
+      .enum(['External', 'Uploaded'])
+      .meta({ description: 'Type of the link (Attached or external)' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'OrderAttachmentApiModel' })
+
+export type OrderAttachmentApiModel = z.infer<typeof OrderAttachmentApiModelSchema>
+
+export const OrderItemApiModelSchema = z
+  .object({
+    Cost: z.number().meta({ description: 'Work item cost' }).exactOptional(),
+    Description: z.string().meta({ description: 'General description' }).exactOptional(),
+    ProductItemId: z.int32().meta({ description: 'Foreign key product item id' }).exactOptional(),
+    Quantity: z.number().meta({ description: 'Work item quantity' }).exactOptional(),
+    ReferenceId: z.string().meta({ description: 'Order SKU' }).exactOptional(),
+    SubTotalAmount: z.number().meta({ description: 'Subtotal amount of product' }).exactOptional(),
+    TaxAmount: z.number().meta({ description: 'Tax amount' }).exactOptional(),
+    TaxId: z.int32().meta({ description: 'Foreign key Tax id' }).exactOptional(),
+    TaxPercentage: z.number().meta({ description: 'Tax percentage' }).exactOptional(),
+    TotalAmount: z.number().meta({ description: 'Total amount of product' }).exactOptional(),
+    WorkTypeId: z.int32().meta({ description: 'Foreign key work type id' }).exactOptional(),
+  })
+  .meta({ ref: 'OrderItemApiModel' })
+
+export type OrderItemApiModel = z.infer<typeof OrderItemApiModelSchema>
+
+export const OrderCreateApiModelSchema = z
+  .object({
+    AfterPaymentDescription: z
+      .string()
+      .meta({ description: 'After payment description' })
+      .exactOptional(),
+    Attachments: z
+      .array(OrderAttachmentApiModelSchema)
+      .meta({ description: 'List of Order attachments' })
+      .exactOptional(),
+    CouponCode: z
+      .string()
+      .meta({ description: 'Coupon to apply in order to get the discount' })
+      .exactOptional(),
+    CurrencyId: z.int32().meta({ description: 'Foreign key Currency' }).exactOptional(),
+    Description: z.string().meta({ description: 'Product description' }).exactOptional(),
+    DiscountAmount: z.number().meta({ description: 'Discount amount' }).exactOptional(),
+    Items: z
+      .array(OrderItemApiModelSchema)
+      .meta({ description: 'List of Order items' })
+      .exactOptional(),
+    Name: z.string().meta({ description: 'Product alias' }).exactOptional(),
+    Note: z.string().meta({ description: 'Customer note to seller' }).exactOptional(),
+    OrderBillingDetails: OrderBillingDetailsApiModelSchema.exactOptional(),
+    OrderShippingDetails: OrderShippingDetailsApiModelSchema.exactOptional(),
+    ProductId: z.int32().meta({ description: 'Product id' }).exactOptional(),
+    Referral: z
+      .string()
+      .meta({ description: 'Represent the referral for this order' })
+      .exactOptional(),
+    ShippingAmount: z
+      .number()
+      .meta({ description: 'Cost for shipping the product' })
+      .exactOptional(),
+    ShippingDescription: z
+      .string()
+      .meta({ description: 'Client instructions for shipping' })
+      .exactOptional(),
+    Status: z
+      .enum([
+        'PendingPayment',
+        'Processing',
+        'Shipped',
+        'Completed',
+        'OnHold',
+        'Cancelled',
+        'Refunded',
+        'Failed',
+      ])
+      .meta({ description: 'Order status' })
+      .exactOptional(),
+    SubTotalAmount: z.number().meta({ description: 'Sub total amount' }).exactOptional(),
+    TaxAmount: z.number().meta({ description: 'Tax amount' }).exactOptional(),
+    TotalAmount: z.number().meta({ description: 'Total amount' }).exactOptional(),
+    WhatHappensNextDescription: z
+      .string()
+      .meta({ description: 'What happens next description' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'OrderCreateApiModel' })
+
+export type OrderCreateApiModel = z.infer<typeof OrderCreateApiModelSchema>
+
+export const OrderDeleteApiModelSchema = z
+  .object({ Id: z.int32().meta({ description: 'Id of order to be deleted' }).exactOptional() })
+  .meta({ ref: 'OrderDeleteApiModel' })
+
+export type OrderDeleteApiModel = z.infer<typeof OrderDeleteApiModelSchema>
+
+export const OrderFullDetailsApiModelSchema = z
+  .object({
+    AccessToken: z.string().meta({ description: 'Product short link' }).exactOptional(),
+    AfterPaymentDescription: z
+      .string()
+      .meta({ description: 'After payment description' })
+      .exactOptional(),
+    Attachments: z
+      .array(OrderAttachmentApiModelSchema)
+      .meta({ description: 'List of Order attachments' })
+      .exactOptional(),
+    CouponCode: z
+      .string()
+      .meta({ description: 'Coupon to apply in order to get the discount' })
+      .exactOptional(),
+    Currency: CurrencyDetailsApiModelSchema.exactOptional(),
+    CurrencyId: z.int32().meta({ description: 'Foreign key Currency' }).exactOptional(),
+    Description: z.string().meta({ description: 'Product description' }).exactOptional(),
+    DiscountAmount: z.number().meta({ description: 'Discount amount' }).exactOptional(),
+    Id: z.int32().meta({ description: 'Order id' }).exactOptional(),
+    Items: z
+      .array(OrderItemApiModelSchema)
+      .meta({ description: 'List of Order items' })
+      .exactOptional(),
+    Name: z.string().meta({ description: 'Product alias' }).exactOptional(),
+    Note: z.string().meta({ description: 'Customer note to seller' }).exactOptional(),
+    OrderBillingDetails: OrderBillingDetailsApiModelSchema.exactOptional(),
+    OrderShippingDetails: OrderShippingDetailsApiModelSchema.exactOptional(),
+    ProductId: z.int32().meta({ description: 'Product id' }).exactOptional(),
+    Referral: z
+      .string()
+      .meta({ description: 'Represent the referral for this order' })
+      .exactOptional(),
+    ShippingAmount: z
+      .number()
+      .meta({ description: 'Cost for shipping the product' })
+      .exactOptional(),
+    ShippingDescription: z
+      .string()
+      .meta({ description: 'Client instructions for shipping' })
+      .exactOptional(),
+    Status: z
+      .enum([
+        'PendingPayment',
+        'Processing',
+        'Shipped',
+        'Completed',
+        'OnHold',
+        'Cancelled',
+        'Refunded',
+        'Failed',
+      ])
+      .meta({ description: 'Order status' })
+      .exactOptional(),
+    SubTotalAmount: z.number().meta({ description: 'Sub total amount' }).exactOptional(),
+    TaxAmount: z.number().meta({ description: 'Tax amount' }).exactOptional(),
+    TotalAmount: z.number().meta({ description: 'Total amount' }).exactOptional(),
+    TotalWithShipping: z
+      .number()
+      .meta({ description: 'Total amount with shipping' })
+      .exactOptional(),
+    WhatHappensNextDescription: z
+      .string()
+      .meta({ description: 'What happens next description' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'OrderFullDetailsApiModel' })
+
+export type OrderFullDetailsApiModel = z.infer<typeof OrderFullDetailsApiModelSchema>
+
+export const PaymentGatewayInputFieldSchema = z
+  .object({
+    IsConfigurable: z.boolean().exactOptional(),
+    Name: z.string().exactOptional(),
+    Type: z.enum(['Input', 'Dropdown']).exactOptional(),
+    Value: z.string().exactOptional(),
+    Values: z.array(z.string()).exactOptional(),
+  })
+  .meta({ ref: 'PaymentGatewayInputField' })
+
+export type PaymentGatewayInputField = z.infer<typeof PaymentGatewayInputFieldSchema>
+
+export const PaymentGatewaySchema = z
+  .object({
+    CanDisconnect: z.boolean().exactOptional(),
+    ClientImportUri: z.string().exactOptional(),
+    ConnectionType: z.enum(['OAuth', 'InputFields', 'Dropdown']).exactOptional(),
+    ExternalConnectionId: z.int32().exactOptional(),
+    Fields: z.array(PaymentGatewayInputFieldSchema).exactOptional(),
+    IsConnected: z.boolean().exactOptional(),
+    IsEnabled: z.boolean().exactOptional(),
+    MaximumAmount: z.number().exactOptional(),
+    MinimumAmount: z.number().exactOptional(),
+    Name: z.string().exactOptional(),
+    OAuthUri: z.string().exactOptional(),
+    RefundUri: z.string().exactOptional(),
+    SupportedCurrencies: z.array(CurrencySchema).exactOptional(),
+    SupportsClientsImport: z.boolean().exactOptional(),
+    SupportsInstantCheckout: z.boolean().exactOptional(),
+    SupportsRefund: z.boolean().exactOptional(),
+  })
+  .meta({ ref: 'PaymentGateway' })
+
+export type PaymentGateway = z.infer<typeof PaymentGatewaySchema>
+
+export const PaymentGatewayDetailsApiModelSchema = z
+  .object({
+    Name: z.string().meta({ description: 'Name of the payment gateway' }).exactOptional(),
+    SupportedCurrencies: z
+      .array(CurrencyApiModelSchema)
+      .meta({ description: 'List of supported currencies.' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'PaymentGatewayDetailsApiModel' })
+
+export type PaymentGatewayDetailsApiModel = z.infer<typeof PaymentGatewayDetailsApiModelSchema>
+
+export const PaymentLinkUriApiModelSchema = z
+  .object({ Link: z.string().meta({ description: 'Unique link to the invoice' }).exactOptional() })
+  .meta({ ref: 'PaymentLinkUriApiModel' })
+
+export type PaymentLinkUriApiModel = z.infer<typeof PaymentLinkUriApiModelSchema>
+
+export const ProductAttachmentApiModelSchema = z
+  .object({
+    Id: z.int32().meta({ description: 'Product attachment id' }).exactOptional(),
+    Link: z.string().meta({ description: 'Link to the file' }).exactOptional(),
+    ObfuscatedFileName: z
+      .string()
+      .meta({ description: 'Hashed file name to avoid url wildguessing' })
+      .exactOptional(),
+    OriginalFileName: z.string().meta({ description: 'Name of the file' }).exactOptional(),
+    Size: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'File size number in bytes' })
+      .exactOptional(),
+    Type: z
+      .enum(['External', 'Uploaded'])
+      .meta({ description: 'Type of the link (Attached or external)' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'ProductAttachmentApiModel' })
+
+export type ProductAttachmentApiModel = z.infer<typeof ProductAttachmentApiModelSchema>
+
+export const ProductCouponApiModelSchema = z
+  .object({
+    Code: z
+      .string()
+      .meta({ description: 'Coupon to apply in order to get the discount' })
+      .exactOptional(),
+    DiscountAmount: z.number().meta({ description: 'Discount amount' }).exactOptional(),
+    DiscountPercentage: z.number().meta({ description: 'Discount percentage' }).exactOptional(),
+    Id: z.int32().meta({ description: 'Product coupon id' }).exactOptional(),
+    ValidUntil: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Coupon expiration date' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'ProductCouponApiModel' })
+
+export type ProductCouponApiModel = z.infer<typeof ProductCouponApiModelSchema>
+
+export const ProductDiscountApiModelSchema = z
+  .object({
+    DiscountAmount: z.number().meta({ description: 'Discount amount' }).exactOptional(),
+    DiscountPercentage: z.number().meta({ description: 'Discount percentage' }).exactOptional(),
+    Id: z.int32().meta({ description: 'Product discount id' }).exactOptional(),
+    Name: z.string().meta({ description: 'Name' }).exactOptional(),
+    ValidFrom: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Discount start date' })
+      .exactOptional(),
+    ValidTo: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Discount expiration date' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'ProductDiscountApiModel' })
+
+export type ProductDiscountApiModel = z.infer<typeof ProductDiscountApiModelSchema>
+
+export const ProductItemApiModelSchema = z
+  .object({
+    Cost: z.number().meta({ description: 'Work item cost' }).exactOptional(),
+    Description: z.string().meta({ description: 'General description' }).exactOptional(),
+    Id: z.int32().meta({ description: 'Product item id' }).exactOptional(),
+    MinimumQuantity: z
+      .number()
+      .meta({ description: 'Minimum required quantity in order to buy a work item' })
+      .exactOptional(),
+    ReferenceId: z.string().meta({ description: 'Product SKU' }).exactOptional(),
+    SubTotalAmount: z.number().meta({ description: 'Subtotal amount of product' }).exactOptional(),
+    TaxAmount: z.number().meta({ description: 'Tax amount' }).exactOptional(),
+    TaxId: z.int32().meta({ description: 'Foreign key Tax id' }).exactOptional(),
+    TaxPercentage: z.number().meta({ description: 'Tax percentage' }).exactOptional(),
+    TotalAmount: z.number().meta({ description: 'Total amount of product' }).exactOptional(),
+    WorkTypeId: z.int32().meta({ description: 'Foreign key work type id' }).exactOptional(),
+  })
+  .meta({ ref: 'ProductItemApiModel' })
+
+export type ProductItemApiModel = z.infer<typeof ProductItemApiModelSchema>
+
+export const ProductGatewayApiModelSchema = z
+  .object({ Name: z.string().meta({ description: 'Payment gateway name' }).exactOptional() })
+  .meta({ ref: 'ProductGatewayApiModel' })
+
+export type ProductGatewayApiModel = z.infer<typeof ProductGatewayApiModelSchema>
+
+export const ProductCreateApiModelSchema = z
+  .object({
+    AfterPaymentDescription: z
+      .string()
+      .meta({ description: 'After payment description' })
+      .exactOptional(),
+    Attachments: z
+      .array(ProductAttachmentApiModelSchema)
+      .meta({ description: 'List of product attachments' })
+      .exactOptional(),
+    ButtonCallToAction: z
+      .string()
+      .meta({ description: 'Default button call to action\r\nEx: Buy now, subscribe, ...' })
+      .exactOptional(),
+    Coupons: z
+      .array(ProductCouponApiModelSchema)
+      .meta({ description: 'List of product coupons' })
+      .exactOptional(),
+    CurrencyId: z.int32().meta({ description: 'Foreign key Currency' }).exactOptional(),
+    Description: z.string().meta({ description: 'Product description' }).exactOptional(),
+    Discounts: z
+      .array(ProductDiscountApiModelSchema)
+      .meta({ description: 'List of product discounts' })
+      .exactOptional(),
+    IsFeatured: z
+      .boolean()
+      .meta({ description: 'Indicate that the product is set as featured' })
+      .exactOptional(),
+    Items: z
+      .array(ProductItemApiModelSchema)
+      .meta({ description: 'List of product items' })
+      .exactOptional(),
+    Name: z.string().meta({ description: 'Product alias' }).exactOptional(),
+    PaymentGateways: z
+      .array(ProductGatewayApiModelSchema)
+      .meta({ description: 'List of enabled payment gateways for this product' })
+      .exactOptional(),
+    ShippingAmount: z
+      .number()
+      .meta({ description: 'Cost for shipping the product' })
+      .exactOptional(),
+    ShippingDescription: z
+      .string()
+      .meta({ description: 'Client instructions for shipping' })
+      .exactOptional(),
+    Status: z
+      .enum(['Active', 'NotAvailable', 'Inactive'])
+      .meta({ description: 'Product availability status' })
+      .exactOptional(),
+    WhatHappensNextDescription: z
+      .string()
+      .meta({ description: 'What happens next description' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'ProductCreateApiModel' })
+
+export type ProductCreateApiModel = z.infer<typeof ProductCreateApiModelSchema>
+
+export const ProductDeleteApiModelSchema = z
+  .object({ Id: z.int32().meta({ description: 'Id of product to be deleted' }).exactOptional() })
+  .meta({ ref: 'ProductDeleteApiModel' })
+
+export type ProductDeleteApiModel = z.infer<typeof ProductDeleteApiModelSchema>
+
+export const ProductFullDetailsApiModelSchema = z
+  .object({
+    AccessToken: z.string().meta({ description: 'Product short link' }).exactOptional(),
+    AfterPaymentDescription: z
+      .string()
+      .meta({ description: 'After payment description' })
+      .exactOptional(),
+    Attachments: z
+      .array(ProductAttachmentApiModelSchema)
+      .meta({ description: 'List of product attachments' })
+      .exactOptional(),
+    ButtonCallToAction: z
+      .string()
+      .meta({ description: 'Default button call to action\r\nEx: Buy now, subscribe, ...' })
+      .exactOptional(),
+    Coupons: z
+      .array(ProductCouponApiModelSchema)
+      .meta({ description: 'List of product coupons' })
+      .exactOptional(),
+    Currency: CurrencyDetailsApiModelSchema.exactOptional(),
+    CurrencyId: z.int32().meta({ description: 'Foreign key Currency' }).exactOptional(),
+    Description: z.string().meta({ description: 'Product description' }).exactOptional(),
+    Discounts: z
+      .array(ProductDiscountApiModelSchema)
+      .meta({ description: 'List of product discounts' })
+      .exactOptional(),
+    Id: z.int32().meta({ description: 'Product id' }).exactOptional(),
+    IsFeatured: z
+      .boolean()
+      .meta({ description: 'Indicate that the product is set as featured' })
+      .exactOptional(),
+    Items: z
+      .array(ProductItemApiModelSchema)
+      .meta({ description: 'List of product items' })
+      .exactOptional(),
+    Name: z.string().meta({ description: 'Product alias' }).exactOptional(),
+    PaymentGateways: z
+      .array(ProductGatewayApiModelSchema)
+      .meta({ description: 'List of enabled payment gateways for this product' })
+      .exactOptional(),
+    ShippingAmount: z
+      .number()
+      .meta({ description: 'Cost for shipping the product' })
+      .exactOptional(),
+    ShippingDescription: z
+      .string()
+      .meta({ description: 'Client instructions for shipping' })
+      .exactOptional(),
+    Status: z
+      .enum(['Active', 'NotAvailable', 'Inactive'])
+      .meta({ description: 'Product availability status' })
+      .exactOptional(),
+    SubTotalAmount: z.number().meta({ description: 'Subtotal amount of product' }).exactOptional(),
+    TotalAmount: z.number().meta({ description: 'Total amount of product' }).exactOptional(),
+    TotalWithShipping: z
+      .number()
+      .meta({ description: 'Total amount of product with shipping' })
+      .exactOptional(),
+    WhatHappensNextDescription: z
+      .string()
+      .meta({ description: 'What happens next description' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'ProductFullDetailsApiModel' })
+
+export type ProductFullDetailsApiModel = z.infer<typeof ProductFullDetailsApiModelSchema>
+
+export const ProductUpdateApiModelSchema = z
+  .object({
+    AfterPaymentDescription: z
+      .string()
+      .meta({ description: 'After payment description' })
+      .exactOptional(),
+    Attachments: z
+      .array(ProductAttachmentApiModelSchema)
+      .meta({ description: 'List of product attachments' })
+      .exactOptional(),
+    ButtonCallToAction: z
+      .string()
+      .meta({ description: 'Default button call to action\r\nEx: Buy now, subscribe, ...' })
+      .exactOptional(),
+    Coupons: z
+      .array(ProductCouponApiModelSchema)
+      .meta({ description: 'List of product coupons' })
+      .exactOptional(),
+    CurrencyId: z.int32().meta({ description: 'Foreign key Currency' }).exactOptional(),
+    Description: z.string().meta({ description: 'Product description' }).exactOptional(),
+    Discounts: z
+      .array(ProductDiscountApiModelSchema)
+      .meta({ description: 'List of product discounts' })
+      .exactOptional(),
+    Id: z.int32().meta({ description: 'Product id' }).exactOptional(),
+    IsFeatured: z
+      .boolean()
+      .meta({ description: 'Indicate that the product is set as featured' })
+      .exactOptional(),
+    Items: z
+      .array(ProductItemApiModelSchema)
+      .meta({ description: 'List of product items' })
+      .exactOptional(),
+    Name: z.string().meta({ description: 'Product alias' }).exactOptional(),
+    PaymentGateways: z
+      .array(ProductGatewayApiModelSchema)
+      .meta({ description: 'List of enabled payment gateways for this product' })
+      .exactOptional(),
+    ShippingAmount: z
+      .number()
+      .meta({ description: 'Cost for shipping the product' })
+      .exactOptional(),
+    ShippingDescription: z
+      .string()
+      .meta({ description: 'Client instructions for shipping' })
+      .exactOptional(),
+    Status: z
+      .enum(['Active', 'NotAvailable', 'Inactive'])
+      .meta({ description: 'Product availability status' })
+      .exactOptional(),
+    WhatHappensNextDescription: z
+      .string()
+      .meta({ description: 'What happens next description' })
+      .exactOptional(),
+  })
+  .meta({ ref: 'ProductUpdateApiModel' })
+
+export type ProductUpdateApiModel = z.infer<typeof ProductUpdateApiModelSchema>
+
+export const QueryOptionsSchema = z
+  .object({ Page: z.int32().exactOptional(), PageSize: z.int32().exactOptional() })
+  .meta({ ref: 'QueryOptions' })
+
+export type QueryOptions = z.infer<typeof QueryOptionsSchema>
+
+export const QueuedInvoiceSchema = z
+  .object({
+    ClonedFromId: z.int32().exactOptional(),
+    Id: z.int32().exactOptional(),
+    Invoice: InvoiceSchema.exactOptional(),
+    InvoiceId: z.int32().exactOptional(),
+    RecurringProfileId: z.int32().exactOptional(),
+    ScheduledFor: z.iso.datetime({ offset: true }).exactOptional(),
+    Status: z.enum(['Pending', 'Cancelled', 'Failed', 'Processed']).exactOptional(),
+    UserId: z.int32().exactOptional(),
+  })
+  .meta({ ref: 'QueuedInvoice' })
+
+export type QueuedInvoice = z.infer<typeof QueuedInvoiceSchema>
+
+export const RecurringProfileSchema = z
+  .object({
+    DayOfMonth: z.int32().exactOptional(),
+    DayOfWeek: z
+      .enum(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])
+      .exactOptional(),
+    DueDateInDays: z.int32().exactOptional(),
+    EndOfRecurrance: z.iso.datetime({ offset: true }).exactOptional(),
+    Id: z.int32().exactOptional(),
+    InvoiceId: z.int32().exactOptional(),
+    Month: z.int32().exactOptional(),
+    RecurrancePattern: z.enum(['Daily', 'Weekly', 'Monthly', 'Yearly']).exactOptional(),
+    RecurranceValue: z.int32().exactOptional(),
+    StartOfRecurrance: z.iso.datetime({ offset: true }).exactOptional(),
+    Status: z.enum(['Pending', 'Active', 'Cancelled', 'Finished']).exactOptional(),
+    Title: z.string().exactOptional(),
+  })
+  .meta({ ref: 'RecurringProfile' })
+
+export type RecurringProfile = z.infer<typeof RecurringProfileSchema>
+
+export const SearchRequestSchema = z
+  .object({
+    Order: z.enum(['None', 'Asc', 'Desc']).exactOptional(),
+    OrderBy: z.string().exactOptional(),
+    Page: z.int32().exactOptional(),
+    PageSize: z.int32().exactOptional(),
+    Query: z.string().exactOptional(),
+  })
+  .meta({ ref: 'SearchRequest' })
+
+export type SearchRequest = z.infer<typeof SearchRequestSchema>
+
+export const SendEstimationToClientApiModelSchema = z
+  .object({
+    AttachPdf: z.boolean().meta({ description: 'Should attach pdf file' }).exactOptional(),
+    EstimationId: z.int32().meta({ description: 'Id of the estimation' }).exactOptional(),
+    Id: z.int32().meta({ description: 'Id of the estimation' }).exactOptional(),
+    Message: z
+      .string()
+      .meta({ description: 'Message to be embedded in the email' })
+      .exactOptional(),
+    SendToSelf: z
+      .boolean()
+      .meta({ description: 'Should email copy be send to self' })
+      .exactOptional(),
+    Subject: z.string().meta({ description: 'Subject for the email' }).exactOptional(),
+  })
+  .meta({ ref: 'SendEstimationToClientApiModel' })
+
+export type SendEstimationToClientApiModel = z.infer<typeof SendEstimationToClientApiModelSchema>
+
+export const SendInvoiceToAccountantApiModelSchema = z
+  .object({ Id: z.int32().meta({ description: 'Id of the invoice' }).exactOptional() })
+  .meta({ ref: 'SendInvoiceToAccountantApiModel' })
+
+export type SendInvoiceToAccountantApiModel = z.infer<typeof SendInvoiceToAccountantApiModelSchema>
+
+export const SendInvoiceToClientApiModelSchema = z
+  .object({
+    AttachPdf: z.boolean().meta({ description: 'Should attach pdf file' }).exactOptional(),
+    Id: z.int32().meta({ description: 'Id of the invoice' }).exactOptional(),
+    InvoiceId: z.int32().meta({ description: 'Id of the invoice' }).exactOptional(),
+    Message: z
+      .string()
+      .meta({ description: 'Message to be embedded in the email' })
+      .exactOptional(),
+    SendToSelf: z
+      .boolean()
+      .meta({ description: 'Should email copy be send to self' })
+      .exactOptional(),
+    Subject: z.string().meta({ description: 'Subject for the email' }).exactOptional(),
+  })
+  .meta({ ref: 'SendInvoiceToClientApiModel' })
+
+export type SendInvoiceToClientApiModel = z.infer<typeof SendInvoiceToClientApiModelSchema>
+
+export const TaxCreateApiModelSchema = z
+  .object({
+    Name: z.string().meta({ description: 'Name of the task' }).exactOptional(),
+    Percentage: z.number().meta({ description: 'Task percentage. Ex: 18%' }).exactOptional(),
+  })
+  .meta({ ref: 'TaxCreateApiModel' })
+
+export type TaxCreateApiModel = z.infer<typeof TaxCreateApiModelSchema>
+
+export const TaxDeleteApiModelSchema = z
+  .object({ Id: z.int32().meta({ description: 'Id of tax to be deleted' }).exactOptional() })
+  .meta({ ref: 'TaxDeleteApiModel' })
+
+export type TaxDeleteApiModel = z.infer<typeof TaxDeleteApiModelSchema>
+
+export const TaxDetailsApiModelSchema = z
+  .object({
+    CreatedOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Date of creation' })
+      .exactOptional(),
+    Id: z.int32().meta({ description: 'Entity id' }).exactOptional(),
+    Name: z.string().meta({ description: 'Name of the task' }).exactOptional(),
+    Percentage: z.number().meta({ description: 'Task percentage. Ex: 18%' }).exactOptional(),
+  })
+  .meta({ ref: 'TaxDetailsApiModel' })
+
+export type TaxDetailsApiModel = z.infer<typeof TaxDetailsApiModelSchema>
+
+export const TaxUpdateApiModelSchema = z
+  .object({
+    Id: z.int32().meta({ description: 'Entity id' }).exactOptional(),
+    Name: z.string().meta({ description: 'Name of the task' }).exactOptional(),
+    Percentage: z.number().meta({ description: 'Task percentage. Ex: 18%' }).exactOptional(),
+  })
+  .meta({ ref: 'TaxUpdateApiModel' })
+
+export type TaxUpdateApiModel = z.infer<typeof TaxUpdateApiModelSchema>
+
+export const UILanguageDetailsApiModelSchema = z
+  .object({
+    Id: z.int32().meta({ description: 'Entity id' }).exactOptional(),
+    Name: z.string().meta({ description: 'Name of the country' }).exactOptional(),
+    UiCulture: z.string().meta({ description: 'Ui culture options' }).exactOptional(),
+  })
+  .meta({ ref: 'UILanguageDetailsApiModel' })
+
+export type UILanguageDetailsApiModel = z.infer<typeof UILanguageDetailsApiModelSchema>
+
+export const WorkTypeCreateApiModelSchema = z
+  .object({
+    Title: z
+      .string()
+      .meta({
+        description: 'Indicates the title of of the work type (Logo design, development...)',
+      })
+      .exactOptional(),
+  })
+  .meta({ ref: 'WorkTypeCreateApiModel' })
+
+export type WorkTypeCreateApiModel = z.infer<typeof WorkTypeCreateApiModelSchema>
+
+export const WorkTypeDeleteApiModelSchema = z
+  .object({ Id: z.int32().meta({ description: 'Id of work type to be deleted' }).exactOptional() })
+  .meta({ ref: 'WorkTypeDeleteApiModel' })
+
+export type WorkTypeDeleteApiModel = z.infer<typeof WorkTypeDeleteApiModelSchema>
+
+export const WorkTypeDetailsApiModelSchema = z
+  .object({
+    CreatedOn: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'Date of creation' })
+      .exactOptional(),
+    Id: z.int32().meta({ description: 'Entity id' }).exactOptional(),
+    Title: z
+      .string()
+      .meta({
+        description: 'Indicates the title of of the work type (Logo design, development...)',
+      })
+      .exactOptional(),
+  })
+  .meta({ ref: 'WorkTypeDetailsApiModel' })
+
+export type WorkTypeDetailsApiModel = z.infer<typeof WorkTypeDetailsApiModelSchema>
+
+export const WorkTypeUpdateApiModelSchema = z
+  .object({
+    Id: z.int32().meta({ description: 'Entity id' }).exactOptional(),
+    Title: z
+      .string()
+      .meta({
+        description: 'Indicates the title of of the work type (Logo design, development...)',
+      })
+      .exactOptional(),
+  })
+  .meta({ ref: 'WorkTypeUpdateApiModel' })
+
+export type WorkTypeUpdateApiModel = z.infer<typeof WorkTypeUpdateApiModelSchema>
+
+export const XAuthKeySecurityScheme = {
+  description:
+    'Your account API key. Can be retrieved from your [account settings](/account/settings#api-tab).',
+  in: 'header',
+  name: 'x-auth-key',
+  type: 'apiKey',
+}
+export const XAuthSecretSecurityScheme = {
+  description:
+    'Your account API secret. Can be retrieved from your [account settings](/account/settings#api-tab). Keep it hidden.',
+  in: 'header',
+  name: 'x-auth-secret',
+  type: 'apiKey',
+}
+
+export const PaymentLinkRequestBody = {
+  content: {
+    'application/json': { schema: resolver(PaymentLinkSchema) },
+    'application/x-www-form-urlencoded': { schema: resolver(PaymentLinkSchema) },
+    'application/xml': { schema: resolver(PaymentLinkSchema) },
+    'text/html': { schema: resolver(PaymentLinkSchema) },
+    'text/json': { schema: resolver(PaymentLinkSchema) },
+    'text/xml': { schema: resolver(PaymentLinkSchema) },
+  },
+  required: true,
+}

@@ -1,0 +1,75 @@
+import { Elysia } from 'elysia'
+import {
+  AddressSchema,
+  BillingAddressSchema,
+  CommissionSchema,
+  CommissionListSchema,
+  ErrorSchema,
+  HrefSchema,
+  LanguagePairSchema,
+  LanguageScoreSchema,
+  LinksMetaSchema,
+  MonetarySchema,
+  PagingLinksMetaSchema,
+  PagingMetaSchema,
+  ProfileSurveySchema,
+  ProjectSchema,
+  ProjectLinksSchema,
+  ProjectSourceSchema,
+  ProjectStatusSchema,
+  ReportFilterSchema,
+  SocialMediaSchema,
+  TagSchema,
+  UserSchema,
+  UserGroupSchema,
+  UserLinksSchema,
+  VendorProjectPairSchema,
+  VendorProjectRoleSchema,
+} from '../../components/schemas'
+import { CommissionsModel } from './model'
+
+export const commissions = new Elysia()
+  .model({
+    Address: AddressSchema,
+    BillingAddress: BillingAddressSchema,
+    Commission: CommissionSchema,
+    CommissionList: CommissionListSchema,
+    Error: ErrorSchema,
+    Href: HrefSchema,
+    LanguagePair: LanguagePairSchema,
+    LanguageScore: LanguageScoreSchema,
+    LinksMeta: LinksMetaSchema,
+    Monetary: MonetarySchema,
+    PagingLinksMeta: PagingLinksMetaSchema,
+    PagingMeta: PagingMetaSchema,
+    ProfileSurvey: ProfileSurveySchema,
+    Project: ProjectSchema,
+    ProjectLinks: ProjectLinksSchema,
+    ProjectSource: ProjectSourceSchema,
+    ProjectStatus: ProjectStatusSchema,
+    ReportFilter: ReportFilterSchema,
+    SocialMedia: SocialMediaSchema,
+    Tag: TagSchema,
+    User: UserSchema,
+    UserGroup: UserGroupSchema,
+    UserLinks: UserLinksSchema,
+    VendorProjectPair: VendorProjectPairSchema,
+    VendorProjectRole: VendorProjectRoleSchema,
+  })
+  .get('/commissions', () => { throw new Error('Not implemented') }, {
+    response: { 200: 'CommissionList', 401: 'Error' },
+    detail: {
+      tags: ['Commission'],
+      summary: 'Returns a commission list of current client.',
+      operationId: 'getCommissions',
+    },
+  })
+  .post('/commissions', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'ReportFilter',
+    response: { 200: 'CommissionList', 401: 'Error' },
+    detail: {
+      tags: ['Commission'],
+      summary: 'Returns a commission list of current client.',
+      operationId: 'getCommissionsByFilter',
+    },
+  })

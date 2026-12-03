@@ -1,0 +1,147 @@
+import { Elysia } from 'elysia'
+import {
+  AccountIdSchema,
+  ArnSchema,
+  ColumnNameSchema,
+  ColumnSelectorSchema,
+  ColumnSelectorListSchema,
+  ConditionValueSchema,
+  ConflictExceptionSchema,
+  CreateRulesetResponseSchema,
+  CreatedBySchema,
+  DateSchema,
+  DeleteRulesetResponseSchema,
+  DescribeRulesetResponseSchema,
+  DisabledSchema,
+  ExpressionSchema,
+  LastModifiedBySchema,
+  ListRulesetsResponseSchema,
+  NextTokenSchema,
+  ResourceNotFoundExceptionSchema,
+  RuleSchema,
+  RuleCountSchema,
+  RuleListSchema,
+  RuleNameSchema,
+  RulesetDescriptionSchema,
+  RulesetItemSchema,
+  RulesetItemListSchema,
+  RulesetNameSchema,
+  ServiceQuotaExceededExceptionSchema,
+  TagMapSchema,
+  TagValueSchema,
+  ThresholdSchema,
+  ThresholdTypeSchema,
+  ThresholdUnitSchema,
+  ThresholdValueSchema,
+  UpdateRulesetResponseSchema,
+  ValidationExceptionSchema,
+  ValuesMapSchema,
+} from '../../components/schemas'
+import { RulesetsModel } from './model'
+
+export const rulesets = new Elysia()
+  .model({
+    AccountId: AccountIdSchema,
+    Arn: ArnSchema,
+    ColumnName: ColumnNameSchema,
+    ColumnSelector: ColumnSelectorSchema,
+    ColumnSelectorList: ColumnSelectorListSchema,
+    ConditionValue: ConditionValueSchema,
+    ConflictException: ConflictExceptionSchema,
+    CreateRulesetResponse: CreateRulesetResponseSchema,
+    CreatedBy: CreatedBySchema,
+    Date: DateSchema,
+    DeleteRulesetResponse: DeleteRulesetResponseSchema,
+    DescribeRulesetResponse: DescribeRulesetResponseSchema,
+    Disabled: DisabledSchema,
+    Expression: ExpressionSchema,
+    LastModifiedBy: LastModifiedBySchema,
+    ListRulesetsResponse: ListRulesetsResponseSchema,
+    NextToken: NextTokenSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Rule: RuleSchema,
+    RuleCount: RuleCountSchema,
+    RuleList: RuleListSchema,
+    RuleName: RuleNameSchema,
+    RulesetDescription: RulesetDescriptionSchema,
+    RulesetItem: RulesetItemSchema,
+    RulesetItemList: RulesetItemListSchema,
+    RulesetName: RulesetNameSchema,
+    ServiceQuotaExceededException: ServiceQuotaExceededExceptionSchema,
+    TagMap: TagMapSchema,
+    TagValue: TagValueSchema,
+    Threshold: ThresholdSchema,
+    ThresholdType: ThresholdTypeSchema,
+    ThresholdUnit: ThresholdUnitSchema,
+    ThresholdValue: ThresholdValueSchema,
+    UpdateRulesetResponse: UpdateRulesetResponseSchema,
+    ValidationException: ValidationExceptionSchema,
+    ValuesMap: ValuesMapSchema,
+  })
+  .get('/rulesets', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: RulesetsModel.ListRulesetsQuery,
+    headers: RulesetsModel.ListRulesetsHeaders,
+    response: {
+      200: 'ListRulesetsResponse',
+      480: 'ResourceNotFoundException',
+      481: 'ValidationException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'List all rulesets available in the current account or rulesets associated with a specific resource (dataset).',
+      operationId: 'ListRulesets',
+    },
+  })
+  .post('/rulesets', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: RulesetsModel.CreateRulesetHeaders,
+    body: RulesetsModel.CreateRulesetBody,
+    response: {
+      200: 'CreateRulesetResponse',
+      480: 'ConflictException',
+      481: 'ServiceQuotaExceededException',
+      482: 'ValidationException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Creates a new ruleset that can be used in a profile job to validate the data quality of a dataset.',
+      operationId: 'CreateRuleset',
+    },
+  })
+  .get('/rulesets/:name', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: RulesetsModel.DescribeRulesetParams,
+    headers: RulesetsModel.DescribeRulesetHeaders,
+    response: {
+      200: 'DescribeRulesetResponse',
+      480: 'ResourceNotFoundException',
+      481: 'ValidationException',
+    },
+    detail: {
+      tags: [],
+      description: 'Retrieves detailed information about the ruleset.',
+      operationId: 'DescribeRuleset',
+    },
+  })
+  .put('/rulesets/:name', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: RulesetsModel.UpdateRulesetParams,
+    headers: RulesetsModel.UpdateRulesetHeaders,
+    body: RulesetsModel.UpdateRulesetBody,
+    response: {
+      200: 'UpdateRulesetResponse',
+      480: 'ResourceNotFoundException',
+      481: 'ValidationException',
+    },
+    detail: { tags: [], description: 'Updates specified ruleset.', operationId: 'UpdateRuleset' },
+  })
+  .delete('/rulesets/:name', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: RulesetsModel.DeleteRulesetParams,
+    headers: RulesetsModel.DeleteRulesetHeaders,
+    response: {
+      200: 'DeleteRulesetResponse',
+      480: 'ResourceNotFoundException',
+      481: 'ValidationException',
+      482: 'ConflictException',
+    },
+    detail: { tags: [], description: 'Deletes a ruleset.', operationId: 'DeleteRuleset' },
+  })

@@ -1,0 +1,47 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import {
+  InvalidArnSchema,
+  ResourceNotFoundSchema,
+  ListTagsForResourceOutputSchema,
+  ListTagsForResourceInputSchema,
+} from '../components'
+
+export const xAmzTargetAwsStepFunctionsListTagsForResourceHandler = new Hono().post(
+  '/#X-Amz-Target=AWSStepFunctions.ListTagsForResource',
+  describeRoute({
+    operationId: 'ListTagsForResource',
+    description:
+      '<p>List tags for a given resource.</p> <p>Tags may only contain Unicode letters, digits, white space, or these symbols: <code>_ . : / = + - @</code>.</p>',
+    responses: {
+      '200': {
+        description: 'Success',
+        content: { 'application/json': { schema: resolver(ListTagsForResourceOutputSchema) } },
+      },
+      '480': {
+        description: 'InvalidArn',
+        content: { 'application/json': { schema: resolver(InvalidArnSchema) } },
+      },
+      '481': {
+        description: 'ResourceNotFound',
+        content: { 'application/json': { schema: resolver(ResourceNotFoundSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    v.object({
+      'x-amz-content-sha256': v.optional(v.string()),
+      'x-amz-date': v.optional(v.string()),
+      'x-amz-algorithm': v.optional(v.string()),
+      'x-amz-credential': v.optional(v.string()),
+      'x-amz-security-token': v.optional(v.string()),
+      'x-amz-signature': v.optional(v.string()),
+      'x-amz-signedheaders': v.optional(v.string()),
+      'x-amz-target': v.literal('AWSStepFunctions.ListTagsForResource'),
+    }),
+  ),
+  validator('json', ListTagsForResourceInputSchema),
+  (c) => { throw new Error('Not implemented') },
+)

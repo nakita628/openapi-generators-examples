@@ -1,0 +1,1196 @@
+import {
+  useQuery,
+  useSuspenseQuery,
+  useMutation,
+  queryOptions,
+  mutationOptions,
+} from '@tanstack/react-query'
+import type {
+  UseQueryOptions,
+  UseSuspenseQueryOptions,
+  UseMutationOptions,
+  QueryClient,
+} from '@tanstack/react-query'
+import { client } from '../lib'
+
+export function getCompanyKey() {
+  return ['company'] as const
+}
+
+export function getCompanyAttendancesQueryKey(
+  options: Parameters<typeof client.company.attendances.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['company', '/company/attendances', keyArgs] as const
+}
+
+export function getCompanyAttendancesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.company.attendances.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.company.attendances.get>>['error'], null>,
+>(options: Parameters<typeof client.company.attendances.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.company.attendances.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getCompanyAttendancesQueryKey>
+  >({
+    queryKey: getCompanyAttendancesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.company.attendances.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useCompanyAttendances<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.company.attendances.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.company.attendances.get>>['error'], null>,
+>(
+  options: {
+    query?: Omit<
+      UseQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.company.attendances.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getCompanyAttendancesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.company.attendances.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options
+  return useQuery(
+    { ...getCompanyAttendancesQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
+export function useSuspenseCompanyAttendances<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.company.attendances.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.company.attendances.get>>['error'], null>,
+>(
+  options: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.company.attendances.get>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getCompanyAttendancesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.company.attendances.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options
+  return useSuspenseQuery(
+    { ...getCompanyAttendancesQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
+export function getPostCompanyAttendancesMutationKey() {
+  return ['company', '/company/attendances', 'POST'] as const
+}
+
+export function getPostCompanyAttendancesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.company.attendances.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.company.attendances.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.company.attendances.post>[0]
+      options?: Parameters<typeof client.company.attendances.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCompanyAttendancesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.company.attendances.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCompanyAttendances<
+  TError = Exclude<Awaited<ReturnType<typeof client.company.attendances.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<
+          Awaited<ReturnType<typeof client.company.attendances.post>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<typeof client.company.attendances.post>[0]
+          options?: Parameters<typeof client.company.attendances.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCompanyAttendancesMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteCompanyAttendancesIdMutationKey() {
+  return ['company', '/company/attendances/{id}', 'DELETE'] as const
+}
+
+export function getDeleteCompanyAttendancesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.company.attendances>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.company.attendances>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.company.attendances>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.company.attendances>['delete']>[0]
+      options?: Parameters<ReturnType<typeof client.company.attendances>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteCompanyAttendancesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.company.attendances(params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteCompanyAttendancesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.company.attendances>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: Parameters<typeof client.company.attendances>[0],
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.company.attendances>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.company.attendances>['delete']>[0]
+          options?: Parameters<ReturnType<typeof client.company.attendances>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteCompanyAttendancesIdMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchCompanyAttendancesIdMutationKey() {
+  return ['company', '/company/attendances/{id}', 'PATCH'] as const
+}
+
+export function getPatchCompanyAttendancesIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.company.attendances>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.company.attendances>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.company.attendances>['patch']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.company.attendances>['patch']>[0]
+      options?: Parameters<ReturnType<typeof client.company.attendances>['patch']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchCompanyAttendancesIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.company.attendances(params).patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePatchCompanyAttendancesId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.company.attendances>['patch']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: Parameters<typeof client.company.attendances>[0],
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.company.attendances>['patch']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<ReturnType<typeof client.company.attendances>['patch']>[0]
+          options?: Parameters<ReturnType<typeof client.company.attendances>['patch']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPatchCompanyAttendancesIdMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCompanyEmployeesQueryKey() {
+  return ['company', '/company/employees'] as const
+}
+
+export function getCompanyEmployeesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.company.employees.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.company.employees.get>>['error'], null>,
+>(options?: Parameters<typeof client.company.employees.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.company.employees.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getCompanyEmployeesQueryKey>
+  >({
+    queryKey: getCompanyEmployeesQueryKey(),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.company.employees.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useCompanyEmployees<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.company.employees.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.company.employees.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.company.employees.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getCompanyEmployeesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.company.employees.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    { ...getCompanyEmployeesQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
+export function useSuspenseCompanyEmployees<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.company.employees.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.company.employees.get>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.company.employees.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getCompanyEmployeesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.company.employees.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    { ...getCompanyEmployeesQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
+export function getPostCompanyEmployeesMutationKey() {
+  return ['company', '/company/employees', 'POST'] as const
+}
+
+export function getPostCompanyEmployeesMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.company.employees.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.company.employees.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.company.employees.post>[0]
+      options?: Parameters<typeof client.company.employees.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCompanyEmployeesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.company.employees.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCompanyEmployees<
+  TError = Exclude<Awaited<ReturnType<typeof client.company.employees.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.company.employees.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.company.employees.post>[0]
+          options?: Parameters<typeof client.company.employees.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCompanyEmployeesMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCompanyEmployeesEmployeeIdQueryKey(
+  params: Parameters<typeof client.company.employees>[0],
+) {
+  return ['company', '/company/employees/{employee_id}', params] as const
+}
+
+export function getCompanyEmployeesEmployeeIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.company.employees>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.company.employees>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.company.employees>[0],
+  options?: Parameters<ReturnType<typeof client.company.employees>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.company.employees>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getCompanyEmployeesEmployeeIdQueryKey>
+  >({
+    queryKey: getCompanyEmployeesEmployeeIdQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.company
+        .employees(params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useCompanyEmployeesEmployeeId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.company.employees>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.company.employees>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.company.employees>[0],
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.company.employees>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getCompanyEmployeesEmployeeIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.company.employees>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getCompanyEmployeesEmployeeIdQueryOptions<TData, TError>(params, clientOptions),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseCompanyEmployeesEmployeeId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.company.employees>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.company.employees>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.company.employees>[0],
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.company.employees>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getCompanyEmployeesEmployeeIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.company.employees>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getCompanyEmployeesEmployeeIdQueryOptions<TData, TError>(params, clientOptions),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getCompanyEmployeesEmployeeIdProfilePictureWidthQueryKey(
+  params: Parameters<typeof client.company.employees>[0],
+  params2: Parameters<ReturnType<typeof client.company.employees>['profile-picture']>[0],
+) {
+  return [
+    'company',
+    '/company/employees/{employee_id}/profile-picture/{width}',
+    params,
+    params2,
+  ] as const
+}
+
+export function getCompanyEmployeesEmployeeIdProfilePictureWidthQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.company.employees>['profile-picture']>['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.company.employees>['profile-picture']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.company.employees>[0],
+  params2: Parameters<ReturnType<typeof client.company.employees>['profile-picture']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.company.employees>['profile-picture']>['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.company.employees>['profile-picture']>['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getCompanyEmployeesEmployeeIdProfilePictureWidthQueryKey>
+  >({
+    queryKey: getCompanyEmployeesEmployeeIdProfilePictureWidthQueryKey(params, params2),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.company
+        .employees(params)
+        ['profile-picture'](params2)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useCompanyEmployeesEmployeeIdProfilePictureWidth<
+  TData = Extract<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.company.employees>['profile-picture']>['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.company.employees>['profile-picture']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.company.employees>[0],
+  params2: Parameters<ReturnType<typeof client.company.employees>['profile-picture']>[0],
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.company.employees>['profile-picture']>['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getCompanyEmployeesEmployeeIdProfilePictureWidthQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.company.employees>['profile-picture']>['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getCompanyEmployeesEmployeeIdProfilePictureWidthQueryOptions<TData, TError>(
+        params,
+        params2,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseCompanyEmployeesEmployeeIdProfilePictureWidth<
+  TData = Extract<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.company.employees>['profile-picture']>['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<ReturnType<typeof client.company.employees>['profile-picture']>['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.company.employees>[0],
+  params2: Parameters<ReturnType<typeof client.company.employees>['profile-picture']>[0],
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<ReturnType<typeof client.company.employees>['profile-picture']>['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getCompanyEmployeesEmployeeIdProfilePictureWidthQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.company.employees>['profile-picture']>['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getCompanyEmployeesEmployeeIdProfilePictureWidthQueryOptions<TData, TError>(
+        params,
+        params2,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function getCompanyTimeOffTypesQueryKey(
+  options?: Parameters<(typeof client.company)['time-off-types']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['company', '/company/time-off-types', keyArgs] as const
+}
+
+export function getCompanyTimeOffTypesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.company)['time-off-types']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.company)['time-off-types']['get']>>['error'],
+    null
+  >,
+>(options?: Parameters<(typeof client.company)['time-off-types']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.company)['time-off-types']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getCompanyTimeOffTypesQueryKey>
+  >({
+    queryKey: getCompanyTimeOffTypesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.company['time-off-types'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useCompanyTimeOffTypes<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.company)['time-off-types']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.company)['time-off-types']['get']>>['error'],
+    null
+  >,
+>(
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.company)['time-off-types']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getCompanyTimeOffTypesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.company)['time-off-types']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    { ...getCompanyTimeOffTypesQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
+export function useSuspenseCompanyTimeOffTypes<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.company)['time-off-types']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.company)['time-off-types']['get']>>['error'],
+    null
+  >,
+>(
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.company)['time-off-types']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getCompanyTimeOffTypesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.company)['time-off-types']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    { ...getCompanyTimeOffTypesQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
+export function getCompanyTimeOffsQueryKey(
+  options?: Parameters<(typeof client.company)['time-offs']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['company', '/company/time-offs', keyArgs] as const
+}
+
+export function getCompanyTimeOffsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.company)['time-offs']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client.company)['time-offs']['get']>>['error'], null>,
+>(options?: Parameters<(typeof client.company)['time-offs']['get']>[0]) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.company)['time-offs']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getCompanyTimeOffsQueryKey>
+  >({
+    queryKey: getCompanyTimeOffsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.company['time-offs'].get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useCompanyTimeOffs<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.company)['time-offs']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client.company)['time-offs']['get']>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.company)['time-offs']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getCompanyTimeOffsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.company)['time-offs']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    { ...getCompanyTimeOffsQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
+export function useSuspenseCompanyTimeOffs<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.company)['time-offs']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<(typeof client.company)['time-offs']['get']>>['error'], null>,
+>(
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.company)['time-offs']['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getCompanyTimeOffsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<(typeof client.company)['time-offs']['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    { ...getCompanyTimeOffsQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
+export function getPostCompanyTimeOffsMutationKey() {
+  return ['company', '/company/time-offs', 'POST'] as const
+}
+
+export function getPostCompanyTimeOffsMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.company)['time-offs']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.company)['time-offs']['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<(typeof client.company)['time-offs']['post']>[0]
+      options?: Parameters<(typeof client.company)['time-offs']['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCompanyTimeOffsMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.company['time-offs'].post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostCompanyTimeOffs<
+  TError = Exclude<
+    Awaited<ReturnType<(typeof client.company)['time-offs']['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<
+          Awaited<ReturnType<(typeof client.company)['time-offs']['post']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<(typeof client.company)['time-offs']['post']>[0]
+          options?: Parameters<(typeof client.company)['time-offs']['post']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostCompanyTimeOffsMutationOptions<TError, TOnMutateResult>()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCompanyTimeOffsIdQueryKey(
+  params: Parameters<(typeof client.company)['time-offs']>[0],
+) {
+  return ['company', '/company/time-offs/{id}', params] as const
+}
+
+export function getCompanyTimeOffsIdQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client.company)['time-offs']>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client.company)['time-offs']>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client.company)['time-offs']>[0],
+  options?: Parameters<ReturnType<(typeof client.company)['time-offs']>['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client.company)['time-offs']>['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getCompanyTimeOffsIdQueryKey>
+  >({
+    queryKey: getCompanyTimeOffsIdQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.company['time-offs'](params).get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useCompanyTimeOffsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client.company)['time-offs']>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client.company)['time-offs']>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client.company)['time-offs']>[0],
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<(typeof client.company)['time-offs']>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getCompanyTimeOffsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client.company)['time-offs']>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    { ...getCompanyTimeOffsIdQueryOptions<TData, TError>(params, clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
+export function useSuspenseCompanyTimeOffsId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<(typeof client.company)['time-offs']>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client.company)['time-offs']>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client.company)['time-offs']>[0],
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<(typeof client.company)['time-offs']>['get']>>,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getCompanyTimeOffsIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<(typeof client.company)['time-offs']>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    { ...getCompanyTimeOffsIdQueryOptions<TData, TError>(params, clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
+export function getDeleteCompanyTimeOffsIdMutationKey() {
+  return ['company', '/company/time-offs/{id}', 'DELETE'] as const
+}
+
+export function getDeleteCompanyTimeOffsIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client.company)['time-offs']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<(typeof client.company)['time-offs']>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<(typeof client.company)['time-offs']>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<(typeof client.company)['time-offs']>['delete']>[0]
+      options?: Parameters<ReturnType<(typeof client.company)['time-offs']>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteCompanyTimeOffsIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.company['time-offs'](params).delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteCompanyTimeOffsId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<(typeof client.company)['time-offs']>['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: Parameters<(typeof client.company)['time-offs']>[0],
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<(typeof client.company)['time-offs']>['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<(typeof client.company)['time-offs']>['delete']>[0]
+          options?: Parameters<ReturnType<(typeof client.company)['time-offs']>['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteCompanyTimeOffsIdMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}

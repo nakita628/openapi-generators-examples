@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AccessEffectSchema,
+  CreateImpersonationRoleRequestSchema,
+  CreateImpersonationRoleResponseSchema,
+  EntityIdentifierSchema,
+  EntityNotFoundExceptionSchema,
+  EntityStateExceptionSchema,
+  IdempotencyClientTokenSchema,
+  ImpersonationRoleDescriptionSchema,
+  ImpersonationRoleIdSchema,
+  ImpersonationRoleNameSchema,
+  ImpersonationRoleTypeSchema,
+  ImpersonationRuleSchema,
+  ImpersonationRuleDescriptionSchema,
+  ImpersonationRuleIdSchema,
+  ImpersonationRuleListSchema,
+  ImpersonationRuleNameSchema,
+  InvalidParameterExceptionSchema,
+  LimitExceededExceptionSchema,
+  OrganizationIdSchema,
+  OrganizationNotFoundExceptionSchema,
+  OrganizationStateExceptionSchema,
+  TargetUsersSchema,
+} from '../../components/schemas'
+import { XAmzTargetWorkmailserviceCreateimpersonationroleModel } from './model'
+
+export const xAmzTargetWorkmailserviceCreateimpersonationrole = new Elysia()
+  .model({
+    AccessEffect: AccessEffectSchema,
+    CreateImpersonationRoleRequest: CreateImpersonationRoleRequestSchema,
+    CreateImpersonationRoleResponse: CreateImpersonationRoleResponseSchema,
+    EntityIdentifier: EntityIdentifierSchema,
+    EntityNotFoundException: EntityNotFoundExceptionSchema,
+    EntityStateException: EntityStateExceptionSchema,
+    IdempotencyClientToken: IdempotencyClientTokenSchema,
+    ImpersonationRoleDescription: ImpersonationRoleDescriptionSchema,
+    ImpersonationRoleId: ImpersonationRoleIdSchema,
+    ImpersonationRoleName: ImpersonationRoleNameSchema,
+    ImpersonationRoleType: ImpersonationRoleTypeSchema,
+    ImpersonationRule: ImpersonationRuleSchema,
+    ImpersonationRuleDescription: ImpersonationRuleDescriptionSchema,
+    ImpersonationRuleId: ImpersonationRuleIdSchema,
+    ImpersonationRuleList: ImpersonationRuleListSchema,
+    ImpersonationRuleName: ImpersonationRuleNameSchema,
+    InvalidParameterException: InvalidParameterExceptionSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    OrganizationId: OrganizationIdSchema,
+    OrganizationNotFoundException: OrganizationNotFoundExceptionSchema,
+    OrganizationStateException: OrganizationStateExceptionSchema,
+    TargetUsers: TargetUsersSchema,
+  })
+  .post('/#X-Amz-Target=WorkMailService.CreateImpersonationRole', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetWorkmailserviceCreateimpersonationroleModel.CreateImpersonationRoleHeaders,
+    body: 'CreateImpersonationRoleRequest',
+    response: {
+      200: 'CreateImpersonationRoleResponse',
+      480: 'InvalidParameterException',
+      481: 'OrganizationNotFoundException',
+      482: 'OrganizationStateException',
+      483: 'EntityNotFoundException',
+      484: 'EntityStateException',
+      485: 'LimitExceededException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Creates an impersonation role for the given WorkMail organization.</p> <p> <i>Idempotency</i> ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries also complete successfully without performing any further actions.</p>',
+      operationId: 'CreateImpersonationRole',
+    },
+  })

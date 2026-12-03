@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// ocrapi v1, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/cloudmersive.com/ocr/v1/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/cloudmersive.com/ocr/v1/openapi.yaml', schema: 'zod' })

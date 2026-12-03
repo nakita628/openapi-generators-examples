@@ -1,0 +1,170 @@
+import { Elysia, t } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AwsAccountIdSchema,
+  CapacityInBytesSchema,
+  CidrBlockSchema,
+  ConflictExceptionSchema,
+  CreateEndpointResultSchema,
+  CreationTimeSchema,
+  CustomerOwnedIpv4PoolSchema,
+  EndpointSchema,
+  EndpointAccessTypeSchema,
+  EndpointArnSchema,
+  EndpointStatusSchema,
+  EndpointsSchema,
+  ErrorCodeSchema,
+  FailedReasonSchema,
+  InternalServerExceptionSchema,
+  ListEndpointsResultSchema,
+  ListOutpostsWithS3ResultSchema,
+  ListSharedEndpointsResultSchema,
+  MessageSchema,
+  NetworkInterfaceSchema,
+  NetworkInterfaceIdSchema,
+  NetworkInterfacesSchema,
+  NextTokenSchema,
+  OutpostSchema,
+  OutpostArnSchema,
+  OutpostIdSchema,
+  OutpostOfflineExceptionSchema,
+  OutpostsSchema,
+  ResourceNotFoundExceptionSchema,
+  SecurityGroupIdSchema,
+  SubnetIdSchema,
+  ThrottlingExceptionSchema,
+  ValidationExceptionSchema,
+  VpcIdSchema,
+} from '../../components/schemas'
+import { S3outpostsModel } from './model'
+
+export const s3outposts = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AwsAccountId: AwsAccountIdSchema,
+    CapacityInBytes: CapacityInBytesSchema,
+    CidrBlock: CidrBlockSchema,
+    ConflictException: ConflictExceptionSchema,
+    CreateEndpointResult: CreateEndpointResultSchema,
+    CreationTime: CreationTimeSchema,
+    CustomerOwnedIpv4Pool: CustomerOwnedIpv4PoolSchema,
+    Endpoint: EndpointSchema,
+    EndpointAccessType: EndpointAccessTypeSchema,
+    EndpointArn: EndpointArnSchema,
+    EndpointStatus: EndpointStatusSchema,
+    Endpoints: EndpointsSchema,
+    ErrorCode: ErrorCodeSchema,
+    FailedReason: FailedReasonSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ListEndpointsResult: ListEndpointsResultSchema,
+    ListOutpostsWithS3Result: ListOutpostsWithS3ResultSchema,
+    ListSharedEndpointsResult: ListSharedEndpointsResultSchema,
+    Message: MessageSchema,
+    NetworkInterface: NetworkInterfaceSchema,
+    NetworkInterfaceId: NetworkInterfaceIdSchema,
+    NetworkInterfaces: NetworkInterfacesSchema,
+    NextToken: NextTokenSchema,
+    Outpost: OutpostSchema,
+    OutpostArn: OutpostArnSchema,
+    OutpostId: OutpostIdSchema,
+    OutpostOfflineException: OutpostOfflineExceptionSchema,
+    Outposts: OutpostsSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    SecurityGroupId: SecurityGroupIdSchema,
+    SubnetId: SubnetIdSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+    VpcId: VpcIdSchema,
+  })
+  .post('/S3Outposts/CreateEndpoint', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: S3outpostsModel.CreateEndpointHeaders,
+    body: S3outpostsModel.CreateEndpointBody,
+    response: {
+      200: 'CreateEndpointResult',
+      480: 'InternalServerException',
+      481: 'ValidationException',
+      482: 'AccessDeniedException',
+      483: 'ResourceNotFoundException',
+      484: 'ConflictException',
+      485: 'ThrottlingException',
+      486: 'OutpostOfflineException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Creates an endpoint and associates it with the specified Outpost.</p> <note> <p>It can take up to 5 minutes for this action to finish.</p> </note> <p/> <p>Related actions include:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3outposts_DeleteEndpoint.html">DeleteEndpoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3outposts_ListEndpoints.html">ListEndpoints</a> </p> </li> </ul>',
+      operationId: 'CreateEndpoint',
+    },
+  })
+  .delete('/S3Outposts/DeleteEndpoint#endpointId&outpostId', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: S3outpostsModel.DeleteEndpointQuery,
+    headers: S3outpostsModel.DeleteEndpointHeaders,
+    response: {
+      200: t.Void(),
+      480: 'InternalServerException',
+      481: 'AccessDeniedException',
+      482: 'ResourceNotFoundException',
+      483: 'ValidationException',
+      484: 'ThrottlingException',
+      485: 'OutpostOfflineException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Deletes an endpoint.</p> <note> <p>It can take up to 5 minutes for this action to finish.</p> </note> <p/> <p>Related actions include:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3outposts_CreateEndpoint.html">CreateEndpoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3outposts_ListEndpoints.html">ListEndpoints</a> </p> </li> </ul>',
+      operationId: 'DeleteEndpoint',
+    },
+  })
+  .get('/S3Outposts/ListEndpoints', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: S3outpostsModel.ListEndpointsQuery,
+    headers: S3outpostsModel.ListEndpointsHeaders,
+    response: {
+      200: 'ListEndpointsResult',
+      480: 'InternalServerException',
+      481: 'ResourceNotFoundException',
+      482: 'AccessDeniedException',
+      483: 'ValidationException',
+      484: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Lists endpoints associated with the specified Outpost. </p> <p>Related actions include:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3outposts_CreateEndpoint.html">CreateEndpoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3outposts_DeleteEndpoint.html">DeleteEndpoint</a> </p> </li> </ul>',
+      operationId: 'ListEndpoints',
+    },
+  })
+  .get('/S3Outposts/ListOutpostsWithS3', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: S3outpostsModel.ListOutpostsWithS3Query,
+    headers: S3outpostsModel.ListOutpostsWithS3Headers,
+    response: {
+      200: 'ListOutpostsWithS3Result',
+      480: 'InternalServerException',
+      481: 'AccessDeniedException',
+      482: 'ValidationException',
+      483: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Lists the Outposts with S3 on Outposts capacity for your Amazon Web Services account. Includes S3 on Outposts that you have access to as the Outposts owner, or as a shared user from Resource Access Manager (RAM). ',
+      operationId: 'ListOutpostsWithS3',
+    },
+  })
+  .get('/S3Outposts/ListSharedEndpoints#outpostId', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: S3outpostsModel.ListSharedEndpointsQuery,
+    headers: S3outpostsModel.ListSharedEndpointsHeaders,
+    response: {
+      200: 'ListSharedEndpointsResult',
+      480: 'InternalServerException',
+      481: 'ResourceNotFoundException',
+      482: 'AccessDeniedException',
+      483: 'ValidationException',
+      484: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Lists all endpoints associated with an Outpost that has been shared by Amazon Web Services Resource Access Manager (RAM).</p> <p>Related actions include:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3outposts_CreateEndpoint.html">CreateEndpoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3outposts_DeleteEndpoint.html">DeleteEndpoint</a> </p> </li> </ul>',
+      operationId: 'ListSharedEndpoints',
+    },
+  })

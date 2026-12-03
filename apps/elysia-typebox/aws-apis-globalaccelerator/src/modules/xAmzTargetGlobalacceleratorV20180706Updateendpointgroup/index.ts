@@ -1,0 +1,81 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  EndpointConfigurationSchema,
+  EndpointConfigurationsSchema,
+  EndpointDescriptionSchema,
+  EndpointDescriptionsSchema,
+  EndpointGroupSchema,
+  EndpointGroupNotFoundExceptionSchema,
+  EndpointWeightSchema,
+  GenericBooleanSchema,
+  GenericStringSchema,
+  HealthCheckIntervalSecondsSchema,
+  HealthCheckPathSchema,
+  HealthCheckPortSchema,
+  HealthCheckProtocolSchema,
+  HealthStateSchema,
+  InternalServiceErrorExceptionSchema,
+  InvalidArgumentExceptionSchema,
+  LimitExceededExceptionSchema,
+  PortNumberSchema,
+  PortOverrideSchema,
+  PortOverridesSchema,
+  ThresholdCountSchema,
+  TrafficDialPercentageSchema,
+  UpdateEndpointGroupRequestSchema,
+  UpdateEndpointGroupResponseSchema,
+} from '../../components/schemas'
+import { XAmzTargetGlobalacceleratorV20180706UpdateendpointgroupModel } from './model'
+
+export const xAmzTargetGlobalacceleratorV20180706Updateendpointgroup = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    EndpointConfiguration: EndpointConfigurationSchema,
+    EndpointConfigurations: EndpointConfigurationsSchema,
+    EndpointDescription: EndpointDescriptionSchema,
+    EndpointDescriptions: EndpointDescriptionsSchema,
+    EndpointGroup: EndpointGroupSchema,
+    EndpointGroupNotFoundException: EndpointGroupNotFoundExceptionSchema,
+    EndpointWeight: EndpointWeightSchema,
+    GenericBoolean: GenericBooleanSchema,
+    GenericString: GenericStringSchema,
+    HealthCheckIntervalSeconds: HealthCheckIntervalSecondsSchema,
+    HealthCheckPath: HealthCheckPathSchema,
+    HealthCheckPort: HealthCheckPortSchema,
+    HealthCheckProtocol: HealthCheckProtocolSchema,
+    HealthState: HealthStateSchema,
+    InternalServiceErrorException: InternalServiceErrorExceptionSchema,
+    InvalidArgumentException: InvalidArgumentExceptionSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    PortNumber: PortNumberSchema,
+    PortOverride: PortOverrideSchema,
+    PortOverrides: PortOverridesSchema,
+    ThresholdCount: ThresholdCountSchema,
+    TrafficDialPercentage: TrafficDialPercentageSchema,
+    UpdateEndpointGroupRequest: UpdateEndpointGroupRequestSchema,
+    UpdateEndpointGroupResponse: UpdateEndpointGroupResponseSchema,
+  })
+  .post(
+    '/#X-Amz-Target=GlobalAccelerator_V20180706.UpdateEndpointGroup',
+    ({ headers, body }) => { throw new Error('Not implemented') },
+    {
+      headers:
+        XAmzTargetGlobalacceleratorV20180706UpdateendpointgroupModel.UpdateEndpointGroupHeaders,
+      body: 'UpdateEndpointGroupRequest',
+      response: {
+        200: 'UpdateEndpointGroupResponse',
+        480: 'InvalidArgumentException',
+        481: 'EndpointGroupNotFoundException',
+        482: 'InternalServiceErrorException',
+        483: 'LimitExceededException',
+        484: 'AccessDeniedException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Update an endpoint group. A resource must be valid and active when you add it as an endpoint.',
+        operationId: 'UpdateEndpointGroup',
+      },
+    },
+  )

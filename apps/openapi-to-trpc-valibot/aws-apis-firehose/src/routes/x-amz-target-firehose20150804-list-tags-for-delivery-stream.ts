@@ -1,0 +1,16 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import {
+  ListTagsForDeliveryStreamInputSchema,
+  ListTagsForDeliveryStreamOutputSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetFirehose20150804ListTagsForDeliveryStreamRouter = t.router({
+  postXAmzTargetFirehose20150804ListTagsForDeliveryStream: t.procedure
+    .input(ListTagsForDeliveryStreamInputSchema)
+    .output(ListTagsForDeliveryStreamOutputSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

@@ -1,0 +1,75 @@
+import { Elysia } from 'elysia'
+import {
+  ArnSchema,
+  CommentDeletedExceptionSchema,
+  CommentDoesNotExistExceptionSchema,
+  CommentIdSchema,
+  CommentIdRequiredExceptionSchema,
+  CountSchema,
+  GetCommentReactionsInputSchema,
+  GetCommentReactionsOutputSchema,
+  InvalidCommentIdExceptionSchema,
+  InvalidContinuationTokenExceptionSchema,
+  InvalidMaxResultsExceptionSchema,
+  InvalidReactionUserArnExceptionSchema,
+  MaxResultsSchema,
+  NextTokenSchema,
+  ReactionEmojiSchema,
+  ReactionForCommentSchema,
+  ReactionShortCodeSchema,
+  ReactionUnicodeSchema,
+  ReactionUsersListSchema,
+  ReactionValueFormatsSchema,
+  ReactionsForCommentListSchema,
+} from '../../components/schemas'
+import { XAmzTargetCodecommit20150413GetcommentreactionsModel } from './model'
+
+export const xAmzTargetCodecommit20150413Getcommentreactions = new Elysia()
+  .model({
+    Arn: ArnSchema,
+    CommentDeletedException: CommentDeletedExceptionSchema,
+    CommentDoesNotExistException: CommentDoesNotExistExceptionSchema,
+    CommentId: CommentIdSchema,
+    CommentIdRequiredException: CommentIdRequiredExceptionSchema,
+    Count: CountSchema,
+    GetCommentReactionsInput: GetCommentReactionsInputSchema,
+    GetCommentReactionsOutput: GetCommentReactionsOutputSchema,
+    InvalidCommentIdException: InvalidCommentIdExceptionSchema,
+    InvalidContinuationTokenException: InvalidContinuationTokenExceptionSchema,
+    InvalidMaxResultsException: InvalidMaxResultsExceptionSchema,
+    InvalidReactionUserArnException: InvalidReactionUserArnExceptionSchema,
+    MaxResults: MaxResultsSchema,
+    NextToken: NextTokenSchema,
+    ReactionEmoji: ReactionEmojiSchema,
+    ReactionForComment: ReactionForCommentSchema,
+    ReactionShortCode: ReactionShortCodeSchema,
+    ReactionUnicode: ReactionUnicodeSchema,
+    ReactionUsersList: ReactionUsersListSchema,
+    ReactionValueFormats: ReactionValueFormatsSchema,
+    ReactionsForCommentList: ReactionsForCommentListSchema,
+  })
+  .post(
+    '/#X-Amz-Target=CodeCommit_20150413.GetCommentReactions',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query: XAmzTargetCodecommit20150413GetcommentreactionsModel.GetCommentReactionsQuery,
+      headers: XAmzTargetCodecommit20150413GetcommentreactionsModel.GetCommentReactionsHeaders,
+      body: 'GetCommentReactionsInput',
+      response: {
+        200: 'GetCommentReactionsOutput',
+        480: 'CommentDoesNotExistException',
+        481: 'CommentIdRequiredException',
+        482: 'InvalidCommentIdException',
+        483: 'InvalidReactionUserArnException',
+        484: 'InvalidMaxResultsException',
+        485: 'InvalidContinuationTokenException',
+        486: 'CommentDeletedException',
+      },
+      detail: {
+        tags: [],
+        description:
+          'Returns information about reactions to a specified comment ID. Reactions from users who have been deleted will not be included in the count.',
+        operationId: 'GetCommentReactions',
+      },
+    },
+  )

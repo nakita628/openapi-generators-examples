@@ -1,0 +1,52 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import { type } from 'arktype'
+import { OoxmlDTOSchema } from '../components'
+
+export const connectionShapesHandler = new Hono()
+  .get(
+    '/ConnectionShapes/ChildObjects/:id',
+    sValidator('param', type({ id: 'string.uuid' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/ConnectionShapes/Details/:id', sValidator('param', type({ id: 'string.uuid' })), (c) => { throw new Error('Not implemented') })
+  .get(
+    '/ConnectionShapes/OpenOfficeXml/:id',
+    sValidator('param', type({ id: 'string.uuid' })),
+    sValidator(
+      'query',
+      type({
+        'updated?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/ConnectionShapes/OpenOfficeXml/:id',
+    sValidator('param', type({ id: 'string' })),
+    sValidator('json', OoxmlDTOSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/ConnectionShapes/Svg/:id',
+    sValidator('param', type({ id: 'string.uuid' })),
+    sValidator(
+      'query',
+      type({
+        'use_cache?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+          (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/ConnectionShapes/:id',
+    sValidator(
+      'param',
+      type({ id: type('string.uuid').describe('An Id of the respository DTO elemennt') }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

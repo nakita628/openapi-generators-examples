@@ -1,0 +1,51 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const TasksModel = {
+  getAllTasksQuery: t.Object({
+    uids: t.Optional(t.String({ example: '3' })),
+    indexUids: t.Optional(t.String({ example: 'books' })),
+    types: t.Optional(t.String({ example: 'documentAdditionOrUpdate' })),
+    statuses: t.Optional(t.String({ example: 'failed' })),
+    beforeEnqueuedAt: t.Optional(t.String()),
+    afterEnqueuedAt: t.Optional(t.String()),
+    beforeStartedAt: t.Optional(t.String()),
+    afterStartedAt: t.Optional(t.String()),
+    beforeFinishedAt: t.Optional(t.String()),
+    afterFinishedAt: t.Optional(t.String()),
+    canceledBy: t.Optional(t.String()),
+    limit: t.Optional(t.String({ example: '2' })),
+    from: t.Optional(t.String({ example: '10' })),
+  }),
+  deleteTasksQuery: t.Object({
+    uids: t.Optional(t.String()),
+    indexUids: t.Optional(t.String({ example: 'books' })),
+    types: t.Optional(t.String({ example: 'documentAdditionOrUpdate' })),
+    statuses: t.Optional(t.String({ example: 'failed' })),
+    beforeEnqueuedAt: t.Optional(t.String()),
+    afterEnqueuedAt: t.Optional(t.String()),
+    beforeStartedAt: t.Optional(t.String()),
+    afterStartedAt: t.Optional(t.String()),
+    beforeFinishedAt: t.Optional(t.String()),
+    afterFinishedAt: t.Optional(t.String()),
+    canceledBy: t.Optional(t.String()),
+    limit: t.Optional(t.String({ example: '2' })),
+    from: t.Optional(t.String({ example: '10' })),
+  }),
+  cancelTasksQuery: t.Object({
+    uids: t.Optional(t.String()),
+    indexUids: t.Optional(t.String({ example: 'books' })),
+    types: t.Optional(t.String({ example: 'documentAdditionOrUpdate' })),
+    statuses: t.Optional(t.String({ example: 'failed' })),
+    beforeEnqueuedAt: t.Optional(t.String()),
+    afterEnqueuedAt: t.Optional(t.String()),
+    beforeStartedAt: t.Optional(t.String()),
+    afterStartedAt: t.Optional(t.String()),
+    beforeFinishedAt: t.Optional(t.String()),
+    afterFinishedAt: t.Optional(t.String()),
+    canceledBy: t.Optional(t.String()),
+    limit: t.Optional(t.String({ example: '2' })),
+    from: t.Optional(t.String({ example: '10' })),
+  }),
+} as const
+
+export type TasksModel = { [k in keyof typeof TasksModel]: UnwrapSchema<(typeof TasksModel)[k]> }

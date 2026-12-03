@@ -1,0 +1,23 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as v from 'valibot'
+import { DeleteFileInputSchema } from '../components'
+
+export const xAmzTargetCodeCommit20150413DeleteFileHandler = new Hono().post(
+  '/#X-Amz-Target=CodeCommit_20150413.DeleteFile',
+  sValidator(
+    'header',
+    v.object({
+      'x-amz-content-sha256': v.optional(v.string()),
+      'x-amz-date': v.optional(v.string()),
+      'x-amz-algorithm': v.optional(v.string()),
+      'x-amz-credential': v.optional(v.string()),
+      'x-amz-security-token': v.optional(v.string()),
+      'x-amz-signature': v.optional(v.string()),
+      'x-amz-signedheaders': v.optional(v.string()),
+      'x-amz-target': v.literal('CodeCommit_20150413.DeleteFile'),
+    }),
+  ),
+  sValidator('json', DeleteFileInputSchema),
+  (c) => { throw new Error('Not implemented') },
+)

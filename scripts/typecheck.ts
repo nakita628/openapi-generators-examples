@@ -22,7 +22,8 @@ import { existsSync, readdirSync } from 'node:fs'
 import { totalmem } from 'node:os'
 import { join } from 'node:path'
 import { root } from './apps.ts'
-import { flushResults, recordTypecheck, summarize } from './results.ts'
+import { flushResults, loadResults, recordTypecheck, summarize } from './results.ts'
+import { loadSources } from './sources.ts'
 
 const timeout = Number(process.env.TC_TIMEOUT ?? 600) * 1000
 const concurrency = Number(process.env.TC_CONCURRENCY ?? 4)
@@ -41,9 +42,15 @@ for (const app of readdirSync(join(root, 'apps')).sort()) {
     if (specFilter && spec !== specFilter) continue
     const dir = join(appDir, spec)
     if (!existsSync(join(dir, 'tsconfig.json')) || !existsSync(join(dir, 'src'))) continue
+    // A finished check is kept, so a restarted run continues with what is left.
+    const done = loadResults()[spec]?.[app]?.typecheck
+    if (done && !done.stale) continue
     jobs.push({ app, spec, dir, tsc })
   }
 }
+// Small documents first, so a multi-minute program does not occupy a slot ahead of the rest.
+const bytes = loadSources()
+jobs.sort((a, b) => (bytes[a.spec]?.bytes ?? 0) - (bytes[b.spec]?.bytes ?? 0) || a.spec.localeCompare(b.spec) || a.app.localeCompare(b.app))
 
 let next = 0
 await Promise.all(
@@ -56,14 +63,15 @@ await Promise.all(
         const done = (value: { status: number | null; signal: NodeJS.Signals | null; output: string; error?: Error }) => {
           if (!settled) {
             settled = true
+            clearTimeout(timer)
             resolve(value)
           }
         }
         const child = spawn(tsc, ['-p', 'tsconfig.json', '--pretty', 'false'], {
           cwd: dir,
-          signal: AbortSignal.timeout(timeout),
           env: process.env.TC_MEM ? { ...process.env, GOMEMLIMIT: process.env.TC_MEM } : process.env,
         })
+        const timer = setTimeout(() => child.kill('SIGKILL'), timeout)
         const chunks: Buffer[] = []
         child.stdout?.on('data', (c) => chunks.push(c))
         child.stderr?.on('data', (c) => chunks.push(c))

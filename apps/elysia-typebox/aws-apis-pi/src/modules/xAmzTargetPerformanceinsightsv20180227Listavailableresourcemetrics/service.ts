@@ -1,0 +1,1 @@
+export abstract class XAmzTargetPerformanceinsightsv20180227Listavailableresourcemetrics {}

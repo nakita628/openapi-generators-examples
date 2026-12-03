@@ -1,0 +1,65 @@
+import { t, type UnwrapSchema } from 'elysia'
+import {
+  APIKeySchema,
+  AgentSchema,
+  CredentialSchema,
+  EventSchema,
+  OrganizationSchema,
+  ScanTemplateSchema,
+  SiteSchema,
+  TaskSchema,
+  UserSchema,
+} from '../../components/schemas'
+
+export const AccountModel = {
+  getAccountAgentsQuery: t.Object({ search: t.Optional(t.String()) }),
+  getAccountAgentsResponse200: t.Array(AgentSchema),
+  getAccountCredentialsQuery: t.Object({ search: t.Optional(t.String()) }),
+  getAccountCredentialsResponse200: t.Array(CredentialSchema),
+  getAccountCredentialParams: t.Object({ credential_id: t.String({ format: 'uuid' }) }),
+  removeAccountCredentialParams: t.Object({ credential_id: t.String({ format: 'uuid' }) }),
+  exportEventsJSONQuery: t.Object({
+    search: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+  }),
+  exportEventsJSONResponse200: t.Array(EventSchema),
+  exportEventsJSONLQuery: t.Object({
+    search: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+  }),
+  exportEventsJSONLResponse200: t.Array(EventSchema),
+  getAccountGroupParams: t.Object({ group_id: t.String({ format: 'uuid' }) }),
+  removeAccountGroupParams: t.Object({ group_id: t.String({ format: 'uuid' }) }),
+  getAccountKeysResponse200: t.Array(APIKeySchema),
+  getAccountKeyParams: t.Object({ key_id: t.String({ format: 'uuid' }) }),
+  removeAccountKeyParams: t.Object({ key_id: t.String({ format: 'uuid' }) }),
+  rotateAccountKeyParams: t.Object({ key_id: t.String({ format: 'uuid' }) }),
+  getAccountOrganizationsQuery: t.Object({ search: t.Optional(t.String()) }),
+  getAccountOrganizationsResponse200: t.Array(OrganizationSchema),
+  getAccountOrganizationParams: t.Object({ org_id: t.String({ format: 'uuid' }) }),
+  removeAccountOrganizationParams: t.Object({ org_id: t.String({ format: 'uuid' }) }),
+  updateAccountOrganizationParams: t.Object({ org_id: t.String({ format: 'uuid' }) }),
+  deleteAccountOrganizationExportTokenParams: t.Object({ org_id: t.String({ format: 'uuid' }) }),
+  rotateAccountOrganizationExportTokenParams: t.Object({ org_id: t.String({ format: 'uuid' }) }),
+  getAccountSitesQuery: t.Object({ search: t.Optional(t.String()) }),
+  getAccountSitesResponse200: t.Array(SiteSchema),
+  getAccountGroupMappingParams: t.Object({ group_mapping_id: t.String({ format: 'uuid' }) }),
+  removeAccountGroupMappingParams: t.Object({ group_mapping_id: t.String({ format: 'uuid' }) }),
+  getAccountTasksQuery: t.Object({ search: t.Optional(t.String()) }),
+  getAccountTasksResponse200: t.Array(TaskSchema),
+  getAccountScanTemplatesQuery: t.Object({ search: t.Optional(t.String()) }),
+  getAccountScanTemplatesResponse200: t.Array(ScanTemplateSchema),
+  getAccountScanTemplateParams: t.Object({ scan_template_id: t.String({ format: 'uuid' }) }),
+  removeAccountScanTemplateParams: t.Object({ scan_template_id: t.String({ format: 'uuid' }) }),
+  getAccountUsersResponse200: t.Array(UserSchema),
+  getAccountUserParams: t.Object({ user_id: t.String({ format: 'uuid' }) }),
+  removeAccountUserParams: t.Object({ user_id: t.String({ format: 'uuid' }) }),
+  updateAccountUserParams: t.Object({ user_id: t.String({ format: 'uuid' }) }),
+  resetAccountUserLockoutParams: t.Object({ user_id: t.String({ format: 'uuid' }) }),
+  resetAccountUserMFAParams: t.Object({ user_id: t.String({ format: 'uuid' }) }),
+  resetAccountUserPasswordParams: t.Object({ user_id: t.String({ format: 'uuid' }) }),
+} as const
+
+export type AccountModel = {
+  [k in keyof typeof AccountModel]: UnwrapSchema<(typeof AccountModel)[k]>
+}

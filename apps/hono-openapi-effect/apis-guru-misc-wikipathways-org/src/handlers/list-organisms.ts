@@ -1,0 +1,23 @@
+import { Hono } from 'hono'
+import { describeRoute, validator } from 'hono-openapi'
+import { Effect, Schema } from 'effect'
+
+export const listOrganismsHandler = new Hono().get(
+  '/listOrganisms',
+  describeRoute({
+    description: 'listOrganisms',
+    responses: { '200': { description: 'everything ok' } },
+    tags: ['Organism list', 'All functions'],
+  }),
+  validator(
+    'query',
+    Schema.toStandardSchemaV1(
+      Schema.Struct({
+        format: Schema.Literals(['json', 'xml', 'html', 'dump', 'jpg', 'pdf']).pipe(
+          Schema.withDecodingDefaultType(Effect.succeed('xml')),
+        ),
+      }),
+    ),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

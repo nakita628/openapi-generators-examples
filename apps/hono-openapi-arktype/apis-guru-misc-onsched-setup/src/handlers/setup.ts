@@ -1,0 +1,3058 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  AppointmentListViewModelSchema,
+  AppointmentReminderViewModelSchema,
+  AppointmentRemindersInputModelSchema,
+  AppointmentViewModelSchema,
+  AuthorizedCompanyListViewModelSchema,
+  AvailabilityInputModelSchema,
+  BusinessPermissionListViewModelSchema,
+  BusinessServiceListViewModelSchema,
+  BusinessServiceViewModelSchema,
+  BusinessUserInputModelSchema,
+  BusinessUserListViewModelSchema,
+  BusinessUserUpdateModelSchema,
+  BusinessUserViewModelSchema,
+  CalendarAuthViewModelSchema,
+  CalendarBlockInputModelSchema,
+  CalendarBlockListViewModelSchema,
+  CalendarBlockUpdateModelSchema,
+  CalendarBlockViewModelSchema,
+  CompanyDomainInputModelSchema,
+  CompanyDomainListViewModelSchema,
+  CompanyDomainUpdateModelSchema,
+  CompanyDomainViewModelSchema,
+  CompanyInputModelSchema,
+  CompanyUpdateModelSchema,
+  CompanyViewModelSchema,
+  ContentResultSchema,
+  CustomerListViewModelSchema,
+  CustomerPrivacyViewModelSchema,
+  CustomerViewModelSchema,
+  EmailTemplateInputModelSchema,
+  EmailTemplateListViewModelSchema,
+  GoogleServiceAccountCredsSchema,
+  LocationInputModelSchema,
+  LocationListViewModelSchema,
+  LocationUpdateModelSchema,
+  LocationViewModelSchema,
+  LocationsInputModelSchema,
+  MasterEmailTemplateSettingsViewModelSchema,
+  MasterTemplateSettingsInputModelSchema,
+  RegionInputModelSchema,
+  RegionListViewModelSchema,
+  RegionUpdateModelSchema,
+  RegionViewModelSchema,
+  ResourceAllocationInputModelSchema,
+  ResourceAllocationListViewModelSchema,
+  ResourceAllocationUpdateModelSchema,
+  ResourceAllocationViewModelSchema,
+  ResourceAvailabilityViewModelSchema,
+  ResourceBlockInputModelSchema,
+  ResourceBlockListViewModelSchema,
+  ResourceBlockUpdateModelSchema,
+  ResourceBlockViewModelSchema,
+  ResourceGroupInputModelSchema,
+  ResourceGroupListViewModelSchema,
+  ResourceGroupUpdateModelSchema,
+  ResourceGroupViewModelSchema,
+  ResourceImageInputModelSchema,
+  ResourceInputModelSchema,
+  ResourceListViewModelSchema,
+  ResourceUpdateModelSchema,
+  ResourceViewModelSchema,
+  ResourcesInputModelSchema,
+  ResourcesUpdateModelSchema,
+  ScheduleInputModelSchema,
+  ScheduleListViewModelSchema,
+  ScheduleUpdateModelSchema,
+  ScheduleViewModelSchema,
+  ServiceAllocationInputModelSchema,
+  ServiceAllocationListViewModelSchema,
+  ServiceAllocationUpdateModelSchema,
+  ServiceAllocationViewModelSchema,
+  ServiceAllocationsInputModelSchema,
+  ServiceAvailabilityViewModelSchema,
+  ServiceBlockInputModelSchema,
+  ServiceBlockListViewModelSchema,
+  ServiceBlockUpdateModelSchema,
+  ServiceBlockViewModelSchema,
+  ServiceCalendarInputModelSchema,
+  ServiceCalendarViewModelSchema,
+  ServiceGroupInputModelSchema,
+  ServiceGroupListViewModelSchema,
+  ServiceGroupViewModelSchema,
+  ServiceImageInputModelSchema,
+  ServiceInputModelSchema,
+  ServiceListViewModelSchema,
+  ServiceUpdateModelSchema,
+  ServiceViewModelSchema,
+  SystemTimezoneViewModelSchema,
+  TimezoneViewModelSchema,
+} from '../components'
+
+export const setupHandler = new Hono()
+  .get(
+    '/setup/v1/appointments',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>List of Appointments</b>. Use the offset and limit parameters to control the page start and number of results. Default offset is 0, limit is 20, max is 100. Use the query parameters to filter the results further. For more information: <a href="https://onsched.readme.io/docs/appointments-overview">Appointments Overview</a></p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(AppointmentListViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'List Appointments',
+      tags: ['Appointments'],
+    }),
+    validator(
+      'query',
+      type({
+        'locationId?': 'string',
+        'email?': 'string',
+        'lastname?': 'string',
+        'serviceId?': 'string',
+        'calendarId?': 'string',
+        'resourceId?': 'string',
+        'customerId?': 'string',
+        'serviceAllocationId?': 'string',
+        'startDate?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'endDate?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'status?': 'string',
+        'bookedBy?': 'string',
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/appointments/:id',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to return an <b>Appointment</b> object. A valid <b>appointment id</b> is required. Find appointment id's by using the <i>GET​/setup​/v1​/appointments</i> endpoint.</p>",
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(AppointmentViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Appointment',
+      tags: ['Appointments'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/appointments/:id/reassign/resource/:resourceId',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to <b>Reassign</b> an appointment from one resource to another. The result returned is a single appointment that was reassigned to the target resource. A valid <b>appointment id</b> and <b>resource id</b> is required. Find appointment id's by using the <i>GET /setup/v1/appointments</i> endpoint, find resource id's by using the <i>GET ​/setup​/v1​/resources</i> endpoint.</p>",
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(AppointmentViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Reassign Appointment',
+      tags: ['Appointments'],
+    }),
+    validator('param', type({ id: 'string', resourceId: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/businessusers',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>List of Business Users and their Roles</b>. The results are returned in pages. Use the offset and limit parameters to control the page start and number of results. Default offset is 0, limit is 20, max is 100. Use the query parameters to filter the results further.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(BusinessUserListViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'List Users',
+      tags: ['BusinessUsers'],
+    }),
+    validator(
+      'query',
+      type({
+        'locationId?': 'string',
+        'email?': 'string',
+        'role?': 'string',
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/businessusers',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> a Business User. If not specified, the business location defaults to the primary business location. </p>\r\n<p>Required fields: <b>Name</b>, <b>Email</b> and <b>Role</b><b>Note:</b> If the businessUser is a bookable resource (bizresource) then a resourceId is required.</p>\r\n<p>For role, use one of the values listed. <b>Business Roles Include: bizowner</b> (Business Owner), <b>bizadmin</b> (Business Administrator), <b>bizresource</b> (Business User - Bookable Resource).</p>\r\n<p>The <b>sendRegistrationInvite</b> parameter is available to API consumers for their own use. It provides no added functionality in OnSched.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(BusinessUserViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create User',
+      tags: ['BusinessUsers'],
+    }),
+    validator('json', BusinessUserInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/businessusers/permissions',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>List of Business User Permissions by Role</b>. Results are returned in pages. Use the offset and limit parameters to control the page start and number of results. Default offset is 0, limit is 20, max is 100. Use the query parameters to filter the results further.</p>',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(BusinessPermissionListViewModelSchema) },
+          },
+          description: 'Success',
+        },
+      },
+      summary: 'List User Permissions',
+      tags: ['BusinessUsers'],
+    }),
+    validator(
+      'query',
+      type({
+        'role?': 'string',
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/businessusers/:email/companies',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>List of Companies</b> associated with the business users email requested. A business user <b>email</b> address is required. Use the offset and limit parameters to control the page start and number of results. Default offset is 0, limit is 20, max is 100. Use the query parameters to filter the results further.</p>',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(AuthorizedCompanyListViewModelSchema) },
+          },
+          description: 'Success',
+        },
+      },
+      summary: 'List User Companies',
+      tags: ['BusinessUsers'],
+    }),
+    validator('param', type({ email: 'string' })),
+    validator(
+      'query',
+      type({
+        'searchText?': 'string',
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/businessusers/:id',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to return a <b>Business User</b> object. A valid <b>businessUser id</b> is required. Find businessUser id's using the <i>GET /setup/v1/businessusers</i> endpoint.</p>",
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(BusinessUserViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get User',
+      tags: ['BusinessUsers'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/businessusers/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> a Business User. A valid <b>businessUser id</b> is required.</p>\r\n<p>\r\n  <b>Business Roles Include: bizowner</b> (Business Owner), <b>bizadmin</b> (Business Administrator), <b>bizresource</b> (Business User - Bookable Resource).</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(BusinessUserViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update User',
+      tags: ['BusinessUsers'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', BusinessUserUpdateModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/businessusers/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to permanently <b>Delete</b> a Business User. A valid <b>businessUser id</b> is required.</p>',
+      responses: { '200': { description: 'Success' } },
+      summary: 'Delete User',
+      tags: ['BusinessUsers'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/calendars',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>List of Calendars</b> from the requested location. If not specified, the business location defaults to the primary business location. </p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ScheduleListViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'List Calendars',
+      tags: ['Calendars'],
+    }),
+    validator(
+      'query',
+      type({
+        'locationId?': 'string',
+        'deleted?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/calendars',
+    describeRoute({
+      description:
+        '<p>\r\n  <b>DEPRECATING:</b> Create Calendar</p>\r\n<p>We are no longer supporting Multiple Calendar Functionality as it is part of our Legacy Application and has no relevance in the API.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ScheduleViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'DEPRECATING: Create',
+      tags: ['Calendars'],
+    }),
+    validator('json', ScheduleInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/calendars/block/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> a Calendar Block. A valid <b>calendarBlock id</b> is required. Refer to the <i>POST ​/setup​/v1​/calendars​/{id}​/block</i> endpoint for fieldnames and details.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CalendarBlockViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Calendar Block',
+      tags: ['Calendars'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', CalendarBlockUpdateModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/calendars/block/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to permanently <b>Delete</b> a calendar block. A valid <b>calendarBlock id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CalendarBlockViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Calendar Block',
+      tags: ['Calendars'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/calendars/blocks/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>Calendar Block</b>. A valid <b>calendarBlock id</b> is required. </p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CalendarBlockViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Calendar Block',
+      tags: ['Calendars'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/calendars/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>Calendar</b> object. A valid <b>calendar id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ScheduleViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Calendar',
+      tags: ['Calendars'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/calendars/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> a calendar object. A valid <b>calendar id</b> is required. When your company was created a calendar object was automatically created with 24-hour weekly availability. Its <b>name = Main</b>, the <b>type = resource</b> and by default the <b>interval = 30 mins</b>. We are currently supporting resource calendar type. Other types were part of our Legacy Application and has no relevance in the API product.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ScheduleViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Calendar',
+      tags: ['Calendars'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', ScheduleUpdateModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/calendars/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete</b> a calendar object. A valid <b>calendar id</b> is required. The calendar is not permanently deleted and can be recovered by using the <i>PUT ​/setup​/v1​/calendars​/{id}​/recover </i>endpoint.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ScheduleViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Calendar',
+      tags: ['Calendars'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/calendars/:id/block',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> a Calendar Block. A valid <b>calendar id</b> is required.</p>\r\n<p>Required fields: <b>startDate, endDate, startTime, endTime</b> and <b>reason</b>.</p>\r\n<p>Calendar blocks can be set to specific time ranges or for the whole day. Th block a whole day set the startTime to 0 and endTime to 2400.</p>\r\n<p>Calendar blocks can be for a specific date range instance or set to repeat at a specified frequency.</p>\r\n<p>\r\n  <b>Repeat object: (repeats = true)</b>\r\n</p>\r\n<p>The <b>frequency</b> can be set to a value of <b>D, W or M</b> for <b>Day, Week</b> or <b>Month</b> respectively.</p>\r\n<p>Use the <b>interval</b> property to specify the interval that the block repeats. For example, an interval of 2 for a weekly block means that the block will repeat every 2nd week beginning at the day specified. A daily block with an interval of 10 means the block will repeat every 10 days. The interval property applies to all repeat frequencies. <b>If using the repeat functionality an interval value is required</b>.</p>\r\n<p>\r\n  <b>DAILY BLOCKS</b>: Will repeat for each day of the week for the date range specified for the interval specified.  An interval value of “1” repeats every day, and an interval value of “3” is every 3rd day.</p>\r\n<p>\r\n  <b>WEEKLY BLOCKS</b>: Will repeat only on the specified days of the week for the date range specified. For weekly the <b>frequency</b>  is required and should be set to <b>“W”</b>.  You must specify the <b>weekdays</b> parameter. Weekdays are expressed as a string of digits with each single digit in the string representing a day of the week. The possible values are <b>0,1,2,3,4,5,6</b> where <b>0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday</b>. For example, a weekly frequency with an interval of “1”, and an entry of weekdays = “24”, will repeat each week on Tuesday and Thursday for the duration of the block date range.</p>\r\n<p>\r\n  <b>MONTHLY BLOCKS</b>: Will repeat either on the day of the month specified in the <b>monthDay</b> property or on the day of the week and week of the month specified by the <b>monthType</b> property.  In both cases <b>frequency</b> is required and should be set to <b>“M”</b>, monthly, <b>monthDay</b> is the day of the month you want blocked.  If monthDay=’15’ this means to block the 15th of every month in the date range requested. Using monthDay in conjunction with monthType addresses “day of the week and week of the month” scenario.  There are two possible values for monthType: <b>D for Day of Month</b> or <b>W for Week of Month.</b> For <b>monthType D</b>, monthDay value must be between 1 and 31. It is the day of the month to repeat on. For <b>monthType M</b>, monthDay value contains 2 digits: day of week (0-6), (0,1,2,3,4,5,6 where 0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday) and week of month (1-5). 1 being the first week, 2 being the second. The third Thursday of the month is depicted as a monthType=”M” and monthDay=”43”.</p>\r\n<p>\r\n  <b>Repeats will end on the date specified by the end date.</b>\r\n</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceBlockViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Calendar Block',
+      tags: ['Calendars'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', CalendarBlockInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/calendars/:id/blocks',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>List of Calendar Blocks</b> for the requested calendar. A valid <b>calendar id</b> is required. </p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CalendarBlockListViewModelSchema) } },
+          description: 'Valid response',
+        },
+        '400': { description: 'Missing or invalid values in the request' },
+        '401': { description: 'Authorization error.' },
+        '404': { description: 'Resource was not found' },
+      },
+      summary: 'List Calendar Blocks',
+      tags: ['Calendars'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator(
+      'query',
+      type({
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/calendars/:id/recover',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Recover</b> a previously deleted calendar object. A valid <b>calendar id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ScheduleViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Recover Calendar',
+      tags: ['Calendars'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/calendars/:id/services',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to return a <b>List of Linked Services</b> of a calendar object. A valid <b>calendar id</b> is required. Find calendar id's by using the <i>GET /setup/v1/calendars</i> endpoint.</p>",
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceListViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'List Calendar Services',
+      tags: ['Calendars'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator(
+      'query',
+      type({
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/companies',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return the <b>Authorized Company</b> information. The company is the main entity that oversees all business locations defined below it, hierarchically. </p>\r\n<p>Access to the company credentials gives you access to all business locations defined in the authorized company. Client credentials resolve to a single company and are purposely hidden from this endpoint.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CompanyViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Company',
+      tags: ['Companies'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/companies',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> the authorized company information. Your client credentials resolve to a single company. The timezoneName must be expressed as an IANA Timezone, e.g., <i>America/New_York</i>. </p>\r\n<p>For more information: <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">Timezone IANA Wiki</a></p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CompanyViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Company',
+      tags: ['Companies'],
+    }),
+    validator('json', CompanyUpdateModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/companies',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> a new authorized company.</p>\r\n<p>\r\n  <b>Note: Special API Partner credentials are required to access this endpoint.</b>\r\n</p>\r\n<p>The <b>name, registrationEmail, phone, country</b> and <b>timezoneName</b> are required fields. For <b>country</b> use the standard ISO 3166 2-character country code.</p>\r\n<p>The <b>timezoneName</b> must be expressed as an IANA Timezone e.g., <i>America/New_York</i>.</p>\r\n<p>For more information: <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">Timezone IANA Wiki</a></p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CompanyViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Company',
+      tags: ['Companies'],
+    }),
+    validator('json', CompanyInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/companies/domains',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>List of Company Domains</b> for the authorized company. To share the OnSchedJS booking widget on your website or in your application your domain must be listed.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CompanyDomainListViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'List Company Domains',
+      tags: ['Companies'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/companies/domains',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> an OnSchedJs domain for your authorized company. To share the OnSchedJS booking widget on your website or in your application you must add the domain.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CompanyDomainViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Company Domain',
+      tags: ['Companies'],
+    }),
+    validator('json', CompanyDomainInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/companies/domains/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>Company Domain</b> object. A valid <b>companyDomain id</b> is required. </p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CompanyDomainViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Company Domain',
+      tags: ['Companies'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/companies/domains/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> an OnSchedJs domain for your authorized company. A valid <b>companyDomain id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CompanyDomainViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Company Domain',
+      tags: ['Companies'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', CompanyDomainUpdateModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/companies/domains/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete</b> an OnSchedJs domain from your authorized company. A valid <b>companyDomain id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CompanyDomainViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Company Domain',
+      tags: ['Companies'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/companies/email/templates',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>List of Email Templates</b> that are provided and may be customized. If the template has been customized, the customized property is true. The scope parameter indicates if the email template has been customized at the Business Location level or Company level. This endpoint returns <b>only company level templates</b>, so the scope is always company.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(EmailTemplateListViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'List Email Templates',
+      tags: ['Companies'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/companies/email/templates/master',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return the <b>Master Email Template Settings</b>. Settings exist for showing or hiding email panels and for changing color schemes. </p>',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(MasterEmailTemplateSettingsViewModelSchema) },
+          },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Master Template Settings',
+      tags: ['Companies'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/companies/email/templates/master',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create Custom Master Email Template Settings</b>. Settings exist for showing or hiding email panels and for changing color schemes. Use the <i>GET ​/setup​/v1​/companies​/email​/templates</i> endpoint to display the settings offered. Changes to the Master Template Settings will be reflected in all business locations associated with this company. </p>\r\n<p>The email template endpoints work a little differently than most. There are no endpoints to update the templates, we use the post endpoint to create a custom template instead. This endpoint creates a new custom Master Template Settings file that will be used instead. If you delete it you are deleting the custom template settings you created and the original default Master Template created by OnSched would be reactivated.</p>',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(MasterEmailTemplateSettingsViewModelSchema) },
+          },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Master Template Settings',
+      tags: ['Companies'],
+    }),
+    validator('json', MasterTemplateSettingsInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/companies/email/templates/master',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete Custom Master Email Template Settings</b>. Deleting a custom master email template setting will reactivate the original default OnSched template settings.</p>',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(MasterEmailTemplateSettingsViewModelSchema) },
+          },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Master Template Settings',
+      tags: ['Companies'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/companies/email/templates/:templateName',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to return the requested <b>Email Template</b>. If it wasn't customized the default template is returned. The response content is in html format. A valid emailTemplate <b>name</b> is required. Find template names by using the: <i>GET ​/setup​/v1​/companies​/email​/templates</i> endpoint. Note: The master template cannot be accessed here. </p>\r\n<p>To create custom company email templates, go to the <i>POST ​/setup​/v1​/locations​/{id}​/email​/templates</i> endpoint and create a template using the Primary Business Location Id.</p>",
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ContentResultSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Email Template',
+      tags: ['Companies'],
+    }),
+    validator('param', type({ templateName: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/companies/regions',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a list of <b>Regions</b> in the authorized company. The results are returned in pages. Use the offset and limit parameters to control the page start and number of results. Default offset is 0, limit is 20, max is 100. Use the query parameters to filter the results further. </p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(RegionListViewModelSchema) } },
+          description: "region object's",
+        },
+        '400': { description: 'Missing or invalid values in the request' },
+        '401': { description: 'Authorization error.' },
+        '404': { description: 'Resource was not found' },
+      },
+      summary: 'List Regions',
+      tags: ['Companies'],
+    }),
+    validator(
+      'query',
+      type({
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/companies/regions',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> a region object. Regions can be mapped to business locations. They can be used by the locations endpoints to filter locations by region id.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(RegionViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Region',
+      tags: ['Companies'],
+    }),
+    validator('json', RegionInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/companies/regions/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>Region</b> object. A valid <b>region id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(RegionViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Region',
+      tags: ['Companies'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/companies/regions/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> a region object. A valid <b>region id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(RegionViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Region',
+      tags: ['Companies'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', RegionUpdateModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/companies/regions/:id',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to <b>Delete</b> a region object. A valid <b>region id</b> is required. If the region is related to any business locations it won't be deleted. You must first remove any references to region id from the business locations prior to deleting.</p>",
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(RegionViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Region',
+      tags: ['Companies'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/companies/timezones/:date',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>List of timezone names, timezoneIana and tzOffset values</b> calculated for the date requested. Daylight Savings may or may not apply depending on the date specified.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(TimezoneViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'List Time Zones',
+      tags: ['Companies'],
+    }),
+    validator(
+      'param',
+      type({
+        date: type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/customers',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>List of Customers</b>. The results are returned in pages. Use the offset and limit parameters to control the page start and number of results. Default offset is 0, limit is 20, max is 100. Use the query parameters to filter the results further.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CustomerListViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'List Customers',
+      tags: ['Customers'],
+    }),
+    validator(
+      'query',
+      type({
+        'locationId?': 'string',
+        'groupId?': 'string',
+        'email?': 'string',
+        'lastname?': 'string',
+        'deleted?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/customers/:id',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to return a <b>Customer</b> object. A valid <b>customer id</b> is required. Find customer id's by using the <i>GET /setup/v1/customers</i> endpoint.</p>",
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CustomerViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Customer',
+      tags: ['Customers'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/customers/:id/privacy',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to return the <b>Customer</b> object. A valid <b>customer id</b> is required. Find customer id's using the <i>GET /setup/v1/customers</i> endpoint.</p>",
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CustomerPrivacyViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Customer Data',
+      tags: ['Customers'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/locations',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>List Business Locations</b> associated with your company. The results are returned in pages. Use the offset and limit parameters to control the page start and number of results. Default offset is 0, limit is 20, max is 100. Use the query parameters to filter the results further.</p>\r\n<p>\r\n  <b>IMPORTANT DEPRECATION NOTICE</b>: The following online settings parameters were intended for internal use in our Portal application only. They will be deprecated on <b>OCTOBER 15, 2022</b>. These fields are currently part of the <b>SETTINGS</b> object in all location endpoints: <b>businessId, enabled, familyMembersEnabled, serviceLabel, resourceLabel, resourceAnyLabel, resourceSelection, liveMode, formFlow, availabilityForm, showServiceGroups, showOnSchedLogo, showBusinessLogo, disableAuthorization, hideNavBar, hideLocationNav, hideServiceGroupsNav, hideServicesNav, hideContinueBooking, returnToService, returnToAvailability, hideBreadCrumbNav.</b> If you are using these fields, please adjust your code to handle the deprecation or let us know by submitting a ticket to: <b><i>support@onsched.com</i></b> as we do not want to interrupt your existing workflows.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LocationListViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'List Locations',
+      tags: ['Locations'],
+    }),
+    validator(
+      'query',
+      type({
+        'name?': 'string',
+        'serviceId?': 'string',
+        'friendlyId?': 'string',
+        'deleted?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/locations',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> a new business location. The result is a business location object with a GUID assigned to the location.</p>\r\n<p>The <b>name</b> and <b>timezoneName</b> fields are required. The <b>timezoneName</b> must be expressed as an IANA Timezone e.g., <i>America/New_York</i>. Refer to: <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">Timezone Wiki</a> for a listing of IANA time zones.</p>\r\n<p>\r\n  <b>Business hours</b> are set by defining the <b>startTime</b> and <b>endTime</b> values for each day available/open. All days of the week must be provided when setting availability. Days are defined as <b>sun, mon, tue, wed, thu, fri and sat</b>. Start and End Times are entered in <b>military format. e.g., 800 is 8:00am, 2230 is 10:30pm</b>. If there is no physical location and the business hours are irrelevant, set the hours to open 24 hours by setting startTime=0 and endTime=2400. To set a whole day as unavailable, set both the startTime and endTime to 0. </p>\r\n<p>\r\n  <b>Settings</b> can be set here. Booking timer minutes, book ahead restrictions and customer bookings per day are all available here. Please read about the settings scope parameter before setting these values as it may simplify your process.</p>\r\n<p>\r\n  <b>Settings Scope</b> can be set to the company or the business location level. You can have all locations use the same company level settings or individual business locations can define their own, business location scope. If you want to use the company settings throughout all locations, do not pass in <b>settings element</b>. To create business location scoped settings, pass in the <b>settings element</b> with the field values defined in the post body. </p>\r\n<p>\r\n  <b>Appointment Reminders</b> Reminder values are used to define how many hours, days, or weeks (interval value) prior to the appointment to send the reminder. <b>Interval</b> values are used to define the reminder interval: <b>1 = Hours</b>, <b>2 = Days</b> and <b>3 = Weeks</b>. The reminder fields are numbers. If you are using the hours interval, use a number from 1 to 24.</p>\r\n<p>Example 1: <b>emailFirstReminder:  1, emailFirstReminderInterval:  2</b> - results in 1st reminder being sent <b>1 Day before</b> the appointment time.</p>\r\n<p>Example 2: <b>emailSecondReminder: 3, emailSecondReminderInterval: 1</b> - results in 2nd reminder being sent <b>3 Hours before</b> the appointment time.</p>\r\n<p>\r\n  <b>IMPORTANT DEPRECATION NOTICE</b>: The following online settings parameters were intended for internal use in our Portal application only. They will be deprecated on <b>OCTOBER 15, 2022</b>. These fields are currently part of the <b>SETTINGS</b> object in all location endpoints: <b>businessId, enabled, familyMembersEnabled, serviceLabel, resourceLabel, resourceAnyLabel, resourceSelection, liveMode, formFlow, availabilityForm, showServiceGroups, showOnSchedLogo, showBusinessLogo, disableAuthorization, hideNavBar, hideLocationNav, hideServiceGroupsNav, hideServicesNav, hideContinueBooking, returnToService, returnToAvailability, hideBreadCrumbNav.</b> If you are using these fields, please adjust your code to handle the deprecation or let us know by submitting a ticket to: <b><i>support@onsched.com</i></b> as we do not want to interrupt your existing workflows.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Location',
+      tags: ['Locations'],
+    }),
+    validator('json', LocationInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/locations/bulk',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create Bulk</b> business locations. The posted list of locations cannot exceed 100 location objects per transaction for performance purposes. The result is a list of new business location objects with a GUID assigned to each location.</p>\r\n<p>The <b>name</b> and <b>timezoneName</b> fields are required. The <b>timezoneName</b> must be expressed as an IANA Timezone e.g., <i>America/New_York</i>. Refer to: <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">Timezone Wiki</a> for a listing of IANA time zones.</p>\r\n<p>\r\n  <b>Business hours</b> are set by defining the <b>startTime</b> and <b>endTime</b> values for each day available/open. All days of the week must be provided when setting availability. Days are defined as <b>sun, mon, tue, wed, thu, fri and sat</b>. Start and End Times are entered in <b>military format. e.g., 800 is 8:00am, 2230 is 10:30pm</b>. If there is no physical location and the business hours are irrelevant, set the hours to open 24 hours by setting startTime=0 and endTime=2400. To set a whole day as unavailable, set both the startTime and endTime to 0. </p>\r\n<p>\r\n  <b>Settings</b> can be set here. Booking timer minutes, book ahead restrictions and customer bookings per day are all available here. Please read about the settings scope parameter before setting these values as it may simplify your process.</p>\r\n<p>\r\n  <b>Settings Scope</b> can be set to the company or the business location level. You can have all locations use the same company level settings or individual business locations can define their own, business location scope. If you want to use the company settings throughout all locations, do not pass in <b>settings element</b>. To create business location scoped settings, pass in the <b>settings element</b> with the field values defined in the post body. </p>\r\n<p>\r\n  <b>Appointment Reminders</b> Reminder values are used to define how many hours, days, or weeks (interval value) prior to the appointment to send the reminder. <b>Interval</b> values are used to define the reminder interval: <b>1 = Hours</b>, <b>2 = Days</b> and <b>3 = Weeks</b>. The reminder fields are numbers. If you are using the hours interval, use a number from 1 to 24.</p>\r\n<p>Example 1: <b>emailFirstReminder:  1, emailFirstReminderInterval:  2</b> - results in 1st reminder being sent <b>1 Day before</b> the appointment time.</p>\r\n<p>Example 2: <b>emailSecondReminder: 3, emailSecondReminderInterval: 1</b> - results in 2nd reminder being sent <b>3 Hours before</b> the appointment time.</p>\r\n<p>\r\n  <b>IMPORTANT DEPRECATION NOTICE</b>: The following online settings parameters were intended for internal use in our Portal application only. They will be deprecated on <b>OCTOBER 15, 2022</b>. These fields are currently part of the <b>SETTINGS</b> object in all location endpoints: <b>businessId, enabled, familyMembersEnabled, serviceLabel, resourceLabel, resourceAnyLabel, resourceSelection, liveMode, formFlow, availabilityForm, showServiceGroups, showOnSchedLogo, showBusinessLogo, disableAuthorization, hideNavBar, hideLocationNav, hideServiceGroupsNav, hideServicesNav, hideContinueBooking, returnToService, returnToAvailability, hideBreadCrumbNav.</b> If you are using these fields, please adjust your code to handle the deprecation or let us know by submitting a ticket to: <b><i>support@onsched.com</i></b> as we do not want to interrupt your existing workflows.</p>',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(LocationViewModelSchema).array()) },
+          },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Locations Bulk',
+      tags: ['Locations'],
+    }),
+    validator('json', LocationsInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/locations/services/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Get a Linked Service</b>. A valid <b>locationService id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(BusinessServiceViewModelSchema) } },
+          description: 'location service objects',
+        },
+        '400': { description: 'Missing or invalid values in the request' },
+        '401': { description: 'Authorization error.' },
+        '404': { description: 'Location was not found' },
+      },
+      summary: 'Get Linked Service',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/locations/services/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Unlink</b> a location service from a business location. A valid <b>locationService id</b> is required. Find location services by using the <i>GET ​/setup​/v1​/locations​/{id}​/services</i> endpoint. </p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Unlink Service',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/locations/:id',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to return a <b>Location</b> object. A valid <b>location id</b> is required. If not specified, the business location defaults to the primary business location. Find all business location id's, by using the <i>GET /consumer/v1/locations</i> endpoint.</p>\r\n<p>\r\n  <b>IMPORTANT DEPRECATION NOTICE</b>: The following online settings parameters were intended for internal use in our Portal application only. They will be deprecated on <b>OCTOBER 15, 2022</b>. These fields are currently part of the <b>SETTINGS</b> object in all location endpoints: <b>businessId, enabled, familyMembersEnabled, serviceLabel, resourceLabel, resourceAnyLabel, resourceSelection, liveMode, formFlow, availabilityForm, showServiceGroups, showOnSchedLogo, showBusinessLogo, disableAuthorization, hideNavBar, hideLocationNav, hideServiceGroupsNav, hideServicesNav, hideContinueBooking, returnToService, returnToAvailability, hideBreadCrumbNav.</b> If you are using these fields, please adjust your code to handle the deprecation or let us know by submitting a ticket to: <b><i>support@onsched.com</i></b> as we do not want to interrupt your existing workflows.</p>",
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Location',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/locations/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> a business location object. A valid business <b>location id</b> is required. The optional removeRegion query parameter can be used to remove the region relationship from the location.</p>\r\n<p>If the settings element is populated the scope will be set to the business location with the settings supplied. If your settings are uniform across all locations, then do not supply the settings element and the location will use the settings defined on the primary business location (company scoped). Company scoped settings cascade down to the locations. You can override any location that needs different settings by providing settings in the update model. Use the <i>PUT /setup/v1/locations/{id}/settings/scope/{settingsScope}</i> endpoint to change the settings scope only. This is typically used when switching from business location scope back to company.</p>\r\n<p>Refer to: <i><b>POST ​/setup​/v1​/locations</b></i> endpoint for details.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Location',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator(
+      'query',
+      type({
+        'removeRegion?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+          (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+      }),
+    ),
+    validator('json', LocationUpdateModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/locations/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete</b> a business location. A valid business <b>location id</b> is required. The location is not permanently deleted and can be recovered by using the <i>PUT /setup​/v1​/locations​/{id}​/recover</i> endpoint.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Location',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/locations/:id/appointmentreminders',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Get Email and SMS appointment reminder settings</b> for the requested location. A valid business <b>location id</b> is required. </p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(AppointmentReminderViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Reminders',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/locations/:id/appointmentreminders',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> Email and SMS appointment reminder settings for the requested location. A valid business <b>location id</b> is required. </p>\r\n<p>\r\n  <b>Appointment Reminders</b> Reminder values are used to define how many hours, days, or weeks (interval value) prior to the appointment to send the reminder. <b>Interval</b> values are used to define the reminder interval: <b>1 = Hours</b>, <b>2 = Days</b> and <b>3 = Weeks</b>. The reminder fields are numbers. If you are using the hours interval, use a number from 1 to 24.</p>\r\n<p>Example 1: <b>emailFirstReminder:  1, emailFirstReminderInterval:  2</b> - results in 1st reminder being sent <b>1 Day before</b> the appointment time.</p>\r\n<p>Example 2: <b>emailSecondReminder: 3, emailSecondReminderInterval: 1</b> - results in 2nd reminder being sent <b>3 Hours before</b> the appointment time.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Reminders',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', AppointmentRemindersInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/locations/:id/deleteallimages',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete All</b> location images from the location blob storage container. An option exists to use upper case for matching the subdirectory name. Legacy apps stored pics using upper case while the API uses lower case names.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(type('boolean')) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete All Location Images',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator(
+      'query',
+      type({
+        'uppercase?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe(
+          (data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/locations/:id/deleteimage',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete</b> a previously uploaded location image. A valid business <b>location id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Location Image',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/locations/:id/email/templates',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>List of Email Templates</b> that are provided and may be customized. If the template has been customized, the customized property is true. The scope parameter indicates if the email template has been customized. This endpoint returns <b>only company level templates</b>, so the scope is always company.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(EmailTemplateListViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'List Email Templates',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/locations/:id/email/templates',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to a <b>Create</b> a Custom Email Template. You must convert the content to a base64 encoded string. Updates to the primary business location create company scoped custom templates. Updates to non-primary business locations create business location scoped custom templates. The master template cannot be updated with this endpoint.</p>\r\n<p>The email template endpoints work a little differently than most. There are no endpoints to update the templates, we use the post endpoint to create a custom template instead. This endpoint creates a new email template that will be used instead. If you delete it, you are deleting the custom template you created and the original default template created by OnSched will be reactivated.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ContentResultSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Custom Template',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', EmailTemplateInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/locations/:id/email/templates/master',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to get <b>Master Email Template Settings</b>. A valid business <b>location id</b> is required. Settings exist for showing or hiding panels and for changing color schemes. </p>',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(MasterEmailTemplateSettingsViewModelSchema) },
+          },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Master Template Settings',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/locations/:id/email/templates/master',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create Custom Master Email Template Settings</b>. A valid business <b>location id</b> is required. Settings exist for showing or hiding email panels and for changing color schemes. Use the <i>GET ​/setup​/v1​/locations​/{id}​/email​/templates​/masterSettings</i> endpoint to display the settings offered. Changes to the Master Template Settings will be reflected in all business locations associated with this company. </p>\r\n<p>The email template endpoints work a little differently than most. There are no endpoints to update the templates, we use the post endpoint to create a custom template instead. This endpoint creates a new custom Master Template Settings file that will be used instead. If you delete it, you are deleting the custom template settings you created and the original default Master Template created by OnSched would be reactivated.</p>',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(MasterEmailTemplateSettingsViewModelSchema) },
+          },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Master Template Settings',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', MasterTemplateSettingsInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/locations/:id/email/templates/master',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete Custom Master Email Template Settings</b>. A valid business <b>location id</b> is required. Deleting a custom master email template will reactivate the original default OnSched template settings.</p>',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(MasterEmailTemplateSettingsViewModelSchema) },
+          },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Master Template Settings',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/locations/:id/email/templates/:templateName',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to return the requested <b>Email Template</b>. The template is from the primary business location. If it wasn't customized the default template is returned. The response content is in html format. A valid <b>emailTemplate name</b> is required. Find template names by using the <i>GET ​/setup​/v1​/locations​/{id}​/email​/templates</i> endpoint. Note: The master template cannot be accessed here. </p>",
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ContentResultSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Email Template',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string', templateName: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/locations/:id/email/templates/:templateName',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete</b> a Custom Email Template that was previously created. A valid business <b>location id</b> and email <b>templateName</b> are required. Deleting a custom email template will revert the template back to its default originally created by OnSched. Changes will be reflected in all business locations associated with this company.</p>\r\n<p>The email template endpoints work a little differently than most. When you delete you are deleting the custom template you created, and the original default Email Template created by OnSched will be reactivated.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ContentResultSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Custom Template',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string', templateName: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/locations/:id/google/service/account',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Authorize Access</b> to google calendar users in your organization. You must create/have a Google Service account as an admin of your GSuite, then save the credentials as a Json Key file. This <b>Json Key</b> and a valid business <b>location id</b> are required. </p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(GoogleServiceAccountCredsSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Google Cal Access',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', GoogleServiceAccountCredsSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/locations/:id/google/service/account',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete</b> authorized access to all google calendar users in your organization. Upon deletion Google Calendars will no longer be synced for resources.</p>',
+      responses: { '200': { description: 'Success' } },
+      summary: 'Delete Google Cal Access',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/locations/:id/holidays/:holidayId/:closed',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> Business Holidays as Opened or Closed. A valid business <b>location id</b> is required. If not specified, the business location defaults to the primary business location.</p>\r\n<p>Holidays are automatically defined with the initial Post Location endpoint and are based on country code. Find your location holiday codes by using the: <i>GET /setup​/v1​/locations​/{id}</i> endpoint. Change your holidays to open or closed by passing in the <b>holidayId</b> along with the <b>closed</b> boolean value to change the status of a specific holiday. Pass in an <b>asterisk *</b> for the holidayId then all business holidays will be set as defined.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Location Holidays',
+      tags: ['Locations'],
+    }),
+    validator(
+      'param',
+      type({
+        id: 'string',
+        holidayId: 'string',
+        closed: type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/locations/:id/recover',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Recover</b> a deleted business location. A valid business <b>location id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Recover Location',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/locations/:id/services',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a list of <b>Location Linked Services</b>. A valid business <b>location id</b> is required. By default, there are no location linked services attached to a location. Refer to the: <i>POST /setup​/v1​/locations​/{id}​/services</i> for details. The results are returned in pages. Use the offset and limit parameters to control the page start and number of results. Default offset is 0, limit is 20, max is 100. Use the query parameters to filter the results further.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(BusinessServiceListViewModelSchema) } },
+          description: 'location service objects',
+        },
+        '400': { description: 'Missing or invalid values in the request' },
+        '401': { description: 'Authorization error' },
+        '404': { description: 'Location was not found' },
+      },
+      summary: 'List Location Linked Services',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator(
+      'query',
+      type({
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/locations/:id/services',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Link Services</b> to a location object. A valid business <b>location id</b> is required. By default, there are <i>no services linked</i> to a location. </p>\r\n<p>Services are definable globally at the Company level and associated with the Primary Business Location, or at a Secondary Business Location. When accessing the Services endpoints, by default, API consumers are provided with a <b>combined</b> list of Services defined from both the Primary and Secondary Business Location.</p>\r\n<p>If necessary, the list of Service(s) provided can be cherry-picked/linked to <b>only include specific Service(s)</b> by using this endpoint. This allows for a subset of defined Services to be provided for a location.</p>\r\n<p>Supplying the list of services ids to cherry-pick/link to the location in the request body will explicitly define which Primary Location Services are offered by the specified business location.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Linked Service',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', type('string[]')),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/locations/:id/services',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete All</b> location linked services from a business location. A valid business <b>location id</b> is required. </p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Linked Services',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/locations/:id/settings/scope/:settingsScope',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> a business locations online booking settings scope. A valid business <b>location id</b> is required.</p>\r\n<p>\r\n  <b>settingsScope</b> values are <b>0 = company scope, 1 = business location scope</b>. To inherit the online settings defined in the primary business location, then use value = 0 for company scope. Otherwise, to override the settings for a specific location then use value = 1 for business location scope. <b>Note</b>: You cannot change the settings scope of the Primary Business Location.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Location Scope',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string', settingsScope: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/locations/:id/uploadimage',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Upload</b> an image to a location object. A valid business <b>location id</b> is required. You must convert the image to a <b>base64 encoded string</b> and pass that string as input along with your <b>filename</b>.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(LocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Upload Location Image',
+      tags: ['Locations'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', ResourceImageInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/resourcegroups',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>List Resource Groups</b> for the specified location. If not specified, the business location defaults to the primary business location. <b>Name</b> is a required field.</p>\r\n<p>Use the offset and limit parameters to control the page start and size. Default offset is 0, limit is 20, maximum is 100. Use the query parameters to filter the results further.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceGroupListViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'List Resource Groups',
+      tags: ['ResourceGroups'],
+    }),
+    validator(
+      'query',
+      type({
+        'locationId?': 'string',
+        'deleted?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/resourcegroups',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> a resourceGroup object. Resource groups are used to categorize your resources.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceGroupViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Resource Group',
+      tags: ['ResourceGroups'],
+    }),
+    validator('json', ResourceGroupInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/resourcegroups/:id',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to return a <b>Resource Group</b> object. A valid <b>resourceGroup id</b> is required. Find resourceGroup id's by using the <i>GET setup/v1/resourceGroups</i> endpoint.</p>",
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceGroupViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Resource Group',
+      tags: ['ResourceGroups'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/resourcegroups/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> a resourceGroup object. A valid <b>resourceGroup id</b> is required. </p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceGroupViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Resource Group',
+      tags: ['ResourceGroups'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', ResourceGroupUpdateModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/resourcegroups/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete</b> a resourceGroup object. A valid <b>resourceGroup id</b> is required. The resource group is not permanently deleted and can be recovered by using the <i>PUT ​/setup​/v1​/resourcegroups​/{id}​/recover</i> endpoint.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceGroupViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Resource Group',
+      tags: ['ResourceGroups'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/resourcegroups/:id/recover',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Recover</b> a deleted resourceGroup object. A valid <b>resourceGroup id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Recover Resource Group',
+      tags: ['ResourceGroups'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/resources',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>List of Resources</b>. The results are returned in pages. Use the offset and limit parameters to control the page start and number of results. Default offset is 0, limit is 20, max is 100. Use the query parameters to filter the results further.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceListViewModelSchema) } },
+          description: 'resource object',
+        },
+        '400': { description: 'Missing or invalid values in the request' },
+        '404': { description: 'Resource was not found' },
+      },
+      summary: 'List Resources',
+      tags: ['Resources'],
+    }),
+    validator(
+      'query',
+      type({
+        'locationId?': 'string',
+        'resourceGroupId?': 'string',
+        'email?': 'string',
+        'name?': 'string',
+        'deleted?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'googleAuthReturnUrl?': 'string',
+        'outlookAuthReturnUrl?': 'string',
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/resources',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> a new resource.</p>\r\n<p>Required Fields: <b>Email Address</b> and <b>Name</b></p>\r\n<p>Providing a single or many serviceId(s) in the service array will result the resource explicitly being available to provide those services only. While passing in an empty array will result in all services being available to the resources. This includes all company and business scoped services. See the <i>POST ​/setup​/v1​/resources​/{id}​/services</i> endpoint for details about explicitly linking services.</p>\r\n<p>Set the resource availability type by using the <b>recurringAvailability</b> flag. Set recurringAvailability to <b>True</b> for <b>Weekly Availability</b> or <b>False</b> for <b>Resource Allocations</b>.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Resource',
+      tags: ['Resources'],
+    }),
+    validator(
+      'query',
+      type({ 'googleAuthReturnUrl?': 'string', 'outlookAuthReturnUrl?': 'string' }),
+    ),
+    validator('json', ResourceInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/resources/allocations/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>Resource Allocation</b>. A valid <b>resourceAllocation id</b> is required. </p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceAllocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Allocation',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/resources/allocations/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> a resource allocation. A valid <b>resourceAllocation id</b> is required. Refer to the <i>POST /setup/v1/resources/{id}/allocations</i> endpoint for details.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceBlockViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Allocation',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', ResourceAllocationUpdateModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/resources/allocations/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete</b> a Resource Allocation. A valid <b>resourceAllocation id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceBlockViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Allocation',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/resources/block/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> a Resource Block. A valid <b>resourceBlock id</b> is required. Refer to the <i>POST ​/setup​/v1​/resources​/{id}​/block</i> endpoint for fieldnames and details.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceBlockViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Block',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', ResourceBlockUpdateModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/resources/block/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete</b> a Resource Block. A valid <b>resourceBlock id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceBlockViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Block',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/resources/blocks/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Get</b> a Resource Block. A valid <b>resourceBlock id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceBlockViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Block',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/resources/bulk',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to <b>Bulk Update</b> resources. Valid <b>resource id's</b> are required. The list of resources cannot exceed 100 resource objects per transaction for performance purposes.</p>\r\n<p>Required Fields: <b>Email Address</b> and <b>Name</b></p>\r\n<p>Providing a single or many serviceId(s) in the service array will result the resource explicitly being available to provide those services only. While passing in an empty array will result in all services being available to the resources. This includes all company and business scoped services. See the <i>POST ​/setup​/v1​/resources​/{id}​/services</i> endpoint for details about explicitly linking services.</p>\r\n<p>Set the resource availability type by using the <b>recurringAvailability</b> flag. Set recurringAvailability to <b>True</b> for <b>Weekly Availability</b> or <b>False</b> for <b>Resource Allocations</b>.</p>",
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(ResourceViewModelSchema).array()) },
+          },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Resources Bulk',
+      tags: ['Resources'],
+    }),
+    validator(
+      'query',
+      type({ 'googleAuthReturnUrl?': 'string', 'outlookAuthReturnUrl?': 'string' }),
+    ),
+    validator('json', ResourcesUpdateModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/resources/bulk',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Bulk Create</b> resources. Valid <b>resource ids</b> are required. The posted list of resources cannot exceed 100 resource objects per transaction for performance purposes.</p>\r\n<p>Required Fields: <b>Email Address</b> and <b>Name</b></p>\r\n<p>Providing a single or many serviceId(s) in the service array will result the resource explicitly being available to provide those services only. While passing in an empty array will result in all services being available to the resources. This includes all company and business scoped services. See the <i>POST ​/setup​/v1​/resources​/{id}​/services</i> endpoint for details about explicitly linking services.</p>\r\n<p>Set the resource availability type by using the <b>recurringAvailability</b> flag. Set recurringAvailability to <b>True</b> for <b>Weekly Availability</b> or <b>False</b> for <b>Resource Allocations</b>.</p>',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(ResourceViewModelSchema).array()) },
+          },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Resources Bulk',
+      tags: ['Resources'],
+    }),
+    validator(
+      'query',
+      type({ 'googleAuthReturnUrl?': 'string', 'outlookAuthReturnUrl?': 'string' }),
+    ),
+    validator('json', ResourcesInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/resources/timezones',
+    describeRoute({
+      description: '<p>Use this endpoint to return a <b>List of Time Zones</b>.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(SystemTimezoneViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Time Zones',
+      tags: ['Resources'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/resources/:id',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to return a <b>Resource</b> object. A valid <b>resource id</b> is required. Find resource id's by using the: <i>GET /setup/v1/resources</i> endpoint.</p>",
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Resource',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator(
+      'query',
+      type({ 'googleAuthReturnUrl?': 'string', 'outlookAuthReturnUrl?': 'string' }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/resources/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> a resource. A valid <b>resource id</b> is required.</p>\r\n<p>Required Fields: <b>Email Address</b> and <b>Name</b></p>\r\n<p>Providing a single or many serviceId(s) in the service array will result the resource explicitly being available to provide those services only. While passing in an empty array will result in all services being available to the resources. This includes all company and business scoped services. See the <i>POST ​/setup​/v1​/resources​/{id}​/services</i> endpoint for details about explicitly linking services.</p>\r\n<p>Set the resource availability type by using the <b>recurringAvailability</b> flag. Set recurringAvailability to <b>True</b> for <b>Weekly Availability</b> or <b>False</b> for <b>Resource Allocations</b>.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Resource',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator(
+      'query',
+      type({ 'googleAuthReturnUrl?': 'string', 'outlookAuthReturnUrl?': 'string' }),
+    ),
+    validator('json', ResourceUpdateModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/resources/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete</b> a resource. The resource is not permanently deleted and can be recovered. A valid <b>resource id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Resource',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/resources/:id/allocations',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to return a list of <b>Resource Allocations</b> for a specified resource. We recommend using allocations if a resource's schedule changes frequently from day to day or week to week. The results are returned in pages. Use the offset and limit parameters to control the page start and number of results. Default offset is 0, limit is 20, max is 100. Use the query parameters to filter the results further.</p>",
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(ResourceAllocationListViewModelSchema) },
+          },
+          description: 'resource allocation objects',
+        },
+        '400': { description: 'Missing or invalid values in the request' },
+        '401': { description: 'Authorization error.' },
+        '404': { description: 'Resource was not found' },
+      },
+      summary: 'List Resource Allocations',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator(
+      'query',
+      type({
+        'startDate?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'endDate?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/resources/:id/allocations',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> a resource allocation for a resource. A valid <b>resource id</b> is required.</p>\r\n<p>Required fields: <b>startDate, endDate, startTime, endTime</b> and <b>reason</b>. Resource allocations can be set to specific time ranges or for the whole day by setting startTime=0 and endTime=2400. They can repeat for a specific date range instance or set to repeat at a specified frequency.</p>\r\n<p>\r\n  <b>Repeat object: (repeats = true)</b>\r\n</p>\r\n<p>The <b>frequency</b> can be set to a value of <b>D, W or M </b>for <b>Day, Week</b> or <b>Month</b> respectively.</p>\r\n<p>Use the <b>interval</b> property to specify the interval that the allocation repeats. For example, an interval of 2 for a weekly allocation means that the allocation will repeat every 2nd week beginning at the day specified. A daily allocation with an interval of 10 means the allocation will repeat every 10 days. The interval property applies to all repeat frequencies.  <b>If using the repeat functionality an interval value is required</b>.</p>\r\n<p>\r\n  <b>DAILY ALLOCATIONS</b>: Will repeat for each day of the week for the date range specified for the interval specified.  An interval value of “1” repeats every day, and an interval value of “3” is every 3rd day.</p>\r\n<p>\r\n  <b>WEEKLY ALLOCATIONS</b>: Will repeat only on the specified days of the week for the date range specified. For weekly the <b>frequency</b> is required and should be set to <b>“W”</b>. You must specify the <b>“weekdays”</b> parameter. Weekdays are expressed as a string of digits with each single digit in the string representing a day of the week. The possible values are <b>0,1,2,3,4,5,6</b> where <b>0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday</b>.  For example, a weekly frequency with an interval of “1”, and an entry of weekdays = “24”, will repeat each week on Tuesday and Thursday for the duration of the allocation date range.</p>\r\n<p>\r\n  <b>MONTHLY ALLOCATIONS</b>: Will repeat either on the day of the month specified in the <b>monthDay</b> property or on the day of the week and week of the month specified by the <b>monthType</b> property.  In both cases <b>frequency</b> is required and should be set to <b>“M”</b>, monthly. <b>monthDay</b> is the day of the month you want allocated.  If monthDay=’15’ this means to allocate the 15th of every month in the date range requested. Using monthDay in conjunction with monthType addresses “day of the week and week of the month” scenario.  There are two possible values for monthType: <b>D for Day of Month</b> or <b>W for Week of Month.</b> For <b>monthType D</b>, monthDay value must be between 1 and 31. It is the day of the month to repeat on.  For <b>monthType M</b>, monthDay value contains 2 digits:  day of week (0-6), (0,1,2,3,4,5,6 where 0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday) and week of month (1-5). 1 being the first week, 2 being the second. The third Thursday of the month is depicted as a monthType=”M” and monthDay=”43”.</p>\r\n<p>\r\n  <b>Repeats will end on the date specified by the end date.</b>\r\n</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceBlockViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Allocation',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', ResourceAllocationInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/resources/:id/availability',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to view the <b>Weekly Availability</b> for a resource. The displayed available times are represented in the resource's timezone. The resource timezone can be set to any world timezone. If not provided, by default it is set to the Business timezone.</p>",
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(ResourceAvailabilityViewModelSchema) },
+          },
+          description: 'Success',
+        },
+      },
+      summary: 'List Weekly Availability',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/resources/:id/availability',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> resource weekly availability. A valid <b>resource id</b> is required. The availability day entries are created when a resource object is created.</p>\r\n<p>To update weekly availability hours, all days of the week must be provided. Days are defined as <b>sun, mon, tue, wed, thu, fri</b> and <b>sat</b>. The <b>startTime</b> and <b>endTime</b> fields are entered in <b>military format. e.g., 800 is 8:00am, 2230 is 10:30pm</b>. We support 24-hour availability, set startTime=0 and endTime=2400. To set a whole day as unavailable, set both the startTime and endTime to 0.</p>\r\n<p>If you require times in between specified hours to be unavailable, use the resource blocks endpoints. Times entered represent the timezone of the resource. Resources can be set to any world timezone. </p>',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(ResourceAvailabilityViewModelSchema) },
+          },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Weekly Availability',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', AvailabilityInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/resources/:id/block',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> a Resource Block. A valid <b>resource id</b> is required.</p>\r\n<p>Required fields: <b>startDate, endDate, startTime, endTime</b> and <b>reason</b>.</p>\r\n<p>Resource blocks can be set to specific time ranges or for the whole day. Use the <b>AllDay</b> setting to create an all-day block. <b>AllDay</b> will automatically set startTime to 0 and endTime to 2400.</p>\r\n<p>Resource blocks can be for a specific date range instance or set to repeat at a specified frequency. </p>\r\n<p>\r\n  <b>Repeat object: (repeats = true)</b>\r\n</p>\r\n<p>The <b>frequency</b> can be set to a value of <b>D, W or M</b> for <b>Day, Week</b> or <b>Month</b> respectively.</p>\r\n<p>Use the <b>interval</b> property to specify the interval that the block repeats. For example, an interval of 2 for a weekly block means that the block will repeat every 2nd week beginning at the day specified. A daily block with an interval of 10 means the block will repeat every 10 days. The interval property applies to all repeat frequencies. <b>If using the repeat functionality an interval value is required</b>.</p>\r\n<p>\r\n  <b>DAILY BLOCKS</b>: Will repeat for each day of the week for the date range specified for the interval specified.  An interval value of “1” repeats every day, and an interval value of “3” is every 3rd day.</p>\r\n<p>\r\n  <b>WEEKLY BLOCKS</b>: Will repeat only on the specified days of the week for the date range specified. For weekly the <b>frequency</b> is required and should be set to <b>“W”</b>.  You must specify the <b>weekdays</b> parameter. Weekdays are expressed as a string of digits with each single digit in the string representing a day of the week. The possible values are <b>0,1,2,3,4,5,6</b> where <b>0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday</b>. For example, a weekly frequency with an interval of “1”, and an entry of weekdays = “24”, will repeat each week on Tuesday and Thursday for the duration of the block date range.</p>\r\n<p>\r\n  <b>MONTHLY BLOCKS</b>: Will repeat either on the day of the month specified in the <b>monthDay</b> property or on the day of the week and week of the month specified by the <b>monthType</b> property.  In both cases <b>frequency</b> is required and should be set to <b>“M”</b>, monthly, <b>monthDay</b> is the day of the month you want blocked.  If monthDay=’15’ this means to block the 15th of every month in the date range requested. Using monthDay in conjunction with monthType addresses “day of the week and week of the month” scenario.  There are two possible values for monthType: <b>D for Day of Month</b> or <b>W for Week of Month.</b> For <b>monthType D</b>, monthDay value must be between 1 and 31. It is the day of the month to repeat on. For <b>monthType M</b>, monthDay value contains 2 digits: day of week (0-6), (0,1,2,3,4,5,6 where 0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday) and week of month (1-5). 1 being the first week, 2 being the second. The third Thursday of the month is depicted as a monthType=”M” and monthDay=”43”. </p>\r\n<p>\r\n  <b>Repeats will end on the date specified by the end date.</b>\r\n</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceBlockViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Block',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', ResourceBlockInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/resources/:id/blocks',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a list of <b>Resource Blocks</b>. A valid <b>resource id</b> is required. The results are returned in pages. Use the offset and limit parameters to control the page start and number of results. Default offset is 0, limit is 20, max is 100. Use the query parameters to filter the results further.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceBlockListViewModelSchema) } },
+          description: "resource block object's",
+        },
+        '400': { description: 'Missing or invalid values in the request' },
+        '401': { description: 'Authorization error.' },
+        '404': { description: 'Resource was not found' },
+      },
+      summary: 'List Resource Blocks',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator(
+      'query',
+      type({
+        'startDate?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'endDate?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/resources/:id/calendar/auth/google/:googleEmailAddress',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return the <b>Resources Google Calendar Authorization URL</b>. A valid <b>resource id</b> and <b>Google Email Address</b> are required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CalendarAuthViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Resource Google URL',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string', googleEmailAddress: 'string' })),
+    validator('query', type({ 'googleAuthReturnUrl?': 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/resources/:id/calendar/auth/outlook/:outlookEmailAddress',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return the <b>Resources Outlook Calendar Authorization URL</b>. A valid <b>resource id</b> and <b>Outlook Email Address</b> are required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(CalendarAuthViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Resource Outlook URL',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string', outlookEmailAddress: 'string' })),
+    validator('query', type({ 'outlookAuthReturnUrl?': 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/resources/:id/deleteimage',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to permanently <b>Delete</b> a previously uploaded resource image. A valid <b>resource id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Resource Image',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/resources/:id/reassign/appointments/:resourceId',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to <b>Reassign</b> appointments from one resource to another. If the startDate is not supplied, the default is today's date + 1 day; If the endDate is not supplied, all future appointments from the start date will be reassigned. If the calendar id is not supplied the default is the primary calendar of the location.</p>",
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(type(AppointmentViewModelSchema).array()) },
+          },
+          description: 'Success',
+        },
+      },
+      summary: 'Reassign Resource',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string', resourceId: 'string' })),
+    validator(
+      'query',
+      type({
+        'startDate?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'endDate?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'calendarId?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/resources/:id/recover',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Recover</b> a deleted resource. A valid <b>resource id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Recover Resource',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator(
+      'query',
+      type({ 'googleAuthReturnUrl?': 'string', 'outlookAuthReturnUrl?': 'string' }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/resources/:id/services',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> the linked services of a Resource. A valid <b>resource id</b> is required.</p>\r\n<p>Updating services with this endpoint will update the linked services available to the resource. Only those services will be available to the resource.</p>\r\n<p>\r\n  <b>Note:</b> This is a destructive process, any existing linked services will be removed and replaced with the list of services supplied here. Provide the resources complete list of services when using this endpoint.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Linked Services',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', type('string[]')),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/resources/:id/services',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to explicitly <b>Link Services</b> to a Resource. A valid <b>resource id</b> is required.</p>\r\n<p>\r\n  <b>Note:</b> By default, the services array is empty which signifies that all services are provided by the resource. Linking services here will add to the linked service(s) array available to this resource. This will limit the services available to the resource.</p>\r\n<p>You cannot post services that already exist in the array, you can only add new ones. Use the <i>PUT ​/setup​/v1​/resources​/{id}​/services</i> endpoint to update the entire list.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Linked Services',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', type('string[]')),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/resources/:id/services',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete</b> linked services from a Resource, i.e. unlink the services. A valid <b>resource id</b> is required. Once deleted, all services become available to the resource.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Linked Services',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/resources/:id/uploadimage',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Upload</b> a resource image to the resource. A valid <b>resource id</b> is required. You must convert the image to a <b>base64 encoded string</b> and pass that string as input along with your <b>filename</b>.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Upload Resource Image',
+      tags: ['Resources'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', ResourceImageInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/servicegroups',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a list of <b>Service Groups</b> for the requested location. If no business location is specified it will default to the Primary Business Location of the company. Use the offset and limit parameters to control the page start and size. Default offset is 0, limit is 20, maximum is 100. Use the other query parameters to filter the results further.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceGroupListViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'List Service Groups',
+      tags: ['ServiceGroups'],
+    }),
+    validator(
+      'query',
+      type({
+        'locationId?': 'string',
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/servicegroups',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> a Service Group. If no locationId is specified in the body, the business location will default to the primary business location. Service groups are used to categorize services. Service groups are optional and only make sense if you have multiple services that will be easier read if categorized. Only the service group Type of 0 is supported by the API. It defaults to 0 if not supplied.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceGroupViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Service Group',
+      tags: ['ServiceGroups'],
+    }),
+    validator('json', ServiceGroupInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/servicegroups/:id',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to return a <b>Service Group</b> object. A valid <b>serviceGroup id</b> is required. Find service group id's by using the <i>GET /setup/v1/serviceGroups</i> endpoint.</p>",
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceGroupViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Service Group',
+      tags: ['ServiceGroups'],
+    }),
+    validator(
+      'param',
+      type({
+        id: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/servicegroups/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> a Service Group object. A valid <b>serviceGroup id</b> is required. </p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceGroupViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Service Group',
+      tags: ['ServiceGroups'],
+    }),
+    validator(
+      'param',
+      type({
+        id: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    validator('json', ServiceGroupInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/servicegroups/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete</b> a Service Group object. A valid <b>serviceGroup id</b> is required. The service group is not permanently deleted and can be recovered by using the <i>PUT ​/setup​/v1​/servicegroups​/{id}​/recover</i> endpoint.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceGroupViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Service Group',
+      tags: ['ServiceGroups'],
+    }),
+    validator(
+      'param',
+      type({
+        id: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/servicegroups/:id/recover',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Recover</b> a deleted Service Group. A valid <b>serviceGroup id</b> is required. </p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceGroupViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Recover Service Group',
+      tags: ['ServiceGroups'],
+    }),
+    validator(
+      'param',
+      type({
+        id: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/services',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>List of Service</b>. The results are returned in pages. Use the offset and limit parameters to control the page start and number of results. Default offset is 0, limit is 20, max is 100. Use the query parameters to filter the results further.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceListViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'List Services',
+      tags: ['Services'],
+    }),
+    validator(
+      'query',
+      type({
+        'locationId?': 'string',
+        'serviceGroupId?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'deleted?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/services',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> a new service. If not specified, the business location defaults to the primary business location. Note: Posting a service to the Primary Business Location will scope as company scoped and make the service available to all locations. If you want a service to only be available from a specific location, include the business location id.</p>\r\n<p>Required fields: <b>Name</b> and <b>Duration</b></p>\r\n<p>The service <b>Type</b> is either, <b>1 = Appointment</b> or <b>2 = Event</b>. Default is 1 if not specified.</p>\r\n<p>For type = 1, Appointments - Create an availability entry for each weekday to provide the service for. <b>All days of the week must be provided when adding service availability.</b> Days are defined as <b>sun, mon, tue, wed, thu, fri</b> and <b>sat</b>. Start and End Times are entered in military format. e.g., 800 is 8:00am, 2230 is 10:30pm. If not provided, it defaults to the primary location business hours.</p>\r\n<p>We support 24-hour availability, set startTime=0 and endTime=2400. To set a whole day as unavailable, set both the startTime and endTime to 0. If you require times in between specified hours to be unavailable, use the service block endpoint at: <i>POST ​/setup​/v1​/services​/{id}​/block</i>.</p>\r\n<p>For type = 2, Events - Create service allocations for their availability. Refer to the: <i>POST /setup​/v1​/services​/{id}​/allocations</i> to set up service allocations for the event.</p>\r\n<p>Options are available for customer selected durations, for details: <a href="https://docs.onsched.com/docs/services-overview#variable-duration">Variable Duration Overview</a></p>\r\n<p>Additional parameters include but are not limited to bookingLimit, maxCapacity and maxGroupSize. For details: <a href="https://docs.onsched.com/docs/service-max-capacity">Service Limits Overview</a></p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Service',
+      tags: ['Services'],
+    }),
+    validator('json', ServiceInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/services/allocations/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Get a Service Allocation</b>. A valid <b>serviceAllocation id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceAllocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Allocation',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/services/allocations/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> a service allocation. A valid <b>serviceAllocation id</b> is required. Refer to the <i>POST /setup/v1/services/{id}/allocations</i> endpoint for fields names and details.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceAllocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Allocation',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', ServiceAllocationUpdateModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/services/allocations/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to permanently <b>Delete</b> a service allocation. A valid <b>serviceAllocation id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceAllocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Allocation',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/services/block/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> a Service Block. A valid <b>serviceBlock id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceBlockViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Block',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', ServiceBlockUpdateModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/services/block/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to permanently <b>Delete</b> a Service Block. A valid <b>serviceBlock id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceBlockViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Block',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/services/blocks/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Get a Service Block</b>. A valid <b>serviceBlock id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceBlockViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Block',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/services/calendar',
+    describeRoute({
+      description: '<p>Use this endpoint to <b>Link a Service</b> to a calendar. </p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceCalendarViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Link Service to Calendar',
+      tags: ['Services'],
+    }),
+    validator('json', ServiceCalendarInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/services/calendar/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete</b> service links from the calendar specified. A valid <b>calendar id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceCalendarViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Service Links',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/services/:id',
+    describeRoute({
+      description:
+        "<p>Use this endpoint to return a <b>Service</b> object. A valid <b>service id</b> is required. Find service id's by using the <i>GET /setup/v1/services</i> endpoint.</p>",
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Service',
+      tags: ['Services'],
+    }),
+    validator(
+      'param',
+      type({
+        id: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/services/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> a service object. A valid <b>service id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Service',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', ServiceUpdateModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/services/:id',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Delete</b> a service object. A valid <b>service id</b> is required. The service is not permanently deleted and can be recovered by using the <i>PUT /setup​/v1​/services​/{id}​/recover</i> endpoint.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Service',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/services/:id/allocations',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a <b>List of Service Allocations</b> for a specified service. A valid <b>service id</b> is required. Service allocations are used for <b>Event type services only</b> where the events are offered on specific dates and times. Retrieve all allocations for a location by passing in 0 as the service id.</p>\r\n<p>The results are returned in pages. Use the offset and limit parameters to control the page start and number of results. Default offset is 0, limit is 20, max is 100. Use the query parameters to filter the results further.</p>',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(ServiceAllocationListViewModelSchema) },
+          },
+          description: 'service alloaction object',
+        },
+        '400': { description: 'Missing or invalid values in the request' },
+        '401': { description: 'Authorization error.' },
+        '404': { description: 'Service was not found' },
+      },
+      summary: 'List Service Allocations',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator(
+      'query',
+      type({
+        'locationId?': 'string',
+        'resourceId?': 'string',
+        'startDate?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'endDate?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/services/:id/allocations',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> a service allocation for a service. A valid <b>service id</b> is required. Service allocations are used for <b>Event type services only</b>. Service allocations allow you to specify the time(s) a service is available as opposed to using weekly availability which represents a weekly schedule, ie: Mon-Fri 9am-5pm.</p>\r\n<p>Required fields: <b>startDate, endDate, startTime, endTime</b> and <b>reason</b>. Service allocations can be set to specific time ranges or for the whole day by setting startTime=0 and endTime=2400. Service allocations can repeat for a specific date range instance or set to repeat at a specified frequency.</p>\r\n<p>\r\n  <b>Repeat object: (repeats = true)</b>\r\n</p>\r\n<p>The <b>frequency</b> can be set to a value of <b>D, W or M</b> for <b>Day, Week</b> or <b>Month</b> respectively.</p>\r\n<p>Use the <b>interval</b> property to specify the interval that the allocation repeats. For example, an interval of 2 for a weekly allocation means that the allocation will repeat every 2nd week beginning at the day specified. A daily allocation with an interval of 10 means the allocation will repeat every 10 days. The interval property applies to all repeat frequencies.  <b>If using the repeat functionality an interval value is required</b>.</p>\r\n<p>\r\n  <b>DAILY ALLOCATIONS</b>: Will repeat for each day of the week for the date range specified for the interval specified.  An interval value of “1” repeats every day, and an interval value of “3” is every 3rd day.</p>\r\n<p>\r\n  <b>WEEKLY ALLOCATIONS</b>: Will repeat only on the specified days of the week for the date range specified. For weekly the <b>frequency</b> is required and should be set to <b>“W”</b>. You must specify the <b>“weekdays”</b> parameter. Weekdays are expressed as a string of digits with each single digit in the string representing a day of the week. The possible values are <b>0,1,2,3,4,5,6</b> where <b>0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday</b>.  For example, a weekly frequency with an interval of “1”, and an entry of weekdays = “24”, will repeat each week on Tuesday and Thursday for the duration of the allocation date range.</p>\r\n<p>\r\n  <b>MONTHLY ALLOCATIONS</b>: Will repeat either on the day of the month specified in the <b>monthDay</b> property or on the day of the week and week of the month specified by the <b>monthType</b> property.  In both cases <b>frequency</b> is required and should be set to <b>“M”</b>, monthly. <b>monthDay</b> is the day of the month you want allocated.  If monthDay=’15’ this means to allocate the 15th of every month in the date range requested. Using monthDay in conjunction with monthType addresses “day of the week and week of the month” scenario.  There are two possible values for monthType: <b>D for Day of Month</b> or <b>W for Week of Month.</b> For <b>monthType D</b>, monthDay value must be between 1 and 31. It is the day of the month to repeat on.  For <b>monthType M</b>, monthDay value contains 2 digits:  day of week (0-6), (0,1,2,3,4,5,6 where 0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday) and week of month (1-5). 1 being the first week, 2 being the second. The third Thursday of the month is depicted as a monthType=”M” and monthDay=”43”.</p>\r\n<p>\r\n  <b>Repeats will end on the date specified by the end date.</b>\r\n</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceAllocationViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Allocation',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', ServiceAllocationInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/services/:id/allocations/bulk',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> bulk service allocations. A valid <b>service id</b> is required. Use this endpoint only if you need to POST multiple service allocations in one transaction. For details refer to: <a href="POST ​/setup​/v1​/services​/{id}​/allocations">Post Service Allocation</a></p>',
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              schema: resolver(type(ServiceAllocationViewModelSchema).array()),
+            },
+          },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Allocations Bulk',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', ServiceAllocationsInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/services/:id/availability',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return the <b>Weekly Service Availability</b> for an appointment service. A valid <b>service id</b> is required. Weekly availability is returned for services where the Type = 1. For event type services, where service Type = 2, refer to the <i>GET ​/setup​/v1​/services​/{id}​/allocations</i> endpoint.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceAvailabilityViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Weekly Availability',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/services/:id/availability',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Update</b> service weekly availability. A valid <b>service id</b> is required. The availability day entries are created when a service object is created.</p>\r\n<p>To update weekly availability hours, all days of the week must be provided. Days are defined as <b>sun, mon, tue, wed, thu, fri</b> and <b>sat</b>. The <b>startTime</b> and <b>endTime</b> fields are entered in <b>military format. e.g., 800 is 8:00am, 2230 is 10:30pm</b>. We support 24-hour availability, set startTime=0 and endTime=2400. To set a whole day as unavailable, set both the startTime and endTime to 0.</p>\r\n<p>If you require times in between specified hours to be unavailable, use the resource blocks endpoints. Times entered represent the timezone of the business location.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceAvailabilityViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Update Weekly Availability',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', AvailabilityInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/services/:id/block',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Create</b> a Service Block. A valid <b>service id</b> is required.</p>\r\n<p>Required fields: <b>startDate, endDate, startTime, endTime</b> and <b>reason</b>.</p>\r\n<p>Service blocks can be set to specific time ranges or for the whole day. To block a whole day set startTime to 0 and endTime to 2400.</p>\r\n<p>Service blocks can be for a specific date range instance or set to repeat at a specified frequency. </p>\r\n<p>\r\n  <b>Repeat object: (repeats = true)</b>\r\n</p>\r\n<p>The <b>frequency</b> can be set to a value of <b>D, W or M</b> for <b>Day, Week</b> or <b>Month</b> respectively.</p>\r\n<p>Use the <b>interval</b> property to specify the interval that the block repeats. For example, an interval of 2 for a weekly block means that the block will repeat every 2nd week beginning at the day specified. A daily block with an interval of 10 means the block will repeat every 10 days. The interval property applies to all repeat frequencies. <b>If using the repeat functionality an interval value is required</b>.</p>\r\n<p>\r\n  <b>DAILY BLOCKS</b>: Will repeat for each day of the week for the date range specified for the interval specified.  An interval value of “1” repeats every day, and an interval value of “3” is every 3rd day.</p>\r\n<p>\r\n  <b>WEEKLY BLOCKS</b>: Will repeat only on the specified days of the week for the date range specified. For weekly the <b>frequency</b> is required and should be set to <b>“W”</b>.  You must specify the <b>weekdays</b> parameter. Weekdays are expressed as a string of digits with each single digit in the string representing a day of the week. The possible values are <b>0,1,2,3,4,5,6</b> where <b>0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday</b>. For example, a weekly frequency with an interval of “1”, and an entry of weekdays = “24”, will repeat each week on Tuesday and Thursday for the duration of the block date range.</p>\r\n<p>\r\n  <b>MONTHLY BLOCKS</b>: Will repeat either on the day of the month specified in the <b>monthDay</b> property or on the day of the week and week of the month specified by the <b>monthType</b> property.  In both cases <b>frequency</b> is required and should be set to <b>“M”</b>, monthly, <b>monthDay</b> is the day of the month you want blocked.  If monthDay=’15’ this means to block the 15th of every month in the date range requested. Using monthDay in conjunction with monthType addresses “day of the week and week of the month” scenario.  There are two possible values for monthType: <b>D for Day of Month</b> or <b>W for Week of Month.</b> For <b>monthType D</b>, monthDay value must be between 1 and 31. It is the day of the month to repeat on. For <b>monthType M</b>, monthDay value contains 2 digits: day of week (0-6), (0,1,2,3,4,5,6 where 0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday) and week of month (1-5). 1 being the first week, 2 being the second. The third Thursday of the month is depicted as a monthType=”M” and monthDay=”43”.</p>\r\n<p>\r\n  <b>Repeats will end on the date specified by the end date.</b>\r\n</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceBlockViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Create Block',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', ServiceBlockInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/services/:id/blocks',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a list of <b>Service Blocks</b>. The results are returned in pages. Use the offset and limit parameters to control the page start and number of results. Default offset is 0, limit is 20, max is 100. Use the query parameters to filter the results further.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceBlockListViewModelSchema) } },
+          description: "service block object's",
+        },
+        '400': { description: 'Missing or invalid values in the request' },
+        '401': { description: 'Authorization error.' },
+        '404': { description: 'Service was not found' },
+      },
+      summary: 'List Service Blocks',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator(
+      'query',
+      type({
+        'startDate?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'endDate?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/services/:id/calendar',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Get the Linked Calendar</b> for the service requested. A valid <b>service id</b> is required. A service can only be linked to one calendar in a location.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceCalendarViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Get Linked Calendar',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('query', type({ 'locationId?': 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/setup/v1/services/:id/deleteimage',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to permanently <b>Delete</b> a previously uploaded service image. A valid <b>service id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Delete Service Image',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/setup/v1/services/:id/recover',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Recover</b> a deleted service object. A valid <b>service id</b> is required.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Recover Service',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/setup/v1/services/:id/resources',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to return a list of <b>Resources</b> that provide the requested service. A valid <b>service id</b> is required. Use the offset and limit parameters to control the page start and number of results. Default offset is 0, limit is 20, max is 100. Use the query parameters to filter the results further.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ResourceListViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'List Resources for Service',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator(
+      'query',
+      type({
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        'googleAuthReturnUrl?': 'string',
+        'outlookAuthReturnUrl?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/setup/v1/services/:id/uploadimage',
+    describeRoute({
+      description:
+        '<p>Use this endpoint to <b>Upload</b> an image to the service. A valid <b>service id</b> is required. You must convert the image to a <b>base64 encoded string</b> and pass that string as input along with your <b>filename</b>.</p>',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ServiceViewModelSchema) } },
+          description: 'Success',
+        },
+      },
+      summary: 'Upload Service Image',
+      tags: ['Services'],
+    }),
+    validator('param', type({ id: 'string' })),
+    validator('json', ServiceImageInputModelSchema),
+    (c) => { throw new Error('Not implemented') },
+  )

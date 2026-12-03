@@ -1,0 +1,35 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import { BooleanSchema, ListQualificationTypesResponseSchema, StringSchema } from '../components'
+
+export const postXAmzTargetMTurkRequesterServiceV20170117ListQualificationTypes = os
+  .route({
+    method: 'POST',
+    path: '/#X-Amz-Target=MTurkRequesterServiceV20170117.ListQualificationTypes',
+    description:
+      ' The <code>ListQualificationTypes</code> operation returns a list of Qualification types, filtered by an optional search term. ',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      'MaxResults?': type('string'),
+      'NextToken?': type('string'),
+      'Query?': type(StringSchema).and(
+        type('unknown').describe(
+          ' A text query against all of the searchable attributes of Qualification types. ',
+        ),
+      ),
+      MustBeRequestable: type(BooleanSchema).and(
+        type('unknown').describe(
+          'Specifies that only Qualification types that a user can request through the Amazon Mechanical Turk web site, such as by taking a Qualification test, are returned as results of the search. Some Qualification types, such as those assigned automatically by the system, cannot be requested directly by users. If false, all Qualification types, including those managed by the system, are considered. Valid values are True | False. ',
+        ),
+      ),
+      'MustBeOwnedByCaller?': type(BooleanSchema).and(
+        type('unknown').describe(
+          ' Specifies that only Qualification types that the Requester created are returned. If false, the operation returns all Qualification types. ',
+        ),
+      ),
+    }),
+  )
+  .output(ListQualificationTypesResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

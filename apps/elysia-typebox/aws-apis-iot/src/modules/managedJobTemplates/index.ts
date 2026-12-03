@@ -1,0 +1,85 @@
+import { Elysia } from 'elysia'
+import {
+  DescribeManagedJobTemplateResponseSchema,
+  DocumentParameterSchema,
+  DocumentParametersSchema,
+  EnvironmentSchema,
+  EnvironmentsSchema,
+  ExampleSchema,
+  InternalServerExceptionSchema,
+  InvalidRequestExceptionSchema,
+  JobDescriptionSchema,
+  JobDocumentSchema,
+  JobTemplateArnSchema,
+  ListManagedJobTemplatesResponseSchema,
+  ManagedJobTemplateNameSchema,
+  ManagedJobTemplateSummarySchema,
+  ManagedJobTemplatesSummaryListSchema,
+  ManagedTemplateVersionSchema,
+  NextTokenSchema,
+  OptionalSchema,
+  ParameterKeySchema,
+  RegexSchema,
+  ResourceNotFoundExceptionSchema,
+  ThrottlingExceptionSchema,
+} from '../../components/schemas'
+import { ManagedJobTemplatesModel } from './model'
+
+export const managedJobTemplates = new Elysia()
+  .model({
+    DescribeManagedJobTemplateResponse: DescribeManagedJobTemplateResponseSchema,
+    DocumentParameter: DocumentParameterSchema,
+    DocumentParameters: DocumentParametersSchema,
+    Environment: EnvironmentSchema,
+    Environments: EnvironmentsSchema,
+    Example: ExampleSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    JobDescription: JobDescriptionSchema,
+    JobDocument: JobDocumentSchema,
+    JobTemplateArn: JobTemplateArnSchema,
+    ListManagedJobTemplatesResponse: ListManagedJobTemplatesResponseSchema,
+    ManagedJobTemplateName: ManagedJobTemplateNameSchema,
+    ManagedJobTemplateSummary: ManagedJobTemplateSummarySchema,
+    ManagedJobTemplatesSummaryList: ManagedJobTemplatesSummaryListSchema,
+    ManagedTemplateVersion: ManagedTemplateVersionSchema,
+    NextToken: NextTokenSchema,
+    Optional: OptionalSchema,
+    ParameterKey: ParameterKeySchema,
+    Regex: RegexSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+  })
+  .get('/managed-job-templates/:templateName', ({ params, query, headers }) => { throw new Error('Not implemented') }, {
+    params: ManagedJobTemplatesModel.DescribeManagedJobTemplateParams,
+    query: ManagedJobTemplatesModel.DescribeManagedJobTemplateQuery,
+    headers: ManagedJobTemplatesModel.DescribeManagedJobTemplateHeaders,
+    response: {
+      200: 'DescribeManagedJobTemplateResponse',
+      480: 'InvalidRequestException',
+      481: 'ResourceNotFoundException',
+      482: 'ThrottlingException',
+      483: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description: 'View details of a managed job template.',
+      operationId: 'DescribeManagedJobTemplate',
+    },
+  })
+  .get('/managed-job-templates', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: ManagedJobTemplatesModel.ListManagedJobTemplatesQuery,
+    headers: ManagedJobTemplatesModel.ListManagedJobTemplatesHeaders,
+    response: {
+      200: 'ListManagedJobTemplatesResponse',
+      480: 'InvalidRequestException',
+      481: 'ResourceNotFoundException',
+      482: 'ThrottlingException',
+      483: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description: 'Returns a list of managed job templates.',
+      operationId: 'ListManagedJobTemplates',
+    },
+  })

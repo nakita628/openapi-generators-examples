@@ -1,0 +1,65 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import { AccountNameSchema, RoleTypeSchema } from '../components'
+
+export const putAuthnAccountApiKey = os
+  .route({
+    method: 'PUT',
+    path: '/authn/{account}/api_key',
+    tags: ['authentication'],
+    summary: "Rotates a role's API key.",
+    description:
+      "Any role can rotate its own API key. The name and password\n(for users) or current API key (for hosts and users) of the role must\nbe provided via HTTP Basic Authorization.\n\nTo rotate another role's API key, you may provide your name and password\n(for users) or current API key (for hosts and users) via HTTP Basic\nAuthorization with the request. Alternatively, you may provide your\nConjur access token via the standard Conjur `Authorization` header.\n\nThe Basic authentication-compliant header is formed by:\n1. Concatenating the role's name, a literal colon character ':',\n   and the password or API key to create the authentication string.\n2. Base64-encoding the authentication string.\n3. Prefixing the authentication string with the scheme: `Basic `\n   (note the required space).\n4. Providing the result as the value of the `Authorization` HTTP header:\n   `Authorization: Basic <authentication string>`.\n\nYour HTTP/REST client probably provides HTTP basic authentication support.\nFor example, `curl` and all of the Conjur client libraries provide this.\n\nIf using the Conjur `Authorization` header, its value should be set to\n`Token token=<base64-encoded access token>`.\n\nNote that the body of the request must be the empty string.\n",
+  })
+  .input(z.object({ account: AccountNameSchema, role: RoleTypeSchema.exactOptional() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getAuthnAccountLogin = os
+  .route({
+    method: 'GET',
+    path: '/authn/{account}/login',
+    tags: ['authentication'],
+    summary:
+      'Gets the API key of a user given the username and password\nvia HTTP Basic Authentication.\n',
+    description:
+      "Passwords are stored in the Conjur database using `bcrypt`\nwith a work factor of 12. Therefore, login is a fairly expensive operation.\nHowever, once the API key is obtained, it may be used to inexpensively\nobtain access tokens by calling the Authenticate method. An access token\nis required to use most other parts of the Conjur API.\n\nThe Basic authentication-compliant header is formed by:\n1. Concatenating the role's name, a literal colon character ':',\n   and the password or API key to create the authentication string.\n2. Base64-encoding the authentication string.\n3. Prefixing the authentication string with the scheme: `Basic `\n   (note the required space).\n4. Providing the result as the value of the `Authorization` HTTP header:\n   `Authorization: Basic <authentication string>`.\n\nYour HTTP/REST client probably provides HTTP basic authentication support.\nFor example, `curl` and all of the Conjur client libraries provide this.\n\nNote that machine roles (Hosts) do not have passwords and do not need to\nuse this endpoint.\n",
+    successDescription: 'The response body is the API key',
+  })
+  .input(z.object({ account: AccountNameSchema }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const putAuthnAccountPassword = os
+  .route({
+    method: 'PUT',
+    path: '/authn/{account}/password',
+    tags: ['authentication'],
+    summary: 'Changes a user’s password.',
+    description:
+      "You must provide the login name and current password or\nAPI key of the user whose password is to be updated in an HTTP Basic\nAuthentication header. Also replaces the user’s API key with a new\nsecurely generated random value. You can fetch the new API key using\nthe Login method.\n\nThe Basic authentication-compliant header is formed by:\n1. Concatenating the role's name, a literal colon character ':',\n   and the password or API key to create the authentication string.\n2. Base64-encoding the authentication string.\n3. Prefixing the authentication string with the scheme: `Basic `\n   (note the required space).\n4. Providing the result as the value of the `Authorization` HTTP header:\n   `Authorization: Basic <authentication string>`.\n\nYour HTTP/REST client probably provides HTTP basic authentication\nsupport. For example, `curl` and all of the Conjur client libraries\nprovide this.\n\nNote that machine roles (Hosts) do not have passwords. They authenticate\nusing their API keys, while passwords are only used by human users.\n",
+    successStatus: 204,
+    successDescription: 'The password has been changed',
+  })
+  .input(z.object({ account: AccountNameSchema }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postAuthnAccountLoginAuthenticate = os
+  .route({
+    method: 'POST',
+    path: '/authn/{account}/{login}/authenticate',
+    tags: ['authentication'],
+    summary:
+      'Gets a short-lived access token, which is required in the header\nof most subsequent API requests.\n',
+    description:
+      'A client can obtain an access token by presenting a valid\nlogin name and API key.\n\nThe access token is used to communicate to the REST API that the bearer\nof the token has been authorized to access the API and perform specific\nactions specified by the scope that was granted during authorization.\n\nThe `login` must be URL encoded. For example, `alice@devops` must be\nencoded as `alice%40devops`.\n\nThe `service_id`, if given, must be URL encoded. For example,\n`prod/gke` must be encoded as `prod%2Fgke`.\n\nFor host authentication, the `login` is the host ID with the prefix\n`host/`. For example, the host webserver would login as `host/webserver`,\nand would be encoded as `host%2Fwebserver`.\n\nFor API usage, the base64-encoded access token is ordinarily passed as an HTTP\nAuthorization header as `Authorization: Token token=<base64-encoded token>`.\n\nThis is the default authentication endpoint only. See other endpoints for\ndetails on authenticating to Conjur using another method, e.g. for\napplications running in Azure or Kubernetes.\n',
+    successDescription: 'The response is an access token for conjur',
+  })
+  .input(
+    z.object({
+      account: AccountNameSchema,
+      login: z
+        .string()
+        .min(1)
+        .meta({ examples: ['admin'] }),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

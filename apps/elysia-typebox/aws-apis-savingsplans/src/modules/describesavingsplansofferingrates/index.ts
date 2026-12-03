@@ -1,0 +1,68 @@
+import { Elysia } from 'elysia'
+import {
+  CurrencyCodeSchema,
+  DescribeSavingsPlansOfferingRatesResponseSchema,
+  FilterValuesListSchema,
+  InternalServerExceptionSchema,
+  JsonSafeFilterValueStringSchema,
+  PaginationTokenSchema,
+  ParentSavingsPlanOfferingSchema,
+  SavingsPlanDescriptionSchema,
+  SavingsPlanOfferingRateSchema,
+  SavingsPlanOfferingRateFilterElementSchema,
+  SavingsPlanOfferingRatesListSchema,
+  SavingsPlanPaymentOptionSchema,
+  SavingsPlanProductTypeSchema,
+  SavingsPlanRateFilterAttributeSchema,
+  SavingsPlanRateOperationSchema,
+  SavingsPlanRatePricePerUnitSchema,
+  SavingsPlanRateServiceCodeSchema,
+  SavingsPlanRateUnitSchema,
+  SavingsPlanRateUsageTypeSchema,
+  SavingsPlanTypeSchema,
+  SavingsPlansDurationSchema,
+  UUIDSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { DescribesavingsplansofferingratesModel } from './model'
+
+export const describesavingsplansofferingrates = new Elysia()
+  .model({
+    CurrencyCode: CurrencyCodeSchema,
+    DescribeSavingsPlansOfferingRatesResponse: DescribeSavingsPlansOfferingRatesResponseSchema,
+    FilterValuesList: FilterValuesListSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    JsonSafeFilterValueString: JsonSafeFilterValueStringSchema,
+    PaginationToken: PaginationTokenSchema,
+    ParentSavingsPlanOffering: ParentSavingsPlanOfferingSchema,
+    SavingsPlanDescription: SavingsPlanDescriptionSchema,
+    SavingsPlanOfferingRate: SavingsPlanOfferingRateSchema,
+    SavingsPlanOfferingRateFilterElement: SavingsPlanOfferingRateFilterElementSchema,
+    SavingsPlanOfferingRatesList: SavingsPlanOfferingRatesListSchema,
+    SavingsPlanPaymentOption: SavingsPlanPaymentOptionSchema,
+    SavingsPlanProductType: SavingsPlanProductTypeSchema,
+    SavingsPlanRateFilterAttribute: SavingsPlanRateFilterAttributeSchema,
+    SavingsPlanRateOperation: SavingsPlanRateOperationSchema,
+    SavingsPlanRatePricePerUnit: SavingsPlanRatePricePerUnitSchema,
+    SavingsPlanRateServiceCode: SavingsPlanRateServiceCodeSchema,
+    SavingsPlanRateUnit: SavingsPlanRateUnitSchema,
+    SavingsPlanRateUsageType: SavingsPlanRateUsageTypeSchema,
+    SavingsPlanType: SavingsPlanTypeSchema,
+    SavingsPlansDuration: SavingsPlansDurationSchema,
+    UUID: UUIDSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/DescribeSavingsPlansOfferingRates', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: DescribesavingsplansofferingratesModel.DescribeSavingsPlansOfferingRatesHeaders,
+    body: DescribesavingsplansofferingratesModel.DescribeSavingsPlansOfferingRatesBody,
+    response: {
+      200: 'DescribeSavingsPlansOfferingRatesResponse',
+      480: 'ValidationException',
+      481: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description: 'Describes the specified Savings Plans offering rates.',
+      operationId: 'DescribeSavingsPlansOfferingRates',
+    },
+  })

@@ -1,0 +1,168 @@
+import { Elysia, t } from 'elysia'
+import {
+  CorpusKeySemanticsSchema,
+  QueryRequestRerankingConfigSchema,
+  AdminCorpusSchema,
+  AdminCreateCorpusRequestSchema,
+  AdminCreateCorpusResponseSchema,
+  AdminDeleteCorpusRequestSchema,
+  AdminDeleteCorpusResponseSchema,
+  AdminDimensionSchema,
+  AdminFilterAttributeSchema,
+  AdminFilterAttributeLevelSchema,
+  AdminFilterAttributeTypeSchema,
+  AdminListCorporaRequestSchema,
+  AdminListCorporaResponseSchema,
+  AdminResetCorpusRequestSchema,
+  AdminResetCorpusResponseSchema,
+  ComvectaraStatusSchema,
+  GooglerpcStatusSchema,
+  IndexingSectionSchema,
+  ProtobufAnySchema,
+  ServingAttributeSchema,
+  ServingBatchQueryRequestSchema,
+  ServingBatchQueryResponseSchema,
+  ServingCorpusKeySchema,
+  ServingPerformanceMetricsSchema,
+  ServingQueryRequestSchema,
+  ServingResponseSchema,
+  ServingResponseSetSchema,
+  ServingResponseSetDocumentSchema,
+  VectaraDeleteDocumentRequestSchema,
+  VectaraDeleteDocumentResponseSchema,
+  VectaraIndexDocumentRequestSchema,
+  VectaraIndexDocumentResponseSchema,
+  VectaraStatusCodeSchema,
+  VectaraStorageQuotaSchema,
+  VectaraindexingCustomDimensionSchema,
+  VectaraindexingDocumentSchema,
+  VectaraservingCustomDimensionSchema,
+} from '../../components/schemas'
+import { V1Model } from './model'
+
+export const v1 = new Elysia()
+  .model({
+    CorpusKeySemantics: CorpusKeySemanticsSchema,
+    QueryRequestRerankingConfig: QueryRequestRerankingConfigSchema,
+    AdminCorpus: AdminCorpusSchema,
+    AdminCreateCorpusRequest: AdminCreateCorpusRequestSchema,
+    AdminCreateCorpusResponse: AdminCreateCorpusResponseSchema,
+    AdminDeleteCorpusRequest: AdminDeleteCorpusRequestSchema,
+    AdminDeleteCorpusResponse: AdminDeleteCorpusResponseSchema,
+    AdminDimension: AdminDimensionSchema,
+    AdminFilterAttribute: AdminFilterAttributeSchema,
+    AdminFilterAttributeLevel: AdminFilterAttributeLevelSchema,
+    AdminFilterAttributeType: AdminFilterAttributeTypeSchema,
+    AdminListCorporaRequest: AdminListCorporaRequestSchema,
+    AdminListCorporaResponse: AdminListCorporaResponseSchema,
+    AdminResetCorpusRequest: AdminResetCorpusRequestSchema,
+    AdminResetCorpusResponse: AdminResetCorpusResponseSchema,
+    ComvectaraStatus: ComvectaraStatusSchema,
+    GooglerpcStatus: GooglerpcStatusSchema,
+    IndexingSection: IndexingSectionSchema,
+    ProtobufAny: ProtobufAnySchema,
+    ServingAttribute: ServingAttributeSchema,
+    ServingBatchQueryRequest: ServingBatchQueryRequestSchema,
+    ServingBatchQueryResponse: ServingBatchQueryResponseSchema,
+    ServingCorpusKey: ServingCorpusKeySchema,
+    ServingPerformanceMetrics: ServingPerformanceMetricsSchema,
+    ServingQueryRequest: ServingQueryRequestSchema,
+    ServingResponse: ServingResponseSchema,
+    ServingResponseSet: ServingResponseSetSchema,
+    ServingResponseSetDocument: ServingResponseSetDocumentSchema,
+    VectaraDeleteDocumentRequest: VectaraDeleteDocumentRequestSchema,
+    VectaraDeleteDocumentResponse: VectaraDeleteDocumentResponseSchema,
+    VectaraIndexDocumentRequest: VectaraIndexDocumentRequestSchema,
+    VectaraIndexDocumentResponse: VectaraIndexDocumentResponseSchema,
+    VectaraStatusCode: VectaraStatusCodeSchema,
+    VectaraStorageQuota: VectaraStorageQuotaSchema,
+    VectaraindexingCustomDimension: VectaraindexingCustomDimensionSchema,
+    VectaraindexingDocument: VectaraindexingDocumentSchema,
+    VectaraservingCustomDimension: VectaraservingCustomDimensionSchema,
+  })
+  .post('/v1/create-corpus', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: V1Model.CreateCorpusHeaders,
+    body: 'AdminCreateCorpusRequest',
+    response: { 200: 'AdminCreateCorpusResponse', default: 'GooglerpcStatus' },
+    detail: { tags: ['AdminService'], description: 'Create Corpus', operationId: 'CreateCorpus' },
+  })
+  .post('/v1/delete-corpus', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: V1Model.DeleteCorpusHeaders,
+    body: 'AdminDeleteCorpusRequest',
+    response: { 200: 'AdminDeleteCorpusResponse', default: 'GooglerpcStatus' },
+    detail: { tags: ['AdminService'], description: 'Delete Corpus', operationId: 'DeleteCorpus' },
+  })
+  .post('/v1/delete-doc', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: V1Model.DeleteHeaders,
+    body: 'VectaraDeleteDocumentRequest',
+    response: { 200: 'VectaraDeleteDocumentResponse', default: 'GooglerpcStatus' },
+    detail: {
+      tags: ['IndexService'],
+      description: 'Delete',
+      operationId: 'Delete',
+      security: [{ ApiKeyAuth: [] }, { oAuth: [] }],
+    },
+  })
+  .post('/v1/index', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: V1Model.IndexHeaders,
+    body: 'VectaraIndexDocumentRequest',
+    response: { 200: 'VectaraIndexDocumentResponse', default: 'GooglerpcStatus' },
+    detail: {
+      tags: ['IndexService'],
+      description: 'Index',
+      operationId: 'Index',
+      security: [{ ApiKeyAuth: [] }, { oAuth: [] }],
+    },
+  })
+  .post('/v1/list-corpora', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: V1Model.ListCorporaHeaders,
+    body: 'AdminListCorporaRequest',
+    response: { 200: 'AdminListCorporaResponse', default: 'GooglerpcStatus' },
+    detail: { tags: ['AdminService'], description: 'List Corpora', operationId: 'ListCorpora' },
+  })
+  .post('/v1/query', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: V1Model.QueryHeaders,
+    body: 'ServingBatchQueryRequest',
+    response: { 200: 'ServingBatchQueryResponse', default: 'GooglerpcStatus' },
+    detail: {
+      tags: ['QueryService'],
+      description: 'Query',
+      operationId: 'Query',
+      security: [{ ApiKeyAuth: [] }, { oAuth: [] }],
+    },
+  })
+  .post('/v1/reset-corpus', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: V1Model.ResetCorpusHeaders,
+    body: 'AdminResetCorpusRequest',
+    response: { 200: 'AdminResetCorpusResponse', default: 'GooglerpcStatus' },
+    detail: { tags: ['AdminService'], description: 'Reset Corpus', operationId: 'ResetCorpus' },
+  })
+  .post('/v1/stream-query', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: V1Model.StreamQueryHeaders,
+    body: 'ServingBatchQueryRequest',
+    response: { 200: V1Model.StreamQueryResponse200, default: 'GooglerpcStatus' },
+    detail: {
+      tags: ['QueryService'],
+      description: 'Stream Query',
+      operationId: 'StreamQuery',
+      security: [{ ApiKeyAuth: [] }, { oAuth: [] }],
+    },
+  })
+  .post('/v1/upload', ({ query, body }) => { throw new Error('Not implemented') }, {
+    query: V1Model.FileUploadQuery,
+    body: V1Model.FileUploadBody,
+    response: {
+      200: V1Model.FileUploadResponse200,
+      400: V1Model.FileUploadResponse400,
+      401: t.Void(),
+      403: t.Void(),
+      409: t.Void(),
+      507: t.Void(),
+    },
+    detail: {
+      tags: ['IndexService'],
+      description: 'File Upload',
+      operationId: 'FileUpload',
+      security: [{ ApiKeyAuth: [] }, { oAuth: [] }],
+    },
+  })

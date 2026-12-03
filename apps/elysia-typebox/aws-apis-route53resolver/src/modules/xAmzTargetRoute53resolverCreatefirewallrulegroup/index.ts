@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AccountIdSchema,
+  ArnSchema,
+  CreateFirewallRuleGroupRequestSchema,
+  CreateFirewallRuleGroupResponseSchema,
+  CreatorRequestIdSchema,
+  FirewallRuleGroupSchema,
+  FirewallRuleGroupStatusSchema,
+  InternalServiceErrorExceptionSchema,
+  LimitExceededExceptionSchema,
+  NameSchema,
+  ResourceIdSchema,
+  Rfc3339TimeStringSchema,
+  ShareStatusSchema,
+  StatusMessageSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  ThrottlingExceptionSchema,
+  UnsignedSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetRoute53resolverCreatefirewallrulegroupModel } from './model'
+
+export const xAmzTargetRoute53resolverCreatefirewallrulegroup = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AccountId: AccountIdSchema,
+    Arn: ArnSchema,
+    CreateFirewallRuleGroupRequest: CreateFirewallRuleGroupRequestSchema,
+    CreateFirewallRuleGroupResponse: CreateFirewallRuleGroupResponseSchema,
+    CreatorRequestId: CreatorRequestIdSchema,
+    FirewallRuleGroup: FirewallRuleGroupSchema,
+    FirewallRuleGroupStatus: FirewallRuleGroupStatusSchema,
+    InternalServiceErrorException: InternalServiceErrorExceptionSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    Name: NameSchema,
+    ResourceId: ResourceIdSchema,
+    Rfc3339TimeString: Rfc3339TimeStringSchema,
+    ShareStatus: ShareStatusSchema,
+    StatusMessage: StatusMessageSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Unsigned: UnsignedSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=Route53Resolver.CreateFirewallRuleGroup', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetRoute53resolverCreatefirewallrulegroupModel.CreateFirewallRuleGroupHeaders,
+    body: 'CreateFirewallRuleGroupRequest',
+    response: {
+      200: 'CreateFirewallRuleGroupResponse',
+      480: 'LimitExceededException',
+      481: 'ValidationException',
+      482: 'AccessDeniedException',
+      483: 'InternalServiceErrorException',
+      484: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Creates an empty DNS Firewall rule group for filtering DNS network traffic in a VPC. You can add rules to the new rule group by calling <a>CreateFirewallRule</a>. ',
+      operationId: 'CreateFirewallRuleGroup',
+    },
+  })

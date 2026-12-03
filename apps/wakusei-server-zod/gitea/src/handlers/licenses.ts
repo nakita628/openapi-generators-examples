@@ -1,0 +1,26 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import { LicenseTemplateInfoSchema, LicensesTemplateListEntrySchema } from '../components'
+
+export const getLicenses = os
+  .route({
+    method: 'GET',
+    path: '/licenses',
+    tags: ['miscellaneous'],
+    summary: 'Returns a list of all license templates',
+    successDescription: 'LicenseTemplateList',
+  })
+  .output(z.array(LicensesTemplateListEntrySchema))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getLicensesName = os
+  .route({
+    method: 'GET',
+    path: '/licenses/{name}',
+    tags: ['miscellaneous'],
+    summary: 'Returns information about a license template',
+    successDescription: 'LicenseTemplateInfo',
+  })
+  .input(z.object({ name: z.string() }))
+  .output(LicenseTemplateInfoSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -1,0 +1,23 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver } from 'hono-openapi'
+import * as v from 'valibot'
+
+export const heartbeatHandler = new Hono().get(
+  '/__heartbeat__',
+  describeRoute({
+    operationId: '__heartbeat__',
+    responses: {
+      '200': {
+        content: { 'application/json': { schema: resolver(v.record(v.string(), v.any())) } },
+        description: 'Server is working properly.',
+      },
+      '503': {
+        content: { 'application/json': { schema: resolver(v.record(v.string(), v.any())) } },
+        description: 'One or more subsystems failing.',
+      },
+    },
+    security: [],
+    tags: ['Utilities'],
+  }),
+  (c) => { throw new Error('Not implemented') },
+)

@@ -1,0 +1,1 @@
+export abstract class XAmzTargetAwsposeidonserviceV20151101Stopcontinuousexport {}

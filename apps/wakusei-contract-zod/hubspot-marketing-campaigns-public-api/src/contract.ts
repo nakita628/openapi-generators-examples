@@ -1,0 +1,697 @@
+import { oc } from '@orpc/contract'
+import * as z from 'zod'
+import {
+  BatchInputPublicCampaignBatchUpdateItemSchema,
+  BatchInputPublicCampaignDeleteInputSchema,
+  BatchInputPublicCampaignInputSchema,
+  BatchResponsePublicCampaignSchema,
+  BatchResponsePublicCampaignWithAssetsSchema,
+  CollectionResponseContactReferenceForwardPagingSchema,
+  CollectionResponsePublicCampaignAssetForwardPagingSchema,
+  CollectionResponseStringNoPagingSchema,
+  CollectionResponseWithTotalPublicCampaignSchema,
+  MetricsCountersSchema,
+  PublicBudgetItemSchema,
+  PublicBudgetTotalsSchema,
+  PublicCampaignCloneInputSchema,
+  PublicCampaignCloneResponseSchema,
+  PublicCampaignInputSchema,
+  PublicCampaignReadInputSchema,
+  PublicCampaignSchema,
+  PublicCampaignWithAssetsSchema,
+  PublicSpendItemSchema,
+  RevenueAttributionAggregateSchema,
+} from './components'
+
+export const contract = {
+  getMarketingCampaigns202609: oc
+    .route({
+      method: 'GET',
+      path: '/marketing/campaigns/2026-09',
+      tags: ['Basic'],
+      summary: 'Retrieve campaigns',
+      description:
+        'Retrieve a page of marketing campaigns from your HubSpot account. This endpoint allows you to sort, filter, and paginate through campaigns, making it useful for managing and analyzing your marketing efforts.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        after: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        properties: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string().meta({ examples: [null] })),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+        sort: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+      }),
+    )
+    .output(CollectionResponseWithTotalPublicCampaignSchema),
+  postMarketingCampaigns202609: oc
+    .route({
+      method: 'POST',
+      path: '/marketing/campaigns/2026-09',
+      tags: ['Basic'],
+      summary: 'Create a campaign',
+      description:
+        "Create a campaign with the specified properties and receive a copy of the object, including its ID. Read-only and non-existent properties will result in a 400 error. Note: The 'hs_goal' property is deprecated and will be ignored if provided.",
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(PublicCampaignInputSchema)
+    .output(PublicCampaignSchema),
+  getMarketingCampaigns202609AssetTypes: oc
+    .route({
+      method: 'GET',
+      path: '/marketing/campaigns/2026-09/asset-types',
+      tags: ['Assets'],
+      summary: 'Retrieve asset types',
+      description:
+        'List all supported campaign asset types. This endpoint allows you to retrieve a list of asset types that can be used in campaigns, which is useful for understanding the available options when creating or managing campaign assets.',
+      successDescription: 'successful operation',
+    })
+    .output(CollectionResponseStringNoPagingSchema),
+  postMarketingCampaigns202609BatchArchive: oc
+    .route({
+      method: 'POST',
+      path: '/marketing/campaigns/2026-09/batch/archive',
+      tags: ['Batch'],
+      summary: 'Batch archive campaigns',
+      description:
+        'Delete a batch of campaigns using their identifiers. This endpoint allows you to efficiently remove multiple campaigns at once, streamlining the process of managing campaign data. It is particularly useful for cleaning up outdated or unnecessary campaigns in bulk.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(BatchInputPublicCampaignDeleteInputSchema),
+  postMarketingCampaigns202609BatchCreate: oc
+    .route({
+      method: 'POST',
+      path: '/marketing/campaigns/2026-09/batch/create',
+      tags: ['Batch'],
+      summary: 'Batch create campaigns',
+      description:
+        "Create a batch of marketing campaigns with specified properties. This endpoint allows for the creation of multiple campaigns in a single request. Note that the 'hs_goal' property is deprecated and will be ignored if included in the request.",
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(BatchInputPublicCampaignInputSchema)
+    .output(BatchResponsePublicCampaignSchema),
+  postMarketingCampaigns202609BatchRead: oc
+    .route({
+      method: 'POST',
+      path: '/marketing/campaigns/2026-09/batch/read',
+      tags: ['Batch'],
+      summary: 'Batch retrieve campaigns',
+      description:
+        'Retrieve a batch of campaigns using specified parameters. This endpoint allows you to filter campaigns by date range and select specific properties to include in the response. It is useful for obtaining detailed information about multiple campaigns at once.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        endDate: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        properties: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string().meta({ examples: [null] })),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+        startDate: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        inputs: z
+          .array(PublicCampaignReadInputSchema)
+          .meta({
+            description:
+              'An array of PublicCampaignReadInput objects, each containing the ID of a campaign to be read. This property is required.',
+            examples: [null],
+          }),
+      }),
+    )
+    .output(BatchResponsePublicCampaignWithAssetsSchema),
+  postMarketingCampaigns202609BatchUpdate: oc
+    .route({
+      method: 'POST',
+      path: '/marketing/campaigns/2026-09/batch/update',
+      tags: ['Batch'],
+      summary: 'Batch update campaigns',
+      description:
+        "Update a batch of campaigns with the specified properties. This endpoint allows you to modify multiple campaigns in a single request. Note: The 'hs_goal' property is deprecated and will be ignored if provided.",
+      successDescription: 'successful operation',
+    })
+    .input(BatchInputPublicCampaignBatchUpdateItemSchema)
+    .output(BatchResponsePublicCampaignSchema),
+  postMarketingCampaigns202609Clone: oc
+    .route({
+      method: 'POST',
+      path: '/marketing/campaigns/2026-09/clone',
+      tags: ['Advanced'],
+      summary: 'Clone a campaign',
+      description:
+        'Clone a campaign identified by sourceCampaignGuid in the request body. The cloned campaign will have its own GUID and the provided properties. Asset cloning is performed asynchronously. Use the clone-status endpoint to check progress.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(PublicCampaignCloneInputSchema)
+    .output(PublicCampaignCloneResponseSchema),
+  getMarketingCampaigns202609CloneAssetTypes: oc
+    .route({
+      method: 'GET',
+      path: '/marketing/campaigns/2026-09/clone/asset-types',
+      tags: ['Assets'],
+      summary: 'Retrieve cloneable asset types',
+      description:
+        'List the portal-wide asset types that can be cloned in a campaign clone operation.',
+      successDescription: 'successful operation',
+    })
+    .output(CollectionResponseStringNoPagingSchema),
+  getMarketingCampaigns202609CloneCampaignGuidStatus: oc
+    .route({
+      method: 'GET',
+      path: '/marketing/campaigns/2026-09/clone/{campaignGuid}/status',
+      tags: ['Basic'],
+      summary: 'Retrieve clone status',
+      description:
+        'Check the status of an asynchronous campaign clone operation. The campaignGuid path parameter should be the GUID of the new campaign returned by the clone endpoint.',
+      successDescription: 'successful operation',
+    })
+    .input(z.object({ campaignGuid: z.string().meta({ examples: [null] }) }))
+    .output(PublicCampaignCloneResponseSchema),
+  getMarketingCampaigns202609CampaignGuid: oc
+    .route({
+      method: 'GET',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}',
+      tags: ['Basic'],
+      summary: 'Retrieve a campaign',
+      description:
+        "Retrieve details of a specific marketing campaign identified by its internal ID. This endpoint allows you to access campaign information and associated assets. It is useful for obtaining campaign data for analysis or reporting purposes. If the properties to be returned are not defined with the 'properties' query parameter, the response will include an empty properties map. ",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        campaignGuid: z.string().meta({ examples: [null] }),
+        endDate: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        properties: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string().meta({ examples: [null] })),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+        startDate: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+      }),
+    )
+    .output(PublicCampaignWithAssetsSchema),
+  deleteMarketingCampaigns202609CampaignGuid: oc
+    .route({
+      method: 'DELETE',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}',
+      tags: ['Basic'],
+      summary: 'Delete a campaign',
+      description:
+        'Delete a specified campaign from the system. This operation will remove the campaign identified by the given campaignGuid from your HubSpot account.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(z.object({ campaignGuid: z.string().meta({ examples: [null] }) })),
+  patchMarketingCampaigns202609CampaignGuid: oc
+    .route({
+      method: 'PATCH',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}',
+      tags: ['Basic'],
+      summary: 'Update a campaign',
+      description:
+        "Perform a partial update of a campaign identified by the specified ID. Provided property values will be overwritten. Read-only and non-existent properties will result in a 400 error. Property values can be cleared by passing an empty string. Note: The 'hs_goal' property is deprecated and will be ignored if provided.",
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        campaignGuid: z.string().meta({ examples: [null] }),
+        properties: z
+          .record(z.string(), z.string().meta({ examples: [null] }))
+          .meta({
+            description:
+              "An object containing key-value pairs where each key is a property name and each value is a string representing the property's value. This object holds the various attributes of the campaign.",
+            examples: [null],
+          }),
+      }),
+    )
+    .output(PublicCampaignSchema),
+  getMarketingCampaigns202609CampaignGuidAssetsAssetType: oc
+    .route({
+      method: 'GET',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}/assets/{assetType}',
+      tags: ['Assets'],
+      summary: 'Retrieve assets',
+      description:
+        'List all assets of a specific campaign by asset type. This endpoint allows you to retrieve various assets associated with a campaign, filtered by the type of asset. It supports pagination to handle large sets of results.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        assetType: z.string().meta({ examples: [null] }),
+        campaignGuid: z.string().meta({ examples: [null] }),
+        after: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        endDate: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        limit: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        startDate: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+      }),
+    )
+    .output(CollectionResponsePublicCampaignAssetForwardPagingSchema),
+  putMarketingCampaigns202609CampaignGuidAssetsAssetTypeAssetId: oc
+    .route({
+      method: 'PUT',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}/assets/{assetType}/{assetId}',
+      tags: ['Assets'],
+      summary: 'Add asset',
+      description:
+        'Associate an asset with a specific campaign. This operation links an asset of a specified type and ID to a campaign identified by its unique campaignGuid. It is useful for organizing and managing campaign assets within HubSpot. \n\nIf an asset has just been created, a 400 error may appear in the response when trying to add the new asset. It is recommended to wait a few minutes before trying again. ',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(
+      z.object({
+        assetId: z.string().meta({ examples: [null] }),
+        assetType: z.string().meta({ examples: [null] }),
+        campaignGuid: z.string().meta({ examples: [null] }),
+      }),
+    ),
+  deleteMarketingCampaigns202609CampaignGuidAssetsAssetTypeAssetId: oc
+    .route({
+      method: 'DELETE',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}/assets/{assetType}/{assetId}',
+      tags: ['Assets'],
+      summary: 'Remove asset',
+      description:
+        "Disassociate an asset from a specified campaign. This operation removes the link between the asset and the campaign, effectively detaching the asset from the campaign's context.",
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(
+      z.object({
+        assetId: z.string().meta({ examples: [null] }),
+        assetType: z.string().meta({ examples: [null] }),
+        campaignGuid: z.string().meta({ examples: [null] }),
+      }),
+    ),
+  postMarketingCampaigns202609CampaignGuidBudget: oc
+    .route({
+      method: 'POST',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}/budget',
+      tags: ['Budget'],
+      summary: 'Add budget item',
+      description:
+        'Add a new budget item to the specified campaign. This endpoint allows you to associate financial allocations with a campaign, enabling better tracking and management of campaign budgets.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        campaignGuid: z.string().meta({ examples: [null] }),
+        amount: z
+          .number()
+          .meta({
+            description: 'The monetary value of the budget item, represented as a number.',
+            examples: [null],
+          }),
+        description: z
+          .string()
+          .meta({
+            description: 'A string providing additional details about the budget item.',
+            examples: [null],
+          })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({
+            description:
+              'The name of the budget item. It is a string that identifies the budget item.',
+            examples: [null],
+          }),
+        order: z
+          .int32()
+          .meta({
+            description: 'An integer indicating the order or sequence of the budget item.',
+            examples: [null],
+          }),
+      }),
+    )
+    .output(PublicBudgetItemSchema),
+  getMarketingCampaigns202609CampaignGuidBudgetTotals: oc
+    .route({
+      method: 'GET',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}/budget/totals',
+      tags: ['Budget'],
+      summary: 'Retrieve budget details',
+      description:
+        'Retrieve detailed budget and spending information, including totals, for a specific marketing campaign. This endpoint provides insights into the financial aspects of a campaign, helping users to manage and analyze budget allocations and spending patterns effectively.',
+      successDescription: 'successful operation',
+    })
+    .input(z.object({ campaignGuid: z.string().meta({ examples: [null] }) }))
+    .output(PublicBudgetTotalsSchema),
+  getMarketingCampaigns202609CampaignGuidBudgetBudgetId: oc
+    .route({
+      method: 'GET',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}/budget/{budgetId}',
+      tags: ['Budget'],
+      summary: 'Retrieve budget item',
+      description:
+        'Retrieve a specific budget item associated with a campaign using its unique budget ID. This endpoint is useful for accessing detailed information about a particular budget item within a campaign, allowing for review and analysis of budget allocations.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        budgetId: z.coerce
+          .bigint()
+          .pipe(z.int64())
+          .meta({ examples: [null] }),
+        campaignGuid: z.string().meta({ examples: [null] }),
+      }),
+    )
+    .output(PublicBudgetItemSchema),
+  putMarketingCampaigns202609CampaignGuidBudgetBudgetId: oc
+    .route({
+      method: 'PUT',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}/budget/{budgetId}',
+      tags: ['Budget'],
+      summary: 'Update budget item',
+      description:
+        'Update a specific budget item by ID within a marketing campaign. This endpoint allows you to modify the details of a budget item associated with a campaign, identified by its unique campaignGuid and budgetId. Use this to adjust budget allocations or update budget-related information for a campaign.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        budgetId: z.coerce
+          .bigint()
+          .pipe(z.int64())
+          .meta({ examples: [null] }),
+        campaignGuid: z.string().meta({ examples: [null] }),
+        amount: z
+          .number()
+          .meta({
+            description: 'The monetary value of the budget item, represented as a number.',
+            examples: [null],
+          }),
+        description: z
+          .string()
+          .meta({
+            description: 'A string providing additional details about the budget item.',
+            examples: [null],
+          })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({
+            description:
+              'The name of the budget item. It is a string that identifies the budget item.',
+            examples: [null],
+          }),
+        order: z
+          .int32()
+          .meta({
+            description: 'An integer indicating the order or sequence of the budget item.',
+            examples: [null],
+          }),
+      }),
+    )
+    .output(PublicBudgetItemSchema),
+  deleteMarketingCampaigns202609CampaignGuidBudgetBudgetId: oc
+    .route({
+      method: 'DELETE',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}/budget/{budgetId}',
+      tags: ['Budget'],
+      summary: 'Delete budget item',
+      description:
+        'Delete a specific budget item by its ID from a campaign. This operation is useful for removing budget allocations that are no longer needed or were added in error.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(
+      z.object({
+        budgetId: z.coerce
+          .bigint()
+          .pipe(z.int64())
+          .meta({ examples: [null] }),
+        campaignGuid: z.string().meta({ examples: [null] }),
+      }),
+    ),
+  getMarketingCampaigns202609CampaignGuidReportsContactsContactType: oc
+    .route({
+      method: 'GET',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}/reports/contacts/{contactType}',
+      tags: ['Reports'],
+      summary: 'Retrieve contact IDs',
+      description:
+        'Fetch the list of contact IDs for the specified campaign and contact type. This endpoint allows you to retrieve contact information associated with a particular campaign, filtered by the type of contact. It supports pagination and date filtering to manage large sets of data effectively.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        campaignGuid: z.string().meta({ examples: [null] }),
+        contactType: z.string().meta({ examples: [null] }),
+        after: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        endDate: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+        startDate: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+      }),
+    )
+    .output(CollectionResponseContactReferenceForwardPagingSchema),
+  getMarketingCampaigns202609CampaignGuidReportsMetrics: oc
+    .route({
+      method: 'GET',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}/reports/metrics',
+      tags: ['Reports'],
+      summary: 'Retrieve metrics',
+      description:
+        'Fetch the metrics of a specific marketing campaign using its unique identifier. This endpoint allows you to gather insights into campaign performance over a specified date range.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        campaignGuid: z.string().meta({ examples: [null] }),
+        endDate: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        startDate: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+      }),
+    )
+    .output(MetricsCountersSchema),
+  getMarketingCampaigns202609CampaignGuidReportsRevenue: oc
+    .route({
+      method: 'GET',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}/reports/revenue',
+      tags: ['Reports'],
+      summary: 'Retrieve revenue report',
+      description:
+        'Fetch revenue attribution report data for a specific campaign. This endpoint allows you to retrieve detailed revenue attribution metrics, which can be filtered by attribution model and date range. This data is useful for analyzing the financial impact of marketing campaigns.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        campaignGuid: z.string().meta({ examples: [null] }),
+        attributionModel: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        endDate: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        startDate: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+      }),
+    )
+    .output(RevenueAttributionAggregateSchema),
+  postMarketingCampaigns202609CampaignGuidSpend: oc
+    .route({
+      method: 'POST',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}/spend',
+      tags: ['Spend'],
+      summary: 'Create spend item',
+      description:
+        'Create a new campaign spend item for a specified campaign. This endpoint allows you to add financial details related to campaign expenditures, which can help in tracking and managing marketing budgets effectively.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        campaignGuid: z.string().meta({ examples: [null] }),
+        amount: z
+          .number()
+          .meta({
+            description: 'The monetary value of the spend item, represented as a number.',
+            examples: [null],
+          }),
+        description: z
+          .string()
+          .meta({
+            description: 'A string providing additional details or context about the spend item.',
+            examples: [null],
+          })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({
+            description: 'The name of the spend item, represented as a string.',
+            examples: [null],
+          }),
+        order: z
+          .int32()
+          .meta({
+            description:
+              'An integer indicating the order or sequence of the spend item within a list.',
+            examples: [null],
+          }),
+      }),
+    )
+    .output(PublicSpendItemSchema),
+  getMarketingCampaigns202609CampaignGuidSpendSpendId: oc
+    .route({
+      method: 'GET',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}/spend/{spendId}',
+      tags: ['Spend'],
+      summary: 'Retrieve spend Item',
+      description:
+        'Retrieve a specific campaign spend item using its unique spendId. This endpoint allows you to access detailed information about a particular spend item associated with a campaign, which can be useful for tracking and managing campaign expenses.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        campaignGuid: z.string().meta({ examples: [null] }),
+        spendId: z.coerce
+          .bigint()
+          .pipe(z.int64())
+          .meta({ examples: [null] }),
+      }),
+    )
+    .output(PublicSpendItemSchema),
+  putMarketingCampaigns202609CampaignGuidSpendSpendId: oc
+    .route({
+      method: 'PUT',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}/spend/{spendId}',
+      tags: ['Spend'],
+      summary: 'Update spend item',
+      description:
+        'Update a specific campaign spend item by its unique spendId. This operation allows you to modify the details of an existing spend item associated with a campaign, such as its amount or description.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        campaignGuid: z.string().meta({ examples: [null] }),
+        spendId: z.coerce
+          .bigint()
+          .pipe(z.int64())
+          .meta({ examples: [null] }),
+        amount: z
+          .number()
+          .meta({
+            description: 'The monetary value of the spend item, represented as a number.',
+            examples: [null],
+          }),
+        description: z
+          .string()
+          .meta({
+            description: 'A string providing additional details or context about the spend item.',
+            examples: [null],
+          })
+          .exactOptional(),
+        name: z
+          .string()
+          .meta({
+            description: 'The name of the spend item, represented as a string.',
+            examples: [null],
+          }),
+        order: z
+          .int32()
+          .meta({
+            description:
+              'An integer indicating the order or sequence of the spend item within a list.',
+            examples: [null],
+          }),
+      }),
+    )
+    .output(PublicSpendItemSchema),
+  deleteMarketingCampaigns202609CampaignGuidSpendSpendId: oc
+    .route({
+      method: 'DELETE',
+      path: '/marketing/campaigns/2026-09/{campaignGuid}/spend/{spendId}',
+      tags: ['Spend'],
+      summary: 'Delete spend item',
+      description:
+        'Delete a specific campaign spend item by its ID. This operation is useful for managing and cleaning up spend records associated with a particular marketing campaign.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(
+      z.object({
+        campaignGuid: z.string().meta({ examples: [null] }),
+        spendId: z.coerce
+          .bigint()
+          .pipe(z.int64())
+          .meta({ examples: [null] }),
+      }),
+    ),
+}

@@ -20239,6 +20239,15 @@ export const PostApiV4AiDuoWorkflowsWorkflowsIdCheckpointsRequestSchema = t.Obje
       t.Null(),
     ]),
   ),
+  consumed_message_ids: t.Optional(
+    t.Union([
+      t.Array(t.String(), {
+        description:
+          'The `correlation_id` values of the mailbox messages that this checkpoint contains, at most 100. The checkpoint is stored only if each one is a `queued` or `consumed` mailbox message of the workflow.',
+      }),
+      t.Null(),
+    ]),
+  ),
   channel_blobs: t.Optional(
     t.Union([
       t.Array(
@@ -32875,7 +32884,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = t.Object({
       t.Integer({
         maximum: 9007199254740991,
         description:
-          'Maximum number of payment form requests per hour per authenticated user, or per IP address during identity verification. Default: `20`. Set to `0` to disable the rate limit.',
+          'Maximum number of payment form requests per hour per authenticated user, or per IP address during identity verification. Default: `35`. Set to `0` to disable the rate limit.',
       }),
       t.Null(),
     ]),
@@ -62757,7 +62766,7 @@ export const PutApiV4ApplicationPlanLimitsRequestSchema = t.Object({
 export const PostApiV4AdminMigrationsTimestampMarkRequestSchema = t.Object({
   database: t.Optional(
     t.Union([
-      t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+      t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
         description: 'Database name for which the migration is skipped.',
         default: 'main',
       }),
@@ -63210,7 +63219,7 @@ export const PutApiV4BroadcastMessagesIdRequestSchema = t.Object({
 export const PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = t.Object({
   database: t.Optional(
     t.Union([
-      t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+      t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
         description: 'Name of the database.',
         default: 'main',
       }),
@@ -63222,7 +63231,7 @@ export const PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = t.Obj
 export const PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = t.Object({
   database: t.Optional(
     t.Union([
-      t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+      t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
         description: 'Name of the database.',
         default: 'main',
       }),
@@ -63234,7 +63243,7 @@ export const PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = t.
 export const PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = t.Object({
   database: t.Optional(
     t.Union([
-      t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+      t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
         description: 'Name of the database.',
         default: 'main',
       }),
@@ -63246,7 +63255,7 @@ export const PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = t.O
 export const PutApiV4AdminBatchedBackgroundMigrationsIdPauseRequestSchema = t.Object({
   database: t.Optional(
     t.Union([
-      t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
+      t.UnionEnum(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'], {
         description: 'Name of the database.',
         default: 'main',
       }),

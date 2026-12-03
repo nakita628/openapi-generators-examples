@@ -1,0 +1,113 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import { StringSchema, DBEngineVersionMessageSchema } from '../components'
+
+export const actionDescribeDbEngineVersionsHandler = new Hono()
+  .get(
+    '/#Action=DescribeDBEngineVersions',
+    describeRoute({
+      operationId: 'GET_DescribeDBEngineVersions',
+      description: 'Returns a list of the available DB engines.',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'text/xml': { schema: resolver(DBEngineVersionMessageSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      z.object({
+        Engine: z.string().exactOptional(),
+        EngineVersion: z.string().exactOptional(),
+        DBParameterGroupFamily: z.string().exactOptional(),
+        Filters: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(
+              z.intersection(
+                z
+                  .object({
+                    Name: z.intersection(
+                      StringSchema,
+                      z.any().meta({ description: 'This parameter is not currently supported.' }),
+                    ),
+                    Values: z.intersection(
+                      z.preprocess(
+                        (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+                        z.array(z.intersection(StringSchema, z.any())),
+                      ),
+                      z.any().meta({ description: 'This parameter is not currently supported.' }),
+                    ),
+                  })
+                  .meta({ description: 'This type is not currently supported.' }),
+                z.any(),
+              ),
+            ),
+          )
+          .exactOptional(),
+        MaxRecords: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          )
+          .exactOptional(),
+        Marker: z.string().exactOptional(),
+        DefaultOnly: z.stringbool().exactOptional(),
+        ListSupportedCharacterSets: z.stringbool().exactOptional(),
+        ListSupportedTimezones: z.stringbool().exactOptional(),
+        Action: z.literal('DescribeDBEngineVersions'),
+        Version: z.literal('2014-10-31'),
+      }),
+    ),
+    validator(
+      'header',
+      z.object({
+        'x-amz-content-sha256': z.string().exactOptional(),
+        'x-amz-date': z.string().exactOptional(),
+        'x-amz-algorithm': z.string().exactOptional(),
+        'x-amz-credential': z.string().exactOptional(),
+        'x-amz-security-token': z.string().exactOptional(),
+        'x-amz-signature': z.string().exactOptional(),
+        'x-amz-signedheaders': z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=DescribeDBEngineVersions',
+    describeRoute({
+      operationId: 'POST_DescribeDBEngineVersions',
+      description: 'Returns a list of the available DB engines.',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'text/xml': { schema: resolver(DBEngineVersionMessageSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      z.object({
+        MaxRecords: z.string().exactOptional(),
+        Marker: z.string().exactOptional(),
+        Action: z.literal('DescribeDBEngineVersions'),
+        Version: z.literal('2014-10-31'),
+      }),
+    ),
+    validator(
+      'header',
+      z.object({
+        'x-amz-content-sha256': z.string().exactOptional(),
+        'x-amz-date': z.string().exactOptional(),
+        'x-amz-algorithm': z.string().exactOptional(),
+        'x-amz-credential': z.string().exactOptional(),
+        'x-amz-security-token': z.string().exactOptional(),
+        'x-amz-signature': z.string().exactOptional(),
+        'x-amz-signedheaders': z.string().exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

@@ -1,0 +1,24 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import { FilterSchema, ListWorldGenerationJobsResponseSchema } from '../components'
+
+export const postListWorldGenerationJobs = os
+  .route({
+    method: 'POST',
+    path: '/listWorldGenerationJobs',
+    description: 'Lists world generator jobs.',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      'maxResults?': type('string'),
+      'nextToken?': type('string'),
+      'filters?': type(type(FilterSchema).array())
+        .and(type('unknown[] == 1'))
+        .describe(
+          'Optional filters to limit results. You can use <code>status</code> and <code>templateId</code>.',
+        ),
+    }),
+  )
+  .output(ListWorldGenerationJobsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -1,0 +1,72 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  HomeRegionNotSetExceptionSchema,
+  InternalServerErrorSchema,
+  InvalidInputExceptionSchema,
+  ListMigrationTasksRequestSchema,
+  ListMigrationTasksResultSchema,
+  MaxResultsSchema,
+  MigrationTaskNameSchema,
+  MigrationTaskSummarySchema,
+  MigrationTaskSummaryListSchema,
+  PolicyErrorExceptionSchema,
+  ProgressPercentSchema,
+  ProgressUpdateStreamSchema,
+  ResourceNameSchema,
+  ResourceNotFoundExceptionSchema,
+  ServiceUnavailableExceptionSchema,
+  StatusSchema,
+  StatusDetailSchema,
+  ThrottlingExceptionSchema,
+  TokenSchema,
+  UpdateDateTimeSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsmigrationhubListmigrationtasksModel } from './model'
+
+export const xAmzTargetAwsmigrationhubListmigrationtasks = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    HomeRegionNotSetException: HomeRegionNotSetExceptionSchema,
+    InternalServerError: InternalServerErrorSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    ListMigrationTasksRequest: ListMigrationTasksRequestSchema,
+    ListMigrationTasksResult: ListMigrationTasksResultSchema,
+    MaxResults: MaxResultsSchema,
+    MigrationTaskName: MigrationTaskNameSchema,
+    MigrationTaskSummary: MigrationTaskSummarySchema,
+    MigrationTaskSummaryList: MigrationTaskSummaryListSchema,
+    PolicyErrorException: PolicyErrorExceptionSchema,
+    ProgressPercent: ProgressPercentSchema,
+    ProgressUpdateStream: ProgressUpdateStreamSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ServiceUnavailableException: ServiceUnavailableExceptionSchema,
+    Status: StatusSchema,
+    StatusDetail: StatusDetailSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Token: TokenSchema,
+    UpdateDateTime: UpdateDateTimeSchema,
+  })
+  .post('/#X-Amz-Target=AWSMigrationHub.ListMigrationTasks', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetAwsmigrationhubListmigrationtasksModel.ListMigrationTasksQuery,
+    headers: XAmzTargetAwsmigrationhubListmigrationtasksModel.ListMigrationTasksHeaders,
+    body: 'ListMigrationTasksRequest',
+    response: {
+      200: 'ListMigrationTasksResult',
+      480: 'AccessDeniedException',
+      481: 'ThrottlingException',
+      482: 'InternalServerError',
+      483: 'ServiceUnavailableException',
+      484: 'InvalidInputException',
+      485: 'PolicyErrorException',
+      486: 'ResourceNotFoundException',
+      487: 'HomeRegionNotSetException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Lists all, or filtered by resource name, migration tasks associated with the user account making this call. This API has the following traits:</p> <ul> <li> <p>Can show a summary list of the most recent migration tasks.</p> </li> <li> <p>Can show a summary list of migration tasks associated with a given discovered resource.</p> </li> <li> <p>Lists migration tasks in a paginated interface.</p> </li> </ul>',
+      operationId: 'ListMigrationTasks',
+    },
+  })

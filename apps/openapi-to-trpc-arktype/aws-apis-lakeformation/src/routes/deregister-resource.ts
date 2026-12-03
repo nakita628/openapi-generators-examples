@@ -1,0 +1,20 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import { DeregisterResourceResponseSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const DeregisterResourceRouter = t.router({
+  postDeregisterResource: t.procedure
+    .input(
+      type({
+        ResourceArn: type('string').describe(
+          'The Amazon Resource Name (ARN) of the resource that you want to deregister.',
+        ),
+      }),
+    )
+    .output(DeregisterResourceResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

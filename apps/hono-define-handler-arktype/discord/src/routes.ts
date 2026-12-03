@@ -5945,7 +5945,9 @@ export const RecurrenceRuleSchema = type({
     .describe('Set of specific months to recur on'),
   'by_month_day?': type(
     type(
-      'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= -1 & number.integer <= 31[]',
+      type(
+        'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= -1 & number.integer <= 31',
+      ).array(),
     )
       .and(type('unknown[] <= 33'))
       .narrow((data: unknown[], ctx) => new Set(data).size === data.length),
@@ -5954,7 +5956,9 @@ export const RecurrenceRuleSchema = type({
     .describe('Set of specific dates within a month to recur on'),
   'by_year_day?': type(
     type(
-      'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= -1 & number.integer <= 365[]',
+      type(
+        'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= -1 & number.integer <= 365',
+      ).array(),
     )
       .and(type('unknown[] <= 367'))
       .narrow((data: unknown[], ctx) => new Set(data).size === data.length),
@@ -6066,16 +6070,16 @@ export const RecurrenceRuleResponseSchema = type({
     .or('null')
     .describe('Set of specific months to recur on'),
   by_month_day: type(
-    type('number.integer >= -2147483648 & number.integer <= 2147483647[]').narrow(
-      (data: unknown[], ctx) => new Set(data).size === data.length,
-    ),
+    type('number.integer >= -2147483648 & number.integer <= 2147483647')
+      .array()
+      .narrow((data: unknown[], ctx) => new Set(data).size === data.length),
   )
     .or('null')
     .describe('Set of specific dates within a month to recur on'),
   'by_year_day?': type(
-    type('number.integer >= -2147483648 & number.integer <= 2147483647[]').narrow(
-      (data: unknown[], ctx) => new Set(data).size === data.length,
-    ),
+    type('number.integer >= -2147483648 & number.integer <= 2147483647')
+      .array()
+      .narrow((data: unknown[], ctx) => new Set(data).size === data.length),
   )
     .or('null')
     .describe('Set of days within a year to recur on (1-364)'),

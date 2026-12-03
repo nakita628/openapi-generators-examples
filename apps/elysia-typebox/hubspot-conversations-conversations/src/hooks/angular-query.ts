@@ -1,0 +1,2058 @@
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions, CreateMutationOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getConversationsKey() {
+  return ['conversations'] as const
+}
+
+export function getPostConversationsConversations202609ActorsBatchReadMutationKey() {
+  return [
+    'conversations',
+    '/conversations/conversations/2026-09/actors/batch/read',
+    'POST',
+  ] as const
+}
+
+export function getPostConversationsConversations202609ActorsBatchReadMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        (typeof client.conversations.conversations)['2026-09']['actors']['batch']['read']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['actors']['batch']['read']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        (typeof client.conversations.conversations)['2026-09']['actors']['batch']['read']['post']
+      >[0]
+      options?: Parameters<
+        (typeof client.conversations.conversations)['2026-09']['actors']['batch']['read']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostConversationsConversations202609ActorsBatchReadMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.conversations.conversations[
+        '2026-09'
+      ].actors.batch.read.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostConversationsConversations202609ActorsBatchRead<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        (typeof client.conversations.conversations)['2026-09']['actors']['batch']['read']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              (typeof client.conversations.conversations)['2026-09']['actors']['batch']['read']['post']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<
+            (typeof client.conversations.conversations)['2026-09']['actors']['batch']['read']['post']
+          >[0]
+          options?: Parameters<
+            (typeof client.conversations.conversations)['2026-09']['actors']['batch']['read']['post']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostConversationsConversations202609ActorsBatchReadMutationOptions<
+      TError,
+      TOnMutateResult
+    >()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getConversationsConversations202609ActorsActorIdQueryKey(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['actors']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['actors']>['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'conversations',
+    '/conversations/conversations/2026-09/actors/{actorId}',
+    params,
+    keyArgs,
+  ] as const
+}
+
+export function getConversationsConversations202609ActorsActorIdQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['actors']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['actors']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['actors']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['actors']>['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<(typeof client.conversations.conversations)['2026-09']['actors']>['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getConversationsConversations202609ActorsActorIdQueryKey>
+  >({
+    queryKey: getConversationsConversations202609ActorsActorIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.conversations.conversations['2026-09']
+        .actors(params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectConversationsConversations202609ActorsActorId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['actors']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['actors']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<(typeof client.conversations.conversations)['2026-09']['actors']>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<(typeof client.conversations.conversations)['2026-09']['actors']>['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getConversationsConversations202609ActorsActorIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['actors']>['get']
+    >[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getConversationsConversations202609ActorsActorIdQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getConversationsConversations202609ChannelAccountsQueryKey(
+  options?: Parameters<
+    (typeof client.conversations.conversations)['2026-09']['channel-accounts']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'conversations',
+    '/conversations/conversations/2026-09/channel-accounts',
+    keyArgs,
+  ] as const
+}
+
+export function getConversationsConversations202609ChannelAccountsQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['channel-accounts']['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['channel-accounts']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: Parameters<
+    (typeof client.conversations.conversations)['2026-09']['channel-accounts']['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['channel-accounts']['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getConversationsConversations202609ChannelAccountsQueryKey>
+  >({
+    queryKey: getConversationsConversations202609ChannelAccountsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.conversations.conversations['2026-09'][
+        'channel-accounts'
+      ].get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectConversationsConversations202609ChannelAccounts<
+  TData = Extract<
+    Awaited<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['channel-accounts']['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['channel-accounts']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              (typeof client.conversations.conversations)['2026-09']['channel-accounts']['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getConversationsConversations202609ChannelAccountsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      (typeof client.conversations.conversations)['2026-09']['channel-accounts']['get']
+    >[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getConversationsConversations202609ChannelAccountsQueryOptions<TData, TError>(
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getConversationsConversations202609ChannelAccountsChannelAccountIdQueryKey(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['channel-accounts']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['channel-accounts']>['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'conversations',
+    '/conversations/conversations/2026-09/channel-accounts/{channelAccountId}',
+    params,
+    keyArgs,
+  ] as const
+}
+
+export function getConversationsConversations202609ChannelAccountsChannelAccountIdQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['channel-accounts']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['channel-accounts']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['channel-accounts']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['channel-accounts']>['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client.conversations.conversations)['2026-09']['channel-accounts']
+          >['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getConversationsConversations202609ChannelAccountsChannelAccountIdQueryKey>
+  >({
+    queryKey: getConversationsConversations202609ChannelAccountsChannelAccountIdQueryKey(
+      params,
+      options,
+    ),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.conversations.conversations['2026-09']
+        ['channel-accounts'](params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectConversationsConversations202609ChannelAccountsChannelAccountId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['channel-accounts']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['channel-accounts']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<
+    (typeof client.conversations.conversations)['2026-09']['channel-accounts']
+  >[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client.conversations.conversations)['2026-09']['channel-accounts']
+              >['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<
+          typeof getConversationsConversations202609ChannelAccountsChannelAccountIdQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['channel-accounts']>['get']
+    >[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getConversationsConversations202609ChannelAccountsChannelAccountIdQueryOptions<
+        TData,
+        TError
+      >(params(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getConversationsConversations202609ChannelsQueryKey(
+  options?: Parameters<
+    (typeof client.conversations.conversations)['2026-09']['channels']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['conversations', '/conversations/conversations/2026-09/channels', keyArgs] as const
+}
+
+export function getConversationsConversations202609ChannelsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.conversations.conversations)['2026-09']['channels']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['channels']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: Parameters<
+    (typeof client.conversations.conversations)['2026-09']['channels']['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['channels']['get']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getConversationsConversations202609ChannelsQueryKey>
+  >({
+    queryKey: getConversationsConversations202609ChannelsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.conversations.conversations['2026-09'].channels.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectConversationsConversations202609Channels<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.conversations.conversations)['2026-09']['channels']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['channels']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client.conversations.conversations)['2026-09']['channels']['get']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getConversationsConversations202609ChannelsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      (typeof client.conversations.conversations)['2026-09']['channels']['get']
+    >[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getConversationsConversations202609ChannelsQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getConversationsConversations202609ChannelsChannelIdQueryKey(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['channels']>[0],
+) {
+  return [
+    'conversations',
+    '/conversations/conversations/2026-09/channels/{channelId}',
+    params,
+  ] as const
+}
+
+export function getConversationsConversations202609ChannelsChannelIdQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['channels']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['channels']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['channels']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['channels']>['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<(typeof client.conversations.conversations)['2026-09']['channels']>['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getConversationsConversations202609ChannelsChannelIdQueryKey>
+  >({
+    queryKey: getConversationsConversations202609ChannelsChannelIdQueryKey(params),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.conversations.conversations['2026-09']
+        .channels(params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectConversationsConversations202609ChannelsChannelId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['channels']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['channels']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<(typeof client.conversations.conversations)['2026-09']['channels']>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<(typeof client.conversations.conversations)['2026-09']['channels']>['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getConversationsConversations202609ChannelsChannelIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['channels']>['get']
+    >[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getConversationsConversations202609ChannelsChannelIdQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getConversationsConversations202609InboxesQueryKey(
+  options?: Parameters<(typeof client.conversations.conversations)['2026-09']['inboxes']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['conversations', '/conversations/conversations/2026-09/inboxes', keyArgs] as const
+}
+
+export function getConversationsConversations202609InboxesQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.conversations.conversations)['2026-09']['inboxes']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['inboxes']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: Parameters<(typeof client.conversations.conversations)['2026-09']['inboxes']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.conversations.conversations)['2026-09']['inboxes']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getConversationsConversations202609InboxesQueryKey>
+  >({
+    queryKey: getConversationsConversations202609InboxesQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.conversations.conversations['2026-09'].inboxes.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectConversationsConversations202609Inboxes<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.conversations.conversations)['2026-09']['inboxes']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['inboxes']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client.conversations.conversations)['2026-09']['inboxes']['get']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getConversationsConversations202609InboxesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      (typeof client.conversations.conversations)['2026-09']['inboxes']['get']
+    >[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getConversationsConversations202609InboxesQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getConversationsConversations202609InboxesInboxIdQueryKey(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['inboxes']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['inboxes']>['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'conversations',
+    '/conversations/conversations/2026-09/inboxes/{inboxId}',
+    params,
+    keyArgs,
+  ] as const
+}
+
+export function getConversationsConversations202609InboxesInboxIdQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['inboxes']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['inboxes']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['inboxes']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['inboxes']>['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<(typeof client.conversations.conversations)['2026-09']['inboxes']>['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getConversationsConversations202609InboxesInboxIdQueryKey>
+  >({
+    queryKey: getConversationsConversations202609InboxesInboxIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.conversations.conversations['2026-09']
+        .inboxes(params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectConversationsConversations202609InboxesInboxId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['inboxes']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['inboxes']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<(typeof client.conversations.conversations)['2026-09']['inboxes']>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<(typeof client.conversations.conversations)['2026-09']['inboxes']>['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getConversationsConversations202609InboxesInboxIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['inboxes']>['get']
+    >[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getConversationsConversations202609InboxesInboxIdQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getConversationsConversations202609ThreadsQueryKey(
+  options?: Parameters<(typeof client.conversations.conversations)['2026-09']['threads']['get']>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['conversations', '/conversations/conversations/2026-09/threads', keyArgs] as const
+}
+
+export function getConversationsConversations202609ThreadsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: Parameters<(typeof client.conversations.conversations)['2026-09']['threads']['get']>[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']['get']>>,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getConversationsConversations202609ThreadsQueryKey>
+  >({
+    queryKey: getConversationsConversations202609ThreadsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.conversations.conversations['2026-09'].threads.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectConversationsConversations202609Threads<
+  TData = Extract<
+    Awaited<ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']['get']>
+    >['error'],
+    null
+  >,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']['get']>
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getConversationsConversations202609ThreadsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      (typeof client.conversations.conversations)['2026-09']['threads']['get']
+    >[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getConversationsConversations202609ThreadsQueryOptions<TData, TError>(clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getConversationsConversations202609ThreadsThreadIdQueryKey(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'conversations',
+    '/conversations/conversations/2026-09/threads/{threadId}',
+    params,
+    keyArgs,
+  ] as const
+}
+
+export function getConversationsConversations202609ThreadsThreadIdQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getConversationsConversations202609ThreadsThreadIdQueryKey>
+  >({
+    queryKey: getConversationsConversations202609ThreadsThreadIdQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.conversations.conversations['2026-09']
+        .threads(params)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectConversationsConversations202609ThreadsThreadId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getConversationsConversations202609ThreadsThreadIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['get']
+    >[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getConversationsConversations202609ThreadsThreadIdQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getDeleteConversationsConversations202609ThreadsThreadIdMutationKey() {
+  return [
+    'conversations',
+    '/conversations/conversations/2026-09/threads/{threadId}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteConversationsConversations202609ThreadsThreadIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteConversationsConversations202609ThreadsThreadIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.conversations.conversations['2026-09']
+        .threads(params)
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteConversationsConversations202609ThreadsThreadId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client.conversations.conversations)['2026-09']['threads']
+              >['delete']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['delete']
+          >[0]
+          options?: Parameters<
+            ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['delete']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteConversationsConversations202609ThreadsThreadIdMutationOptions<
+        TError,
+        TOnMutateResult
+      >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPatchConversationsConversations202609ThreadsThreadIdMutationKey() {
+  return [
+    'conversations',
+    '/conversations/conversations/2026-09/threads/{threadId}',
+    'PATCH',
+  ] as const
+}
+
+export function getPatchConversationsConversations202609ThreadsThreadIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['patch']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['patch']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['patch']
+      >[0]
+      options?: Parameters<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['patch']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPatchConversationsConversations202609ThreadsThreadIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.conversations.conversations['2026-09']
+        .threads(params)
+        .patch(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPatchConversationsConversations202609ThreadsThreadId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['patch']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['patch']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<
+            ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['patch']
+          >[0]
+          options?: Parameters<
+            ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['patch']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPatchConversationsConversations202609ThreadsThreadIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPutConversationsConversations202609ThreadsThreadIdAssigneeMutationKey() {
+  return [
+    'conversations',
+    '/conversations/conversations/2026-09/threads/{threadId}/assignee',
+    'PUT',
+  ] as const
+}
+
+export function getPutConversationsConversations202609ThreadsThreadIdAssigneeMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['assignee']['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client.conversations.conversations)['2026-09']['threads']
+          >['assignee']['put']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['assignee']['put']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['assignee']['put']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPutConversationsConversations202609ThreadsThreadIdAssigneeMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.conversations.conversations['2026-09']
+        .threads(params)
+        .assignee.put(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPutConversationsConversations202609ThreadsThreadIdAssignee<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['assignee']['put']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client.conversations.conversations)['2026-09']['threads']
+              >['assignee']['put']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<
+            ReturnType<
+              (typeof client.conversations.conversations)['2026-09']['threads']
+            >['assignee']['put']
+          >[0]
+          options?: Parameters<
+            ReturnType<
+              (typeof client.conversations.conversations)['2026-09']['threads']
+            >['assignee']['put']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults =
+      getPutConversationsConversations202609ThreadsThreadIdAssigneeMutationOptions<
+        TError,
+        TOnMutateResult
+      >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteConversationsConversations202609ThreadsThreadIdAssigneeMutationKey() {
+  return [
+    'conversations',
+    '/conversations/conversations/2026-09/threads/{threadId}/assignee',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteConversationsConversations202609ThreadsThreadIdAssigneeMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['assignee']['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client.conversations.conversations)['2026-09']['threads']
+          >['assignee']['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['assignee']['delete']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['assignee']['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteConversationsConversations202609ThreadsThreadIdAssigneeMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.conversations.conversations['2026-09']
+        .threads(params)
+        .assignee.delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectDeleteConversationsConversations202609ThreadsThreadIdAssignee<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['assignee']['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client.conversations.conversations)['2026-09']['threads']
+              >['assignee']['delete']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<
+            ReturnType<
+              (typeof client.conversations.conversations)['2026-09']['threads']
+            >['assignee']['delete']
+          >[0]
+          options?: Parameters<
+            ReturnType<
+              (typeof client.conversations.conversations)['2026-09']['threads']
+            >['assignee']['delete']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteConversationsConversations202609ThreadsThreadIdAssigneeMutationOptions<
+        TError,
+        TOnMutateResult
+      >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getConversationsConversations202609ThreadsThreadIdMessagesQueryKey(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'conversations',
+    '/conversations/conversations/2026-09/threads/{threadId}/messages',
+    params,
+    keyArgs,
+  ] as const
+}
+
+export function getConversationsConversations202609ThreadsThreadIdMessagesQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['messages']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['messages']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  options?: Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client.conversations.conversations)['2026-09']['threads']
+          >['messages']['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getConversationsConversations202609ThreadsThreadIdMessagesQueryKey>
+  >({
+    queryKey: getConversationsConversations202609ThreadsThreadIdMessagesQueryKey(params, options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.conversations.conversations['2026-09']
+        .threads(params)
+        .messages.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectConversationsConversations202609ThreadsThreadIdMessages<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['messages']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['messages']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client.conversations.conversations)['2026-09']['threads']
+              >['messages']['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getConversationsConversations202609ThreadsThreadIdMessagesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        (typeof client.conversations.conversations)['2026-09']['threads']
+      >['messages']['get']
+    >[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getConversationsConversations202609ThreadsThreadIdMessagesQueryOptions<TData, TError>(
+        params(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  })
+}
+
+export function getPostConversationsConversations202609ThreadsThreadIdMessagesMutationKey() {
+  return [
+    'conversations',
+    '/conversations/conversations/2026-09/threads/{threadId}/messages',
+    'POST',
+  ] as const
+}
+
+export function getPostConversationsConversations202609ThreadsThreadIdMessagesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['messages']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            (typeof client.conversations.conversations)['2026-09']['threads']
+          >['messages']['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['messages']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['messages']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostConversationsConversations202609ThreadsThreadIdMessagesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.conversations.conversations['2026-09']
+        .threads(params)
+        .messages.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostConversationsConversations202609ThreadsThreadIdMessages<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          (typeof client.conversations.conversations)['2026-09']['threads']
+        >['messages']['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: () => Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                (typeof client.conversations.conversations)['2026-09']['threads']
+              >['messages']['post']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body: Parameters<
+            ReturnType<
+              (typeof client.conversations.conversations)['2026-09']['threads']
+            >['messages']['post']
+          >[0]
+          options?: Parameters<
+            ReturnType<
+              (typeof client.conversations.conversations)['2026-09']['threads']
+            >['messages']['post']
+          >[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults =
+      getPostConversationsConversations202609ThreadsThreadIdMessagesMutationOptions<
+        TError,
+        TOnMutateResult
+      >(params())
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getConversationsConversations202609ThreadsThreadIdMessagesMessageIdQueryKey(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  params2: Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+    >['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'conversations',
+    '/conversations/conversations/2026-09/threads/{threadId}/messages/{messageId}',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function getConversationsConversations202609ThreadsThreadIdMessagesMessageIdQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  params2: Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+    >['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              (typeof client.conversations.conversations)['2026-09']['threads']
+            >['messages']
+          >['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getConversationsConversations202609ThreadsThreadIdMessagesMessageIdQueryKey>
+  >({
+    queryKey: getConversationsConversations202609ThreadsThreadIdMessagesMessageIdQueryKey(
+      params,
+      params2,
+      options,
+    ),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.conversations.conversations['2026-09']
+        .threads(params)
+        .messages(params2)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectConversationsConversations202609ThreadsThreadIdMessagesMessageId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  params2: () => Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+  >[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  (typeof client.conversations.conversations)['2026-09']['threads']
+                >['messages']
+              >['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<
+          typeof getConversationsConversations202609ThreadsThreadIdMessagesMessageIdQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+      >['get']
+    >[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getConversationsConversations202609ThreadsThreadIdMessagesMessageIdQueryOptions<
+        TData,
+        TError
+      >(params(), params2(), clientOptions),
+      ...query,
+    }
+  })
+}
+
+export function getConversationsConversations202609ThreadsThreadIdMessagesMessageIdOriginalContentQueryKey(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  params2: Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+    >['original-content']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'conversations',
+    '/conversations/conversations/2026-09/threads/{threadId}/messages/{messageId}/original-content',
+    params,
+    params2,
+    keyArgs,
+  ] as const
+}
+
+export function getConversationsConversations202609ThreadsThreadIdMessagesMessageIdOriginalContentQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+        >['original-content']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+        >['original-content']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  params2: Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+  >[0],
+  options?: Parameters<
+    ReturnType<
+      ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+    >['original-content']['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<
+              (typeof client.conversations.conversations)['2026-09']['threads']
+            >['messages']
+          >['original-content']['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<
+      typeof getConversationsConversations202609ThreadsThreadIdMessagesMessageIdOriginalContentQueryKey
+    >
+  >({
+    queryKey:
+      getConversationsConversations202609ThreadsThreadIdMessagesMessageIdOriginalContentQueryKey(
+        params,
+        params2,
+        options,
+      ),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.conversations.conversations['2026-09']
+        .threads(params)
+        .messages(params2)
+        ['original-content'].get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectConversationsConversations202609ThreadsThreadIdMessagesMessageIdOriginalContent<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+        >['original-content']['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+        >['original-content']['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: () => Parameters<(typeof client.conversations.conversations)['2026-09']['threads']>[0],
+  params2: () => Parameters<
+    ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+  >[0],
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                ReturnType<
+                  (typeof client.conversations.conversations)['2026-09']['threads']
+                >['messages']
+              >['original-content']['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<
+          typeof getConversationsConversations202609ThreadsThreadIdMessagesMessageIdOriginalContentQueryKey
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<
+        ReturnType<(typeof client.conversations.conversations)['2026-09']['threads']>['messages']
+      >['original-content']['get']
+    >[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getConversationsConversations202609ThreadsThreadIdMessagesMessageIdOriginalContentQueryOptions<
+        TData,
+        TError
+      >(params(), params2(), clientOptions),
+      ...query,
+    }
+  })
+}

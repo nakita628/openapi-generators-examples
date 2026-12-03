@@ -39841,7 +39841,7 @@ export const apiRouter = t.router({
   getApiV4DatabasesDatabaseNameDictionaryTables: t.procedure
     .input(
       v.object({
-        database_name: v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+        database_name: v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
         table_size: v.optional(v.nullable(v.picklist(['small', 'medium', 'large', 'over_limit']))),
       }),
     )
@@ -44865,7 +44865,7 @@ export const apiRouter = t.router({
     .input(
       v.object({
         database: v.optional(
-          v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+          v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
           'main',
         ),
       }),
@@ -44879,7 +44879,7 @@ export const apiRouter = t.router({
         timestamp: v.pipe(v.number(), v.integer()),
         database: v.pipe(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
           v.description('Database name for which the migration is skipped.'),
@@ -45213,7 +45213,7 @@ export const apiRouter = t.router({
     .input(
       v.object({
         database: v.optional(
-          v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+          v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
           'main',
         ),
         job_class_name: v.optional(v.nullable(v.string())),
@@ -45228,7 +45228,7 @@ export const apiRouter = t.router({
       v.object({
         id: v.pipe(v.number(), v.integer()),
         database: v.optional(
-          v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+          v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
           'main',
         ),
       }),
@@ -45243,7 +45243,7 @@ export const apiRouter = t.router({
         id: v.pipe(v.number(), v.integer()),
         database: v.pipe(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
           v.description('Name of the database.'),
@@ -45260,7 +45260,7 @@ export const apiRouter = t.router({
         id: v.pipe(v.number(), v.integer()),
         database: v.pipe(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
           v.description('Name of the database.'),
@@ -45276,7 +45276,7 @@ export const apiRouter = t.router({
       v.object({
         id: v.pipe(v.number(), v.integer()),
         database: v.optional(
-          v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+          v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
           'main',
         ),
       }),
@@ -45289,7 +45289,7 @@ export const apiRouter = t.router({
     .input(
       v.object({
         database: v.optional(
-          v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+          v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
           'main',
         ),
         job_class_name: v.optional(v.nullable(v.string())),
@@ -45305,7 +45305,7 @@ export const apiRouter = t.router({
         id: v.pipe(v.number(), v.integer()),
         database: v.pipe(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
           v.description('Name of the database.'),
@@ -45322,7 +45322,7 @@ export const apiRouter = t.router({
         id: v.pipe(v.number(), v.integer()),
         database: v.pipe(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
           v.description('Name of the database.'),

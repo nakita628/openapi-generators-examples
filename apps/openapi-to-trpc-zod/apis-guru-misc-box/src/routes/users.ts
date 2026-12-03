@@ -1,0 +1,450 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as z from 'zod'
+import {
+  EmailAliasSchema,
+  EmailAliasesSchema,
+  FolderSchema,
+  GroupMembershipsSchema,
+  SessionTerminationMessageSchema,
+  TrackingCodeSchema,
+  UserAvatarSchema,
+  UserSchema,
+  UsersSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const usersRouter = t.router({
+  getUsers: t.procedure
+    .input(
+      z.object({
+        filter_term: z.string().exactOptional(),
+        user_type: z.enum(['all', 'managed', 'external']).exactOptional(),
+        external_app_user_id: z.string().exactOptional(),
+        fields: z.array(z.string()).exactOptional(),
+        offset: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .default(0n)
+          .exactOptional(),
+        limit: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64().max(1000n))
+          .exactOptional(),
+        usemarker: z.boolean().exactOptional(),
+        marker: z.string().exactOptional(),
+      }),
+    )
+    .output(UsersSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postUsers: t.procedure
+    .input(
+      z.object({
+        fields: z.array(z.string()).exactOptional(),
+        address: z
+          .string()
+          .max(255)
+          .meta({
+            description: 'The user’s address',
+            examples: ['900 Jefferson Ave, Redwood City, CA 94063'],
+          })
+          .exactOptional(),
+        can_see_managed_users: z
+          .boolean()
+          .meta({
+            description: 'Whether the user can see other enterprise users in their\ncontact list',
+            examples: [true],
+          })
+          .exactOptional(),
+        external_app_user_id: z
+          .string()
+          .meta({
+            description:
+              'An external identifier for an app user, which can be used to look\nup the user. This can be used to tie user IDs from external\nidentity providers to Box users.',
+            examples: ['my-user-1234'],
+          })
+          .exactOptional(),
+        is_exempt_from_device_limits: z
+          .boolean()
+          .meta({
+            description: 'Whether to exempt the user from enterprise device limits',
+            examples: [true],
+          })
+          .exactOptional(),
+        is_exempt_from_login_verification: z
+          .boolean()
+          .meta({
+            description: 'Whether the user must use two-factor authentication',
+            examples: [true],
+          })
+          .exactOptional(),
+        is_external_collab_restricted: z
+          .boolean()
+          .meta({
+            description:
+              'Whether the user is allowed to collaborate with users outside\ntheir enterprise',
+            examples: [true],
+          })
+          .exactOptional(),
+        is_platform_access_only: z
+          .boolean()
+          .meta({ description: 'Specifies that the user is an app user.', examples: [true] })
+          .exactOptional(),
+        is_sync_enabled: z
+          .boolean()
+          .meta({ description: 'Whether the user can use Box Sync', examples: [true] })
+          .exactOptional(),
+        job_title: z
+          .string()
+          .max(100)
+          .meta({ description: 'The user’s job title', examples: ['CEO'] })
+          .exactOptional(),
+        language: z
+          .string()
+          .meta({
+            description:
+              'The language of the user, formatted in modified version of the\n[ISO 639-1](/guides/api-calls/language-codes) format.',
+            examples: ['en'],
+          })
+          .exactOptional(),
+        login: z
+          .string()
+          .meta({
+            description:
+              'The email address the user uses to log in\n\nRequired, unless `is_platform_access_only`\nis set to `true`.',
+            examples: ['boss@box.com'],
+          })
+          .exactOptional(),
+        name: z
+          .string()
+          .max(50)
+          .meta({ description: 'The name of the user', examples: ['Aaron Levie'] }),
+        phone: z
+          .string()
+          .max(100)
+          .meta({ description: 'The user’s phone number', examples: ['6509241374'] })
+          .exactOptional(),
+        role: z
+          .enum(['coadmin', 'user'])
+          .meta({ description: 'The user’s enterprise role', examples: ['user'] })
+          .exactOptional(),
+        space_amount: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({
+            description:
+              'The user’s total available space in bytes. Set this to `-1` to\nindicate unlimited storage.',
+            examples: [11345156112],
+          })
+          .exactOptional(),
+        status: z
+          .enum(['active', 'inactive', 'cannot_delete_edit', 'cannot_delete_edit_upload'])
+          .meta({ description: "The user's account status", examples: ['active'] })
+          .exactOptional(),
+        timezone: z
+          .string()
+          .meta({ description: "The user's timezone", examples: ['Africa/Bujumbura'] })
+          .exactOptional(),
+        tracking_codes: z
+          .array(TrackingCodeSchema)
+          .meta({
+            description:
+              'Tracking codes allow an admin to generate reports from the\nadmin console and assign an attribute to a specific group\nof users. This setting must be enabled for an enterprise before it\ncan be used.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(UserSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getUsersMe: t.procedure
+    .input(z.object({ fields: z.array(z.string()).exactOptional() }))
+    .output(UserSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postUsersTerminateSessions: t.procedure
+    .input(
+      z.object({
+        user_ids: z
+          .array(z.string())
+          .meta({ description: 'A list of user IDs', examples: [['123456', '456789']] }),
+        user_logins: z
+          .array(z.string())
+          .meta({
+            description: 'A list of user logins',
+            examples: [['user@sample.com', 'user2@sample.com']],
+          }),
+      }),
+    )
+    .output(SessionTerminationMessageSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getUsersUserId: t.procedure
+    .input(z.object({ user_id: z.string(), fields: z.array(z.string()).exactOptional() }))
+    .output(UserSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putUsersUserId: t.procedure
+    .input(
+      z.object({
+        user_id: z.string(),
+        fields: z.array(z.string()).exactOptional(),
+        address: z
+          .string()
+          .max(255)
+          .meta({
+            description: 'The user’s address',
+            examples: ['900 Jefferson Ave, Redwood City, CA 94063'],
+          })
+          .exactOptional(),
+        can_see_managed_users: z
+          .boolean()
+          .meta({
+            description: 'Whether the user can see other enterprise users in their\ncontact list',
+            examples: [true],
+          })
+          .exactOptional(),
+        enterprise: z
+          .string()
+          .nullable()
+          .meta({
+            description:
+              'Set this to `null` to roll the user out of the enterprise\nand make them a free user',
+            examples: [null],
+          })
+          .exactOptional(),
+        external_app_user_id: z
+          .string()
+          .meta({
+            description:
+              'An external identifier for an app user, which can be used to look\nup the user. This can be used to tie user IDs from external\nidentity providers to Box users.\n\nNote: In order to update this field, you need to request a token\nusing the application that created the app user.',
+            examples: ['my-user-1234'],
+          })
+          .exactOptional(),
+        is_exempt_from_device_limits: z
+          .boolean()
+          .meta({
+            description: 'Whether to exempt the user from enterprise device limits',
+            examples: [true],
+          })
+          .exactOptional(),
+        is_exempt_from_login_verification: z
+          .boolean()
+          .meta({
+            description: 'Whether the user must use two-factor authentication',
+            examples: [true],
+          })
+          .exactOptional(),
+        is_external_collab_restricted: z
+          .boolean()
+          .meta({
+            description:
+              'Whether the user is allowed to collaborate with users outside\ntheir enterprise',
+            examples: [true],
+          })
+          .exactOptional(),
+        is_password_reset_required: z
+          .boolean()
+          .meta({
+            description: 'Whether the user is required to reset their password',
+            examples: [true],
+          })
+          .exactOptional(),
+        is_sync_enabled: z
+          .boolean()
+          .meta({ description: 'Whether the user can use Box Sync', examples: [true] })
+          .exactOptional(),
+        job_title: z
+          .string()
+          .max(100)
+          .meta({ description: 'The user’s job title', examples: ['CEO'] })
+          .exactOptional(),
+        language: z
+          .string()
+          .meta({
+            description:
+              'The language of the user, formatted in modified version of the\n[ISO 639-1](/guides/api-calls/language-codes) format.',
+            examples: ['en'],
+          })
+          .exactOptional(),
+        login: z
+          .string()
+          .meta({
+            description:
+              "The email address the user uses to log in\n\nNote: If the target user's email is not confirmed, then the\nprimary login address cannot be changed.",
+            examples: ['somename@box.com'],
+          })
+          .exactOptional(),
+        name: z
+          .string()
+          .max(50)
+          .meta({ description: 'The name of the user', examples: ['Aaron Levie'] })
+          .exactOptional(),
+        notification_email: z
+          .object({
+            email: z
+              .string()
+              .meta({
+                description: 'The email address to send the notifications to.',
+                examples: ['notifications@example.com'],
+              })
+              .exactOptional(),
+          })
+          .nullable()
+          .meta({
+            description:
+              "An alternate notification email address to which email\nnotifications are sent. When it's confirmed, this will be\nthe email address to which notifications are sent instead of\nto the primary email address.\n\nSet this value to `null` to remove the notification email.",
+          })
+          .exactOptional(),
+        notify: z
+          .boolean()
+          .meta({
+            description:
+              'Whether the user should receive an email when they\nare rolled out of an enterprise',
+            examples: [true],
+          })
+          .exactOptional(),
+        phone: z
+          .string()
+          .max(100)
+          .meta({ description: 'The user’s phone number', examples: ['6509241374'] })
+          .exactOptional(),
+        role: z
+          .enum(['coadmin', 'user'])
+          .meta({ description: 'The user’s enterprise role', examples: ['user'] })
+          .exactOptional(),
+        space_amount: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .meta({
+            description:
+              'The user’s total available space in bytes. Set this to `-1` to\nindicate unlimited storage.',
+            examples: [11345156112],
+          })
+          .exactOptional(),
+        status: z
+          .enum(['active', 'inactive', 'cannot_delete_edit', 'cannot_delete_edit_upload'])
+          .meta({ description: "The user's account status", examples: ['active'] })
+          .exactOptional(),
+        timezone: z
+          .string()
+          .meta({ description: "The user's timezone", examples: ['Africa/Bujumbura'] })
+          .exactOptional(),
+        tracking_codes: z
+          .array(TrackingCodeSchema)
+          .meta({
+            description:
+              'Tracking codes allow an admin to generate reports from the\nadmin console and assign an attribute to a specific group\nof users. This setting must be enabled for an enterprise before it\ncan be used.',
+          })
+          .exactOptional(),
+      }),
+    )
+    .output(UserSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteUsersUserId: t.procedure
+    .input(
+      z.object({
+        user_id: z.string(),
+        notify: z.boolean().exactOptional(),
+        force: z.boolean().exactOptional(),
+      }),
+    )
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getUsersUserIdAvatar: t.procedure.input(z.object({ user_id: z.string() })).query(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  postUsersUserIdAvatar: t.procedure
+    .input(z.object({ user_id: z.string() }))
+    .output(UserAvatarSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteUsersUserIdAvatar: t.procedure.input(z.object({ user_id: z.string() })).mutation(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
+  getUsersUserIdEmailAliases: t.procedure
+    .input(z.object({ user_id: z.string() }))
+    .output(EmailAliasesSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postUsersUserIdEmailAliases: t.procedure
+    .input(
+      z.object({
+        user_id: z.string(),
+        email: z
+          .string()
+          .meta({
+            description:
+              'The email address to add to the account as an alias.\n\nNote: The domain of the email alias needs to be registered\n to your enterprise.\nSee the [domain verification guide](\n  https://support.box.com/hc/en-us/articles/4408619650579-Domain-Verification\n  ) for steps to add a new domain.',
+            examples: ['alias@example.com'],
+          }),
+      }),
+    )
+    .output(EmailAliasSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteUsersUserIdEmailAliasesEmailAliasId: t.procedure
+    .input(z.object({ user_id: z.string(), email_alias_id: z.string() }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putUsersUserIdFolders0: t.procedure
+    .input(
+      z.object({
+        user_id: z.string(),
+        fields: z.array(z.string()).exactOptional(),
+        notify: z.boolean().exactOptional(),
+        owned_by: z
+          .object({
+            id: z
+              .string()
+              .meta({
+                description: 'The ID of the user who the folder will be\ntransferred to',
+                examples: ['1232234'],
+              }),
+          })
+          .meta({ description: 'The user who the folder will be transferred to' }),
+      }),
+    )
+    .output(FolderSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getUsersUserIdMemberships: t.procedure
+    .input(
+      z.object({
+        user_id: z.string(),
+        limit: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64().max(1000n))
+          .exactOptional(),
+        offset: z
+          .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+          .transform((val) => BigInt(val))
+          .pipe(z.int64())
+          .default(0n)
+          .exactOptional(),
+      }),
+    )
+    .output(GroupMembershipsSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

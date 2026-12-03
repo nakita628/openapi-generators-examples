@@ -1,0 +1,81 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import * as v from 'valibot'
+import {
+  ArnSchema,
+  CreateWorldExportJobResponseSchema,
+  S3BucketSchema,
+  S3KeySchema,
+  TagValueSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const createWorldExportJobRouter = t.router({
+  postCreateWorldExportJob: t.procedure
+    .input(
+      v.object({
+        clientRequestToken: v.optional(
+          v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/[a-zA-Z0-9_\-=]*/),
+              v.minCodePoints(1),
+              v.maxCodePoints(64),
+            ),
+            v.description(
+              'Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.',
+            ),
+          ),
+        ),
+        worlds: v.pipe(
+          v.pipe(v.array(ArnSchema), v.minLength(1), v.maxLength(100)),
+          v.description(
+            'A list of Amazon Resource Names (arns) that correspond to worlds to export.',
+          ),
+        ),
+        outputLocation: v.pipe(
+          v.partial(
+            v.object({
+              s3Bucket: v.intersect([
+                S3BucketSchema,
+                v.pipe(v.any(), v.description('The S3 bucket for output.')),
+              ]),
+              s3Prefix: v.intersect([
+                S3KeySchema,
+                v.pipe(
+                  v.any(),
+                  v.description(
+                    'The S3 folder in the <code>s3Bucket</code> where output files will be placed.',
+                  ),
+                ),
+              ]),
+            }),
+          ),
+          v.description('The output location.'),
+        ),
+        iamRole: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/arn:aws:iam::\w+:role\/.*/),
+            v.minCodePoints(1),
+            v.maxCodePoints(255),
+          ),
+          v.description(
+            'The IAM role that the world export process uses to access the Amazon S3 bucket and put the export.',
+          ),
+        ),
+        tags: v.optional(
+          v.pipe(
+            v.record(v.string(), TagValueSchema),
+            v.description(
+              'A map that contains tag keys and tag values that are attached to the world export job.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(CreateWorldExportJobResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

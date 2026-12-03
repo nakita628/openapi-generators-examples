@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  AmazonResourceNameSchema,
+  ArgumentExceptionSchema,
+  CountersSchema,
+  DateTimeSchema,
+  DeviceMinutesSchema,
+  DoubleSchema,
+  ExecutionResultSchema,
+  ExecutionStatusSchema,
+  IntegerSchema,
+  LimitExceededExceptionSchema,
+  ListTestsRequestSchema,
+  ListTestsResultSchema,
+  MessageSchema,
+  NameSchema,
+  NotFoundExceptionSchema,
+  PaginationTokenSchema,
+  ServiceAccountExceptionSchema,
+  TestSchema,
+  TestTypeSchema,
+  TestsSchema,
+} from '../../components/schemas'
+import { XAmzTargetDevicefarm20150623ListtestsModel } from './model'
+
+export const xAmzTargetDevicefarm20150623Listtests = new Elysia()
+  .model({
+    AmazonResourceName: AmazonResourceNameSchema,
+    ArgumentException: ArgumentExceptionSchema,
+    Counters: CountersSchema,
+    DateTime: DateTimeSchema,
+    DeviceMinutes: DeviceMinutesSchema,
+    Double: DoubleSchema,
+    ExecutionResult: ExecutionResultSchema,
+    ExecutionStatus: ExecutionStatusSchema,
+    Integer: IntegerSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    ListTestsRequest: ListTestsRequestSchema,
+    ListTestsResult: ListTestsResultSchema,
+    Message: MessageSchema,
+    Name: NameSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    PaginationToken: PaginationTokenSchema,
+    ServiceAccountException: ServiceAccountExceptionSchema,
+    Test: TestSchema,
+    TestType: TestTypeSchema,
+    Tests: TestsSchema,
+  })
+  .post('/#X-Amz-Target=DeviceFarm_20150623.ListTests', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetDevicefarm20150623ListtestsModel.ListTestsQuery,
+    headers: XAmzTargetDevicefarm20150623ListtestsModel.ListTestsHeaders,
+    body: 'ListTestsRequest',
+    response: {
+      200: 'ListTestsResult',
+      480: 'ArgumentException',
+      481: 'NotFoundException',
+      482: 'LimitExceededException',
+      483: 'ServiceAccountException',
+    },
+    detail: {
+      tags: [],
+      description: 'Gets information about tests in a given test suite.',
+      operationId: 'ListTests',
+    },
+  })

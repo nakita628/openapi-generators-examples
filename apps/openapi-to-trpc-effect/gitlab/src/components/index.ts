@@ -43393,7 +43393,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = Schema.Struct({
   subscriptions_payment_form_per_hour_limit: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
       description:
-        'Maximum number of payment form requests per hour per authenticated user, or per IP address during identity verification. Default: `20`. Set to `0` to disable the rate limit.',
+        'Maximum number of payment form requests per hour per authenticated user, or per IP address during identity verification. Default: `35`. Set to `0` to disable the rate limit.',
     }),
   ),
   subscriptions_validate_payment_method_per_hour_limit: Schema.optionalKey(
@@ -67797,7 +67797,7 @@ export type PutApiV4ApplicationPlanLimitsRequestSchema = Schema.Schema.Type<
 
 export const PostApiV4AdminMigrationsTimestampMarkRequestSchema = Schema.Struct({
   database: Schema.NullOr(
-    Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+    Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
   )
     .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
     .annotate({ description: 'Database name for which the migration is skipped.' }),
@@ -68178,7 +68178,7 @@ export type PutApiV4BroadcastMessagesIdRequestSchema = Schema.Schema.Type<
 
 export const PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = Schema.Struct({
   database: Schema.NullOr(
-    Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+    Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
   )
     .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
     .annotate({ description: 'Name of the database.' }),
@@ -68190,7 +68190,7 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = Schema
 
 export const PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = Schema.Struct({
   database: Schema.NullOr(
-    Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+    Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
   )
     .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
     .annotate({ description: 'Name of the database.' }),
@@ -68202,7 +68202,7 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = Sch
 
 export const PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = Schema.Struct({
   database: Schema.NullOr(
-    Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+    Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
   )
     .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
     .annotate({ description: 'Name of the database.' }),
@@ -68214,7 +68214,7 @@ export type PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = Sche
 
 export const PutApiV4AdminBatchedBackgroundMigrationsIdPauseRequestSchema = Schema.Struct({
   database: Schema.NullOr(
-    Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+    Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
   )
     .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
     .annotate({ description: 'Name of the database.' }),

@@ -1,0 +1,66 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const CollectionsModel = {
+  contentCollectionsListParams: t.Object({ cssGroupId: t.String() }),
+  contentCollectionsListQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+    pageSize: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+    pageToken: t.Optional(t.String()),
+  }),
+  contentCollectionsCreateParams: t.Object({ cssGroupId: t.String() }),
+  contentCollectionsCreateQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+  }),
+  contentCollectionsGetParams: t.Object({ cssGroupId: t.String(), collectionId: t.String() }),
+  contentCollectionsGetQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+  }),
+  contentCollectionsDeleteParams: t.Object({ cssGroupId: t.String(), collectionId: t.String() }),
+  contentCollectionsDeleteQuery: t.Object({
+    '$.xgafv': t.Optional(t.UnionEnum(['1', '2'], { default: undefined })),
+    access_token: t.Optional(t.String()),
+    alt: t.Optional(t.UnionEnum(['json', 'media', 'proto'], { default: undefined })),
+    callback: t.Optional(t.String()),
+    fields: t.Optional(t.String()),
+    key: t.Optional(t.String()),
+    oauth_token: t.Optional(t.String()),
+    prettyPrint: t.Optional(t.Boolean()),
+    quotaUser: t.Optional(t.String()),
+    upload_protocol: t.Optional(t.String()),
+    uploadType: t.Optional(t.String()),
+  }),
+} as const
+
+export type CollectionsModel = {
+  [k in keyof typeof CollectionsModel]: UnwrapSchema<(typeof CollectionsModel)[k]>
+}

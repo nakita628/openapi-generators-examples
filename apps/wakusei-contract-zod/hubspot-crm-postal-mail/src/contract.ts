@@ -1,0 +1,415 @@
+import { oc } from '@orpc/contract'
+import * as z from 'zod'
+import {
+  BatchInputSimplePublicObjectBatchInputForCreateSchema,
+  BatchInputSimplePublicObjectBatchInputSchema,
+  BatchInputSimplePublicObjectBatchInputUpsertSchema,
+  BatchInputSimplePublicObjectIdSchema,
+  BatchResponsePublicDefaultAssociationSchema,
+  BatchResponseSimplePublicObjectSchema,
+  BatchResponseSimplePublicUpsertObjectSchema,
+  CollectionResponseMultiAssociatedObjectWithLabelForwardPagingSchema,
+  CollectionResponseSimplePublicObjectWithAssociationsForwardPagingSchema,
+  CollectionResponseWithTotalSimplePublicObjectSchema,
+  LabelsBetweenObjectPairSchema,
+  PublicGdprDeleteInputSchema,
+  PublicMergeInputSchema,
+  PublicObjectSearchRequestSchema,
+  SimplePublicObjectIdSchema,
+  SimplePublicObjectInputForCreateSchema,
+  SimplePublicObjectSchema,
+  SimplePublicObjectWithAssociationsSchema,
+} from './components'
+
+export const contract = {
+  getCrmObjects202609PostalMail: oc
+    .route({
+      method: 'GET',
+      path: '/crm/objects/2026-09/postal_mail',
+      tags: ['Basic'],
+      summary: 'List',
+      description:
+        'Read a page of objects of a specified type in your HubSpot account. You can control the data returned by specifying which properties to include via the `properties` query parameter. This endpoint is useful for retrieving a list of objects with specific attributes for further processing or analysis.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        after: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        archived: z
+          .stringbool()
+          .default(false)
+          .meta({ examples: [null] })
+          .exactOptional(),
+        associations: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string().meta({ examples: [null] })),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
+          .default(10)
+          .meta({ examples: [null] })
+          .exactOptional(),
+        properties: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string().meta({ examples: [null] })),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+        propertiesWithHistory: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string().meta({ examples: [null] })),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+      }),
+    )
+    .output(CollectionResponseSimplePublicObjectWithAssociationsForwardPagingSchema),
+  postCrmObjects202609PostalMail: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/postal_mail',
+      tags: ['Basic'],
+      summary: 'Create',
+      description:
+        'Create a CRM object with the specified properties and return a copy of the object, including its ID. This endpoint is useful for adding new records to your CRM system with all necessary details. Documentation and examples for creating standard objects are provided.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(SimplePublicObjectInputForCreateSchema)
+    .output(SimplePublicObjectSchema),
+  postCrmObjects202609PostalMailBatchArchive: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/postal_mail/batch/archive',
+      tags: ['Batch'],
+      summary: 'Batch archive objects',
+      description:
+        'Archive a batch of CRM objects by their IDs. This endpoint is useful for moving multiple objects to the recycling bin in a single request, which can help streamline data management and cleanup processes.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(BatchInputSimplePublicObjectIdSchema),
+  postCrmObjects202609PostalMailBatchCreate: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/postal_mail/batch/create',
+      tags: ['Batch'],
+      summary: 'Batch create objects',
+      description:
+        'Create a batch of CRM objects of a specified type in HubSpot. This endpoint allows you to create multiple objects in a single request, which can be useful for efficiently importing data or synchronizing with external systems. The request body must include the properties for each object to be created.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(BatchInputSimplePublicObjectBatchInputForCreateSchema)
+    .output(BatchResponseSimplePublicObjectSchema),
+  postCrmObjects202609PostalMailBatchRead: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/postal_mail/batch/read',
+      tags: ['Batch'],
+      summary: 'Read batch objects',
+      description:
+        'Retrieve a batch of CRM objects by their internal IDs or unique property values. This endpoint is useful for fetching multiple objects in a single request, allowing for efficient data retrieval. You can specify whether to include archived objects in the response.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        archived: z
+          .stringbool()
+          .default(false)
+          .meta({ examples: [null] })
+          .exactOptional(),
+        idProperty: z
+          .string()
+          .meta({
+            description:
+              'A string representing the name of a property whose values are unique for this object type.',
+            examples: [null],
+          })
+          .exactOptional(),
+        inputs: z
+          .array(SimplePublicObjectIdSchema)
+          .meta({
+            description:
+              'An array of SimplePublicObjectId objects, each containing an ID of a CRM object to be read.',
+            examples: [null],
+          }),
+        properties: z
+          .array(z.string().meta({ examples: [null] }))
+          .meta({
+            description:
+              'An array of strings representing the properties to be returned in the response. If any specified properties are not present on the requested objects, they will be ignored.',
+            examples: [null],
+          }),
+        propertiesWithHistory: z
+          .array(z.string().meta({ examples: [null] }))
+          .meta({
+            description:
+              'An array of strings representing the properties to be returned along with their history of previous values. Usage of this parameter will reduce the maximum number of objects that can be read by a single request.',
+            examples: [null],
+          }),
+      }),
+    )
+    .output(BatchResponseSimplePublicObjectSchema),
+  postCrmObjects202609PostalMailBatchUpdate: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/postal_mail/batch/update',
+      tags: ['Batch'],
+      summary: 'Update batch objects',
+      description:
+        'Update a batch of CRM objects in your HubSpot account. This endpoint allows you to modify multiple objects at once by providing their properties. It is useful for bulk updates, ensuring consistency and efficiency in managing CRM data.',
+      successDescription: 'successful operation',
+    })
+    .input(BatchInputSimplePublicObjectBatchInputSchema)
+    .output(BatchResponseSimplePublicObjectSchema),
+  postCrmObjects202609PostalMailBatchUpsert: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/postal_mail/batch/upsert',
+      tags: ['Batch'],
+      summary: 'Batch upsert objects',
+      description:
+        'Create or update a batch of CRM objects by unique property values. This endpoint allows you to efficiently manage multiple objects in a single request, ensuring that each object is either created or updated based on the provided unique identifiers.',
+      successDescription: 'successful operation',
+    })
+    .input(BatchInputSimplePublicObjectBatchInputUpsertSchema)
+    .output(BatchResponseSimplePublicUpsertObjectSchema),
+  postCrmObjects202609PostalMailGdprDelete: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/postal_mail/gdpr-delete',
+      tags: ['Advanced'],
+      summary: 'GDPR Delete',
+      description:
+        "Permanently delete a contact and all associated content to comply with GDPR regulations. You can identify the contact by setting the optional 'idProperty' to 'email'. If the email address is not found, it will be added to a blocklist to prevent future use.",
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(PublicGdprDeleteInputSchema),
+  postCrmObjects202609PostalMailMerge: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/postal_mail/merge',
+      tags: ['Advanced'],
+      summary: 'Merge objects',
+      description:
+        'Merge two CRM objects of the same type in your HubSpot account. This operation combines the properties and associations of the specified objects, resulting in a single object. Use this endpoint to consolidate duplicate records or unify data.',
+      successDescription: 'successful operation',
+    })
+    .input(PublicMergeInputSchema)
+    .output(SimplePublicObjectSchema),
+  postCrmObjects202609PostalMailSearch: oc
+    .route({
+      method: 'POST',
+      path: '/crm/objects/2026-09/postal_mail/search',
+      tags: ['Search'],
+      summary: 'Search',
+      description:
+        'Search for CRM objects of a specified type using various filters and criteria. This endpoint allows you to perform complex queries to retrieve objects that match your specified conditions. It is useful for finding specific objects based on their properties or associations.',
+      successDescription: 'successful operation',
+    })
+    .input(PublicObjectSearchRequestSchema)
+    .output(CollectionResponseWithTotalSimplePublicObjectSchema),
+  getCrmObjects202609PostalMailPostalMailId: oc
+    .route({
+      method: 'GET',
+      path: '/crm/objects/2026-09/postal_mail/{postalMailId}',
+      tags: ['Basic'],
+      summary: 'Read',
+      description:
+        'Read an object identified by `{objectId}` in the specified `{objectType}`. By default, `{objectId}` refers to the internal object ID, but you can specify a unique property using the `idProperty` query parameter. You can control the data returned by using the `properties` query parameter to specify which properties to include in the response.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        postalMailId: z
+          .string()
+          .regex(/.+/)
+          .meta({ examples: [null] }),
+        archived: z
+          .stringbool()
+          .default(false)
+          .meta({ examples: [null] })
+          .exactOptional(),
+        associations: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string().meta({ examples: [null] })),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+        idProperty: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        properties: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string().meta({ examples: [null] })),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+        propertiesWithHistory: z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string().meta({ examples: [null] })),
+          )
+          .meta({ examples: [null] })
+          .exactOptional(),
+      }),
+    )
+    .output(SimplePublicObjectWithAssociationsSchema),
+  deleteCrmObjects202609PostalMailPostalMailId: oc
+    .route({
+      method: 'DELETE',
+      path: '/crm/objects/2026-09/postal_mail/{postalMailId}',
+      tags: ['Basic'],
+      summary: 'Archive',
+      description:
+        'Move an Object identified by `{objectId}` to the recycling bin. This operation allows you to archive a specific CRM object by its ID, effectively removing it from active use while retaining it for potential future restoration.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(
+      z.object({
+        postalMailId: z
+          .string()
+          .regex(/.+/)
+          .meta({ examples: [null] }),
+      }),
+    ),
+  patchCrmObjects202609PostalMailPostalMailId: oc
+    .route({
+      method: 'PATCH',
+      path: '/crm/objects/2026-09/postal_mail/{postalMailId}',
+      tags: ['Basic'],
+      summary: 'Update',
+      description:
+        'Perform a partial update of an Object identified by `{objectId}`. `{objectId}` refers to the internal object ID by default, or optionally any unique property value as specified by the `idProperty` query param. Provided property values will be overwritten. Read-only and non-existent properties will be ignored. Properties values can be cleared by passing an empty string.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        postalMailId: z
+          .string()
+          .regex(/.+/)
+          .meta({ examples: [null] }),
+        idProperty: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        properties: z
+          .record(z.string(), z.string().meta({ examples: [null] }))
+          .meta({
+            description:
+              "An object containing key-value pairs where each key is a property name and the value is the property's value. All properties are strings.",
+            examples: [null],
+          }),
+      }),
+    )
+    .output(SimplePublicObjectSchema),
+  getCrmObjects202609PostalMailPostalMailIdAssociationsToObjectType: oc
+    .route({
+      method: 'GET',
+      path: '/crm/objects/2026-09/postal_mail/{postalMailId}/associations/{toObjectType}',
+      tags: ['Basic'],
+      summary: 'List Associations',
+      description:
+        'List all associations of an object by object type. This endpoint allows you to retrieve associations for a specific object identified by its type and ID. The results are limited to 500 associations per call, making it useful for managing and understanding the relationships between different CRM objects.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        postalMailId: z
+          .string()
+          .regex(/.+/)
+          .meta({ examples: [null] }),
+        toObjectType: z.string().meta({ examples: [null] }),
+        after: z
+          .string()
+          .meta({ examples: [null] })
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
+          .default(500)
+          .meta({ examples: [null] })
+          .exactOptional(),
+      }),
+    )
+    .output(CollectionResponseMultiAssociatedObjectWithLabelForwardPagingSchema),
+  putCrmObjects202609FromObjectTypeFromObjectIdAssociationsDefaultToObjectTypeToObjectId: oc
+    .route({
+      method: 'PUT',
+      path: '/crm/objects/2026-09/{fromObjectType}/{fromObjectId}/associations/default/{toObjectType}/{toObjectId}',
+      tags: ['Batch'],
+      summary: 'Create Association',
+      description:
+        'Create the default association type between two specified object types in the CRM. This endpoint is useful for establishing a generic relationship between different CRM objects, such as contacts and companies, or deals and tickets.',
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        fromObjectId: z.string().meta({ examples: [null] }),
+        fromObjectType: z.string().meta({ examples: [null] }),
+        toObjectId: z.string().meta({ examples: [null] }),
+        toObjectType: z.string().meta({ examples: [null] }),
+      }),
+    )
+    .output(BatchResponsePublicDefaultAssociationSchema),
+  putCrmObjects202609ObjectTypeObjectIdAssociationsToObjectTypeToObjectId: oc
+    .route({
+      method: 'PUT',
+      path: '/crm/objects/2026-09/{objectType}/{objectId}/associations/{toObjectType}/{toObjectId}',
+      tags: ['Basic'],
+      summary: 'Create Association',
+      description:
+        'Set association labels between two records in the CRM. This endpoint allows you to define specific relationships between objects, identified by their type and ID, enhancing data connectivity and organization within your HubSpot account.',
+      successStatus: 201,
+      successDescription: 'successful operation',
+    })
+    .input(
+      z.object({
+        objectId: z.string().meta({ examples: [null] }),
+        objectType: z.string().meta({ examples: [null] }),
+        toObjectId: z.string().meta({ examples: [null] }),
+        toObjectType: z.string().meta({ examples: [null] }),
+      }),
+    )
+    .output(LabelsBetweenObjectPairSchema),
+  deleteCrmObjects202609ObjectTypeObjectIdAssociationsToObjectTypeToObjectId: oc
+    .route({
+      method: 'DELETE',
+      path: '/crm/objects/2026-09/{objectType}/{objectId}/associations/{toObjectType}/{toObjectId}',
+      tags: ['Basic'],
+      summary: 'Delete',
+      description:
+        'Deletes all associations between two specified records. This operation is useful for removing links between CRM objects when they are no longer relevant or needed.',
+      successStatus: 204,
+      successDescription: 'No content',
+    })
+    .input(
+      z.object({
+        objectId: z.string().meta({ examples: [null] }),
+        objectType: z.string().meta({ examples: [null] }),
+        toObjectId: z.string().meta({ examples: [null] }),
+        toObjectType: z.string().meta({ examples: [null] }),
+      }),
+    ),
+}

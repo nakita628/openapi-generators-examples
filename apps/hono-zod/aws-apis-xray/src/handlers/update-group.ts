@@ -1,0 +1,71 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as z from 'zod'
+import { NullableBooleanSchema } from '../components'
+
+export const updateGroupHandler = new Hono().post(
+  '/UpdateGroup',
+  sValidator(
+    'header',
+    z.object({
+      'x-amz-content-sha256': z.string().exactOptional(),
+      'x-amz-date': z.string().exactOptional(),
+      'x-amz-algorithm': z.string().exactOptional(),
+      'x-amz-credential': z.string().exactOptional(),
+      'x-amz-security-token': z.string().exactOptional(),
+      'x-amz-signature': z.string().exactOptional(),
+      'x-amz-signedheaders': z.string().exactOptional(),
+    }),
+  ),
+  sValidator(
+    'json',
+    z.object({
+      GroupName: z
+        .string()
+        .min(1)
+        .max(32)
+        .meta({ description: 'The case-sensitive name of the group.' })
+        .exactOptional(),
+      GroupARN: z
+        .string()
+        .min(1)
+        .max(400)
+        .meta({ description: 'The ARN that was generated upon creation.' })
+        .exactOptional(),
+      FilterExpression: z
+        .string()
+        .meta({
+          description: 'The updated filter expression defining criteria by which to group traces.',
+        })
+        .exactOptional(),
+      InsightsConfiguration: z
+        .object({
+          InsightsEnabled: z
+            .intersection(
+              NullableBooleanSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'Set the InsightsEnabled value to true to enable insights or false to disable insights.',
+                }),
+            )
+            .exactOptional(),
+          NotificationsEnabled: z
+            .intersection(
+              NullableBooleanSchema,
+              z
+                .any()
+                .meta({
+                  description:
+                    'Set the NotificationsEnabled value to true to enable insights notifications. Notifications can only be enabled on a group with InsightsEnabled set to true.',
+                }),
+            )
+            .exactOptional(),
+        })
+        .meta({ description: 'The structure containing configurations related to insights.' })
+        .exactOptional(),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

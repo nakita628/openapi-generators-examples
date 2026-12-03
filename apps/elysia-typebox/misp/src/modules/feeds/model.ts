@@ -1,0 +1,136 @@
+import { t, type UnwrapSchema } from 'elysia'
+import {
+  DistributionLevelIdSchema,
+  EventIdSchema,
+  FeedSchema,
+  FeedCachingEnabledFlagSchema,
+  FeedDeleteLocalFileFlagSchema,
+  FeedDeltaMergeFlagSchema,
+  FeedEnabledFlagSchema,
+  FeedFixedEventSchema,
+  FeedForceToIDSFlagSchema,
+  FeedHeadersSchema,
+  FeedIdSchema,
+  FeedInputSourceSchema,
+  FeedLookupVisibleFlagSchema,
+  FeedNameSchema,
+  FeedOverrideIDSFlagSchema,
+  FeedProviderSchema,
+  FeedRulesSchema,
+  FeedSourceFormatSchema,
+  FeedUrlSchema,
+  OrganisationIdSchema,
+  PublishedFlagSchema,
+  SharingGroupIdSchema,
+  TagIdSchema,
+} from '../../components/schemas'
+
+export const FeedsModel = {
+  getFeedsResponse200: t.Array(t.Object({ Feed: t.Optional(FeedSchema) })),
+  getFeedByIdParams: t.Object({
+    feedId: t.Union([
+      t.String({ pattern: '^\\d+$', maxLength: 10, example: '3' }),
+      t.String({ format: 'uuid', example: 'c99506a6-1255-4b71-afa5-7b8ba48c3b1b' }),
+    ]),
+  }),
+  getFeedByIdResponse200: t.Object({ Feed: t.Optional(FeedSchema) }),
+  addFeedBody: t.Object({
+    name: t.Optional(FeedNameSchema),
+    provider: t.Optional(FeedProviderSchema),
+    url: t.Optional(FeedUrlSchema),
+    rules: t.Optional(FeedRulesSchema),
+    enabled: t.Optional(FeedEnabledFlagSchema),
+    distribution: t.Optional(DistributionLevelIdSchema),
+    sharing_group_id: t.Optional(SharingGroupIdSchema),
+    tag_id: t.Optional(TagIdSchema),
+    source_format: t.Optional(FeedSourceFormatSchema),
+    fixed_event: t.Optional(FeedFixedEventSchema),
+    delta_merge: t.Optional(FeedDeltaMergeFlagSchema),
+    event_id: t.Optional(EventIdSchema),
+    publish: t.Optional(PublishedFlagSchema),
+    override_ids: t.Optional(FeedOverrideIDSFlagSchema),
+    input_source: t.Optional(FeedInputSourceSchema),
+    delete_local_file: t.Optional(FeedDeleteLocalFileFlagSchema),
+    lookup_visible: t.Optional(FeedLookupVisibleFlagSchema),
+    headers: t.Optional(FeedHeadersSchema),
+    caching_enabled: t.Optional(FeedCachingEnabledFlagSchema),
+    force_to_ids: t.Optional(FeedForceToIDSFlagSchema),
+    orgc_id: t.Optional(OrganisationIdSchema),
+  }),
+  addFeedResponse200: t.Object({ Feed: t.Optional(FeedSchema) }),
+  editFeedParams: t.Object({
+    feedId: t.Union([
+      t.String({ pattern: '^\\d+$', maxLength: 10, example: '3' }),
+      t.String({ format: 'uuid', example: 'c99506a6-1255-4b71-afa5-7b8ba48c3b1b' }),
+    ]),
+  }),
+  editFeedBody: t.Object({
+    id: t.Optional(FeedIdSchema),
+    name: t.Optional(FeedNameSchema),
+    provider: t.Optional(FeedProviderSchema),
+    url: t.Optional(FeedUrlSchema),
+    rules: t.Optional(FeedRulesSchema),
+    enabled: t.Optional(FeedEnabledFlagSchema),
+    distribution: t.Optional(DistributionLevelIdSchema),
+    sharing_group_id: t.Optional(SharingGroupIdSchema),
+    tag_id: t.Optional(TagIdSchema),
+    source_format: t.Optional(FeedSourceFormatSchema),
+    fixed_event: t.Optional(FeedFixedEventSchema),
+    delta_merge: t.Optional(FeedDeltaMergeFlagSchema),
+    event_id: t.Optional(EventIdSchema),
+    publish: t.Optional(PublishedFlagSchema),
+    override_ids: t.Optional(FeedOverrideIDSFlagSchema),
+    input_source: t.Optional(FeedInputSourceSchema),
+    delete_local_file: t.Optional(FeedDeleteLocalFileFlagSchema),
+    lookup_visible: t.Optional(FeedLookupVisibleFlagSchema),
+    headers: t.Optional(FeedHeadersSchema),
+    caching_enabled: t.Optional(FeedCachingEnabledFlagSchema),
+    force_to_ids: t.Optional(FeedForceToIDSFlagSchema),
+    orgc_id: t.Optional(OrganisationIdSchema),
+  }),
+  editFeedResponse200: t.Object({ Feed: t.Optional(FeedSchema) }),
+  enableFeedParams: t.Object({
+    feedId: t.Union([
+      t.String({ pattern: '^\\d+$', maxLength: 10, example: '3' }),
+      t.String({ format: 'uuid', example: 'c99506a6-1255-4b71-afa5-7b8ba48c3b1b' }),
+    ]),
+  }),
+  enableFeedResponse200: t.Object({
+    name: t.Optional(t.String({ example: 'Feed enabled.' })),
+    message: t.Optional(t.String({ example: 'Feed enabled.' })),
+    url: t.Optional(t.String({ example: '/feeds/enable/1' })),
+  }),
+  disableFeedParams: t.Object({
+    feedId: t.Union([
+      t.String({ pattern: '^\\d+$', maxLength: 10, example: '3' }),
+      t.String({ format: 'uuid', example: 'c99506a6-1255-4b71-afa5-7b8ba48c3b1b' }),
+    ]),
+  }),
+  disableFeedResponse200: t.Object({
+    name: t.Optional(t.String({ example: 'Feed disabled.' })),
+    message: t.Optional(t.String({ example: 'Feed disabled.' })),
+    url: t.Optional(t.String({ example: '/feeds/disable/1' })),
+  }),
+  cacheFeedsParams: t.Object({
+    cacheFeedsScope: t.UnionEnum(['all', 'csv', 'freetext'], { default: undefined }),
+  }),
+  cacheFeedsResponse200: t.Object({
+    name: t.Optional(t.String({ example: 'Feed caching job initiated.' })),
+    message: t.Optional(t.String({ example: 'Feed caching job initiated.' })),
+    url: t.Optional(t.String({ example: '/feeds/cacheFeed' })),
+  }),
+  fetchFromFeedParams: t.Object({
+    feedId: t.Union([
+      t.String({ pattern: '^\\d+$', maxLength: 10, example: '3' }),
+      t.String({ format: 'uuid', example: 'c99506a6-1255-4b71-afa5-7b8ba48c3b1b' }),
+    ]),
+  }),
+  fetchFromFeedResponse200: t.Object({
+    result: t.Optional(t.String({ example: 'Pull queued for background execution.' })),
+  }),
+  fetchFromAllFeedsResponse200: t.Object({
+    result: t.Optional(t.String({ example: 'Pull queued for background execution.' })),
+  }),
+} as const
+
+export type FeedsModel = { [k in keyof typeof FeedsModel]: UnwrapSchema<(typeof FeedsModel)[k]> }

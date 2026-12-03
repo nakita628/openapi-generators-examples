@@ -1,0 +1,250 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  EndpointGetMessagesIDSchema,
+  EndpointGetMessagesIDMetadataSchema,
+  EndpointGetMessagesIDMetadataCollectionsSchema,
+  EndpointPostMessagesIDMetadataSchema,
+  EndpointPostMessagesMetadataFiltersSchema,
+} from '../components'
+
+export const messagesHandler = new Hono()
+  .post(
+    '/messages/metadata/filters',
+    describeRoute({
+      description:
+        'Paginated listing of messages filtered by arbitrary metadata criteria. Messages must match on all key/value pairs passed in. Messages may only match on one value of an array passed in. However, messages are sorted based on how many distinct values they match on (most matches first).',
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(EndpointPostMessagesMetadataFiltersSchema) },
+          },
+          description: 'Valid Response',
+        },
+      },
+      security: [{ explicit_flow: ['basic'] }, { implicit_flow: ['basic'] }],
+      tags: ['messages'],
+    }),
+    validator(
+      'form',
+      z.object({
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
+          .default(50)
+          .exactOptional(),
+        metadata_0_key: z.string().exactOptional(),
+        'metadata_0_values[]': z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        metadata_1_key: z.string().exactOptional(),
+        'metadata_1_values[]': z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        metadata_2_key: z.string().exactOptional(),
+        'metadata_2_values[]': z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        offset: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
+          .default(0)
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/messages/:ID',
+    describeRoute({
+      description:
+        "Fetch an array of messages. You can only retrieve messages authored by you or by users who exist within the current access token's bubble.",
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(EndpointGetMessagesIDSchema) } },
+          description: 'Valid Response',
+        },
+      },
+      security: [
+        { explicit_flow: ['conversations_read'] },
+        { implicit_flow: ['conversations_read'] },
+      ],
+      tags: ['messages'],
+    }),
+    validator(
+      'param',
+      z.object({
+        ID: z.preprocess(
+          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+          z
+            .array(
+              z.preprocess(
+                (val) =>
+                  typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+                z.int32().min(1),
+              ),
+            )
+            .max(100),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/messages/:ID/metadata',
+    describeRoute({
+      description:
+        "Retrieve all key/value pairs attached to the current message that you have access to, so long as the user who authored the message exists within the current access token's bubble. This includes all public metadata, bubbled metadata that was created by an access token existing within the current bubble, user metadata that was created by you, or private metadata created by you from an access token existing within the current bubble.",
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(EndpointGetMessagesIDMetadataSchema) },
+          },
+          description: 'Valid Response',
+        },
+      },
+      security: [
+        { explicit_flow: ['conversations_read'] },
+        { implicit_flow: ['conversations_read'] },
+      ],
+      tags: ['messages'],
+    }),
+    validator(
+      'param',
+      z.object({
+        ID: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32().min(1),
+        ),
+      }),
+    ),
+    validator(
+      'query',
+      z.object({
+        offset: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
+          .default(0)
+          .exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.int32(),
+          )
+          .default(50)
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/messages/:ID/metadata',
+    describeRoute({
+      description:
+        "Attach one-to-many key/value pairs of metadata to a message, so long as the user who authored the message exists within the current access token's bubble. A key is unique for each author/bubble combination. Attaching metadata with an existing key that was previously created by you, from within the same bubble, overwrites the key with the new value or set of values. The privacy setting allows you to specify who will have access to the metadata: Public metadata by you or the other user in the message's conversation, using an access token which grants you access to the user who authored the message, if it wasn't you; Bubbled metadata by you or the other user in the message's conversation, using an access token existing within the current bubble; User metadata by you, so long as you are using an access token which grants you access to the user who authored the message, if it wasn't you; Private metadata by you, so long as you are using an access token existing within the current bubble.",
+      responses: {
+        '200': {
+          content: {
+            'application/json': { schema: resolver(EndpointPostMessagesIDMetadataSchema) },
+          },
+          description: 'Valid Response',
+        },
+      },
+      security: [
+        { explicit_flow: ['conversations_read'] },
+        { implicit_flow: ['conversations_read'] },
+      ],
+      tags: ['messages'],
+    }),
+    validator(
+      'param',
+      z.object({
+        ID: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32().min(1),
+        ),
+      }),
+    ),
+    validator(
+      'form',
+      z.object({
+        metadata_0_key: z.string().exactOptional(),
+        metadata_0_privacy: z.enum(['Public', 'Private', 'Bubbled', 'User']).exactOptional(),
+        'metadata_0_values[]': z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        metadata_1_key: z.string().exactOptional(),
+        metadata_1_privacy: z.enum(['Public', 'Private', 'Bubbled', 'User']).exactOptional(),
+        'metadata_1_values[]': z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+        metadata_2_key: z.string().exactOptional(),
+        metadata_2_privacy: z.enum(['Public', 'Private', 'Bubbled', 'User']).exactOptional(),
+        'metadata_2_values[]': z
+          .preprocess(
+            (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+            z.array(z.string()),
+          )
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/messages/:ID/metadata/collections',
+    describeRoute({
+      description:
+        "Retrieve all key/value pairs attached to the current message that you have access to, so long as the user who authored the message exists within the current access token's bubble. This includes all public metadata, bubbled metadata that was created by an access token existing within the current bubble, user metadata that was created by you, or private metadata created by you from an access token existing within the current bubble. Metadata will be grouped by key.",
+      responses: {
+        '200': {
+          content: {
+            'application/json': {
+              schema: resolver(EndpointGetMessagesIDMetadataCollectionsSchema),
+            },
+          },
+          description: 'Valid Response',
+        },
+      },
+      security: [
+        { explicit_flow: ['conversations_read'] },
+        { implicit_flow: ['conversations_read'] },
+      ],
+      tags: ['messages'],
+    }),
+    validator(
+      'param',
+      z.object({
+        ID: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.int32().min(1),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

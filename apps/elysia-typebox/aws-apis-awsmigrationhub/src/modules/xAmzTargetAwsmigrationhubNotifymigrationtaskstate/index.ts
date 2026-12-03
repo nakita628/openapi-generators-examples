@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  DryRunSchema,
+  DryRunOperationSchema,
+  HomeRegionNotSetExceptionSchema,
+  InternalServerErrorSchema,
+  InvalidInputExceptionSchema,
+  MigrationTaskNameSchema,
+  NextUpdateSecondsSchema,
+  NotifyMigrationTaskStateRequestSchema,
+  NotifyMigrationTaskStateResultSchema,
+  ProgressPercentSchema,
+  ProgressUpdateStreamSchema,
+  ResourceNotFoundExceptionSchema,
+  ServiceUnavailableExceptionSchema,
+  StatusSchema,
+  StatusDetailSchema,
+  TaskSchema,
+  ThrottlingExceptionSchema,
+  UnauthorizedOperationSchema,
+  UpdateDateTimeSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsmigrationhubNotifymigrationtaskstateModel } from './model'
+
+export const xAmzTargetAwsmigrationhubNotifymigrationtaskstate = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    DryRun: DryRunSchema,
+    DryRunOperation: DryRunOperationSchema,
+    HomeRegionNotSetException: HomeRegionNotSetExceptionSchema,
+    InternalServerError: InternalServerErrorSchema,
+    InvalidInputException: InvalidInputExceptionSchema,
+    MigrationTaskName: MigrationTaskNameSchema,
+    NextUpdateSeconds: NextUpdateSecondsSchema,
+    NotifyMigrationTaskStateRequest: NotifyMigrationTaskStateRequestSchema,
+    NotifyMigrationTaskStateResult: NotifyMigrationTaskStateResultSchema,
+    ProgressPercent: ProgressPercentSchema,
+    ProgressUpdateStream: ProgressUpdateStreamSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ServiceUnavailableException: ServiceUnavailableExceptionSchema,
+    Status: StatusSchema,
+    StatusDetail: StatusDetailSchema,
+    Task: TaskSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    UnauthorizedOperation: UnauthorizedOperationSchema,
+    UpdateDateTime: UpdateDateTimeSchema,
+  })
+  .post('/#X-Amz-Target=AWSMigrationHub.NotifyMigrationTaskState', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsmigrationhubNotifymigrationtaskstateModel.NotifyMigrationTaskStateHeaders,
+    body: 'NotifyMigrationTaskStateRequest',
+    response: {
+      200: 'NotifyMigrationTaskStateResult',
+      480: 'AccessDeniedException',
+      481: 'ThrottlingException',
+      482: 'InternalServerError',
+      483: 'ServiceUnavailableException',
+      484: 'DryRunOperation',
+      485: 'UnauthorizedOperation',
+      486: 'InvalidInputException',
+      487: 'ResourceNotFoundException',
+      488: 'HomeRegionNotSetException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Notifies Migration Hub of the current status, progress, or other detail regarding a migration task. This API has the following traits:</p> <ul> <li> <p>Migration tools will call the <code>NotifyMigrationTaskState</code> API to share the latest progress and status.</p> </li> <li> <p> <code>MigrationTaskName</code> is used for addressing updates to the correct target.</p> </li> <li> <p> <code>ProgressUpdateStream</code> is used for access control and to provide a namespace for each migration tool.</p> </li> </ul>',
+      operationId: 'NotifyMigrationTaskState',
+    },
+  })

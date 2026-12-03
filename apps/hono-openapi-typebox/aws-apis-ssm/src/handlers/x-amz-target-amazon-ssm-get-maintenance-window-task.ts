@@ -1,0 +1,83 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { Type, type StaticDecode, type StaticEncode, type TSchema } from 'typebox'
+import { Compile } from 'typebox/compile'
+import {
+  InternalServerErrorSchema,
+  DoesNotExistExceptionSchema,
+  GetMaintenanceWindowTaskResultSchema,
+  GetMaintenanceWindowTaskRequestSchema,
+} from '../components'
+
+const toStandardSchemaV1 = <T extends TSchema>(schema: T) => {
+  const validator = Compile(schema)
+  return Object.assign(validator, {
+    '~standard': {
+      version: 1 as const,
+      vendor: 'typebox',
+      validate: (value: unknown) =>
+        validator.Check(value)
+          ? { value: validator.Decode(value) }
+          : {
+              issues: validator.Errors(value).map((error) => ({
+                message: error.message,
+                path: error.instancePath
+                  .split('/')
+                  .slice(1)
+                  .map((key) => key.replaceAll('~1', '/').replaceAll('~0', '~')),
+              })),
+            },
+      types: undefined as
+        | { readonly input: StaticEncode<T>; readonly output: StaticDecode<T> }
+        | undefined,
+    },
+  })
+}
+
+export const xAmzTargetAmazonSsmGetMaintenanceWindowTaskHandler = new Hono().post(
+  '/#X-Amz-Target=AmazonSSM.GetMaintenanceWindowTask',
+  describeRoute({
+    operationId: 'GetMaintenanceWindowTask',
+    description:
+      "<p>Retrieves the details of a maintenance window task.</p> <note> <p>For maintenance window tasks without a specified target, you can't supply values for <code>--max-errors</code> and <code>--max-concurrency</code>. Instead, the system inserts a placeholder value of <code>1</code>, which may be reported in the response to this command. These values don't affect the running of your task and can be ignored.</p> </note> <p>To retrieve a list of tasks in a maintenance window, instead use the <a>DescribeMaintenanceWindowTasks</a> command.</p>",
+    responses: {
+      '200': {
+        description: 'Success',
+        content: {
+          'application/json': {
+            schema: resolver(toStandardSchemaV1(GetMaintenanceWindowTaskResultSchema)),
+          },
+        },
+      },
+      '480': {
+        description: 'DoesNotExistException',
+        content: {
+          'application/json': { schema: resolver(toStandardSchemaV1(DoesNotExistExceptionSchema)) },
+        },
+      },
+      '481': {
+        description: 'InternalServerError',
+        content: {
+          'application/json': { schema: resolver(toStandardSchemaV1(InternalServerErrorSchema)) },
+        },
+      },
+    },
+  }),
+  validator(
+    'header',
+    toStandardSchemaV1(
+      Type.Object({
+        'x-amz-content-sha256': Type.Optional(Type.String()),
+        'x-amz-date': Type.Optional(Type.String()),
+        'x-amz-algorithm': Type.Optional(Type.String()),
+        'x-amz-credential': Type.Optional(Type.String()),
+        'x-amz-security-token': Type.Optional(Type.String()),
+        'x-amz-signature': Type.Optional(Type.String()),
+        'x-amz-signedheaders': Type.Optional(Type.String()),
+        'x-amz-target': Type.Literal('AmazonSSM.GetMaintenanceWindowTask'),
+      }),
+    ),
+  ),
+  validator('json', toStandardSchemaV1(GetMaintenanceWindowTaskRequestSchema)),
+  (c) => { throw new Error('Not implemented') },
+)

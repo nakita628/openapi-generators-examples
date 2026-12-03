@@ -1,0 +1,170 @@
+import { Elysia } from 'elysia'
+import {
+  AddThingsToThingGroupParamsSchema,
+  CACertificateUpdateActionSchema,
+  CreateMitigationActionResponseSchema,
+  DeleteMitigationActionResponseSchema,
+  DescribeMitigationActionResponseSchema,
+  DeviceCertificateUpdateActionSchema,
+  EnableIoTLoggingParamsSchema,
+  InternalFailureExceptionSchema,
+  InvalidRequestExceptionSchema,
+  LimitExceededExceptionSchema,
+  ListMitigationActionsResponseSchema,
+  LogLevelSchema,
+  MitigationActionArnSchema,
+  MitigationActionIdSchema,
+  MitigationActionIdentifierSchema,
+  MitigationActionIdentifierListSchema,
+  MitigationActionNameSchema,
+  MitigationActionParamsSchema,
+  MitigationActionTypeSchema,
+  NextTokenSchema,
+  NullableBooleanSchema,
+  PolicyTemplateNameSchema,
+  PublishFindingToSnsParamsSchema,
+  ReplaceDefaultPolicyVersionParamsSchema,
+  ResourceAlreadyExistsExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  RoleArnSchema,
+  SnsTopicArnSchema,
+  TagSchema,
+  TagKeySchema,
+  TagValueSchema,
+  ThingGroupNameSchema,
+  ThingGroupNamesSchema,
+  ThrottlingExceptionSchema,
+  TimestampSchema,
+  UpdateCACertificateParamsSchema,
+  UpdateDeviceCertificateParamsSchema,
+  UpdateMitigationActionResponseSchema,
+} from '../../components/schemas'
+import { MitigationactionsModel } from './model'
+
+export const mitigationactions = new Elysia()
+  .model({
+    AddThingsToThingGroupParams: AddThingsToThingGroupParamsSchema,
+    CACertificateUpdateAction: CACertificateUpdateActionSchema,
+    CreateMitigationActionResponse: CreateMitigationActionResponseSchema,
+    DeleteMitigationActionResponse: DeleteMitigationActionResponseSchema,
+    DescribeMitigationActionResponse: DescribeMitigationActionResponseSchema,
+    DeviceCertificateUpdateAction: DeviceCertificateUpdateActionSchema,
+    EnableIoTLoggingParams: EnableIoTLoggingParamsSchema,
+    InternalFailureException: InternalFailureExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    ListMitigationActionsResponse: ListMitigationActionsResponseSchema,
+    LogLevel: LogLevelSchema,
+    MitigationActionArn: MitigationActionArnSchema,
+    MitigationActionId: MitigationActionIdSchema,
+    MitigationActionIdentifier: MitigationActionIdentifierSchema,
+    MitigationActionIdentifierList: MitigationActionIdentifierListSchema,
+    MitigationActionName: MitigationActionNameSchema,
+    MitigationActionParams: MitigationActionParamsSchema,
+    MitigationActionType: MitigationActionTypeSchema,
+    NextToken: NextTokenSchema,
+    NullableBoolean: NullableBooleanSchema,
+    PolicyTemplateName: PolicyTemplateNameSchema,
+    PublishFindingToSnsParams: PublishFindingToSnsParamsSchema,
+    ReplaceDefaultPolicyVersionParams: ReplaceDefaultPolicyVersionParamsSchema,
+    ResourceAlreadyExistsException: ResourceAlreadyExistsExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    RoleArn: RoleArnSchema,
+    SnsTopicArn: SnsTopicArnSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagValue: TagValueSchema,
+    ThingGroupName: ThingGroupNameSchema,
+    ThingGroupNames: ThingGroupNamesSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Timestamp: TimestampSchema,
+    UpdateCACertificateParams: UpdateCACertificateParamsSchema,
+    UpdateDeviceCertificateParams: UpdateDeviceCertificateParamsSchema,
+    UpdateMitigationActionResponse: UpdateMitigationActionResponseSchema,
+  })
+  .get('/mitigationactions/actions/:actionName', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: MitigationactionsModel.DescribeMitigationActionParams,
+    headers: MitigationactionsModel.DescribeMitigationActionHeaders,
+    response: {
+      200: 'DescribeMitigationActionResponse',
+      480: 'InvalidRequestException',
+      481: 'ResourceNotFoundException',
+      482: 'ThrottlingException',
+      483: 'InternalFailureException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Gets information about a mitigation action.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeMitigationAction</a> action.</p>',
+      operationId: 'DescribeMitigationAction',
+    },
+  })
+  .post('/mitigationactions/actions/:actionName', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: MitigationactionsModel.CreateMitigationActionParams,
+    headers: MitigationactionsModel.CreateMitigationActionHeaders,
+    body: MitigationactionsModel.CreateMitigationActionBody,
+    response: {
+      200: 'CreateMitigationActionResponse',
+      480: 'InvalidRequestException',
+      481: 'ResourceAlreadyExistsException',
+      482: 'LimitExceededException',
+      483: 'ThrottlingException',
+      484: 'InternalFailureException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Defines an action that can be applied to audit findings by using StartAuditMitigationActionsTask. Only certain types of mitigation actions can be applied to specific check names. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/device-defender-mitigation-actions.html">Mitigation actions</a>. Each mitigation action can apply only one type of change.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateMitigationAction</a> action.</p>',
+      operationId: 'CreateMitigationAction',
+    },
+  })
+  .delete('/mitigationactions/actions/:actionName', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: MitigationactionsModel.DeleteMitigationActionParams,
+    headers: MitigationactionsModel.DeleteMitigationActionHeaders,
+    response: {
+      200: 'DeleteMitigationActionResponse',
+      480: 'InvalidRequestException',
+      481: 'ThrottlingException',
+      482: 'InternalFailureException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Deletes a defined mitigation action from your Amazon Web Services accounts.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteMitigationAction</a> action.</p>',
+      operationId: 'DeleteMitigationAction',
+    },
+  })
+  .patch('/mitigationactions/actions/:actionName', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: MitigationactionsModel.UpdateMitigationActionParams,
+    headers: MitigationactionsModel.UpdateMitigationActionHeaders,
+    body: MitigationactionsModel.UpdateMitigationActionBody,
+    response: {
+      200: 'UpdateMitigationActionResponse',
+      480: 'InvalidRequestException',
+      481: 'ResourceNotFoundException',
+      482: 'ThrottlingException',
+      483: 'InternalFailureException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Updates the definition for the specified mitigation action.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateMitigationAction</a> action.</p>',
+      operationId: 'UpdateMitigationAction',
+    },
+  })
+  .get('/mitigationactions/actions', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: MitigationactionsModel.ListMitigationActionsQuery,
+    headers: MitigationactionsModel.ListMitigationActionsHeaders,
+    response: {
+      200: 'ListMitigationActionsResponse',
+      480: 'InvalidRequestException',
+      481: 'ThrottlingException',
+      482: 'InternalFailureException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Gets a list of all mitigation actions that match the specified filter criteria.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListMitigationActions</a> action.</p>',
+      operationId: 'ListMitigationActions',
+    },
+  })

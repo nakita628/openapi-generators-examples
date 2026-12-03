@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  AcceleratorSchema,
+  AcceleratorEventSchema,
+  AcceleratorEventsSchema,
+  AcceleratorStatusSchema,
+  CreateAcceleratorRequestSchema,
+  CreateAcceleratorResponseSchema,
+  GenericBooleanSchema,
+  GenericStringSchema,
+  IdempotencyTokenSchema,
+  InternalServiceErrorExceptionSchema,
+  InvalidArgumentExceptionSchema,
+  IpAddressSchema,
+  IpAddressFamilySchema,
+  IpAddressTypeSchema,
+  IpAddressesSchema,
+  IpSetSchema,
+  IpSetsSchema,
+  LimitExceededExceptionSchema,
+  TagSchema,
+  TagKeySchema,
+  TagValueSchema,
+  TagsSchema,
+  TimestampSchema,
+} from '../../components/schemas'
+import { XAmzTargetGlobalacceleratorV20180706CreateacceleratorModel } from './model'
+
+export const xAmzTargetGlobalacceleratorV20180706Createaccelerator = new Elysia()
+  .model({
+    Accelerator: AcceleratorSchema,
+    AcceleratorEvent: AcceleratorEventSchema,
+    AcceleratorEvents: AcceleratorEventsSchema,
+    AcceleratorStatus: AcceleratorStatusSchema,
+    CreateAcceleratorRequest: CreateAcceleratorRequestSchema,
+    CreateAcceleratorResponse: CreateAcceleratorResponseSchema,
+    GenericBoolean: GenericBooleanSchema,
+    GenericString: GenericStringSchema,
+    IdempotencyToken: IdempotencyTokenSchema,
+    InternalServiceErrorException: InternalServiceErrorExceptionSchema,
+    InvalidArgumentException: InvalidArgumentExceptionSchema,
+    IpAddress: IpAddressSchema,
+    IpAddressFamily: IpAddressFamilySchema,
+    IpAddressType: IpAddressTypeSchema,
+    IpAddresses: IpAddressesSchema,
+    IpSet: IpSetSchema,
+    IpSets: IpSetsSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagValue: TagValueSchema,
+    Tags: TagsSchema,
+    Timestamp: TimestampSchema,
+  })
+  .post('/#X-Amz-Target=GlobalAccelerator_V20180706.CreateAccelerator', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetGlobalacceleratorV20180706CreateacceleratorModel.CreateAcceleratorHeaders,
+    body: 'CreateAcceleratorRequest',
+    response: {
+      200: 'CreateAcceleratorResponse',
+      480: 'InternalServiceErrorException',
+      481: 'InvalidArgumentException',
+      482: 'LimitExceededException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Create an accelerator. An accelerator includes one or more listeners that process inbound connections and direct traffic to one or more endpoint groups, each of which includes endpoints, such as Network Load Balancers. </p> <important> <p>Global Accelerator is a global service that supports endpoints in multiple Amazon Web Services Regions but you must specify the US West (Oregon) Region to create, update, or otherwise work with accelerators. That is, for example, specify <code>--region us-west-2</code> on AWS CLI commands.</p> </important>',
+      operationId: 'CreateAccelerator',
+    },
+  })

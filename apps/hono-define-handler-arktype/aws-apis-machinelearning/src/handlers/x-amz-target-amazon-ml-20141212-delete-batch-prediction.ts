@@ -1,0 +1,7 @@
+import { Hono } from 'hono'
+import { postXAmzTargetAmazonML20141212DeleteBatchPredictionHandler } from '../routes'
+
+export const xAmzTargetAmazonMl20141212DeleteBatchPredictionHandler = new Hono().post(
+  '/#X-Amz-Target=AmazonML_20141212.DeleteBatchPrediction',
+  postXAmzTargetAmazonML20141212DeleteBatchPredictionHandler(async (c, { header, json }) => { throw new Error('Not implemented') }),
+)

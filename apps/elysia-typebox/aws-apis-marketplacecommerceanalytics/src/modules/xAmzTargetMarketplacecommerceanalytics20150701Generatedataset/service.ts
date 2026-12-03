@@ -1,0 +1,1 @@
+export abstract class XAmzTargetMarketplacecommerceanalytics20150701Generatedataset {}

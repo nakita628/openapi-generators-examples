@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  ConnectorLabelSchema,
+  ConnectorTypeSchema,
+  CreatedBySchema,
+  DateSchema,
+  ExecutionDetailsSchema,
+  ExecutionStatusSchema,
+  FlowArnSchema,
+  FlowDefinitionSchema,
+  FlowDescriptionSchema,
+  FlowListSchema,
+  FlowNameSchema,
+  FlowStatusSchema,
+  InternalServerExceptionSchema,
+  ListFlowsResponseSchema,
+  MostRecentExecutionMessageSchema,
+  NextTokenSchema,
+  TagMapSchema,
+  TagValueSchema,
+  TriggerTypeSchema,
+  UpdatedBySchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { ListFlowsModel } from './model'
+
+export const listFlows = new Elysia()
+  .model({
+    ConnectorLabel: ConnectorLabelSchema,
+    ConnectorType: ConnectorTypeSchema,
+    CreatedBy: CreatedBySchema,
+    Date: DateSchema,
+    ExecutionDetails: ExecutionDetailsSchema,
+    ExecutionStatus: ExecutionStatusSchema,
+    FlowArn: FlowArnSchema,
+    FlowDefinition: FlowDefinitionSchema,
+    FlowDescription: FlowDescriptionSchema,
+    FlowList: FlowListSchema,
+    FlowName: FlowNameSchema,
+    FlowStatus: FlowStatusSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ListFlowsResponse: ListFlowsResponseSchema,
+    MostRecentExecutionMessage: MostRecentExecutionMessageSchema,
+    NextToken: NextTokenSchema,
+    TagMap: TagMapSchema,
+    TagValue: TagValueSchema,
+    TriggerType: TriggerTypeSchema,
+    UpdatedBy: UpdatedBySchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/list-flows', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: ListFlowsModel.ListFlowsQuery,
+    headers: ListFlowsModel.ListFlowsHeaders,
+    body: ListFlowsModel.ListFlowsBody,
+    response: {
+      200: 'ListFlowsResponse',
+      480: 'ValidationException',
+      481: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description: ' Lists all of the flows associated with your account. ',
+      operationId: 'ListFlows',
+    },
+  })

@@ -1,0 +1,60 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  AddCustomHostnameSchema,
+  DeleteCustomDomainSchemaSchema,
+  ListCustomDomainSchemaSchema,
+} from '../components'
+
+export const teamsHandler = new Hono()
+  .get(
+    '/teams/current/custom_domains',
+    describeRoute({
+      operationId: 'listCustomDomains',
+      summary: 'List all custom domains and their verification statuses for the project',
+      description: '',
+      tags: ['Notifications'],
+      responses: {
+        '200': {
+          description: 'List of custom domains',
+          content: { 'application/json': { schema: resolver(ListCustomDomainSchemaSchema) } },
+        },
+      },
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/teams/current/custom_domains',
+    describeRoute({
+      operationId: 'addCustomDomain',
+      summary: 'Add a custom domain to the project',
+      description: '',
+      tags: ['Notifications'],
+      responses: {
+        '200': {
+          description: 'Custom domain successfuly added',
+          content: { 'application/json': { schema: resolver(AddCustomHostnameSchema) } },
+        },
+      },
+    }),
+    validator('json', AddCustomHostnameSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/teams/current/custom_domains/:domain_id',
+    describeRoute({
+      operationId: 'deleteCustomDomain',
+      summary: 'Removes a custom domain from the project',
+      description: '',
+      tags: ['Notifications'],
+      responses: {
+        '200': {
+          description: 'Custom domain successfuly removed',
+          content: { 'application/json': { schema: resolver(DeleteCustomDomainSchemaSchema) } },
+        },
+      },
+    }),
+    validator('param', z.object({ domain_id: z.string() })),
+    (c) => { throw new Error('Not implemented') },
+  )

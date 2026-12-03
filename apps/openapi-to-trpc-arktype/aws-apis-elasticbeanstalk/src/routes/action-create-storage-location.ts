@@ -1,0 +1,17 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+
+const t = initTRPC.create()
+
+export const ActionCreateStorageLocationRouter = t.router({
+  getActionCreateStorageLocation: t.procedure
+    .input(type({ Action: "'CreateStorageLocation'", Version: "'2010-12-01'" }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postActionCreateStorageLocation: t.procedure
+    .input(type({ Action: "'CreateStorageLocation'", Version: "'2010-12-01'" }))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

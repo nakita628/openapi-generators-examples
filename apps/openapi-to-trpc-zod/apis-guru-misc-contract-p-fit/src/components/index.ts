@@ -1,0 +1,1206 @@
+import * as z from 'zod'
+
+export const TokenRoleModelSchema = z.object({
+  document_id: z.string().meta({ description: 'limited to a document' }).exactOptional(),
+  inbox: z
+    .string()
+    .regex(/[A-z0-9]/)
+    .length(24)
+    .meta({ examples: ['abcdef123456789abcdef123'] })
+    .exactOptional(),
+  role: z
+    .string()
+    .regex(/[A-z0-9]/)
+    .length(24)
+    .meta({ examples: ['abcdef123456789abcdef123'] }),
+})
+
+export type TokenRoleModelSchema = z.infer<typeof TokenRoleModelSchema>
+
+export const APIKeyModelSchema = z.object({
+  active: z.boolean().meta({ description: 'Is the API Key active or not' }),
+  expire_at: z.iso
+    .datetime({ offset: true })
+    .meta({ description: 'The date at which the API Key will expire' })
+    .exactOptional(),
+  roles: z.array(TokenRoleModelSchema).meta({ description: 'the user roles' }).exactOptional(),
+  token: z.string().meta({ description: 'Token value' }),
+  user: z.string().meta({ description: 'Bearer user' }),
+})
+
+export type APIKeyModelSchema = z.infer<typeof APIKeyModelSchema>
+
+export const APIKeyRequestSchema = z.strictObject({
+  active: z.boolean().meta({ description: 'Is the API Key active or not' }).exactOptional(),
+  expire_at: z.iso
+    .datetime({ offset: true })
+    .meta({ description: 'Expiration date' })
+    .exactOptional(),
+  roles: z.array(TokenRoleModelSchema).meta({ description: 'Roles to grant to this token bearer' }),
+  user: z.string().meta({ description: 'User to give to the bearer' }),
+})
+
+export type APIKeyRequestSchema = z.infer<typeof APIKeyRequestSchema>
+
+export const FilterOIdModelDocSchema = z.object({
+  $oid: z
+    .string()
+    .regex(/[A-z0-9]/)
+    .length(24)
+    .meta({ description: 'Document ID', examples: ['abcdef123456789abcdef123'] })
+    .exactOptional(),
+})
+
+export type FilterOIdModelDocSchema = z.infer<typeof FilterOIdModelDocSchema>
+
+export const FilterOIdModelSchema = z.object({
+  $oid: z
+    .string()
+    .regex(/[A-z0-9]/)
+    .length(24)
+    .meta({ description: 'Inbox ID', examples: ['abcdef123456789abcdef123'] })
+    .exactOptional(),
+})
+
+export type FilterOIdModelSchema = z.infer<typeof FilterOIdModelSchema>
+
+export const FilterOIdListModelSchema = z.object({
+  $in: z.array(FilterOIdModelSchema).exactOptional(),
+})
+
+export type FilterOIdListModelSchema = z.infer<typeof FilterOIdListModelSchema>
+
+export const FilterTimingsFieldModelSchema = z.object({
+  timeFrom: z.string().exactOptional(),
+  timeTo: z.string().exactOptional(),
+})
+
+export type FilterTimingsFieldModelSchema = z.infer<typeof FilterTimingsFieldModelSchema>
+
+export const FilterTimeModelSchema = z.object({
+  $gt: z.iso.datetime({ offset: true }).exactOptional(),
+  $gte: z.iso.datetime({ offset: true }).exactOptional(),
+  $lt: z.iso.datetime({ offset: true }).exactOptional(),
+  $lte: z.iso.datetime({ offset: true }).exactOptional(),
+})
+
+export type FilterTimeModelSchema = z.infer<typeof FilterTimeModelSchema>
+
+export const FilterTimingsModelSchema = z.object({
+  done_time: FilterTimeModelSchema.exactOptional(),
+  feedback_time: FilterTimeModelSchema.exactOptional(),
+  receive_time: FilterTimeModelSchema.exactOptional(),
+  review_start_time: FilterTimeModelSchema.exactOptional(),
+  start_time: FilterTimeModelSchema.exactOptional(),
+})
+
+export type FilterTimingsModelSchema = z.infer<typeof FilterTimingsModelSchema>
+
+export const FilterModelSchema = z.object({
+  _id: FilterOIdModelDocSchema.exactOptional(),
+  inbox: FilterOIdListModelSchema.exactOptional(),
+  timing_fields: FilterTimingsFieldModelSchema.exactOptional(),
+  timings: FilterTimingsModelSchema.exactOptional(),
+})
+
+export type FilterModelSchema = z.infer<typeof FilterModelSchema>
+
+export const AggregationPipelinePostSchema = z.object({
+  filter: FilterModelSchema.exactOptional(),
+  type: z
+    .enum([
+      'inbox',
+      'get-todo-count',
+      'get-todo-escalated-count',
+      'get-oldest-todo',
+      'get-oldest-escalated-todo',
+      'get-finished-me',
+      'get-finished-team',
+      'next-document',
+      'prev-document',
+      'get-next-uuid',
+      'avg-time',
+    ])
+    .meta({ examples: ['inbox'] })
+    .exactOptional(),
+})
+
+export type AggregationPipelinePostSchema = z.infer<typeof AggregationPipelinePostSchema>
+
+export const AnnotationOptionsSchema = z.object({
+  add_text: z.boolean().default(false).exactOptional(),
+  include: z.boolean().default(false).exactOptional(),
+})
+
+export type AnnotationOptionsSchema = z.infer<typeof AnnotationOptionsSchema>
+
+export const AuthModelSchema = z.object({
+  password: z.string().meta({ description: 'the user password' }),
+  username: z.string().meta({ description: 'the user username' }),
+})
+
+export type AuthModelSchema = z.infer<typeof AuthModelSchema>
+
+export const ChangePasswordModelPostSchema = z.object({
+  new_password: z.string().meta({ description: "the new user's password" }).exactOptional(),
+  old_password: z.string().meta({ description: "the old user's password" }).exactOptional(),
+})
+
+export type ChangePasswordModelPostSchema = z.infer<typeof ChangePasswordModelPostSchema>
+
+export const SequenceColumnsAtomModelSchema = z.object({
+  checked: z.boolean().exactOptional(),
+  field: z.string().exactOptional(),
+  label: z.string().exactOptional(),
+})
+
+export type SequenceColumnsAtomModelSchema = z.infer<typeof SequenceColumnsAtomModelSchema>
+
+export const ColumnsHeadersSchema = z.object({
+  columns_headers: z.array(SequenceColumnsAtomModelSchema).exactOptional(),
+  inline_headers: z.array(SequenceColumnsAtomModelSchema).exactOptional(),
+})
+
+export type ColumnsHeadersSchema = z.infer<typeof ColumnsHeadersSchema>
+
+export const RoutingAtomSchema = z.object({
+  and_conditions: z.object({}).exactOptional(),
+  target: z.string().exactOptional(),
+})
+
+export type RoutingAtomSchema = z.infer<typeof RoutingAtomSchema>
+
+export const ConnectionModelPostSchema = z.object({
+  event: z
+    .enum([
+      'document_predict',
+      'document_evaluate',
+      'document_text',
+      'document_split',
+      'document_delete',
+    ])
+    .meta({ examples: ['document_predict'] }),
+  integration: z
+    .string()
+    .regex(/[A-z0-9]/)
+    .length(24)
+    .meta({ examples: ['abcdef123456789abcdef123'] }),
+  routing: z.array(RoutingAtomSchema).exactOptional(),
+  scope: z
+    .string()
+    .regex(/[A-z0-9]/)
+    .length(24)
+    .meta({ examples: ['abcdef123456789abcdef123'] })
+    .exactOptional(),
+  what: z.enum(['original', 'reply_to', 'ready', 'submit']).meta({ examples: ['original'] }),
+})
+
+export type ConnectionModelPostSchema = z.infer<typeof ConnectionModelPostSchema>
+
+export const ConnectionModelGetSchema = z.intersection(
+  ConnectionModelPostSchema,
+  z.object({ id: z.string() }),
+)
+
+export type ConnectionModelGetSchema = z.infer<typeof ConnectionModelGetSchema>
+
+export const CustomAtomSchema = z.object({})
+
+export type CustomAtomSchema = z.infer<typeof CustomAtomSchema>
+
+export const ExcelAtomSchema = z.object({
+  add_automation_blockers: z
+    .boolean()
+    .meta({ examples: [false] })
+    .exactOptional(),
+  add_confidence: z
+    .boolean()
+    .meta({ examples: [false] })
+    .exactOptional(),
+  add_text: z
+    .boolean()
+    .meta({ examples: [true] })
+    .exactOptional(),
+  enable_key_value: z.boolean().meta({ examples: [false] }),
+  multiple_value_separator: z
+    .string()
+    .length(1)
+    .meta({ examples: [';'] })
+    .exactOptional(),
+})
+
+export type ExcelAtomSchema = z.infer<typeof ExcelAtomSchema>
+
+export const FilterAtomSchema = z.object({
+  end_date: z.iso.datetime({ offset: true }).exactOptional(),
+  list: z.array(z.string()).exactOptional(),
+  start_date: z.iso.datetime({ offset: true }).exactOptional(),
+  type: z.enum(['project', 'inbox', 'document']).meta({ examples: ['project'] }),
+})
+
+export type FilterAtomSchema = z.infer<typeof FilterAtomSchema>
+
+export const CustomOutputPostSchema = z.object({
+  custom: CustomAtomSchema.exactOptional(),
+  excel: ExcelAtomSchema.exactOptional(),
+  filter: FilterAtomSchema.exactOptional(),
+})
+
+export type CustomOutputPostSchema = z.infer<typeof CustomOutputPostSchema>
+
+export const DashboardSettingsModelGetSchema = z.object({
+  autolearning: z.boolean().exactOptional(),
+  dashboard_timeout: z.int().exactOptional(),
+  default_date_range: z.object({}).exactOptional(),
+  default_inbox_size: z.object({}).exactOptional(),
+  default_inbox_sorting: z.object({}).exactOptional(),
+  flexible_filters: z.array(z.object({})).exactOptional(),
+  navigation_menu: z.object({}).exactOptional(),
+  process_unreadable: z.boolean().exactOptional(),
+  sequence_columns_of_inbox: ColumnsHeadersSchema.exactOptional(),
+  show_digital_annotations: z.boolean().exactOptional(),
+  show_filters: z.object({}).exactOptional(),
+  show_inbox_actions: z.object({}).exactOptional(),
+  studio_format_options: z.object({}).exactOptional(),
+  upload_options: z.object({}).exactOptional(),
+  welcome_counters: z.boolean().exactOptional(),
+  welcome_counters_options: z.object({}).exactOptional(),
+})
+
+export type DashboardSettingsModelGetSchema = z.infer<typeof DashboardSettingsModelGetSchema>
+
+export const DashboardSettingsModelPatchSchema = z.object({
+  scope: z.string().exactOptional(),
+  settings: DashboardSettingsModelGetSchema.exactOptional(),
+})
+
+export type DashboardSettingsModelPatchSchema = z.infer<typeof DashboardSettingsModelPatchSchema>
+
+export const DataRetentionAtomModelSchema = z.object({
+  age: z
+    .int()
+    .default(-1)
+    .meta({ examples: [30] })
+    .exactOptional(),
+  how: z
+    .enum(['FULL', 'SOURCE_FILES'])
+    .default('FULL')
+    .meta({ examples: ['FULL'] })
+    .exactOptional(),
+  what: z
+    .enum(['ALL', 'DONE'])
+    .default('ALL')
+    .meta({ examples: ['ALL'] })
+    .exactOptional(),
+})
+
+export type DataRetentionAtomModelSchema = z.infer<typeof DataRetentionAtomModelSchema>
+
+export const ScopeModelSchema = z.object({
+  id: z.string().exactOptional(),
+  level: z.string().exactOptional(),
+})
+
+export type ScopeModelSchema = z.infer<typeof ScopeModelSchema>
+
+export const DataRetentionModelSchema = z.object({
+  scope: ScopeModelSchema.exactOptional(),
+  settings: z.array(DataRetentionAtomModelSchema).exactOptional(),
+})
+
+export type DataRetentionModelSchema = z.infer<typeof DataRetentionModelSchema>
+
+export const DataRetentionModelPatchSchema = z.object({
+  settings: z.array(DataRetentionAtomModelSchema).exactOptional(),
+})
+
+export type DataRetentionModelPatchSchema = z.infer<typeof DataRetentionModelPatchSchema>
+
+export const DocumentIdsSchema = z.object({
+  document_ids: z
+    .array(z.string().meta({ examples: ['abcdef123456789abcdef123'] }))
+    .exactOptional(),
+})
+
+export type DocumentIdsSchema = z.infer<typeof DocumentIdsSchema>
+
+export const StateModelGetSchema = z.object({
+  by: z
+    .string()
+    .regex(/[A-z0-9]/)
+    .length(24)
+    .meta({ examples: ['abcdef123456789abcdef123'] })
+    .exactOptional(),
+  since: z.iso.datetime({ offset: true }).exactOptional(),
+  value: z.boolean().exactOptional(),
+})
+
+export type StateModelGetSchema = z.infer<typeof StateModelGetSchema>
+
+export const FileModelGetSchema = z.object({
+  embedded_attachment: z.boolean().exactOptional(),
+  filehash: z.string().exactOptional(),
+  filename: z.string().exactOptional(),
+  leaf: z.boolean().exactOptional(),
+  page: z.int().exactOptional(),
+  page_count: z.int().exactOptional(),
+})
+
+export type FileModelGetSchema = z.infer<typeof FileModelGetSchema>
+
+export const StatusDataModelSchema = z.object({
+  archived: z.boolean().exactOptional(),
+  data: z.boolean().exactOptional(),
+  escalate: z.boolean().exactOptional(),
+  feedback: z.boolean().exactOptional(),
+  lock: z.boolean().exactOptional(),
+  ready_accepted: z.boolean().exactOptional(),
+  ready_attempts: z.int().exactOptional(),
+  reject: z.boolean().exactOptional(),
+  reject_accepted: z.boolean().exactOptional(),
+  reject_attempts: z.int().exactOptional(),
+  sampling: z.boolean().exactOptional(),
+  submit_accepted: z.boolean().exactOptional(),
+  submit_attempts: z.int().exactOptional(),
+  success: z.boolean().exactOptional(),
+})
+
+export type StatusDataModelSchema = z.infer<typeof StatusDataModelSchema>
+
+export const TimingsModelGetSchema = z.object({
+  done_time: z.iso.datetime({ offset: true }).exactOptional(),
+  feedback_time: z.iso.datetime({ offset: true }).exactOptional(),
+  processing_period: z.number().exactOptional(),
+  receive_time: z.iso.datetime({ offset: true }).exactOptional(),
+  start_time: z.iso.datetime({ offset: true }).exactOptional(),
+  submit_time: z.iso.datetime({ offset: true }).exactOptional(),
+})
+
+export type TimingsModelGetSchema = z.infer<typeof TimingsModelGetSchema>
+
+export const DocumentModelGetSchema = z.object({
+  escalate: StateModelGetSchema.exactOptional(),
+  feedback: z.object({}).exactOptional(),
+  files: z.array(FileModelGetSchema).exactOptional(),
+  flag_for_review: z.boolean().exactOptional(),
+  id: z.string(),
+  inbox: z
+    .string()
+    .regex(/[A-z0-9]/)
+    .length(24)
+    .meta({ examples: ['abcdef123456789abcdef123'] }),
+  last_version: z.string().exactOptional(),
+  lock: StateModelGetSchema.exactOptional(),
+  meta_information: z.object({}).exactOptional(),
+  opened_by: z.array(StateModelGetSchema).exactOptional(),
+  original_filename: z.string(),
+  page_count: z.int(),
+  prediction: z.object({}).exactOptional(),
+  reject: StateModelGetSchema.exactOptional(),
+  status_data: StatusDataModelSchema.exactOptional(),
+  submitted: StateModelGetSchema.exactOptional(),
+  timings: TimingsModelGetSchema.exactOptional(),
+  usage_data: z.object({}).exactOptional(),
+  versions: z.array(z.object({})).exactOptional(),
+})
+
+export type DocumentModelGetSchema = z.infer<typeof DocumentModelGetSchema>
+
+export const DocumentModelPaginatedSchema = z.object({
+  page: z.int().meta({ description: 'Current page number' }).exactOptional(),
+  per_page: z.int().meta({ description: 'Number of results per page' }).exactOptional(),
+  results: z.array(DocumentModelGetSchema).exactOptional(),
+  total: z.int().meta({ description: 'Total number of results' }).exactOptional(),
+})
+
+export type DocumentModelPaginatedSchema = z.infer<typeof DocumentModelPaginatedSchema>
+
+export const DocumentTypeModelSchema = z.object({
+  display_name: z.string().exactOptional(),
+  field_name: z.string(),
+})
+
+export type DocumentTypeModelSchema = z.infer<typeof DocumentTypeModelSchema>
+
+export const DocumentTypeModelGetSchema = z.object({
+  document_types: z.array(DocumentTypeModelSchema).exactOptional(),
+})
+
+export type DocumentTypeModelGetSchema = z.infer<typeof DocumentTypeModelGetSchema>
+
+export const EnrichmentModelPostSchema = z.object({})
+
+export type EnrichmentModelPostSchema = z.infer<typeof EnrichmentModelPostSchema>
+
+export const EvaluationAtomSchema = z.object({
+  gold: z.string(),
+  text: z.string(),
+  textual_coord: z.array(z.int()).length(6),
+  visual_coord: z.array(z.int()).length(6).exactOptional(),
+})
+
+export type EvaluationAtomSchema = z.infer<typeof EvaluationAtomSchema>
+
+export const EvaluationsOptionsSchema = z.object({
+  additional_column: z.string().exactOptional(),
+  include: z.boolean().default(false).exactOptional(),
+})
+
+export type EvaluationsOptionsSchema = z.infer<typeof EvaluationsOptionsSchema>
+
+export const ExtraModelSchema = z.object({
+  entity_id: z
+    .string()
+    .meta({ description: 'your entity id', examples: ['spn:d6b4feb1-a0bb-408a-b813-6e4eba3e5fef'] })
+    .exactOptional(),
+  specification_url: z
+    .string()
+    .meta({
+      description: 'Federation metadata document',
+      examples: [
+        'https://login.microsoftonline.com/e8656a10-4ec3-4cea-aa49-cbe9424c312d/federationmetadata/2007-06/federationmetadata.xml',
+      ],
+    })
+    .exactOptional(),
+})
+
+export type ExtraModelSchema = z.infer<typeof ExtraModelSchema>
+
+export const SpanDictModelSchema = z.object({
+  '*': z.record(z.string(), z.string()).exactOptional(),
+})
+
+export type SpanDictModelSchema = z.infer<typeof SpanDictModelSchema>
+
+export const FieldSettingsModelSchema = z.object({
+  default_value: z.string().exactOptional(),
+  expected_pattern: z.string().exactOptional(),
+  nested_field_patterns: SpanDictModelSchema.exactOptional(),
+  override_default_patterns: z.boolean().exactOptional(),
+})
+
+export type FieldSettingsModelSchema = z.infer<typeof FieldSettingsModelSchema>
+
+export const FieldSettingsDictModelSchema = z.object({
+  '*': z.record(z.string(), FieldSettingsModelSchema).exactOptional(),
+})
+
+export type FieldSettingsDictModelSchema = z.infer<typeof FieldSettingsDictModelSchema>
+
+export const FieldsInMetadataSchema = z.object({
+  annotations: z.array(z.string()).exactOptional(),
+  lines: z.array(z.string()).exactOptional(),
+  meta_information: z.array(z.string()).exactOptional(),
+})
+
+export type FieldsInMetadataSchema = z.infer<typeof FieldsInMetadataSchema>
+
+export const OptionModelSchema = z.object({
+  active: z.boolean(),
+  display_name: z.string().exactOptional(),
+  name: z.string(),
+})
+
+export type OptionModelSchema = z.infer<typeof OptionModelSchema>
+
+export const LabelModelSchema = z.object({
+  category: z
+    .enum(['annotation', 'tag', 'separator', 'computed'])
+    .default('annotation')
+    .meta({ examples: ['annotation'] })
+    .exactOptional(),
+  count_in_evaluation: z
+    .boolean()
+    .default(true)
+    .meta({ description: 'A flag that determines whether to count this field for evaluation' })
+    .exactOptional(),
+  description: z.string().meta({ description: 'A description of this field' }).exactOptional(),
+  display_name: z.string().exactOptional(),
+  field_name: z.string(),
+  formula: z
+    .string()
+    .meta({ description: 'An excel-like formula for conditional logic' })
+    .exactOptional(),
+  initialized: z.boolean().default(true).exactOptional(),
+  is_library: z.boolean().default(false).exactOptional(),
+  mandatory: z.boolean().default(true).exactOptional(),
+  mandatory_if: z
+    .object({})
+    .meta({ description: 'A value to decide if mandatory based on other field' })
+    .exactOptional(),
+  multiple: z.boolean().default(true).exactOptional(),
+  options: z.array(OptionModelSchema).exactOptional(),
+  scope: z
+    .enum(['document', 'page', 'section'])
+    .default('section')
+    .meta({ examples: ['section'] })
+    .exactOptional(),
+  type: z
+    .enum([
+      'string',
+      'date',
+      'integer',
+      'float',
+      'currency',
+      'alphanumeric',
+      'national_identification_number_be',
+      'boolean',
+      'datetime',
+      'address',
+    ])
+    .default('string')
+    .meta({ examples: ['string'] })
+    .exactOptional(),
+  visible: z.boolean().default(true).exactOptional(),
+  visible_if: z
+    .object({})
+    .meta({ description: 'A value to decide if shown in UI' })
+    .exactOptional(),
+})
+
+export type LabelModelSchema = z.infer<typeof LabelModelSchema>
+
+export const SectionModelSchema = z.object({ name: z.string(), page: z.int() })
+
+export type SectionModelSchema = z.infer<typeof SectionModelSchema>
+
+export const TableModelSchema = z.object({
+  collapsed: z.boolean().exactOptional(),
+  columns: z.array(LabelModelSchema).exactOptional(),
+  contains_line_items: z.boolean().exactOptional(),
+  initialized: z.boolean().exactOptional(),
+  label: z.string().exactOptional(),
+  scope: z
+    .enum(['document', 'page', 'section'])
+    .default('section')
+    .meta({ examples: ['section'] })
+    .exactOptional(),
+})
+
+export type TableModelSchema = z.infer<typeof TableModelSchema>
+
+export const FormatModelGetSchema = z.object({
+  document_types: z.array(DocumentTypeModelSchema).exactOptional(),
+  id: z.string(),
+  labels: z.array(LabelModelSchema).exactOptional(),
+  name: z.string().exactOptional(),
+  separators: z.array(SectionModelSchema).default([]).exactOptional(),
+  table_types: z.array(TableModelSchema).exactOptional(),
+})
+
+export type FormatModelGetSchema = z.infer<typeof FormatModelGetSchema>
+
+export const FormatModelPatchSchema = z.object({
+  display_name: z.string().exactOptional(),
+  document_types: z.array(DocumentTypeModelSchema).exactOptional(),
+  labels: z.array(LabelModelSchema).exactOptional(),
+  name: z.string().exactOptional(),
+  separators: z.array(SectionModelSchema).default([]).exactOptional(),
+  table_types: z.array(TableModelSchema).exactOptional(),
+})
+
+export type FormatModelPatchSchema = z.infer<typeof FormatModelPatchSchema>
+
+export const FormatModelPostSchema = z.object({
+  display_name: z.string().exactOptional(),
+  document_types: z.array(DocumentTypeModelSchema).exactOptional(),
+  labels: z.array(LabelModelSchema),
+  name: z.string(),
+  separators: z.array(SectionModelSchema).default([]).exactOptional(),
+  table_types: z.array(TableModelSchema).exactOptional(),
+})
+
+export type FormatModelPostSchema = z.infer<typeof FormatModelPostSchema>
+
+export const InboxModelPostSchema = z.object({
+  name: z.string(),
+  project: z
+    .string()
+    .regex(/[A-z0-9]/)
+    .length(24)
+    .meta({ examples: ['abcdef123456789abcdef123'] }),
+})
+
+export type InboxModelPostSchema = z.infer<typeof InboxModelPostSchema>
+
+export const InboxModelGetSchema = z.intersection(
+  InboxModelPostSchema,
+  z.object({ id: z.string() }),
+)
+
+export type InboxModelGetSchema = z.infer<typeof InboxModelGetSchema>
+
+export const InboxModelPatchSchema = z.object({
+  name: z.string().exactOptional(),
+  project: z
+    .string()
+    .regex(/[A-z0-9]/)
+    .length(24)
+    .meta({ examples: ['abcdef123456789abcdef123'] })
+    .exactOptional(),
+})
+
+export type InboxModelPatchSchema = z.infer<typeof InboxModelPatchSchema>
+
+export const IntegrationModelGetSchema = z.object({
+  type: z
+    .enum(['webhook', 'dropbox', 'office365', 'email', 'imap', 'sftp', 'smtp', 'service_bus'])
+    .meta({ examples: ['webhook'] })
+    .exactOptional(),
+})
+
+export type IntegrationModelGetSchema = z.infer<typeof IntegrationModelGetSchema>
+
+export const KeyValyePairSettingsModelSchema = z.object({
+  classification_cutoff: z.int().exactOptional(),
+  rule_config: z.object({}).exactOptional(),
+  splitting_cutoff: z.int().exactOptional(),
+  uer_pre_config: z.object({}).exactOptional(),
+})
+
+export type KeyValyePairSettingsModelSchema = z.infer<typeof KeyValyePairSettingsModelSchema>
+
+export const MetadataOptionsSchema = z.object({
+  columns: z.array(z.string()).exactOptional(),
+  fields: FieldsInMetadataSchema.exactOptional(),
+  include: z.boolean().default(false).exactOptional(),
+  rename: z.object({}).exactOptional(),
+})
+
+export type MetadataOptionsSchema = z.infer<typeof MetadataOptionsSchema>
+
+export const PermissionsModelSchema = z.object({
+  create_dropbox_user: z.boolean().default(false).exactOptional(),
+  create_inbox: z.boolean().default(false).exactOptional(),
+  create_webhook: z.boolean().default(false).exactOptional(),
+  de_escalate_document: z.boolean().default(false).exactOptional(),
+  delete_tenant: z.boolean().default(false).exactOptional(),
+  delete_webhook: z.boolean().default(false).exactOptional(),
+  edit_backend_settings: z.boolean().default(false).exactOptional(),
+  edit_beats: z.boolean().default(false).exactOptional(),
+  edit_dashboard_settings: z.boolean().default(false).exactOptional(),
+  edit_data_retention_settings: z.boolean().default(false).exactOptional(),
+  edit_flow_settings: z.boolean().default(false).exactOptional(),
+  edit_format_settings: z.boolean().default(false).exactOptional(),
+  edit_integration_settings: z.boolean().default(false).exactOptional(),
+  edit_integrations: z.boolean().default(false).exactOptional(),
+  edit_predictor_settings: z.boolean().default(false).exactOptional(),
+  edit_reports: z.boolean().default(false).exactOptional(),
+  edit_retention_settings: z.boolean().default(false).exactOptional(),
+  edit_review_settings: z.boolean().default(false).exactOptional(),
+  edit_roles: z.boolean().default(false).exactOptional(),
+  edit_sampling_settings: z.boolean().default(false).exactOptional(),
+  edit_security_settings: z.boolean().default(false).exactOptional(),
+  edit_templates: z.boolean().default(false).exactOptional(),
+  edit_thresholds_settings: z.boolean().default(false).exactOptional(),
+  edit_translations: z.boolean().default(false).exactOptional(),
+  edit_users: z.boolean().default(false).exactOptional(),
+  escalate_document: z.boolean().default(false).exactOptional(),
+  never_twice: z.boolean().default(false).exactOptional(),
+  pick_next_escalated: z.boolean().default(false).exactOptional(),
+  read_beats: z.boolean().default(false).exactOptional(),
+  read_data_retention_settings: z.boolean().default(false).exactOptional(),
+  read_feedback: z.boolean().default(false).exactOptional(),
+  read_integrations: z.boolean().default(false).exactOptional(),
+  read_release_notes: z.boolean().default(false).exactOptional(),
+  read_reports: z.boolean().default(false).exactOptional(),
+  read_thresholds_settings: z.boolean().default(false).exactOptional(),
+  read_webhook: z.boolean().default(false).exactOptional(),
+  reject_document: z.boolean().default(false).exactOptional(),
+  release_lock: z.boolean().default(false).exactOptional(),
+  review: z.boolean().default(false).exactOptional(),
+  submit: z.boolean().default(false).exactOptional(),
+  update_webhook: z.boolean().default(false).exactOptional(),
+  upload: z.boolean().default(false).exactOptional(),
+  versions: z.boolean().default(false).exactOptional(),
+  view_api_keys: z.boolean().default(false).exactOptional(),
+  view_list: z.boolean().default(false).exactOptional(),
+  view_projects: z.boolean().default(false).exactOptional(),
+  view_statistics: z.boolean().default(false).exactOptional(),
+  view_templates: z.boolean().default(false).exactOptional(),
+  write_feedback: z.boolean().default(false).exactOptional(),
+  write_release_notes: z.boolean().default(false).exactOptional(),
+})
+
+export type PermissionsModelSchema = z.infer<typeof PermissionsModelSchema>
+
+export const TableExtractionSettingsModelSchema = z.object({
+  field_settings: FieldSettingsDictModelSchema.exactOptional(),
+})
+
+export type TableExtractionSettingsModelSchema = z.infer<typeof TableExtractionSettingsModelSchema>
+
+export const PredictorSettingModelSchema = z.object({
+  blacklist: z.object({}).exactOptional(),
+  expected_values: z.object({}).exactOptional(),
+  fallback: z.object({}).exactOptional(),
+  key_value_pairs: KeyValyePairSettingsModelSchema.exactOptional(),
+  table_extraction_settings: TableExtractionSettingsModelSchema.exactOptional(),
+  whitelist: z.object({}).exactOptional(),
+})
+
+export type PredictorSettingModelSchema = z.infer<typeof PredictorSettingModelSchema>
+
+export const PredictorModelGetSchema = z.intersection(
+  PredictorSettingModelSchema,
+  z.object({ scope: z.string() }),
+)
+
+export type PredictorModelGetSchema = z.infer<typeof PredictorModelGetSchema>
+
+export const ProjectModelPatchSchema = z.object({
+  default_document_type: z
+    .string()
+    .meta({ description: 'This format is chosen as fallback' })
+    .exactOptional(),
+  default_format: z
+    .string()
+    .meta({ description: 'This format is chosen as fallback' })
+    .exactOptional(),
+  formats: z
+    .array(z.string().meta({ description: 'format IDs' }))
+    .min(1)
+    .exactOptional(),
+  name: z.string().exactOptional(),
+  split_into_sections: z.boolean().exactOptional(),
+  sub_page_splitting: z.boolean().exactOptional(),
+  timeout: z
+    .int()
+    .meta({ examples: [10] })
+    .exactOptional(),
+})
+
+export type ProjectModelPatchSchema = z.infer<typeof ProjectModelPatchSchema>
+
+export const ProjectModelPostSchema = z.object({
+  default_document_type: z
+    .string()
+    .meta({ description: 'This format is chosen as fallback' })
+    .exactOptional(),
+  default_format: z
+    .string()
+    .meta({ description: 'This format is chosen as fallback' })
+    .exactOptional(),
+  formats: z.array(z.string().meta({ description: 'format IDs' })).min(1),
+  name: z.string(),
+  split_into_sections: z.boolean().default(true),
+  sub_page_splitting: z.boolean().default(false),
+  timeout: z
+    .int()
+    .meta({ examples: [10] })
+    .exactOptional(),
+})
+
+export type ProjectModelPostSchema = z.infer<typeof ProjectModelPostSchema>
+
+export const SimpleIncludeSchema = z.object({ include: z.boolean().default(false).exactOptional() })
+
+export type SimpleIncludeSchema = z.infer<typeof SimpleIncludeSchema>
+
+export const ReportModelPostSchema = z.object({
+  annotations: AnnotationOptionsSchema.exactOptional(),
+  automation_blockers: SimpleIncludeSchema.exactOptional(),
+  automation_score: SimpleIncludeSchema.exactOptional(),
+  automation_what_if: SimpleIncludeSchema.exactOptional(),
+  cover: SimpleIncludeSchema.exactOptional(),
+  documents: z
+    .array(
+      z
+        .string()
+        .regex(/[A-z0-9]/)
+        .length(24)
+        .meta({ examples: ['abcdef123456789abcdef123'] }),
+    )
+    .exactOptional(),
+  elapse_time: SimpleIncludeSchema.exactOptional(),
+  evaluations: EvaluationsOptionsSchema.exactOptional(),
+  field_automation: SimpleIncludeSchema.exactOptional(),
+  inboxes: z
+    .array(
+      z
+        .string()
+        .regex(/[A-z0-9]/)
+        .length(24)
+        .meta({ examples: ['abcdef123456789abcdef123'] }),
+    )
+    .exactOptional(),
+  lines: SimpleIncludeSchema.exactOptional(),
+  metadata: MetadataOptionsSchema.exactOptional(),
+  name: z.string().exactOptional(),
+  page_classification: SimpleIncludeSchema.exactOptional(),
+  projects: z
+    .array(
+      z
+        .string()
+        .regex(/[A-z0-9]/)
+        .length(24)
+        .meta({ examples: ['abcdef123456789abcdef123'] }),
+    )
+    .exactOptional(),
+  sections: SimpleIncludeSchema.exactOptional(),
+  separator: z.string().default('|').exactOptional(),
+  sources: z
+    .array(z.enum(['human', 'machine']).meta({ examples: ['human'] }))
+    .default(['human', 'machine'])
+    .exactOptional(),
+  text: SimpleIncludeSchema.exactOptional(),
+  version_name: z.string().exactOptional(),
+})
+
+export type ReportModelPostSchema = z.infer<typeof ReportModelPostSchema>
+
+export const ReportModelFullGenerateSchema = z.intersection(
+  ReportModelPostSchema,
+  z.object({
+    delivery_method: z
+      .enum(['email', 'download'])
+      .default('download')
+      .meta({ examples: ['email'] })
+      .exactOptional(),
+    email: z.string().exactOptional(),
+    end_date: z.iso.datetime({ offset: true }).exactOptional(),
+    start_date: z.iso.datetime({ offset: true }).exactOptional(),
+  }),
+)
+
+export type ReportModelFullGenerateSchema = z.infer<typeof ReportModelFullGenerateSchema>
+
+export const ReportModelGetSchema = z.intersection(
+  ReportModelPostSchema,
+  z.object({ id: z.string() }),
+)
+
+export type ReportModelGetSchema = z.infer<typeof ReportModelGetSchema>
+
+export const ResetPasswordModelPostSchema = z.object({
+  new_password: z.string().meta({ description: "the new user's password" }).exactOptional(),
+  token: z.string().meta({ description: 'the token to reset the password' }).exactOptional(),
+  user_name: z.string().meta({ description: 'the username' }).exactOptional(),
+})
+
+export type ResetPasswordModelPostSchema = z.infer<typeof ResetPasswordModelPostSchema>
+
+export const ReviewSettingsModelGetSchema = z.object({
+  default_zoom: z.object({}).exactOptional(),
+  first_toolbar: z.object({}).exactOptional(),
+  lock_expiry: z.object({}).exactOptional(),
+  review_options: z.object({}).exactOptional(),
+  second_toolbar: z.object({}).exactOptional(),
+})
+
+export type ReviewSettingsModelGetSchema = z.infer<typeof ReviewSettingsModelGetSchema>
+
+export const ReviewSettingsModelPatchSchema = z.object({
+  scope: z.string().exactOptional(),
+  settings: ReviewSettingsModelGetSchema.exactOptional(),
+})
+
+export type ReviewSettingsModelPatchSchema = z.infer<typeof ReviewSettingsModelPatchSchema>
+
+export const RoleModelPostSchema = z.object({
+  name: z.string(),
+  permissions: PermissionsModelSchema,
+})
+
+export type RoleModelPostSchema = z.infer<typeof RoleModelPostSchema>
+
+export const RoleModelGetSchema = z.intersection(RoleModelPostSchema, z.object({ id: z.string() }))
+
+export type RoleModelGetSchema = z.infer<typeof RoleModelGetSchema>
+
+export const RoleModelPatchSchema = z.object({
+  name: z.string().exactOptional(),
+  permissions: PermissionsModelSchema.exactOptional(),
+})
+
+export type RoleModelPatchSchema = z.infer<typeof RoleModelPatchSchema>
+
+export const RuleConfigModelSchema = z.object({ rule_config: z.object({}).exactOptional() })
+
+export type RuleConfigModelSchema = z.infer<typeof RuleConfigModelSchema>
+
+export const RuleConfigModelGetSchema = z.intersection(
+  RuleConfigModelSchema,
+  z.object({ scope: z.string() }),
+)
+
+export type RuleConfigModelGetSchema = z.infer<typeof RuleConfigModelGetSchema>
+
+export const SamplingModelPatchSchema = z.object({
+  auto_reject_FFR: z.int().exactOptional(),
+  auto_submit_FFR: z.int().exactOptional(),
+  second_pass_FFR: z.int().exactOptional(),
+  second_pass_STP: z.int().exactOptional(),
+})
+
+export type SamplingModelPatchSchema = z.infer<typeof SamplingModelPatchSchema>
+
+export const SamplingModelGetSchema = z.intersection(
+  SamplingModelPatchSchema,
+  z.object({ scope: z.string() }),
+)
+
+export type SamplingModelGetSchema = z.infer<typeof SamplingModelGetSchema>
+
+export const SectionAtomSchema = z.object({
+  confidence: z.int().exactOptional(),
+  document_type: z.string().exactOptional(),
+  format: z
+    .string()
+    .regex(/[A-z0-9]/)
+    .length(24)
+    .meta({ examples: ['abcdef123456789abcdef123'] })
+    .exactOptional(),
+  page: z.int(),
+})
+
+export type SectionAtomSchema = z.infer<typeof SectionAtomSchema>
+
+export const ThresholdModelSchema = z.object({
+  annotations: z.object({}).exactOptional(),
+  lines: z.object({}).exactOptional(),
+  sections: z.object({}).exactOptional(),
+})
+
+export type ThresholdModelSchema = z.infer<typeof ThresholdModelSchema>
+
+export const SettingThresholdModelPatchSchema = z.object({
+  thresholds: ThresholdModelSchema.exactOptional(),
+})
+
+export type SettingThresholdModelPatchSchema = z.infer<typeof SettingThresholdModelPatchSchema>
+
+export const SettingThresholdModelGetSchema = z.intersection(
+  SettingThresholdModelPatchSchema,
+  z.object({ scope: z.string().default('').exactOptional() }),
+)
+
+export type SettingThresholdModelGetSchema = z.infer<typeof SettingThresholdModelGetSchema>
+
+export const SsoConfigModelSchema = z.object({
+  extra: ExtraModelSchema.exactOptional(),
+  provider: z
+    .string()
+    .meta({
+      description:
+        'usually your company name, only used for visualisation: log in as <provider> employee',
+    }),
+  type: z
+    .literal('saml')
+    .default('saml')
+    .meta({
+      description: 'Type of SSO integration, for now only SAML is supported',
+      examples: ['saml'],
+    })
+    .exactOptional(),
+  url: z
+    .string()
+    .meta({
+      description: 'SAML-P sign-on endpoint',
+      examples: ['https://login.microsoftonline.com/e8656a10-4ec3-4cea-aa49-cbe9424c312d/saml2'],
+    })
+    .exactOptional(),
+})
+
+export type SsoConfigModelSchema = z.infer<typeof SsoConfigModelSchema>
+
+export const SsoConfigModelGetSchema = z.object({
+  extra: ExtraModelSchema.exactOptional(),
+  id: z.string(),
+  provider: z
+    .string()
+    .meta({
+      description:
+        'usually your company name, only used for visualisation: log in as <provider> employee',
+    }),
+  type: z
+    .literal('saml')
+    .default('saml')
+    .meta({
+      description: 'Type of SSO integration, for now only SAML is supported',
+      examples: ['saml'],
+    })
+    .exactOptional(),
+  url: z
+    .string()
+    .meta({
+      description: 'SAML-P sign-on endpoint',
+      examples: ['https://login.microsoftonline.com/e8656a10-4ec3-4cea-aa49-cbe9424c312d/saml2'],
+    })
+    .exactOptional(),
+})
+
+export type SsoConfigModelGetSchema = z.infer<typeof SsoConfigModelGetSchema>
+
+export const SsoModelSchema = z.object({
+  token: z
+    .string()
+    .meta({ description: 'the access token (JWT for oauth or SAML response)' })
+    .exactOptional(),
+  type: z
+    .enum(['oauth', 'saml'])
+    .meta({ description: 'the type of SSO token', examples: ['oauth'] })
+    .exactOptional(),
+})
+
+export type SsoModelSchema = z.infer<typeof SsoModelSchema>
+
+export const StatusDataPostSchema = z.object({
+  escalate: StateModelGetSchema.exactOptional(),
+  last_version: z.string().exactOptional(),
+  lock: StateModelGetSchema.exactOptional(),
+  opened_by: StateModelGetSchema.exactOptional(),
+  reject: StateModelGetSchema.exactOptional(),
+  status_data: StatusDataModelSchema.exactOptional(),
+  submitted: StateModelGetSchema.exactOptional(),
+  timings: TimingsModelGetSchema.exactOptional(),
+})
+
+export type StatusDataPostSchema = z.infer<typeof StatusDataPostSchema>
+
+export const ColumnBoundSchema = z.object({
+  field_name: z.string().exactOptional(),
+  x_bounds: z.array(z.int()).length(2).exactOptional(),
+})
+
+export type ColumnBoundSchema = z.infer<typeof ColumnBoundSchema>
+
+export const TableAnnotationPostSchema = z.object({
+  bottom_right: z.array(z.int()).length(3).exactOptional(),
+  columns: z.array(ColumnBoundSchema).exactOptional(),
+  first_row_y_bounds: z.array(z.int()).length(2).exactOptional(),
+  header_bottom_y: z.int().exactOptional(),
+  name: z.string().exactOptional(),
+  top_left: z.array(z.int()).length(3).exactOptional(),
+})
+
+export type TableAnnotationPostSchema = z.infer<typeof TableAnnotationPostSchema>
+
+export const TagFieldModelGetSchema = z.object({ tag_fields: z.object({}).exactOptional() })
+
+export type TagFieldModelGetSchema = z.infer<typeof TagFieldModelGetSchema>
+
+export const TenantModelGetSchema = z.object({ id: z.string() })
+
+export type TenantModelGetSchema = z.infer<typeof TenantModelGetSchema>
+
+export const TenantModelPatchSchema = z.object({
+  code: z.int().exactOptional(),
+  email: z.string().exactOptional(),
+})
+
+export type TenantModelPatchSchema = z.infer<typeof TenantModelPatchSchema>
+
+export const TokenModelBaseSchema = z.object({
+  roles: z.array(TokenRoleModelSchema).meta({ description: 'the user roles' }).exactOptional(),
+  username: z.string().meta({ description: 'the user username' }),
+})
+
+export type TokenModelBaseSchema = z.infer<typeof TokenModelBaseSchema>
+
+export const TokenReplyModelSchema = z.object({ authentication_token: z.string() })
+
+export type TokenReplyModelSchema = z.infer<typeof TokenReplyModelSchema>
+
+export const UserRoleModelSchema = z.object({
+  document_id: z.string().meta({ description: 'limited to a document' }).exactOptional(),
+  inbox: z
+    .string()
+    .regex(/[A-z0-9]/)
+    .length(24)
+    .meta({ examples: ['abcdef123456789abcdef123'] })
+    .exactOptional(),
+  role: z
+    .string()
+    .regex(/[A-z0-9]/)
+    .length(24)
+    .meta({ examples: ['abcdef123456789abcdef123'] }),
+})
+
+export type UserRoleModelSchema = z.infer<typeof UserRoleModelSchema>
+
+export const UserModelGetSchema = z.object({
+  active: z.boolean().meta({ description: 'Inactive users have to reset their password first' }),
+  confirmed_at: z.iso.datetime({ offset: true }).exactOptional(),
+  id: z.string(),
+  roles: z.array(UserRoleModelSchema).meta({ description: 'the user roles' }),
+  username: z.string().meta({ description: 'the user username' }),
+})
+
+export type UserModelGetSchema = z.infer<typeof UserModelGetSchema>
+
+export const UserRoleModelPatchSchema = z.object({
+  inbox: z
+    .string()
+    .regex(/[A-z0-9]/)
+    .length(24)
+    .meta({ examples: ['abcdef123456789abcdef123'] })
+    .exactOptional(),
+  role: z
+    .string()
+    .regex(/[A-z0-9]/)
+    .length(24)
+    .meta({ examples: ['abcdef123456789abcdef123'] })
+    .exactOptional(),
+})
+
+export type UserRoleModelPatchSchema = z.infer<typeof UserRoleModelPatchSchema>
+
+export const UserModelPatchSchema = z.object({
+  roles: z.array(UserRoleModelPatchSchema).meta({ description: 'the user roles' }).exactOptional(),
+  username: z.string().meta({ description: 'the user username' }).exactOptional(),
+})
+
+export type UserModelPatchSchema = z.infer<typeof UserModelPatchSchema>
+
+export const UserModelPostSchema = z.object({
+  active: z.boolean().meta({ description: 'Inactive users have to reset their password first' }),
+  password: z.string().meta({ description: 'the user password' }).exactOptional(),
+  roles: z.array(UserRoleModelSchema).meta({ description: 'the user roles' }),
+  username: z.string().meta({ description: 'the user username' }),
+})
+
+export type UserModelPostSchema = z.infer<typeof UserModelPostSchema>
+
+export const VersionCompareSchema = z.object({
+  cmp_version_1: z.string(),
+  cmp_version_2: z.string(),
+  name: z.string(),
+})
+
+export type VersionCompareSchema = z.infer<typeof VersionCompareSchema>
+
+export const AnnotationsSchema = z.object({ string: z.array(EvaluationAtomSchema).exactOptional() })
+
+export type AnnotationsSchema = z.infer<typeof AnnotationsSchema>
+
+export const CellsSchema = z.object({ string: EvaluationAtomSchema.exactOptional() })
+
+export type CellsSchema = z.infer<typeof CellsSchema>
+
+export const LinesSchema = z.object({ string: z.array(CellsSchema).exactOptional() })
+
+export type LinesSchema = z.infer<typeof LinesSchema>
+
+export const VersionPostSchema = z.object({
+  annotations: AnnotationsSchema.exactOptional(),
+  cmp_version: z.string().exactOptional(),
+  evaluate: z.boolean().default(true).exactOptional(),
+  lines: LinesSchema.exactOptional(),
+  name: z.string().exactOptional(),
+  sections: z.array(SectionAtomSchema).exactOptional(),
+})
+
+export type VersionPostSchema = z.infer<typeof VersionPostSchema>
+
+export const WorkflowModelSchema = z.object({
+  graph: z.object({}).exactOptional(),
+  links: z.object({}).exactOptional(),
+  nodes: z.object({}).exactOptional(),
+})
+
+export type WorkflowModelSchema = z.infer<typeof WorkflowModelSchema>
+
+export const DictionarySchema = z.object({})
+
+export type DictionarySchema = z.infer<typeof DictionarySchema>

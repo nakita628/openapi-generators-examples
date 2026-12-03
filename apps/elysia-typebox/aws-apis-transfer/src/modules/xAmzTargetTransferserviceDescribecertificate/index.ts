@@ -1,0 +1,66 @@
+import { Elysia } from 'elysia'
+import {
+  ArnSchema,
+  CertDateSchema,
+  CertSerialSchema,
+  CertificateBodyTypeSchema,
+  CertificateChainTypeSchema,
+  CertificateIdSchema,
+  CertificateStatusTypeSchema,
+  CertificateTypeSchema,
+  CertificateUsageTypeSchema,
+  DescribeCertificateRequestSchema,
+  DescribeCertificateResponseSchema,
+  DescribedCertificateSchema,
+  DescriptionSchema,
+  InternalServiceErrorSchema,
+  InvalidRequestExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  ServiceUnavailableExceptionSchema,
+  TagSchema,
+  TagKeySchema,
+  TagValueSchema,
+  TagsSchema,
+} from '../../components/schemas'
+import { XAmzTargetTransferserviceDescribecertificateModel } from './model'
+
+export const xAmzTargetTransferserviceDescribecertificate = new Elysia()
+  .model({
+    Arn: ArnSchema,
+    CertDate: CertDateSchema,
+    CertSerial: CertSerialSchema,
+    CertificateBodyType: CertificateBodyTypeSchema,
+    CertificateChainType: CertificateChainTypeSchema,
+    CertificateId: CertificateIdSchema,
+    CertificateStatusType: CertificateStatusTypeSchema,
+    CertificateType: CertificateTypeSchema,
+    CertificateUsageType: CertificateUsageTypeSchema,
+    DescribeCertificateRequest: DescribeCertificateRequestSchema,
+    DescribeCertificateResponse: DescribeCertificateResponseSchema,
+    DescribedCertificate: DescribedCertificateSchema,
+    Description: DescriptionSchema,
+    InternalServiceError: InternalServiceErrorSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ServiceUnavailableException: ServiceUnavailableExceptionSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagValue: TagValueSchema,
+    Tags: TagsSchema,
+  })
+  .post('/#X-Amz-Target=TransferService.DescribeCertificate', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetTransferserviceDescribecertificateModel.DescribeCertificateHeaders,
+    body: 'DescribeCertificateRequest',
+    response: {
+      200: 'DescribeCertificateResponse',
+      480: 'ServiceUnavailableException',
+      481: 'InternalServiceError',
+      482: 'InvalidRequestException',
+      483: 'ResourceNotFoundException',
+    },
+    detail: {
+      tags: [],
+      description: "Describes the certificate that's identified by the <code>CertificateId</code>.",
+      operationId: 'DescribeCertificate',
+    },
+  })

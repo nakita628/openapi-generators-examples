@@ -1,0 +1,1 @@
+export abstract class XAmzTargetResourcegroupstaggingapi20170126Describereportcreation {}

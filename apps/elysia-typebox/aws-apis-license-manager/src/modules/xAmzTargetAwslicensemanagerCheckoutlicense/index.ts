@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AuthorizationExceptionSchema,
+  CheckoutLicenseRequestSchema,
+  CheckoutLicenseResponseSchema,
+  CheckoutTypeSchema,
+  ClientTokenSchema,
+  EntitlementDataSchema,
+  EntitlementDataListSchema,
+  EntitlementDataUnitSchema,
+  ISO8601DateTimeSchema,
+  InvalidParameterValueExceptionSchema,
+  NoEntitlementsAllowedExceptionSchema,
+  RateLimitExceededExceptionSchema,
+  RedirectExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  ServerInternalExceptionSchema,
+  SignedTokenSchema,
+  StringSchema,
+  UnsupportedDigitalSignatureMethodExceptionSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwslicensemanagerCheckoutlicenseModel } from './model'
+
+export const xAmzTargetAwslicensemanagerCheckoutlicense = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AuthorizationException: AuthorizationExceptionSchema,
+    CheckoutLicenseRequest: CheckoutLicenseRequestSchema,
+    CheckoutLicenseResponse: CheckoutLicenseResponseSchema,
+    CheckoutType: CheckoutTypeSchema,
+    ClientToken: ClientTokenSchema,
+    EntitlementData: EntitlementDataSchema,
+    EntitlementDataList: EntitlementDataListSchema,
+    EntitlementDataUnit: EntitlementDataUnitSchema,
+    ISO8601DateTime: ISO8601DateTimeSchema,
+    InvalidParameterValueException: InvalidParameterValueExceptionSchema,
+    NoEntitlementsAllowedException: NoEntitlementsAllowedExceptionSchema,
+    RateLimitExceededException: RateLimitExceededExceptionSchema,
+    RedirectException: RedirectExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ServerInternalException: ServerInternalExceptionSchema,
+    SignedToken: SignedTokenSchema,
+    String: StringSchema,
+    UnsupportedDigitalSignatureMethodException: UnsupportedDigitalSignatureMethodExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AWSLicenseManager.CheckoutLicense', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwslicensemanagerCheckoutlicenseModel.CheckoutLicenseHeaders,
+    body: 'CheckoutLicenseRequest',
+    response: {
+      200: 'CheckoutLicenseResponse',
+      480: 'ValidationException',
+      481: 'InvalidParameterValueException',
+      482: 'ResourceNotFoundException',
+      483: 'NoEntitlementsAllowedException',
+      484: 'UnsupportedDigitalSignatureMethodException',
+      485: 'RedirectException',
+      486: 'AuthorizationException',
+      487: 'AccessDeniedException',
+      488: 'RateLimitExceededException',
+      489: 'ServerInternalException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Checks out the specified license.</p> <note> <p>If the account that created the license is the same that is performing the check out, you must specify the account as the beneficiary.</p> </note>',
+      operationId: 'CheckoutLicense',
+    },
+  })

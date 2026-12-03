@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// BigQuery Connection API v1beta1, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/googleapis.com/bigqueryconnection/v1beta1/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/googleapis.com/bigqueryconnection/v1beta1/openapi.yaml', schema: 'zod', openapi: true })

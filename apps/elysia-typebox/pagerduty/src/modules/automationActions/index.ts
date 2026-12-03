@@ -1,0 +1,576 @@
+import { Elysia, t } from 'elysia'
+import {
+  AutomationActionsAbstractActionSchema,
+  AutomationActionsAbstractActionPostBodySchema,
+  AutomationActionsAbstractActionPutBodySchema,
+  AutomationActionsActionClassificationEnumSchema,
+  AutomationActionsInvocationSchema,
+  AutomationActionsProcessAutomationJobActionSchema,
+  AutomationActionsProcessAutomationJobActionDataReferenceSchema,
+  AutomationActionsProcessAutomationJobActionPostBodySchema,
+  AutomationActionsProcessAutomationJobActionPutBodySchema,
+  AutomationActionsProcessAutomationJobActionWithTeamsSchema,
+  AutomationActionsRunbookBaseURISchema,
+  AutomationActionsRunnerSchema,
+  AutomationActionsRunnerRunbookBodySchema,
+  AutomationActionsRunnerRunbookPostBodySchema,
+  AutomationActionsRunnerSidecarBodySchema,
+  AutomationActionsRunnerSidecarPostBodySchema,
+  AutomationActionsRunnerStatusEnumSchema,
+  AutomationActionsRunnerTypeEnumSchema,
+  AutomationActionsScriptActionSchema,
+  AutomationActionsScriptActionDataReferenceSchema,
+  AutomationActionsScriptActionPostBodySchema,
+  AutomationActionsScriptActionPutBodySchema,
+  AutomationActionsScriptActionWithTeamsSchema,
+  AutomationActionsUserPermissionsSchema,
+  CursorPaginationSchema,
+  IncidentReferenceSchema,
+  ReferenceSchema,
+  ServiceReferenceSchema,
+  TeamReferenceSchema,
+  UserReferenceSchema,
+} from '../../components/schemas'
+import { AutomationActionsModel } from './model'
+
+export const automationActions = new Elysia()
+  .model({
+    AutomationActionsAbstractAction: AutomationActionsAbstractActionSchema,
+    AutomationActionsAbstractActionPostBody: AutomationActionsAbstractActionPostBodySchema,
+    AutomationActionsAbstractActionPutBody: AutomationActionsAbstractActionPutBodySchema,
+    AutomationActionsActionClassificationEnum: AutomationActionsActionClassificationEnumSchema,
+    AutomationActionsInvocation: AutomationActionsInvocationSchema,
+    AutomationActionsProcessAutomationJobAction: AutomationActionsProcessAutomationJobActionSchema,
+    AutomationActionsProcessAutomationJobActionDataReference:
+      AutomationActionsProcessAutomationJobActionDataReferenceSchema,
+    AutomationActionsProcessAutomationJobActionPostBody:
+      AutomationActionsProcessAutomationJobActionPostBodySchema,
+    AutomationActionsProcessAutomationJobActionPutBody:
+      AutomationActionsProcessAutomationJobActionPutBodySchema,
+    AutomationActionsProcessAutomationJobActionWithTeams:
+      AutomationActionsProcessAutomationJobActionWithTeamsSchema,
+    AutomationActionsRunbookBaseURI: AutomationActionsRunbookBaseURISchema,
+    AutomationActionsRunner: AutomationActionsRunnerSchema,
+    AutomationActionsRunnerRunbookBody: AutomationActionsRunnerRunbookBodySchema,
+    AutomationActionsRunnerRunbookPostBody: AutomationActionsRunnerRunbookPostBodySchema,
+    AutomationActionsRunnerSidecarBody: AutomationActionsRunnerSidecarBodySchema,
+    AutomationActionsRunnerSidecarPostBody: AutomationActionsRunnerSidecarPostBodySchema,
+    AutomationActionsRunnerStatusEnum: AutomationActionsRunnerStatusEnumSchema,
+    AutomationActionsRunnerTypeEnum: AutomationActionsRunnerTypeEnumSchema,
+    AutomationActionsScriptAction: AutomationActionsScriptActionSchema,
+    AutomationActionsScriptActionDataReference: AutomationActionsScriptActionDataReferenceSchema,
+    AutomationActionsScriptActionPostBody: AutomationActionsScriptActionPostBodySchema,
+    AutomationActionsScriptActionPutBody: AutomationActionsScriptActionPutBodySchema,
+    AutomationActionsScriptActionWithTeams: AutomationActionsScriptActionWithTeamsSchema,
+    AutomationActionsUserPermissions: AutomationActionsUserPermissionsSchema,
+    CursorPagination: CursorPaginationSchema,
+    IncidentReference: IncidentReferenceSchema,
+    Reference: ReferenceSchema,
+    ServiceReference: ServiceReferenceSchema,
+    TeamReference: TeamReferenceSchema,
+    UserReference: UserReferenceSchema,
+  })
+  .get('/automation_actions/actions', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: AutomationActionsModel.getAllAutomationActionsQuery,
+    headers: AutomationActionsModel.getAllAutomationActionsHeaders,
+    response: {
+      200: AutomationActionsModel.getAllAutomationActionsResponse200,
+      400: AutomationActionsModel.getAllAutomationActionsResponse400,
+      401: AutomationActionsModel.getAllAutomationActionsResponse401,
+      402: AutomationActionsModel.getAllAutomationActionsResponse402,
+      403: AutomationActionsModel.getAllAutomationActionsResponse403,
+      404: AutomationActionsModel.getAllAutomationActionsResponse404,
+      429: AutomationActionsModel.getAllAutomationActionsResponse429,
+      500: AutomationActionsModel.getAllAutomationActionsResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'List Automation Actions',
+      description:
+        'Lists Automation Actions matching provided query params.\n\nThe returned records are sorted by action name in alphabetical order.\n\nSee [`Cursor-based pagination`](https://developer.pagerduty.com/docs/rest-api-v2/pagination/) for instructions on how to paginate through the result set.\n',
+      operationId: 'getAllAutomationActions',
+    },
+  })
+  .post('/automation_actions/actions', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: AutomationActionsModel.createAutomationActionHeaders,
+    body: AutomationActionsModel.createAutomationActionBody,
+    response: {
+      201: AutomationActionsModel.createAutomationActionResponse201,
+      400: AutomationActionsModel.createAutomationActionResponse400,
+      401: AutomationActionsModel.createAutomationActionResponse401,
+      402: AutomationActionsModel.createAutomationActionResponse402,
+      403: AutomationActionsModel.createAutomationActionResponse403,
+      404: AutomationActionsModel.createAutomationActionResponse404,
+      429: AutomationActionsModel.createAutomationActionResponse429,
+      500: AutomationActionsModel.createAutomationActionResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Create an Automation Action',
+      description: 'Create a Script, Process Automation, or Runbook Automation action\n',
+      operationId: 'createAutomationAction',
+    },
+  })
+  .get('/automation_actions/actions/:id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.getAutomationActionParams,
+    headers: AutomationActionsModel.getAutomationActionHeaders,
+    response: {
+      200: AutomationActionsModel.getAutomationActionResponse200,
+      400: AutomationActionsModel.getAutomationActionResponse400,
+      401: AutomationActionsModel.getAutomationActionResponse401,
+      402: AutomationActionsModel.getAutomationActionResponse402,
+      403: AutomationActionsModel.getAutomationActionResponse403,
+      404: AutomationActionsModel.getAutomationActionResponse404,
+      429: AutomationActionsModel.getAutomationActionResponse429,
+      500: AutomationActionsModel.getAutomationActionResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Get an Automation Action',
+      description: 'Get an Automation Action\n',
+      operationId: 'getAutomationAction',
+    },
+  })
+  .put('/automation_actions/actions/:id', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.updateAutomationActionParams,
+    headers: AutomationActionsModel.updateAutomationActionHeaders,
+    body: AutomationActionsModel.updateAutomationActionBody,
+    response: {
+      200: AutomationActionsModel.updateAutomationActionResponse200,
+      400: AutomationActionsModel.updateAutomationActionResponse400,
+      401: AutomationActionsModel.updateAutomationActionResponse401,
+      402: AutomationActionsModel.updateAutomationActionResponse402,
+      403: AutomationActionsModel.updateAutomationActionResponse403,
+      404: AutomationActionsModel.updateAutomationActionResponse404,
+      429: AutomationActionsModel.updateAutomationActionResponse429,
+      500: AutomationActionsModel.updateAutomationActionResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Update an Automation Action',
+      description: 'Updates an Automation Action\n',
+      operationId: 'updateAutomationAction',
+    },
+  })
+  .delete('/automation_actions/actions/:id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.deleteAutomationActionParams,
+    headers: AutomationActionsModel.deleteAutomationActionHeaders,
+    response: {
+      204: t.Void(),
+      400: AutomationActionsModel.deleteAutomationActionResponse400,
+      401: AutomationActionsModel.deleteAutomationActionResponse401,
+      402: AutomationActionsModel.deleteAutomationActionResponse402,
+      403: AutomationActionsModel.deleteAutomationActionResponse403,
+      404: AutomationActionsModel.deleteAutomationActionResponse404,
+      429: AutomationActionsModel.deleteAutomationActionResponse429,
+      500: AutomationActionsModel.deleteAutomationActionResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Delete an Automation Action',
+      description: 'Delete an Automation Action\n',
+      operationId: 'deleteAutomationAction',
+    },
+  })
+  .post('/automation_actions/actions/:id/invocations', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.createAutomationActionInvocationParams,
+    headers: AutomationActionsModel.createAutomationActionInvocationHeaders,
+    body: AutomationActionsModel.createAutomationActionInvocationBody,
+    response: {
+      201: AutomationActionsModel.createAutomationActionInvocationResponse201,
+      400: AutomationActionsModel.createAutomationActionInvocationResponse400,
+      401: AutomationActionsModel.createAutomationActionInvocationResponse401,
+      402: AutomationActionsModel.createAutomationActionInvocationResponse402,
+      403: AutomationActionsModel.createAutomationActionInvocationResponse403,
+      404: AutomationActionsModel.createAutomationActionInvocationResponse404,
+      429: AutomationActionsModel.createAutomationActionInvocationResponse429,
+      500: AutomationActionsModel.createAutomationActionInvocationResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Create an Invocation',
+      description: 'Invokes an Action\n',
+      operationId: 'createAutomationActionInvocation',
+    },
+  })
+  .get('/automation_actions/actions/:id/services', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.getAutomationActionsActionServiceAssociationsParams,
+    headers: AutomationActionsModel.getAutomationActionsActionServiceAssociationsHeaders,
+    response: {
+      200: AutomationActionsModel.getAutomationActionsActionServiceAssociationsResponse200,
+      400: AutomationActionsModel.getAutomationActionsActionServiceAssociationsResponse400,
+      401: AutomationActionsModel.getAutomationActionsActionServiceAssociationsResponse401,
+      402: AutomationActionsModel.getAutomationActionsActionServiceAssociationsResponse402,
+      403: AutomationActionsModel.getAutomationActionsActionServiceAssociationsResponse403,
+      404: AutomationActionsModel.getAutomationActionsActionServiceAssociationsResponse404,
+      429: AutomationActionsModel.getAutomationActionsActionServiceAssociationsResponse429,
+      500: AutomationActionsModel.getAutomationActionsActionServiceAssociationsResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Get all service references associated with an Automation Action',
+      description: 'Gets all service references associated with an Automation Action',
+      operationId: 'getAutomationActionsActionServiceAssociations',
+    },
+  })
+  .post('/automation_actions/actions/:id/services', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.createAutomationActionServiceAssocationParams,
+    headers: AutomationActionsModel.createAutomationActionServiceAssocationHeaders,
+    body: AutomationActionsModel.createAutomationActionServiceAssocationBody,
+    response: {
+      201: AutomationActionsModel.createAutomationActionServiceAssocationResponse201,
+      400: AutomationActionsModel.createAutomationActionServiceAssocationResponse400,
+      401: AutomationActionsModel.createAutomationActionServiceAssocationResponse401,
+      402: AutomationActionsModel.createAutomationActionServiceAssocationResponse402,
+      403: AutomationActionsModel.createAutomationActionServiceAssocationResponse403,
+      404: AutomationActionsModel.createAutomationActionServiceAssocationResponse404,
+      429: AutomationActionsModel.createAutomationActionServiceAssocationResponse429,
+      500: AutomationActionsModel.createAutomationActionServiceAssocationResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Associate an Automation Action with a service',
+      description: 'Associate an Automation Action with a service\n',
+      operationId: 'createAutomationActionServiceAssocation',
+    },
+  })
+  .get('/automation_actions/actions/:id/services/:service_id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.getAutomationActionsActionServiceAssociationParams,
+    headers: AutomationActionsModel.getAutomationActionsActionServiceAssociationHeaders,
+    response: {
+      200: AutomationActionsModel.getAutomationActionsActionServiceAssociationResponse200,
+      400: AutomationActionsModel.getAutomationActionsActionServiceAssociationResponse400,
+      401: AutomationActionsModel.getAutomationActionsActionServiceAssociationResponse401,
+      402: AutomationActionsModel.getAutomationActionsActionServiceAssociationResponse402,
+      403: AutomationActionsModel.getAutomationActionsActionServiceAssociationResponse403,
+      404: AutomationActionsModel.getAutomationActionsActionServiceAssociationResponse404,
+      429: AutomationActionsModel.getAutomationActionsActionServiceAssociationResponse429,
+      500: AutomationActionsModel.getAutomationActionsActionServiceAssociationResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Get the details of an Automation Action / service relation',
+      description: 'Gets the details of a Automation Action / service relation',
+      operationId: 'getAutomationActionsActionServiceAssociation',
+    },
+  })
+  .delete('/automation_actions/actions/:id/services/:service_id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.deleteAutomationActionServiceAssociationParams,
+    headers: AutomationActionsModel.deleteAutomationActionServiceAssociationHeaders,
+    response: {
+      204: t.Void(),
+      400: AutomationActionsModel.deleteAutomationActionServiceAssociationResponse400,
+      401: AutomationActionsModel.deleteAutomationActionServiceAssociationResponse401,
+      402: AutomationActionsModel.deleteAutomationActionServiceAssociationResponse402,
+      403: AutomationActionsModel.deleteAutomationActionServiceAssociationResponse403,
+      404: AutomationActionsModel.deleteAutomationActionServiceAssociationResponse404,
+      429: AutomationActionsModel.deleteAutomationActionServiceAssociationResponse429,
+      500: AutomationActionsModel.deleteAutomationActionServiceAssociationResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Disassociate an Automation Action from a service',
+      description: 'Disassociate an Automation Action from a service\n',
+      operationId: 'deleteAutomationActionServiceAssociation',
+    },
+  })
+  .get('/automation_actions/actions/:id/teams', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.getAutomationActionsActionTeamAssociationsParams,
+    headers: AutomationActionsModel.getAutomationActionsActionTeamAssociationsHeaders,
+    response: {
+      200: AutomationActionsModel.getAutomationActionsActionTeamAssociationsResponse200,
+      400: AutomationActionsModel.getAutomationActionsActionTeamAssociationsResponse400,
+      401: AutomationActionsModel.getAutomationActionsActionTeamAssociationsResponse401,
+      402: AutomationActionsModel.getAutomationActionsActionTeamAssociationsResponse402,
+      403: AutomationActionsModel.getAutomationActionsActionTeamAssociationsResponse403,
+      404: AutomationActionsModel.getAutomationActionsActionTeamAssociationsResponse404,
+      429: AutomationActionsModel.getAutomationActionsActionTeamAssociationsResponse429,
+      500: AutomationActionsModel.getAutomationActionsActionTeamAssociationsResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Get all team references associated with an Automation Action',
+      description: 'Gets all team references associated with an Automation Action',
+      operationId: 'getAutomationActionsActionTeamAssociations',
+    },
+  })
+  .post('/automation_actions/actions/:id/teams', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.createAutomationActionTeamAssociationParams,
+    headers: AutomationActionsModel.createAutomationActionTeamAssociationHeaders,
+    body: AutomationActionsModel.createAutomationActionTeamAssociationBody,
+    response: {
+      201: AutomationActionsModel.createAutomationActionTeamAssociationResponse201,
+      400: AutomationActionsModel.createAutomationActionTeamAssociationResponse400,
+      401: AutomationActionsModel.createAutomationActionTeamAssociationResponse401,
+      402: AutomationActionsModel.createAutomationActionTeamAssociationResponse402,
+      403: AutomationActionsModel.createAutomationActionTeamAssociationResponse403,
+      404: AutomationActionsModel.createAutomationActionTeamAssociationResponse404,
+      429: AutomationActionsModel.createAutomationActionTeamAssociationResponse429,
+      500: AutomationActionsModel.createAutomationActionTeamAssociationResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Associate an Automation Action with a team',
+      description: 'Associate an Automation Action with a team\n',
+      operationId: 'createAutomationActionTeamAssociation',
+    },
+  })
+  .get('/automation_actions/actions/:id/teams/:team_id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.getAutomationActionsActionTeamAssociationParams,
+    headers: AutomationActionsModel.getAutomationActionsActionTeamAssociationHeaders,
+    response: {
+      200: AutomationActionsModel.getAutomationActionsActionTeamAssociationResponse200,
+      400: AutomationActionsModel.getAutomationActionsActionTeamAssociationResponse400,
+      401: AutomationActionsModel.getAutomationActionsActionTeamAssociationResponse401,
+      402: AutomationActionsModel.getAutomationActionsActionTeamAssociationResponse402,
+      403: AutomationActionsModel.getAutomationActionsActionTeamAssociationResponse403,
+      404: AutomationActionsModel.getAutomationActionsActionTeamAssociationResponse404,
+      429: AutomationActionsModel.getAutomationActionsActionTeamAssociationResponse429,
+      500: AutomationActionsModel.getAutomationActionsActionTeamAssociationResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Get the details of an Automation Action / team relation',
+      description: 'Gets the details of an Automation Action / team relation',
+      operationId: 'getAutomationActionsActionTeamAssociation',
+    },
+  })
+  .delete('/automation_actions/actions/:id/teams/:team_id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.deleteAutomationActionTeamAssociationParams,
+    headers: AutomationActionsModel.deleteAutomationActionTeamAssociationHeaders,
+    response: {
+      204: t.Void(),
+      400: AutomationActionsModel.deleteAutomationActionTeamAssociationResponse400,
+      401: AutomationActionsModel.deleteAutomationActionTeamAssociationResponse401,
+      402: AutomationActionsModel.deleteAutomationActionTeamAssociationResponse402,
+      403: AutomationActionsModel.deleteAutomationActionTeamAssociationResponse403,
+      404: AutomationActionsModel.deleteAutomationActionTeamAssociationResponse404,
+      429: AutomationActionsModel.deleteAutomationActionTeamAssociationResponse429,
+      500: AutomationActionsModel.deleteAutomationActionTeamAssociationResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Disassociate an Automation Action from a team',
+      description: 'Disassociate an Automation Action from a team\n',
+      operationId: 'deleteAutomationActionTeamAssociation',
+    },
+  })
+  .get('/automation_actions/invocations', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: AutomationActionsModel.listAutomationActionInvocationsQuery,
+    headers: AutomationActionsModel.listAutomationActionInvocationsHeaders,
+    response: {
+      200: AutomationActionsModel.listAutomationActionInvocationsResponse200,
+      400: AutomationActionsModel.listAutomationActionInvocationsResponse400,
+      401: AutomationActionsModel.listAutomationActionInvocationsResponse401,
+      402: AutomationActionsModel.listAutomationActionInvocationsResponse402,
+      403: AutomationActionsModel.listAutomationActionInvocationsResponse403,
+      429: AutomationActionsModel.listAutomationActionInvocationsResponse429,
+      500: AutomationActionsModel.listAutomationActionInvocationsResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'List Invocations',
+      description: 'List Invocations\n',
+      operationId: 'listAutomationActionInvocations',
+    },
+  })
+  .get('/automation_actions/invocations/:id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.getAutomationActionsInvocationParams,
+    headers: AutomationActionsModel.getAutomationActionsInvocationHeaders,
+    response: {
+      200: AutomationActionsModel.getAutomationActionsInvocationResponse200,
+      400: AutomationActionsModel.getAutomationActionsInvocationResponse400,
+      401: AutomationActionsModel.getAutomationActionsInvocationResponse401,
+      402: AutomationActionsModel.getAutomationActionsInvocationResponse402,
+      403: AutomationActionsModel.getAutomationActionsInvocationResponse403,
+      404: AutomationActionsModel.getAutomationActionsInvocationResponse404,
+      429: AutomationActionsModel.getAutomationActionsInvocationResponse429,
+      500: AutomationActionsModel.getAutomationActionsInvocationResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Get an Invocation',
+      description: 'Get an Automation Action Invocation\n',
+      operationId: 'getAutomationActionsInvocation',
+    },
+  })
+  .get('/automation_actions/runners', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: AutomationActionsModel.getAutomationActionsRunnersQuery,
+    headers: AutomationActionsModel.getAutomationActionsRunnersHeaders,
+    response: {
+      200: AutomationActionsModel.getAutomationActionsRunnersResponse200,
+      401: AutomationActionsModel.getAutomationActionsRunnersResponse401,
+      402: AutomationActionsModel.getAutomationActionsRunnersResponse402,
+      429: AutomationActionsModel.getAutomationActionsRunnersResponse429,
+      500: AutomationActionsModel.getAutomationActionsRunnersResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'List Automation Action runners',
+      description:
+        'Lists Automation Action runners matching provided query params.\nThe returned records are sorted by runner name in alphabetical order.\n\nSee [`Cursor-based pagination`](https://developer.pagerduty.com/docs/rest-api-v2/pagination/) for instructions on how to paginate through the result set.\n',
+      operationId: 'getAutomationActionsRunners',
+    },
+  })
+  .post('/automation_actions/runners', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: AutomationActionsModel.createAutomationActionsRunnerHeaders,
+    body: AutomationActionsModel.createAutomationActionsRunnerBody,
+    response: {
+      201: AutomationActionsModel.createAutomationActionsRunnerResponse201,
+      400: AutomationActionsModel.createAutomationActionsRunnerResponse400,
+      401: AutomationActionsModel.createAutomationActionsRunnerResponse401,
+      402: AutomationActionsModel.createAutomationActionsRunnerResponse402,
+      403: AutomationActionsModel.createAutomationActionsRunnerResponse403,
+      404: AutomationActionsModel.createAutomationActionsRunnerResponse404,
+      429: AutomationActionsModel.createAutomationActionsRunnerResponse429,
+      500: AutomationActionsModel.createAutomationActionsRunnerResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Create an Automation Action runner.',
+      description: 'Create a Process Automation or a Runbook Automation runner.\n',
+      operationId: 'createAutomationActionsRunner',
+    },
+  })
+  .get('/automation_actions/runners/:id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.getAutomationActionsRunnerParams,
+    headers: AutomationActionsModel.getAutomationActionsRunnerHeaders,
+    response: {
+      200: AutomationActionsModel.getAutomationActionsRunnerResponse200,
+      400: AutomationActionsModel.getAutomationActionsRunnerResponse400,
+      401: AutomationActionsModel.getAutomationActionsRunnerResponse401,
+      402: AutomationActionsModel.getAutomationActionsRunnerResponse402,
+      403: AutomationActionsModel.getAutomationActionsRunnerResponse403,
+      404: AutomationActionsModel.getAutomationActionsRunnerResponse404,
+      429: AutomationActionsModel.getAutomationActionsRunnerResponse429,
+      500: AutomationActionsModel.getAutomationActionsRunnerResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Get an Automation Action runner',
+      description: 'Get an Automation Action runner\n',
+      operationId: 'getAutomationActionsRunner',
+    },
+  })
+  .put('/automation_actions/runners/:id', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.updateAutomationActionsRunnerParams,
+    headers: AutomationActionsModel.updateAutomationActionsRunnerHeaders,
+    body: AutomationActionsModel.updateAutomationActionsRunnerBody,
+    response: {
+      200: AutomationActionsModel.updateAutomationActionsRunnerResponse200,
+      400: AutomationActionsModel.updateAutomationActionsRunnerResponse400,
+      401: AutomationActionsModel.updateAutomationActionsRunnerResponse401,
+      402: AutomationActionsModel.updateAutomationActionsRunnerResponse402,
+      403: AutomationActionsModel.updateAutomationActionsRunnerResponse403,
+      404: AutomationActionsModel.updateAutomationActionsRunnerResponse404,
+      429: AutomationActionsModel.updateAutomationActionsRunnerResponse429,
+      500: AutomationActionsModel.updateAutomationActionsRunnerResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Update an Automation Action runner',
+      description: 'Update an Automation Action runner\n',
+      operationId: 'updateAutomationActionsRunner',
+    },
+  })
+  .delete('/automation_actions/runners/:id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.deleteAutomationActionsRunnerParams,
+    headers: AutomationActionsModel.deleteAutomationActionsRunnerHeaders,
+    response: {
+      204: t.Void(),
+      400: AutomationActionsModel.deleteAutomationActionsRunnerResponse400,
+      401: AutomationActionsModel.deleteAutomationActionsRunnerResponse401,
+      402: AutomationActionsModel.deleteAutomationActionsRunnerResponse402,
+      403: AutomationActionsModel.deleteAutomationActionsRunnerResponse403,
+      404: AutomationActionsModel.deleteAutomationActionsRunnerResponse404,
+      429: AutomationActionsModel.deleteAutomationActionsRunnerResponse429,
+      500: AutomationActionsModel.deleteAutomationActionsRunnerResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Delete an Automation Action runner',
+      description: 'Delete an Automation Action runner\n',
+      operationId: 'deleteAutomationActionsRunner',
+    },
+  })
+  .get('/automation_actions/runners/:id/teams', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationsParams,
+    headers: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationsHeaders,
+    response: {
+      200: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationsResponse200,
+      400: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationsResponse400,
+      401: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationsResponse401,
+      402: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationsResponse402,
+      403: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationsResponse403,
+      404: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationsResponse404,
+      429: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationsResponse429,
+      500: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationsResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Get all team references associated with a runner',
+      description: 'Gets all team references associated with a runner',
+      operationId: 'getAutomationActionsRunnerTeamAssociations',
+    },
+  })
+  .post('/automation_actions/runners/:id/teams', ({ params, headers, body }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.createAutomationActionsRunnerTeamAssociationParams,
+    headers: AutomationActionsModel.createAutomationActionsRunnerTeamAssociationHeaders,
+    body: AutomationActionsModel.createAutomationActionsRunnerTeamAssociationBody,
+    response: {
+      201: AutomationActionsModel.createAutomationActionsRunnerTeamAssociationResponse201,
+      400: AutomationActionsModel.createAutomationActionsRunnerTeamAssociationResponse400,
+      401: AutomationActionsModel.createAutomationActionsRunnerTeamAssociationResponse401,
+      402: AutomationActionsModel.createAutomationActionsRunnerTeamAssociationResponse402,
+      403: AutomationActionsModel.createAutomationActionsRunnerTeamAssociationResponse403,
+      404: AutomationActionsModel.createAutomationActionsRunnerTeamAssociationResponse404,
+      429: AutomationActionsModel.createAutomationActionsRunnerTeamAssociationResponse429,
+      500: AutomationActionsModel.createAutomationActionsRunnerTeamAssociationResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Associate a runner with a team',
+      description: 'Associate a runner with a team\n',
+      operationId: 'createAutomationActionsRunnerTeamAssociation',
+    },
+  })
+  .get('/automation_actions/runners/:id/teams/:team_id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationParams,
+    headers: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationHeaders,
+    response: {
+      200: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationResponse200,
+      400: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationResponse400,
+      401: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationResponse401,
+      402: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationResponse402,
+      403: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationResponse403,
+      404: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationResponse404,
+      429: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationResponse429,
+      500: AutomationActionsModel.getAutomationActionsRunnerTeamAssociationResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Get the details of a runner / team relation',
+      description: 'Gets the details of a runner / team relation',
+      operationId: 'getAutomationActionsRunnerTeamAssociation',
+    },
+  })
+  .delete('/automation_actions/runners/:id/teams/:team_id', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: AutomationActionsModel.deleteAutomationActionsRunnerTeamAssociationParams,
+    headers: AutomationActionsModel.deleteAutomationActionsRunnerTeamAssociationHeaders,
+    response: {
+      204: t.Void(),
+      400: AutomationActionsModel.deleteAutomationActionsRunnerTeamAssociationResponse400,
+      401: AutomationActionsModel.deleteAutomationActionsRunnerTeamAssociationResponse401,
+      402: AutomationActionsModel.deleteAutomationActionsRunnerTeamAssociationResponse402,
+      403: AutomationActionsModel.deleteAutomationActionsRunnerTeamAssociationResponse403,
+      404: AutomationActionsModel.deleteAutomationActionsRunnerTeamAssociationResponse404,
+      429: AutomationActionsModel.deleteAutomationActionsRunnerTeamAssociationResponse429,
+      500: AutomationActionsModel.deleteAutomationActionsRunnerTeamAssociationResponse500,
+    },
+    detail: {
+      tags: ['Automation Actions'],
+      summary: 'Disassociate a runner from a team',
+      description: 'Disassociates a runner from a team\n',
+      operationId: 'deleteAutomationActionsRunnerTeamAssociation',
+    },
+  })

@@ -1,0 +1,957 @@
+import { defineHandler } from 'hono/factory'
+import * as v from 'valibot'
+
+export const AuthConfirmIdentifierTypeSchema = v.literal('MOBILE')
+
+export type AuthConfirmIdentifierType = v.InferOutput<typeof AuthConfirmIdentifierTypeSchema>
+
+export const AuthConfirmIdentifierSchema = v.object({
+  type: AuthConfirmIdentifierTypeSchema,
+  value: v.pipe(v.string(), v.metadata({ examples: ['+919800083232'] })),
+})
+
+export type AuthConfirmIdentifier = v.InferOutput<typeof AuthConfirmIdentifierSchema>
+
+export const AuthenticationModeSchema = v.pipe(
+  v.picklist(['MOBILE_OTP', 'DIRECT', 'DEMOGRAPHICS', 'AADHAAR_OTP']),
+  v.description(
+    'Subjected to CM specific capability\n 1. MOBILE_OTP - for SMS OTP\n 2. DIRECT - for authentication directly with the patient. e.g. Mobile App, SMS\n 3. AADHAAR_OTP - for auth using OTP sent to Aadhaar number\n 4. DEMOGRAPHICS - for auth using demographic verification.\n',
+  ),
+)
+
+export type AuthenticationMode = v.InferOutput<typeof AuthenticationModeSchema>
+
+export const CareContextDefinitionSchema = v.object({
+  careContextReference: v.pipe(v.string(), v.metadata({ examples: ['Episode1'] })),
+  patientReference: v.pipe(v.string(), v.metadata({ examples: ['batman@tmh'] })),
+})
+
+export type CareContextDefinition = v.InferOutput<typeof CareContextDefinitionSchema>
+
+export const CareContextRepresentationSchema = v.object({
+  display: v.string(),
+  referenceNumber: v.string(),
+})
+
+export type CareContextRepresentation = v.InferOutput<typeof CareContextRepresentationSchema>
+
+export const ConsentAcknowledgementSchema = v.object({
+  consentId: v.pipe(v.string(), v.metadata({ examples: ['<consent-artefact-id>'] })),
+  status: v.picklist(['OK', 'UNKNOWN']),
+})
+
+export type ConsentAcknowledgement = v.InferOutput<typeof ConsentAcknowledgementSchema>
+
+export const TimestampSchemaSchema = v.pipe(
+  v.pipe(
+    v.string(),
+    v.regex(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ),
+  v.description('Date time format in UTC, includes miliseconds YYYY-MM-DDThh:mm:ss.vZ'),
+)
+
+export type TimestampSchema = v.InferOutput<typeof TimestampSchemaSchema>
+
+export const ConsentFetchRequestSchema = v.object({
+  consentId: v.string(),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  timestamp: TimestampSchemaSchema,
+})
+
+export type ConsentFetchRequest = v.InferOutput<typeof ConsentFetchRequestSchema>
+
+export const ConsentManagerPatientIDSchema = v.object({
+  id: v.pipe(v.string(), v.metadata({ examples: ['hinapatel79@ndhm'] })),
+})
+
+export type ConsentManagerPatientID = v.InferOutput<typeof ConsentManagerPatientIDSchema>
+
+export const HITypeEnumSchema = v.picklist([
+  'OPConsultation',
+  'Prescription',
+  'DischargeSummary',
+  'DiagnosticReport',
+])
+
+export type HITypeEnum = v.InferOutput<typeof HITypeEnumSchema>
+
+export const OrganizationRepresentationSchema = v.object({ id: v.string() })
+
+export type OrganizationRepresentation = v.InferOutput<typeof OrganizationRepresentationSchema>
+
+export const PermissionSchema = v.object({
+  accessMode: v.picklist(['VIEW', 'STORE', 'QUERY', 'STREAM']),
+  dataEraseAt: v.pipe(
+    v.string(),
+    v.regex(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ),
+  dateRange: v.object({
+    from: v.pipe(
+      v.string(),
+      v.regex(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ),
+    to: v.pipe(
+      v.string(),
+      v.regex(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ),
+  }),
+  frequency: v.partial(
+    v.object({
+      repeats: v.pipe(v.number(), v.integer()),
+      unit: v.picklist(['HOUR', 'WEEK', 'DAY', 'MONTH', 'YEAR']),
+      value: v.pipe(v.number(), v.integer()),
+    }),
+  ),
+})
+
+export type Permission = v.InferOutput<typeof PermissionSchema>
+
+export const UsePurposeSchema = v.object({
+  code: v.pipe(v.string(), v.description('From the fixed set, documented at refUri')),
+  refUri: v.optional(v.pipe(v.string(), v.url())),
+  text: v.string(),
+})
+
+export type UsePurpose = v.InferOutput<typeof UsePurposeSchema>
+
+export const RequesterSchema = v.object({
+  identifier: v.optional(
+    v.object({
+      system: v.optional(
+        v.pipe(v.string(), v.metadata({ examples: ['https://www.mciindia.org'] })),
+      ),
+      type: v.pipe(v.string(), v.metadata({ examples: ['REGNO'] })),
+      value: v.pipe(v.string(), v.metadata({ examples: ['MH1001'] })),
+    }),
+  ),
+  name: v.pipe(v.string(), v.metadata({ examples: ['Dr. Manju'] })),
+})
+
+export type Requester = v.InferOutput<typeof RequesterSchema>
+
+export const ConsentRequestSchema = v.object({
+  consent: v.pipe(
+    v.looseObject({
+      careContexts: v.optional(v.array(CareContextDefinitionSchema)),
+      hiTypes: v.array(HITypeEnumSchema),
+      hip: v.optional(v.intersect([OrganizationRepresentationSchema, v.any()])),
+      hiu: v.intersect([OrganizationRepresentationSchema, v.any()]),
+      patient: v.intersect([ConsentManagerPatientIDSchema, v.any()]),
+      permission: PermissionSchema,
+      purpose: UsePurposeSchema,
+      requester: RequesterSchema,
+    }),
+    v.check((input) => ['consentNotificationUrl'].every((key) => key in input)),
+  ),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request.'),
+    v.metadata({ examples: ['499a5a4a-7dda-4f20-9b67-e24589627061'] }),
+  ),
+  timestamp: TimestampSchemaSchema,
+})
+
+export type ConsentRequest = v.InferOutput<typeof ConsentRequestSchema>
+
+export const ConsentRequestStatusRequestSchema = v.object({
+  consentRequestId: v.string(),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  timestamp: TimestampSchemaSchema,
+})
+
+export type ConsentRequestStatusRequest = v.InferOutput<typeof ConsentRequestStatusRequestSchema>
+
+export const DateRangeSchema = v.object({
+  from: v.pipe(
+    v.string(),
+    v.regex(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ),
+  to: v.pipe(
+    v.string(),
+    v.regex(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ),
+})
+
+export type DateRange = v.InferOutput<typeof DateRangeSchema>
+
+export const ErrorSchema = v.object({
+  code: v.union([v.literal(1000), v.literal(10001)]),
+  message: v.string(),
+})
+
+export type Error = v.InferOutput<typeof ErrorSchema>
+
+export const ErrorResponseSchema = v.partial(v.object({ error: ErrorSchema }))
+
+export type ErrorResponse = v.InferOutput<typeof ErrorResponseSchema>
+
+export const RequestReferenceSchema = v.object({
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('the requestId that was passed'),
+  ),
+})
+
+export type RequestReference = v.InferOutput<typeof RequestReferenceSchema>
+
+export const HIPConsentNotificationResponseSchema = v.object({
+  acknowledgement: v.optional(ConsentAcknowledgementSchema),
+  error: v.optional(ErrorSchema),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  resp: RequestReferenceSchema,
+  timestamp: TimestampSchemaSchema,
+})
+
+export type HIPConsentNotificationResponse = v.InferOutput<
+  typeof HIPConsentNotificationResponseSchema
+>
+
+export const HIPHealthInformationRequestAcknowledgementSchema = v.object({
+  error: v.optional(ErrorSchema),
+  hiRequest: v.optional(
+    v.object({
+      sessionStatus: v.literal('ACKNOWLEDGED'),
+      transactionId: v.pipe(
+        v.string(),
+        v.regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      ),
+    }),
+  ),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  resp: RequestReferenceSchema,
+  timestamp: TimestampSchemaSchema,
+})
+
+export type HIPHealthInformationRequestAcknowledgement = v.InferOutput<
+  typeof HIPHealthInformationRequestAcknowledgementSchema
+>
+
+export const ConsentSchema = v.object({ id: v.string() })
+
+export type Consent = v.InferOutput<typeof ConsentSchema>
+
+export const KeyObjectSchema = v.object({
+  expiry: v.pipe(
+    v.string(),
+    v.regex(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ),
+  keyValue: v.string(),
+  parameters: v.pipe(v.string(), v.metadata({ examples: ['Curve25519/32byte random key'] })),
+})
+
+export type KeyObject = v.InferOutput<typeof KeyObjectSchema>
+
+export const KeyMaterialSchema = v.object({
+  cryptoAlg: v.pipe(v.string(), v.metadata({ examples: ['ECDH'] })),
+  curve: v.pipe(v.string(), v.metadata({ examples: ['Curve25519'] })),
+  dhPublicKey: KeyObjectSchema,
+  nonce: v.pipe(v.string(), v.metadata({ examples: ['3fa85f64-5717-4562-b3fc-2c963f66afa6'] })),
+})
+
+export type KeyMaterial = v.InferOutput<typeof KeyMaterialSchema>
+
+export const UuidSchemaSchema = v.pipe(
+  v.pipe(
+    v.string(),
+    v.regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  ),
+  v.metadata({ examples: ['a1s2c932-2f70-3ds3-a3b5-2sfd46b12a18d'] }),
+)
+
+export type UuidSchema = v.InferOutput<typeof UuidSchemaSchema>
+
+export const HIRequestSchema = v.object({
+  hiRequest: v.object({
+    consent: ConsentSchema,
+    dataPushUrl: v.string(),
+    dateRange: DateRangeSchema,
+    keyMaterial: KeyMaterialSchema,
+  }),
+  requestId: UuidSchemaSchema,
+  timestamp: TimestampSchemaSchema,
+})
+
+export type HIRequest = v.InferOutput<typeof HIRequestSchema>
+
+export const HIUConsentNotificationResponseSchema = v.object({
+  acknowledgement: v.optional(v.array(ConsentAcknowledgementSchema)),
+  error: v.optional(ErrorSchema),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  resp: RequestReferenceSchema,
+  timestamp: TimestampSchemaSchema,
+})
+
+export type HIUConsentNotificationResponse = v.InferOutput<
+  typeof HIUConsentNotificationResponseSchema
+>
+
+export const HIUSubscriptionNotificationAcknowledgmentSchema = v.object({
+  acknowledgement: v.optional(
+    v.object({
+      eventId: v.pipe(v.string(), v.metadata({ examples: ['subscription event Id'] })),
+      status: v.literal('OK'),
+    }),
+  ),
+  error: v.optional(ErrorSchema),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  resp: RequestReferenceSchema,
+  timestamp: TimestampSchemaSchema,
+})
+
+export type HIUSubscriptionNotificationAcknowledgment = v.InferOutput<
+  typeof HIUSubscriptionNotificationAcknowledgmentSchema
+>
+
+export const HIUSubscriptionRequestNotificationAcknowledgementSchema = v.object({
+  acknowledgement: v.optional(
+    v.object({
+      status: v.literal('OK'),
+      subscriptionRequestId: v.pipe(v.string(), v.metadata({ examples: ['subscription Id'] })),
+    }),
+  ),
+  error: v.optional(ErrorSchema),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  resp: RequestReferenceSchema,
+  timestamp: TimestampSchemaSchema,
+})
+
+export type HIUSubscriptionRequestNotificationAcknowledgement = v.InferOutput<
+  typeof HIUSubscriptionRequestNotificationAcknowledgementSchema
+>
+
+export const HealthInformationNotificationSchema = v.object({
+  notification: v.object({
+    consentId: UuidSchemaSchema,
+    doneAt: v.pipe(
+      v.string(),
+      v.regex(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ),
+    notifier: v.object({
+      id: v.pipe(v.string(), v.metadata({ examples: [100005] })),
+      type: v.picklist(['HIU', 'HIP']),
+    }),
+    statusNotification: v.object({
+      hipId: v.pipe(v.string(), v.metadata({ examples: ['max'] })),
+      sessionStatus: v.picklist(['TRANSFERRED', 'FAILED']),
+      statusResponses: v.optional(
+        v.array(
+          v.object({
+            careContextReference: v.string(),
+            description: v.optional(v.string()),
+            hiStatus: v.pipe(
+              v.picklist(['DELIVERED', 'OK', 'ERRORED']),
+              v.metadata({ examples: ['OK'] }),
+            ),
+          }),
+        ),
+      ),
+    }),
+    transactionId: UuidSchemaSchema,
+  }),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request.'),
+    v.metadata({ examples: ['499a5a4a-7dda-4f20-9b67-e24589627061'] }),
+  ),
+  timestamp: TimestampSchemaSchema,
+})
+
+export type HealthInformationNotification = v.InferOutput<
+  typeof HealthInformationNotificationSchema
+>
+
+export const HeartbeatResponseSchema = v.partial(
+  v.object({
+    error: ErrorSchema,
+    status: v.picklist(['UP', 'DOWN']),
+    timestamp: TimestampSchemaSchema,
+  }),
+)
+
+export type HeartbeatResponse = v.InferOutput<typeof HeartbeatResponseSchema>
+
+export const IdentifierTypeSchema = v.picklist(['MOBILE', 'MR'])
+
+export type IdentifierType = v.InferOutput<typeof IdentifierTypeSchema>
+
+export const IdentifierSchema = v.object({
+  type: IdentifierTypeSchema,
+  value: v.pipe(v.string(), v.metadata({ examples: ['+919800083232'] })),
+})
+
+export type Identifier = v.InferOutput<typeof IdentifierSchema>
+
+export const MetaSchema = v.object({
+  communicationExpiry: v.optional(
+    v.pipe(v.string(), v.metadata({ examples: ['2019-12-30T12:01:55Z'] })),
+  ),
+  communicationHint: v.optional(v.string()),
+  communicationMedium: v.picklist(['MOBILE', 'EMAIL']),
+})
+
+export type Meta = v.InferOutput<typeof MetaSchema>
+
+export const PatientGenderSchema = v.picklist(['M', 'F', 'O', 'U'])
+
+export type PatientGender = v.InferOutput<typeof PatientGenderSchema>
+
+export const PatientDemographicSchema = v.pipe(
+  v.object({
+    dateOfBirth: v.pipe(
+      v.string(),
+      v.description('date of birth in YYYY-MM-DD format.'),
+      v.metadata({ examples: ['1972-02-29'] }),
+    ),
+    gender: PatientGenderSchema,
+    identifier: v.optional(AuthConfirmIdentifierSchema),
+    name: v.pipe(v.string(), v.metadata({ examples: ['janki das'] })),
+  }),
+  v.description('Demographic details must be same as registered'),
+)
+
+export type PatientDemographic = v.InferOutput<typeof PatientDemographicSchema>
+
+export const PatientAuthConfirmRequestSchema = v.object({
+  credential: v.pipe(
+    v.partial(v.object({ authCode: v.string(), demographic: PatientDemographicSchema })),
+    v.description('note, demographic details are only required for demographic verfication.'),
+  ),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  timestamp: TimestampSchemaSchema,
+  transactionId: v.string(),
+})
+
+export type PatientAuthConfirmRequest = v.InferOutput<typeof PatientAuthConfirmRequestSchema>
+
+export const PatientAuthPurposeSchema = v.pipe(
+  v.picklist(['LINK', 'KYC', 'KYC_AND_LINK']),
+  v.description('what is the purpose of user auth'),
+)
+
+export type PatientAuthPurpose = v.InferOutput<typeof PatientAuthPurposeSchema>
+
+export const PatientAuthRequesterSchema = v.pipe(
+  v.object({
+    id: v.pipe(v.string(), v.metadata({ examples: [100005] })),
+    type: v.picklist(['HIP', 'HIU']),
+  }),
+  v.description('identification of requester'),
+)
+
+export type PatientAuthRequester = v.InferOutput<typeof PatientAuthRequesterSchema>
+
+export const PatientAuthInitRequestSchema = v.object({
+  query: v.object({
+    authMode: v.optional(AuthenticationModeSchema),
+    id: v.pipe(
+      v.string(),
+      v.description('id  of the patient understood by the CM'),
+      v.metadata({ examples: ['hinapatel@ndhm'] }),
+    ),
+    purpose: PatientAuthPurposeSchema,
+    requester: PatientAuthRequesterSchema,
+  }),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  timestamp: TimestampSchemaSchema,
+})
+
+export type PatientAuthInitRequest = v.InferOutput<typeof PatientAuthInitRequestSchema>
+
+export const PatientAuthModeQueryRequestSchema = v.object({
+  query: v.object({
+    id: v.pipe(v.string(), v.metadata({ examples: ['hinapatel79@ndhm'] })),
+    purpose: PatientAuthPurposeSchema,
+    requester: v.object({
+      id: v.pipe(v.string(), v.metadata({ examples: ['100005'] })),
+      type: v.picklist(['HIP', 'HIU']),
+    }),
+  }),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  timestamp: TimestampSchemaSchema,
+})
+
+export type PatientAuthModeQueryRequest = v.InferOutput<typeof PatientAuthModeQueryRequestSchema>
+
+export const PatientAuthNotificationAcknowledgementSchema = v.object({
+  acknowledgement: v.optional(v.object({ status: v.literal('OK') })),
+  error: v.optional(ErrorSchema),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  resp: RequestReferenceSchema,
+  timestamp: TimestampSchemaSchema,
+})
+
+export type PatientAuthNotificationAcknowledgement = v.InferOutput<
+  typeof PatientAuthNotificationAcknowledgementSchema
+>
+
+export const PatientCareContextLinkSchema = v.object({
+  accessToken: v.pipe(
+    v.string(),
+    v.description('AccessToken fetched in the user auth process for the purpose specified'),
+  ),
+  patient: v.object({
+    careContexts: v.array(CareContextRepresentationSchema),
+    display: v.string(),
+    referenceNumber: v.pipe(
+      v.string(),
+      v.description('patient reference id at HIP'),
+      v.metadata({ examples: ['TMH-PUID-001'] }),
+    ),
+  }),
+})
+
+export type PatientCareContextLink = v.InferOutput<typeof PatientCareContextLinkSchema>
+
+export const PatientCareContextLinkRequestSchema = v.object({
+  link: PatientCareContextLinkSchema,
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  timestamp: TimestampSchemaSchema,
+})
+
+export type PatientCareContextLinkRequest = v.InferOutput<
+  typeof PatientCareContextLinkRequestSchema
+>
+
+export const PatientRepresentationSchema = v.object({
+  careContexts: v.array(CareContextRepresentationSchema),
+  display: v.string(),
+  matchedBy: v.optional(v.array(IdentifierTypeSchema)),
+  referenceNumber: v.string(),
+})
+
+export type PatientRepresentation = v.InferOutput<typeof PatientRepresentationSchema>
+
+export const PatientDiscoveryResultSchema = v.object({
+  error: v.optional(ErrorSchema),
+  patient: v.optional(PatientRepresentationSchema),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  resp: RequestReferenceSchema,
+  timestamp: TimestampSchemaSchema,
+  transactionId: v.pipe(
+    v.string(),
+    v.regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  ),
+})
+
+export type PatientDiscoveryResult = v.InferOutput<typeof PatientDiscoveryResultSchema>
+
+export const PatientIdentificationRequestSchema = v.object({
+  query: v.object({
+    patient: v.object({ id: v.pipe(v.string(), v.metadata({ examples: ['hinapatel79@ndhm'] })) }),
+    requester: v.object({
+      id: v.pipe(v.string(), v.metadata({ examples: [100005] })),
+      type: v.picklist(['HIU', 'HIP']),
+    }),
+  }),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  timestamp: TimestampSchemaSchema,
+})
+
+export type PatientIdentificationRequest = v.InferOutput<typeof PatientIdentificationRequestSchema>
+
+export const PatientLinkReferenceResultSchema = v.object({
+  error: v.optional(ErrorSchema),
+  link: v.optional(
+    v.object({
+      authenticationType: v.picklist(['DIRECT', 'MEDIATED']),
+      meta: v.optional(MetaSchema),
+      referenceNumber: v.string(),
+    }),
+  ),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  resp: RequestReferenceSchema,
+  timestamp: TimestampSchemaSchema,
+  transactionId: UuidSchemaSchema,
+})
+
+export type PatientLinkReferenceResult = v.InferOutput<typeof PatientLinkReferenceResultSchema>
+
+export const PatientLinkResultSchema = v.object({
+  error: v.optional(ErrorSchema),
+  patient: v.optional(
+    v.object({
+      careContexts: v.array(CareContextRepresentationSchema),
+      display: v.string(),
+      referenceNumber: v.string(),
+    }),
+  ),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  resp: RequestReferenceSchema,
+  timestamp: TimestampSchemaSchema,
+})
+
+export type PatientLinkResult = v.InferOutput<typeof PatientLinkResultSchema>
+
+export const ShareProfileAcknowledgementSchema = v.object({
+  healthId: v.pipe(v.string(), v.metadata({ examples: ['<username>@<suffix>'] })),
+  status: v.picklist(['SUCCESS', 'FAILURE']),
+})
+
+export type ShareProfileAcknowledgement = v.InferOutput<typeof ShareProfileAcknowledgementSchema>
+
+export const ShareProfileResultSchema = v.object({
+  acknowledgement: ShareProfileAcknowledgementSchema,
+  error: v.optional(ErrorSchema),
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request'),
+    v.metadata({ examples: ['5f7a535d-a3fd-416b-b069-c97d021fbacd'] }),
+  ),
+  resp: RequestReferenceSchema,
+  timestamp: TimestampSchemaSchema,
+})
+
+export type ShareProfileResult = v.InferOutput<typeof ShareProfileResultSchema>
+
+export const SubscriptionCategorySchema = v.literal('LINK')
+
+export type SubscriptionCategory = v.InferOutput<typeof SubscriptionCategorySchema>
+
+export const SubscriptionPeriodSchema = v.object({
+  from: v.pipe(
+    v.string(),
+    v.regex(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ),
+  to: v.pipe(
+    v.string(),
+    v.regex(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+    ),
+  ),
+})
+
+export type SubscriptionPeriod = v.InferOutput<typeof SubscriptionPeriodSchema>
+
+export const SubscriptionRequestSchema = v.object({
+  requestId: v.pipe(
+    v.pipe(
+      v.string(),
+      v.regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    ),
+    v.description('a nonce, unique for each HTTP request.'),
+    v.metadata({ examples: ['499a5a4a-7dda-4f20-9b67-e24589627061'] }),
+  ),
+  subscription: v.object({
+    categories: v.array(SubscriptionCategorySchema),
+    hips: v.optional(v.array(OrganizationRepresentationSchema)),
+    hiu: OrganizationRepresentationSchema,
+    patient: ConsentManagerPatientIDSchema,
+    period: SubscriptionPeriodSchema,
+    purpose: UsePurposeSchema,
+  }),
+  timestamp: TimestampSchemaSchema,
+})
+
+export type SubscriptionRequest = v.InferOutput<typeof SubscriptionRequestSchema>
+
+export const ConsentIdParamsSchema = v.pipe(
+  v.string(),
+  v.regex(
+    /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+  ),
+)
+export const ConsentRequestIdParamsSchema = v.pipe(
+  v.string(),
+  v.regex(
+    /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+  ),
+)
+export const LinkRefNumberParamsSchema = UuidSchemaSchema
+export const AuthorizationParamsSchema = v.string()
+
+export const postV05CareContextsOnDiscoverHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: PatientDiscoveryResultSchema,
+})
+
+export const postV05ConsentRequestsInitHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: ConsentRequestSchema,
+})
+
+export const postV05ConsentRequestsStatusHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: ConsentRequestStatusRequestSchema,
+})
+
+export const postV05ConsentsFetchHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: ConsentFetchRequestSchema,
+})
+
+export const postV05ConsentsHipOnNotifyHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: HIPConsentNotificationResponseSchema,
+})
+
+export const postV05ConsentsHiuOnNotifyHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: HIUConsentNotificationResponseSchema,
+})
+
+export const postV05HealthInformationNotifyHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: HealthInformationNotificationSchema,
+})
+
+export const postV05HealthInformationOnRequestHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: HIPHealthInformationRequestAcknowledgementSchema,
+})
+
+export const postV05HealthInformationRequestHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: HIRequestSchema,
+})
+
+export const getV05HeartbeatHandler = defineHandler({ response: HeartbeatResponseSchema })
+
+export const postV05LinksLinkAddContextsHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: PatientCareContextLinkRequestSchema,
+})
+
+export const postV05LinksLinkOnConfirmHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: PatientLinkResultSchema,
+})
+
+export const postV05LinksLinkOnInitHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: PatientLinkReferenceResultSchema,
+})
+
+export const postV05PatientsFindHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: PatientIdentificationRequestSchema,
+})
+
+export const postV05PatientsProfileOnShareHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: ShareProfileResultSchema,
+})
+
+export const postV05SubscriptionRequestsCmInitHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: SubscriptionRequestSchema,
+})
+
+export const postV05SubscriptionRequestsHiuOnNotifyHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: HIUSubscriptionRequestNotificationAcknowledgementSchema,
+})
+
+export const postV05SubscriptionsHiuOnNotifyHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: HIUSubscriptionNotificationAcknowledgmentSchema,
+})
+
+export const postV05UsersAuthConfirmHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: PatientAuthConfirmRequestSchema,
+})
+
+export const postV05UsersAuthFetchModesHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: PatientAuthModeQueryRequestSchema,
+})
+
+export const postV05UsersAuthInitHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: PatientAuthInitRequestSchema,
+})
+
+export const postV05UsersAuthOnNotifyHandler = defineHandler({
+  header: v.object({ authorization: v.string() }),
+  json: PatientAuthNotificationAcknowledgementSchema,
+})

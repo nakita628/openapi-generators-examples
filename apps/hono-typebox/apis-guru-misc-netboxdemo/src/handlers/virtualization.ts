@@ -1,0 +1,803 @@
+import { Hono } from 'hono'
+import { tbValidator } from '@hono/typebox-validator'
+import { Type, Codec } from 'typebox'
+import {
+  ClusterGroupSchema,
+  ClusterTypeSchema,
+  WritableClusterSchema,
+  WritableVirtualMachineInterfaceSchema,
+  WritableVirtualMachineWithConfigContextSchema,
+} from '../components'
+
+export const virtualizationHandler = new Hono()
+  .get(
+    '/virtualization/cluster-groups/',
+    tbValidator(
+      'query',
+      Type.Object({
+        id: Type.Optional(Type.String()),
+        name: Type.Optional(Type.String()),
+        slug: Type.Optional(Type.String()),
+        description: Type.Optional(Type.String()),
+        q: Type.Optional(Type.String()),
+        id__n: Type.Optional(Type.String()),
+        id__lte: Type.Optional(Type.String()),
+        id__lt: Type.Optional(Type.String()),
+        id__gte: Type.Optional(Type.String()),
+        id__gt: Type.Optional(Type.String()),
+        name__n: Type.Optional(Type.String()),
+        name__ic: Type.Optional(Type.String()),
+        name__nic: Type.Optional(Type.String()),
+        name__iew: Type.Optional(Type.String()),
+        name__niew: Type.Optional(Type.String()),
+        name__isw: Type.Optional(Type.String()),
+        name__nisw: Type.Optional(Type.String()),
+        name__ie: Type.Optional(Type.String()),
+        name__nie: Type.Optional(Type.String()),
+        slug__n: Type.Optional(Type.String()),
+        slug__ic: Type.Optional(Type.String()),
+        slug__nic: Type.Optional(Type.String()),
+        slug__iew: Type.Optional(Type.String()),
+        slug__niew: Type.Optional(Type.String()),
+        slug__isw: Type.Optional(Type.String()),
+        slug__nisw: Type.Optional(Type.String()),
+        slug__ie: Type.Optional(Type.String()),
+        slug__nie: Type.Optional(Type.String()),
+        description__n: Type.Optional(Type.String()),
+        description__ic: Type.Optional(Type.String()),
+        description__nic: Type.Optional(Type.String()),
+        description__iew: Type.Optional(Type.String()),
+        description__niew: Type.Optional(Type.String()),
+        description__isw: Type.Optional(Type.String()),
+        description__nisw: Type.Optional(Type.String()),
+        description__ie: Type.Optional(Type.String()),
+        description__nie: Type.Optional(Type.String()),
+        limit: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        offset: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post('/virtualization/cluster-groups/', tbValidator('json', ClusterGroupSchema), (c) => { throw new Error('Not implemented') })
+  .get(
+    '/virtualization/cluster-groups/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/virtualization/cluster-groups/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator('json', ClusterGroupSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/virtualization/cluster-groups/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/virtualization/cluster-groups/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator('json', ClusterGroupSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/virtualization/cluster-types/',
+    tbValidator(
+      'query',
+      Type.Object({
+        id: Type.Optional(Type.String()),
+        name: Type.Optional(Type.String()),
+        slug: Type.Optional(Type.String()),
+        description: Type.Optional(Type.String()),
+        q: Type.Optional(Type.String()),
+        id__n: Type.Optional(Type.String()),
+        id__lte: Type.Optional(Type.String()),
+        id__lt: Type.Optional(Type.String()),
+        id__gte: Type.Optional(Type.String()),
+        id__gt: Type.Optional(Type.String()),
+        name__n: Type.Optional(Type.String()),
+        name__ic: Type.Optional(Type.String()),
+        name__nic: Type.Optional(Type.String()),
+        name__iew: Type.Optional(Type.String()),
+        name__niew: Type.Optional(Type.String()),
+        name__isw: Type.Optional(Type.String()),
+        name__nisw: Type.Optional(Type.String()),
+        name__ie: Type.Optional(Type.String()),
+        name__nie: Type.Optional(Type.String()),
+        slug__n: Type.Optional(Type.String()),
+        slug__ic: Type.Optional(Type.String()),
+        slug__nic: Type.Optional(Type.String()),
+        slug__iew: Type.Optional(Type.String()),
+        slug__niew: Type.Optional(Type.String()),
+        slug__isw: Type.Optional(Type.String()),
+        slug__nisw: Type.Optional(Type.String()),
+        slug__ie: Type.Optional(Type.String()),
+        slug__nie: Type.Optional(Type.String()),
+        description__n: Type.Optional(Type.String()),
+        description__ic: Type.Optional(Type.String()),
+        description__nic: Type.Optional(Type.String()),
+        description__iew: Type.Optional(Type.String()),
+        description__niew: Type.Optional(Type.String()),
+        description__isw: Type.Optional(Type.String()),
+        description__nisw: Type.Optional(Type.String()),
+        description__ie: Type.Optional(Type.String()),
+        description__nie: Type.Optional(Type.String()),
+        limit: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        offset: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post('/virtualization/cluster-types/', tbValidator('json', ClusterTypeSchema), (c) => { throw new Error('Not implemented') })
+  .get(
+    '/virtualization/cluster-types/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/virtualization/cluster-types/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator('json', ClusterTypeSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/virtualization/cluster-types/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/virtualization/cluster-types/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator('json', ClusterTypeSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/virtualization/clusters/',
+    tbValidator(
+      'query',
+      Type.Object({
+        id: Type.Optional(Type.String()),
+        name: Type.Optional(Type.String()),
+        tenant_group_id: Type.Optional(Type.String()),
+        tenant_group: Type.Optional(Type.String()),
+        tenant_id: Type.Optional(Type.String()),
+        tenant: Type.Optional(Type.String()),
+        created: Type.Optional(Type.String()),
+        created__gte: Type.Optional(Type.String()),
+        created__lte: Type.Optional(Type.String()),
+        last_updated: Type.Optional(Type.String()),
+        last_updated__gte: Type.Optional(Type.String()),
+        last_updated__lte: Type.Optional(Type.String()),
+        q: Type.Optional(Type.String()),
+        region_id: Type.Optional(Type.String()),
+        region: Type.Optional(Type.String()),
+        site_id: Type.Optional(Type.String()),
+        site: Type.Optional(Type.String()),
+        group_id: Type.Optional(Type.String()),
+        group: Type.Optional(Type.String()),
+        type_id: Type.Optional(Type.String()),
+        type: Type.Optional(Type.String()),
+        tag: Type.Optional(Type.String()),
+        id__n: Type.Optional(Type.String()),
+        id__lte: Type.Optional(Type.String()),
+        id__lt: Type.Optional(Type.String()),
+        id__gte: Type.Optional(Type.String()),
+        id__gt: Type.Optional(Type.String()),
+        name__n: Type.Optional(Type.String()),
+        name__ic: Type.Optional(Type.String()),
+        name__nic: Type.Optional(Type.String()),
+        name__iew: Type.Optional(Type.String()),
+        name__niew: Type.Optional(Type.String()),
+        name__isw: Type.Optional(Type.String()),
+        name__nisw: Type.Optional(Type.String()),
+        name__ie: Type.Optional(Type.String()),
+        name__nie: Type.Optional(Type.String()),
+        tenant_group_id__n: Type.Optional(Type.String()),
+        tenant_group__n: Type.Optional(Type.String()),
+        tenant_id__n: Type.Optional(Type.String()),
+        tenant__n: Type.Optional(Type.String()),
+        region_id__n: Type.Optional(Type.String()),
+        region__n: Type.Optional(Type.String()),
+        site_id__n: Type.Optional(Type.String()),
+        site__n: Type.Optional(Type.String()),
+        group_id__n: Type.Optional(Type.String()),
+        group__n: Type.Optional(Type.String()),
+        type_id__n: Type.Optional(Type.String()),
+        type__n: Type.Optional(Type.String()),
+        tag__n: Type.Optional(Type.String()),
+        limit: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        offset: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post('/virtualization/clusters/', tbValidator('json', WritableClusterSchema), (c) => { throw new Error('Not implemented') })
+  .get(
+    '/virtualization/clusters/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/virtualization/clusters/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator('json', WritableClusterSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/virtualization/clusters/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/virtualization/clusters/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator('json', WritableClusterSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/virtualization/interfaces/',
+    tbValidator(
+      'query',
+      Type.Object({
+        id: Type.Optional(Type.String()),
+        name: Type.Optional(Type.String()),
+        enabled: Type.Optional(Type.String()),
+        mtu: Type.Optional(Type.String()),
+        q: Type.Optional(Type.String()),
+        virtual_machine_id: Type.Optional(Type.String()),
+        virtual_machine: Type.Optional(Type.String()),
+        mac_address: Type.Optional(Type.String()),
+        id__n: Type.Optional(Type.String()),
+        id__lte: Type.Optional(Type.String()),
+        id__lt: Type.Optional(Type.String()),
+        id__gte: Type.Optional(Type.String()),
+        id__gt: Type.Optional(Type.String()),
+        name__n: Type.Optional(Type.String()),
+        name__ic: Type.Optional(Type.String()),
+        name__nic: Type.Optional(Type.String()),
+        name__iew: Type.Optional(Type.String()),
+        name__niew: Type.Optional(Type.String()),
+        name__isw: Type.Optional(Type.String()),
+        name__nisw: Type.Optional(Type.String()),
+        name__ie: Type.Optional(Type.String()),
+        name__nie: Type.Optional(Type.String()),
+        mtu__n: Type.Optional(Type.String()),
+        mtu__lte: Type.Optional(Type.String()),
+        mtu__lt: Type.Optional(Type.String()),
+        mtu__gte: Type.Optional(Type.String()),
+        mtu__gt: Type.Optional(Type.String()),
+        virtual_machine_id__n: Type.Optional(Type.String()),
+        virtual_machine__n: Type.Optional(Type.String()),
+        mac_address__n: Type.Optional(Type.String()),
+        mac_address__ic: Type.Optional(Type.String()),
+        mac_address__nic: Type.Optional(Type.String()),
+        mac_address__iew: Type.Optional(Type.String()),
+        mac_address__niew: Type.Optional(Type.String()),
+        mac_address__isw: Type.Optional(Type.String()),
+        mac_address__nisw: Type.Optional(Type.String()),
+        mac_address__ie: Type.Optional(Type.String()),
+        mac_address__nie: Type.Optional(Type.String()),
+        limit: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        offset: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/virtualization/interfaces/',
+    tbValidator('json', WritableVirtualMachineInterfaceSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/virtualization/interfaces/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/virtualization/interfaces/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator('json', WritableVirtualMachineInterfaceSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/virtualization/interfaces/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/virtualization/interfaces/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator('json', WritableVirtualMachineInterfaceSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/virtualization/virtual-machines/',
+    tbValidator(
+      'query',
+      Type.Object({
+        id: Type.Optional(Type.String()),
+        name: Type.Optional(Type.String()),
+        cluster: Type.Optional(Type.String()),
+        vcpus: Type.Optional(Type.String()),
+        memory: Type.Optional(Type.String()),
+        disk: Type.Optional(Type.String()),
+        local_context_data: Type.Optional(Type.String()),
+        tenant_group_id: Type.Optional(Type.String()),
+        tenant_group: Type.Optional(Type.String()),
+        tenant_id: Type.Optional(Type.String()),
+        tenant: Type.Optional(Type.String()),
+        created: Type.Optional(Type.String()),
+        created__gte: Type.Optional(Type.String()),
+        created__lte: Type.Optional(Type.String()),
+        last_updated: Type.Optional(Type.String()),
+        last_updated__gte: Type.Optional(Type.String()),
+        last_updated__lte: Type.Optional(Type.String()),
+        q: Type.Optional(Type.String()),
+        status: Type.Optional(Type.String()),
+        cluster_group_id: Type.Optional(Type.String()),
+        cluster_group: Type.Optional(Type.String()),
+        cluster_type_id: Type.Optional(Type.String()),
+        cluster_type: Type.Optional(Type.String()),
+        cluster_id: Type.Optional(Type.String()),
+        region_id: Type.Optional(Type.String()),
+        region: Type.Optional(Type.String()),
+        site_id: Type.Optional(Type.String()),
+        site: Type.Optional(Type.String()),
+        role_id: Type.Optional(Type.String()),
+        role: Type.Optional(Type.String()),
+        platform_id: Type.Optional(Type.String()),
+        platform: Type.Optional(Type.String()),
+        mac_address: Type.Optional(Type.String()),
+        tag: Type.Optional(Type.String()),
+        id__n: Type.Optional(Type.String()),
+        id__lte: Type.Optional(Type.String()),
+        id__lt: Type.Optional(Type.String()),
+        id__gte: Type.Optional(Type.String()),
+        id__gt: Type.Optional(Type.String()),
+        name__n: Type.Optional(Type.String()),
+        name__ic: Type.Optional(Type.String()),
+        name__nic: Type.Optional(Type.String()),
+        name__iew: Type.Optional(Type.String()),
+        name__niew: Type.Optional(Type.String()),
+        name__isw: Type.Optional(Type.String()),
+        name__nisw: Type.Optional(Type.String()),
+        name__ie: Type.Optional(Type.String()),
+        name__nie: Type.Optional(Type.String()),
+        cluster__n: Type.Optional(Type.String()),
+        vcpus__n: Type.Optional(Type.String()),
+        vcpus__lte: Type.Optional(Type.String()),
+        vcpus__lt: Type.Optional(Type.String()),
+        vcpus__gte: Type.Optional(Type.String()),
+        vcpus__gt: Type.Optional(Type.String()),
+        memory__n: Type.Optional(Type.String()),
+        memory__lte: Type.Optional(Type.String()),
+        memory__lt: Type.Optional(Type.String()),
+        memory__gte: Type.Optional(Type.String()),
+        memory__gt: Type.Optional(Type.String()),
+        disk__n: Type.Optional(Type.String()),
+        disk__lte: Type.Optional(Type.String()),
+        disk__lt: Type.Optional(Type.String()),
+        disk__gte: Type.Optional(Type.String()),
+        disk__gt: Type.Optional(Type.String()),
+        tenant_group_id__n: Type.Optional(Type.String()),
+        tenant_group__n: Type.Optional(Type.String()),
+        tenant_id__n: Type.Optional(Type.String()),
+        tenant__n: Type.Optional(Type.String()),
+        status__n: Type.Optional(Type.String()),
+        cluster_group_id__n: Type.Optional(Type.String()),
+        cluster_group__n: Type.Optional(Type.String()),
+        cluster_type_id__n: Type.Optional(Type.String()),
+        cluster_type__n: Type.Optional(Type.String()),
+        cluster_id__n: Type.Optional(Type.String()),
+        region_id__n: Type.Optional(Type.String()),
+        region__n: Type.Optional(Type.String()),
+        site_id__n: Type.Optional(Type.String()),
+        site__n: Type.Optional(Type.String()),
+        role_id__n: Type.Optional(Type.String()),
+        role__n: Type.Optional(Type.String()),
+        platform_id__n: Type.Optional(Type.String()),
+        platform__n: Type.Optional(Type.String()),
+        mac_address__n: Type.Optional(Type.String()),
+        mac_address__ic: Type.Optional(Type.String()),
+        mac_address__nic: Type.Optional(Type.String()),
+        mac_address__iew: Type.Optional(Type.String()),
+        mac_address__niew: Type.Optional(Type.String()),
+        mac_address__isw: Type.Optional(Type.String()),
+        mac_address__nisw: Type.Optional(Type.String()),
+        mac_address__ie: Type.Optional(Type.String()),
+        mac_address__nie: Type.Optional(Type.String()),
+        tag__n: Type.Optional(Type.String()),
+        limit: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        offset: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/virtualization/virtual-machines/',
+    tbValidator('json', WritableVirtualMachineWithConfigContextSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/virtualization/virtual-machines/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/virtualization/virtual-machines/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator('json', WritableVirtualMachineWithConfigContextSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/virtualization/virtual-machines/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/virtualization/virtual-machines/:id/',
+    tbValidator(
+      'param',
+      Type.Object({
+        id: Codec(
+          Type.Refine(
+            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+            (value) => Number.isSafeInteger(Number(value)),
+            () => 'must be a safe integer',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    tbValidator('json', WritableVirtualMachineWithConfigContextSchema),
+    (c) => { throw new Error('Not implemented') },
+  )

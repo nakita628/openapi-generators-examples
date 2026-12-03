@@ -1,0 +1,72 @@
+import { Elysia } from 'elysia'
+import {
+  AttributeMapSchema,
+  AttributeValueSchema,
+  CreateSamplingRuleResultSchema,
+  FixedRateSchema,
+  HTTPMethodSchema,
+  HostSchema,
+  InvalidRequestExceptionSchema,
+  PrioritySchema,
+  ReservoirSizeSchema,
+  ResourceARNSchema,
+  RuleLimitExceededExceptionSchema,
+  RuleNameSchema,
+  SamplingRuleSchema,
+  SamplingRuleRecordSchema,
+  ServiceNameSchema,
+  ServiceTypeSchema,
+  StringSchema,
+  TagSchema,
+  TagKeySchema,
+  TagValueSchema,
+  ThrottledExceptionSchema,
+  TimestampSchema,
+  URLPathSchema,
+  VersionSchema,
+} from '../../components/schemas'
+import { CreatesamplingruleModel } from './model'
+
+export const createsamplingrule = new Elysia()
+  .model({
+    AttributeMap: AttributeMapSchema,
+    AttributeValue: AttributeValueSchema,
+    CreateSamplingRuleResult: CreateSamplingRuleResultSchema,
+    FixedRate: FixedRateSchema,
+    HTTPMethod: HTTPMethodSchema,
+    Host: HostSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    Priority: PrioritySchema,
+    ReservoirSize: ReservoirSizeSchema,
+    ResourceARN: ResourceARNSchema,
+    RuleLimitExceededException: RuleLimitExceededExceptionSchema,
+    RuleName: RuleNameSchema,
+    SamplingRule: SamplingRuleSchema,
+    SamplingRuleRecord: SamplingRuleRecordSchema,
+    ServiceName: ServiceNameSchema,
+    ServiceType: ServiceTypeSchema,
+    String: StringSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagValue: TagValueSchema,
+    ThrottledException: ThrottledExceptionSchema,
+    Timestamp: TimestampSchema,
+    URLPath: URLPathSchema,
+    Version: VersionSchema,
+  })
+  .post('/CreateSamplingRule', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: CreatesamplingruleModel.CreateSamplingRuleHeaders,
+    body: CreatesamplingruleModel.CreateSamplingRuleBody,
+    response: {
+      200: 'CreateSamplingRuleResult',
+      480: 'InvalidRequestException',
+      481: 'ThrottledException',
+      482: 'RuleLimitExceededException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Creates a rule to control sampling behavior for instrumented applications. Services retrieve rules with <a href="https://docs.aws.amazon.com/xray/latest/api/API_GetSamplingRules.html">GetSamplingRules</a>, and evaluate each rule in ascending order of <i>priority</i> for each request. If a rule matches, the service records a trace, borrowing it from the reservoir size. After 10 seconds, the service reports back to X-Ray with <a href="https://docs.aws.amazon.com/xray/latest/api/API_GetSamplingTargets.html">GetSamplingTargets</a> to get updated versions of each in-use rule. The updated rule contains a trace quota that the service can use instead of borrowing from the reservoir.',
+      operationId: 'CreateSamplingRule',
+    },
+  })

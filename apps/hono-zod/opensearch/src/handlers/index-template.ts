@@ -1,0 +1,377 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as z from 'zod'
+import {
+  CommonDurationSchema,
+  CommonIndicesSchema,
+  CommonMetadataSchema,
+  CommonNameSchema,
+  CommonVersionNumberSchema,
+  IndicesCommonIndexTemplateSchema,
+  IndicesCommonIndexTemplateDataStreamConfigurationSchema,
+  IndicesPutIndexTemplateIndexTemplateMappingSchema,
+} from '../components'
+
+export const indexTemplateHandler = new Hono()
+  .get(
+    '/_index_template',
+    sValidator(
+      'query',
+      z.object({
+        cluster_manager_timeout: CommonDurationSchema.exactOptional(),
+        flat_settings: z.stringbool().default(false).exactOptional(),
+        local: z.stringbool().default(false).exactOptional(),
+        master_timeout: CommonDurationSchema.exactOptional(),
+        pretty: z.stringbool().default(false).exactOptional(),
+        human: z.stringbool().default(false).exactOptional(),
+        error_trace: z.stringbool().default(false).exactOptional(),
+        source: z.string().exactOptional(),
+        filter_path: z
+          .union([
+            z.string(),
+            z.preprocess(
+              (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+              z.array(z.string()),
+            ),
+          ])
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/_index_template/_simulate',
+    sValidator(
+      'query',
+      z.object({
+        cause: z
+          .string()
+          .default('false')
+          .meta({
+            description:
+              'User defined reason for dry-run creating the new template for simulation purposes.',
+          })
+          .exactOptional(),
+        cluster_manager_timeout: CommonDurationSchema.exactOptional(),
+        create: z.stringbool().default(false).exactOptional(),
+        master_timeout: CommonDurationSchema.exactOptional(),
+        pretty: z.stringbool().default(false).exactOptional(),
+        human: z.stringbool().default(false).exactOptional(),
+        error_trace: z.stringbool().default(false).exactOptional(),
+        source: z.string().exactOptional(),
+        filter_path: z
+          .union([
+            z.string(),
+            z.preprocess(
+              (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+              z.array(z.string()),
+            ),
+          ])
+          .exactOptional(),
+      }),
+    ),
+    sValidator('json', IndicesCommonIndexTemplateSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/_index_template/_simulate_index/:name',
+    sValidator('param', z.object({ name: CommonNameSchema })),
+    sValidator(
+      'query',
+      z.object({
+        cluster_manager_timeout: CommonDurationSchema.exactOptional(),
+        master_timeout: CommonDurationSchema.exactOptional(),
+        pretty: z.stringbool().default(false).exactOptional(),
+        human: z.stringbool().default(false).exactOptional(),
+        error_trace: z.stringbool().default(false).exactOptional(),
+        source: z.string().exactOptional(),
+        filter_path: z
+          .union([
+            z.string(),
+            z.preprocess(
+              (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+              z.array(z.string()),
+            ),
+          ])
+          .exactOptional(),
+      }),
+    ),
+    sValidator(
+      'json',
+      z
+        .object({
+          allow_auto_create: z
+            .boolean()
+            .meta({
+              description:
+                'This setting overrides the value of the `action.auto_create_index` cluster setting.\nIf set to `true` in a template, then indexes can be automatically created using that template even if auto-creation of indexes is disabled using `actions.auto_create_index`.\nIf set to `false`, then indexes or data streams matching the template must always be explicitly created, and may never be automatically created.',
+            })
+            .exactOptional(),
+          index_patterns: CommonIndicesSchema.exactOptional(),
+          composed_of: z
+            .array(CommonNameSchema)
+            .meta({
+              description:
+                'An ordered list of component template names.\nComponent templates are merged in the order specified, meaning that the last component template specified has the highest precedence.',
+            })
+            .exactOptional(),
+          template: IndicesPutIndexTemplateIndexTemplateMappingSchema.exactOptional(),
+          data_stream: IndicesCommonIndexTemplateDataStreamConfigurationSchema.exactOptional(),
+          priority: z
+            .int()
+            .meta({
+              description:
+                'Priority to determine index template precedence when a new data stream or index is created.\nThe index template with the highest priority is chosen.\nIf no priority is specified the template is treated as though it is of priority 0 (lowest priority).\nThis number is not automatically generated by OpenSearch.',
+            })
+            .exactOptional(),
+          version: CommonVersionNumberSchema.exactOptional(),
+          _meta: CommonMetadataSchema.exactOptional(),
+        })
+        .meta({
+          description:
+            'New index template definition, which will be included in the simulation, as if it already exists in the system',
+        }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/_index_template/_simulate/:name',
+    sValidator('param', z.object({ name: CommonNameSchema })),
+    sValidator(
+      'query',
+      z.object({
+        cause: z
+          .string()
+          .default('false')
+          .meta({
+            description:
+              'User defined reason for dry-run creating the new template for simulation purposes.',
+          })
+          .exactOptional(),
+        cluster_manager_timeout: CommonDurationSchema.exactOptional(),
+        create: z.stringbool().default(false).exactOptional(),
+        master_timeout: CommonDurationSchema.exactOptional(),
+        pretty: z.stringbool().default(false).exactOptional(),
+        human: z.stringbool().default(false).exactOptional(),
+        error_trace: z.stringbool().default(false).exactOptional(),
+        source: z.string().exactOptional(),
+        filter_path: z
+          .union([
+            z.string(),
+            z.preprocess(
+              (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+              z.array(z.string()),
+            ),
+          ])
+          .exactOptional(),
+      }),
+    ),
+    sValidator('json', IndicesCommonIndexTemplateSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/_index_template/:name',
+    sValidator('param', z.object({ name: CommonNameSchema })),
+    sValidator(
+      'query',
+      z.object({
+        cluster_manager_timeout: CommonDurationSchema.exactOptional(),
+        flat_settings: z.stringbool().default(false).exactOptional(),
+        local: z.stringbool().default(false).exactOptional(),
+        master_timeout: CommonDurationSchema.exactOptional(),
+        pretty: z.stringbool().default(false).exactOptional(),
+        human: z.stringbool().default(false).exactOptional(),
+        error_trace: z.stringbool().default(false).exactOptional(),
+        source: z.string().exactOptional(),
+        filter_path: z
+          .union([
+            z.string(),
+            z.preprocess(
+              (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+              z.array(z.string()),
+            ),
+          ])
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/_index_template/:name',
+    sValidator('param', z.object({ name: CommonNameSchema })),
+    sValidator(
+      'query',
+      z.object({
+        cause: z
+          .string()
+          .default('false')
+          .meta({ description: 'User defined reason for creating/updating the index template.' })
+          .exactOptional(),
+        cluster_manager_timeout: CommonDurationSchema.exactOptional(),
+        create: z.stringbool().default(false).exactOptional(),
+        master_timeout: CommonDurationSchema.exactOptional(),
+        pretty: z.stringbool().default(false).exactOptional(),
+        human: z.stringbool().default(false).exactOptional(),
+        error_trace: z.stringbool().default(false).exactOptional(),
+        source: z.string().exactOptional(),
+        filter_path: z
+          .union([
+            z.string(),
+            z.preprocess(
+              (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+              z.array(z.string()),
+            ),
+          ])
+          .exactOptional(),
+      }),
+    ),
+    sValidator(
+      'json',
+      z
+        .object({
+          index_patterns: CommonIndicesSchema.exactOptional(),
+          composed_of: z
+            .array(CommonNameSchema)
+            .meta({
+              description:
+                'An ordered list of component template names.\nComponent templates are merged in the order specified, meaning that the last component template specified has the highest precedence.',
+            })
+            .exactOptional(),
+          template: IndicesPutIndexTemplateIndexTemplateMappingSchema.exactOptional(),
+          data_stream: IndicesCommonIndexTemplateDataStreamConfigurationSchema.exactOptional(),
+          priority: z
+            .int()
+            .meta({
+              description:
+                'Priority to determine index template precedence when a new data stream or index is created.\nThe index template with the highest priority is chosen.\nIf no priority is specified the template is treated as though it is of priority 0 (lowest priority).\nThis number is not automatically generated by OpenSearch.',
+            })
+            .exactOptional(),
+          version: CommonVersionNumberSchema.exactOptional(),
+          _meta: CommonMetadataSchema.exactOptional(),
+        })
+        .meta({ description: 'The template definition' }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/_index_template/:name',
+    sValidator('param', z.object({ name: CommonNameSchema })),
+    sValidator(
+      'query',
+      z.object({
+        cause: z
+          .string()
+          .default('false')
+          .meta({ description: 'User defined reason for creating/updating the index template.' })
+          .exactOptional(),
+        cluster_manager_timeout: CommonDurationSchema.exactOptional(),
+        create: z.stringbool().default(false).exactOptional(),
+        master_timeout: CommonDurationSchema.exactOptional(),
+        pretty: z.stringbool().default(false).exactOptional(),
+        human: z.stringbool().default(false).exactOptional(),
+        error_trace: z.stringbool().default(false).exactOptional(),
+        source: z.string().exactOptional(),
+        filter_path: z
+          .union([
+            z.string(),
+            z.preprocess(
+              (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+              z.array(z.string()),
+            ),
+          ])
+          .exactOptional(),
+      }),
+    ),
+    sValidator(
+      'json',
+      z
+        .object({
+          index_patterns: CommonIndicesSchema.exactOptional(),
+          composed_of: z
+            .array(CommonNameSchema)
+            .meta({
+              description:
+                'An ordered list of component template names.\nComponent templates are merged in the order specified, meaning that the last component template specified has the highest precedence.',
+            })
+            .exactOptional(),
+          template: IndicesPutIndexTemplateIndexTemplateMappingSchema.exactOptional(),
+          data_stream: IndicesCommonIndexTemplateDataStreamConfigurationSchema.exactOptional(),
+          priority: z
+            .int()
+            .meta({
+              description:
+                'Priority to determine index template precedence when a new data stream or index is created.\nThe index template with the highest priority is chosen.\nIf no priority is specified the template is treated as though it is of priority 0 (lowest priority).\nThis number is not automatically generated by OpenSearch.',
+            })
+            .exactOptional(),
+          version: CommonVersionNumberSchema.exactOptional(),
+          _meta: CommonMetadataSchema.exactOptional(),
+        })
+        .meta({ description: 'The template definition' }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/_index_template/:name',
+    sValidator('param', z.object({ name: CommonNameSchema })),
+    sValidator(
+      'query',
+      z.object({
+        cluster_manager_timeout: CommonDurationSchema.exactOptional(),
+        master_timeout: CommonDurationSchema.exactOptional(),
+        timeout: CommonDurationSchema.exactOptional(),
+        pretty: z.stringbool().default(false).exactOptional(),
+        human: z.stringbool().default(false).exactOptional(),
+        error_trace: z.stringbool().default(false).exactOptional(),
+        source: z.string().exactOptional(),
+        filter_path: z
+          .union([
+            z.string(),
+            z.preprocess(
+              (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+              z.array(z.string()),
+            ),
+          ])
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .on(
+    'HEAD',
+    '/_index_template/:name',
+    sValidator('param', z.object({ name: CommonNameSchema })),
+    sValidator(
+      'query',
+      z.object({
+        cluster_manager_timeout: CommonDurationSchema.exactOptional(),
+        flat_settings: z
+          .stringbool()
+          .default(false)
+          .meta({ description: 'Return settings in flat format.' })
+          .exactOptional(),
+        local: z
+          .stringbool()
+          .default(false)
+          .meta({
+            description:
+              'Return local information, do not retrieve the state from cluster-manager node.',
+          })
+          .exactOptional(),
+        master_timeout: CommonDurationSchema.exactOptional(),
+        pretty: z.stringbool().default(false).exactOptional(),
+        human: z.stringbool().default(false).exactOptional(),
+        error_trace: z.stringbool().default(false).exactOptional(),
+        source: z.string().exactOptional(),
+        filter_path: z
+          .union([
+            z.string(),
+            z.preprocess(
+              (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+              z.array(z.string()),
+            ),
+          ])
+          .exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

@@ -1,0 +1,263 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Schema } from 'effect'
+import {
+  CompleteSnapshotResponseSchema,
+  GetSnapshotBlockResponseSchema,
+  ListChangedBlocksResponseSchema,
+  ListSnapshotBlocksResponseSchema,
+  PutSnapshotBlockResponseSchema,
+  StartSnapshotResponseSchema,
+  TagSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const snapshotsRouter = t.router({
+  postSnapshotsCompletionSnapshotIdXAmzChangedBlocksCount: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          snapshotId: Schema.String.check(
+            Schema.isPattern(/^snap-[0-9a-f]+$/),
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 64, {
+              expected: 'a string of at most 64 characters',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(CompleteSnapshotResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getSnapshotsSnapshotIdBlocksBlockIndexBlockToken: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          snapshotId: Schema.String.check(
+            Schema.isPattern(/^snap-[0-9a-f]+$/),
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 64, {
+              expected: 'a string of at most 64 characters',
+            }),
+          ),
+          blockIndex: Schema.Number.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
+          blockToken: Schema.String.check(
+            Schema.isPattern(/^[A-Za-z0-9+\/=]+$/),
+            Schema.makeFilter((input) => [...input].length <= 256, {
+              expected: 'a string of at most 256 characters',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(GetSnapshotBlockResponseSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getSnapshotsSecondSnapshotIdChangedblocks: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          firstSnapshotId: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^snap-[0-9a-f]+$/),
+              Schema.makeFilter((input) => [...input].length >= 1, {
+                expected: 'a string of at least 1 character',
+              }),
+              Schema.makeFilter((input) => [...input].length <= 64, {
+                expected: 'a string of at most 64 characters',
+              }),
+            ),
+          ),
+          secondSnapshotId: Schema.String.check(
+            Schema.isPattern(/^snap-[0-9a-f]+$/),
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 64, {
+              expected: 'a string of at most 64 characters',
+            }),
+          ),
+          pageToken: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^[A-Za-z0-9+\/=]+$/),
+              Schema.makeFilter((input) => [...input].length <= 256, {
+                expected: 'a string of at most 256 characters',
+              }),
+            ),
+          ),
+          maxResults: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(100),
+              Schema.isLessThanOrEqualTo(10000),
+            ),
+          ),
+          startingBlockIndex: Schema.optionalKey(
+            Schema.Number.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
+          ),
+          MaxResults: Schema.optionalKey(Schema.String),
+          NextToken: Schema.optionalKey(Schema.String),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(ListChangedBlocksResponseSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getSnapshotsSnapshotIdBlocks: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          snapshotId: Schema.String.check(
+            Schema.isPattern(/^snap-[0-9a-f]+$/),
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 64, {
+              expected: 'a string of at most 64 characters',
+            }),
+          ),
+          pageToken: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^[A-Za-z0-9+\/=]+$/),
+              Schema.makeFilter((input) => [...input].length <= 256, {
+                expected: 'a string of at most 256 characters',
+              }),
+            ),
+          ),
+          maxResults: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(100),
+              Schema.isLessThanOrEqualTo(10000),
+            ),
+          ),
+          startingBlockIndex: Schema.optionalKey(
+            Schema.Number.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
+          ),
+          MaxResults: Schema.optionalKey(Schema.String),
+          NextToken: Schema.optionalKey(Schema.String),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(ListSnapshotBlocksResponseSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  putSnapshotsSnapshotIdBlocksBlockIndexXAmzDataLengthXAmzChecksumXAmzChecksumAlgorithm: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          snapshotId: Schema.String.check(
+            Schema.isPattern(/^snap-[0-9a-f]+$/),
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 64, {
+              expected: 'a string of at most 64 characters',
+            }),
+          ),
+          blockIndex: Schema.Number.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(0)),
+          BlockData: Schema.String.annotate({
+            description:
+              '<p>The data to write to the block.</p> <p>The block data is not signed as part of the Signature Version 4 signing process. As a result, you must generate and provide a Base64-encoded SHA256 checksum for the block data using the <b>x-amz-Checksum</b> header. Also, you must specify the checksum algorithm using the <b>x-amz-Checksum-Algorithm</b> header. The checksum that you provide is part of the Signature Version 4 signing process. It is validated against a checksum generated by Amazon EBS to ensure the validity and authenticity of the data. If the checksums do not correspond, the request fails. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-accessing-snapshot.html#ebsapis-using-checksums"> Using checksums with the EBS direct APIs</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p>',
+          }),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(PutSnapshotBlockResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postSnapshots: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          VolumeSize: Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(1),
+          ).annotate({
+            description:
+              'The size of the volume, in GiB. The maximum size is <code>65536</code> GiB (64 TiB).',
+          }),
+          ParentSnapshotId: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^snap-[0-9a-f]+$/),
+              Schema.makeFilter((input) => [...input].length >= 1, {
+                expected: 'a string of at least 1 character',
+              }),
+              Schema.makeFilter((input) => [...input].length <= 64, {
+                expected: 'a string of at most 64 characters',
+              }),
+            ).annotate({
+              description:
+                '<p>The ID of the parent snapshot. If there is no parent snapshot, or if you are creating the first snapshot for an on-premises volume, omit this parameter.</p> <p>You can\'t specify <b>ParentSnapshotId</b> and <b>Encrypted</b> in the same request. If you specify both parameters, the request fails with <code>ValidationException</code>.</p> <p>The encryption status of the snapshot depends on the values that you specify for <b>Encrypted</b>, <b>KmsKeyArn</b>, and <b>ParentSnapshotId</b>, and whether your Amazon Web Services account is enabled for <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html#encryption-by-default"> encryption by default</a>. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebsapis-using-encryption.html"> Using encryption</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p> <important> <p>If you specify an encrypted parent snapshot, you must have permission to use the KMS key that was used to encrypt the parent snapshot. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebsapi-permissions.html#ebsapi-kms-permissions"> Permissions to use Key Management Service keys</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p> </important>',
+            }),
+          ),
+          Tags: Schema.optionalKey(
+            Schema.Array(TagSchema).annotate({ description: 'The tags to apply to the snapshot.' }),
+          ),
+          Description: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^[\S\s]+$/),
+              Schema.makeFilter((input) => [...input].length <= 255, {
+                expected: 'a string of at most 255 characters',
+              }),
+            ).annotate({ description: 'A description for the snapshot.' }),
+          ),
+          ClientToken: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^[\S]+$/),
+              Schema.makeFilter((input) => [...input].length <= 255, {
+                expected: 'a string of at most 255 characters',
+              }),
+            ).annotate({
+              description:
+                '<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully. The subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you do not specify a client token, one is automatically generated by the Amazon Web Services SDK.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-direct-api-idempotency.html"> Idempotency for StartSnapshot API</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p>',
+            }),
+          ),
+          Encrypted: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description:
+                '<p>Indicates whether to encrypt the snapshot.</p> <p>You can\'t specify <b>Encrypted</b> and <b> ParentSnapshotId</b> in the same request. If you specify both parameters, the request fails with <code>ValidationException</code>.</p> <p>The encryption status of the snapshot depends on the values that you specify for <b>Encrypted</b>, <b>KmsKeyArn</b>, and <b>ParentSnapshotId</b>, and whether your Amazon Web Services account is enabled for <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html#encryption-by-default"> encryption by default</a>. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebsapis-using-encryption.html"> Using encryption</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p> <important> <p>To create an encrypted snapshot, you must have permission to use the KMS key. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebsapi-permissions.html#ebsapi-kms-permissions"> Permissions to use Key Management Service keys</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p> </important>',
+            }),
+          ),
+          KmsKeyArn: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/arn:aws[a-z\-]*:kms:.*:[0-9]{12}:key\/.*/),
+              Schema.makeFilter((input) => [...input].length >= 1, {
+                expected: 'a string of at least 1 character',
+              }),
+              Schema.makeFilter((input) => [...input].length <= 2048, {
+                expected: 'a string of at most 2048 characters',
+              }),
+            ).annotate({
+              description:
+                '<p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to be used to encrypt the snapshot.</p> <p>The encryption status of the snapshot depends on the values that you specify for <b>Encrypted</b>, <b>KmsKeyArn</b>, and <b>ParentSnapshotId</b>, and whether your Amazon Web Services account is enabled for <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html#encryption-by-default"> encryption by default</a>. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebsapis-using-encryption.html"> Using encryption</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p> <important> <p>To create an encrypted snapshot, you must have permission to use the KMS key. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebsapi-permissions.html#ebsapi-kms-permissions"> Permissions to use Key Management Service keys</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p> </important>',
+            }),
+          ),
+          Timeout: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(10),
+              Schema.isLessThanOrEqualTo(4320),
+            ).annotate({
+              description:
+                '<p>The amount of time (in minutes) after which the snapshot is automatically cancelled if:</p> <ul> <li> <p>No blocks are written to the snapshot.</p> </li> <li> <p>The snapshot is not completed after writing the last block of data.</p> </li> </ul> <p>If no value is specified, the timeout defaults to <code>60</code> minutes.</p>',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(StartSnapshotResponseSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

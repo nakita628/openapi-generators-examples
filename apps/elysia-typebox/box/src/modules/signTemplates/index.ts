@@ -1,0 +1,93 @@
+import { Elysia } from 'elysia'
+import {
+  ClientErrorSchema,
+  FileBaseSchema,
+  FileMiniSchema,
+  FileVersionBaseSchema,
+  FileVersionMiniSchema,
+  FolderBaseSchema,
+  FolderMiniSchema,
+  SignRequestPrefillTagSchema,
+  SignRequestSignerInputCustomValidationSchema,
+  SignRequestSignerInputDateAsiaValidationSchema,
+  SignRequestSignerInputDateEUValidationSchema,
+  SignRequestSignerInputDateISOValidationSchema,
+  SignRequestSignerInputDateUSValidationSchema,
+  SignRequestSignerInputEmailValidationSchema,
+  SignRequestSignerInputNumberWithCommaValidationSchema,
+  SignRequestSignerInputNumberWithPeriodValidationSchema,
+  SignRequestSignerInputSSNValidationSchema,
+  SignRequestSignerInputValidationSchema,
+  SignRequestSignerInputZIP4ValidationSchema,
+  SignRequestSignerInputZIPJPValidationSchema,
+  SignRequestSignerInputZIPValidationSchema,
+  SignTemplateSchema,
+  SignTemplatesSchema,
+  TemplateSignerSchema,
+  TemplateSignerInputSchema,
+  TemplateSignerVerificationMethodSchema,
+  TemplateSignerVerificationMethodCacPivSchema,
+  TemplateSignerVerificationMethodLoginSchema,
+  TemplateSignerVerificationMethodPhoneSMSSchema,
+} from '../../components/schemas'
+import { SignTemplatesModel } from './model'
+
+export const signTemplates = new Elysia()
+  .model({
+    ClientError: ClientErrorSchema,
+    FileBase: FileBaseSchema,
+    FileMini: FileMiniSchema,
+    FileVersionBase: FileVersionBaseSchema,
+    FileVersionMini: FileVersionMiniSchema,
+    FolderBase: FolderBaseSchema,
+    FolderMini: FolderMiniSchema,
+    SignRequestPrefillTag: SignRequestPrefillTagSchema,
+    SignRequestSignerInputCustomValidation: SignRequestSignerInputCustomValidationSchema,
+    SignRequestSignerInputDateAsiaValidation: SignRequestSignerInputDateAsiaValidationSchema,
+    SignRequestSignerInputDateEUValidation: SignRequestSignerInputDateEUValidationSchema,
+    SignRequestSignerInputDateISOValidation: SignRequestSignerInputDateISOValidationSchema,
+    SignRequestSignerInputDateUSValidation: SignRequestSignerInputDateUSValidationSchema,
+    SignRequestSignerInputEmailValidation: SignRequestSignerInputEmailValidationSchema,
+    SignRequestSignerInputNumberWithCommaValidation:
+      SignRequestSignerInputNumberWithCommaValidationSchema,
+    SignRequestSignerInputNumberWithPeriodValidation:
+      SignRequestSignerInputNumberWithPeriodValidationSchema,
+    SignRequestSignerInputSSNValidation: SignRequestSignerInputSSNValidationSchema,
+    SignRequestSignerInputValidation: SignRequestSignerInputValidationSchema,
+    SignRequestSignerInputZIP4Validation: SignRequestSignerInputZIP4ValidationSchema,
+    SignRequestSignerInputZIPJPValidation: SignRequestSignerInputZIPJPValidationSchema,
+    SignRequestSignerInputZIPValidation: SignRequestSignerInputZIPValidationSchema,
+    SignTemplate: SignTemplateSchema,
+    SignTemplates: SignTemplatesSchema,
+    TemplateSigner: TemplateSignerSchema,
+    TemplateSignerInput: TemplateSignerInputSchema,
+    TemplateSignerVerificationMethod: TemplateSignerVerificationMethodSchema,
+    TemplateSignerVerificationMethodCacPiv: TemplateSignerVerificationMethodCacPivSchema,
+    TemplateSignerVerificationMethodLogin: TemplateSignerVerificationMethodLoginSchema,
+    TemplateSignerVerificationMethodPhoneSMS: TemplateSignerVerificationMethodPhoneSMSSchema,
+  })
+  .get('/sign_templates', ({ query }) => { throw new Error('Not implemented') }, {
+    query: SignTemplatesModel.get_sign_templatesQuery,
+    response: { 200: 'SignTemplates', 401: 'ClientError', default: 'ClientError' },
+    detail: {
+      tags: ['Box Sign templates'],
+      summary: 'List Box Sign templates',
+      description: 'Gets Box Sign templates created by a user.',
+      operationId: 'get_sign_templates',
+    },
+  })
+  .get('/sign_templates/:template_id', ({ params }) => { throw new Error('Not implemented') }, {
+    params: SignTemplatesModel.get_sign_templates_idParams,
+    response: {
+      200: 'SignTemplate',
+      401: 'ClientError',
+      404: 'ClientError',
+      default: 'ClientError',
+    },
+    detail: {
+      tags: ['Box Sign templates'],
+      summary: 'Get Box Sign template by ID',
+      description: 'Fetches details of a specific Box Sign template.',
+      operationId: 'get_sign_templates_id',
+    },
+  })

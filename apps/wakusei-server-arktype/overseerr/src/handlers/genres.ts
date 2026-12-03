@@ -1,0 +1,28 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+
+export const getGenresMovie = os
+  .route({
+    method: 'GET',
+    path: '/genres/movie',
+    tags: ['tmdb'],
+    summary: 'Get list of official TMDB movie genres',
+    description: 'Returns a list of genres in a JSON array.',
+    successDescription: 'Results',
+  })
+  .input(type({ 'language?': type('string') }))
+  .output(type(type({ 'id?': 'number', 'name?': 'string' })).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getGenresTv = os
+  .route({
+    method: 'GET',
+    path: '/genres/tv',
+    tags: ['tmdb'],
+    summary: 'Get list of official TMDB movie genres',
+    description: 'Returns a list of genres in a JSON array.',
+    successDescription: 'Results',
+  })
+  .input(type({ 'language?': type('string') }))
+  .output(type(type({ 'id?': 'number', 'name?': 'string' })).array())
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

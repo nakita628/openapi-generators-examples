@@ -1,0 +1,63 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  InvalidRequestExceptionSchema,
+  NotFoundExceptionSchema,
+  InternalServiceExceptionSchema,
+  UnauthorizedExceptionSchema,
+  TaggingFailedExceptionSchema,
+  InvalidFleetStatusExceptionSchema,
+  DeleteFleetInputSchema,
+} from '../components'
+
+export const xAmzTargetGameLiftDeleteFleetHandler = new Hono().post(
+  '/#X-Amz-Target=GameLift.DeleteFleet',
+  describeRoute({
+    operationId: 'DeleteFleet',
+    description:
+      '<p>Deletes all resources and information related a fleet. Any current fleet instances, including those in remote locations, are shut down. You don\'t need to call <code>DeleteFleetLocations</code> separately.</p> <note> <p>If the fleet being deleted has a VPC peering connection, you first need to get a valid authorization (good for 24 hours) by calling <a href="https://docs.aws.amazon.com/gamelift/latest/apireference/API_CreateVpcPeeringAuthorization.html">CreateVpcPeeringAuthorization</a>. You do not need to explicitly delete the VPC peering connection.</p> </note> <p>To delete a fleet, specify the fleet ID to be terminated. During the deletion process the fleet status is changed to <code>DELETING</code>. When completed, the status switches to <code>TERMINATED</code> and the fleet event <code>FLEET_DELETED</code> is sent.</p> <p> <b>Learn more</b> </p> <p> <a href="https://docs.aws.amazon.com/gamelift/latest/developerguide/fleets-intro.html">Setting up Amazon GameLift Fleets</a> </p>',
+    responses: {
+      '200': { description: 'Success' },
+      '480': {
+        description: 'NotFoundException',
+        content: { 'application/json': { schema: resolver(NotFoundExceptionSchema) } },
+      },
+      '481': {
+        description: 'InternalServiceException',
+        content: { 'application/json': { schema: resolver(InternalServiceExceptionSchema) } },
+      },
+      '482': {
+        description: 'InvalidFleetStatusException',
+        content: { 'application/json': { schema: resolver(InvalidFleetStatusExceptionSchema) } },
+      },
+      '483': {
+        description: 'UnauthorizedException',
+        content: { 'application/json': { schema: resolver(UnauthorizedExceptionSchema) } },
+      },
+      '484': {
+        description: 'InvalidRequestException',
+        content: { 'application/json': { schema: resolver(InvalidRequestExceptionSchema) } },
+      },
+      '485': {
+        description: 'TaggingFailedException',
+        content: { 'application/json': { schema: resolver(TaggingFailedExceptionSchema) } },
+      },
+    },
+  }),
+  validator(
+    'header',
+    z.object({
+      'x-amz-content-sha256': z.string().exactOptional(),
+      'x-amz-date': z.string().exactOptional(),
+      'x-amz-algorithm': z.string().exactOptional(),
+      'x-amz-credential': z.string().exactOptional(),
+      'x-amz-security-token': z.string().exactOptional(),
+      'x-amz-signature': z.string().exactOptional(),
+      'x-amz-signedheaders': z.string().exactOptional(),
+      'x-amz-target': z.literal('GameLift.DeleteFleet'),
+    }),
+  ),
+  validator('json', DeleteFleetInputSchema),
+  (c) => { throw new Error('Not implemented') },
+)

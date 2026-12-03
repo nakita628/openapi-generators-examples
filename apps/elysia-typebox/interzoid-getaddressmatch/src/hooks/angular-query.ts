@@ -1,0 +1,59 @@
+import { injectQuery, queryOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getGetaddressmatchKey() {
+  return ['getaddressmatch'] as const
+}
+
+export function getGetaddressmatchQueryKey(
+  options: Parameters<typeof client.getaddressmatch.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['getaddressmatch', '/getaddressmatch', keyArgs] as const
+}
+
+export function getGetaddressmatchQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.getaddressmatch.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.getaddressmatch.get>>['error'], null>,
+>(options: Parameters<typeof client.getaddressmatch.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.getaddressmatch.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getGetaddressmatchQueryKey>
+  >({
+    queryKey: getGetaddressmatchQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.getaddressmatch.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectGetaddressmatch<
+  TData = Extract<Awaited<ReturnType<typeof client.getaddressmatch.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.getaddressmatch.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.getaddressmatch.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getGetaddressmatchQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.getaddressmatch.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getGetaddressmatchQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}

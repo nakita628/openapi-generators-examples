@@ -1,0 +1,24 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import { FlowExecutionIdSchema, ListFlowExecutionMessagesResponseSchema } from '../components'
+
+export const postXAmzTargetIotThingsGraphFrontEndServiceListFlowExecutionMessages = os
+  .route({
+    method: 'POST',
+    path: '/#X-Amz-Target=IotThingsGraphFrontEndService.ListFlowExecutionMessages',
+    description:
+      'Returns a list of objects that contain information about events in a flow execution.',
+    deprecated: true,
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      'maxResults?': type('string'),
+      'nextToken?': type('string'),
+      flowExecutionId: type(FlowExecutionIdSchema).and(
+        type('unknown').describe('The ID of the flow execution.'),
+      ),
+    }),
+  )
+  .output(ListFlowExecutionMessagesResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

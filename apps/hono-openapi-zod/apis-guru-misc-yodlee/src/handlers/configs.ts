@@ -1,0 +1,142 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import {
+  ConfigsNotificationResponseSchema,
+  ConfigsPublicKeyResponseSchema,
+  CreateConfigsNotificationEventRequestSchema,
+  UpdateConfigsNotificationEventRequestSchema,
+  YodleeErrorSchema,
+} from '../components'
+
+export const configsHandler = new Hono()
+  .get(
+    '/configs/notifications/events',
+    describeRoute({
+      deprecated: false,
+      description:
+        'The get events service provides the list of events for which consumers subscribed to receive notifications. <br>',
+      operationId: 'getSubscribedNotificationEvents',
+      responses: {
+        '200': {
+          content: {
+            'application/json;charset=UTF-8': {
+              schema: resolver(ConfigsNotificationResponseSchema),
+            },
+          },
+          description: 'OK',
+        },
+        '401': { content: {}, description: 'Unauthorized' },
+        '404': { content: {}, description: 'Not Found' },
+      },
+      summary: 'Get Subscribed Notification Events',
+      tags: ['Configs'],
+    }),
+    validator(
+      'query',
+      z.object({
+        eventName: z.enum(['REFRESH', 'DATA_UPDATES', 'AUTO_REFRESH_UPDATES']).exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/configs/notifications/events/:eventName',
+    describeRoute({
+      deprecated: false,
+      description:
+        'The update events service is used to update the callback URL.<br>If the callback URL is invalid or inaccessible, the subscription will be unsuccessful, and an error will be thrown.<br><br><b>Note:</b> <li>The content type has to be passed as application/json for the body parameter. <br>',
+      operationId: 'updateSubscribedNotificationEvent',
+      responses: {
+        '204': { content: {}, description: 'OK' },
+        '400': {
+          content: { 'application/json;charset=UTF-8': { schema: resolver(YodleeErrorSchema) } },
+          description:
+            'Y803 : eventName required<br>Y803 : callbackUrl required<br>Y800 : Invalid value for callbackUrl',
+        },
+        '401': { content: {}, description: 'Unauthorized' },
+        '404': { content: {}, description: 'Not Found' },
+      },
+      summary: 'Update Notification Subscription',
+      tags: ['Configs'],
+    }),
+    validator(
+      'param',
+      z.object({ eventName: z.enum(['REFRESH', 'DATA_UPDATES', 'AUTO_REFRESH_UPDATES']) }),
+    ),
+    validator('json', UpdateConfigsNotificationEventRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/configs/notifications/events/:eventName',
+    describeRoute({
+      deprecated: false,
+      description:
+        'The subscribe events service is used to subscribe to an event for receiving notifications.<br>The callback URL, where the notification will be posted should be provided to this service.<br>If the callback URL is invalid or inaccessible, the subscription will be unsuccessful, and an error will be thrown.<br>Customers can subscribe to REFRESH,DATA_UPDATES and AUTO_REFRESH_UPDATES event.<br><br><b>Notes:</b><li>This service is not available in developer sandbox/test environment and will be made available for testing in your dedicated environment, once the contract is signed.<li>The content type has to be passed as application/json for the body parameter.</li>',
+      operationId: 'createSubscriptionNotificationEvent',
+      responses: {
+        '201': { content: {}, description: 'OK' },
+        '400': {
+          content: { 'application/json;charset=UTF-8': { schema: resolver(YodleeErrorSchema) } },
+          description:
+            'Y803 : eventName required<br>Y803 : callbackUrl required<br>Y800 : Invalid value for callbackUrl',
+        },
+        '401': { content: {}, description: 'Unauthorized' },
+        '404': { content: {}, description: 'Not Found' },
+      },
+      summary: 'Subscribe For Notification Event',
+      tags: ['Configs'],
+    }),
+    validator(
+      'param',
+      z.object({ eventName: z.enum(['REFRESH', 'DATA_UPDATES', 'AUTO_REFRESH_UPDATES']) }),
+    ),
+    validator('json', CreateConfigsNotificationEventRequestSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/configs/notifications/events/:eventName',
+    describeRoute({
+      deprecated: false,
+      description: 'The delete events service is used to unsubscribe from an events service.<br>',
+      operationId: 'deleteSubscribedNotificationEvent',
+      responses: {
+        '204': { content: {}, description: 'OK' },
+        '400': {
+          content: { 'application/json;charset=UTF-8': { schema: resolver(YodleeErrorSchema) } },
+          description: 'Y803 : eventName required',
+        },
+        '401': { content: {}, description: 'Unauthorized' },
+        '404': { content: {}, description: 'Not Found' },
+      },
+      summary: 'Delete Notification Subscription',
+      tags: ['Configs'],
+    }),
+    validator(
+      'param',
+      z.object({ eventName: z.enum(['REFRESH', 'DATA_UPDATES', 'AUTO_REFRESH_UPDATES']) }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/configs/publicKey',
+    describeRoute({
+      deprecated: false,
+      description:
+        'The get public key service provides the public key that should be used to encrypt user credentials while invoking POST /providerAccounts and PUT /providerAccounts endpoints.<br>This service will only work if the PKI (public key infrastructure) feature is enabled for the customer.<br><br><b>Note:</b><li> The key in the response is a string in PEM format.</li><li>This endpoint is not available in the Sandbox environment and it is useful only if the PKI feature is enabled.</li>',
+      operationId: 'getPublicEncryptionKey',
+      responses: {
+        '200': {
+          content: {
+            'application/json;charset=UTF-8': { schema: resolver(ConfigsPublicKeyResponseSchema) },
+          },
+          description: 'OK',
+        },
+        '401': { content: {}, description: 'Unauthorized' },
+        '404': { content: {}, description: 'Not Found' },
+      },
+      summary: 'Get Public Key',
+      tags: ['Configs'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )

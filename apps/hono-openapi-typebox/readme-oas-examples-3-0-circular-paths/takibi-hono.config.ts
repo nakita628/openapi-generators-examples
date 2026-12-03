@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// API definition with a circular path $refs 1.0.0, official OpenAPI spec:
+// https://github.com/readmeio/oas-examples/blob/060d4ffbbe63003f923c8cd7268ee39a495cf21f/3.0/yaml/circular-paths.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/readmeio/oas-examples/main/3.0/yaml/circular-paths.yaml', schema: 'typebox', openapi: true })

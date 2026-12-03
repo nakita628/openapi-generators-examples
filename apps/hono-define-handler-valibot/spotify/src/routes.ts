@@ -2711,6 +2711,7 @@ export const QueryLimitParamsSchema = v.pipe(
     v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
+      v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -2720,13 +2721,14 @@ export const QueryLimitParamsSchema = v.pipe(
     '20',
   ),
   v.description('The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n'),
-  v.metadata({ examples: [10] }),
+  v.metadata({ examples: [10], default: 20 }),
 )
 export const QueryOffsetParamsSchema = v.pipe(
   v.optional(
     v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
+      v.metadata({ type: 'integer' }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -2736,7 +2738,7 @@ export const QueryOffsetParamsSchema = v.pipe(
   v.description(
     'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
   ),
-  v.metadata({ examples: [5] }),
+  v.metadata({ examples: [5], default: 0 }),
 )
 export const QueryAdditionalTypesParamsSchema = v.pipe(
   v.string(),
@@ -3232,6 +3234,7 @@ export const getAlbumsIdTracksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3243,13 +3246,14 @@ export const getAlbumsIdTracksHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3259,7 +3263,7 @@ export const getAlbumsIdTracksHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingSimplifiedTrackObjectSchema,
@@ -3327,6 +3331,7 @@ export const getArtistsIdAlbumsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 10 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3338,13 +3343,14 @@ export const getArtistsIdAlbumsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 5. Minimum: 1. Maximum: 10.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 5 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3354,7 +3360,7 @@ export const getArtistsIdAlbumsHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingArtistDiscographyAlbumObjectSchema,
@@ -3468,6 +3474,7 @@ export const getShowsIdEpisodesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3479,13 +3486,14 @@ export const getShowsIdEpisodesHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3495,7 +3503,7 @@ export const getShowsIdEpisodesHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingSimplifiedEpisodeObjectSchema,
@@ -3620,6 +3628,7 @@ export const getAudiobooksIdChaptersHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3631,13 +3640,14 @@ export const getAudiobooksIdChaptersHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3647,7 +3657,7 @@ export const getAudiobooksIdChaptersHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingSimplifiedChapterObjectSchema,
@@ -3660,6 +3670,7 @@ export const getMeAudiobooksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3671,13 +3682,14 @@ export const getMeAudiobooksHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3687,7 +3699,7 @@ export const getMeAudiobooksHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingSavedAudiobookObjectSchema,
@@ -3745,6 +3757,7 @@ export const getMePlaylistsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3756,13 +3769,14 @@ export const getMePlaylistsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3772,7 +3786,7 @@ export const getMePlaylistsHandler = defineHandler({
       v.description(
         "'The index of the first playlist to return. Default:\n0 (the first object). Maximum offset: 100.000\\. Use with `limit` to get the\nnext set of playlists.'\n",
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingPlaylistObjectSchema,
@@ -3871,6 +3885,7 @@ export const getMeAlbumsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3882,13 +3897,14 @@ export const getMeAlbumsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3898,7 +3914,7 @@ export const getMeAlbumsHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
     market: v.optional(
       v.pipe(
@@ -3992,6 +4008,7 @@ export const getMeTracksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4003,13 +4020,14 @@ export const getMeTracksHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4019,7 +4037,7 @@ export const getMeTracksHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingSavedTrackObjectSchema,
@@ -4119,6 +4137,7 @@ export const getMeEpisodesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4130,13 +4149,14 @@ export const getMeEpisodesHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4146,7 +4166,7 @@ export const getMeEpisodesHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingSavedEpisodeObjectSchema,
@@ -4216,6 +4236,7 @@ export const getMeShowsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4227,13 +4248,14 @@ export const getMeShowsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4243,7 +4265,7 @@ export const getMeShowsHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingSavedShowObjectSchema,
@@ -4334,6 +4356,7 @@ export const getMeFollowingHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4345,7 +4368,7 @@ export const getMeFollowingHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
   }),
   response: v.object({ artists: CursorPagingSimplifiedArtistObjectSchema }),
@@ -4596,6 +4619,7 @@ export const putMePlayerSeekHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -4644,6 +4668,7 @@ export const putMePlayerVolumeHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -4695,6 +4720,7 @@ export const getMePlayerRecentlyPlayedHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4706,13 +4732,14 @@ export const getMePlayerRecentlyPlayedHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     after: v.optional(
       v.pipe(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4728,6 +4755,7 @@ export const getMePlayerRecentlyPlayedHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4778,6 +4806,7 @@ export const getMeTopArtistsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4789,13 +4818,14 @@ export const getMeTopArtistsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4805,7 +4835,7 @@ export const getMeTopArtistsHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingArtistObjectSchema,
@@ -4825,6 +4855,7 @@ export const getMeTopTracksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4836,13 +4867,14 @@ export const getMeTopTracksHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4852,7 +4884,7 @@ export const getMeTopTracksHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingTrackObjectSchema,
@@ -4989,6 +5021,7 @@ export const getSearchHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 10 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4998,13 +5031,14 @@ export const getSearchHandler = defineHandler({
         '5',
       ),
       v.description('The maximum number of results to return in each item type.\n'),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 5 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 1000 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5016,7 +5050,7 @@ export const getSearchHandler = defineHandler({
       v.description(
         'The index of the first result to return. Use\nwith limit to get the next page of search results.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
     include_external: v.optional(
       v.pipe(
@@ -5160,6 +5194,7 @@ export const getPlaylistsPlaylistIdTracksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5171,13 +5206,14 @@ export const getPlaylistsPlaylistIdTracksHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 100.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5187,7 +5223,7 @@ export const getPlaylistsPlaylistIdTracksHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
     additional_types: v.optional(
       v.pipe(
@@ -5270,6 +5306,7 @@ export const postPlaylistsPlaylistIdTracksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5376,6 +5413,7 @@ export const getPlaylistsPlaylistIdItemsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5387,13 +5425,14 @@ export const getPlaylistsPlaylistIdItemsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5403,7 +5442,7 @@ export const getPlaylistsPlaylistIdItemsHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
     additional_types: v.optional(
       v.pipe(
@@ -5486,6 +5525,7 @@ export const postPlaylistsPlaylistIdItemsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5673,6 +5713,7 @@ export const getUsersUserIdPlaylistsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5684,13 +5725,14 @@ export const getUsersUserIdPlaylistsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5700,7 +5742,7 @@ export const getUsersUserIdPlaylistsHandler = defineHandler({
       v.description(
         'The index of the first playlist to return. Default:\n0 (the first object). Maximum offset: 100.000\\. Use with `limit` to get the\nnext set of playlists.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingPlaylistObjectSchema,
@@ -5772,6 +5814,7 @@ export const getBrowseFeaturedPlaylistsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5783,13 +5826,14 @@ export const getBrowseFeaturedPlaylistsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5799,7 +5843,7 @@ export const getBrowseFeaturedPlaylistsHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingFeaturedPlaylistObjectSchema,
@@ -5821,6 +5865,7 @@ export const getBrowseCategoriesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5832,13 +5877,14 @@ export const getBrowseCategoriesHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5848,7 +5894,7 @@ export const getBrowseCategoriesHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: v.object({
@@ -5899,6 +5945,7 @@ export const getBrowseCategoriesCategoryIdPlaylistsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5910,13 +5957,14 @@ export const getBrowseCategoriesCategoryIdPlaylistsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5926,7 +5974,7 @@ export const getBrowseCategoriesCategoryIdPlaylistsHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingFeaturedPlaylistObjectSchema,
@@ -5939,6 +5987,7 @@ export const getBrowseNewReleasesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5950,13 +5999,14 @@ export const getBrowseNewReleasesHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5966,7 +6016,7 @@ export const getBrowseNewReleasesHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: v.object({ albums: PagingSimplifiedAlbumObjectSchema }),
@@ -6020,6 +6070,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6031,7 +6082,7 @@ export const getRecommendationsHandler = defineHandler({
       v.description(
         'The target size of the list of recommended tracks. For seeds with unusually small pools or when highly restrictive filtering is applied, it may be impossible to generate the requested number of recommended tracks. Debugging information for such cases is available in the response. Default: 20\\. Minimum: 1\\. Maximum: 100.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     market: v.optional(
       v.pipe(
@@ -6074,6 +6125,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6090,6 +6142,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6106,6 +6159,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6122,6 +6176,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6138,6 +6193,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6154,6 +6210,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6170,6 +6227,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6184,6 +6242,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6198,6 +6257,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6210,6 +6270,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6226,6 +6287,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6242,6 +6304,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6258,6 +6321,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6274,6 +6338,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6290,6 +6355,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6306,6 +6372,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 11 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6322,6 +6389,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 11 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6338,6 +6406,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 11 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6354,6 +6423,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6370,6 +6440,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6386,6 +6457,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6402,6 +6474,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6416,6 +6489,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6430,6 +6504,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6444,6 +6519,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6460,6 +6536,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6476,6 +6553,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6492,6 +6570,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6508,6 +6587,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6524,6 +6604,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6540,6 +6621,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6556,6 +6638,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6572,6 +6655,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6588,6 +6672,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6602,6 +6687,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6616,6 +6702,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6628,6 +6715,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', maximum: 11 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6643,6 +6731,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6657,6 +6746,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6671,6 +6761,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6687,6 +6778,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6703,6 +6795,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),

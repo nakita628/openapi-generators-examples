@@ -1,0 +1,1 @@
+export abstract class XAmzTargetRoute53autonamingV20170314Getservice {}

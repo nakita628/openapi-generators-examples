@@ -1,0 +1,78 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetIotthingsgraphfrontendserviceAssociateentitytothing } from './modules/xAmzTargetIotthingsgraphfrontendserviceAssociateentitytothing'
+import { xAmzTargetIotthingsgraphfrontendserviceCreateflowtemplate } from './modules/xAmzTargetIotthingsgraphfrontendserviceCreateflowtemplate'
+import { xAmzTargetIotthingsgraphfrontendserviceCreatesysteminstance } from './modules/xAmzTargetIotthingsgraphfrontendserviceCreatesysteminstance'
+import { xAmzTargetIotthingsgraphfrontendserviceCreatesystemtemplate } from './modules/xAmzTargetIotthingsgraphfrontendserviceCreatesystemtemplate'
+import { xAmzTargetIotthingsgraphfrontendserviceDeleteflowtemplate } from './modules/xAmzTargetIotthingsgraphfrontendserviceDeleteflowtemplate'
+import { xAmzTargetIotthingsgraphfrontendserviceDeletenamespace } from './modules/xAmzTargetIotthingsgraphfrontendserviceDeletenamespace'
+import { xAmzTargetIotthingsgraphfrontendserviceDeletesysteminstance } from './modules/xAmzTargetIotthingsgraphfrontendserviceDeletesysteminstance'
+import { xAmzTargetIotthingsgraphfrontendserviceDeletesystemtemplate } from './modules/xAmzTargetIotthingsgraphfrontendserviceDeletesystemtemplate'
+import { xAmzTargetIotthingsgraphfrontendserviceDeploysysteminstance } from './modules/xAmzTargetIotthingsgraphfrontendserviceDeploysysteminstance'
+import { xAmzTargetIotthingsgraphfrontendserviceDeprecateflowtemplate } from './modules/xAmzTargetIotthingsgraphfrontendserviceDeprecateflowtemplate'
+import { xAmzTargetIotthingsgraphfrontendserviceDeprecatesystemtemplate } from './modules/xAmzTargetIotthingsgraphfrontendserviceDeprecatesystemtemplate'
+import { xAmzTargetIotthingsgraphfrontendserviceDescribenamespace } from './modules/xAmzTargetIotthingsgraphfrontendserviceDescribenamespace'
+import { xAmzTargetIotthingsgraphfrontendserviceDissociateentityfromthing } from './modules/xAmzTargetIotthingsgraphfrontendserviceDissociateentityfromthing'
+import { xAmzTargetIotthingsgraphfrontendserviceGetentities } from './modules/xAmzTargetIotthingsgraphfrontendserviceGetentities'
+import { xAmzTargetIotthingsgraphfrontendserviceGetflowtemplate } from './modules/xAmzTargetIotthingsgraphfrontendserviceGetflowtemplate'
+import { xAmzTargetIotthingsgraphfrontendserviceGetflowtemplaterevisions } from './modules/xAmzTargetIotthingsgraphfrontendserviceGetflowtemplaterevisions'
+import { xAmzTargetIotthingsgraphfrontendserviceGetnamespacedeletionstatus } from './modules/xAmzTargetIotthingsgraphfrontendserviceGetnamespacedeletionstatus'
+import { xAmzTargetIotthingsgraphfrontendserviceGetsysteminstance } from './modules/xAmzTargetIotthingsgraphfrontendserviceGetsysteminstance'
+import { xAmzTargetIotthingsgraphfrontendserviceGetsystemtemplate } from './modules/xAmzTargetIotthingsgraphfrontendserviceGetsystemtemplate'
+import { xAmzTargetIotthingsgraphfrontendserviceGetsystemtemplaterevisions } from './modules/xAmzTargetIotthingsgraphfrontendserviceGetsystemtemplaterevisions'
+import { xAmzTargetIotthingsgraphfrontendserviceGetuploadstatus } from './modules/xAmzTargetIotthingsgraphfrontendserviceGetuploadstatus'
+import { xAmzTargetIotthingsgraphfrontendserviceListflowexecutionmessages } from './modules/xAmzTargetIotthingsgraphfrontendserviceListflowexecutionmessages'
+import { xAmzTargetIotthingsgraphfrontendserviceListtagsforresource } from './modules/xAmzTargetIotthingsgraphfrontendserviceListtagsforresource'
+import { xAmzTargetIotthingsgraphfrontendserviceSearchentities } from './modules/xAmzTargetIotthingsgraphfrontendserviceSearchentities'
+import { xAmzTargetIotthingsgraphfrontendserviceSearchflowexecutions } from './modules/xAmzTargetIotthingsgraphfrontendserviceSearchflowexecutions'
+import { xAmzTargetIotthingsgraphfrontendserviceSearchflowtemplates } from './modules/xAmzTargetIotthingsgraphfrontendserviceSearchflowtemplates'
+import { xAmzTargetIotthingsgraphfrontendserviceSearchsysteminstances } from './modules/xAmzTargetIotthingsgraphfrontendserviceSearchsysteminstances'
+import { xAmzTargetIotthingsgraphfrontendserviceSearchsystemtemplates } from './modules/xAmzTargetIotthingsgraphfrontendserviceSearchsystemtemplates'
+import { xAmzTargetIotthingsgraphfrontendserviceSearchthings } from './modules/xAmzTargetIotthingsgraphfrontendserviceSearchthings'
+import { xAmzTargetIotthingsgraphfrontendserviceTagresource } from './modules/xAmzTargetIotthingsgraphfrontendserviceTagresource'
+import { xAmzTargetIotthingsgraphfrontendserviceUndeploysysteminstance } from './modules/xAmzTargetIotthingsgraphfrontendserviceUndeploysysteminstance'
+import { xAmzTargetIotthingsgraphfrontendserviceUntagresource } from './modules/xAmzTargetIotthingsgraphfrontendserviceUntagresource'
+import { xAmzTargetIotthingsgraphfrontendserviceUpdateflowtemplate } from './modules/xAmzTargetIotthingsgraphfrontendserviceUpdateflowtemplate'
+import { xAmzTargetIotthingsgraphfrontendserviceUpdatesystemtemplate } from './modules/xAmzTargetIotthingsgraphfrontendserviceUpdatesystemtemplate'
+import { xAmzTargetIotthingsgraphfrontendserviceUploadentitydefinitions } from './modules/xAmzTargetIotthingsgraphfrontendserviceUploadentitydefinitions'
+
+export const app = new Elysia()
+  .use(xAmzTargetIotthingsgraphfrontendserviceAssociateentitytothing)
+  .use(xAmzTargetIotthingsgraphfrontendserviceCreateflowtemplate)
+  .use(xAmzTargetIotthingsgraphfrontendserviceCreatesysteminstance)
+  .use(xAmzTargetIotthingsgraphfrontendserviceCreatesystemtemplate)
+  .use(xAmzTargetIotthingsgraphfrontendserviceDeleteflowtemplate)
+  .use(xAmzTargetIotthingsgraphfrontendserviceDeletenamespace)
+  .use(xAmzTargetIotthingsgraphfrontendserviceDeletesysteminstance)
+  .use(xAmzTargetIotthingsgraphfrontendserviceDeletesystemtemplate)
+  .use(xAmzTargetIotthingsgraphfrontendserviceDeploysysteminstance)
+  .use(xAmzTargetIotthingsgraphfrontendserviceDeprecateflowtemplate)
+  .use(xAmzTargetIotthingsgraphfrontendserviceDeprecatesystemtemplate)
+  .use(xAmzTargetIotthingsgraphfrontendserviceDescribenamespace)
+  .use(xAmzTargetIotthingsgraphfrontendserviceDissociateentityfromthing)
+  .use(xAmzTargetIotthingsgraphfrontendserviceGetentities)
+  .use(xAmzTargetIotthingsgraphfrontendserviceGetflowtemplate)
+  .use(xAmzTargetIotthingsgraphfrontendserviceGetflowtemplaterevisions)
+  .use(xAmzTargetIotthingsgraphfrontendserviceGetnamespacedeletionstatus)
+  .use(xAmzTargetIotthingsgraphfrontendserviceGetsysteminstance)
+  .use(xAmzTargetIotthingsgraphfrontendserviceGetsystemtemplate)
+  .use(xAmzTargetIotthingsgraphfrontendserviceGetsystemtemplaterevisions)
+  .use(xAmzTargetIotthingsgraphfrontendserviceGetuploadstatus)
+  .use(xAmzTargetIotthingsgraphfrontendserviceListflowexecutionmessages)
+  .use(xAmzTargetIotthingsgraphfrontendserviceListtagsforresource)
+  .use(xAmzTargetIotthingsgraphfrontendserviceSearchentities)
+  .use(xAmzTargetIotthingsgraphfrontendserviceSearchflowexecutions)
+  .use(xAmzTargetIotthingsgraphfrontendserviceSearchflowtemplates)
+  .use(xAmzTargetIotthingsgraphfrontendserviceSearchsysteminstances)
+  .use(xAmzTargetIotthingsgraphfrontendserviceSearchsystemtemplates)
+  .use(xAmzTargetIotthingsgraphfrontendserviceSearchthings)
+  .use(xAmzTargetIotthingsgraphfrontendserviceTagresource)
+  .use(xAmzTargetIotthingsgraphfrontendserviceUndeploysysteminstance)
+  .use(xAmzTargetIotthingsgraphfrontendserviceUntagresource)
+  .use(xAmzTargetIotthingsgraphfrontendserviceUpdateflowtemplate)
+  .use(xAmzTargetIotthingsgraphfrontendserviceUpdatesystemtemplate)
+  .use(xAmzTargetIotthingsgraphfrontendserviceUploadentitydefinitions)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

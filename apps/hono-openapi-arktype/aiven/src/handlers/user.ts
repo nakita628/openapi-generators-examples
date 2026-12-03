@@ -1,0 +1,161 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  CheckPasswordStrengthNewUserRequestBodySchema,
+  CheckPasswordStrengthNewUserResponseSchema,
+  UserPasswordResetRequestBodySchema,
+  UserPasswordResetResponseSchema,
+  UserPasswordResetRequestRequestBodySchema,
+  UserPasswordResetRequestResponseSchema,
+  UserVerifyEmailResponseSchema,
+  ValidateCreditCodeResponseSchema,
+} from '../components'
+
+export const userHandler = new Hono()
+  .post(
+    '/user/password_strength',
+    describeRoute({
+      summary: 'Check password strength for a new user',
+      tags: ['Users'],
+      operationId: 'CheckPasswordStrengthNewUser',
+      responses: {
+        '200': {
+          description: 'Response',
+          content: {
+            'application/json': { schema: resolver(CheckPasswordStrengthNewUserResponseSchema) },
+          },
+        },
+      },
+    }),
+    validator('json', CheckPasswordStrengthNewUserRequestBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/user/:user_id',
+    describeRoute({
+      summary: 'Delete user account',
+      tags: ['Users'],
+      operationId: 'UserAccountDelete',
+      responses: {
+        '204': { description: 'Delete user account', content: {} },
+        '400': {
+          description: 'Invalid request parameters',
+          content: {
+            'application/json': {
+              schema: resolver(
+                type({
+                  'message?': 'string',
+                  'errors?': type(
+                    type({
+                      'message?': 'string',
+                      'error_code?': type(
+                        "'cannot_delete_active_managed_users' | 'cannot_delete_users_with_organizations_memberships'",
+                      ).describe(
+                        'cannot_delete_active_managed_users: Managed users must be deactivated before deletion. Please deactivate the user first.. cannot_delete_users_with_organizations_memberships: To delete your user account, you have to first leave all organizations.',
+                      ),
+                    }),
+                  ).array(),
+                }),
+              ),
+            },
+          },
+        },
+        '403': {
+          description: 'Operation not allowed',
+          content: {
+            'application/json': {
+              schema: resolver(
+                type({
+                  'message?': 'string',
+                  'errors?': type(
+                    type({
+                      'message?': 'string',
+                      'error_code?': type(
+                        "'action_forbidden_for_managed_users' | 'action_forbidden_on_application_users' | 'action_forbidden_on_unmanaged_users' | 'user_not_organization_admin'",
+                      ).describe(
+                        'action_forbidden_for_managed_users: Requested action not allowed for managed users. action_forbidden_on_application_users: Requested action not allowed on application users. action_forbidden_on_unmanaged_users: Requested action not allowed on unmanaged users. user_not_organization_admin: User is not organization administrator.',
+                      ),
+                    }),
+                  ).array(),
+                }),
+              ),
+            },
+          },
+        },
+      },
+      security: [{ tokenAuth: [], oauth2: ['user:write', 'authentication:write'] }],
+    }),
+    validator('param', type({ user_id: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/user/password_reset/:verification_code',
+    describeRoute({
+      summary: 'Confirm user password reset',
+      tags: ['Users'],
+      operationId: 'UserPasswordReset',
+      responses: {
+        '200': {
+          description: 'Response',
+          content: { 'application/json': { schema: resolver(UserPasswordResetResponseSchema) } },
+        },
+      },
+    }),
+    validator('param', type({ verification_code: 'string' })),
+    validator('json', UserPasswordResetRequestBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/user/password_reset_request',
+    describeRoute({
+      summary: 'Request user password reset',
+      tags: ['Users'],
+      operationId: 'UserPasswordResetRequest',
+      description: "<p>Request a password reset code to be sent to the user's email address.</p>",
+      responses: {
+        '200': {
+          description: 'Response',
+          content: {
+            'application/json': { schema: resolver(UserPasswordResetRequestResponseSchema) },
+          },
+        },
+      },
+    }),
+    validator('json', UserPasswordResetRequestRequestBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/user/verify_email/:verification_code',
+    describeRoute({
+      summary: 'Confirm user email address',
+      tags: ['Users'],
+      operationId: 'UserVerifyEmail',
+      description:
+        '<p>Confirm user email address after user has received the confirm code via email.</p>',
+      responses: {
+        '200': {
+          description: 'Response',
+          content: { 'application/json': { schema: resolver(UserVerifyEmailResponseSchema) } },
+        },
+      },
+    }),
+    validator('param', type({ verification_code: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/user/credit_code/:credit_code',
+    describeRoute({
+      summary: 'Validate campaign credit code',
+      tags: ['Users'],
+      operationId: 'ValidateCreditCode',
+      responses: {
+        '200': {
+          description: 'Response',
+          content: { 'application/json': { schema: resolver(ValidateCreditCodeResponseSchema) } },
+        },
+      },
+    }),
+    validator('param', type({ credit_code: 'string' })),
+    (c) => { throw new Error('Not implemented') },
+  )

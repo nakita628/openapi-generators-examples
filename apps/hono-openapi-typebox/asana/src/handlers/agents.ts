@@ -1,0 +1,102 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { Type, Codec, type StaticDecode, type StaticEncode, type TSchema } from 'typebox'
+import { Compile } from 'typebox/compile'
+import {
+  AgentResponseSchema,
+  BadRequestResponse,
+  UnauthorizedResponse,
+  ForbiddenResponse,
+  NotFoundResponse,
+  InternalServerErrorResponse,
+} from '../components'
+
+const toStandardSchemaV1 = <T extends TSchema>(schema: T) => {
+  const validator = Compile(schema)
+  return Object.assign(validator, {
+    '~standard': {
+      version: 1 as const,
+      vendor: 'typebox',
+      validate: (value: unknown) =>
+        validator.Check(value)
+          ? { value: validator.Decode(value) }
+          : {
+              issues: validator.Errors(value).map((error) => ({
+                message: error.message,
+                path: error.instancePath
+                  .split('/')
+                  .slice(1)
+                  .map((key) => key.replaceAll('~1', '/').replaceAll('~0', '~')),
+              })),
+            },
+      types: undefined as
+        | { readonly input: StaticEncode<T>; readonly output: StaticDecode<T> }
+        | undefined,
+    },
+  })
+}
+
+export const agentsHandler = new Hono().get(
+  '/agents/:agent_gid',
+  describeRoute({
+    summary: 'Get an agent',
+    description: 'Returns the complete record for a single agent (AI Teammate).',
+    tags: ['Agents'],
+    operationId: 'getAgent',
+    responses: {
+      '200': {
+        description: 'Successfully retrieved the requested agent.',
+        content: {
+          'application/json': {
+            schema: resolver(
+              toStandardSchemaV1(Type.Object({ data: Type.Optional(AgentResponseSchema) })),
+            ),
+          },
+        },
+      },
+      '400': BadRequestResponse,
+      '401': UnauthorizedResponse,
+      '403': ForbiddenResponse,
+      '404': NotFoundResponse,
+      '500': InternalServerErrorResponse,
+    },
+    security: [{ personalAccessToken: [] }, { oauth2: [] }],
+  }),
+  validator('param', toStandardSchemaV1(Type.Object({ agent_gid: Type.String() }))),
+  validator(
+    'query',
+    toStandardSchemaV1(
+      Type.Object({
+        opt_pretty: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        opt_fields: Type.Optional(
+          Type.Array(
+            Type.Union([
+              Type.Literal('behavior_guidance'),
+              Type.Literal('description'),
+              Type.Literal('name'),
+              Type.Literal('photo'),
+              Type.Literal('photo.image_1024x1024'),
+              Type.Literal('photo.image_128x128'),
+              Type.Literal('photo.image_21x21'),
+              Type.Literal('photo.image_27x27'),
+              Type.Literal('photo.image_36x36'),
+              Type.Literal('photo.image_60x60'),
+              Type.Literal('resource_subtype'),
+              Type.Literal('workspace'),
+            ]),
+          ),
+        ),
+      }),
+    ),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

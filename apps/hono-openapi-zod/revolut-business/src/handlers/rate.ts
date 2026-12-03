@@ -1,0 +1,88 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as z from 'zod'
+import { CurrencySchema, ErrorSchema, ExchangeRateResponseSchema } from '../components'
+
+export const rateHandler = new Hono().get(
+  '/rate',
+  describeRoute({
+    summary: 'Get an exchange rate',
+    operationId: 'getRate',
+    description:
+      'Get the sell exchange rate between two currencies.\n\nYou can check the [currencies supported in Production](https://help.revolut.com/business/help/receiving-payments/currency-exchanges/which-currencies-can-i-exchange-and-keep-in-my-account/) in the Revolut Help Centre.\nSome of these currencies might not be available in Sandbox.\n\nFor more information, see the guides: [Exchange money](https://developer.revolut.com/docs/guides/manage-accounts/exchange-money).\n\n### Required API key permissions\nTo call this endpoint, your API key must have the following permissions (scopes):\n\n| Product | Resource | Permission | Mapped scope |\n|---------|----------|-------------|--------------|\n| **Foreign exchange** | Exchange | Read | `exchange:read` |\n\nFor more information, see: [Authentication](https://developer.revolut.com/docs/api/business#authentication).',
+    security: [{ ApiKey: [] }, { AccessToken: ['READ'] }],
+    tags: ['Foreign exchange'],
+    responses: {
+      '200': {
+        description: 'The exchange rate information',
+        content: {
+          'application/json': {
+            schema: resolver(ExchangeRateResponseSchema),
+            example: {
+              from: { amount: 1, currency: 'EUR' },
+              to: { amount: 1, currency: 'USD' },
+              rate: 1.0044090351,
+              fee: { amount: 0, currency: 'EUR' },
+              rate_date: '2022-08-31T17:30:34Z',
+            },
+          },
+        },
+      },
+      '404': {
+        description: 'Not found\n\nReturned, for example, when the exchange rate is unknown',
+        content: {
+          'application/json': {
+            schema: resolver(ErrorSchema),
+            example: { message: 'Exchange rate unknown', code: 3472 },
+          },
+        },
+      },
+      default: {
+        description: 'Unexpected error',
+        content: { 'application/json': { schema: resolver(ErrorSchema) } },
+      },
+    },
+  }),
+  validator(
+    'query',
+    z.object({
+      from: CurrencySchema,
+      amount: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .default(1)
+        .exactOptional(),
+      to: CurrencySchema,
+    }),
+  ),
+  validator(
+    'header',
+    z.object({
+      authorization: z
+        .string()
+        .meta({
+          examples: [
+            'Bearer r_prod_NbrnTP3fAbnFbmOHnKYaXRvj7uff0LYTH8xIZM1JRcoreogrNwwmq6OLkTkx9NIQ',
+          ],
+        }),
+      'revolut-api-timestamp': z
+        .string()
+        .meta({ examples: ['1783616701644'] })
+        .exactOptional(),
+      'revolut-api-signature': z
+        .string()
+        .meta({
+          examples: [
+            'XVZerlAdz6IyfC5jidsDqJf4AO8g1dx5BwFMUwO4DmoJqXrj/Q5VPOk3pf4cJl9B9cGgBNAzao9bsv/O2ADuDg==',
+          ],
+        })
+        .exactOptional(),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

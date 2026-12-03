@@ -1,0 +1,110 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  AuthenticationProfileQuotaExceededFaultSchema,
+  InvalidAuthenticationProfileRequestFaultSchema,
+  AuthenticationProfileNotFoundFaultSchema,
+  ModifyAuthenticationProfileResultSchema,
+} from '../components'
+
+export const actionModifyAuthenticationProfileHandler = new Hono()
+  .get(
+    '/#Action=ModifyAuthenticationProfile',
+    describeRoute({
+      operationId: 'GET_ModifyAuthenticationProfile',
+      description: 'Modifies an authentication profile.',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'text/xml': { schema: resolver(ModifyAuthenticationProfileResultSchema) } },
+        },
+        '480': {
+          description: 'AuthenticationProfileNotFoundFault',
+          content: { 'text/xml': { schema: resolver(AuthenticationProfileNotFoundFaultSchema) } },
+        },
+        '481': {
+          description: 'AuthenticationProfileQuotaExceededFault',
+          content: {
+            'text/xml': { schema: resolver(AuthenticationProfileQuotaExceededFaultSchema) },
+          },
+        },
+        '482': {
+          description: 'InvalidAuthenticationProfileRequestFault',
+          content: {
+            'text/xml': { schema: resolver(InvalidAuthenticationProfileRequestFaultSchema) },
+          },
+        },
+      },
+    }),
+    validator(
+      'query',
+      type({
+        AuthenticationProfileName: type('string')
+          .and(/^[a-zA-Z0-9\-]+$/)
+          .narrow((data, ctx) => [...data].length <= 63 || ctx.mustBe('at most 63 characters')),
+        AuthenticationProfileContent: type('string').narrow(
+          (data, ctx) =>
+            [...data].length <= 2147483647 || ctx.mustBe('at most 2147483647 characters'),
+        ),
+        Action: "'ModifyAuthenticationProfile'",
+        Version: "'2012-12-01'",
+      }),
+    ),
+    validator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=ModifyAuthenticationProfile',
+    describeRoute({
+      operationId: 'POST_ModifyAuthenticationProfile',
+      description: 'Modifies an authentication profile.',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'text/xml': { schema: resolver(ModifyAuthenticationProfileResultSchema) } },
+        },
+        '480': {
+          description: 'AuthenticationProfileNotFoundFault',
+          content: { 'text/xml': { schema: resolver(AuthenticationProfileNotFoundFaultSchema) } },
+        },
+        '481': {
+          description: 'AuthenticationProfileQuotaExceededFault',
+          content: {
+            'text/xml': { schema: resolver(AuthenticationProfileQuotaExceededFaultSchema) },
+          },
+        },
+        '482': {
+          description: 'InvalidAuthenticationProfileRequestFault',
+          content: {
+            'text/xml': { schema: resolver(InvalidAuthenticationProfileRequestFaultSchema) },
+          },
+        },
+      },
+    }),
+    validator('query', type({ Action: "'ModifyAuthenticationProfile'", Version: "'2012-12-01'" })),
+    validator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

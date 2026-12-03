@@ -1,0 +1,1670 @@
+import * as v from 'valibot'
+
+export const AllEntityTypeSchema = v.picklist([
+  'Group',
+  'BaseSecurityGroup',
+  'BaseEvent',
+  'BaseVirtualMachine',
+  'BaseFirewallRule',
+  'BaseIPSet',
+  'BaseL2Network',
+  'BaseFirewall',
+  'BaseService',
+  'BaseServiceGroup',
+  'BaseVnic',
+  'VirtualMachine',
+  'EC2Instance',
+  'Host',
+  'Vnic',
+  'Vmknic',
+  'VxlanLayer2Network',
+  'VlanL2Network',
+  'Cluster',
+  'SecurityTag',
+  'ResourcePool',
+  'NSXIPSet',
+  'EC2IPSet',
+  'NSXSecurityGroup',
+  'EC2SecurityGroup',
+  'Flow',
+  'ProblemEvent',
+  'Application',
+  'Tier',
+  'NSXFirewallRule',
+  'EC2SGFirewallRule',
+  'NSXRedirectRule',
+  'VCenterManager',
+  'NSXVManager',
+  'BaseManager',
+  'BaseNSXManager',
+  'NSXService',
+  'EC2Service',
+  'VPC',
+  'NSXDistributedFirewall',
+  'EC2Firewall',
+  'NSXServiceGroup',
+  'DistributedVirtualSwitch',
+  'DistributedVirtualPortgroup',
+  'VCDatacenter',
+  'Datastore',
+  'Folder',
+])
+
+export type AllEntityTypeSchema = v.InferOutput<typeof AllEntityTypeSchema>
+
+export const ErrorDetailSchema = v.partial(
+  v.object({
+    code: v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+    message: v.string(),
+    target: v.array(v.string()),
+  }),
+)
+
+export type ErrorDetailSchema = v.InferOutput<typeof ErrorDetailSchema>
+
+export const ApiErrorSchema = v.partial(
+  v.object({
+    code: v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+    details: v.array(ErrorDetailSchema),
+    message: v.string(),
+  }),
+)
+
+export type ApiErrorSchema = v.InferOutput<typeof ApiErrorSchema>
+
+export const EntityTypeSchema = v.picklist([
+  'VirtualMachine',
+  'EC2Instance',
+  'Host',
+  'Vnic',
+  'Vmknic',
+  'VxlanLayer2Network',
+  'VlanL2Network',
+  'Cluster',
+  'SecurityTag',
+  'ResourcePool',
+  'NSXIPSet',
+  'EC2IPSet',
+  'NSXSecurityGroup',
+  'EC2SecurityGroup',
+  'Flow',
+  'ProblemEvent',
+  'Application',
+  'Tier',
+  'NSXFirewallRule',
+  'EC2SGFirewallRule',
+  'NSXRedirectRule',
+  'VCenterManager',
+  'NSXVManager',
+  'NSXService',
+  'EC2Service',
+  'VPC',
+  'NSXDistributedFirewall',
+  'EC2Firewall',
+  'NSXServiceGroup',
+  'DistributedVirtualSwitch',
+  'DistributedVirtualPortgroup',
+  'VCDatacenter',
+  'Datastore',
+  'Folder',
+])
+
+export type EntityTypeSchema = v.InferOutput<typeof EntityTypeSchema>
+
+export const BaseEntitySchema = v.partial(
+  v.object({ entity_id: v.string(), entity_type: EntityTypeSchema, name: v.string() }),
+)
+
+export type BaseEntitySchema = v.InferOutput<typeof BaseEntitySchema>
+
+export const ApplicationSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({
+      create_time: v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      created_by: v.string(),
+      last_modified_by: v.string(),
+      last_modified_time: v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+    }),
+  ),
+])
+
+export type ApplicationSchema = v.InferOutput<typeof ApplicationSchema>
+
+export const ApplicationRequestSchema = v.partial(v.object({ name: v.string() }))
+
+export type ApplicationRequestSchema = v.InferOutput<typeof ApplicationRequestSchema>
+
+export const DataSourceTypeSchema = v.picklist([
+  'CiscoSwitchDataSource',
+  'DellSwitchDataSource',
+  'AristaSwitchDataSource',
+  'BrocadeSwitchDataSource',
+  'JuniperSwitchDataSource',
+  'VCenterDataSource',
+  'NSXVManagerDataSource',
+  'UCSManagerDataSource',
+  'HPVCManagerDataSource',
+  'HPOneViewDataSource',
+  'PanFirewallDataSource',
+  'CheckpointFirewallDataSource',
+])
+
+export type DataSourceTypeSchema = v.InferOutput<typeof DataSourceTypeSchema>
+
+export const BaseDataSourceSchema = v.object({
+  enabled: v.optional(v.boolean(), true),
+  entity_id: v.optional(v.string()),
+  entity_type: v.optional(DataSourceTypeSchema),
+  fqdn: v.optional(v.pipe(v.string(), v.metadata({ examples: ['your.domain.com'] }))),
+  ip: v.optional(v.pipe(v.string(), v.metadata({ examples: ['192.168.10.1'] }))),
+  nickname: v.optional(v.pipe(v.string(), v.metadata({ examples: ['vc1'] }))),
+  notes: v.optional(v.string()),
+  proxy_id: v.optional(
+    v.pipe(
+      v.string(),
+      v.description('proxy vm which should register this vcenter'),
+      v.metadata({ examples: ['1000:104:12313412'] }),
+    ),
+  ),
+})
+
+export type BaseDataSourceSchema = v.InferOutput<typeof BaseDataSourceSchema>
+
+export const PasswordCredentialsSchema = v.object({ password: v.string(), username: v.string() })
+
+export type PasswordCredentialsSchema = v.InferOutput<typeof PasswordCredentialsSchema>
+
+export const SwitchDataSourceSchema = v.intersect([
+  BaseDataSourceSchema,
+  v.partial(v.object({ credentials: PasswordCredentialsSchema })),
+])
+
+export type SwitchDataSourceSchema = v.InferOutput<typeof SwitchDataSourceSchema>
+
+export const AristaSwitchDataSourceSchema = SwitchDataSourceSchema
+
+export type AristaSwitchDataSourceSchema = v.InferOutput<typeof AristaSwitchDataSourceSchema>
+
+export const BaseDataSourceRequestSchema = v.object({
+  enabled: v.optional(v.boolean(), true),
+  fqdn: v.optional(v.pipe(v.string(), v.metadata({ examples: ['your.domain.com'] }))),
+  ip: v.optional(v.pipe(v.string(), v.metadata({ examples: ['192.168.10.1'] }))),
+  nickname: v.pipe(v.string(), v.metadata({ examples: ['vc1'] })),
+  notes: v.optional(v.string()),
+  proxy_id: v.pipe(
+    v.string(),
+    v.description('proxy vm which should register this vcenter'),
+    v.metadata({ examples: ['1000:104:12313412'] }),
+  ),
+})
+
+export type BaseDataSourceRequestSchema = v.InferOutput<typeof BaseDataSourceRequestSchema>
+
+export const SwitchDataSourceRequestSchema = v.intersect([
+  BaseDataSourceRequestSchema,
+  v.partial(v.object({ credentials: PasswordCredentialsSchema })),
+])
+
+export type SwitchDataSourceRequestSchema = v.InferOutput<typeof SwitchDataSourceRequestSchema>
+
+export const AristaSwitchDataSourceRequestSchema = SwitchDataSourceRequestSchema
+
+export type AristaSwitchDataSourceRequestSchema = v.InferOutput<
+  typeof AristaSwitchDataSourceRequestSchema
+>
+
+export const ReferenceSchema = v.partial(
+  v.object({ entity_id: v.string(), entity_type: EntityTypeSchema }),
+)
+
+export type ReferenceSchema = v.InferOutput<typeof ReferenceSchema>
+
+export const BaseEventSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({
+      admin_state: v.picklist(['ENABLED', 'DISABLED']),
+      anchor_entities: v.array(ReferenceSchema),
+      archived: v.boolean(),
+      event_tags: v.array(v.string()),
+      event_time_epoch_ms: v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      message: v.string(),
+      related_entities: v.array(ReferenceSchema),
+    }),
+  ),
+])
+
+export type BaseEventSchema = v.InferOutput<typeof BaseEventSchema>
+
+export const RuleSetSchema = v.partial(
+  v.object({
+    firewall: ReferenceSchema,
+    rule_set_type: v.picklist(['NSX_STANDARD', 'NSX_REDIRECT', 'AWS_STANDARD']),
+    rules: v.array(ReferenceSchema),
+  }),
+)
+
+export type RuleSetSchema = v.InferOutput<typeof RuleSetSchema>
+
+export const BaseFirewallSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({ exclusions: v.array(ReferenceSchema), firewall_rules: v.array(RuleSetSchema) }),
+  ),
+])
+
+export type BaseFirewallSchema = v.InferOutput<typeof BaseFirewallSchema>
+
+export const FirewallActionSchema = v.picklist([
+  'ALLOW',
+  'ACCEPT',
+  'DENY',
+  'DROP',
+  'REJECT',
+  'REDIRECT',
+  'DO_NOT_REDIRECT',
+])
+
+export type FirewallActionSchema = v.InferOutput<typeof FirewallActionSchema>
+
+export const PortRangeSchema = v.partial(
+  v.object({
+    display: v.string(),
+    end: v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+    iana_name: v.string(),
+    iana_port_display: v.string(),
+    start: v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+  }),
+)
+
+export type PortRangeSchema = v.InferOutput<typeof PortRangeSchema>
+
+export const BaseFirewallRuleSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({
+      action: FirewallActionSchema,
+      destination_any: v.boolean(),
+      destination_inversion: v.boolean(),
+      destinations: v.array(ReferenceSchema),
+      disabled: v.boolean(),
+      port_ranges: v.array(PortRangeSchema),
+      rule_id: v.string(),
+      section_id: v.string(),
+      section_name: v.string(),
+      sequence_number: v.pipe(v.number(), v.integer()),
+      service_any: v.boolean(),
+      services: v.array(ReferenceSchema),
+      source_any: v.boolean(),
+      source_inversion: v.boolean(),
+      sources: v.array(ReferenceSchema),
+    }),
+  ),
+])
+
+export type BaseFirewallRuleSchema = v.InferOutput<typeof BaseFirewallRuleSchema>
+
+export const IpV4AddressSchema = v.partial(
+  v.object({ ip_address: v.string(), netmask: v.string(), network_address: v.string() }),
+)
+
+export type IpV4AddressSchema = v.InferOutput<typeof IpV4AddressSchema>
+
+export const IpNumericRangeSchema = v.partial(
+  v.object({
+    end: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+    start: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+  }),
+)
+
+export type IpNumericRangeSchema = v.InferOutput<typeof IpNumericRangeSchema>
+
+export const IpAddressRangeSchema = v.partial(
+  v.object({ end_ip: v.string(), start_ip: v.string() }),
+)
+
+export type IpAddressRangeSchema = v.InferOutput<typeof IpAddressRangeSchema>
+
+export const BaseIPSetSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({
+      direct_destination_rules: v.array(RuleSetSchema),
+      direct_source_rules: v.array(RuleSetSchema),
+      indirect_destination_rules: v.array(RuleSetSchema),
+      indirect_source_rules: v.array(RuleSetSchema),
+      ip_addresses: v.array(IpV4AddressSchema),
+      ip_numeric_ranges: v.array(IpNumericRangeSchema),
+      ip_ranges: v.array(IpAddressRangeSchema),
+      parent_security_groups: v.array(ReferenceSchema),
+      translated_vm_count: v.pipe(
+        v.number(),
+        v.integer(),
+        v.minValue(-2147483648),
+        v.maxValue(2147483647),
+      ),
+      vendor: v.string(),
+      vendor_id: v.string(),
+    }),
+  ),
+])
+
+export type BaseIPSetSchema = v.InferOutput<typeof BaseIPSetSchema>
+
+export const BaseL2NetworkSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(v.object({ gateways: v.array(v.string()), network_addresses: v.array(v.string()) })),
+])
+
+export type BaseL2NetworkSchema = v.InferOutput<typeof BaseL2NetworkSchema>
+
+export const BaseManagerSchema = BaseEntitySchema
+
+export type BaseManagerSchema = v.InferOutput<typeof BaseManagerSchema>
+
+export const BaseNSXManagerSchema = BaseManagerSchema
+
+export type BaseNSXManagerSchema = v.InferOutput<typeof BaseNSXManagerSchema>
+
+export const GroupSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(v.object({ members: v.array(ReferenceSchema) })),
+])
+
+export type GroupSchema = v.InferOutput<typeof GroupSchema>
+
+export const BaseSecurityGroupSchema = v.intersect([
+  GroupSchema,
+  v.partial(
+    v.object({
+      direct_destination_rules: v.array(RuleSetSchema),
+      direct_members: v.array(ReferenceSchema),
+      direct_source_rules: v.array(RuleSetSchema),
+      excluded_members: v.array(ReferenceSchema),
+      indirect_destination_rules: v.array(RuleSetSchema),
+      indirect_source_rules: v.array(RuleSetSchema),
+      members: v.array(ReferenceSchema),
+      parents: v.array(ReferenceSchema),
+      translated_vm_count: v.pipe(v.number(), v.integer()),
+      vendor_id: v.string(),
+    }),
+  ),
+])
+
+export type BaseSecurityGroupSchema = v.InferOutput<typeof BaseSecurityGroupSchema>
+
+export const BaseServiceSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(v.object({ port_ranges: v.array(PortRangeSchema), protocol: v.string() })),
+])
+
+export type BaseServiceSchema = v.InferOutput<typeof BaseServiceSchema>
+
+export const BaseServiceGroupSchema = GroupSchema
+
+export type BaseServiceGroupSchema = v.InferOutput<typeof BaseServiceGroupSchema>
+
+export const BaseVirtualMachineSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({
+      default_gateway: v.string(),
+      destination_firewall_rules: v.array(RuleSetSchema),
+      ip_addresses: v.array(IpV4AddressSchema),
+      ip_sets: v.array(ReferenceSchema),
+      security_groups: v.array(ReferenceSchema),
+      source_firewall_rules: v.array(RuleSetSchema),
+      vnics: v.array(ReferenceSchema),
+    }),
+  ),
+])
+
+export type BaseVirtualMachineSchema = v.InferOutput<typeof BaseVirtualMachineSchema>
+
+export const VlanSchema = v.partial(
+  v.object({ begin: v.pipe(v.number(), v.integer()), end: v.pipe(v.number(), v.integer()) }),
+)
+
+export type VlanSchema = v.InferOutput<typeof VlanSchema>
+
+export const BaseVnicSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({
+      ip_addresses: v.array(IpV4AddressSchema),
+      layer2_network: ReferenceSchema,
+      vlan: VlanSchema,
+      vm: ReferenceSchema,
+    }),
+  ),
+])
+
+export type BaseVnicSchema = v.InferOutput<typeof BaseVnicSchema>
+
+export const BrocadeSwitchDataSourceSchema = SwitchDataSourceSchema
+
+export type BrocadeSwitchDataSourceSchema = v.InferOutput<typeof BrocadeSwitchDataSourceSchema>
+
+export const BrocadeSwitchDataSourceRequestSchema = SwitchDataSourceRequestSchema
+
+export type BrocadeSwitchDataSourceRequestSchema = v.InferOutput<
+  typeof BrocadeSwitchDataSourceRequestSchema
+>
+
+export const CheckpointFirewallDataSourceSchema = SwitchDataSourceSchema
+
+export type CheckpointFirewallDataSourceSchema = v.InferOutput<
+  typeof CheckpointFirewallDataSourceSchema
+>
+
+export const CheckpointFirewallDataSourceRequestSchema = SwitchDataSourceRequestSchema
+
+export type CheckpointFirewallDataSourceRequestSchema = v.InferOutput<
+  typeof CheckpointFirewallDataSourceRequestSchema
+>
+
+export const CiscoSwitchTypeSchema = v.picklist([
+  'CATALYST_3000',
+  'CATALYST_4500',
+  'CATALYST_6500',
+  'NEXUS_5K',
+  'NEXUS_7K',
+  'NEXUS_9K',
+])
+
+export type CiscoSwitchTypeSchema = v.InferOutput<typeof CiscoSwitchTypeSchema>
+
+export const CiscoSwitchDataSourceSchema = v.intersect([
+  SwitchDataSourceSchema,
+  v.partial(v.object({ switch_type: CiscoSwitchTypeSchema })),
+])
+
+export type CiscoSwitchDataSourceSchema = v.InferOutput<typeof CiscoSwitchDataSourceSchema>
+
+export const CiscoSwitchDataSourceRequestSchema = v.intersect([
+  SwitchDataSourceRequestSchema,
+  v.partial(v.object({ switch_type: CiscoSwitchTypeSchema })),
+])
+
+export type CiscoSwitchDataSourceRequestSchema = v.InferOutput<
+  typeof CiscoSwitchDataSourceRequestSchema
+>
+
+export const ClusterSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({
+      nsx_manager: ReferenceSchema,
+      num_cpu_cores: v.pipe(
+        v.number(),
+        v.integer(),
+        v.minValue(-2147483648),
+        v.maxValue(2147483647),
+      ),
+      num_datastores: v.pipe(
+        v.number(),
+        v.integer(),
+        v.minValue(-2147483648),
+        v.maxValue(2147483647),
+      ),
+      num_hosts: v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+      total_cpus: v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+      total_memory: v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      vcenter_manager: ReferenceSchema,
+      vendor_id: v.string(),
+    }),
+  ),
+])
+
+export type ClusterSchema = v.InferOutput<typeof ClusterSchema>
+
+export const DataSourceEntityIdSchema = v.partial(
+  v.object({
+    entity_id: v.pipe(
+      v.string(),
+      v.description('Entity Identifier'),
+      v.metadata({ examples: ['1000:104:12213212'] }),
+    ),
+    entity_type: DataSourceTypeSchema,
+  }),
+)
+
+export type DataSourceEntityIdSchema = v.InferOutput<typeof DataSourceEntityIdSchema>
+
+export const DataSourceListResponseSchema = v.partial(
+  v.object({
+    results: v.array(DataSourceEntityIdSchema),
+    total_count: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [1] })),
+  }),
+)
+
+export type DataSourceListResponseSchema = v.InferOutput<typeof DataSourceListResponseSchema>
+
+export const DatasourceHealthSchema = v.pipe(
+  v.partial(
+    v.object({
+      health_error_code: v.string(),
+      health_message: v.string(),
+      health_status: v.picklist(['HEALTHY', 'HEALTHY_WITH_WARNINGS', 'UNHEALTHY']),
+    }),
+  ),
+  v.description('Datasource Health state'),
+)
+
+export type DatasourceHealthSchema = v.InferOutput<typeof DatasourceHealthSchema>
+
+export const DatastoreSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(v.object({ vcenter_manager: ReferenceSchema, vendor_id: v.string() })),
+])
+
+export type DatastoreSchema = v.InferOutput<typeof DatastoreSchema>
+
+export const DellSwitchTypeSchema = v.picklist([
+  'FORCE_10_MXL_10',
+  'POWERCONNECT_8024',
+  'S4048',
+  'Z9100',
+  'S6000',
+])
+
+export type DellSwitchTypeSchema = v.InferOutput<typeof DellSwitchTypeSchema>
+
+export const DellSwitchDataSourceSchema = v.intersect([
+  SwitchDataSourceSchema,
+  v.partial(v.object({ switch_type: DellSwitchTypeSchema })),
+])
+
+export type DellSwitchDataSourceSchema = v.InferOutput<typeof DellSwitchDataSourceSchema>
+
+export const DellSwitchDataSourceRequestSchema = v.intersect([
+  SwitchDataSourceRequestSchema,
+  v.partial(v.object({ switch_type: DellSwitchTypeSchema })),
+])
+
+export type DellSwitchDataSourceRequestSchema = v.InferOutput<
+  typeof DellSwitchDataSourceRequestSchema
+>
+
+export const DistributedVirtualPortgroupSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({
+      distributed_virtual_switch: ReferenceSchema,
+      vcenter_manager: ReferenceSchema,
+      vendor_id: v.string(),
+    }),
+  ),
+])
+
+export type DistributedVirtualPortgroupSchema = v.InferOutput<
+  typeof DistributedVirtualPortgroupSchema
+>
+
+export const DistributedVirtualSwitchSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({
+      hosts: v.array(ReferenceSchema),
+      vcenter_manager: ReferenceSchema,
+      vendor_id: v.string(),
+    }),
+  ),
+])
+
+export type DistributedVirtualSwitchSchema = v.InferOutput<typeof DistributedVirtualSwitchSchema>
+
+export const DomainSchema = v.partial(
+  v.object({
+    domain_type: v.pipe(v.picklist(['LDAP', 'LOCAL']), v.metadata({ examples: ['LDAP'] })),
+    value: v.pipe(
+      v.string(),
+      v.description('domain value, not required for LOCAL domain'),
+      v.metadata({ examples: ['example.com'] }),
+    ),
+  }),
+)
+
+export type DomainSchema = v.InferOutput<typeof DomainSchema>
+
+export const EC2FirewallSchema = BaseFirewallSchema
+
+export type EC2FirewallSchema = v.InferOutput<typeof EC2FirewallSchema>
+
+export const EC2FirewallDirectionSchema = v.picklist(['INBOUND', 'OUTBOUND'])
+
+export type EC2FirewallDirectionSchema = v.InferOutput<typeof EC2FirewallDirectionSchema>
+
+export const EC2IPSetSchema = BaseIPSetSchema
+
+export type EC2IPSetSchema = v.InferOutput<typeof EC2IPSetSchema>
+
+export const EC2InstanceSchema = v.intersect([
+  BaseVirtualMachineSchema,
+  v.partial(v.object({ region: v.string(), vpc: ReferenceSchema })),
+])
+
+export type EC2InstanceSchema = v.InferOutput<typeof EC2InstanceSchema>
+
+export const EC2NetworkInterfaceSchema = BaseVnicSchema
+
+export type EC2NetworkInterfaceSchema = v.InferOutput<typeof EC2NetworkInterfaceSchema>
+
+export const EC2SGFirewallRuleSchema = v.intersect([
+  BaseFirewallRuleSchema,
+  v.partial(
+    v.object({
+      direction: EC2FirewallDirectionSchema,
+      owner_security_group: ReferenceSchema,
+      vpc: ReferenceSchema,
+    }),
+  ),
+])
+
+export type EC2SGFirewallRuleSchema = v.InferOutput<typeof EC2SGFirewallRuleSchema>
+
+export const EC2SecurityGroupSchema = v.intersect([
+  BaseSecurityGroupSchema,
+  v.partial(v.object({ region: v.string(), vpc: ReferenceSchema })),
+])
+
+export type EC2SecurityGroupSchema = v.InferOutput<typeof EC2SecurityGroupSchema>
+
+export const EC2ServiceSchema = BaseServiceSchema
+
+export type EC2ServiceSchema = v.InferOutput<typeof EC2ServiceSchema>
+
+export const EntityIdSchema = v.partial(
+  v.object({
+    entity_id: v.pipe(
+      v.string(),
+      v.description('Entity Identifier'),
+      v.metadata({ examples: ['1000:104:12213212'] }),
+    ),
+    entity_type: EntityTypeSchema,
+  }),
+)
+
+export type EntityIdSchema = v.InferOutput<typeof EntityIdSchema>
+
+export const EntityIdWithTimeSchema = v.partial(
+  v.object({
+    entity_id: v.pipe(v.string(), v.description('Entity Identifier')),
+    entity_type: EntityTypeSchema,
+    time: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+  }),
+)
+
+export type EntityIdWithTimeSchema = v.InferOutput<typeof EntityIdWithTimeSchema>
+
+export const EntityNameSchema = v.intersect([
+  EntityIdWithTimeSchema,
+  v.partial(v.object({ name: v.string() })),
+])
+
+export type EntityNameSchema = v.InferOutput<typeof EntityNameSchema>
+
+export const FirewallDirectionSchema = v.picklist(['IN', 'OUT', 'INOUT'])
+
+export type FirewallDirectionSchema = v.InferOutput<typeof FirewallDirectionSchema>
+
+export const FlowTagSchema = v.picklist([
+  'TAG_TRAFFIC_TYPE_UNKNOWN',
+  'TAG_INTERNET_TRAFFIC',
+  'TAG_EAST_WEST_TRAFFIC',
+  'TAG_VM_VM_TRAFFIC',
+  'TAG_VM_PHY_TRAFFIC',
+  'TAG_PHY_PHY_TRAFFIC',
+  'TAG_SRC_IP_VMKNIC',
+  'TAG_DST_IP_VMKNIC',
+  'TAG_SRC_IP_VM',
+  'TAG_DST_IP_VM',
+  'TAG_SRC_IP_INTERNET',
+  'TAG_DST_IP_INTERNET',
+  'TAG_SRC_IP_PHYSICAL',
+  'TAG_DST_IP_PHYSICAL',
+  'TAG_SAME_HOST',
+  'TAG_DIFF_HOST',
+  'TAG_SHARED_SERVICE',
+  'TAG_NOT_SHARED_SERVICE',
+  'TAG_NETWORK_SWITCHED',
+  'TAG_NETWORK_ROUTED',
+  'TAG_NETWORK_UNKNOWN',
+  'TAG_SRC_IP_VTEP',
+  'TAG_DST_IP_VTEP',
+  'TAG_UNICAST',
+  'TAG_BROADCAST',
+  'TAG_MULTICAST',
+  'TAG_SRC_IP_LINK_LOCAL',
+  'TAG_DST_IP_LINK_LOCAL',
+  'TAG_SRC_IP_CLASS_E',
+  'TAG_DST_IP_CLASS_E',
+  'TAG_SRC_IP_CLASS_A_RESERVED',
+  'TAG_DST_IP_CLASS_A_RESERVED',
+  'TAG_INVALID_IP_PACKETS',
+  'TAG_NOT_ANALYZED',
+  'TAG_GENERIC_INTERNET_SRC_IP',
+  'TAG_SNAT_DNAT_FLOW',
+  'TAG_MULTINICS',
+  'TAG_SRC_VC',
+  'TAG_DST_VC',
+  'TAG_SRC_AWS',
+  'TAG_DST_AWS',
+  'TAG_WITHIN_DC',
+  'TAG_DIFF_DC',
+  'TAG_WITHIN_VPC',
+  'TAG_DIFF_VPC',
+])
+
+export type FlowTagSchema = v.InferOutput<typeof FlowTagSchema>
+
+export const ProtocolSchema = v.picklist(['TCP', 'UDP', 'OTHER'])
+
+export type ProtocolSchema = v.InferOutput<typeof ProtocolSchema>
+
+export const FlowTrafficTypeSchema = v.picklist(['INTERNET_TRAFFIC', 'EAST_WEST_TRAFFIC'])
+
+export type FlowTrafficTypeSchema = v.InferOutput<typeof FlowTrafficTypeSchema>
+
+export const FlowSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({
+      destination_cluster: ReferenceSchema,
+      destination_datacenter: ReferenceSchema,
+      destination_folders: v.array(ReferenceSchema),
+      destination_host: ReferenceSchema,
+      destination_ip: IpV4AddressSchema,
+      destination_ip_sets: v.array(ReferenceSchema),
+      destination_l2_network: ReferenceSchema,
+      destination_resource_pool: ReferenceSchema,
+      destination_security_groups: v.array(ReferenceSchema),
+      destination_security_tags: v.array(ReferenceSchema),
+      destination_vm: ReferenceSchema,
+      destination_vm_tags: v.array(v.string()),
+      destination_vnic: ReferenceSchema,
+      destination_vpc: ReferenceSchema,
+      firewall_action: FirewallActionSchema,
+      flow_tag: v.array(FlowTagSchema),
+      port: PortRangeSchema,
+      protocol: ProtocolSchema,
+      source_cluster: ReferenceSchema,
+      source_datacenter: ReferenceSchema,
+      source_folders: v.array(ReferenceSchema),
+      source_host: ReferenceSchema,
+      source_ip: IpV4AddressSchema,
+      source_ip_sets: v.array(ReferenceSchema),
+      source_l2_network: ReferenceSchema,
+      source_resource_pool: ReferenceSchema,
+      source_security_groups: v.array(ReferenceSchema),
+      source_security_tags: v.array(ReferenceSchema),
+      source_vm: ReferenceSchema,
+      source_vm_tags: v.array(v.string()),
+      source_vnic: ReferenceSchema,
+      source_vpc: ReferenceSchema,
+      traffic_type: FlowTrafficTypeSchema,
+      within_host: v.boolean(),
+    }),
+  ),
+])
+
+export type FlowSchema = v.InferOutput<typeof FlowSchema>
+
+export const FolderSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(v.object({ vcenter_manager: ReferenceSchema, vendor_id: v.string() })),
+])
+
+export type FolderSchema = v.InferOutput<typeof FolderSchema>
+
+export const IpAddressMembershipCriteriaSchema = v.pipe(
+  v.partial(v.object({ ip_addresses: v.array(v.string()) })),
+  v.description('Ip Address membership definition'),
+)
+
+export type IpAddressMembershipCriteriaSchema = v.InferOutput<
+  typeof IpAddressMembershipCriteriaSchema
+>
+
+export const SearchMembershipCriteriaSchema = v.partial(
+  v.object({
+    entity_type: AllEntityTypeSchema,
+    filter: v.pipe(v.string(), v.description('As defined in search end point')),
+  }),
+)
+
+export type SearchMembershipCriteriaSchema = v.InferOutput<typeof SearchMembershipCriteriaSchema>
+
+export const GroupMembershipCriteriaSchema = v.pipe(
+  v.partial(
+    v.object({
+      ip_address_membership_criteria: IpAddressMembershipCriteriaSchema,
+      membership_type: v.picklist(['SearchMembershipCriteria', 'IPAddressMembershipCriteria']),
+      search_membership_criteria: SearchMembershipCriteriaSchema,
+    }),
+  ),
+  v.description('EntityType currently restricted to VirtualMachine'),
+)
+
+export type GroupMembershipCriteriaSchema = v.InferOutput<typeof GroupMembershipCriteriaSchema>
+
+export const HPOneViewManagerDataSourceSchema = SwitchDataSourceSchema
+
+export type HPOneViewManagerDataSourceSchema = v.InferOutput<
+  typeof HPOneViewManagerDataSourceSchema
+>
+
+export const HPOneViewManagerDataSourceRequestSchema = SwitchDataSourceSchema
+
+export type HPOneViewManagerDataSourceRequestSchema = v.InferOutput<
+  typeof HPOneViewManagerDataSourceRequestSchema
+>
+
+export const HPVCManagerDataSourceSchema = SwitchDataSourceSchema
+
+export type HPVCManagerDataSourceSchema = v.InferOutput<typeof HPVCManagerDataSourceSchema>
+
+export const HPVCManagerDataSourceRequestSchema = SwitchDataSourceSchema
+
+export type HPVCManagerDataSourceRequestSchema = v.InferOutput<
+  typeof HPVCManagerDataSourceRequestSchema
+>
+
+export const HostSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({
+      cluster: ReferenceSchema,
+      connection_state: v.string(),
+      datastores: v.array(ReferenceSchema),
+      maintenance_mode: v.string(),
+      nsx_manager: ReferenceSchema,
+      service_tag: v.string(),
+      vcenter_manager: ReferenceSchema,
+      vendor_id: v.string(),
+      vm_count: v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+      vmknics: v.array(ReferenceSchema),
+    }),
+  ),
+])
+
+export type HostSchema = v.InferOutput<typeof HostSchema>
+
+export const JuniperSwitchDataSourceSchema = SwitchDataSourceSchema
+
+export type JuniperSwitchDataSourceSchema = v.InferOutput<typeof JuniperSwitchDataSourceSchema>
+
+export const JuniperSwitchDataSourceRequestSchema = SwitchDataSourceRequestSchema
+
+export type JuniperSwitchDataSourceRequestSchema = v.InferOutput<
+  typeof JuniperSwitchDataSourceRequestSchema
+>
+
+export const MetaEntityTypeSchema = v.picklist([
+  'Group',
+  'BaseSecurityGroup',
+  'BaseEvent',
+  'BaseVirtualMachine',
+  'BaseFirewallRule',
+  'BaseIPSet',
+  'BaseL2Network',
+  'BaseManager',
+  'BaseNSXManager',
+  'BaseFirewall',
+  'BaseService',
+  'BaseServiceGroup',
+  'BaseVnic',
+])
+
+export type MetaEntityTypeSchema = v.InferOutput<typeof MetaEntityTypeSchema>
+
+export const MicroSecGroupSchema = v.partial(v.object({ entity: ReferenceSchema }))
+
+export type MicroSecGroupSchema = v.InferOutput<typeof MicroSecGroupSchema>
+
+export const NSXControllerDataCollectionSchema = v.object({
+  controller_password: v.optional(v.string()),
+  enabled: v.optional(v.boolean(), false),
+})
+
+export type NSXControllerDataCollectionSchema = v.InferOutput<
+  typeof NSXControllerDataCollectionSchema
+>
+
+export const NSXDistributedFirewallSchema = v.intersect([
+  BaseFirewallSchema,
+  v.partial(v.object({ vendor_id: v.string() })),
+])
+
+export type NSXDistributedFirewallSchema = v.InferOutput<typeof NSXDistributedFirewallSchema>
+
+export const ScopeEnumSchema = v.picklist(['UNIVERSAL', 'GLOBAL'])
+
+export type ScopeEnumSchema = v.InferOutput<typeof ScopeEnumSchema>
+
+export const NSXFirewallRuleSchema = v.intersect([
+  BaseFirewallRuleSchema,
+  v.partial(
+    v.object({
+      direction: FirewallDirectionSchema,
+      logging_enabled: v.boolean(),
+      nsx_managers: v.array(ReferenceSchema),
+      scope: ScopeEnumSchema,
+    }),
+  ),
+])
+
+export type NSXFirewallRuleSchema = v.InferOutput<typeof NSXFirewallRuleSchema>
+
+export const NSXIPSetSchema = v.intersect([
+  BaseIPSetSchema,
+  v.partial(v.object({ nsx_managers: v.array(ReferenceSchema), scope: ScopeEnumSchema })),
+])
+
+export type NSXIPSetSchema = v.InferOutput<typeof NSXIPSetSchema>
+
+export const NSXRedirectRuleSchema = v.intersect([
+  BaseFirewallRuleSchema,
+  v.partial(
+    v.object({
+      direction: FirewallDirectionSchema,
+      logging_enabled: v.boolean(),
+      service_profile: v.string(),
+    }),
+  ),
+])
+
+export type NSXRedirectRuleSchema = v.InferOutput<typeof NSXRedirectRuleSchema>
+
+export const NSXSecurityGroupSchema = v.intersect([
+  BaseSecurityGroupSchema,
+  v.partial(
+    v.object({
+      ip_sets: v.array(ReferenceSchema),
+      nsx_managers: v.array(ReferenceSchema),
+      scope: ScopeEnumSchema,
+      security_tags: v.array(ReferenceSchema),
+    }),
+  ),
+])
+
+export type NSXSecurityGroupSchema = v.InferOutput<typeof NSXSecurityGroupSchema>
+
+export const NSXServiceSchema = v.intersect([
+  BaseServiceSchema,
+  v.partial(
+    v.object({
+      nsx_managers: v.array(ReferenceSchema),
+      scope: ScopeEnumSchema,
+      vendor_id: v.string(),
+    }),
+  ),
+])
+
+export type NSXServiceSchema = v.InferOutput<typeof NSXServiceSchema>
+
+export const NSXServiceGroupSchema = v.intersect([
+  BaseServiceGroupSchema,
+  v.partial(
+    v.object({
+      nsx_managers: v.array(ReferenceSchema),
+      scope: ScopeEnumSchema,
+      vendor_id: v.string(),
+    }),
+  ),
+])
+
+export type NSXServiceGroupSchema = v.InferOutput<typeof NSXServiceGroupSchema>
+
+export const NSXVManagerSchema = v.intersect([
+  BaseNSXManagerSchema,
+  v.partial(
+    v.object({
+      fqdn: v.string(),
+      ip_address: IpV4AddressSchema,
+      primary_nsx_manager: ReferenceSchema,
+      role: v.string(),
+      version: v.string(),
+      vm: ReferenceSchema,
+    }),
+  ),
+])
+
+export type NSXVManagerSchema = v.InferOutput<typeof NSXVManagerSchema>
+
+export const NSXVManagerDataSourceSchema = v.intersect([
+  BaseDataSourceSchema,
+  v.object({
+    central_cli_enabled: v.optional(v.boolean(), false),
+    credentials: v.optional(PasswordCredentialsSchema),
+    ipfix_enabled: v.optional(v.boolean(), false),
+    vcenter_id: v.optional(
+      v.pipe(v.string(), v.description('Associated vcenter data source entity Id')),
+    ),
+  }),
+])
+
+export type NSXVManagerDataSourceSchema = v.InferOutput<typeof NSXVManagerDataSourceSchema>
+
+export const NSXVManagerDataSourceRequestSchema = v.intersect([
+  BaseDataSourceRequestSchema,
+  v.object({
+    central_cli_enabled: v.optional(v.boolean(), false),
+    credentials: PasswordCredentialsSchema,
+    ipfix_enabled: v.optional(v.boolean(), false),
+    vcenter_id: v.pipe(v.string(), v.description('Associated vcenter data source entity Id')),
+  }),
+])
+
+export type NSXVManagerDataSourceRequestSchema = v.InferOutput<
+  typeof NSXVManagerDataSourceRequestSchema
+>
+
+export const NameRequestParamSchema = v.partial(
+  v.object({
+    entity_id: v.string(),
+    time: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+  }),
+)
+
+export type NameRequestParamSchema = v.InferOutput<typeof NameRequestParamSchema>
+
+export const NamesRequestSchema = v.partial(v.object({ entities: v.array(NameRequestParamSchema) }))
+
+export type NamesRequestSchema = v.InferOutput<typeof NamesRequestSchema>
+
+export const NamesResponseSchema = v.partial(v.object({ entities: v.array(EntityNameSchema) }))
+
+export type NamesResponseSchema = v.InferOutput<typeof NamesResponseSchema>
+
+export const NodeTypeSchema = v.literal('Node')
+
+export type NodeTypeSchema = v.InferOutput<typeof NodeTypeSchema>
+
+export const NodeSchema = v.partial(
+  v.object({
+    entity_type: NodeTypeSchema,
+    id: v.string(),
+    ip_address: v.string(),
+    name: v.string(),
+    node_id: v.string(),
+    node_type: v.picklist(['PROXY_VM', 'PLATFORM_VM']),
+  }),
+)
+
+export type NodeSchema = v.InferOutput<typeof NodeSchema>
+
+export const NodeIdSchema = v.partial(
+  v.object({
+    entity_type: NodeTypeSchema,
+    id: v.pipe(
+      v.string(),
+      v.description('Entity Identifier'),
+      v.metadata({ examples: ['1000:104:12213212'] }),
+    ),
+  }),
+)
+
+export type NodeIdSchema = v.InferOutput<typeof NodeIdSchema>
+
+export const NodeListResultSchema = v.partial(
+  v.object({
+    results: v.array(NodeIdSchema),
+    total_count: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [1] })),
+  }),
+)
+
+export type NodeListResultSchema = v.InferOutput<typeof NodeListResultSchema>
+
+export const PagedListResponseSchema = v.partial(
+  v.object({
+    cursor: v.string(),
+    end_time: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+    results: v.array(EntityIdSchema),
+    start_time: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+    total_count: v.pipe(v.number(), v.integer()),
+  }),
+)
+
+export type PagedListResponseSchema = v.InferOutput<typeof PagedListResponseSchema>
+
+export const PagedListResponseWithTimeSchema = v.partial(
+  v.object({
+    cursor: v.pipe(v.string(), v.metadata({ examples: ['ML12eu02=='] })),
+    end_time: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.metadata({ examples: [1504739809] }),
+    ),
+    results: v.array(EntityIdWithTimeSchema),
+    start_time: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.metadata({ examples: [1504739809] }),
+    ),
+    total_count: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [100] })),
+  }),
+)
+
+export type PagedListResponseWithTimeSchema = v.InferOutput<typeof PagedListResponseWithTimeSchema>
+
+export const PanFirewallDataSourceSchema = SwitchDataSourceSchema
+
+export type PanFirewallDataSourceSchema = v.InferOutput<typeof PanFirewallDataSourceSchema>
+
+export const PanFirewallDataSourceRequestSchema = SwitchDataSourceRequestSchema
+
+export type PanFirewallDataSourceRequestSchema = v.InferOutput<
+  typeof PanFirewallDataSourceRequestSchema
+>
+
+export const ProblemEventSchema = v.intersect([
+  BaseEventSchema,
+  v.partial(
+    v.object({
+      event_close_time_epoch_ms: v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      severity: v.picklist(['CRITICAL', 'MODERATE', 'WARNING', 'INFO']),
+    }),
+  ),
+])
+
+export type ProblemEventSchema = v.InferOutput<typeof ProblemEventSchema>
+
+export const SimplePortRangeSchema = v.partial(
+  v.object({
+    end: v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+    start: v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+  }),
+)
+
+export type SimplePortRangeSchema = v.InferOutput<typeof SimplePortRangeSchema>
+
+export const RecommendedRuleSchema = v.partial(
+  v.object({
+    action: v.picklist(['ALLOW', 'DROP']),
+    destinations: v.array(ReferenceSchema),
+    port_ranges: v.array(SimplePortRangeSchema),
+    protocols: v.array(v.string()),
+    sources: v.array(ReferenceSchema),
+  }),
+)
+
+export type RecommendedRuleSchema = v.InferOutput<typeof RecommendedRuleSchema>
+
+export const TimeRangeSchema = v.partial(
+  v.object({
+    end_time: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+    start_time: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+  }),
+)
+
+export type TimeRangeSchema = v.InferOutput<typeof TimeRangeSchema>
+
+export const RecommendedRulesSchema = v.partial(
+  v.object({ results: v.array(RecommendedRuleSchema), time_range: TimeRangeSchema }),
+)
+
+export type RecommendedRulesSchema = v.InferOutput<typeof RecommendedRulesSchema>
+
+export const RecommendedRulesRequestSchema = v.pipe(
+  v.partial(
+    v.object({
+      group_1: MicroSecGroupSchema,
+      group_2: MicroSecGroupSchema,
+      time_range: TimeRangeSchema,
+    }),
+  ),
+  v.metadata({
+    examples: [
+      {
+        group_1: { entity: { entity_id: '10000:562:1904698621', entity_type: 'Tier' } },
+        group_2: { entity: { entity_id: '10000:562:1780351215', entity_type: 'Tier' } },
+      },
+    ],
+  }),
+)
+
+export type RecommendedRulesRequestSchema = v.InferOutput<typeof RecommendedRulesRequestSchema>
+
+export const ResourcePoolSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(v.object({ vcenter_manager: ReferenceSchema, vendor_id: v.string() })),
+])
+
+export type ResourcePoolSchema = v.InferOutput<typeof ResourcePoolSchema>
+
+export const SNMP2cConfigSchema = v.partial(v.object({ community_string: v.string() }))
+
+export type SNMP2cConfigSchema = v.InferOutput<typeof SNMP2cConfigSchema>
+
+export const SNMP3ConfigSchema = v.partial(
+  v.object({
+    authentication_password: v.string(),
+    authentication_type: v.picklist(['NO_AUTH', 'MD5', 'SHA']),
+    context_name: v.string(),
+    privacy_password: v.string(),
+    privacy_type: v.picklist(['AES', 'DES', 'AES128', 'AES192', 'AES256', '3DES', 'NO_PRIV']),
+    username: v.string(),
+  }),
+)
+
+export type SNMP3ConfigSchema = v.InferOutput<typeof SNMP3ConfigSchema>
+
+export const SNMPConfigSchema = v.object({
+  config_snmp_2c: v.optional(SNMP2cConfigSchema),
+  config_snmp_3: v.optional(SNMP3ConfigSchema),
+  snmp_enabled: v.optional(v.boolean(), false),
+  snmp_version: v.optional(v.picklist(['v2c', 'v3'])),
+})
+
+export type SNMPConfigSchema = v.InferOutput<typeof SNMPConfigSchema>
+
+export const SortByClauseSchema = v.partial(
+  v.object({ field: v.string(), order: v.picklist(['ASC', 'DESC']) }),
+)
+
+export type SortByClauseSchema = v.InferOutput<typeof SortByClauseSchema>
+
+export const SearchRequestSchema = v.partial(
+  v.object({
+    cursor: v.string(),
+    entity_type: AllEntityTypeSchema,
+    filter: v.pipe(v.string(), v.description('query filter')),
+    size: v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+    sort_by: SortByClauseSchema,
+    time_range: TimeRangeSchema,
+  }),
+)
+
+export type SearchRequestSchema = v.InferOutput<typeof SearchRequestSchema>
+
+export const SecurityTagSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({
+      description: v.string(),
+      direct_security_groups: v.array(ReferenceSchema),
+      nsx_manager: ReferenceSchema,
+      security_groups: v.array(ReferenceSchema),
+      vendor_id: v.string(),
+    }),
+  ),
+])
+
+export type SecurityTagSchema = v.InferOutput<typeof SecurityTagSchema>
+
+export const SimpleListResponseSchema = v.partial(
+  v.object({ results: v.array(EntityIdSchema), total_count: v.pipe(v.number(), v.integer()) }),
+)
+
+export type SimpleListResponseSchema = v.InferOutput<typeof SimpleListResponseSchema>
+
+export const TierSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({
+      application: ReferenceSchema,
+      group_membership_criteria: v.array(GroupMembershipCriteriaSchema),
+    }),
+  ),
+])
+
+export type TierSchema = v.InferOutput<typeof TierSchema>
+
+export const TierListResponseSchema = v.partial(v.object({ results: v.array(TierSchema) }))
+
+export type TierListResponseSchema = v.InferOutput<typeof TierListResponseSchema>
+
+export const TierRequestSchema = v.pipe(
+  v.partial(
+    v.object({
+      group_membership_criteria: v.array(GroupMembershipCriteriaSchema),
+      name: v.string(),
+    }),
+  ),
+  v.metadata({
+    examples: [
+      {
+        group_membership_criteria: [
+          {
+            membership_type: 'SearchMembershipCriteria',
+            search_membership_criteria: {
+              entity_type: 'VirtualMachine',
+              filter: "security_groups.entity_id = '18230:82:604573173'",
+            },
+          },
+        ],
+        name: 'tier-1',
+      },
+    ],
+  }),
+)
+
+export type TierRequestSchema = v.InferOutput<typeof TierRequestSchema>
+
+export const TokenSchema = v.partial(
+  v.object({
+    expiry: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('expiry epoch time in secs.'),
+    ),
+    token: v.string(),
+  }),
+)
+
+export type TokenSchema = v.InferOutput<typeof TokenSchema>
+
+export const UCSManagerDataSourceSchema = SwitchDataSourceSchema
+
+export type UCSManagerDataSourceSchema = v.InferOutput<typeof UCSManagerDataSourceSchema>
+
+export const UCSManagerDataSourceRequestSchema = SwitchDataSourceSchema
+
+export type UCSManagerDataSourceRequestSchema = v.InferOutput<
+  typeof UCSManagerDataSourceRequestSchema
+>
+
+export const UserCredentialSchema = v.partial(
+  v.object({
+    domain: DomainSchema,
+    password: v.pipe(v.string(), v.metadata({ examples: ['password'] })),
+    username: v.pipe(v.string(), v.metadata({ examples: ['admin@vrni.com'] })),
+  }),
+)
+
+export type UserCredentialSchema = v.InferOutput<typeof UserCredentialSchema>
+
+export const VCDatacenterSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(v.object({ vcenter_manager: ReferenceSchema, vendor_id: v.string() })),
+])
+
+export type VCDatacenterSchema = v.InferOutput<typeof VCDatacenterSchema>
+
+export const VCenterDataSourceSchema = v.pipe(
+  v.intersect([
+    BaseDataSourceSchema,
+    v.partial(v.object({ credentials: PasswordCredentialsSchema })),
+  ]),
+  v.metadata({
+    examples: [
+      {
+        credentials: { password: 'thePassword', username: 'admin@vsphere.local' },
+        enabled: true,
+        entity_type: 'VCenterDataSource',
+        fqdn: 'go.vc.org',
+        id: '1000:33:12890123',
+        ip: '192.168.10.1',
+        nickname: 'vc1',
+        notes: 'VC 1',
+        proxy_id: '1000:104:12313412',
+      },
+    ],
+  }),
+)
+
+export type VCenterDataSourceSchema = v.InferOutput<typeof VCenterDataSourceSchema>
+
+export const VCenterDataSourceRequestSchema = v.intersect([
+  BaseDataSourceRequestSchema,
+  v.partial(v.object({ credentials: PasswordCredentialsSchema })),
+])
+
+export type VCenterDataSourceRequestSchema = v.InferOutput<typeof VCenterDataSourceRequestSchema>
+
+export const VCenterManagerSchema = v.intersect([
+  BaseManagerSchema,
+  v.partial(
+    v.object({
+      fqdn: v.string(),
+      ip_address: IpV4AddressSchema,
+      nsx_manager: ReferenceSchema,
+      vm: ReferenceSchema,
+    }),
+  ),
+])
+
+export type VCenterManagerSchema = v.InferOutput<typeof VCenterManagerSchema>
+
+export const VPCSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({
+      cidr_block: IpV4AddressSchema,
+      default_vpc: v.boolean(),
+      last_synched_time: v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      region: v.string(),
+      state: v.string(),
+      vendor_id: v.string(),
+    }),
+  ),
+])
+
+export type VPCSchema = v.InferOutput<typeof VPCSchema>
+
+export const VersionResponseSchema = v.partial(v.object({ api_version: v.string() }))
+
+export type VersionResponseSchema = v.InferOutput<typeof VersionResponseSchema>
+
+export const VirtualMachineSchema = v.intersect([
+  BaseVirtualMachineSchema,
+  v.partial(
+    v.object({
+      applied_to_destination_rules: v.array(RuleSetSchema),
+      applied_to_source_rules: v.array(RuleSetSchema),
+      cluster: ReferenceSchema,
+      datacenter: ReferenceSchema,
+      datastores: v.array(ReferenceSchema),
+      destination_inversion_rules: v.array(RuleSetSchema),
+      folders: v.array(ReferenceSchema),
+      host: ReferenceSchema,
+      layer2_networks: v.array(ReferenceSchema),
+      nsx_manager: ReferenceSchema,
+      resource_pool: ReferenceSchema,
+      security_tags: v.array(ReferenceSchema),
+      source_inversion_rules: v.array(RuleSetSchema),
+      vcenter_manager: ReferenceSchema,
+      vendor_id: v.string(),
+      vlans: v.array(VlanSchema),
+    }),
+  ),
+])
+
+export type VirtualMachineSchema = v.InferOutput<typeof VirtualMachineSchema>
+
+export const VlanL2NetworkSchema = v.intersect([
+  BaseL2NetworkSchema,
+  v.partial(
+    v.object({
+      distributed_virtual_portgroups: v.array(ReferenceSchema),
+      distributed_virtual_switches: v.array(ReferenceSchema),
+      vlan_id: v.string(),
+    }),
+  ),
+])
+
+export type VlanL2NetworkSchema = v.InferOutput<typeof VlanL2NetworkSchema>
+
+export const VmknicSchema = v.intersect([
+  BaseEntitySchema,
+  v.partial(
+    v.object({
+      host: ReferenceSchema,
+      ip_addresses: v.array(IpV4AddressSchema),
+      layer2_network: ReferenceSchema,
+      vlan: VlanSchema,
+    }),
+  ),
+])
+
+export type VmknicSchema = v.InferOutput<typeof VmknicSchema>
+
+export const VnicSchema = BaseVnicSchema
+
+export type VnicSchema = v.InferOutput<typeof VnicSchema>
+
+export const VxlanLayer2NetworkSchema = v.intersect([
+  BaseL2NetworkSchema,
+  v.partial(
+    v.object({
+      nsx_managers: v.array(ReferenceSchema),
+      scope: ScopeEnumSchema,
+      segment_id: v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+      vteps: v.array(ReferenceSchema),
+    }),
+  ),
+])
+
+export type VxlanLayer2NetworkSchema = v.InferOutput<typeof VxlanLayer2NetworkSchema>

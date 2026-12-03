@@ -1,0 +1,221 @@
+import * as z from 'zod'
+
+export const OptionOneNoDiscSchema = z.object({
+  discrim: z.string(),
+  optionone: z.number().exactOptional(),
+})
+
+export type OptionOneNoDiscSchema = z.infer<typeof OptionOneNoDiscSchema>
+
+export const OptionTwoNoDiscSchema = z.object({
+  discrim: z.string(),
+  optiontwo: z.string().exactOptional(),
+})
+
+export type OptionTwoNoDiscSchema = z.infer<typeof OptionTwoNoDiscSchema>
+
+export const OptionThreeNoDiscSchema = z.object({
+  discrim: z.string(),
+  optionthree: z.string().exactOptional(),
+})
+
+export type OptionThreeNoDiscSchema = z.infer<typeof OptionThreeNoDiscSchema>
+
+export const PetSchema = z.object({ pet_type: z.string() })
+
+export type PetSchema = z.infer<typeof PetSchema>
+
+export const DogSchema = z.intersection(
+  PetSchema,
+  z.object({
+    bark: z.boolean().exactOptional(),
+    breed: z.enum(['Dingo', 'Husky', 'Retriever', 'Shepherd']).exactOptional(),
+  }),
+)
+
+export type DogSchema = z.infer<typeof DogSchema>
+
+export const CatSchema = z.intersection(
+  PetSchema,
+  z.object({ hunts: z.boolean().exactOptional(), age: z.int().exactOptional() }),
+)
+
+export type CatSchema = z.infer<typeof CatSchema>
+
+export const Object1Schema = z.object({
+  a: z.string().exactOptional(),
+  b: z.string().exactOptional(),
+})
+
+export type Object1Schema = z.infer<typeof Object1Schema>
+
+export const Object2Schema = z.object({
+  c: z.string().exactOptional(),
+  d: z.string().exactOptional(),
+})
+
+export type Object2Schema = z.infer<typeof Object2Schema>
+
+export const String1Schema = z.string()
+
+export type String1Schema = z.infer<typeof String1Schema>
+
+export const String2Schema = z.string()
+
+export type String2Schema = z.infer<typeof String2Schema>
+
+export const PetNoDiscSchema = z.object({ pet_type: z.string() })
+
+export type PetNoDiscSchema = z.infer<typeof PetNoDiscSchema>
+
+export const DogNoDiscSchema = z.intersection(
+  PetNoDiscSchema,
+  z.object({
+    bark: z.boolean().exactOptional(),
+    breed: z.enum(['Dingo', 'Husky', 'Retriever', 'Shepherd']).exactOptional(),
+  }),
+)
+
+export type DogNoDiscSchema = z.infer<typeof DogNoDiscSchema>
+
+export const CatNoDiscSchema = z.intersection(
+  PetNoDiscSchema,
+  z.object({ hunts: z.boolean().exactOptional(), age: z.int().exactOptional() }),
+)
+
+export type CatNoDiscSchema = z.infer<typeof CatNoDiscSchema>
+
+export const GcsImportSchema = z.object({
+  gcs_bucket: z.string().exactOptional(),
+  gcs_prefix: z.string().exactOptional(),
+})
+
+export type GcsImportSchema = z.infer<typeof GcsImportSchema>
+
+export const S3ImportSchema = z.object({
+  s3_bucket: z.string().exactOptional(),
+  s3_prefix: z.string().exactOptional(),
+})
+
+export type S3ImportSchema = z.infer<typeof S3ImportSchema>
+
+export const BaseWebhookEventSchema = z.object({
+  event_type: z
+    .enum(['application_approved', 'application_denied'])
+    .meta({ description: 'Type of the webhook event.' }),
+  event_id: z.string().meta({ description: 'ID of the event.' }),
+})
+
+export type BaseWebhookEventSchema = z.infer<typeof BaseWebhookEventSchema>
+
+export const BaseBuyerWebhookEventSchema = z.intersection(
+  BaseWebhookEventSchema,
+  z.object({
+    buyer_id: z.string().meta({ description: 'ID of the buyer the event corresponds to.' }),
+  }),
+)
+
+export type BaseBuyerWebhookEventSchema = z.infer<typeof BaseBuyerWebhookEventSchema>
+
+export const BasePurchaseWebhookEventSchema = z.intersection(
+  BaseBuyerWebhookEventSchema,
+  z.object({
+    order_id: z.string().meta({ description: 'Provided Partner Order ID.' }).exactOptional(),
+  }),
+)
+
+export type BasePurchaseWebhookEventSchema = z.infer<typeof BasePurchaseWebhookEventSchema>
+
+export const ApplicationApprovedEventSchema = BasePurchaseWebhookEventSchema.meta({
+  description: 'Emitted when an application is underwritten and approved.',
+})
+
+export type ApplicationApprovedEventSchema = z.infer<typeof ApplicationApprovedEventSchema>
+
+export const ApplicationDeniedEventSchema = BasePurchaseWebhookEventSchema.meta({
+  description: 'Emitted when an application is underwritten and denied.',
+})
+
+export type ApplicationDeniedEventSchema = z.infer<typeof ApplicationDeniedEventSchema>
+
+export const BaseVehicleSchema = z
+  .object({
+    vehicleType: z
+      .string()
+      .meta({ description: 'The type of vehicle.', examples: ['bicycle'] })
+      .exactOptional(),
+    idealTerrain: z
+      .string()
+      .meta({
+        description: 'A road, river, air... Where does this vehicle thrive?',
+        examples: ['roads'],
+      })
+      .exactOptional(),
+    powerSource: z
+      .string()
+      .meta({ description: 'How is the vehicle powered.', examples: ['pedaling'] })
+      .exactOptional(),
+    topSpeed: z
+      .int()
+      .meta({
+        description: 'The top speed in kilometers per hour rounded to the nearest integer.',
+        examples: [83],
+      })
+      .exactOptional(),
+    range: z
+      .int()
+      .meta({ description: 'The 95th percentile range of a trip in kilometers.', examples: [100] })
+      .exactOptional(),
+  })
+  .meta({
+    description:
+      'Vehicle (from [Redocly example](https://redocly.com/docs/resources/discriminator#when-to-use-the-openapi-discriminator))',
+  })
+
+export type BaseVehicleSchema = z.infer<typeof BaseVehicleSchema>
+
+export const ElectricVehicleSchema = z.intersection(
+  BaseVehicleSchema,
+  z
+    .object({
+      chargeSpeed: z.int().meta({ description: 'In range kilometers per hour.' }).exactOptional(),
+      chargeAmps: z.int().meta({ description: 'Amps recommended for charging.' }).exactOptional(),
+      chargeVoltage: z
+        .int()
+        .meta({ description: 'Voltage recommended for charging.' })
+        .exactOptional(),
+    })
+    .meta({ description: 'Electric Vehicle' }),
+)
+
+export type ElectricVehicleSchema = z.infer<typeof ElectricVehicleSchema>
+
+export const FueledVehicleSchema = z.intersection(
+  BaseVehicleSchema,
+  z.object({
+    tankCapacity: z
+      .number()
+      .meta({ description: 'Capacity of the fuel tank in gallons.' })
+      .exactOptional(),
+    milesPerGallon: z
+      .number()
+      .meta({ description: 'Miles per gallon on the highway.' })
+      .exactOptional(),
+  }),
+)
+
+export type FueledVehicleSchema = z.infer<typeof FueledVehicleSchema>
+
+export const PedaledVehicleSchema = z.intersection(
+  BaseVehicleSchema,
+  z
+    .object({
+      handlebars: z
+        .enum(['flat', 'riser', 'bullhorn', 'drop', 'aero', 'cruiser'])
+        .meta({ description: 'Type of handlebars' })
+        .exactOptional(),
+    })
+    .meta({ description: 'Pedaled Vehicle' }),
+)
+
+export type PedaledVehicleSchema = z.infer<typeof PedaledVehicleSchema>

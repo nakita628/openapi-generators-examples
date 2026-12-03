@@ -1,0 +1,2632 @@
+import * as z from 'zod'
+
+export const AdditionalCommentDTOSchema = z.strictObject({
+  body: z.string().meta({ description: 'Content of the comment.' }).exactOptional(),
+})
+
+export type AdditionalCommentDTOSchema = z.infer<typeof AdditionalCommentDTOSchema>
+
+export const SelfLinkDTOSchema = z.strictObject({ self: z.url().exactOptional() })
+
+export type SelfLinkDTOSchema = z.infer<typeof SelfLinkDTOSchema>
+
+export const UserLinkDTOSchema = z.strictObject({
+  avatarUrls: z
+    .record(z.string(), z.string())
+    .meta({
+      description:
+        "Links to the various sizes of the customer's avatar. Note that this property is deprecated, and will be removed in future versions.",
+    })
+    .exactOptional(),
+  jiraRest: z.url().meta({ description: 'REST API URL for the customer.' }).exactOptional(),
+  self: z.url().exactOptional(),
+})
+
+export type UserLinkDTOSchema = z.infer<typeof UserLinkDTOSchema>
+
+export const UserDTOSchema = z.strictObject({
+  _links: UserLinkDTOSchema.meta({
+    description: 'URLs for the customer record and related items.',
+  }).exactOptional(),
+  accountId: z
+    .string()
+    .meta({
+      description:
+        'The accountId of the user, which uniquely identifies the user across all Atlassian products. For example, *5b10ac8d82e05b22cc7d4ef5*.',
+    })
+    .exactOptional(),
+  active: z
+    .boolean()
+    .meta({ description: 'Indicates if the customer is active (true) or inactive (false)' })
+    .exactOptional(),
+  displayName: z
+    .string()
+    .meta({
+      description:
+        "Customer's name for display in a UI. Depending on the customer’s privacy settings, this may return an alternative value.",
+    })
+    .exactOptional(),
+  emailAddress: z
+    .string()
+    .meta({
+      description:
+        "Customer's email address. Depending on the customer’s privacy settings, this may be returned as null.",
+    })
+    .exactOptional(),
+  key: z
+    .string()
+    .meta({
+      description:
+        'This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+    })
+    .exactOptional(),
+  name: z
+    .string()
+    .meta({
+      description:
+        'This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+    })
+    .exactOptional(),
+  timeZone: z
+    .string()
+    .meta({
+      description:
+        'Customer time zone. Depending on the customer’s privacy settings, this may be returned as null.',
+    })
+    .exactOptional(),
+})
+
+export type UserDTOSchema = z.infer<typeof UserDTOSchema>
+
+export const ApproverDTOSchema = z.strictObject({
+  approver: UserDTOSchema.meta({
+    description: 'Details of the User who is providing approval.',
+  }).exactOptional(),
+  approverDecision: z
+    .enum(['approved', 'declined', 'pending'])
+    .meta({ description: 'Decision made by the approver.' })
+    .exactOptional(),
+})
+
+export type ApproverDTOSchema = z.infer<typeof ApproverDTOSchema>
+
+export const DateDTOSchema = z.strictObject({
+  epochMillis: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({
+      description:
+        'Date as the number of milliseconds that have elapsed since 00:00:00 Coordinated Universal Time (UTC), 1 January 1970.',
+    })
+    .exactOptional(),
+  friendly: z
+    .string()
+    .meta({ description: 'Date in a user-friendly text format.' })
+    .exactOptional(),
+  iso8601: z.string().meta({ description: 'Date in ISO8601 format.' }).exactOptional(),
+  jira: z
+    .string()
+    .meta({
+      description:
+        'Date in the format used in the Jira REST APIs, which is ISO8601 format but extended with milliseconds. For example, 2016-09-28T23:08:32.097+1000.',
+    })
+    .exactOptional(),
+})
+
+export type DateDTOSchema = z.infer<typeof DateDTOSchema>
+
+export const ApprovalDTOSchema = z.strictObject({
+  _links: SelfLinkDTOSchema.meta({
+    description: 'The REST API URL of the approval.',
+  }).exactOptional(),
+  approvers: z
+    .array(ApproverDTOSchema)
+    .meta({
+      description: 'Detailed list of the users who must provide a response to the approval.',
+    })
+    .exactOptional(),
+  canAnswerApproval: z
+    .boolean()
+    .meta({
+      description:
+        'Indicates whether the user making the request is one of the approvers and can respond to the approval (true) or not (false).',
+    })
+    .exactOptional(),
+  completedDate: DateDTOSchema.meta({
+    description: 'Date the approval was completed.',
+  }).exactOptional(),
+  createdDate: DateDTOSchema.meta({
+    description: 'Date the approval was created.',
+  }).exactOptional(),
+  finalDecision: z
+    .enum(['approved', 'declined', 'pending'])
+    .meta({
+      description: 'Outcome of the approval, based on the approvals provided by all approvers.',
+    })
+    .exactOptional(),
+  id: z.string().meta({ description: 'ID of the approval.' }).exactOptional(),
+  name: z
+    .string()
+    .meta({ description: 'Description of the approval being sought or provided.' })
+    .exactOptional(),
+})
+
+export type ApprovalDTOSchema = z.infer<typeof ApprovalDTOSchema>
+
+export const ApprovalDecisionRequestDTOSchema = z.strictObject({
+  decision: z
+    .enum(['approve', 'decline'])
+    .meta({ description: 'Response to the approval request.' })
+    .exactOptional(),
+})
+
+export type ApprovalDecisionRequestDTOSchema = z.infer<typeof ApprovalDecisionRequestDTOSchema>
+
+export const ContentDTOSchema = z.strictObject({
+  iframeSrc: z
+    .string()
+    .meta({
+      description:
+        'Url containing the body of the article (without title), suitable for rendering in an iframe',
+    })
+    .exactOptional(),
+})
+
+export type ContentDTOSchema = z.infer<typeof ContentDTOSchema>
+
+export const SourceDTOSchema = z.looseObject({
+  type: z
+    .literal('confluence')
+    .meta({ description: 'Type of the knowledge base source' })
+    .exactOptional(),
+})
+
+export type SourceDTOSchema = z.infer<typeof SourceDTOSchema>
+
+export const ArticleDTOSchema = z.strictObject({
+  content: ContentDTOSchema.exactOptional(),
+  excerpt: z
+    .string()
+    .meta({ description: 'Excerpt of the article which matches the given query string.' })
+    .exactOptional(),
+  source: SourceDTOSchema.meta({ description: 'Source of the article.' }).exactOptional(),
+  title: z.string().meta({ description: 'Title of the article.' }).exactOptional(),
+})
+
+export type ArticleDTOSchema = z.infer<typeof ArticleDTOSchema>
+
+export const AssetsWorkspaceDTOSchema = z
+  .strictObject({
+    workspaceId: z
+      .string()
+      .meta({
+        description: 'The workspace ID used as the identifier to access the Assets REST API.',
+      })
+      .exactOptional(),
+  })
+  .meta({ description: 'Details of an Assets workspace ID.' })
+
+export type AssetsWorkspaceDTOSchema = z.infer<typeof AssetsWorkspaceDTOSchema>
+
+export const AttachmentCreateDTOSchema = z.strictObject({
+  additionalComment: AdditionalCommentDTOSchema.meta({
+    description: 'Additional content of the comment',
+  }).exactOptional(),
+  public: z
+    .boolean()
+    .meta({
+      description: 'Controls whether the comment and its attachments are visible to customers',
+    })
+    .exactOptional(),
+  temporaryAttachmentIds: z
+    .array(z.string())
+    .meta({
+      description: 'List of IDs for the temporary attachments to be added to the customer request.',
+    })
+    .exactOptional(),
+})
+
+export type AttachmentCreateDTOSchema = z.infer<typeof AttachmentCreateDTOSchema>
+
+export const PagedLinkDTOSchema = z.strictObject({
+  base: z.url().meta({ description: 'Base URL for the REST API calls.' }).exactOptional(),
+  context: z.string().exactOptional(),
+  next: z
+    .url()
+    .meta({ description: 'REST API URL for the next page, if there is one.' })
+    .exactOptional(),
+  prev: z
+    .url()
+    .meta({ description: 'REST API URL for the previous page, if there is one.' })
+    .exactOptional(),
+  self: z.url().meta({ description: 'REST API URL for the current page.' }).exactOptional(),
+})
+
+export type PagedLinkDTOSchema = z.infer<typeof PagedLinkDTOSchema>
+
+export const AttachmentLinkDTOSchema = z.strictObject({
+  content: z.url().meta({ description: 'URL for the attachment.' }).exactOptional(),
+  jiraRest: z.url().meta({ description: 'REST API URL for the attachment' }).exactOptional(),
+  self: z.url().exactOptional(),
+  thumbnail: z
+    .url()
+    .meta({ description: "URL for the attachment's thumbnail image." })
+    .exactOptional(),
+})
+
+export type AttachmentLinkDTOSchema = z.infer<typeof AttachmentLinkDTOSchema>
+
+export const AttachmentDTOSchema = z.strictObject({
+  _links: AttachmentLinkDTOSchema.meta({
+    description: 'Various URLs for the attachment.',
+  }).exactOptional(),
+  author: UserDTOSchema.meta({
+    description: 'Details of the user who attached the file.',
+  }).exactOptional(),
+  created: DateDTOSchema.meta({ description: 'Date the attachment was added.' }).exactOptional(),
+  filename: z.string().meta({ description: 'Filename of the item attached.' }).exactOptional(),
+  mimeType: z.string().meta({ description: 'MIME type of the attachment.' }).exactOptional(),
+  size: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'Size of the attachment in bytes.' })
+    .exactOptional(),
+})
+
+export type AttachmentDTOSchema = z.infer<typeof AttachmentDTOSchema>
+
+export const PagedDTOAttachmentDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(AttachmentDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTOAttachmentDTOSchema = z.infer<typeof PagedDTOAttachmentDTOSchema>
+
+export const RenderedValueDTOSchema = z.strictObject({ html: z.string().exactOptional() })
+
+export type RenderedValueDTOSchema = z.infer<typeof RenderedValueDTOSchema>
+
+export const CommentDTOSchema = z.strictObject({
+  _expands: z
+    .array(z.string())
+    .meta({
+      description:
+        'List of items that can be expanded in the response by specifying the expand query parameter.',
+    })
+    .exactOptional(),
+  _links: SelfLinkDTOSchema.meta({
+    description: 'REST API URL link to the comment.',
+  }).exactOptional(),
+  attachments: PagedDTOAttachmentDTOSchema.meta({
+    description: 'List of the attachments included in the comment.',
+  }).exactOptional(),
+  author: UserDTOSchema.meta({
+    description: 'Details of the customer who authored the comment.',
+  }).exactOptional(),
+  body: z.string().meta({ description: 'Content of the comment.' }).exactOptional(),
+  created: DateDTOSchema.meta({ description: 'Date the comment was created.' }).exactOptional(),
+  id: z.string().meta({ description: 'ID of the comment.' }).exactOptional(),
+  public: z
+    .boolean()
+    .meta({
+      description: 'Indicates whether the comment is public (true) or private/internal (false).',
+    })
+    .exactOptional(),
+  renderedBody: RenderedValueDTOSchema.meta({
+    description: 'The rendered body of the comment.',
+  }).exactOptional(),
+})
+
+export type CommentDTOSchema = z.infer<typeof CommentDTOSchema>
+
+export const AttachmentCreateResultDTOSchema = z.strictObject({
+  attachments: PagedDTOAttachmentDTOSchema.meta({
+    description: 'List of the attachments added.',
+  }).exactOptional(),
+  comment: CommentDTOSchema.meta({
+    description: 'Details of the comment included with the attachments.',
+  }).exactOptional(),
+})
+
+export type AttachmentCreateResultDTOSchema = z.infer<typeof AttachmentCreateResultDTOSchema>
+
+export const AvatarUrlsBeanSchema = z.strictObject({
+  '16x16': z
+    .url()
+    .meta({ description: "The URL of the item's 16x16 pixel avatar." })
+    .exactOptional(),
+  '24x24': z
+    .url()
+    .meta({ description: "The URL of the item's 24x24 pixel avatar." })
+    .exactOptional(),
+  '32x32': z
+    .url()
+    .meta({ description: "The URL of the item's 32x32 pixel avatar." })
+    .exactOptional(),
+  '48x48': z
+    .url()
+    .meta({ description: "The URL of the item's 48x48 pixel avatar." })
+    .exactOptional(),
+})
+
+export type AvatarUrlsBeanSchema = z.infer<typeof AvatarUrlsBeanSchema>
+
+export const CSATFeedbackFullDTOSchema = z.strictObject({
+  comment: AdditionalCommentDTOSchema.meta({
+    description: '(Optional) The comment provided with this feedback.',
+  }).exactOptional(),
+  rating: z
+    .int32()
+    .meta({
+      description:
+        'A numeric representation of the rating, this must be an integer value between 1 and 5.',
+    })
+    .exactOptional(),
+  type: z
+    .string()
+    .meta({ description: 'Indicates the type of feedback, supported values: `csat`.' })
+    .exactOptional(),
+})
+
+export type CSATFeedbackFullDTOSchema = z.infer<typeof CSATFeedbackFullDTOSchema>
+
+export const ChangeDetailsSchema = z
+  .strictObject({
+    field: z
+      .string()
+      .meta({ description: 'The name of the field changed.', readOnly: true })
+      .exactOptional(),
+    fieldId: z
+      .string()
+      .meta({ description: 'The ID of the field changed.', readOnly: true })
+      .exactOptional(),
+    fieldtype: z
+      .string()
+      .meta({ description: 'The type of the field changed.', readOnly: true })
+      .exactOptional(),
+    from: z
+      .string()
+      .meta({ description: 'The details of the original value.', readOnly: true })
+      .exactOptional(),
+    fromString: z
+      .string()
+      .meta({ description: 'The details of the original value as a string.', readOnly: true })
+      .exactOptional(),
+    to: z
+      .string()
+      .meta({ description: 'The details of the new value.', readOnly: true })
+      .exactOptional(),
+    toString: z
+      .string()
+      .meta({ description: 'The details of the new value as a string.', readOnly: true })
+      .exactOptional(),
+  })
+  .meta({ description: 'A change item.' })
+
+export type ChangeDetailsSchema = z.infer<typeof ChangeDetailsSchema>
+
+export const UserDetailsSchema = z
+  .strictObject({
+    accountId: z
+      .string()
+      .max(128)
+      .meta({
+        description:
+          'The account ID of the user, which uniquely identifies the user across all Atlassian products. For example, *5b10ac8d82e05b22cc7d4ef5*.',
+      })
+      .exactOptional(),
+    accountType: z
+      .string()
+      .meta({
+        description:
+          "The type of account represented by this user. This will be one of 'atlassian' (normal users), 'app' (application user) or 'customer' (Jira Service Desk customer user)",
+        readOnly: true,
+      })
+      .exactOptional(),
+    active: z
+      .boolean()
+      .meta({ description: 'Whether the user is active.', readOnly: true })
+      .exactOptional(),
+    avatarUrls: AvatarUrlsBeanSchema.meta({
+      description: 'The avatars of the user.',
+      readOnly: true,
+    }).exactOptional(),
+    displayName: z
+      .string()
+      .meta({
+        description:
+          'The display name of the user. Depending on the user’s privacy settings, this may return an alternative value.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    emailAddress: z
+      .string()
+      .meta({
+        description:
+          'The email address of the user. Depending on the user’s privacy settings, this may be returned as null.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    key: z
+      .string()
+      .meta({
+        description:
+          'This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    name: z
+      .string()
+      .meta({
+        description:
+          'This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    self: z.string().meta({ description: 'The URL of the user.', readOnly: true }).exactOptional(),
+    timeZone: z
+      .string()
+      .meta({
+        description:
+          "The time zone specified in the user's profile. Depending on the user’s privacy settings, this may be returned as null.",
+        readOnly: true,
+      })
+      .exactOptional(),
+  })
+  .meta({
+    description:
+      "User details permitted by the user's Atlassian Account privacy settings. However, be aware of these exceptions:\n\n *  User record deleted from Atlassian: This occurs as the result of a right to be forgotten request. In this case, `displayName` provides an indication and other parameters have default values or are blank (for example, email is blank).\n *  User record corrupted: This occurs as a results of events such as a server import and can only happen to deleted users. In this case, `accountId` returns *unknown* and all other parameters have fallback values.\n *  User record unavailable: This usually occurs due to an internal service outage. In this case, all parameters have fallback values.",
+  })
+
+export type UserDetailsSchema = z.infer<typeof UserDetailsSchema>
+
+export const HistoryMetadataParticipantSchema = z
+  .looseObject({
+    avatarUrl: z
+      .string()
+      .meta({
+        description:
+          'The URL to an avatar for the user or system associated with a history record.',
+      })
+      .exactOptional(),
+    displayName: z
+      .string()
+      .meta({
+        description: 'The display name of the user or system associated with a history record.',
+      })
+      .exactOptional(),
+    displayNameKey: z
+      .string()
+      .meta({
+        description:
+          'The key of the display name of the user or system associated with a history record.',
+      })
+      .exactOptional(),
+    id: z
+      .string()
+      .meta({ description: 'The ID of the user or system associated with a history record.' })
+      .exactOptional(),
+    type: z
+      .string()
+      .meta({ description: 'The type of the user or system associated with a history record.' })
+      .exactOptional(),
+    url: z
+      .string()
+      .meta({ description: 'The URL of the user or system associated with a history record.' })
+      .exactOptional(),
+  })
+  .meta({ description: 'Details of user or system associated with a issue history metadata item.' })
+
+export type HistoryMetadataParticipantSchema = z.infer<typeof HistoryMetadataParticipantSchema>
+
+export const HistoryMetadataSchema = z
+  .looseObject({
+    activityDescription: z
+      .string()
+      .meta({ description: 'The activity described in the history record.' })
+      .exactOptional(),
+    activityDescriptionKey: z
+      .string()
+      .meta({ description: 'The key of the activity described in the history record.' })
+      .exactOptional(),
+    actor: HistoryMetadataParticipantSchema.meta({
+      description: 'Details of the user whose action created the history record.',
+    }).exactOptional(),
+    cause: HistoryMetadataParticipantSchema.meta({
+      description: 'Details of the cause that triggered the creation the history record.',
+    }).exactOptional(),
+    description: z
+      .string()
+      .meta({ description: 'The description of the history record.' })
+      .exactOptional(),
+    descriptionKey: z
+      .string()
+      .meta({ description: 'The description key of the history record.' })
+      .exactOptional(),
+    emailDescription: z
+      .string()
+      .meta({ description: 'The description of the email address associated the history record.' })
+      .exactOptional(),
+    emailDescriptionKey: z
+      .string()
+      .meta({
+        description: 'The description key of the email address associated the history record.',
+      })
+      .exactOptional(),
+    extraData: z
+      .record(z.string(), z.string())
+      .meta({ description: 'Additional arbitrary information about the history record.' })
+      .exactOptional(),
+    generator: HistoryMetadataParticipantSchema.meta({
+      description: 'Details of the system that generated the history record.',
+    }).exactOptional(),
+    type: z.string().meta({ description: 'The type of the history record.' }).exactOptional(),
+  })
+  .meta({ description: 'Details of issue history metadata.' })
+
+export type HistoryMetadataSchema = z.infer<typeof HistoryMetadataSchema>
+
+export const ChangelogSchema = z
+  .strictObject({
+    author: UserDetailsSchema.meta({
+      description: 'The user who made the change.',
+      readOnly: true,
+    }).exactOptional(),
+    created: z.iso
+      .datetime({ offset: true })
+      .meta({ description: 'The date on which the change took place.', readOnly: true })
+      .exactOptional(),
+    historyMetadata: HistoryMetadataSchema.meta({
+      description: 'The history metadata associated with the changed.',
+      readOnly: true,
+    }).exactOptional(),
+    id: z
+      .string()
+      .meta({ description: 'The ID of the changelog.', readOnly: true })
+      .exactOptional(),
+    items: z
+      .array(ChangeDetailsSchema)
+      .meta({ description: 'The list of items changed.', readOnly: true })
+      .exactOptional(),
+  })
+  .meta({
+    description:
+      'A log of changes made to issue fields. Changelogs related to workflow associations are currently being deprecated.',
+  })
+
+export type ChangelogSchema = z.infer<typeof ChangelogSchema>
+
+export const CommentCreateDTOSchema = z.strictObject({
+  body: z.string().meta({ description: 'Content of the comment.' }).exactOptional(),
+  public: z
+    .boolean()
+    .meta({
+      description: 'Indicates whether the comment is public (true) or private/internal (false).',
+    })
+    .exactOptional(),
+})
+
+export type CommentCreateDTOSchema = z.infer<typeof CommentCreateDTOSchema>
+
+export const CustomerCreateDTOSchema = z.strictObject({
+  displayName: z
+    .string()
+    .meta({ description: "Customer's name for display in the UI." })
+    .exactOptional(),
+  email: z.string().meta({ description: "Customer's email address." }).exactOptional(),
+  fullName: z
+    .string()
+    .meta({ description: "Deprecated, please use 'displayName'." })
+    .exactOptional(),
+})
+
+export type CustomerCreateDTOSchema = z.infer<typeof CustomerCreateDTOSchema>
+
+export const CustomerRequestActionDTOSchema = z.strictObject({
+  allowed: z
+    .boolean()
+    .meta({
+      description: 'Indicates whether the user can undertake the action (true) or not (false).',
+    })
+    .exactOptional(),
+})
+
+export type CustomerRequestActionDTOSchema = z.infer<typeof CustomerRequestActionDTOSchema>
+
+export const CustomerRequestActionsDTOSchema = z.strictObject({
+  addAttachment: CustomerRequestActionDTOSchema.meta({
+    description: 'Action of adding attachments to a request.',
+  }).exactOptional(),
+  addComment: CustomerRequestActionDTOSchema.meta({
+    description: 'Action of adding comments to a request.',
+  }).exactOptional(),
+  addParticipant: CustomerRequestActionDTOSchema.meta({
+    description: 'Action of adding participants to a request.',
+  }).exactOptional(),
+  removeParticipant: CustomerRequestActionDTOSchema.meta({
+    description: 'Action of removing participants from a request.',
+  }).exactOptional(),
+})
+
+export type CustomerRequestActionsDTOSchema = z.infer<typeof CustomerRequestActionsDTOSchema>
+
+type RequestTypeFieldValueDTOType = {
+  children?: RequestTypeFieldValueDTOType[]
+  label?: string
+  value?: string
+}
+
+export const RequestTypeFieldValueDTOSchema: z.ZodType<RequestTypeFieldValueDTOType> =
+  z.strictObject({
+    children: z
+      .array(z.lazy(() => RequestTypeFieldValueDTOSchema))
+      .meta({ description: 'List of child fields.' })
+      .exactOptional(),
+    label: z.string().meta({ description: 'Label for the field.' }).exactOptional(),
+    value: z.string().meta({ description: 'Value of the field.' }).exactOptional(),
+  })
+
+export type RequestTypeFieldValueDTOSchema = z.infer<typeof RequestTypeFieldValueDTOSchema>
+
+export const JsonTypeBeanSchema = z
+  .strictObject({
+    configuration: z
+      .record(z.string(), z.any().meta({ readOnly: true }))
+      .meta({
+        description: 'If the field is a custom field, the configuration of the field.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    custom: z
+      .string()
+      .meta({
+        description: 'If the field is a custom field, the URI of the field.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    customId: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({
+        description: 'If the field is a custom field, the custom ID of the field.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    items: z
+      .string()
+      .meta({
+        description:
+          'When the data type is an array, the name of the field items within the array.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    system: z
+      .string()
+      .meta({
+        description: 'If the field is a system field, the name of the field.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    type: z.string().meta({ description: 'The data type of the field.', readOnly: true }),
+  })
+  .meta({ description: 'The schema of a field.' })
+
+export type JsonTypeBeanSchema = z.infer<typeof JsonTypeBeanSchema>
+
+export const RequestTypeFieldDTOSchema = z.strictObject({
+  defaultValues: z
+    .array(RequestTypeFieldValueDTOSchema)
+    .meta({ description: 'List of default values for the field.' })
+    .exactOptional(),
+  description: z.string().meta({ description: 'Description of the field.' }).exactOptional(),
+  fieldId: z.string().meta({ description: 'ID of the field.' }).exactOptional(),
+  jiraSchema: JsonTypeBeanSchema.meta({
+    description: 'Jira specific implementation details for the field in the UI.',
+  }).exactOptional(),
+  name: z.string().meta({ description: 'Name of the field.' }).exactOptional(),
+  presetValues: z
+    .array(z.string())
+    .meta({ description: 'List of preset values for the field.' })
+    .exactOptional(),
+  required: z
+    .boolean()
+    .meta({ description: 'Indicates if the field is required (true) or not (false).' })
+    .exactOptional(),
+  validValues: z
+    .array(RequestTypeFieldValueDTOSchema)
+    .meta({ description: 'List of valid values for the field.' })
+    .exactOptional(),
+  visible: z.boolean().exactOptional(),
+})
+
+export type RequestTypeFieldDTOSchema = z.infer<typeof RequestTypeFieldDTOSchema>
+
+export const CustomerRequestCreateMetaDTOSchema = z.strictObject({
+  canAddRequestParticipants: z
+    .boolean()
+    .meta({
+      description: 'Flag indicating if participants can be added to a request (true) or not.',
+    })
+    .exactOptional(),
+  canRaiseOnBehalfOf: z
+    .boolean()
+    .meta({
+      description:
+        'Flag indicating if a request can be raised on behalf of another user (true) or not.',
+    })
+    .exactOptional(),
+  requestTypeFields: z
+    .array(RequestTypeFieldDTOSchema)
+    .meta({ description: 'List of the fields included in this request.' })
+    .exactOptional(),
+})
+
+export type CustomerRequestCreateMetaDTOSchema = z.infer<typeof CustomerRequestCreateMetaDTOSchema>
+
+export const CustomerRequestLinkDTOSchema = z.strictObject({
+  agent: z.url().meta({ description: 'Jira agent view URL for the request.' }).exactOptional(),
+  jiraRest: z.url().meta({ description: 'REST API URL for the request.' }).exactOptional(),
+  self: z.url().exactOptional(),
+  web: z.url().meta({ description: 'Web URL for the request.' }).exactOptional(),
+})
+
+export type CustomerRequestLinkDTOSchema = z.infer<typeof CustomerRequestLinkDTOSchema>
+
+export const PagedDTOCommentDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(CommentDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTOCommentDTOSchema = z.infer<typeof PagedDTOCommentDTOSchema>
+
+export const CustomerRequestStatusDTOSchema = z.strictObject({
+  status: z.string().meta({ description: 'Name of the status condition.' }).exactOptional(),
+  statusCategory: z
+    .enum(['UNDEFINED', 'NEW', 'INDETERMINATE', 'DONE'])
+    .meta({ description: 'Status category the status belongs to.' })
+    .exactOptional(),
+  statusDate: DateDTOSchema.meta({
+    description: 'Date on which the status was attained.',
+  }).exactOptional(),
+})
+
+export type CustomerRequestStatusDTOSchema = z.infer<typeof CustomerRequestStatusDTOSchema>
+
+export const PagedDTOUserDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(UserDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTOUserDTOSchema = z.infer<typeof PagedDTOUserDTOSchema>
+
+export const CustomerRequestFieldValueDTOSchema = z.strictObject({
+  fieldId: z.string().meta({ description: 'ID of the field.' }).exactOptional(),
+  label: z.string().meta({ description: 'Text label for the field.' }).exactOptional(),
+  renderedValue: z
+    .object({})
+    .meta({ description: 'Value of the field rendered in the UI.' })
+    .exactOptional(),
+  value: z.any().meta({ description: 'Value of the field.' }).exactOptional(),
+})
+
+export type CustomerRequestFieldValueDTOSchema = z.infer<typeof CustomerRequestFieldValueDTOSchema>
+
+export const RequestTypeIconLinkDTOSchema = z.strictObject({
+  iconUrls: z
+    .record(z.string(), z.url())
+    .meta({ description: 'URLs for the request type icons.' })
+    .exactOptional(),
+})
+
+export type RequestTypeIconLinkDTOSchema = z.infer<typeof RequestTypeIconLinkDTOSchema>
+
+export const RequestTypeIconDTOSchema = z.strictObject({
+  _links: RequestTypeIconLinkDTOSchema.meta({
+    description: 'Map of the URLs for the request type icons.',
+  }).exactOptional(),
+  id: z.string().meta({ description: 'ID of the request type icon.' }).exactOptional(),
+})
+
+export type RequestTypeIconDTOSchema = z.infer<typeof RequestTypeIconDTOSchema>
+
+export const RequestTypeDTOSchema = z.strictObject({
+  _expands: z
+    .array(z.string())
+    .meta({
+      description:
+        'List of items that can be expanded in the response by specifying the expand query parameter.',
+    })
+    .exactOptional(),
+  _links: SelfLinkDTOSchema.meta({
+    description: 'REST API URL for the request type.',
+  }).exactOptional(),
+  canCreateRequest: z
+    .boolean()
+    .meta({
+      description: 'Whether the user has permission to create a request with this request type.',
+    })
+    .exactOptional(),
+  description: z.string().meta({ description: 'Description of the request type.' }).exactOptional(),
+  fields: CustomerRequestCreateMetaDTOSchema.meta({
+    description: 'Fields and additional metadata for creating a request that uses the request type',
+  }).exactOptional(),
+  groupIds: z
+    .array(z.string())
+    .meta({ description: 'List of the request type groups the request type belongs to.' })
+    .exactOptional(),
+  helpText: z.string().meta({ description: 'Help text for the request type.' }).exactOptional(),
+  icon: RequestTypeIconDTOSchema.meta({
+    description: "Links to the request type's icons.",
+  }).exactOptional(),
+  id: z.string().meta({ description: 'ID for the request type.' }).exactOptional(),
+  issueTypeId: z
+    .string()
+    .meta({ description: 'ID of the issue type the request type is based upon.' })
+    .exactOptional(),
+  name: z.string().meta({ description: 'Short name for the request type.' }).exactOptional(),
+  portalId: z
+    .string()
+    .meta({ description: 'ID of the customer portal associated with the service desk project.' })
+    .exactOptional(),
+  practice: z.string().meta({ description: "The request type's practice" }).exactOptional(),
+  restrictionStatus: z
+    .enum(['OPEN', 'RESTRICTED'])
+    .meta({ description: 'Whether request type is restricted or not.' })
+    .exactOptional(),
+  serviceDeskId: z
+    .string()
+    .meta({ description: 'ID of the service desk the request type belongs to.' })
+    .exactOptional(),
+})
+
+export type RequestTypeDTOSchema = z.infer<typeof RequestTypeDTOSchema>
+
+export const ServiceDeskDTOSchema = z.strictObject({
+  _links: SelfLinkDTOSchema.meta({
+    description: 'REST API URL to the service desk.',
+  }).exactOptional(),
+  id: z.string().meta({ description: 'ID of the service desk.' }).exactOptional(),
+  projectId: z
+    .string()
+    .meta({ description: 'ID of the peer project for the service desk.' })
+    .exactOptional(),
+  projectKey: z
+    .string()
+    .meta({ description: 'Key of the peer project of the service desk.' })
+    .exactOptional(),
+  projectName: z
+    .string()
+    .meta({ description: 'Name of the project and service desk.' })
+    .exactOptional(),
+  projectTypeKey: z.string().meta({ description: 'Key of the project type.' }).exactOptional(),
+})
+
+export type ServiceDeskDTOSchema = z.infer<typeof ServiceDeskDTOSchema>
+
+export const DurationDTOSchema = z.strictObject({
+  friendly: z
+    .string()
+    .meta({ description: 'Duration in a user-friendly text format.' })
+    .exactOptional(),
+  millis: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'Duration in milliseconds.' })
+    .exactOptional(),
+})
+
+export type DurationDTOSchema = z.infer<typeof DurationDTOSchema>
+
+export const SlaInformationCompletedCycleDTOSchema = z.strictObject({
+  breachTime: DateDTOSchema.meta({
+    description:
+      'Time and date at which the SLA cycle breached in case of completed breached cycle or would have breached in case of non-breached completed cycle.',
+  }).exactOptional(),
+  breached: z
+    .boolean()
+    .meta({ description: 'Indicates if the SLA (duration) was exceeded (true) or not (false).' })
+    .exactOptional(),
+  elapsedTime: DurationDTOSchema.meta({
+    description: 'Duration in which the service was completed.',
+  }).exactOptional(),
+  goalDuration: DurationDTOSchema.meta({
+    description: 'Duration within which the service should have been completed.',
+  }).exactOptional(),
+  remainingTime: DurationDTOSchema.meta({
+    description: 'Duration remaining after the service was completed.',
+  }).exactOptional(),
+  startTime: DateDTOSchema.meta({
+    description: 'Time and date at which the SLA cycle started.',
+  }).exactOptional(),
+  stopTime: DateDTOSchema.meta({
+    description: 'Time and date at which the SLA cycle completed.',
+  }).exactOptional(),
+})
+
+export type SlaInformationCompletedCycleDTOSchema = z.infer<
+  typeof SlaInformationCompletedCycleDTOSchema
+>
+
+export const SlaInformationOngoingCycleDTOSchema = z.strictObject({
+  breachTime: DateDTOSchema.meta({
+    description: 'Time and date at which the SLA cycle would have breached its limit.',
+  }).exactOptional(),
+  breached: z
+    .boolean()
+    .meta({ description: 'Indicates whether the SLA has been breached (true) or not (false).' })
+    .exactOptional(),
+  elapsedTime: DurationDTOSchema.meta({ description: 'Duration of the service.' }).exactOptional(),
+  goalDuration: DurationDTOSchema.meta({
+    description: 'Duration within which the service should be completed.',
+  }).exactOptional(),
+  paused: z
+    .boolean()
+    .meta({ description: 'Indicates whether the SLA is paused (true) or not (false).' })
+    .exactOptional(),
+  remainingTime: DurationDTOSchema.meta({
+    description: 'Duration remaining in which to complete the service.',
+  }).exactOptional(),
+  startTime: DateDTOSchema.meta({
+    description: 'Time and date at which the SLA cycle started.',
+  }).exactOptional(),
+  withinCalendarHours: z
+    .boolean()
+    .meta({
+      description:
+        'Indicates whether the SLA it timed during calendared working hours only (true) or not (false).',
+    })
+    .exactOptional(),
+})
+
+export type SlaInformationOngoingCycleDTOSchema = z.infer<
+  typeof SlaInformationOngoingCycleDTOSchema
+>
+
+export const SlaInformationDTOSchema = z.strictObject({
+  _links: SelfLinkDTOSchema.meta({ description: 'REST API URL for the SLA.' }).exactOptional(),
+  completedCycles: z
+    .array(SlaInformationCompletedCycleDTOSchema)
+    .meta({ description: 'List of completed cycles for the SLA.' })
+    .exactOptional(),
+  id: z.string().meta({ description: 'ID of the Service Level Agreement (SLA).' }).exactOptional(),
+  name: z.string().meta({ description: 'Description of the SLA.' }).exactOptional(),
+  ongoingCycle: SlaInformationOngoingCycleDTOSchema.meta({
+    description: 'Details of the active cycle for the SLA.',
+  }).exactOptional(),
+  slaDisplayFormat: z
+    .string()
+    .meta({ description: 'Format in which SLA is to be displayed in the UI' })
+    .exactOptional(),
+})
+
+export type SlaInformationDTOSchema = z.infer<typeof SlaInformationDTOSchema>
+
+export const PagedDTOSlaInformationDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(SlaInformationDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTOSlaInformationDTOSchema = z.infer<typeof PagedDTOSlaInformationDTOSchema>
+
+export const PagedDTOCustomerRequestStatusDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(CustomerRequestStatusDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTOCustomerRequestStatusDTOSchema = z.infer<
+  typeof PagedDTOCustomerRequestStatusDTOSchema
+>
+
+export const CustomerRequestDTOSchema = z.strictObject({
+  _expands: z
+    .array(z.string())
+    .meta({
+      description:
+        'List of items that can be expanded in the response by specifying the expand query parameter.',
+    })
+    .exactOptional(),
+  _links: CustomerRequestLinkDTOSchema.meta({
+    description: 'List of links associated with the request.',
+  }).exactOptional(),
+  actions: CustomerRequestActionsDTOSchema.meta({
+    description: 'List of actions that the user can take on the request.',
+  }).exactOptional(),
+  attachments: PagedDTOAttachmentDTOSchema.meta({
+    description: 'List of attachments included with the request.',
+  }).exactOptional(),
+  comments: PagedDTOCommentDTOSchema.meta({
+    description: 'List of comments included with the request.',
+  }).exactOptional(),
+  createdDate: DateDTOSchema.meta({
+    description: 'Date on which the request was created.',
+  }).exactOptional(),
+  currentStatus: CustomerRequestStatusDTOSchema.meta({
+    description: 'Status of the request.',
+  }).exactOptional(),
+  issueId: z
+    .string()
+    .meta({ description: 'ID of the request, as the peer issue ID.' })
+    .exactOptional(),
+  issueKey: z
+    .string()
+    .meta({ description: 'Key of the request, as the peer issue key.' })
+    .exactOptional(),
+  participants: PagedDTOUserDTOSchema.meta({
+    description: 'Expandable details of the customers participating in the request.',
+  }).exactOptional(),
+  reporter: UserDTOSchema.meta({
+    description: 'Details of the customer reporting the request.',
+  }).exactOptional(),
+  requestFieldValues: z
+    .array(CustomerRequestFieldValueDTOSchema)
+    .meta({
+      description:
+        'JSON map of Jira field IDs and their values representing the content of the request. This list does not include hidden fields.',
+    })
+    .exactOptional(),
+  requestType: RequestTypeDTOSchema.meta({
+    description: 'Expandable details of the request type.',
+  }).exactOptional(),
+  requestTypeId: z
+    .string()
+    .meta({ description: 'ID of the request type for the request.' })
+    .exactOptional(),
+  serviceDesk: ServiceDeskDTOSchema.meta({
+    description: 'Expandable details of the service desk.',
+  }).exactOptional(),
+  serviceDeskId: z
+    .string()
+    .meta({ description: 'ID of the service desk the request belongs to.' })
+    .exactOptional(),
+  sla: PagedDTOSlaInformationDTOSchema.meta({
+    description: 'Expandable details of the SLAs relating to the request.',
+  }).exactOptional(),
+  status: PagedDTOCustomerRequestStatusDTOSchema.meta({
+    description: "Expandable details of the request's status history.",
+  }).exactOptional(),
+  summary: z.string().meta({ description: 'Summary of the request created' }).exactOptional(),
+})
+
+export type CustomerRequestDTOSchema = z.infer<typeof CustomerRequestDTOSchema>
+
+export const CustomerTransitionDTOSchema = z.strictObject({
+  id: z.string().meta({ description: 'ID of the transition.' }).exactOptional(),
+  name: z.string().meta({ description: 'Name of the transition.' }).exactOptional(),
+})
+
+export type CustomerTransitionDTOSchema = z.infer<typeof CustomerTransitionDTOSchema>
+
+export const CustomerTransitionExecutionDTOSchema = z.strictObject({
+  additionalComment: AdditionalCommentDTOSchema.meta({
+    description: 'Comment explaining the reason for the transition.',
+  }).exactOptional(),
+  id: z.string().meta({ description: 'ID of the transition to be performed.' }).exactOptional(),
+})
+
+export type CustomerTransitionExecutionDTOSchema = z.infer<
+  typeof CustomerTransitionExecutionDTOSchema
+>
+
+export const EntityPropertySchema = z
+  .strictObject({
+    key: z
+      .string()
+      .meta({ description: 'The key of the property. Required on create and update.' })
+      .exactOptional(),
+    value: z
+      .any()
+      .meta({ description: 'The value of the property. Required on create and update.' })
+      .exactOptional(),
+  })
+  .meta({
+    description:
+      'An entity property, for more information see [Entity properties](https://developer.atlassian.com/cloud/jira/platform/jira-entity-properties/).',
+  })
+
+export type EntityPropertySchema = z.infer<typeof EntityPropertySchema>
+
+export const I18nErrorMessageSchema = z.strictObject({
+  i18nKey: z.string().exactOptional(),
+  parameters: z.array(z.string()).exactOptional(),
+})
+
+export type I18nErrorMessageSchema = z.infer<typeof I18nErrorMessageSchema>
+
+export const ErrorResponseSchema = z.strictObject({
+  errorMessage: z.string().exactOptional(),
+  i18nErrorMessage: I18nErrorMessageSchema.exactOptional(),
+})
+
+export type ErrorResponseSchema = z.infer<typeof ErrorResponseSchema>
+
+export const ExpandableSchema = z.strictObject({ _expands: z.array(z.string()).exactOptional() })
+
+export type ExpandableSchema = z.infer<typeof ExpandableSchema>
+
+export const FieldMetadataSchema = z
+  .strictObject({
+    allowedValues: z
+      .array(z.any().meta({ readOnly: true }))
+      .meta({ description: 'The list of values allowed in the field.', readOnly: true })
+      .exactOptional(),
+    autoCompleteUrl: z
+      .string()
+      .meta({
+        description: 'The URL that can be used to automatically complete the field.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    configuration: z
+      .record(z.string(), z.any().meta({ readOnly: true }))
+      .meta({ description: 'The configuration properties.', readOnly: true })
+      .exactOptional(),
+    defaultValue: z
+      .any()
+      .meta({ description: 'The default value of the field.', readOnly: true })
+      .exactOptional(),
+    hasDefaultValue: z
+      .boolean()
+      .meta({ description: 'Whether the field has a default value.', readOnly: true })
+      .exactOptional(),
+    key: z.string().meta({ description: 'The key of the field.', readOnly: true }),
+    name: z.string().meta({ description: 'The name of the field.', readOnly: true }),
+    operations: z
+      .array(z.string().meta({ readOnly: true }))
+      .meta({
+        description: 'The list of operations that can be performed on the field.',
+        readOnly: true,
+      }),
+    required: z.boolean().meta({ description: 'Whether the field is required.', readOnly: true }),
+    schema: JsonTypeBeanSchema.meta({ description: 'The data type of the field.', readOnly: true }),
+  })
+  .meta({ description: 'The metadata describing an issue field.' })
+
+export type FieldMetadataSchema = z.infer<typeof FieldMetadataSchema>
+
+export const JsonNodeSchema = z.strictObject({
+  array: z.boolean().exactOptional(),
+  bigDecimal: z.boolean().exactOptional(),
+  bigInteger: z.boolean().exactOptional(),
+  bigIntegerValue: z.int().exactOptional(),
+  binary: z.boolean().exactOptional(),
+  binaryValue: z.array(z.string()).exactOptional(),
+  boolean: z.boolean().exactOptional(),
+  booleanValue: z.boolean().exactOptional(),
+  containerNode: z.boolean().exactOptional(),
+  decimalValue: z.number().exactOptional(),
+  double: z.boolean().exactOptional(),
+  doubleValue: z.number().exactOptional(),
+  elements: z.object({}).exactOptional(),
+  fieldNames: z.object({}).exactOptional(),
+  fields: z.object({}).exactOptional(),
+  floatingPointNumber: z.boolean().exactOptional(),
+  int: z.boolean().exactOptional(),
+  intValue: z.int32().exactOptional(),
+  integralNumber: z.boolean().exactOptional(),
+  long: z.boolean().exactOptional(),
+  longValue: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  missingNode: z.boolean().exactOptional(),
+  null: z.boolean().exactOptional(),
+  number: z.boolean().exactOptional(),
+  numberType: z
+    .enum(['INT', 'LONG', 'BIG_INTEGER', 'FLOAT', 'DOUBLE', 'BIG_DECIMAL'])
+    .exactOptional(),
+  numberValue: z.number().exactOptional(),
+  object: z.boolean().exactOptional(),
+  pojo: z.boolean().exactOptional(),
+  textValue: z.string().exactOptional(),
+  textual: z.boolean().exactOptional(),
+  valueAsBoolean: z.boolean().exactOptional(),
+  valueAsDouble: z.number().exactOptional(),
+  valueAsInt: z.int32().exactOptional(),
+  valueAsLong: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  valueAsText: z.string().exactOptional(),
+  valueNode: z.boolean().exactOptional(),
+})
+
+export type JsonNodeSchema = z.infer<typeof JsonNodeSchema>
+
+export const FormAnswerSchema = z.strictObject({
+  adf: JsonNodeSchema.meta({
+    description: 'Answer in Atlassian Document Format (ADF)',
+  }).exactOptional(),
+  choices: z.array(z.string()).meta({ description: 'IDs of selected choices' }).exactOptional(),
+  date: z.string().meta({ description: 'Answer in date format (yyyy-MM-dd)' }).exactOptional(),
+  files: z
+    .array(z.string())
+    .meta({
+      description:
+        'The IDs of files to be attached to the form that are obtained by calling the ‘attach temporary file’ endpoint on the corresponding service desk.',
+    })
+    .exactOptional(),
+  text: z.string().meta({ description: 'Answer in free text format' }).exactOptional(),
+  time: z.string().meta({ description: 'Answer in timestamp format (HH:mm)' }).exactOptional(),
+  users: z.array(z.string()).meta({ description: 'IDs of selected users' }).exactOptional(),
+})
+
+export type FormAnswerSchema = z.infer<typeof FormAnswerSchema>
+
+export const FormSchema = z.looseObject({
+  answers: z
+    .record(z.string(), FormAnswerSchema)
+    .meta({
+      description:
+        'JSON mapping of form field answers containing form field IDs and corresponding values.',
+    })
+    .exactOptional(),
+})
+
+export type FormSchema = z.infer<typeof FormSchema>
+
+export const FormValidationErrorContextDTOSchema = z.strictObject({
+  id: z
+    .string()
+    .meta({ description: 'ID of the form entity related to the validation error.' })
+    .exactOptional(),
+  type: z
+    .string()
+    .meta({ description: 'Type of form entity related to the validation error.' })
+    .exactOptional(),
+})
+
+export type FormValidationErrorContextDTOSchema = z.infer<
+  typeof FormValidationErrorContextDTOSchema
+>
+
+export const FormValidationErrorDTOSchema = z.strictObject({
+  code: z.string().meta({ description: 'Machine-readable validation error code.' }).exactOptional(),
+  context: z
+    .array(FormValidationErrorContextDTOSchema)
+    .meta({ description: 'Identifies the form entity that caused the validation error.' })
+    .exactOptional(),
+  detail: z.string().meta({ description: 'Detailed validation error message.' }).exactOptional(),
+  status: z.int32().meta({ description: 'The HTTP status code.' }).exactOptional(),
+  title: z.string().meta({ description: 'Short summary of the validation error.' }).exactOptional(),
+})
+
+export type FormValidationErrorDTOSchema = z.infer<typeof FormValidationErrorDTOSchema>
+
+export const I18nErrorMessageDTOSchema = z.strictObject({
+  i18nKey: z
+    .string()
+    .meta({ description: 'Internationalization key for the error message.' })
+    .exactOptional(),
+  parameters: z
+    .array(z.string())
+    .meta({ description: 'Parameters used to render the internationalized error message.' })
+    .exactOptional(),
+})
+
+export type I18nErrorMessageDTOSchema = z.infer<typeof I18nErrorMessageDTOSchema>
+
+export const FormValidationErrorResponseDTOSchema = z.strictObject({
+  errorMessage: z.string().meta({ description: 'Description of the error.' }).exactOptional(),
+  errors: z
+    .array(FormValidationErrorDTOSchema)
+    .meta({ description: 'A list of validation errors.' })
+    .exactOptional(),
+  i18nErrorMessage: I18nErrorMessageDTOSchema.meta({
+    description: 'Internationalized error message details.',
+  }).exactOptional(),
+})
+
+export type FormValidationErrorResponseDTOSchema = z.infer<
+  typeof FormValidationErrorResponseDTOSchema
+>
+
+export const IncludedFieldsSchema = z.strictObject({
+  actuallyIncluded: z
+    .array(z.string())
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+  excluded: z
+    .array(z.string())
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+  included: z
+    .array(z.string())
+    .refine((val) => new Set(val).size === val.length)
+    .exactOptional(),
+})
+
+export type IncludedFieldsSchema = z.infer<typeof IncludedFieldsSchema>
+
+export const InputStreamSourceSchema = z.strictObject({ inputStream: z.object({}).exactOptional() })
+
+export type InputStreamSourceSchema = z.infer<typeof InputStreamSourceSchema>
+
+export const InsightWorkspaceDTOSchema = z
+  .strictObject({
+    workspaceId: z
+      .string()
+      .meta({
+        description: 'The workspace ID used as the identifier to access the Insight REST API.',
+      })
+      .exactOptional(),
+  })
+  .meta({ description: 'Details of an insight workspace ID.' })
+
+export type InsightWorkspaceDTOSchema = z.infer<typeof InsightWorkspaceDTOSchema>
+
+export const PageOfChangelogsSchema = z
+  .strictObject({
+    histories: z
+      .array(ChangelogSchema)
+      .meta({ description: 'The list of changelogs.', readOnly: true })
+      .exactOptional(),
+    maxResults: z
+      .int32()
+      .meta({
+        description: 'The maximum number of results that could be on the page.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    startAt: z
+      .int32()
+      .meta({ description: 'The index of the first item returned on the page.', readOnly: true })
+      .exactOptional(),
+    total: z
+      .int32()
+      .meta({ description: 'The number of results on the page.', readOnly: true })
+      .exactOptional(),
+  })
+  .meta({ description: 'A page of changelogs.' })
+
+export type PageOfChangelogsSchema = z.infer<typeof PageOfChangelogsSchema>
+
+export const IssueUpdateMetadataSchema = z
+  .object({
+    fields: z.record(z.string(), FieldMetadataSchema).meta({ readOnly: true }).exactOptional(),
+  })
+  .meta({ description: 'A list of editable field details.' })
+
+export type IssueUpdateMetadataSchema = z.infer<typeof IssueUpdateMetadataSchema>
+
+export const SimpleLinkSchema = z
+  .strictObject({
+    href: z.string().exactOptional(),
+    iconClass: z.string().exactOptional(),
+    id: z.string().exactOptional(),
+    label: z.string().exactOptional(),
+    styleClass: z.string().exactOptional(),
+    title: z.string().exactOptional(),
+    weight: z.int32().exactOptional(),
+  })
+  .meta({ description: 'Details about the operations available in this version.' })
+
+export type SimpleLinkSchema = z.infer<typeof SimpleLinkSchema>
+
+type LinkGroupType = {
+  groups?: LinkGroupType[]
+  header?: z.infer<typeof SimpleLinkSchema>
+  id?: string
+  links?: z.infer<typeof SimpleLinkSchema>[]
+  styleClass?: string
+  weight?: number
+}
+
+export const LinkGroupSchema: z.ZodType<LinkGroupType> = z
+  .strictObject({
+    groups: z.array(z.lazy(() => LinkGroupSchema)).exactOptional(),
+    header: SimpleLinkSchema.exactOptional(),
+    id: z.string().exactOptional(),
+    links: z.array(SimpleLinkSchema).exactOptional(),
+    styleClass: z.string().exactOptional(),
+    weight: z.int32().exactOptional(),
+  })
+  .meta({ description: 'Details a link group, which defines issue operations.' })
+
+export type LinkGroupSchema = z.infer<typeof LinkGroupSchema>
+
+export const OperationsSchema = z
+  .looseObject({
+    linkGroups: z
+      .array(LinkGroupSchema)
+      .meta({
+        description: 'Details of the link groups defining issue operations.',
+        readOnly: true,
+      })
+      .exactOptional(),
+  })
+  .meta({ description: 'Details of the operations that can be performed on the issue.' })
+
+export type OperationsSchema = z.infer<typeof OperationsSchema>
+
+export const UpdatedProjectCategorySchema = z
+  .strictObject({
+    description: z
+      .string()
+      .meta({ description: 'The name of the project category.', readOnly: true })
+      .exactOptional(),
+    id: z
+      .string()
+      .meta({ description: 'The ID of the project category.', readOnly: true })
+      .exactOptional(),
+    name: z
+      .string()
+      .meta({ description: 'The description of the project category.', readOnly: true })
+      .exactOptional(),
+    self: z
+      .string()
+      .meta({ description: 'The URL of the project category.', readOnly: true })
+      .exactOptional(),
+  })
+  .meta({ description: 'A project category.' })
+
+export type UpdatedProjectCategorySchema = z.infer<typeof UpdatedProjectCategorySchema>
+
+export const ProjectDetailsSchema = z
+  .strictObject({
+    avatarUrls: AvatarUrlsBeanSchema.meta({
+      description: "The URLs of the project's avatars.",
+      readOnly: true,
+    }).exactOptional(),
+    id: z.string().meta({ description: 'The ID of the project.' }).exactOptional(),
+    key: z
+      .string()
+      .meta({ description: 'The key of the project.', readOnly: true })
+      .exactOptional(),
+    name: z
+      .string()
+      .meta({ description: 'The name of the project.', readOnly: true })
+      .exactOptional(),
+    projectCategory: UpdatedProjectCategorySchema.meta({
+      description: 'The category the project belongs to.',
+      readOnly: true,
+    }).exactOptional(),
+    projectTypeKey: z
+      .enum(['software', 'service_desk', 'business', 'product_discovery'])
+      .meta({
+        description:
+          'The [project type](https://confluence.atlassian.com/x/GwiiLQ#Jiraapplicationsoverview-Productfeaturesandprojecttypes) of the project.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    self: z
+      .string()
+      .meta({ description: 'The URL of the project details.', readOnly: true })
+      .exactOptional(),
+    simplified: z
+      .boolean()
+      .meta({ description: 'Whether or not the project is simplified.', readOnly: true })
+      .exactOptional(),
+  })
+  .meta({ description: 'Details about a project.' })
+
+export type ProjectDetailsSchema = z.infer<typeof ProjectDetailsSchema>
+
+export const ScopeSchema = z
+  .looseObject({
+    project: ProjectDetailsSchema.meta({
+      description: 'The project the item has scope in.',
+      readOnly: true,
+    }).exactOptional(),
+    type: z
+      .enum(['PROJECT', 'TEMPLATE'])
+      .meta({ description: 'The type of scope.', readOnly: true })
+      .exactOptional(),
+  })
+  .meta({
+    description:
+      'The projects the item is associated with. Indicated for items associated with [next-gen projects](https://confluence.atlassian.com/x/loMyO).',
+  })
+
+export type ScopeSchema = z.infer<typeof ScopeSchema>
+
+export const StatusCategorySchema = z
+  .looseObject({
+    colorName: z
+      .string()
+      .meta({
+        description: 'The name of the color used to represent the status category.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    id: z
+      .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+      .transform((val) => BigInt(val))
+      .pipe(z.int64())
+      .meta({ description: 'The ID of the status category.', readOnly: true })
+      .exactOptional(),
+    key: z
+      .string()
+      .meta({ description: 'The key of the status category.', readOnly: true })
+      .exactOptional(),
+    name: z
+      .string()
+      .meta({ description: 'The name of the status category.', readOnly: true })
+      .exactOptional(),
+    self: z
+      .string()
+      .meta({ description: 'The URL of the status category.', readOnly: true })
+      .exactOptional(),
+  })
+  .meta({ description: 'A status category.' })
+
+export type StatusCategorySchema = z.infer<typeof StatusCategorySchema>
+
+export const StatusDetailsSchema = z
+  .looseObject({
+    description: z
+      .string()
+      .meta({ description: 'The description of the status.', readOnly: true })
+      .exactOptional(),
+    iconUrl: z
+      .string()
+      .meta({ description: 'The URL of the icon used to represent the status.', readOnly: true })
+      .exactOptional(),
+    id: z.string().meta({ description: 'The ID of the status.', readOnly: true }).exactOptional(),
+    name: z
+      .string()
+      .meta({ description: 'The name of the status.', readOnly: true })
+      .exactOptional(),
+    scope: ScopeSchema.meta({
+      description: 'The scope of the field.',
+      readOnly: true,
+    }).exactOptional(),
+    self: z
+      .string()
+      .meta({ description: 'The URL of the status.', readOnly: true })
+      .exactOptional(),
+    statusCategory: StatusCategorySchema.meta({
+      description: 'The category assigned to the status.',
+      readOnly: true,
+    }).exactOptional(),
+  })
+  .meta({ description: 'A status.' })
+
+export type StatusDetailsSchema = z.infer<typeof StatusDetailsSchema>
+
+export const IssueTransitionSchema = z
+  .looseObject({
+    expand: z
+      .string()
+      .meta({
+        description: 'Expand options that include additional transition details in the response.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    fields: z
+      .record(z.string(), FieldMetadataSchema)
+      .meta({
+        description:
+          'Details of the fields associated with the issue transition screen. Use this information to populate `fields` and `update` in a transition request.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    hasScreen: z
+      .boolean()
+      .meta({
+        description: 'Whether there is a screen associated with the issue transition.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    id: z
+      .string()
+      .meta({
+        description:
+          'The ID of the issue transition. Required when specifying a transition to undertake.',
+      })
+      .exactOptional(),
+    isAvailable: z
+      .boolean()
+      .meta({ description: 'Whether the transition is available to be performed.', readOnly: true })
+      .exactOptional(),
+    isConditional: z
+      .boolean()
+      .meta({
+        description:
+          'Whether the issue has to meet criteria before the issue transition is applied.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    isGlobal: z
+      .boolean()
+      .meta({
+        description:
+          'Whether the issue transition is global, that is, the transition is applied to issues regardless of their status.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    isInitial: z
+      .boolean()
+      .meta({
+        description: 'Whether this is the initial issue transition for the workflow.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    looped: z.boolean().exactOptional(),
+    name: z
+      .string()
+      .meta({ description: 'The name of the issue transition.', readOnly: true })
+      .exactOptional(),
+    to: StatusDetailsSchema.meta({
+      description: 'Details of the issue status after the transition.',
+      readOnly: true,
+    }).exactOptional(),
+  })
+  .meta({ description: 'Details of an issue transition.' })
+
+export type IssueTransitionSchema = z.infer<typeof IssueTransitionSchema>
+
+export const IssueBeanSchema = z
+  .strictObject({
+    changelog: PageOfChangelogsSchema.meta({
+      description: 'Details of changelogs associated with the issue.',
+      readOnly: true,
+    }).exactOptional(),
+    editmeta: IssueUpdateMetadataSchema.meta({
+      description: 'The metadata for the fields on the issue that can be amended.',
+      readOnly: true,
+    }).exactOptional(),
+    expand: z
+      .string()
+      .meta({
+        description: 'Expand options that include additional issue details in the response.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    fields: z.record(z.string(), z.any()).exactOptional(),
+    fieldsToInclude: IncludedFieldsSchema.exactOptional(),
+    id: z.string().meta({ description: 'The ID of the issue.', readOnly: true }).exactOptional(),
+    key: z.string().meta({ description: 'The key of the issue.', readOnly: true }).exactOptional(),
+    names: z
+      .record(z.string(), z.string().meta({ readOnly: true }))
+      .meta({ description: 'The ID and name of each field present on the issue.', readOnly: true })
+      .exactOptional(),
+    operations: OperationsSchema.meta({
+      description: 'The operations that can be performed on the issue.',
+      readOnly: true,
+    }).exactOptional(),
+    properties: z
+      .record(z.string(), z.any().meta({ readOnly: true }))
+      .meta({
+        description: 'Details of the issue properties identified in the request.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    renderedFields: z
+      .record(z.string(), z.any().meta({ readOnly: true }))
+      .meta({
+        description: 'The rendered value of each field present on the issue.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    schema: z
+      .record(z.string(), JsonTypeBeanSchema)
+      .meta({
+        description: 'The schema describing each field present on the issue.',
+        readOnly: true,
+      })
+      .exactOptional(),
+    self: z
+      .url()
+      .meta({ description: 'The URL of the issue details.', readOnly: true })
+      .exactOptional(),
+    transitions: z
+      .array(IssueTransitionSchema)
+      .meta({ description: 'The transitions that can be performed on the issue.', readOnly: true })
+      .exactOptional(),
+    versionedRepresentations: z
+      .record(
+        z.string(),
+        z.record(z.string(), z.any().meta({ readOnly: true })).meta({ readOnly: true }),
+      )
+      .meta({ description: 'The versions of each field on the issue.', readOnly: true })
+      .exactOptional(),
+  })
+  .meta({ description: 'Details about an issue.' })
+
+export type IssueBeanSchema = z.infer<typeof IssueBeanSchema>
+
+export const LinkableSchema = z.strictObject({ _links: SelfLinkDTOSchema.exactOptional() })
+
+export type LinkableSchema = z.infer<typeof LinkableSchema>
+
+export const LinkableAttachmentLinkDTOSchema = z.strictObject({
+  _links: AttachmentLinkDTOSchema.exactOptional(),
+})
+
+export type LinkableAttachmentLinkDTOSchema = z.infer<typeof LinkableAttachmentLinkDTOSchema>
+
+export const LinkableCustomerRequestLinkDTOSchema = z.strictObject({
+  _links: CustomerRequestLinkDTOSchema.exactOptional(),
+})
+
+export type LinkableCustomerRequestLinkDTOSchema = z.infer<
+  typeof LinkableCustomerRequestLinkDTOSchema
+>
+
+export const LinkableUserLinkDTOSchema = z.strictObject({
+  _links: UserLinkDTOSchema.exactOptional(),
+})
+
+export type LinkableUserLinkDTOSchema = z.infer<typeof LinkableUserLinkDTOSchema>
+
+export const ResourceSchema = z.strictObject({
+  contentAsByteArray: z.array(z.string()).exactOptional(),
+  description: z.string().exactOptional(),
+  file: z.file().exactOptional(),
+  filename: z.string().exactOptional(),
+  inputStream: z.object({}).exactOptional(),
+  open: z.boolean().exactOptional(),
+  readable: z.boolean().exactOptional(),
+  uri: z.url().exactOptional(),
+  url: z.url().exactOptional(),
+})
+
+export type ResourceSchema = z.infer<typeof ResourceSchema>
+
+export const MultipartFileSchema = z.strictObject({
+  bytes: z.array(z.string()).exactOptional(),
+  contentType: z.string().exactOptional(),
+  empty: z.boolean().exactOptional(),
+  inputStream: z.object({}).exactOptional(),
+  name: z.string().exactOptional(),
+  originalFilename: z.string().exactOptional(),
+  resource: ResourceSchema.exactOptional(),
+  size: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+})
+
+export type MultipartFileSchema = z.infer<typeof MultipartFileSchema>
+
+export const OrganizationCreateDTOSchema = z.strictObject({
+  name: z
+    .string()
+    .meta({ description: 'Name of the organization. Must contain 1-200 characters.' }),
+})
+
+export type OrganizationCreateDTOSchema = z.infer<typeof OrganizationCreateDTOSchema>
+
+export const OrganizationDTOSchema = z.strictObject({
+  _links: SelfLinkDTOSchema.meta({
+    description: 'REST API URL to the organization.',
+  }).exactOptional(),
+  created: DateDTOSchema.meta({
+    description:
+      'Date the organization was created. This field may not be present in some older organizations.',
+  }).exactOptional(),
+  id: z
+    .string()
+    .meta({ description: 'A unique system generated ID for the organization.' })
+    .exactOptional(),
+  name: z.string().meta({ description: 'Name of the organization.' }).exactOptional(),
+  scimManaged: z
+    .boolean()
+    .meta({
+      description:
+        'Returns if an organization is managed by scim. This field may not be present in some older organizations',
+    })
+    .exactOptional(),
+  uuid: z
+    .string()
+    .meta({
+      description:
+        'A unique system generated ID for the organization. This is identity from the group directory id',
+    })
+    .exactOptional(),
+})
+
+export type OrganizationDTOSchema = z.infer<typeof OrganizationDTOSchema>
+
+export const OrganizationServiceDeskUpdateDTOSchema = z.looseObject({
+  organizationId: z
+    .int32()
+    .meta({
+      description:
+        "List of organizations, specified by 'ID' field values, to add to or remove from the service desk.",
+    }),
+  serviceDeskId: z
+    .string()
+    .meta({ description: 'Service desk Id for which, organization needs to be updated' })
+    .exactOptional(),
+})
+
+export type OrganizationServiceDeskUpdateDTOSchema = z.infer<
+  typeof OrganizationServiceDeskUpdateDTOSchema
+>
+
+export const PagedDTOApprovalDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(ApprovalDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTOApprovalDTOSchema = z.infer<typeof PagedDTOApprovalDTOSchema>
+
+export const PagedDTOArticleDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(ArticleDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTOArticleDTOSchema = z.infer<typeof PagedDTOArticleDTOSchema>
+
+export const PagedDTOAssetsWorkspaceDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(AssetsWorkspaceDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTOAssetsWorkspaceDTOSchema = z.infer<typeof PagedDTOAssetsWorkspaceDTOSchema>
+
+export const PagedDTOCustomerRequestDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(CustomerRequestDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTOCustomerRequestDTOSchema = z.infer<typeof PagedDTOCustomerRequestDTOSchema>
+
+export const PagedDTOCustomerTransitionDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(CustomerTransitionDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTOCustomerTransitionDTOSchema = z.infer<
+  typeof PagedDTOCustomerTransitionDTOSchema
+>
+
+export const PagedDTOInsightWorkspaceDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(InsightWorkspaceDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTOInsightWorkspaceDTOSchema = z.infer<typeof PagedDTOInsightWorkspaceDTOSchema>
+
+export const PagedDTOIssueBeanSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(IssueBeanSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTOIssueBeanSchema = z.infer<typeof PagedDTOIssueBeanSchema>
+
+export const PagedDTOOrganizationDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(OrganizationDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTOOrganizationDTOSchema = z.infer<typeof PagedDTOOrganizationDTOSchema>
+
+export const QueueDTOSchema = z.strictObject({
+  _links: SelfLinkDTOSchema.meta({ description: 'REST API URL to the queue.' }).exactOptional(),
+  fields: z
+    .array(z.string())
+    .meta({ description: 'Fields returned for each request in the queue.' })
+    .exactOptional(),
+  id: z.string().meta({ description: 'ID for the queue.' }).exactOptional(),
+  issueCount: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'The count of customer requests in the queue.' })
+    .exactOptional(),
+  jql: z
+    .string()
+    .meta({ description: 'JQL query that filters reqeusts for the queue.' })
+    .exactOptional(),
+  name: z.string().meta({ description: 'Short name for the queue.' }).exactOptional(),
+})
+
+export type QueueDTOSchema = z.infer<typeof QueueDTOSchema>
+
+export const PagedDTOQueueDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(QueueDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTOQueueDTOSchema = z.infer<typeof PagedDTOQueueDTOSchema>
+
+export const PagedDTORequestTypeDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(RequestTypeDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTORequestTypeDTOSchema = z.infer<typeof PagedDTORequestTypeDTOSchema>
+
+export const RequestTypeGroupDTOSchema = z.strictObject({
+  id: z.string().meta({ description: 'ID of the request type group' }).exactOptional(),
+  name: z.string().meta({ description: 'Name of the request type group.' }).exactOptional(),
+})
+
+export type RequestTypeGroupDTOSchema = z.infer<typeof RequestTypeGroupDTOSchema>
+
+export const PagedDTORequestTypeGroupDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(RequestTypeGroupDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTORequestTypeGroupDTOSchema = z.infer<typeof PagedDTORequestTypeGroupDTOSchema>
+
+export const PagedDTOServiceDeskDTOSchema = z.strictObject({
+  _expands: z.array(z.string()).exactOptional(),
+  _links: PagedLinkDTOSchema.meta({
+    description: 'List of the links relating to the page.',
+  }).exactOptional(),
+  isLastPage: z
+    .boolean()
+    .meta({ description: 'Indicates if this is the last page of records (true) or not (false).' })
+    .exactOptional(),
+  limit: z
+    .int32()
+    .meta({
+      description:
+        'Number of items to be returned per page, up to the maximum set for these objects in the current implementation.',
+    })
+    .exactOptional(),
+  size: z.int32().meta({ description: 'Number of items returned in the page.' }).exactOptional(),
+  start: z
+    .int32()
+    .meta({ description: 'Index of the first item returned in the page.' })
+    .exactOptional(),
+  values: z
+    .array(ServiceDeskDTOSchema)
+    .meta({ description: 'Details of the items included in the page.' })
+    .exactOptional(),
+})
+
+export type PagedDTOServiceDeskDTOSchema = z.infer<typeof PagedDTOServiceDeskDTOSchema>
+
+export const PropertyKeySchema = z
+  .strictObject({
+    key: z
+      .string()
+      .meta({ description: 'The key of the property.', readOnly: true })
+      .exactOptional(),
+    self: z
+      .string()
+      .meta({ description: 'The URL of the property.', readOnly: true })
+      .exactOptional(),
+  })
+  .meta({ description: 'Property key details.' })
+
+export type PropertyKeySchema = z.infer<typeof PropertyKeySchema>
+
+export const PropertyKeysSchema = z
+  .strictObject({
+    keys: z
+      .array(PropertyKeySchema)
+      .meta({ description: 'Property key details.', readOnly: true })
+      .exactOptional(),
+  })
+  .meta({ description: 'List of property keys.' })
+
+export type PropertyKeysSchema = z.infer<typeof PropertyKeysSchema>
+
+export const RequestCreateDTOSchema = z.strictObject({
+  channel: z
+    .string()
+    .meta({ description: '(Experimental) Shows extra information for the request channel.' })
+    .exactOptional(),
+  form: FormSchema.meta({
+    description:
+      "Provides answers to the form associated with a request type. Omit Jira fields from `requestFieldValues` if they're linked to form answers. For form answers in ADF format, set `isAdfRequest` to true.",
+  }).exactOptional(),
+  isAdfRequest: z
+    .boolean()
+    .meta({
+      description:
+        '(Experimental) Whether to accept rich text fields in Atlassian Document Format (ADF).',
+    })
+    .exactOptional(),
+  raiseOnBehalfOf: z
+    .string()
+    .meta({
+      description: 'The `accountId` of the customer that the request is being raised on behalf of.',
+    })
+    .exactOptional(),
+  requestFieldValues: z
+    .record(z.string(), z.any())
+    .meta({
+      description:
+        'JSON map of Jira field IDs and their values representing the content of the request.',
+    })
+    .exactOptional(),
+  requestParticipants: z
+    .array(z.string())
+    .meta({
+      description:
+        'List of customers to participate in the request, as a list of `accountId` values.',
+    })
+    .exactOptional(),
+  requestTypeId: z
+    .string()
+    .meta({ description: 'ID of the request type for the request.' })
+    .exactOptional(),
+  serviceDeskId: z
+    .string()
+    .meta({ description: 'ID of the service desk in which to create the request.' })
+    .exactOptional(),
+})
+
+export type RequestCreateDTOSchema = z.infer<typeof RequestCreateDTOSchema>
+
+export const RequestFieldValidationErrorDTOSchema = z.strictObject({
+  field: z
+    .string()
+    .meta({
+      description:
+        "The id of the request field that failed validation (matches a key in 'requestFieldValues').",
+    })
+    .exactOptional(),
+  message: z
+    .string()
+    .meta({ description: 'A human-readable explanation of why this field failed validation.' })
+    .exactOptional(),
+})
+
+export type RequestFieldValidationErrorDTOSchema = z.infer<
+  typeof RequestFieldValidationErrorDTOSchema
+>
+
+export const RequestNotificationSubscriptionDTOSchema = z.strictObject({
+  subscribed: z
+    .boolean()
+    .meta({
+      description:
+        "Indicates whether the user is subscribed (true) or not (false) to the request's notifications.",
+    })
+    .exactOptional(),
+})
+
+export type RequestNotificationSubscriptionDTOSchema = z.infer<
+  typeof RequestNotificationSubscriptionDTOSchema
+>
+
+export const RequestParticipantUpdateDTOSchema = z.strictObject({
+  accountIds: z
+    .array(z.string())
+    .meta({
+      description:
+        'List of users, specified by account IDs, to add to or remove as participants in the request.',
+    })
+    .exactOptional(),
+  usernames: z
+    .array(z.string())
+    .meta({
+      description:
+        'This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details. Use `accountIds` instead.',
+    })
+    .exactOptional(),
+})
+
+export type RequestParticipantUpdateDTOSchema = z.infer<typeof RequestParticipantUpdateDTOSchema>
+
+export const RequestTypeCreateDTOSchema = z.strictObject({
+  description: z
+    .string()
+    .meta({ description: 'Description of the request type on the service desk.' })
+    .exactOptional(),
+  helpText: z
+    .string()
+    .meta({ description: 'Help text for the request type on the service desk.' })
+    .exactOptional(),
+  issueTypeId: z
+    .string()
+    .meta({ description: 'ID of the request type to add to the service desk.' })
+    .exactOptional(),
+  name: z
+    .string()
+    .meta({ description: 'Name of the request type on the service desk.' })
+    .exactOptional(),
+})
+
+export type RequestTypeCreateDTOSchema = z.infer<typeof RequestTypeCreateDTOSchema>
+
+export const RequestTypePermissionCheckRequestDTOSchema = z.strictObject({
+  accountId: z.string().meta({ description: 'The account ID of a user.' }).exactOptional(),
+  permissions: z
+    .array(z.enum(['canCreateRequest', 'canAdminister']))
+    .meta({ description: 'List of requested permissions.' })
+    .exactOptional(),
+  requestTypeIds: z
+    .array(z.int32())
+    .meta({ description: 'List of request type IDs.' })
+    .exactOptional(),
+})
+
+export type RequestTypePermissionCheckRequestDTOSchema = z.infer<
+  typeof RequestTypePermissionCheckRequestDTOSchema
+>
+
+export const RequestTypePermissionCheckResponseSchema = z.strictObject({
+  canAdminister: z
+    .array(z.int32())
+    .meta({
+      description: 'List of request type IDs for which the user has permission to administer.',
+    })
+    .exactOptional(),
+  canCreateRequest: z
+    .array(z.int32())
+    .meta({ description: 'List of request type IDs for which the user can create requests.' })
+    .exactOptional(),
+})
+
+export type RequestTypePermissionCheckResponseSchema = z.infer<
+  typeof RequestTypePermissionCheckResponseSchema
+>
+
+export const RequestValidationResultDTOSchema = z.strictObject({
+  errorMessage: z
+    .string()
+    .meta({
+      description:
+        'A single, human-readable summary describing why validation failed. Null when valid.',
+    })
+    .exactOptional(),
+  errorMessages: z
+    .array(z.string())
+    .meta({
+      description:
+        'General validation errors that are not attributable to a single field. Empty when valid.',
+    })
+    .exactOptional(),
+  fieldErrors: z
+    .array(RequestFieldValidationErrorDTOSchema)
+    .meta({
+      description:
+        'Field-level validation errors, keyed by the failing request field id. Empty when valid.',
+    })
+    .exactOptional(),
+  formErrors: z
+    .array(FormValidationErrorDTOSchema)
+    .meta({
+      description:
+        'ProForma form validation errors, if a form was supplied. Empty when valid or no form was present.',
+    })
+    .exactOptional(),
+  reasonKey: z
+    .string()
+    .meta({
+      description:
+        'A machine-readable reason key categorising the overall failure. Null when valid.',
+    })
+    .exactOptional(),
+  valid: z
+    .boolean()
+    .meta({
+      description:
+        'True when the payload is both structurally and semantically valid and safe to create.',
+    })
+    .exactOptional(),
+})
+
+export type RequestValidationResultDTOSchema = z.infer<typeof RequestValidationResultDTOSchema>
+
+export const ServiceDeskCustomerDTOSchema = z.strictObject({
+  accountIds: z
+    .array(z.string())
+    .refine((val) => new Set(val).size === val.length)
+    .meta({
+      description:
+        'List of users, specified by account IDs, to add to or remove from a service desk.',
+    })
+    .exactOptional(),
+  usernames: z
+    .array(z.string())
+    .refine((val) => new Set(val).size === val.length)
+    .meta({
+      description:
+        'This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details. Use `accountIds` instead.',
+    })
+    .exactOptional(),
+})
+
+export type ServiceDeskCustomerDTOSchema = z.infer<typeof ServiceDeskCustomerDTOSchema>
+
+export const ServiceDeskCustomerInviteDTOSchema = z.strictObject({
+  displayName: z
+    .string()
+    .meta({ description: "Customer's name for display in the UI." })
+    .exactOptional(),
+  email: z.string().meta({ description: "Customer's email address." }).exactOptional(),
+})
+
+export type ServiceDeskCustomerInviteDTOSchema = z.infer<typeof ServiceDeskCustomerInviteDTOSchema>
+
+export const SoftwareInfoDTOSchema = z.strictObject({
+  _links: SelfLinkDTOSchema.meta({ description: 'REST API URL of the instance.' }).exactOptional(),
+  buildChangeSet: z
+    .string()
+    .meta({ description: 'Reference of the change set included in the build.' })
+    .exactOptional(),
+  buildDate: DateDTOSchema.meta({ description: 'Date of the current build.' }).exactOptional(),
+  isLicensedForUse: z
+    .boolean()
+    .meta({ description: 'Indicates whether the instance is licensed (true) or not (false).' })
+    .exactOptional(),
+  platformVersion: z
+    .string()
+    .meta({ description: 'Jira Platform version upon which Service Desk is based.' })
+    .exactOptional(),
+  version: z.string().meta({ description: 'Jira Service Management version.' }).exactOptional(),
+})
+
+export type SoftwareInfoDTOSchema = z.infer<typeof SoftwareInfoDTOSchema>
+
+export const UsersOrganizationUpdateDTOSchema = z.looseObject({
+  accountIds: z
+    .array(z.string())
+    .meta({
+      description:
+        'List of customers, specific by account IDs, to add to or remove from the organization.',
+    })
+    .exactOptional(),
+  organizationId: z
+    .int32()
+    .meta({ description: 'The organizationId in which users need to be added' })
+    .exactOptional(),
+  usernames: z
+    .array(z.string())
+    .meta({
+      description:
+        'This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details. Use `accountIds` instead.',
+    })
+    .exactOptional(),
+})
+
+export type UsersOrganizationUpdateDTOSchema = z.infer<typeof UsersOrganizationUpdateDTOSchema>

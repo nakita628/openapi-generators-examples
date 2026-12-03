@@ -1,0 +1,5 @@
+import { defineConfig } from 'wakusei'
+
+// Numbers API 1.5, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/math.tools/1.5/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/math.tools/1.5/openapi.yaml', output: '.', mode: 'contract', schema: 'zod', template: { output: 'src/handlers' } })

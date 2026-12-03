@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  ComprehendArnNameSchema,
+  ComprehendModelArnSchema,
+  IamRoleArnSchema,
+  ImportModelRequestSchema,
+  ImportModelResponseSchema,
+  InternalServerExceptionSchema,
+  InvalidRequestExceptionSchema,
+  KmsKeyIdSchema,
+  KmsKeyValidationExceptionSchema,
+  ResourceInUseExceptionSchema,
+  ResourceLimitExceededExceptionSchema,
+  ResourceNotFoundExceptionSchema,
+  ResourceUnavailableExceptionSchema,
+  TagSchema,
+  TagKeySchema,
+  TagListSchema,
+  TagValueSchema,
+  TooManyRequestsExceptionSchema,
+  TooManyTagsExceptionSchema,
+  VersionNameSchema,
+} from '../../components/schemas'
+import { XAmzTargetComprehend20171127ImportmodelModel } from './model'
+
+export const xAmzTargetComprehend20171127Importmodel = new Elysia()
+  .model({
+    ComprehendArnName: ComprehendArnNameSchema,
+    ComprehendModelArn: ComprehendModelArnSchema,
+    IamRoleArn: IamRoleArnSchema,
+    ImportModelRequest: ImportModelRequestSchema,
+    ImportModelResponse: ImportModelResponseSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    KmsKeyId: KmsKeyIdSchema,
+    KmsKeyValidationException: KmsKeyValidationExceptionSchema,
+    ResourceInUseException: ResourceInUseExceptionSchema,
+    ResourceLimitExceededException: ResourceLimitExceededExceptionSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    ResourceUnavailableException: ResourceUnavailableExceptionSchema,
+    Tag: TagSchema,
+    TagKey: TagKeySchema,
+    TagList: TagListSchema,
+    TagValue: TagValueSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    TooManyTagsException: TooManyTagsExceptionSchema,
+    VersionName: VersionNameSchema,
+  })
+  .post('/#X-Amz-Target=Comprehend_20171127.ImportModel', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetComprehend20171127ImportmodelModel.ImportModelHeaders,
+    body: 'ImportModelRequest',
+    response: {
+      200: 'ImportModelResponse',
+      480: 'InvalidRequestException',
+      481: 'ResourceNotFoundException',
+      482: 'ResourceInUseException',
+      483: 'ResourceUnavailableException',
+      484: 'TooManyTagsException',
+      485: 'TooManyRequestsException',
+      486: 'ResourceLimitExceededException',
+      487: 'KmsKeyValidationException',
+      488: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description:
+        "<p>Creates a new custom model that replicates a source custom model that you import. The source model can be in your Amazon Web Services account or another one.</p> <p>If the source model is in another Amazon Web Services account, then it must have a resource-based policy that authorizes you to import it.</p> <p>The source model must be in the same Amazon Web Services Region that you're using when you import. You can't import a model that's in a different Region.</p>",
+      operationId: 'ImportModel',
+    },
+  })

@@ -1,0 +1,84 @@
+import * as z from 'zod'
+
+export const ConnectedDevicesResponseSchema = z.object({
+  uniqueDeviceIds: z
+    .array(z.string())
+    .meta({
+      description:
+        'A list of the unique IDs of the devices that have an active cloud connection. \nThe IDs are payment terminal IDs in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or SDK installation IDs as used in Mobile solutions. ',
+    })
+    .exactOptional(),
+})
+
+export type ConnectedDevicesResponseSchema = z.infer<typeof ConnectedDevicesResponseSchema>
+
+export const InvalidFieldSchema = z.object({
+  name: z.string().meta({ description: 'The field that has an invalid value.' }),
+  value: z.string().meta({ description: 'The invalid value.' }),
+  message: z.string().meta({ description: 'Description of the validation error.' }),
+})
+
+export type InvalidFieldSchema = z.infer<typeof InvalidFieldSchema>
+
+export const DefaultErrorResponseEntitySchema = z
+  .object({
+    detail: z
+      .string()
+      .meta({
+        description: 'A human-readable explanation specific to this occurrence of the problem.',
+      })
+      .exactOptional(),
+    errorCode: z.string().meta({ description: 'Unique business error code.' }).exactOptional(),
+    instance: z
+      .string()
+      .meta({
+        description: 'A URI that identifies the specific occurrence of the problem if applicable.',
+      })
+      .exactOptional(),
+    invalidFields: z
+      .array(InvalidFieldSchema)
+      .meta({ description: 'Array of fields with validation errors when applicable.' })
+      .exactOptional(),
+    requestId: z
+      .string()
+      .meta({ description: 'The unique reference for the request.' })
+      .exactOptional(),
+    status: z.int32().meta({ description: 'The HTTP status code.' }).exactOptional(),
+    title: z
+      .string()
+      .meta({ description: 'A short, human-readable summary of the problem type.' })
+      .exactOptional(),
+    type: z
+      .string()
+      .meta({
+        description:
+          'A URI that identifies the validation error type. It points to human-readable documentation for the problem type.',
+      })
+      .exactOptional(),
+  })
+  .meta({
+    description: 'Standardized error response following RFC-7807 format',
+    externalDocs: { url: 'https://www.rfc-editor.org/rfc/rfc7807' },
+  })
+
+export type DefaultErrorResponseEntitySchema = z.infer<typeof DefaultErrorResponseEntitySchema>
+
+export const DeviceStatusSchema = z.enum(['ONLINE', 'OFFLINE'])
+
+export type DeviceStatusSchema = z.infer<typeof DeviceStatusSchema>
+
+export const DeviceStatusResponseSchema = z.object({
+  deviceId: z
+    .string()
+    .meta({
+      description:
+        'The unique identification of the device. \nThis can be a payment terminal ID in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or an SDK installation ID as used in Mobile solutions. ',
+    })
+    .exactOptional(),
+  status: DeviceStatusSchema.meta({
+    description:
+      'Indicates if the device has an active cloud connection. Possible values: \n* **ONLINE** \n* **OFFLINE** ',
+  }).exactOptional(),
+})
+
+export type DeviceStatusResponseSchema = z.infer<typeof DeviceStatusResponseSchema>

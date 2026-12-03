@@ -1,0 +1,73 @@
+import { Elysia } from 'elysia'
+import {
+  CallRateLimitExceededExceptionSchema,
+  ClientExceptionSchema,
+  ClientTokenSchema,
+  CreateImagePipelineResponseSchema,
+  EcrConfigurationSchema,
+  ForbiddenExceptionSchema,
+  IdempotentParameterMismatchExceptionSchema,
+  ImagePipelineArnSchema,
+  ImageTestsTimeoutMinutesSchema,
+  InvalidRequestExceptionSchema,
+  NonEmptyStringSchema,
+  NullableBooleanSchema,
+  PipelineExecutionStartConditionSchema,
+  ResourceAlreadyExistsExceptionSchema,
+  ResourceInUseExceptionSchema,
+  ServiceExceptionSchema,
+  ServiceQuotaExceededExceptionSchema,
+  ServiceUnavailableExceptionSchema,
+  StringListSchema,
+  TagValueSchema,
+  TimezoneSchema,
+} from '../../components/schemas'
+import { CreateimagepipelineModel } from './model'
+
+export const createimagepipeline = new Elysia()
+  .model({
+    CallRateLimitExceededException: CallRateLimitExceededExceptionSchema,
+    ClientException: ClientExceptionSchema,
+    ClientToken: ClientTokenSchema,
+    CreateImagePipelineResponse: CreateImagePipelineResponseSchema,
+    EcrConfiguration: EcrConfigurationSchema,
+    ForbiddenException: ForbiddenExceptionSchema,
+    IdempotentParameterMismatchException: IdempotentParameterMismatchExceptionSchema,
+    ImagePipelineArn: ImagePipelineArnSchema,
+    ImageTestsTimeoutMinutes: ImageTestsTimeoutMinutesSchema,
+    InvalidRequestException: InvalidRequestExceptionSchema,
+    NonEmptyString: NonEmptyStringSchema,
+    NullableBoolean: NullableBooleanSchema,
+    PipelineExecutionStartCondition: PipelineExecutionStartConditionSchema,
+    ResourceAlreadyExistsException: ResourceAlreadyExistsExceptionSchema,
+    ResourceInUseException: ResourceInUseExceptionSchema,
+    ServiceException: ServiceExceptionSchema,
+    ServiceQuotaExceededException: ServiceQuotaExceededExceptionSchema,
+    ServiceUnavailableException: ServiceUnavailableExceptionSchema,
+    StringList: StringListSchema,
+    TagValue: TagValueSchema,
+    Timezone: TimezoneSchema,
+  })
+  .put('/CreateImagePipeline', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: CreateimagepipelineModel.CreateImagePipelineHeaders,
+    body: CreateimagepipelineModel.CreateImagePipelineBody,
+    response: {
+      200: 'CreateImagePipelineResponse',
+      480: 'ServiceException',
+      481: 'ClientException',
+      482: 'ServiceUnavailableException',
+      483: 'InvalidRequestException',
+      484: 'IdempotentParameterMismatchException',
+      485: 'ForbiddenException',
+      486: 'CallRateLimitExceededException',
+      487: 'ResourceInUseException',
+      488: 'ResourceAlreadyExistsException',
+      489: 'ServiceQuotaExceededException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Creates a new image pipeline. Image pipelines enable you to automate the creation and distribution of images.',
+      operationId: 'CreateImagePipeline',
+    },
+  })

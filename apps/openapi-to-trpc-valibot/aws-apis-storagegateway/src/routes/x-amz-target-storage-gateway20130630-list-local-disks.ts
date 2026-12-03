@@ -1,0 +1,13 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { ListLocalDisksInputSchema, ListLocalDisksOutputSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetStorageGateway20130630ListLocalDisksRouter = t.router({
+  postXAmzTargetStorageGateway20130630ListLocalDisks: t.procedure
+    .input(ListLocalDisksInputSchema)
+    .output(ListLocalDisksOutputSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

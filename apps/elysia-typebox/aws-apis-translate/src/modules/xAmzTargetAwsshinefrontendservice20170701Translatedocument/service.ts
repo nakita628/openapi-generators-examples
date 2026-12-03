@@ -1,0 +1,1 @@
+export abstract class XAmzTargetAwsshinefrontendservice20170701Translatedocument {}

@@ -1,0 +1,17 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as z from 'zod'
+
+export const styleHandler = new Hono()
+  .get('/style/custom.css', (c) => { throw new Error('Not implemented') })
+  .post(
+    '/style/custom.css',
+    sValidator('form', z.object({ file: z.file().meta({ description: 'File to handle' }) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get('/style/logo.png', (c) => { throw new Error('Not implemented') })
+  .post(
+    '/style/logo.png',
+    sValidator('form', z.object({ file: z.file().meta({ description: 'File to handle' }) })),
+    (c) => { throw new Error('Not implemented') },
+  )

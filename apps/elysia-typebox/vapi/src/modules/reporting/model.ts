@@ -1,0 +1,100 @@
+import { t, type UnwrapSchema } from 'elysia'
+import {
+  BarInsightSchema,
+  CreateBarInsightFromCallTableDTOSchema,
+  CreateLineInsightFromCallTableDTOSchema,
+  CreatePieInsightFromCallTableDTOSchema,
+  CreateTextInsightFromCallTableDTOSchema,
+  LineInsightSchema,
+  PieInsightSchema,
+  TextInsightSchema,
+  UpdateBarInsightFromCallTableDTOSchema,
+  UpdateLineInsightFromCallTableDTOSchema,
+  UpdatePieInsightFromCallTableDTOSchema,
+  UpdateTextInsightFromCallTableDTOSchema,
+} from '../../components/schemas'
+
+export const ReportingModel = {
+  InsightController_findAllQuery: t.Object({
+    id: t.Optional(t.String()),
+    page: t.Optional(t.Number({ minimum: 1 })),
+    sortOrder: t.Optional(t.UnionEnum(['ASC', 'DESC'], { default: undefined })),
+    sortBy: t.Optional(t.UnionEnum(['createdAt', 'duration', 'cost'], { default: undefined })),
+    limit: t.Optional(t.Number({ minimum: 0, maximum: 1000 })),
+    createdAtGt: t.Optional(t.Date()),
+    createdAtLt: t.Optional(t.Date()),
+    createdAtGe: t.Optional(t.Date()),
+    createdAtLe: t.Optional(t.Date()),
+    updatedAtGt: t.Optional(t.Date()),
+    updatedAtLt: t.Optional(t.Date()),
+    updatedAtGe: t.Optional(t.Date()),
+    updatedAtLe: t.Optional(t.Date()),
+  }),
+  InsightController_createBody: t.Union([
+    CreateBarInsightFromCallTableDTOSchema,
+    CreatePieInsightFromCallTableDTOSchema,
+    CreateLineInsightFromCallTableDTOSchema,
+    CreateTextInsightFromCallTableDTOSchema,
+  ]),
+  InsightController_createResponse201: t.Union([
+    BarInsightSchema,
+    PieInsightSchema,
+    LineInsightSchema,
+    TextInsightSchema,
+  ]),
+  InsightController_findOneParams: t.Object({ id: t.String({ format: 'uuid' }) }),
+  InsightController_findOneResponse200: t.Union([
+    BarInsightSchema,
+    PieInsightSchema,
+    LineInsightSchema,
+    TextInsightSchema,
+  ]),
+  InsightController_removeParams: t.Object({ id: t.String({ format: 'uuid' }) }),
+  InsightController_removeResponse200: t.Union([
+    BarInsightSchema,
+    PieInsightSchema,
+    LineInsightSchema,
+    TextInsightSchema,
+  ]),
+  InsightController_updateParams: t.Object({ id: t.String({ format: 'uuid' }) }),
+  InsightController_updateBody: t.Union([
+    UpdateBarInsightFromCallTableDTOSchema,
+    UpdatePieInsightFromCallTableDTOSchema,
+    UpdateLineInsightFromCallTableDTOSchema,
+    UpdateTextInsightFromCallTableDTOSchema,
+  ]),
+  InsightController_updateResponse200: t.Union([
+    BarInsightSchema,
+    PieInsightSchema,
+    LineInsightSchema,
+    TextInsightSchema,
+  ]),
+  InsightController_runParams: t.Object({ id: t.String({ format: 'uuid' }) }),
+  InsightController_previewBody: t.Union([
+    CreateBarInsightFromCallTableDTOSchema,
+    CreatePieInsightFromCallTableDTOSchema,
+    CreateLineInsightFromCallTableDTOSchema,
+    CreateTextInsightFromCallTableDTOSchema,
+  ]),
+  BoardController_findAllQuery: t.Object({
+    page: t.Optional(t.Number({ minimum: 1 })),
+    sortOrder: t.Optional(t.UnionEnum(['ASC', 'DESC'], { default: undefined })),
+    sortBy: t.Optional(t.UnionEnum(['createdAt', 'duration', 'cost'], { default: undefined })),
+    limit: t.Optional(t.Number({ minimum: 0, maximum: 1000 })),
+    createdAtGt: t.Optional(t.Date()),
+    createdAtLt: t.Optional(t.Date()),
+    createdAtGe: t.Optional(t.Date()),
+    createdAtLe: t.Optional(t.Date()),
+    updatedAtGt: t.Optional(t.Date()),
+    updatedAtLt: t.Optional(t.Date()),
+    updatedAtGe: t.Optional(t.Date()),
+    updatedAtLe: t.Optional(t.Date()),
+  }),
+  BoardController_findOneParams: t.Object({ id: t.String({ format: 'uuid' }) }),
+  BoardController_removeParams: t.Object({ id: t.String({ format: 'uuid' }) }),
+  BoardController_updateParams: t.Object({ id: t.String({ format: 'uuid' }) }),
+} as const
+
+export type ReportingModel = {
+  [k in keyof typeof ReportingModel]: UnwrapSchema<(typeof ReportingModel)[k]>
+}

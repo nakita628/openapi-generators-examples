@@ -41355,13 +41355,13 @@ export const apiRouter = t.router({
       Schema.toStandardSchemaV1(
         Schema.Struct({
           database_name: Schema.Literals([
-            'main',
             'ci',
-            'sec',
-            'mr_diff',
-            'pm',
             'embedding',
             'geo',
+            'main',
+            'mr_diff',
+            'pm',
+            'sec',
           ]),
           table_size: Schema.optionalKey(
             Schema.NullOr(Schema.Literals(['small', 'medium', 'large', 'over_limit'])),
@@ -47275,7 +47275,7 @@ export const apiRouter = t.router({
       Schema.toStandardSchemaV1(
         Schema.Struct({
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           ).pipe(Schema.withDecodingDefault(Effect.succeed('main'))),
         }),
       ),
@@ -47289,7 +47289,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           timestamp: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           )
             .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
             .annotate({ description: 'Database name for which the migration is skipped.' }),
@@ -47626,7 +47626,7 @@ export const apiRouter = t.router({
       Schema.toStandardSchemaV1(
         Schema.Struct({
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           ).pipe(Schema.withDecodingDefault(Effect.succeed('main'))),
           job_class_name: Schema.optionalKey(Schema.NullOr(Schema.String)),
         }),
@@ -47642,7 +47642,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           ).pipe(Schema.withDecodingDefault(Effect.succeed('main'))),
         }),
       ),
@@ -47657,7 +47657,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           )
             .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
             .annotate({ description: 'Name of the database.' }),
@@ -47674,7 +47674,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           )
             .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
             .annotate({ description: 'Name of the database.' }),
@@ -47691,7 +47691,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           ).pipe(Schema.withDecodingDefault(Effect.succeed('main'))),
         }),
       ),
@@ -47705,7 +47705,7 @@ export const apiRouter = t.router({
       Schema.toStandardSchemaV1(
         Schema.Struct({
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           ).pipe(Schema.withDecodingDefault(Effect.succeed('main'))),
           job_class_name: Schema.optionalKey(Schema.NullOr(Schema.String)),
         }),
@@ -47721,7 +47721,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           )
             .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
             .annotate({ description: 'Name of the database.' }),
@@ -47738,7 +47738,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+            Schema.Literals(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
           )
             .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
             .annotate({ description: 'Name of the database.' }),

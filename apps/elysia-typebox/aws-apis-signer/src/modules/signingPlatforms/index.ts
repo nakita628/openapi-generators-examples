@@ -1,0 +1,91 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  CategorySchema,
+  DisplayNameSchema,
+  EncryptionAlgorithmSchema,
+  EncryptionAlgorithmOptionsSchema,
+  EncryptionAlgorithmsSchema,
+  GetSigningPlatformResponseSchema,
+  HashAlgorithmSchema,
+  HashAlgorithmOptionsSchema,
+  HashAlgorithmsSchema,
+  ImageFormatSchema,
+  ImageFormatsSchema,
+  InternalServiceErrorExceptionSchema,
+  ListSigningPlatformsResponseSchema,
+  MaxSizeInMBSchema,
+  PlatformIdSchema,
+  ResourceNotFoundExceptionSchema,
+  SigningConfigurationSchema,
+  SigningImageFormatSchema,
+  SigningPlatformSchema,
+  SigningPlatformsSchema,
+  StringSchema,
+  TooManyRequestsExceptionSchema,
+  ValidationExceptionSchema,
+  BoolSchema,
+} from '../../components/schemas'
+import { SigningPlatformsModel } from './model'
+
+export const signingPlatforms = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Category: CategorySchema,
+    DisplayName: DisplayNameSchema,
+    EncryptionAlgorithm: EncryptionAlgorithmSchema,
+    EncryptionAlgorithmOptions: EncryptionAlgorithmOptionsSchema,
+    EncryptionAlgorithms: EncryptionAlgorithmsSchema,
+    GetSigningPlatformResponse: GetSigningPlatformResponseSchema,
+    HashAlgorithm: HashAlgorithmSchema,
+    HashAlgorithmOptions: HashAlgorithmOptionsSchema,
+    HashAlgorithms: HashAlgorithmsSchema,
+    ImageFormat: ImageFormatSchema,
+    ImageFormats: ImageFormatsSchema,
+    InternalServiceErrorException: InternalServiceErrorExceptionSchema,
+    ListSigningPlatformsResponse: ListSigningPlatformsResponseSchema,
+    MaxSizeInMB: MaxSizeInMBSchema,
+    PlatformId: PlatformIdSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    SigningConfiguration: SigningConfigurationSchema,
+    SigningImageFormat: SigningImageFormatSchema,
+    SigningPlatform: SigningPlatformSchema,
+    SigningPlatforms: SigningPlatformsSchema,
+    String: StringSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+    Bool: BoolSchema,
+  })
+  .get('/signing-platforms/:platformId', ({ params, headers }) => { throw new Error('Not implemented') }, {
+    params: SigningPlatformsModel.GetSigningPlatformParams,
+    headers: SigningPlatformsModel.GetSigningPlatformHeaders,
+    response: {
+      200: 'GetSigningPlatformResponse',
+      480: 'ResourceNotFoundException',
+      481: 'AccessDeniedException',
+      482: 'TooManyRequestsException',
+      483: 'InternalServiceErrorException',
+    },
+    detail: {
+      tags: [],
+      description: 'Returns information on a specific signing platform.',
+      operationId: 'GetSigningPlatform',
+    },
+  })
+  .get('/signing-platforms', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: SigningPlatformsModel.ListSigningPlatformsQuery,
+    headers: SigningPlatformsModel.ListSigningPlatformsHeaders,
+    response: {
+      200: 'ListSigningPlatformsResponse',
+      480: 'ValidationException',
+      481: 'AccessDeniedException',
+      482: 'TooManyRequestsException',
+      483: 'InternalServiceErrorException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Lists all signing platforms available in code signing that match the request parameters. If additional jobs remain to be listed, code signing returns a <code>nextToken</code> value. Use this value in subsequent calls to <code>ListSigningJobs</code> to fetch the remaining values. You can continue calling <code>ListSigningJobs</code> with your <code>maxResults</code> parameter and with new values that code signing returns in the <code>nextToken</code> parameter until all of your signing jobs have been returned.',
+      operationId: 'ListSigningPlatforms',
+    },
+  })

@@ -1,0 +1,19 @@
+import { t, type UnwrapSchema } from 'elysia'
+
+export const AuthnIamModel = {
+  getAccessTokenViaAWSParams: t.Object({
+    service_id: t.String(),
+    account: t.String({ minLength: 1, example: 'default', description: 'Conjur account name' }),
+    login: t.Unknown(),
+  }),
+  getAccessTokenViaAWSHeaders: t.Object({
+    'x-request-id': t.Optional(t.String({ pattern: '^[a-zA-Z\\d-]{1,255}$' })),
+    'accept-encoding': t.Optional(
+      t.UnionEnum(['application/json', 'base64'], { default: 'application/json' }),
+    ),
+  }),
+} as const
+
+export type AuthnIamModel = {
+  [k in keyof typeof AuthnIamModel]: UnwrapSchema<(typeof AuthnIamModel)[k]>
+}

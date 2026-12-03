@@ -1,0 +1,123 @@
+import { t, type UnwrapSchema } from 'elysia'
+import { QueueJobResponseDtoSchema, QueueResponseDtoSchema } from '../../components/schemas'
+
+export const QueuesModel = {
+  getQueuesResponse200: t.Array(QueueResponseDtoSchema),
+  getQueueParams: t.Object({
+    name: t.UnionEnum(
+      [
+        'thumbnailGeneration',
+        'metadataExtraction',
+        'videoConversion',
+        'faceDetection',
+        'facialRecognition',
+        'smartSearch',
+        'duplicateDetection',
+        'backgroundTask',
+        'storageTemplateMigration',
+        'migration',
+        'search',
+        'sidecar',
+        'library',
+        'notifications',
+        'backupDatabase',
+        'ocr',
+        'workflow',
+        'integrityCheck',
+        'editor',
+      ],
+      { description: 'Queue name', default: undefined },
+    ),
+  }),
+  updateQueueParams: t.Object({
+    name: t.UnionEnum(
+      [
+        'thumbnailGeneration',
+        'metadataExtraction',
+        'videoConversion',
+        'faceDetection',
+        'facialRecognition',
+        'smartSearch',
+        'duplicateDetection',
+        'backgroundTask',
+        'storageTemplateMigration',
+        'migration',
+        'search',
+        'sidecar',
+        'library',
+        'notifications',
+        'backupDatabase',
+        'ocr',
+        'workflow',
+        'integrityCheck',
+        'editor',
+      ],
+      { description: 'Queue name', default: undefined },
+    ),
+  }),
+  getQueueJobsParams: t.Object({
+    name: t.UnionEnum(
+      [
+        'thumbnailGeneration',
+        'metadataExtraction',
+        'videoConversion',
+        'faceDetection',
+        'facialRecognition',
+        'smartSearch',
+        'duplicateDetection',
+        'backgroundTask',
+        'storageTemplateMigration',
+        'migration',
+        'search',
+        'sidecar',
+        'library',
+        'notifications',
+        'backupDatabase',
+        'ocr',
+        'workflow',
+        'integrityCheck',
+        'editor',
+      ],
+      { description: 'Queue name', default: undefined },
+    ),
+  }),
+  getQueueJobsQuery: t.Object({
+    status: t.Optional(
+      t.Array(
+        t.UnionEnum(['active', 'failed', 'completed', 'delayed', 'waiting'], {
+          description: 'Queue job status',
+          default: undefined,
+        }),
+      ),
+    ),
+  }),
+  getQueueJobsResponse200: t.Array(QueueJobResponseDtoSchema),
+  emptyQueueParams: t.Object({
+    name: t.UnionEnum(
+      [
+        'thumbnailGeneration',
+        'metadataExtraction',
+        'videoConversion',
+        'faceDetection',
+        'facialRecognition',
+        'smartSearch',
+        'duplicateDetection',
+        'backgroundTask',
+        'storageTemplateMigration',
+        'migration',
+        'search',
+        'sidecar',
+        'library',
+        'notifications',
+        'backupDatabase',
+        'ocr',
+        'workflow',
+        'integrityCheck',
+        'editor',
+      ],
+      { description: 'Queue name', default: undefined },
+    ),
+  }),
+} as const
+
+export type QueuesModel = { [k in keyof typeof QueuesModel]: UnwrapSchema<(typeof QueuesModel)[k]> }

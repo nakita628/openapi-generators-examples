@@ -13,6 +13,7 @@ export const meHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -24,13 +25,14 @@ export const meHandler = new Hono()
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
         offset: v.pipe(
           v.optional(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -40,7 +42,7 @@ export const meHandler = new Hono()
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       }),
     ),
@@ -111,6 +113,7 @@ export const meHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -122,13 +125,14 @@ export const meHandler = new Hono()
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
         offset: v.pipe(
           v.optional(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -138,7 +142,7 @@ export const meHandler = new Hono()
           v.description(
             "'The index of the first playlist to return. Default:\n0 (the first object). Maximum offset: 100.000\\. Use with `limit` to get the\nnext set of playlists.'\n",
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       }),
     ),
@@ -256,6 +260,7 @@ export const meHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -267,13 +272,14 @@ export const meHandler = new Hono()
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
         offset: v.pipe(
           v.optional(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -283,7 +289,7 @@ export const meHandler = new Hono()
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
         market: v.optional(
           v.pipe(
@@ -397,6 +403,7 @@ export const meHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -408,13 +415,14 @@ export const meHandler = new Hono()
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
         offset: v.pipe(
           v.optional(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -424,7 +432,7 @@ export const meHandler = new Hono()
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       }),
     ),
@@ -541,6 +549,7 @@ export const meHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -552,13 +561,14 @@ export const meHandler = new Hono()
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
         offset: v.pipe(
           v.optional(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -568,7 +578,7 @@ export const meHandler = new Hono()
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       }),
     ),
@@ -658,6 +668,7 @@ export const meHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -669,13 +680,14 @@ export const meHandler = new Hono()
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
         offset: v.pipe(
           v.optional(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -685,7 +697,7 @@ export const meHandler = new Hono()
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       }),
     ),
@@ -796,6 +808,7 @@ export const meHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -807,7 +820,7 @@ export const meHandler = new Hono()
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       }),
     ),
@@ -1104,6 +1117,7 @@ export const meHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1160,6 +1174,7 @@ export const meHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1219,6 +1234,7 @@ export const meHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1230,13 +1246,14 @@ export const meHandler = new Hono()
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
         after: v.optional(
           v.pipe(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1252,6 +1269,7 @@ export const meHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1308,6 +1326,7 @@ export const meHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1319,13 +1338,14 @@ export const meHandler = new Hono()
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
         offset: v.pipe(
           v.optional(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1335,7 +1355,7 @@ export const meHandler = new Hono()
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       }),
     ),
@@ -1358,6 +1378,7 @@ export const meHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 50 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1369,13 +1390,14 @@ export const meHandler = new Hono()
           v.description(
             'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
         offset: v.pipe(
           v.optional(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -1385,7 +1407,7 @@ export const meHandler = new Hono()
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       }),
     ),

@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// version.v1 v1.0.0, official OpenAPI spec:
+// https://github.com/grafana/pyroscope/blob/1ce8b018085fa1d5d4294ff518618abc3f7cf4c3/api/connect-openapi/gen/version/v1/version.openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/grafana/pyroscope/main/api/connect-openapi/gen/version/v1/version.openapi.yaml', schema: 'valibot', defineHandler: { output: 'src/routes.ts', template: true } })

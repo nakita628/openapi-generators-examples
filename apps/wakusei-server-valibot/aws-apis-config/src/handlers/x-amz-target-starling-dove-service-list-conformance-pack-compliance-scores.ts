@@ -1,0 +1,58 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import {
+  ConformancePackComplianceScoresFiltersSchema,
+  ListConformancePackComplianceScoresResponseSchema,
+  SortBySchema,
+  SortOrderSchema,
+} from '../components'
+
+export const postXAmzTargetStarlingDoveServiceListConformancePackComplianceScores = os
+  .route({
+    method: 'POST',
+    path: '/#X-Amz-Target=StarlingDoveService.ListConformancePackComplianceScores',
+    description:
+      '<p>Returns a list of conformance pack compliance scores. A compliance score is the percentage of the number of compliant rule-resource combinations in a conformance pack compared to the number of total possible rule-resource combinations in the conformance pack. This metric provides you with a high-level view of the compliance state of your conformance packs. You can use it to identify, investigate, and understand the level of compliance in your conformance packs.</p> <note> <p>Conformance packs with no evaluation results will have a compliance score of <code>INSUFFICIENT_DATA</code>.</p> </note>',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      Limit: v.optional(v.string()),
+      NextToken: v.optional(v.string()),
+      Filters: v.optional(
+        v.intersect([
+          ConformancePackComplianceScoresFiltersSchema,
+          v.pipe(
+            v.any(),
+            v.description(
+              'Filters the results based on the <code>ConformancePackComplianceScoresFilters</code>.',
+            ),
+          ),
+        ]),
+      ),
+      SortOrder: v.optional(
+        v.intersect([
+          SortOrderSchema,
+          v.pipe(
+            v.any(),
+            v.description(
+              '<p>Determines the order in which conformance pack compliance scores are sorted. Either in ascending or descending order.</p> <p>By default, conformance pack compliance scores are sorted in alphabetical order by name of the conformance pack. Conformance pack compliance scores are sorted in reverse alphabetical order if you enter <code>DESCENDING</code>.</p> <p>You can sort conformance pack compliance scores by the numerical value of the compliance score by entering <code>SCORE</code> in the <code>SortBy</code> action. When compliance scores are sorted by <code>SCORE</code>, conformance packs with a compliance score of <code>INSUFFICIENT_DATA</code> will be last when sorting by ascending order and first when sorting by descending order.</p>',
+            ),
+          ),
+        ]),
+      ),
+      SortBy: v.optional(
+        v.intersect([
+          SortBySchema,
+          v.pipe(
+            v.any(),
+            v.description(
+              '<p>Sorts your conformance pack compliance scores in either ascending or descending order, depending on <code>SortOrder</code>.</p> <p>By default, conformance pack compliance scores are sorted in alphabetical order by name of the conformance pack. Enter <code>SCORE</code>, to sort conformance pack compliance scores by the numerical value of the compliance score.</p>',
+            ),
+          ),
+        ]),
+      ),
+    }),
+  )
+  .output(ListConformancePackComplianceScoresResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

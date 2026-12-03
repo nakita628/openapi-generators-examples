@@ -1,0 +1,67 @@
+import { Elysia } from 'elysia'
+import {
+  DescribeEventDetailsFailedSetSchema,
+  DescribeEventDetailsRequestSchema,
+  DescribeEventDetailsResponseSchema,
+  DescribeEventDetailsSuccessfulSetSchema,
+  EventSchema,
+  EventDescription2Schema,
+  EventDetailsSchema,
+  EventDetailsErrorItemSchema,
+  UnsupportedLocaleSchema,
+  AvailabilityZoneSchema,
+  EventArnSchema,
+  EventArnListSchema,
+  EventDescriptionSchema,
+  EventMetadataSchema,
+  EventScopeCodeSchema,
+  EventStatusCodeSchema,
+  EventTypeCategorySchema,
+  EventTypeCodeSchema,
+  LocaleSchema,
+  MetadataValueSchema,
+  RegionSchema,
+  ServiceSchema,
+  StringSchema,
+  TimestampSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwshealth20160804DescribeeventdetailsModel } from './model'
+
+export const xAmzTargetAwshealth20160804Describeeventdetails = new Elysia()
+  .model({
+    DescribeEventDetailsFailedSet: DescribeEventDetailsFailedSetSchema,
+    DescribeEventDetailsRequest: DescribeEventDetailsRequestSchema,
+    DescribeEventDetailsResponse: DescribeEventDetailsResponseSchema,
+    DescribeEventDetailsSuccessfulSet: DescribeEventDetailsSuccessfulSetSchema,
+    Event: EventSchema,
+    EventDescription2: EventDescription2Schema,
+    EventDetails: EventDetailsSchema,
+    EventDetailsErrorItem: EventDetailsErrorItemSchema,
+    UnsupportedLocale: UnsupportedLocaleSchema,
+    AvailabilityZone: AvailabilityZoneSchema,
+    EventArn: EventArnSchema,
+    EventArnList: EventArnListSchema,
+    EventDescription: EventDescriptionSchema,
+    EventMetadata: EventMetadataSchema,
+    EventScopeCode: EventScopeCodeSchema,
+    EventStatusCode: EventStatusCodeSchema,
+    EventTypeCategory: EventTypeCategorySchema,
+    EventTypeCode: EventTypeCodeSchema,
+    Locale: LocaleSchema,
+    MetadataValue: MetadataValueSchema,
+    Region: RegionSchema,
+    Service: ServiceSchema,
+    String: StringSchema,
+    Timestamp: TimestampSchema,
+  })
+  .post('/#X-Amz-Target=AWSHealth_20160804.DescribeEventDetails', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwshealth20160804DescribeeventdetailsModel.DescribeEventDetailsHeaders,
+    body: 'DescribeEventDetailsRequest',
+    response: { 200: 'DescribeEventDetailsResponse', 480: 'UnsupportedLocale' },
+    detail: {
+      tags: [],
+      description:
+        '<p>Returns detailed information about one or more specified events. Information includes standard event data (Amazon Web Services Region, service, and so on, as returned by <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeEvents.html">DescribeEvents</a>), a detailed event description, and possible additional metadata that depends upon the nature of the event. Affected entities are not included. To retrieve the entities, use the <a href="https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeAffectedEntities.html">DescribeAffectedEntities</a> operation.</p> <p>If a specified event can\'t be retrieved, an error message is returned for that event.</p> <note> <p>This operation supports resource-level permissions. You can use this operation to allow or deny access to specific Health events. For more information, see <a href="https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html#resource-action-based-conditions">Resource- and action-based conditions</a> in the <i>Health User Guide</i>.</p> </note>',
+      operationId: 'DescribeEventDetails',
+    },
+  })

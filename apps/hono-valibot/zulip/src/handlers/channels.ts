@@ -1,0 +1,980 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as v from 'valibot'
+import { TopicsPolicySchema } from '../components'
+
+export const channelsHandler = new Hono().post(
+  '/channels/create',
+  sValidator(
+    'form',
+    v.object({
+      name: v.pipe(
+        v.string(),
+        v.description(
+          'The name of the new channel.\n\nClients should use the `max_stream_name_length` returned by the\n[`POST /register`](/api/register-queue) endpoint to determine\nthe maximum channel name length.\n',
+        ),
+        v.metadata({ examples: ['music'] }),
+      ),
+      description: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'The [description](/help/change-the-channel-description)\nto use for the new channel being created, in text/markdown format.\n\nClients should use the `max_stream_description_length` returned\nby the [`POST /register`](/api/register-queue) endpoint to\ndetermine the maximum channel description length.\n',
+          ),
+          v.metadata({ examples: ['Channel for discussing all things music!'] }),
+        ),
+      ),
+      subscribers: v.pipe(
+        v.pipe(
+          v.unknown(),
+          v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+          v.array(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+            ),
+          ),
+        ),
+        v.description('A list of user IDs of the users to be subscribed to the new channel.\n'),
+        v.metadata({ examples: [[17, 12]] }),
+      ),
+      announce: v.pipe(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          'false',
+        ),
+        v.description(
+          "This determines whether [notification bot](/help/configure-automated-notices)\nwill send an announcement about the new channel's creation.\n",
+        ),
+        v.metadata({ examples: [true] }),
+      ),
+      invite_only: v.pipe(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          'false',
+        ),
+        v.description(
+          'This parameter and the ones that follow are used to request an initial\nconfiguration of the new channel.\n\nThis parameter determines whether the newly created channel will be\na [private channel](/help/channel-permissions#private-channels).\n',
+        ),
+        v.metadata({ examples: [true] }),
+      ),
+      is_web_public: v.pipe(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          'false',
+        ),
+        v.description(
+          "This parameter determines whether the newly created channel will be\na web-public channel.\n\nNote that creating web-public channels requires the\n`WEB_PUBLIC_STREAMS_ENABLED` [server setting][server-settings]\nto be enabled on the Zulip server in question, the organization\nto have enabled the `enable_spectator_access` realm setting, and\nthe current user to have permission under the organization's\n`can_create_web_public_channel_group` realm setting.\n\n[server-settings]: https://zulip.readthedocs.io/en/stable/production/settings.html\n",
+        ),
+        v.metadata({ examples: [true] }),
+      ),
+      is_default_stream: v.pipe(
+        v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          'false',
+        ),
+        v.description(
+          'This parameter determines whether the newly created channel will be\nadded as a [default channel][default-channels] for new users joining\nthe organization.\n\n[default-channels]: /help/set-default-channels-for-new-users\n',
+        ),
+        v.metadata({ examples: [true] }),
+      ),
+      folder_id: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+          ),
+          v.description(
+            'This parameter adds the newly created channel to the specified\n[channel folder](/help/channel-folders).\n\n**Changes**: New in Zulip 11.0 (feature level 389).\n',
+          ),
+          v.metadata({ examples: [1] }),
+        ),
+      ),
+      topics_policy: v.optional(TopicsPolicySchema),
+      history_public_to_subscribers: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          v.description(
+            "Whether the channel's message history should be available to\nnewly subscribed members, or users can only access messages\nthey actually received while subscribed to the channel.\n\nCorresponds to the shared history option for\n[private channels](/help/channel-permissions#private-channels).\n",
+          ),
+          v.metadata({ examples: [false] }),
+        ),
+      ),
+      message_retention_days: v.optional(
+        v.pipe(
+          v.union([
+            v.string(),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+            ),
+          ]),
+          v.description(
+            'Number of days that messages sent to this channel will be stored\nbefore being automatically deleted by the [message retention\npolicy](/help/message-retention-policy). Two special string format\nvalues are supported:\n\n- `"realm_default"`: Return to the organization-level setting.\n- `"unlimited"`: Retain messages forever.\n\n**Changes**: Prior to Zulip 5.0 (feature level 91), retaining\nmessages forever was encoded using `"forever"` instead of\n`"unlimited"`.\n\nNew in Zulip 3.0 (feature level 17).\n',
+          ),
+          v.metadata({ examples: ['20'] }),
+        ),
+      ),
+      can_add_subscribers_group: v.optional(
+        v.intersect([
+          v.union([
+            v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+              v.description(
+                'The ID of the [user group](/help/user-groups) with this permission.\n',
+              ),
+            ),
+            v.pipe(
+              v.partial(
+                v.strictObject({
+                  direct_members: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of individual users in the collection of users with this permission.\n\n**Changes**: Prior to Zulip 10.0 (feature level 303), this list would include\ndeactivated users who had the permission before being deactivated.\n',
+                    ),
+                  ),
+                  direct_subgroups: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of the groups in the collection of users with this permission.\n',
+                    ),
+                  ),
+                }),
+              ),
+              v.description('An object with these fields:\n'),
+            ),
+          ]),
+          v.pipe(
+            v.any(),
+            v.description(
+              'A [group-setting value][setting-values] defining the set of users\nwho have permission to add subscribers to this channel.\n\nUsers who can administer the channel or have similar realm-level\npermissions can add subscribers to a public channel regardless\nof the value of this setting.\n\nUsers in this group need not be subscribed to a private channel to\nadd subscribers to it.\n\nNote that a user must [have content access](/help/channel-permissions)\nto a channel and permission to administer the channel in order to\nmodify this setting.\n\n**Changes**: New in Zulip 10.0 (feature level 342). Previously, there was no\nchannel-level setting for this permission.\n\n[setting-values]: /api/group-setting-values\n',
+            ),
+          ),
+        ]),
+      ),
+      can_create_topic_group: v.optional(
+        v.intersect([
+          v.union([
+            v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+              v.description(
+                'The ID of the [user group](/help/user-groups) with this permission.\n',
+              ),
+            ),
+            v.pipe(
+              v.partial(
+                v.strictObject({
+                  direct_members: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of individual users in the collection of users with this permission.\n\n**Changes**: Prior to Zulip 10.0 (feature level 303), this list would include\ndeactivated users who had the permission before being deactivated.\n',
+                    ),
+                  ),
+                  direct_subgroups: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of the groups in the collection of users with this permission.\n',
+                    ),
+                  ),
+                }),
+              ),
+              v.description('An object with these fields:\n'),
+            ),
+          ]),
+          v.pipe(
+            v.any(),
+            v.description(
+              'A [group-setting value][setting-values] defining the set of users\nwho have permission to create a new topic in this channel.\n\nNote that using this permission requires also having permission to\nsend messages in the channel.\n\nNote that this must be the `role:everyone` [system group][system-groups]\nfor [private channels with protected history][private-channels].\n\n**Changes**: New in Zulip 12.0 (feature level 441). Previously,\nif you could send messages in a channel, you could create topics in\nthe channel.\n\n[setting-values]: /api/group-setting-values\n[private-channels]: /help/channel-permissions/#private-channels\n[system-groups]: /api/group-setting-values#system-groups\n',
+            ),
+          ),
+        ]),
+      ),
+      can_delete_any_message_group: v.optional(
+        v.intersect([
+          v.union([
+            v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+              v.description(
+                'The ID of the [user group](/help/user-groups) with this permission.\n',
+              ),
+            ),
+            v.pipe(
+              v.partial(
+                v.strictObject({
+                  direct_members: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of individual users in the collection of users with this permission.\n\n**Changes**: Prior to Zulip 10.0 (feature level 303), this list would include\ndeactivated users who had the permission before being deactivated.\n',
+                    ),
+                  ),
+                  direct_subgroups: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of the groups in the collection of users with this permission.\n',
+                    ),
+                  ),
+                }),
+              ),
+              v.description('An object with these fields:\n'),
+            ),
+          ]),
+          v.pipe(
+            v.any(),
+            v.description(
+              'A [group-setting value][setting-values] defining the set of users\nwho have permission to delete any message in the channel.\n\nNote that a user must [have content access](/help/channel-permissions) to a\nchannel in order to delete any message in the channel.\n\nUsers present in the organization-level `can_delete_any_message_group`\nsetting can always delete any message in the channel if they\n[have content access](/help/channel-permissions) to that channel.\n\n**Changes**: New in Zulip 11.0 (feature level 407). Prior to this\nchange, only the users in `can_delete_any_message_group` were able\ndelete any message in the organization.\n\n[setting-values]: /api/group-setting-values\n',
+            ),
+          ),
+        ]),
+      ),
+      can_delete_own_message_group: v.optional(
+        v.intersect([
+          v.union([
+            v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+              v.description(
+                'The ID of the [user group](/help/user-groups) with this permission.\n',
+              ),
+            ),
+            v.pipe(
+              v.partial(
+                v.strictObject({
+                  direct_members: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of individual users in the collection of users with this permission.\n\n**Changes**: Prior to Zulip 10.0 (feature level 303), this list would include\ndeactivated users who had the permission before being deactivated.\n',
+                    ),
+                  ),
+                  direct_subgroups: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of the groups in the collection of users with this permission.\n',
+                    ),
+                  ),
+                }),
+              ),
+              v.description('An object with these fields:\n'),
+            ),
+          ]),
+          v.pipe(
+            v.any(),
+            v.description(
+              'A [group-setting value][setting-values] defining the set of users\nwho have permission to delete the messages that they have sent in the channel.\n\n[update-group-setting]: /api/group-setting-values#updating-group-setting-values\n\nNote that a user must [have content access](/help/channel-permissions) to a\nchannel in order to delete their own message in the channel.\n\nUsers with permission to delete any message in the channel\nand users present in the organization-level `can_delete_own_message_group` setting\ncan always delete their own messages in the channel if they\n[have content access](/help/channel-permissions) to that channel.\n\n**Changes**: New in Zulip 11.0 (feature level 407). Prior to this\nchange, only the users in the organization-level `can_delete_any_message_group`\nand `can_delete_own_message_group` settings were able delete their own messages in\nthe organization.\n\n[setting-values]: /api/group-setting-values\n',
+            ),
+          ),
+        ]),
+      ),
+      can_remove_subscribers_group: v.optional(
+        v.intersect([
+          v.union([
+            v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+              v.description(
+                'The ID of the [user group](/help/user-groups) with this permission.\n',
+              ),
+            ),
+            v.pipe(
+              v.partial(
+                v.strictObject({
+                  direct_members: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of individual users in the collection of users with this permission.\n\n**Changes**: Prior to Zulip 10.0 (feature level 303), this list would include\ndeactivated users who had the permission before being deactivated.\n',
+                    ),
+                  ),
+                  direct_subgroups: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of the groups in the collection of users with this permission.\n',
+                    ),
+                  ),
+                }),
+              ),
+              v.description('An object with these fields:\n'),
+            ),
+          ]),
+          v.pipe(
+            v.any(),
+            v.description(
+              'A [group-setting value][setting-values] defining the set of users\nwho have permission to remove subscribers from this channel.\n\nOrganization administrators can unsubscribe others from a channel as though\nthey were in this group without being explicitly listed here.\n\nNote that a user must have metadata access to a channel and permission\nto administer the channel in order to modify this setting.\n\n**Changes**: Prior to Zulip 10.0 (feature level 349), channel administrators\ncould not unsubscribe other users if they were not an organization\nadministrator or part of `can_remove_subscribers_group`. Realm administrators\nwere not allowed to unsubscribe other users from a private channel if they\nwere not subscribed to that channel.\n\nPrior to Zulip 10.0 (feature level 320), this value was always the integer\nID of a system group.\n\nBefore Zulip 8.0 (feature level 197), the `can_remove_subscribers_group`\nsetting was named `can_remove_subscribers_group_id`.\n\nNew in Zulip 6.0 (feature level 142).\n\n[setting-values]: /api/group-setting-values\n',
+            ),
+          ),
+        ]),
+      ),
+      can_administer_channel_group: v.optional(
+        v.intersect([
+          v.union([
+            v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+              v.description(
+                'The ID of the [user group](/help/user-groups) with this permission.\n',
+              ),
+            ),
+            v.pipe(
+              v.partial(
+                v.strictObject({
+                  direct_members: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of individual users in the collection of users with this permission.\n\n**Changes**: Prior to Zulip 10.0 (feature level 303), this list would include\ndeactivated users who had the permission before being deactivated.\n',
+                    ),
+                  ),
+                  direct_subgroups: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of the groups in the collection of users with this permission.\n',
+                    ),
+                  ),
+                }),
+              ),
+              v.description('An object with these fields:\n'),
+            ),
+          ]),
+          v.pipe(
+            v.any(),
+            v.description(
+              'A [group-setting value][setting-values] defining the set of users\nwho have permission to administer this channel.\n\nOrganization administrators can administer every channel as though they were\nin this group without being explicitly listed here.\n\nNote that a user must have metadata access to a channel and permission\nto administer the channel in order to modify this setting.\n\n**Changes**: Prior to Zulip 10.0 (feature level 349) a user needed to\n[have content access](/help/channel-permissions) to a channel in\norder to modify it. The exception to this rule was that organization\nadministrators can edit channel names and descriptions without\nhaving full access to the channel.\n\nNew in Zulip 10.0 (feature level 325). Prior to this\nchange, the permission to administer channels was limited to realm\nadministrators.\n\n[setting-values]: /api/group-setting-values\n',
+            ),
+          ),
+        ]),
+      ),
+      can_move_messages_out_of_channel_group: v.optional(
+        v.intersect([
+          v.union([
+            v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+              v.description(
+                'The ID of the [user group](/help/user-groups) with this permission.\n',
+              ),
+            ),
+            v.pipe(
+              v.partial(
+                v.strictObject({
+                  direct_members: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of individual users in the collection of users with this permission.\n\n**Changes**: Prior to Zulip 10.0 (feature level 303), this list would include\ndeactivated users who had the permission before being deactivated.\n',
+                    ),
+                  ),
+                  direct_subgroups: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of the groups in the collection of users with this permission.\n',
+                    ),
+                  ),
+                }),
+              ),
+              v.description('An object with these fields:\n'),
+            ),
+          ]),
+          v.pipe(
+            v.any(),
+            v.description(
+              'A [group-setting value][setting-values] defining the set of users\nwho have permission to move messages out of this channel.\n\nNote that a user must [have content access](/help/channel-permissions) to a\nchannel in order to move messages out of the channel.\n\nChannel administrators and users present in the organization-level\n`can_move_messages_between_channels_group` setting can always move messages\nout of the channel if they [have content access](/help/channel-permissions) to\nthe channel.\n\n**Changes**: New in Zulip 11.0 (feature level 396). Prior to this\nchange, only the users in `can_move_messages_between_channels_group` were able\nmove messages between channels.\n\n[setting-values]: /api/group-setting-values\n',
+            ),
+          ),
+        ]),
+      ),
+      can_move_messages_within_channel_group: v.optional(
+        v.intersect([
+          v.union([
+            v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+              v.description(
+                'The ID of the [user group](/help/user-groups) with this permission.\n',
+              ),
+            ),
+            v.pipe(
+              v.partial(
+                v.strictObject({
+                  direct_members: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of individual users in the collection of users with this permission.\n\n**Changes**: Prior to Zulip 10.0 (feature level 303), this list would include\ndeactivated users who had the permission before being deactivated.\n',
+                    ),
+                  ),
+                  direct_subgroups: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of the groups in the collection of users with this permission.\n',
+                    ),
+                  ),
+                }),
+              ),
+              v.description('An object with these fields:\n'),
+            ),
+          ]),
+          v.pipe(
+            v.any(),
+            v.description(
+              'A [group-setting value][setting-values] defining the set of users\nwho have permission to move messages within this channel.\n\nNote that a user must [have content access](/help/channel-permissions) to a\nchannel in order to move messages within the channel.\n\nChannel administrators and users present in the organization-level\n`can_move_messages_between_topics_group` setting can always move messages\nwithin the channel if they [have content access](/help/channel-permissions) to\nthe channel.\n\n**Changes**: New in Zulip 11.0 (feature level 396). Prior to this\nchange, only the users in `can_move_messages_between_topics_group` were able\nmove messages between topics of a channel.\n\n[setting-values]: /api/group-setting-values\n',
+            ),
+          ),
+        ]),
+      ),
+      can_send_message_group: v.optional(
+        v.intersect([
+          v.union([
+            v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+              v.description(
+                'The ID of the [user group](/help/user-groups) with this permission.\n',
+              ),
+            ),
+            v.pipe(
+              v.partial(
+                v.strictObject({
+                  direct_members: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of individual users in the collection of users with this permission.\n\n**Changes**: Prior to Zulip 10.0 (feature level 303), this list would include\ndeactivated users who had the permission before being deactivated.\n',
+                    ),
+                  ),
+                  direct_subgroups: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of the groups in the collection of users with this permission.\n',
+                    ),
+                  ),
+                }),
+              ),
+              v.description('An object with these fields:\n'),
+            ),
+          ]),
+          v.pipe(
+            v.any(),
+            v.description(
+              'A [group-setting value][setting-values] defining the set of users\nwho have permission to post in this channel.\n\nNote that a user must have metadata access to a channel and permission\nto administer the channel in order to modify this setting.\n\nNote that using this permission to send a message to a new topic requires\nalso having permission to create new topics in the channel.\n\n**Changes**: New in Zulip 10.0 (feature level 333). Previously\n`stream_post_policy` field used to control the permission to\npost in the channel.\n\n[setting-values]: /api/group-setting-values\n',
+            ),
+          ),
+        ]),
+      ),
+      can_subscribe_group: v.optional(
+        v.intersect([
+          v.union([
+            v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+              v.description(
+                'The ID of the [user group](/help/user-groups) with this permission.\n',
+              ),
+            ),
+            v.pipe(
+              v.partial(
+                v.strictObject({
+                  direct_members: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of individual users in the collection of users with this permission.\n\n**Changes**: Prior to Zulip 10.0 (feature level 303), this list would include\ndeactivated users who had the permission before being deactivated.\n',
+                    ),
+                  ),
+                  direct_subgroups: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of the groups in the collection of users with this permission.\n',
+                    ),
+                  ),
+                }),
+              ),
+              v.description('An object with these fields:\n'),
+            ),
+          ]),
+          v.pipe(
+            v.any(),
+            v.description(
+              'A [group-setting value][setting-values] defining the set of users\nwho have permission to subscribe themselves to this channel.\n\nEveryone, excluding guests, can subscribe to any public channel\nirrespective of this setting.\n\nUsers in this group can subscribe to a private channel as well.\n\nNote that a user must [have content access](/help/channel-permissions)\nto a channel and permission to administer the channel in order to\nmodify this setting.\n\n**Changes**: New in Zulip 10.0 (feature level 357).\n\n[setting-values]: /api/group-setting-values\n',
+            ),
+          ),
+        ]),
+      ),
+      can_resolve_topics_group: v.optional(
+        v.intersect([
+          v.union([
+            v.pipe(
+              v.pipe(
+                v.string(),
+                v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
+                v.transform((input) => Number(input)),
+                v.number(),
+                v.safeInteger(),
+              ),
+              v.description(
+                'The ID of the [user group](/help/user-groups) with this permission.\n',
+              ),
+            ),
+            v.pipe(
+              v.partial(
+                v.strictObject({
+                  direct_members: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of individual users in the collection of users with this permission.\n\n**Changes**: Prior to Zulip 10.0 (feature level 303), this list would include\ndeactivated users who had the permission before being deactivated.\n',
+                    ),
+                  ),
+                  direct_subgroups: v.pipe(
+                    v.pipe(
+                      v.unknown(),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
+                          v.transform((input) => Number(input)),
+                          v.number(),
+                          v.safeInteger(),
+                        ),
+                      ),
+                    ),
+                    v.description(
+                      'The list of IDs of the groups in the collection of users with this permission.\n',
+                    ),
+                  ),
+                }),
+              ),
+              v.description('An object with these fields:\n'),
+            ),
+          ]),
+          v.pipe(
+            v.any(),
+            v.description(
+              'A [group-setting value][setting-values] defining the set of users\nwho have permission to resolve topics in the channel.\n\nUsers who have similar realm-level permissions can resolve topics\nin a channel regardless of the value of this setting.\n\n**Changes**: New in Zulip 11.0 (feature level 402).\n\n[setting-values]: /api/group-setting-values\n',
+            ),
+          ),
+        ]),
+      ),
+      default_push_notifications: v.optional(
+        v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          v.description(
+            "Whether mobile push notifications will be enabled by default when a\nuser first subscribes to this channel, potentially overriding the\nuser's [default mobile notification\nsetting](/help/channel-notifications#configure-default-notifications-for-all-channels)\nfor channel messages.\n\nBecause this default is applied only the first time a user\nsubscribes, unsubscribing and resubscribing a user does not reset\ntheir preference to this channel default.\n\nOnly organization administrators can set or modify this value.\n\n**Changes**: New in Zulip 13.0 (feature level 507).\n",
+          ),
+          v.metadata({ examples: [true] }),
+        ),
+      ),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

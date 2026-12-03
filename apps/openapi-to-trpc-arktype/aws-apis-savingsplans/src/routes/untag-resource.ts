@@ -1,0 +1,23 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import { TagKeySchema, UntagResourceResponseSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const UntagResourceRouter = t.router({
+  postUntagResource: t.procedure
+    .input(
+      type({
+        resourceArn: type('string')
+          .and(
+            /arn:aws:[a-z]+:([a-z]{2}-[a-z]+-\d{1}|):(\d{12}):savingsplan\/([0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/,
+          )
+          .describe('The Amazon Resource Name (ARN) of the resource.'),
+        tagKeys: type(TagKeySchema).array().describe('The tag keys.'),
+      }),
+    )
+    .output(UntagResourceResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

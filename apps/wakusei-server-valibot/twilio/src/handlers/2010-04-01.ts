@@ -111,6 +111,7 @@ export const get20100401AccountsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -207,6 +208,7 @@ export const get20100401AccountsAccountSidAddressesJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -321,6 +323,7 @@ export const get20100401AccountsAccountSidApplicationsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -459,6 +462,7 @@ export const get20100401AccountsAccountSidAuthorizedConnectAppsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -509,6 +513,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -557,6 +562,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeLocalJ
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -618,6 +624,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeLocalJ
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -650,6 +657,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeLocalJ
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -692,6 +700,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeMachin
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -753,6 +762,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeMachin
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -785,6 +795,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeMachin
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -827,6 +838,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeMobile
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -888,6 +900,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeMobile
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -920,6 +933,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeMobile
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -962,6 +976,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeNation
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1023,6 +1038,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeNation
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1055,6 +1071,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeNation
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1097,6 +1114,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeShared
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1158,6 +1176,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeShared
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1190,6 +1209,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeShared
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1232,6 +1252,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeTollFr
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1293,6 +1314,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeTollFr
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1325,6 +1347,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeTollFr
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1367,6 +1390,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeVoipJs
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1428,6 +1452,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeVoipJs
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1460,6 +1485,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeVoipJs
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1584,6 +1610,7 @@ export const get20100401AccountsAccountSidCallsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1708,6 +1735,7 @@ export const get20100401AccountsAccountSidCallsCallSidEventsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1764,6 +1792,7 @@ export const get20100401AccountsAccountSidCallsCallSidNotificationsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1808,6 +1837,7 @@ export const get20100401AccountsAccountSidCallsCallSidNotificationsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1885,6 +1915,7 @@ export const get20100401AccountsAccountSidCallsCallSidRecordingsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2093,6 +2124,7 @@ export const get20100401AccountsAccountSidConferencesJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2170,6 +2202,7 @@ export const get20100401AccountsAccountSidConferencesConferenceSidRecordingsJson
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2332,6 +2365,7 @@ export const get20100401AccountsAccountSidConnectAppsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2383,6 +2417,7 @@ export const get20100401AccountsAccountSidAddressesAddressSidDependentPhoneNumbe
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2500,6 +2535,7 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2606,6 +2642,7 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersResourceSidAssigne
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2703,6 +2740,7 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersResourceSidAssigne
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -2765,6 +2803,7 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersLocalJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2840,6 +2879,7 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersMobileJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2915,6 +2955,7 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersTollFreeJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3026,6 +3067,7 @@ export const get20100401AccountsAccountSidKeysJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3153,6 +3195,7 @@ export const get20100401AccountsAccountSidMessagesMessageSidMediaJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3244,6 +3287,7 @@ export const get20100401AccountsAccountSidQueuesQueueSidMembersJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3322,6 +3366,7 @@ export const get20100401AccountsAccountSidMessagesJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3460,6 +3505,7 @@ export const get20100401AccountsAccountSidSigningKeysJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3534,6 +3580,7 @@ export const get20100401AccountsAccountSidNotificationsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3578,6 +3625,7 @@ export const get20100401AccountsAccountSidNotificationsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3686,6 +3734,7 @@ export const get20100401AccountsAccountSidOutgoingCallerIdsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3828,6 +3877,7 @@ export const get20100401AccountsAccountSidConferencesConferenceSidParticipantsJs
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3986,6 +4036,7 @@ export const get20100401AccountsAccountSidQueuesJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4167,6 +4218,7 @@ export const get20100401AccountsAccountSidRecordingsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4257,6 +4309,7 @@ export const get20100401AccountsAccountSidRecordingsReferenceSidAddOnResultsJson
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4353,6 +4406,7 @@ export const get20100401AccountsAccountSidRecordingsReferenceSidAddOnResultsAddO
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4458,6 +4512,7 @@ export const get20100401AccountsAccountSidRecordingsRecordingSidTranscriptionsJs
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4546,6 +4601,7 @@ export const get20100401AccountsAccountSidSMSShortCodesJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4648,6 +4704,7 @@ export const get20100401AccountsAccountSidSIPDomainsDomainSidAuthCallsCredential
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4764,6 +4821,7 @@ export const get20100401AccountsAccountSidSIPDomainsDomainSidAuthCallsIpAccessCo
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4884,6 +4942,7 @@ export const get20100401AccountsAccountSidSIPDomainsDomainSidAuthRegistrationsCr
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -5001,6 +5060,7 @@ export const get20100401AccountsAccountSidSIPCredentialListsCredentialListSidCre
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5128,6 +5188,7 @@ export const get20100401AccountsAccountSidSIPCredentialListsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5248,6 +5309,7 @@ export const get20100401AccountsAccountSidSIPDomainsDomainSidCredentialListMappi
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5357,6 +5419,7 @@ export const get20100401AccountsAccountSidSIPDomainsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5478,6 +5541,7 @@ export const get20100401AccountsAccountSidSIPIpAccessControlListsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5636,6 +5700,7 @@ export const get20100401AccountsAccountSidSIPDomainsDomainSidIpAccessControlList
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5714,6 +5779,7 @@ export const get20100401AccountsAccountSidSIPIpAccessControlListsIpAccessControl
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -5984,6 +6050,7 @@ export const get20100401AccountsAccountSidTranscriptionsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6061,6 +6128,7 @@ export const get20100401AccountsAccountSidUsageRecordsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6135,6 +6203,7 @@ export const get20100401AccountsAccountSidUsageRecordsAllTimeJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6209,6 +6278,7 @@ export const get20100401AccountsAccountSidUsageRecordsDailyJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6283,6 +6353,7 @@ export const get20100401AccountsAccountSidUsageRecordsLastMonthJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6357,6 +6428,7 @@ export const get20100401AccountsAccountSidUsageRecordsMonthlyJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6431,6 +6503,7 @@ export const get20100401AccountsAccountSidUsageRecordsThisMonthJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6505,6 +6578,7 @@ export const get20100401AccountsAccountSidUsageRecordsTodayJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6579,6 +6653,7 @@ export const get20100401AccountsAccountSidUsageRecordsYearlyJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6653,6 +6728,7 @@ export const get20100401AccountsAccountSidUsageRecordsYesterdayJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6759,6 +6835,7 @@ export const get20100401AccountsAccountSidUsageTriggersJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),

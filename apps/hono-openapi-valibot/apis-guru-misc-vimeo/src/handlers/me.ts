@@ -1,0 +1,4280 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import * as v from 'valibot'
+import {
+  Activity31Schema,
+  AlbumSchema,
+  CategorySchema,
+  ChannelSchema,
+  ErrorSchema,
+  GroupSchema,
+  LegacyErrorSchema,
+  OnDemandPageSchema,
+  PictureSchema,
+  PortfolioSchema,
+  PresetsSchema,
+  ProjectSchema,
+  UserSchema,
+  VideoSchema,
+} from '../components'
+
+export const meHandler = new Hono()
+  .get(
+    '/me',
+    describeRoute({
+      operationId: 'get_user_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.user+json': { schema: resolver(UserSchema) } },
+          description: 'The user was returned.',
+        },
+      },
+      summary: 'Get a user',
+      tags: ['Users\\Essentials'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/me',
+    describeRoute({
+      operationId: 'edit_user_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.user+json': { schema: resolver(UserSchema) } },
+          description: 'The user was edited.',
+        },
+      },
+      summary: 'Edit a user',
+      tags: ['Users\\Essentials'],
+    }),
+    validator(
+      'json',
+      v.partial(
+        v.object({
+          bio: v.pipe(
+            v.string(),
+            v.description("The user's bio."),
+            v.metadata({
+              examples: ['This is where you will find videos and news updates from the staff'],
+            }),
+          ),
+          content_filter: v.pipe(
+            v.array(v.string()),
+            v.description(
+              'A list of values describing the content in this video. Find the full list in the [/contentratings](https://developer.vimeo.com/api/endpoints/videos#GET/contentratings) endpoint. You must provide a comma-separated list if you are using a query string or an array if you are using JSON.',
+            ),
+          ),
+          link: v.pipe(
+            v.string(),
+            v.description("The user's custom Vimeo URL slug."),
+            v.metadata({ examples: ['staff'] }),
+          ),
+          location: v.pipe(
+            v.string(),
+            v.description("The user's location."),
+            v.metadata({ examples: ['New York City'] }),
+          ),
+          name: v.pipe(
+            v.string(),
+            v.description("The user's display name."),
+            v.metadata({ examples: ['Vimeo Staff'] }),
+          ),
+          password: v.pipe(
+            v.string(),
+            v.description(
+              'The default password for all future videos that this user uploads. To use this field, the `videos.privacy.view` field must be `password`.',
+            ),
+            v.metadata({ examples: ['hunter1'] }),
+          ),
+          videos: v.partial(
+            v.object({
+              privacy: v.partial(
+                v.object({
+                  add: v.pipe(
+                    v.boolean(),
+                    v.description(
+                      'Whether a user can add the video to an album, channel, or group. This value becomes the default add setting for all future videos uploaded by the user.',
+                    ),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  comments: v.pipe(
+                    v.picklist(['anybody', 'contacts', 'nobody']),
+                    v.description(
+                      'Who can comment on the video. This value becomes the default comment setting for all future videos that this user uploads.',
+                    ),
+                  ),
+                  download: v.pipe(
+                    v.boolean(),
+                    v.description(
+                      'Whether a user can download the video. This value becomes the default download setting for all future videos that this user uploads.',
+                    ),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  embed: v.pipe(
+                    v.picklist(['private', 'public', 'whitelist']),
+                    v.description(
+                      'The privacy for embed videos. The `whitelist` value enables you to define all valid embed domains. See our [documentation](https://developer.vimeo.com/api/endpoints/videos#/{video_id}/privacy/domains) for adding and removing domains.',
+                    ),
+                  ),
+                  view: v.pipe(
+                    v.picklist([
+                      'anybody',
+                      'contacts',
+                      'disable',
+                      'nobody',
+                      'password',
+                      'unlisted',
+                      'users',
+                    ]),
+                    v.description(
+                      'Who can view the video. This value becomes the default view setting for all future videos that this user uploads.',
+                    ),
+                  ),
+                }),
+              ),
+            }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/albums',
+    describeRoute({
+      operationId: 'get_albums_alt1',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(AlbumSchema)) } },
+          description: 'The albums were returned.',
+        },
+        '400': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: 'A parameter is invalid.',
+        },
+      },
+      summary: 'Get all the albums that belong to a user',
+      tags: ['Albums\\Essentials'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'date', 'duration', 'videos']),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/albums',
+    describeRoute({
+      operationId: 'create_album_alt1',
+      responses: {
+        '201': {
+          content: { 'application/vnd.vimeo.album+json': { schema: resolver(AlbumSchema) } },
+          description: 'The album was created.',
+        },
+        '400': {
+          content: { 'application/vnd.vimeo.album+json': { schema: resolver(LegacyErrorSchema) } },
+          description: 'A parameter is invalid.',
+        },
+        '403': {
+          content: { 'application/vnd.vimeo.album+json': { schema: resolver(LegacyErrorSchema) } },
+          description:
+            "The supplied token doesn't have the proper scopes, or the authenticated user can't create an album.",
+        },
+      },
+      security: [{ oauth2: ['create'] }],
+      summary: 'Create an album',
+      tags: ['Albums\\Essentials'],
+    }),
+    validator(
+      'json',
+      v.object({
+        brand_color: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('The hexadecimal code for the color of the player buttons.'),
+            v.metadata({ examples: ['ff66ee'] }),
+          ),
+        ),
+        description: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('The description of the album.'),
+            v.metadata({ examples: ['Vimeo holiday videos!'] }),
+          ),
+        ),
+        hide_nav: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether to hide Vimeo navigation when displaying the album.'),
+            v.metadata({ examples: ['true'] }),
+          ),
+        ),
+        layout: v.optional(
+          v.pipe(
+            v.picklist(['grid', 'player']),
+            v.description('The type of layout for presenting the album.'),
+          ),
+        ),
+        name: v.pipe(
+          v.string(),
+          v.description('The name of the album.'),
+          v.metadata({ examples: ['Vimeo Holiday Videos!'] }),
+        ),
+        password: v.optional(
+          v.pipe(
+            v.string(),
+            v.description("The album's password. Required only if **privacy** is `password`."),
+            v.metadata({ examples: ['hunter1'] }),
+          ),
+        ),
+        privacy: v.optional(
+          v.pipe(
+            v.picklist(['anybody', 'embed_only', 'password']),
+            v.description('The privacy level of the album.'),
+          ),
+        ),
+        review_mode: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description('Whether album videos should use the review mode URL.'),
+            v.metadata({ examples: ['true'] }),
+          ),
+        ),
+        sort: v.optional(
+          v.pipe(
+            v.picklist([
+              'added_first',
+              'added_last',
+              'alphabetical',
+              'arranged',
+              'comments',
+              'likes',
+              'newest',
+              'oldest',
+              'plays',
+            ]),
+            v.description("The default sort order of the album's videos."),
+          ),
+        ),
+        theme: v.optional(
+          v.pipe(v.picklist(['dark', 'standard']), v.description('The color theme of the album.')),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/albums/:album_id',
+    describeRoute({
+      operationId: 'get_album_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.album+json': { schema: resolver(AlbumSchema) } },
+          description: 'The album was returned.',
+        },
+        '404': {
+          content: { 'application/vnd.vimeo.album+json': { schema: resolver(LegacyErrorSchema) } },
+          description: 'No such album exists.',
+        },
+      },
+      summary: 'Get a specific album',
+      tags: ['Albums\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        album_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [3706071] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/albums/:album_id',
+    describeRoute({
+      operationId: 'delete_album_alt1',
+      responses: {
+        '204': { description: 'The album was deleted.' },
+        '403': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description:
+            "The supplied token doesn't have the proper scopes, or the authenticated user can't delete the album.",
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: 'No such album exists.',
+        },
+      },
+      security: [{ oauth2: ['delete'] }],
+      summary: 'Delete an album',
+      tags: ['Albums\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        album_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [3706071] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/me/albums/:album_id',
+    describeRoute({
+      operationId: 'edit_album_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.album+json': { schema: resolver(AlbumSchema) } },
+          description: 'The album was edited.',
+        },
+        '400': {
+          content: { 'application/vnd.vimeo.album+json': { schema: resolver(LegacyErrorSchema) } },
+          description: 'A parameter is invalid.',
+        },
+        '403': {
+          content: { 'application/vnd.vimeo.album+json': { schema: resolver(LegacyErrorSchema) } },
+          description:
+            "The authenticated user doesn't own the album, the supplied token doesn't have the proper scopes, or the authenticated user can't edit the album.",
+        },
+        '404': {
+          content: { 'application/vnd.vimeo.album+json': { schema: resolver(LegacyErrorSchema) } },
+          description: 'No such album exists.',
+        },
+      },
+      security: [{ oauth2: ['edit'] }],
+      summary: 'Edit an album',
+      tags: ['Albums\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        album_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [3706071] }),
+        ),
+      }),
+    ),
+    validator(
+      'json',
+      v.partial(
+        v.object({
+          brand_color: v.pipe(
+            v.string(),
+            v.description('The hexadecimal code for the color of the player buttons.'),
+            v.metadata({ examples: ['ff66ee'] }),
+          ),
+          description: v.pipe(
+            v.string(),
+            v.description('The description of the album.'),
+            v.metadata({ examples: ['Vimeo holiday videos!'] }),
+          ),
+          domain: v.pipe(
+            v.nullable(v.string()),
+            v.description('The custom domain a user has selected for their album.'),
+            v.metadata({ examples: ['mycustomdomain.com'] }),
+          ),
+          hide_nav: v.pipe(
+            v.boolean(),
+            v.description('Whether to hide Vimeo navigation when displaying the album.'),
+            v.metadata({ examples: ['true'] }),
+          ),
+          layout: v.pipe(
+            v.picklist(['grid', 'player']),
+            v.description('The type of layout for presenting the album.'),
+          ),
+          name: v.pipe(
+            v.string(),
+            v.description('The name of the album.'),
+            v.metadata({ examples: ['Vimeo Holiday Videos!'] }),
+          ),
+          password: v.pipe(
+            v.string(),
+            v.description("The album's password. Required only if **privacy** is `password`."),
+            v.metadata({ examples: ['hunter1'] }),
+          ),
+          privacy: v.pipe(
+            v.picklist(['anybody', 'embed_only', 'password']),
+            v.description('The privacy level of the album.'),
+          ),
+          review_mode: v.pipe(
+            v.boolean(),
+            v.description('Whether album videos should use the review mode URL.'),
+            v.metadata({ examples: ['true'] }),
+          ),
+          sort: v.pipe(
+            v.picklist([
+              'added_first',
+              'added_last',
+              'alphabetical',
+              'arranged',
+              'comments',
+              'likes',
+              'newest',
+              'oldest',
+              'plays',
+            ]),
+            v.description("The default sort order of the album's videos."),
+          ),
+          theme: v.pipe(
+            v.picklist(['dark', 'standard']),
+            v.description('The color theme of the album.'),
+          ),
+          url: v.pipe(
+            v.nullable(v.string()),
+            v.description('The custom Vimeo URL a user has selected for their album.'),
+            v.metadata({ examples: ['my-custom-url'] }),
+          ),
+          use_custom_domain: v.pipe(
+            v.boolean(),
+            v.description('Whether the user has opted in to use a custom domain for their album.'),
+            v.metadata({ examples: ['true'] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/albums/:album_id/videos',
+    describeRoute({
+      operationId: 'get_album_videos_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.video+json': { schema: resolver(v.array(VideoSchema)) },
+          },
+          description: 'The videos were returned.',
+        },
+        '404': {
+          content: { 'application/vnd.vimeo.video+json': { schema: resolver(LegacyErrorSchema) } },
+          description: 'No such album exists.',
+        },
+      },
+      summary: 'Get all the videos in an album',
+      tags: ['Albums\\Album videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        album_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [3706071] }),
+        ),
+      }),
+    ),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          containing_uri: v.pipe(v.string(), v.metadata({ examples: ['/videos/258684937'] })),
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.literal('embeddable'),
+          filter_embeddable: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.metadata({ examples: ['true'] }),
+          ),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          password: v.pipe(v.string(), v.metadata({ examples: ['hunter1'] })),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist([
+            'alphabetical',
+            'comments',
+            'date',
+            'default',
+            'duration',
+            'likes',
+            'manual',
+            'modified_time',
+            'plays',
+          ]),
+          weak_search: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.metadata({ examples: ['false'] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/albums/:album_id/videos',
+    describeRoute({
+      description:
+        'This method replaces all the existing videos in an album with one or more videos.',
+      operationId: 'replace_videos_in_album_alt1',
+      responses: {
+        '201': { description: 'The videos were added.' },
+        '403': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: "The authenticated user can't add videos to albums.",
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: 'No such album exists.',
+        },
+      },
+      security: [{ oauth2: ['edit'] }],
+      summary: 'Replace all the videos in an album',
+      tags: ['Albums\\Album videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        album_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [3706071] }),
+        ),
+      }),
+    ),
+    validator(
+      'json',
+      v.object({
+        videos: v.pipe(
+          v.string(),
+          v.description('A comma-separated list of video URIs.'),
+          v.metadata({ examples: ['/videos/258684937,/videos/273576296'] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/albums/:album_id/videos/:video_id',
+    describeRoute({
+      description:
+        'This method gets a single video from an album. You can use this method to determine whether the album contains the specified video.',
+      operationId: 'get_album_video_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.video+json': { schema: resolver(VideoSchema) } },
+          description: 'The video was returned.',
+        },
+        '404': {
+          content: { 'application/vnd.vimeo.video+json': { schema: resolver(LegacyErrorSchema) } },
+          description: "No such album exists, or the video wasn't found in it.",
+        },
+      },
+      summary: 'Get a specific video in an album',
+      tags: ['Albums\\Album videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        album_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [3706071] }),
+        ),
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [196367152] }),
+        ),
+      }),
+    ),
+    validator(
+      'query',
+      v.partial(v.object({ password: v.pipe(v.string(), v.metadata({ examples: ['hunter1'] })) })),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/albums/:album_id/videos/:video_id',
+    describeRoute({
+      operationId: 'add_video_to_album_alt1',
+      responses: {
+        '204': { description: 'The video was added.' },
+        '403': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description:
+            "The supplied token doesn't have the proper scopes, or the authenticated user can't edit the album.",
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: 'No such album exists.',
+        },
+      },
+      security: [{ oauth2: ['edit'] }],
+      summary: 'Add a specific video to an album',
+      tags: ['Albums\\Album videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        album_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [196367152] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/albums/:album_id/videos/:video_id',
+    describeRoute({
+      operationId: 'remove_video_from_album_alt1',
+      responses: {
+        '204': { description: 'The video was removed.' },
+        '403': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description:
+            "The supplied token doesn't have the proper scopes, or the authenticated user can't edit the album.",
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: 'No such album exists.',
+        },
+      },
+      security: [{ oauth2: ['edit'] }],
+      summary: 'Remove a video from an album',
+      tags: ['Albums\\Album videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        album_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [196367152] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/albums/:album_id/videos/:video_id/set_album_thumbnail',
+    describeRoute({
+      operationId: 'set_video_as_album_thumbnail_alt1',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(AlbumSchema) } },
+          description: 'The album was updated with a new thumbnail.',
+        },
+        '403': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: "Error code 3429: The authenticated user can't edit the album.",
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 5000: No such album, or user, or video exists.',
+        },
+        '500': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 4016: Unexpected error while setting thumbnail.',
+        },
+      },
+      security: [{ oauth2: ['edit'] }],
+      summary: 'Set a video as the album thumbnail',
+      tags: ['Albums\\Album videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        album_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [196367152] }),
+        ),
+      }),
+    ),
+    validator(
+      'json',
+      v.partial(
+        v.object({
+          time_code: v.pipe(
+            v.number(),
+            v.description('The video frame time in seconds to use as the album thumbnail.'),
+            v.metadata({ examples: [300] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/appearances',
+    describeRoute({
+      operationId: 'get_appearances_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.video+json': { schema: resolver(v.array(VideoSchema)) },
+          },
+          description: 'The videos were returned.',
+        },
+      },
+      summary: 'Get all the videos in which a user appears',
+      tags: ['Videos\\Essentials'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.literal('embeddable'),
+          filter_embeddable: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.metadata({ examples: ['true'] }),
+          ),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'comments', 'date', 'duration', 'likes', 'plays']),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/categories',
+    describeRoute({
+      operationId: 'get_category_subscriptions_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.category+json': { schema: resolver(v.array(CategorySchema)) },
+          },
+          description: 'The categories were returned.',
+        },
+        '403': {
+          content: { 'application/vnd.vimeo.category+json': { schema: resolver(ErrorSchema) } },
+          description: "Error code 3200: You can't view another user.",
+        },
+      },
+      security: [{ oauth2: ['private'] }],
+      summary: 'Get all the categories that a user follows',
+      tags: ['Categories\\Subscriptions'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          sort: v.picklist(['alphabetical', 'date', 'name']),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/categories/:category',
+    describeRoute({
+      operationId: 'check_if_user_subscribed_to_category_alt1',
+      responses: { '204': { description: 'The user is following the category.' } },
+      security: [{ oauth2: ['private'] }],
+      summary: 'Check if a user follows a category',
+      tags: ['Categories\\Subscriptions'],
+    }),
+    validator(
+      'param',
+      v.object({ category: v.pipe(v.string(), v.metadata({ examples: ['animation'] })) }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/categories/:category',
+    describeRoute({
+      operationId: 'subscribe_to_category_alt1',
+      responses: { '204': { description: 'The user was subscribed.' } },
+      security: [{ oauth2: ['interact'] }],
+      summary: 'Subscribe a user to a single category',
+      tags: ['Categories\\Subscriptions'],
+    }),
+    validator(
+      'param',
+      v.object({
+        category: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [0] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/categories/:category',
+    describeRoute({
+      operationId: 'unsubscribe_from_category_alt1',
+      responses: { '204': { description: 'The user was unsubscribed.' } },
+      security: [{ oauth2: ['interact'] }],
+      summary: 'Unsubscribe a user from a category',
+      tags: ['Categories\\Subscriptions'],
+    }),
+    validator(
+      'param',
+      v.object({ category: v.pipe(v.string(), v.metadata({ examples: ['animation'] })) }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/channels',
+    describeRoute({
+      operationId: 'get_channel_subscriptions_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.channel+json': { schema: resolver(v.array(ChannelSchema)) },
+          },
+          description: 'The channels were returned.',
+        },
+        '304': {
+          description: 'No channel has been followed since the given `If-Modified-Since` header.',
+        },
+      },
+      summary: 'Get all the channels to which a user subscribes',
+      tags: ['Channels\\Essentials'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.literal('moderated'),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'date', 'followers', 'videos']),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/channels/:channel_id',
+    describeRoute({
+      operationId: 'check_if_user_subscribed_to_channel_alt1',
+      responses: {
+        '204': { description: 'The user follows the channel.' },
+        '404': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: 'No such channel exists.',
+        },
+      },
+      summary: 'Check if a user follows a channel',
+      tags: ['Channels\\Subscriptions and subscribers'],
+    }),
+    validator(
+      'param',
+      v.object({
+        channel_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [927] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/channels/:channel_id',
+    describeRoute({
+      operationId: 'subscribe_to_channel_alt1',
+      responses: {
+        '204': { description: 'The user is now a follower of the channel.' },
+        '404': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: 'No such channel exists.',
+        },
+      },
+      security: [{ oauth2: ['interact'] }],
+      summary: 'Subscribe a user to a specific channel',
+      tags: ['Channels\\Subscriptions and subscribers'],
+    }),
+    validator(
+      'param',
+      v.object({
+        channel_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [927] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/channels/:channel_id',
+    describeRoute({
+      operationId: 'unsubscribe_from_channel_alt1',
+      responses: {
+        '204': { description: 'The user is no longer a follower of the channel.' },
+        '404': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: 'No such channel exists.',
+        },
+      },
+      security: [{ oauth2: ['interact'] }],
+      summary: 'Unsubscribe a user from a specific channel',
+      tags: ['Channels\\Subscriptions and subscribers'],
+    }),
+    validator(
+      'param',
+      v.object({
+        channel_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [927] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/customlogos',
+    describeRoute({
+      operationId: 'get_custom_logos_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.picture+json': { schema: resolver(v.array(PictureSchema)) },
+          },
+          description: 'The custom logos were returned.',
+        },
+        '403': {
+          content: {
+            'application/vnd.vimeo.picture+json': { schema: resolver(LegacyErrorSchema) },
+          },
+          description:
+            "* The user can't view this custom logo.\n* The user can't view custom logos.",
+        },
+      },
+      summary: 'Get all the custom logos that belong to a user',
+      tags: ['Embed Presets\\Custom Logos'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/customlogos',
+    describeRoute({
+      operationId: 'create_custom_logo_alt1',
+      responses: {
+        '201': {
+          content: { 'application/vnd.vimeo.picture+json': { schema: resolver(PictureSchema) } },
+          description: 'The custom logo was created.',
+        },
+        '403': {
+          content: {
+            'application/vnd.vimeo.picture+json': { schema: resolver(LegacyErrorSchema) },
+          },
+          description:
+            "* You can't upload pictures for another user's videos.\n* The user can't add a custom logo.",
+        },
+      },
+      security: [{ oauth2: ['upload'] }],
+      summary: 'Add a custom logo',
+      tags: ['Embed Presets\\Custom Logos'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/customlogos/:logo_id',
+    describeRoute({
+      operationId: 'get_custom_logo_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.picture+json': { schema: resolver(PictureSchema) } },
+          description: 'The custom logo was returned.',
+        },
+        '403': {
+          content: {
+            'application/vnd.vimeo.picture+json': { schema: resolver(LegacyErrorSchema) },
+          },
+          description: "The user can't view custom logos.",
+        },
+      },
+      summary: 'Get a specific custom logo',
+      tags: ['Embed Presets\\Custom Logos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        logo_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/feed',
+    describeRoute({
+      operationId: 'get_feed_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.activity+json': { schema: resolver(v.array(Activity31Schema)) },
+          },
+          description: 'The videos were returned.',
+        },
+      },
+      security: [{ oauth2: ['private'] }],
+      summary: "Get all videos in a user's feed",
+      tags: ['Users\\Feed'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          offset: v.pipe(v.string(), v.metadata({ examples: ['280'] })),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          type: v.picklist([
+            'appears',
+            'category_featured',
+            'channel',
+            'facebook_feed',
+            'following',
+            'group',
+            'likes',
+            'ondemand_publish',
+            'share',
+            'tagged_with',
+            'twitter_timeline',
+            'uploads',
+          ]),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/followers',
+    describeRoute({
+      operationId: 'get_followers_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.user+json': { schema: resolver(v.array(UserSchema)) } },
+          description: "The user's followers were returned.",
+        },
+      },
+      summary: 'Get all the followers of a user',
+      tags: ['Users\\Follows'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'date']),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/following',
+    describeRoute({
+      operationId: 'get_user_following_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.user+json': { schema: resolver(v.array(UserSchema)) } },
+          description: 'The followed users were returned.',
+        },
+      },
+      summary: 'Get all the users that a user is following',
+      tags: ['Users\\Follows'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.literal('online'),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'date']),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/following',
+    describeRoute({
+      operationId: 'follow_users_alt1',
+      responses: {
+        '204': { description: 'The users were followed.' },
+        '400': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description:
+            "* Error code 2205: The request body is empty.\n* Error code 2205: The `users` array is invalid.\n* Error code 2205: The list of users doesn't contain URIs.\n* Error code 2900: A user in the list doesn't exist.\n* Error code 2901: The list contains more than 100 users.",
+        },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 8000: The user access token is invalid.',
+        },
+        '403': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: "Error code 3417: The current user can't follow other users.",
+        },
+        '429': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description:
+            'Error code 9006: The current user is rate-limited from following other users.',
+        },
+        '500': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 4005: An unexpected error occurred.',
+        },
+      },
+      security: [{ oauth2: ['interact'] }],
+      summary: 'Follow a list of users',
+      tags: ['Users\\Follows'],
+    }),
+    validator(
+      'json',
+      v.object({
+        users: v.pipe(
+          v.array(v.string()),
+          v.description('An array of user URIs for the list of users to follow.'),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/following/:follow_user_id',
+    describeRoute({
+      operationId: 'check_if_user_is_following_alt1',
+      responses: {
+        '204': { description: 'The authenticated user follows the user in question.' },
+        '404': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: "The user in question doesn't follow the authenticated user.",
+        },
+      },
+      summary: 'Check if a user is following another user',
+      tags: ['Users\\Follows'],
+    }),
+    validator(
+      'param',
+      v.object({
+        follow_user_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [3766357] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/following/:follow_user_id',
+    describeRoute({
+      operationId: 'follow_user_alt1',
+      responses: {
+        '204': { description: 'The user was followed.' },
+        '403': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: "The authenticated user can't add followers.",
+        },
+      },
+      security: [{ oauth2: ['interact'] }],
+      summary: 'Follow a specific user',
+      tags: ['Users\\Follows'],
+    }),
+    validator(
+      'param',
+      v.object({
+        follow_user_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [3766357] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/following/:follow_user_id',
+    describeRoute({
+      operationId: 'unfollow_user_alt1',
+      responses: { '204': { description: 'The user was unfollowed.' } },
+      security: [{ oauth2: ['interact'] }],
+      summary: 'Unfollow a user',
+      tags: ['Users\\Follows'],
+    }),
+    validator(
+      'param',
+      v.object({
+        follow_user_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [3766357] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/groups',
+    describeRoute({
+      operationId: 'get_user_groups_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.group+json': { schema: resolver(v.array(GroupSchema)) },
+          },
+          description: 'The groups were returned.',
+        },
+      },
+      summary: 'Get all the groups that a user has joined',
+      tags: ['Groups\\Users'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.literal('moderated'),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'date', 'members', 'videos']),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/groups/:group_id',
+    describeRoute({
+      operationId: 'check_if_user_joined_group_alt1',
+      responses: {
+        '204': { description: 'The user has joined the group.' },
+        '404': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description:
+            "* No such group exists.\n* The authenticated user isn't a member of this group.",
+        },
+      },
+      summary: 'Check if a user has joined a group',
+      tags: ['Groups\\Users'],
+    }),
+    validator(
+      'param',
+      v.object({
+        group_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [1108] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/groups/:group_id',
+    describeRoute({
+      operationId: 'join_group_alt1',
+      responses: {
+        '204': { description: 'The user joined the group.' },
+        '403': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description:
+            "* The authenticated user can't join groups.\n* The group prohibits the authenticated user from joining, either because the group is not public or because the group's privacy setting is `members`.",
+        },
+      },
+      security: [{ oauth2: ['interact'] }],
+      summary: 'Add a user to a group',
+      tags: ['Groups\\Subscription'],
+    }),
+    validator(
+      'param',
+      v.object({
+        group_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [1108] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/groups/:group_id',
+    describeRoute({
+      operationId: 'leave_group_alt1',
+      responses: {
+        '204': { description: 'The user left the group.' },
+        '403': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description:
+            'The authenticated user owns the group. To remove this user, first apply a new group owner through PATCH.',
+        },
+      },
+      security: [{ oauth2: ['interact'] }],
+      summary: 'Remove a user from a group',
+      tags: ['Groups\\Subscription'],
+    }),
+    validator(
+      'param',
+      v.object({
+        group_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [1108] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/likes',
+    describeRoute({
+      operationId: 'get_likes_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.video+json': { schema: resolver(v.array(VideoSchema)) },
+          },
+          description: 'The videos were returned.',
+        },
+      },
+      summary: 'Get all the videos that a user has liked',
+      tags: ['Likes\\Essentials'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          filter: v.literal('embeddable'),
+          filter_embeddable: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.metadata({ examples: ['true'] }),
+          ),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'comments', 'date', 'duration', 'likes', 'plays']),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/likes/:video_id',
+    describeRoute({
+      operationId: 'check_if_user_liked_video_alt1',
+      responses: {
+        '204': { description: 'The user has liked the video.' },
+        '404': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: "The user hasn't liked the video.",
+        },
+      },
+      summary: 'Check if a user has liked a video',
+      tags: ['Likes\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [258684937] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/likes/:video_id',
+    describeRoute({
+      operationId: 'like_video_alt1',
+      responses: {
+        '204': { description: 'The video was liked.' },
+        '400': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: 'The authenticated user owns the video.',
+        },
+        '403': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: "The authenticated user can't like videos.",
+        },
+      },
+      security: [{ oauth2: ['interact'] }],
+      summary: 'Cause a user to like a video',
+      tags: ['Likes\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [258684937] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/likes/:video_id',
+    describeRoute({
+      operationId: 'unlike_video_alt1',
+      responses: {
+        '204': { description: 'The video was unliked.' },
+        '403': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: "The authenticated user can't like videos.",
+        },
+      },
+      security: [{ oauth2: ['interact'] }],
+      summary: 'Cause a user to unlike a video',
+      tags: ['Likes\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [258684937] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/ondemand/pages',
+    describeRoute({
+      operationId: 'get_user_vods_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.ondemand.page+json': {
+              schema: resolver(v.array(OnDemandPageSchema)),
+            },
+          },
+          description: 'The On Demand pages were returned.',
+        },
+        '404': {
+          content: {
+            'application/vnd.vimeo.ondemand.page+json': { schema: resolver(LegacyErrorSchema) },
+          },
+          description: 'No such user exists.',
+        },
+      },
+      summary: 'Get all the On Demand pages of a user',
+      tags: ['On Demand\\Essentials'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.picklist(['film', 'series']),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          sort: v.picklist([
+            'added',
+            'alphabetical',
+            'date',
+            'modified_time',
+            'name',
+            'publish.time',
+            'rating',
+          ]),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/ondemand/pages',
+    describeRoute({
+      operationId: 'create_vod_alt1',
+      responses: {
+        '201': {
+          content: { 'application/json': { schema: resolver(OnDemandPageSchema) } },
+          description: 'The On Demand page was created.',
+        },
+      },
+      summary: 'Create an On Demand page',
+      tags: ['On Demand\\Essentials'],
+    }),
+    validator(
+      'json',
+      v.object({
+        accepted_currencies: v.optional(
+          v.pipe(
+            v.picklist([
+              'AUD',
+              'CAD',
+              'CHF',
+              'DKK',
+              'EUR',
+              'GBP',
+              'JPY',
+              'KRW',
+              'NOK',
+              'PLN',
+              'SEK',
+              'USD',
+            ]),
+            v.description(
+              'An array of accepted currencies.\n\nOption descriptions:\n * `AUD` - Australian Dollar\n * `CAD` - Canadian Dollar\n * `CHF` - Swiss Franc\n * `DKK` - Danish Krone\n * `EUR` - Euro\n * `GBP` - British Pound\n * `JPY` - Japanese Yen\n * `KRW` - South Korean Won\n * `NOK` - Norwegian Krone\n * `PLN` - Polish Zloty\n * `SEK` - Swedish Krona\n * `USD` - US Dollar\n',
+            ),
+          ),
+        ),
+        buy: v.optional(
+          v.partial(
+            v.object({
+              active: v.pipe(
+                v.boolean(),
+                v.description(
+                  'Whether the Buy action is active. *Required if `rent.active` is false.',
+                ),
+                v.metadata({ examples: ['true'] }),
+              ),
+              download: v.pipe(
+                v.boolean(),
+                v.description(
+                  'Whether people who buy the video can download it. To use this field, `type` must be `film`.',
+                ),
+                v.metadata({ examples: ['true'] }),
+              ),
+              price: v.partial(
+                v.object({
+                  AUD: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in AUD.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  CAD: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in CAD.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  CHF: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in CHF.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  DKK: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in DKK.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  EUR: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in EUR.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  GBP: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in GBP.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  JPY: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in JPY.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  KRW: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in KRW.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  NOK: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in NOK.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  PLN: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in PLN.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  SEK: v.pipe(
+                    v.number(),
+                    v.description('The purchase price of this video in SEK.'),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                  USD: v.pipe(
+                    v.number(),
+                    v.description(
+                      'The purchase price of this video in USD when `type` is `film`, or the purchase price of the entire collection in USD when `type` is `series`.',
+                    ),
+                    v.metadata({ examples: [2.99] }),
+                  ),
+                }),
+              ),
+            }),
+          ),
+        ),
+        content_rating: v.pipe(
+          v.picklist(['drugs', 'language', 'nudity', 'safe', 'unrated', 'violence']),
+          v.description(
+            'One or more ratings, either as a comma-separated list or as a JSON array depending on the request format.',
+          ),
+        ),
+        description: v.pipe(
+          v.string(),
+          v.description('The description of the On Demand page.'),
+          v.metadata({
+            examples: [
+              'DARBY FOREVER follows the fantasies of Darby, a shopgirl at "Bobbins & Notions".',
+            ],
+          }),
+        ),
+        domain_link: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('The custom domain of the On Demand page.'),
+            v.metadata({ examples: ['https://example.com'] }),
+          ),
+        ),
+        episodes: v.optional(
+          v.partial(
+            v.object({
+              buy: v.partial(
+                v.object({
+                  active: v.pipe(
+                    v.boolean(),
+                    v.description('Whether episodes can be bought.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  download: v.pipe(
+                    v.boolean(),
+                    v.description(
+                      'Whether people who buy the episode can download it. To use this field, `type` must be `series`.',
+                    ),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  price: v.partial(
+                    v.object({
+                      USD: v.pipe(
+                        v.number(),
+                        v.description(
+                          'The purchase price per episode. *Required if `episodes.buy.active` is true.',
+                        ),
+                        v.metadata({ examples: [1.99] }),
+                      ),
+                    }),
+                  ),
+                }),
+              ),
+              rent: v.partial(
+                v.object({
+                  active: v.pipe(
+                    v.boolean(),
+                    v.description('Whether episodes can be rented'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  period: v.pipe(
+                    v.picklist([
+                      '1 week',
+                      '1 year',
+                      '24 hour',
+                      '3 month',
+                      '30 day',
+                      '48 hour',
+                      '6 month',
+                      '72 hour',
+                    ]),
+                    v.description('The period in which this episode can be rented for.'),
+                  ),
+                  price: v.partial(
+                    v.object({
+                      USD: v.pipe(
+                        v.number(),
+                        v.description(
+                          'The default price to rent an episode. This field is applicable only when `type` is `series`. *Required if `episodes.rent.active` is true.',
+                        ),
+                        v.metadata({ examples: [0.99] }),
+                      ),
+                    }),
+                  ),
+                }),
+              ),
+            }),
+          ),
+        ),
+        link: v.optional(
+          v.pipe(
+            v.string(),
+            v.description("The custom string to use in this On Demand page's Vimeo URL."),
+            v.metadata({ examples: ['darbyforever'] }),
+          ),
+        ),
+        name: v.pipe(
+          v.string(),
+          v.description('The name of the On Demand page.'),
+          v.metadata({ examples: ['Darby Forever'] }),
+        ),
+        rent: v.optional(
+          v.partial(
+            v.object({
+              active: v.pipe(
+                v.boolean(),
+                v.description(
+                  'Whether the video can be rented. *Required if `buy.active` is false.',
+                ),
+                v.metadata({ examples: ['true'] }),
+              ),
+              period: v.pipe(
+                v.picklist([
+                  '1 week',
+                  '1 year',
+                  '24 hour',
+                  '3 month',
+                  '30 day',
+                  '48 hour',
+                  '6 month',
+                  '72 hour',
+                ]),
+                v.description('The period in which this can be rented for.'),
+              ),
+              price: v.partial(
+                v.object({
+                  AUD: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in AUD.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  CAD: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in CAD.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  CHF: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in CHF.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  DKK: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in DKK.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  EUR: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in EUR.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  GBP: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in GBP.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  JPY: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in JPY.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  KRW: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in KRW.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  NOK: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in NOK.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  PLN: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in PLN.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  SEK: v.pipe(
+                    v.number(),
+                    v.description('The rental price of this video in SEK.'),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                  USD: v.pipe(
+                    v.number(),
+                    v.description(
+                      'The rental price of this video in USD when `type` is `film`, or the rental price of the entire collection in USD when `type` is `series`.',
+                    ),
+                    v.metadata({ examples: [0.99] }),
+                  ),
+                }),
+              ),
+            }),
+          ),
+        ),
+        subscription: v.optional(
+          v.partial(
+            v.object({
+              monthly: v.partial(
+                v.object({
+                  active: v.pipe(
+                    v.boolean(),
+                    v.description(
+                      'Whether monthly subscription is active. *Required if `rent.active` and `buy.active` are false.',
+                    ),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  price: v.partial(
+                    v.object({
+                      USD: v.pipe(
+                        v.number(),
+                        v.description(
+                          'The monthly subscription price in USD. *Required if `subscription.active` is true.',
+                        ),
+                        v.metadata({ examples: [9.99] }),
+                      ),
+                    }),
+                  ),
+                }),
+              ),
+            }),
+          ),
+        ),
+        type: v.pipe(v.picklist(['film', 'series']), v.description('The type of On Demand page.')),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/ondemand/purchases',
+    describeRoute({
+      operationId: 'get_vod_purchases',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.ondemand.page+json': {
+              schema: resolver(v.array(OnDemandPageSchema)),
+            },
+          },
+          description: 'The purchases and rentals were returned.',
+        },
+        '403': {
+          content: {
+            'application/vnd.vimeo.ondemand.page+json': { schema: resolver(LegacyErrorSchema) },
+          },
+          description:
+            "The authenticated user can't view the purchases and rentals for another user's account.",
+        },
+      },
+      security: [{ oauth2: ['purchased'] }],
+      summary: 'Get all the On Demand purchases and rentals that a user has made',
+      tags: ['On Demand\\Purchases and Rentals'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.picklist([
+            'all',
+            'expiring_soon',
+            'film',
+            'important',
+            'purchased',
+            'rented',
+            'series',
+            'subscription',
+            'unwatched',
+            'watched',
+          ]),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          sort: v.picklist([
+            'added',
+            'alphabetical',
+            'date',
+            'name',
+            'purchase_time',
+            'rating',
+            'release_date',
+          ]),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/ondemand/purchases/:ondemand_id',
+    describeRoute({
+      operationId: 'check_if_vod_was_purchased_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.ondemand.page+json': { schema: resolver(OnDemandPageSchema) },
+          },
+          description: 'You have purchased the On Demand page.',
+        },
+        '403': {
+          content: {
+            'application/vnd.vimeo.ondemand.page+json': { schema: resolver(LegacyErrorSchema) },
+          },
+          description: "The requested user isn't the same as the authenticated user.",
+        },
+        '404': {
+          content: {
+            'application/vnd.vimeo.ondemand.page+json': { schema: resolver(LegacyErrorSchema) },
+          },
+          description: 'No such user or On Demand page exists.',
+        },
+      },
+      security: [{ oauth2: ['purchased'] }],
+      summary: 'Check if a user has made a purchase or rental from an On Demand page',
+      tags: ['On Demand\\Purchases and Rentals'],
+    }),
+    validator(
+      'param',
+      v.object({
+        ondemand_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [61326] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/pictures',
+    describeRoute({
+      operationId: 'get_pictures_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.picture+json': { schema: resolver(v.array(PictureSchema)) },
+          },
+          description: 'The pictures were returned.',
+        },
+      },
+      summary: 'Get all the pictures that belong to a user',
+      tags: ['Users\\Pictures'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/pictures',
+    describeRoute({
+      operationId: 'create_picture_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.picture+json': { schema: resolver(PictureSchema) } },
+          description: 'The user picture was created.',
+        },
+      },
+      security: [{ oauth2: ['upload'] }],
+      summary: 'Add a user picture',
+      tags: ['Users\\Pictures'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/pictures/:portraitset_id',
+    describeRoute({
+      operationId: 'get_picture_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.picture+json': { schema: resolver(PictureSchema) } },
+          description: 'The picture was returned.',
+        },
+      },
+      summary: 'Get a specific user picture',
+      tags: ['Users\\Pictures'],
+    }),
+    validator(
+      'param',
+      v.object({
+        portraitset_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/pictures/:portraitset_id',
+    describeRoute({
+      operationId: 'delete_picture_alt1',
+      responses: { '204': { description: 'The picture was deleted.' } },
+      security: [{ oauth2: ['delete'] }],
+      summary: 'Delete a user picture',
+      tags: ['Users\\Pictures'],
+    }),
+    validator(
+      'param',
+      v.object({
+        portraitset_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/me/pictures/:portraitset_id',
+    describeRoute({
+      operationId: 'edit_picture_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.picture+json': { schema: resolver(PictureSchema) } },
+          description: 'The picture was edited.',
+        },
+      },
+      security: [{ oauth2: ['edit'] }],
+      summary: 'Edit a user picture',
+      tags: ['Users\\Pictures'],
+    }),
+    validator(
+      'param',
+      v.object({
+        portraitset_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+      }),
+    ),
+    validator(
+      'json',
+      v.partial(
+        v.object({
+          active: v.pipe(
+            v.boolean(),
+            v.description("Whether the picture is the user's active portrait."),
+            v.metadata({ examples: ['true'] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/portfolios',
+    describeRoute({
+      operationId: 'get_portfolios_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.portfolio+json': { schema: resolver(v.array(PortfolioSchema)) },
+          },
+          description: 'The portfolios were returned.',
+        },
+      },
+      summary: 'Get all the portfolios that belong to a user',
+      tags: ['Portfolios\\Essentials'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'date']),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/portfolios/:portfolio_id',
+    describeRoute({
+      operationId: 'get_portfolio_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.portfolio+json': { schema: resolver(PortfolioSchema) },
+          },
+          description: 'The portfolio was returned.',
+        },
+      },
+      summary: 'Get a specific portfolio',
+      tags: ['Portfolios\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        portfolio_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/portfolios/:portfolio_id/videos',
+    describeRoute({
+      operationId: 'get_portfolio_videos_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.video+json': { schema: resolver(v.array(VideoSchema)) },
+          },
+          description: 'The videos were returned.',
+        },
+      },
+      summary: 'Get all the videos in a portfolio',
+      tags: ['Portfolios\\Videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        portfolio_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+      }),
+    ),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          containing_uri: v.pipe(v.string(), v.metadata({ examples: ['/videos/258684937'] })),
+          filter: v.literal('embeddable'),
+          filter_embeddable: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.metadata({ examples: ['true'] }),
+          ),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          sort: v.picklist([
+            'alphabetical',
+            'comments',
+            'date',
+            'default',
+            'likes',
+            'manual',
+            'plays',
+          ]),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/portfolios/:portfolio_id/videos/:video_id',
+    describeRoute({
+      operationId: 'get_portfolio_video_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.video+json': { schema: resolver(VideoSchema) } },
+          description: 'The video was returned.',
+        },
+      },
+      summary: 'Get a specific video in a portfolio',
+      tags: ['Portfolios\\Videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        portfolio_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [258684937] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/portfolios/:portfolio_id/videos/:video_id',
+    describeRoute({
+      operationId: 'add_video_to_portfolio_alt1',
+      responses: {
+        '204': { description: 'The video was added.' },
+        '404': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: "The portfolio wasn't found, or the video wasn't found.",
+        },
+      },
+      security: [{ oauth2: ['edit'] }],
+      summary: 'Add a video to a portfolio',
+      tags: ['Portfolios\\Videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        portfolio_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [258684937] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/portfolios/:portfolio_id/videos/:video_id',
+    describeRoute({
+      operationId: 'delete_video_from_portfolio_alt1',
+      responses: {
+        '204': { description: 'The video was deleted.' },
+        '404': {
+          content: { 'application/json': { schema: resolver(LegacyErrorSchema) } },
+          description: "The portfolio wasn't found, or the video wasn't found.",
+        },
+      },
+      security: [{ oauth2: ['edit'] }],
+      summary: 'Remove a video from a portfolio',
+      tags: ['Portfolios\\Videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        portfolio_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [258684937] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/presets',
+    describeRoute({
+      operationId: 'get_embed_presets_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.preset+json': { schema: resolver(v.array(PresetsSchema)) },
+          },
+          description: 'The embed presets were returned.',
+        },
+      },
+      summary: 'Get all the embed presets that a user has created',
+      tags: ['Embed Presets\\Essentials'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/presets/:preset_id',
+    describeRoute({
+      operationId: 'get_embed_preset_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.preset+json': { schema: resolver(PresetsSchema) } },
+          description: 'The embed preset was returned.',
+        },
+      },
+      summary: 'Get a specific embed preset',
+      tags: ['Embed Presets\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        preset_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/me/presets/:preset_id',
+    describeRoute({
+      operationId: 'edit_embed_preset_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.preset+json': { schema: resolver(PresetsSchema) } },
+          description: 'The embed preset was edited.',
+        },
+        '400': {
+          content: { 'application/vnd.vimeo.preset+json': { schema: resolver(LegacyErrorSchema) } },
+          description: 'The outro type is invalid.',
+        },
+        '404': {
+          content: { 'application/vnd.vimeo.preset+json': { schema: resolver(LegacyErrorSchema) } },
+          description:
+            "* The preset doesn't exist.\n* The authenticated user doesn't own the preset.",
+        },
+      },
+      summary: 'Edit an embed preset',
+      tags: ['Embed Presets\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        preset_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+      }),
+    ),
+    validator(
+      'json',
+      v.partial(
+        v.object({ outro: v.pipe(v.literal('nothing'), v.description('Disable the outro.')) }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/presets/:preset_id/videos',
+    describeRoute({
+      operationId: 'get_embed_preset_videos_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.video+json': { schema: resolver(v.array(VideoSchema)) },
+          },
+          description: 'The videos were returned.',
+        },
+      },
+      summary: 'Get all the videos that have been added to an embed preset',
+      tags: ['Embed Presets\\Videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        preset_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+      }),
+    ),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/projects',
+    describeRoute({
+      description: 'This method gets all the projects that belong to the specified user.',
+      operationId: 'get_projects_alt1',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(ProjectSchema)) } },
+          description: 'The projects were returned.',
+        },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 8000: The user credentials are invalid.',
+        },
+      },
+      security: [{ oauth2: ['private'] }],
+      summary: 'Get all the projects that belong to a user',
+      tags: ['Projects\\Essentials'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          sort: v.picklist(['date', 'default', 'modified_time', 'name']),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/projects',
+    describeRoute({
+      description: 'This method creates a new project for the specified user.',
+      operationId: 'create_project_alt1',
+      responses: {
+        '201': {
+          content: { 'application/json': { schema: resolver(ProjectSchema) } },
+          description: 'The project was created.',
+        },
+        '400': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description:
+            '* Error code 2205: The input is empty.\n* Error code 2204: The input is invalid.',
+        },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 8000: The user credentials are invalid.',
+        },
+        '403': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: "Error code 3200: The authenticated user can't create projects.",
+        },
+      },
+      security: [{ oauth2: ['create'] }],
+      summary: 'Create a project',
+      tags: ['Projects\\Essentials'],
+    }),
+    validator(
+      'json',
+      v.object({
+        name: v.pipe(
+          v.string(),
+          v.description('The name of the project.'),
+          v.metadata({ examples: ['Rough cuts'] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/projects/:project_id',
+    describeRoute({
+      description: 'This method gets a single project that belongs to the specified user.',
+      operationId: 'get_project_alt1',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ProjectSchema) } },
+          description: 'The project was returned.',
+        },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 8000: The user credentials are invalid.',
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 5000: No such project exists.',
+        },
+      },
+      security: [{ oauth2: ['private'] }],
+      summary: 'Get a specific project',
+      tags: ['Projects\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        project_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/projects/:project_id',
+    describeRoute({
+      description: 'This method deletes a project and optionally also the videos that it contains.',
+      operationId: 'delete_project_alt1',
+      responses: {
+        '204': { description: 'The project was deleted.' },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 8000: The user credentials are invalid.',
+        },
+        '403': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: "Error code 3200: The authenticated user can't delete the project.",
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 5000: No such project exists.',
+        },
+      },
+      security: [{ oauth2: ['delete'] }],
+      summary: 'Delete a project',
+      tags: ['Projects\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        project_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+      }),
+    ),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          should_delete_clips: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.metadata({ examples: ['true'] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .patch(
+    '/me/projects/:project_id',
+    describeRoute({
+      description: 'This method edits an existing project.',
+      operationId: 'edit_project_alt1',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(ProjectSchema) } },
+          description: 'The project was edited.',
+        },
+        '400': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description:
+            '* Error code 2204: The input is invalid.\n* Error code 2205: The input is empty.',
+        },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 8000: The user credentials are invalid.',
+        },
+        '403': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: "Error code 3200: The authenticated user can't edit the project.",
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 5000: No such project exists.',
+        },
+      },
+      security: [{ oauth2: ['edit'] }],
+      summary: 'Edit a project',
+      tags: ['Projects\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        project_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+      }),
+    ),
+    validator(
+      'json',
+      v.object({
+        name: v.pipe(
+          v.string(),
+          v.description('The name of the project.'),
+          v.metadata({ examples: ['Rough cuts'] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/projects/:project_id/videos',
+    describeRoute({
+      description: 'This method gets all the videos that belong to the specified project.',
+      operationId: 'get_project_videos_alt1',
+      responses: {
+        '200': {
+          content: { 'application/json': { schema: resolver(v.array(VideoSchema)) } },
+          description: 'The videos were returned.',
+        },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 8000: The user credentials are invalid.',
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 5000: No such project exists.',
+        },
+      },
+      security: [{ oauth2: ['private'] }],
+      summary: 'Get all the videos in a project',
+      tags: ['Projects\\Videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        project_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+      }),
+    ),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          sort: v.picklist([
+            'alphabetical',
+            'date',
+            'default',
+            'duration',
+            'last_user_action_event_date',
+          ]),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/projects/:project_id/videos',
+    describeRoute({
+      description: 'This method adds multiple videos to the specified project.',
+      operationId: 'add_videos_to_project_alt1',
+      responses: {
+        '204': { description: 'The videos were added.' },
+        '400': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 2204: The input is invalid.',
+        },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 8000: The user credentials are invalid.',
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 5000: No such project or video exists.',
+        },
+      },
+      security: [{ oauth2: ['interact'] }],
+      summary: 'Add a list of videos to a project',
+      tags: ['Projects\\Videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        project_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+      }),
+    ),
+    validator(
+      'query',
+      v.object({
+        uris: v.pipe(v.string(), v.metadata({ examples: ['/videos/258684937,/videos/273576296'] })),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/projects/:project_id/videos',
+    describeRoute({
+      description: 'This method removed multiple videos from the specified project.',
+      operationId: 'remove_videos_from_project_alt1',
+      responses: {
+        '204': { description: 'The videos were removed.' },
+        '400': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 2204: The input is invalid.',
+        },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 8000: The user credentials are invalid.',
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 5000: No such project exists.',
+        },
+      },
+      security: [{ oauth2: ['interact'] }],
+      summary: 'Remove a list of videos from a project',
+      tags: ['Projects\\Videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        project_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+      }),
+    ),
+    validator(
+      'query',
+      v.object({
+        should_delete_clips: v.optional(
+          v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.metadata({ examples: ['false'] }),
+          ),
+        ),
+        uris: v.pipe(v.string(), v.metadata({ examples: ['/videos/258684937,/videos/273576296'] })),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/projects/:project_id/videos/:video_id',
+    describeRoute({
+      description: 'This method adds a single video to the specified project.',
+      operationId: 'add_video_to_project_alt1',
+      responses: {
+        '204': { description: 'The video was added.' },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 5000: No such user, project, or video exists.',
+        },
+      },
+      security: [{ oauth2: ['interact'] }],
+      summary: 'Add a specific video to a project',
+      tags: ['Projects\\Videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        project_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [258684937] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/projects/:project_id/videos/:video_id',
+    describeRoute({
+      description: 'This method removes a single video from the specified project.',
+      operationId: 'remove_video_from_project_alt1',
+      responses: {
+        '204': { description: 'The video was removed.' },
+        '400': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 2204: The input is invalid.',
+        },
+        '401': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 8000: The user credentials are invalid.',
+        },
+        '404': {
+          content: { 'application/json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 5000: No such video exists in the project.',
+        },
+      },
+      security: [{ oauth2: ['delete'] }],
+      summary: 'Remove a specific video from a project',
+      tags: ['Projects\\Videos'],
+    }),
+    validator(
+      'param',
+      v.object({
+        project_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [12345] }),
+        ),
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [258684937] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/videos',
+    describeRoute({
+      operationId: 'get_videos_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.video+json': { schema: resolver(v.array(VideoSchema)) },
+          },
+          description: 'The videos were returned.',
+        },
+        '304': {
+          description:
+            "This user hasn't created any videos since the given `If-Modified-Since` header.",
+        },
+      },
+      summary: 'Get all the videos that a user has uploaded',
+      tags: ['Videos\\Essentials'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          containing_uri: v.pipe(v.string(), v.metadata({ examples: ['/videos/258684937'] })),
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.picklist(['app_only', 'embeddable', 'featured', 'playable']),
+          filter_embeddable: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.metadata({ examples: ['true'] }),
+          ),
+          filter_playable: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.metadata({ examples: ['true'] }),
+          ),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist([
+            'alphabetical',
+            'comments',
+            'date',
+            'default',
+            'duration',
+            'last_user_action_event_date',
+            'likes',
+            'modified_time',
+            'plays',
+          ]),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/me/videos',
+    describeRoute({
+      description:
+        'Begin the video upload process. For more information, see our [upload documentation](https://developer.vimeo.com/api/upload/videos).',
+      operationId: 'upload_video_alt1',
+      responses: {
+        '201': {
+          content: { 'application/vnd.vimeo.video+json': { schema: resolver(VideoSchema) } },
+          description: 'The upload procedure has begun.',
+        },
+        '400': {
+          content: { 'application/vnd.vimeo.video+json': { schema: resolver(ErrorSchema) } },
+          description:
+            "* Error code 2205: The body of the request isn't formatted properly.\n* Error code 2204: The request contains invalid parameters.\n* Error code 2204: The request contains invalid body parameters.\n* Error code 2230: The upload type is invalid.\n* Error code 3116: If a `type` payload parameter was supplied instead of `upload.approach`.",
+        },
+        '401': {
+          content: { 'application/vnd.vimeo.video+json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 8002: No user is associated with the authentication token.',
+        },
+        '403': {
+          content: { 'application/vnd.vimeo.video+json': { schema: resolver(ErrorSchema) } },
+          description:
+            "* Error code 4102: The user's allotted quota has been reached.\n* Error code 4101: The user's maximum disk space has been reached.",
+        },
+        '500': {
+          content: { 'application/vnd.vimeo.video+json': { schema: resolver(ErrorSchema) } },
+          description: 'Error code 4003: There is a problem initiating the upload.',
+        },
+      },
+      summary: 'Upload a video',
+      tags: ['Videos\\Upload'],
+    }),
+    validator(
+      'json',
+      v.object({
+        content_rating: v.optional(
+          v.pipe(
+            v.array(v.string()),
+            v.description(
+              'A list of values describing the content in this video. Find the full list in the [/contentratings](https://developer.vimeo.com/api/endpoints/videos#GET/contentratings) endpoint.',
+            ),
+          ),
+        ),
+        description: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('The description of the video.'),
+            v.metadata({ examples: ['A celebration of 10 years of Staff Picks.'] }),
+          ),
+        ),
+        embed: v.optional(
+          v.partial(
+            v.object({
+              buttons: v.partial(
+                v.object({
+                  embed: v.pipe(
+                    v.boolean(),
+                    v.description('Show or hide the Embed button.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  fullscreen: v.pipe(
+                    v.boolean(),
+                    v.description('Show or hide the Fullscreen button.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  hd: v.pipe(
+                    v.boolean(),
+                    v.description('Show or hide the HD button.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  like: v.pipe(
+                    v.boolean(),
+                    v.description('Show or hide the Like button.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  scaling: v.pipe(
+                    v.boolean(),
+                    v.description(
+                      'Show or hide the Scaling button (shown only in Fullscreen mode).',
+                    ),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  share: v.pipe(
+                    v.boolean(),
+                    v.description('Show or hide the Share button.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                  watchlater: v.pipe(
+                    v.boolean(),
+                    v.description('Show or hide the Watch Later button.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                }),
+              ),
+              color: v.pipe(
+                v.string(),
+                v.description('The main color of the embed player.'),
+                v.metadata({ examples: ['#1ab7ea'] }),
+              ),
+              logos: v.partial(
+                v.object({
+                  custom: v.partial(
+                    v.object({
+                      active: v.pipe(
+                        v.boolean(),
+                        v.description('Show or hide your custom logo.'),
+                        v.metadata({ examples: ['true'] }),
+                      ),
+                      link: v.pipe(
+                        v.string(),
+                        v.description('The URL that loads when the user clicks your custom logo.'),
+                        v.metadata({ examples: ['https://example.com'] }),
+                      ),
+                      sticky: v.pipe(
+                        v.boolean(),
+                        v.description(
+                          'Whether always to show the custom logo or to hide it after time with the rest of the UI.',
+                        ),
+                        v.metadata({ examples: ['true'] }),
+                      ),
+                    }),
+                  ),
+                  vimeo: v.pipe(
+                    v.boolean(),
+                    v.description('Show or hide the Vimeo logo.'),
+                    v.metadata({ examples: ['true'] }),
+                  ),
+                }),
+              ),
+              playbar: v.pipe(
+                v.boolean(),
+                v.description('Show or hide the playbar.'),
+                v.metadata({ examples: ['true'] }),
+              ),
+              title: v.partial(
+                v.object({
+                  name: v.pipe(
+                    v.picklist(['hide', 'show', 'user']),
+                    v.description(
+                      'Show or hide the video title, or enable the user to determine whether the video title appears.',
+                    ),
+                  ),
+                  owner: v.pipe(
+                    v.picklist(['hide', 'show', 'user']),
+                    v.description(
+                      'Show or hide the owner information, or enable the user to determine whether the owner information appears.',
+                    ),
+                  ),
+                  portrait: v.pipe(
+                    v.picklist(['hide', 'show', 'user']),
+                    v.description(
+                      'Show or hide the owner portrait, or enable the user to determine whether the owner portrait appears.',
+                    ),
+                  ),
+                }),
+              ),
+              volume: v.pipe(
+                v.boolean(),
+                v.description('Show or hide the volume selector.'),
+                v.metadata({ examples: ['true'] }),
+              ),
+            }),
+          ),
+        ),
+        license: v.optional(
+          v.pipe(
+            v.picklist(['by', 'by-nc', 'by-nc-nd', 'by-nc-sa', 'by-nd', 'by-sa', 'cc0']),
+            v.description('The Creative Commons license.'),
+          ),
+        ),
+        locale: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              "The video's default language. For a full list of valid languages, use the [/languages?filter=texttracks](https://developer.vimeo.com/api/endpoints/videos#GET/languages) endpoint.",
+            ),
+            v.metadata({ examples: ['en_US'] }),
+          ),
+        ),
+        name: v.optional(
+          v.pipe(
+            v.string(),
+            v.description('The title of the video.'),
+            v.metadata({ examples: ['Celebrating 10 Years of Staff Picks'] }),
+          ),
+        ),
+        password: v.optional(
+          v.pipe(
+            v.string(),
+            v.description(
+              'The password. When you set `privacy.view` to `password`, you must provide the password as an additional parameter.',
+            ),
+            v.metadata({ examples: ['hunter1'] }),
+          ),
+        ),
+        privacy: v.optional(
+          v.partial(
+            v.object({
+              add: v.pipe(
+                v.boolean(),
+                v.description('Whether a user can add the video to an album, channel, or group.'),
+                v.metadata({ examples: ['true'] }),
+              ),
+              comments: v.pipe(
+                v.picklist(['anybody', 'contacts', 'nobody']),
+                v.description('The privacy level required to comment on the video.'),
+              ),
+              download: v.pipe(
+                v.boolean(),
+                v.description(
+                  'Whether a user can download the video. Not available to users with a Basic membership',
+                ),
+                v.metadata({ examples: ['true'] }),
+              ),
+              embed: v.pipe(
+                v.picklist(['private', 'public', 'whitelist']),
+                v.description(
+                  "The video's embed settings. The `whitelist` value enables you to define all valid embed domains. See our [documentation](https://developer.vimeo.com/api/endpoints/videos#/{video_id}/privacy/domains) for details on adding and removing domains.",
+                ),
+              ),
+              view: v.pipe(
+                v.picklist([
+                  'anybody',
+                  'contacts',
+                  'disable',
+                  'nobody',
+                  'password',
+                  'unlisted',
+                  'users',
+                ]),
+                v.description(
+                  "The video's privacy setting. When privacy is `users`, `application/json` is the only valid content type. Basic users can't set privacy to `unlisted`.",
+                ),
+              ),
+            }),
+          ),
+        ),
+        ratings: v.optional(
+          v.partial(
+            v.object({
+              mpaa: v.partial(
+                v.object({
+                  reason: v.pipe(
+                    v.picklist(['at', 'bn', 'n', 'sl', 'ss', 'v']),
+                    v.description(
+                      "The reason for the video's MPAA rating.\n\nOption descriptions:\n * `at` - Adult themes\n * `bn` - Brief nudity\n * `n` - Nudity\n * `sl` - Strong language\n * `ss` - Sexual situations\n * `v` - Violence\n",
+                    ),
+                  ),
+                }),
+              ),
+              tv: v.partial(
+                v.object({
+                  reason: v.pipe(
+                    v.picklist(['d', 'fv', 'l', 'ss', 'v']),
+                    v.description(
+                      "The reason for the video's TV rating.\n\nOption descriptions:\n * `d` - Suggestive dialogue\n * `fv` - Fantasy violence\n * `l` - Language\n * `ss` - Sexual situations\n * `v` - Violence\n",
+                    ),
+                  ),
+                }),
+              ),
+            }),
+          ),
+        ),
+        review_page: v.optional(
+          v.partial(
+            v.object({
+              active: v.pipe(
+                v.boolean(),
+                v.description('Enable or disable video review.'),
+                v.metadata({ examples: ['true'] }),
+              ),
+            }),
+          ),
+        ),
+        spatial: v.optional(
+          v.partial(
+            v.object({
+              director_timeline: v.pipe(
+                v.array(
+                  v.object({
+                    pitch: v.pipe(
+                      v.number(),
+                      v.description('The timeline pitch. This value must be between -90 and 90.'),
+                      v.metadata({ examples: [70] }),
+                    ),
+                    roll: v.optional(v.pipe(v.number(), v.description('The timeline roll.'))),
+                    time_code: v.pipe(
+                      v.number(),
+                      v.description('The 360 director timeline time code.'),
+                      v.metadata({ examples: [5] }),
+                    ),
+                    yaw: v.pipe(
+                      v.number(),
+                      v.description('The timeline yaw. This value must be between 0 and 360.'),
+                      v.metadata({ examples: [125] }),
+                    ),
+                  }),
+                ),
+                v.description('The 360 director timeline.'),
+              ),
+              field_of_view: v.pipe(
+                v.number(),
+                v.description('The 360 field of view: default 50, minimum 30, maximum 90.'),
+                v.metadata({ examples: [50] }),
+              ),
+              projection: v.pipe(
+                v.picklist(['cubical', 'cylindrical', 'dome', 'equirectangular', 'pyramid']),
+                v.description('The 360 spatial projection.'),
+              ),
+              stereo_format: v.pipe(
+                v.picklist(['left-right', 'mono', 'top-bottom']),
+                v.description('The 360 spatial stereo format.'),
+              ),
+            }),
+          ),
+        ),
+        upload: v.object({
+          approach: v.pipe(
+            v.picklist(['post', 'pull', 'streaming', 'tus']),
+            v.description('The upload approach.'),
+          ),
+          link: v.optional(
+            v.pipe(
+              v.string(),
+              v.description(
+                'The public URL at which the video is hosted. The URL must be valid for at least 24 hours. Use this parameter when `approach` is `pull`.',
+              ),
+              v.metadata({ examples: ['https://example.com/video.mp4'] }),
+            ),
+          ),
+          redirect_url: v.optional(
+            v.pipe(
+              v.string(),
+              v.description(
+                "The app's redirect URL. Use this parameter when `approach` is `post`.",
+              ),
+              v.metadata({ examples: ['https://example.com'] }),
+            ),
+          ),
+          size: v.optional(
+            v.pipe(
+              v.string(),
+              v.description('The size in bytes of the video to upload.'),
+              v.metadata({ examples: ['13623861'] }),
+            ),
+          ),
+        }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/videos/:video_id',
+    describeRoute({
+      operationId: 'check_if_user_owns_video_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.video+json': { schema: resolver(VideoSchema) } },
+          description: 'The user owns the video.',
+        },
+        '404': {
+          content: { 'application/vnd.vimeo.video+json': { schema: resolver(LegacyErrorSchema) } },
+          description: "The authenticated user doesn't own the video.",
+        },
+      },
+      summary: 'Check if a user owns a video',
+      tags: ['Videos\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [258684937] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/watched/videos',
+    describeRoute({
+      operationId: 'get_watch_history',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.video+json': { schema: resolver(v.array(VideoSchema)) },
+          },
+          description: 'The videos were returned.',
+        },
+        '403': {
+          content: { 'application/vnd.vimeo.video+json': { schema: resolver(LegacyErrorSchema) } },
+          description: "The user can't view another user's watch history.",
+        },
+      },
+      security: [{ oauth2: ['private'] }],
+      summary: 'Get all the videos that a user has watched',
+      tags: ['Users\\Watch History'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/watched/videos',
+    describeRoute({
+      operationId: 'delete_watch_history',
+      responses: { '204': { description: 'The watch history was deleted.' } },
+      security: [{ oauth2: ['delete'] }],
+      summary: "Delete a user's watch history",
+      tags: ['Users\\Watch History'],
+    }),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/watched/videos/:video_id',
+    describeRoute({
+      operationId: 'delete_from_watch_history',
+      responses: { '204': { description: 'The video was deleted from your watch history.' } },
+      security: [{ oauth2: ['delete'] }],
+      summary: "Delete a specific video from a user's watch history",
+      tags: ['Users\\Watch History'],
+    }),
+    validator(
+      'param',
+      v.object({
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [258684937] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/watchlater',
+    describeRoute({
+      operationId: 'get_watch_later_queue_alt1',
+      responses: {
+        '200': {
+          content: {
+            'application/vnd.vimeo.video+json': { schema: resolver(v.array(VideoSchema)) },
+          },
+          description: 'The videos were returned.',
+        },
+        '304': {
+          description:
+            "The user hasn't added any videos to their Watch Later queue since the given `If-Modified-Since` header.",
+        },
+      },
+      security: [{ oauth2: ['private'] }],
+      summary: "Get all the videos in a user's Watch Later queue",
+      tags: ['Watch Later Queue\\Essentials'],
+    }),
+    validator(
+      'query',
+      v.partial(
+        v.object({
+          direction: v.pipe(v.picklist(['asc', 'desc']), v.metadata({ examples: ['asc'] })),
+          filter: v.literal('embeddable'),
+          filter_embeddable: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
+            v.metadata({ examples: ['true'] }),
+          ),
+          page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [1] }),
+          ),
+          per_page: v.pipe(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.finite(),
+            ),
+            v.metadata({ examples: [10] }),
+          ),
+          query: v.pipe(v.string(), v.metadata({ examples: ['Stop motion'] })),
+          sort: v.picklist(['alphabetical', 'comments', 'date', 'duration', 'likes', 'plays']),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/me/watchlater/:video_id',
+    describeRoute({
+      operationId: 'check_watch_later_queue_alt1',
+      responses: {
+        '200': {
+          content: { 'application/vnd.vimeo.video+json': { schema: resolver(VideoSchema) } },
+          description: "The video appears in the user's Watch Later queue.",
+        },
+        '404': {
+          content: { 'application/vnd.vimeo.video+json': { schema: resolver(LegacyErrorSchema) } },
+          description: "The video doesn't appear in the user's Watch Later queue.",
+        },
+      },
+      security: [{ oauth2: ['private'] }],
+      summary: 'Check if a user has added a specific video to their Watch Later queue',
+      tags: ['Watch Later Queue\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [258684937] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .put(
+    '/me/watchlater/:video_id',
+    describeRoute({
+      operationId: 'add_video_to_watch_later_alt1',
+      responses: { '204': { description: 'The video was added.' } },
+      security: [{ oauth2: ['interact'] }],
+      summary: "Add a video to a user's Watch Later queue",
+      tags: ['Watch Later Queue\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [258684937] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/me/watchlater/:video_id',
+    describeRoute({
+      operationId: 'delete_video_from_watch_later_alt1',
+      responses: { '204': { description: 'The video was deleted.' } },
+      security: [{ oauth2: ['interact'] }],
+      summary: "Remove a video from a user's Watch Later queue",
+      tags: ['Watch Later Queue\\Essentials'],
+    }),
+    validator(
+      'param',
+      v.object({
+        video_id: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.finite(),
+          ),
+          v.metadata({ examples: [258684937] }),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

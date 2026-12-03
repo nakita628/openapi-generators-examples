@@ -1,0 +1,63 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ArnSchema,
+  ArnListSchema,
+  AuthorizationExceptionSchema,
+  FilterSchema,
+  FilterListSchema,
+  FilterNameSchema,
+  FilterValueSchema,
+  FilterValuesSchema,
+  ISO8601DateTimeSchema,
+  ListTokensRequestSchema,
+  ListTokensResponseSchema,
+  MaxSize100Schema,
+  MaxSize3StringListSchema,
+  RateLimitExceededExceptionSchema,
+  ServerInternalExceptionSchema,
+  StringSchema,
+  StringListSchema,
+  TokenDataSchema,
+  TokenListSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwslicensemanagerListtokensModel } from './model'
+
+export const xAmzTargetAwslicensemanagerListtokens = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Arn: ArnSchema,
+    ArnList: ArnListSchema,
+    AuthorizationException: AuthorizationExceptionSchema,
+    Filter: FilterSchema,
+    FilterList: FilterListSchema,
+    FilterName: FilterNameSchema,
+    FilterValue: FilterValueSchema,
+    FilterValues: FilterValuesSchema,
+    ISO8601DateTime: ISO8601DateTimeSchema,
+    ListTokensRequest: ListTokensRequestSchema,
+    ListTokensResponse: ListTokensResponseSchema,
+    MaxSize100: MaxSize100Schema,
+    MaxSize3StringList: MaxSize3StringListSchema,
+    RateLimitExceededException: RateLimitExceededExceptionSchema,
+    ServerInternalException: ServerInternalExceptionSchema,
+    String: StringSchema,
+    StringList: StringListSchema,
+    TokenData: TokenDataSchema,
+    TokenList: TokenListSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AWSLicenseManager.ListTokens', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwslicensemanagerListtokensModel.ListTokensHeaders,
+    body: 'ListTokensRequest',
+    response: {
+      200: 'ListTokensResponse',
+      480: 'ValidationException',
+      481: 'AuthorizationException',
+      482: 'AccessDeniedException',
+      483: 'RateLimitExceededException',
+      484: 'ServerInternalException',
+    },
+    detail: { tags: [], description: 'Lists your tokens.', operationId: 'ListTokens' },
+  })

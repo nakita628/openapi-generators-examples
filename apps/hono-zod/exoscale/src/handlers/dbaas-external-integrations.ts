@@ -1,0 +1,10 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as z from 'zod'
+import { DbaasServiceNameSchema } from '../components'
+
+export const dbaasExternalIntegrationsHandler = new Hono().get(
+  '/dbaas-external-integrations/:service-name',
+  sValidator('param', z.object({ 'service-name': DbaasServiceNameSchema })),
+  (c) => { throw new Error('Not implemented') },
+)

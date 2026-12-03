@@ -1,0 +1,42 @@
+import { initTRPC } from '@trpc/server'
+import { XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201CreateConnectionRouter } from './x-amz-target-com-amazonaws-codestar-connections-code-star-connections20191201-create-connection'
+import { XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201CreateHostRouter } from './x-amz-target-com-amazonaws-codestar-connections-code-star-connections20191201-create-host'
+import { XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201DeleteConnectionRouter } from './x-amz-target-com-amazonaws-codestar-connections-code-star-connections20191201-delete-connection'
+import { XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201DeleteHostRouter } from './x-amz-target-com-amazonaws-codestar-connections-code-star-connections20191201-delete-host'
+import { XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201GetConnectionRouter } from './x-amz-target-com-amazonaws-codestar-connections-code-star-connections20191201-get-connection'
+import { XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201GetHostRouter } from './x-amz-target-com-amazonaws-codestar-connections-code-star-connections20191201-get-host'
+import { XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201ListConnectionsRouter } from './x-amz-target-com-amazonaws-codestar-connections-code-star-connections20191201-list-connections'
+import { XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201ListHostsRouter } from './x-amz-target-com-amazonaws-codestar-connections-code-star-connections20191201-list-hosts'
+import { XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201ListTagsForResourceRouter } from './x-amz-target-com-amazonaws-codestar-connections-code-star-connections20191201-list-tags-for-resource'
+import { XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201TagResourceRouter } from './x-amz-target-com-amazonaws-codestar-connections-code-star-connections20191201-tag-resource'
+import { XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201UntagResourceRouter } from './x-amz-target-com-amazonaws-codestar-connections-code-star-connections20191201-untag-resource'
+import { XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201UpdateHostRouter } from './x-amz-target-com-amazonaws-codestar-connections-code-star-connections20191201-update-host'
+
+const t = initTRPC.create()
+
+export const appRouter = t.router({
+  XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201CreateConnection:
+    XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201CreateConnectionRouter,
+  XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201CreateHost:
+    XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201CreateHostRouter,
+  XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201DeleteConnection:
+    XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201DeleteConnectionRouter,
+  XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201DeleteHost:
+    XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201DeleteHostRouter,
+  XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201GetConnection:
+    XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201GetConnectionRouter,
+  XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201GetHost:
+    XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201GetHostRouter,
+  XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201ListConnections:
+    XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201ListConnectionsRouter,
+  XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201ListHosts:
+    XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201ListHostsRouter,
+  XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201ListTagsForResource:
+    XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201ListTagsForResourceRouter,
+  XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201TagResource:
+    XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201TagResourceRouter,
+  XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201UntagResource:
+    XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201UntagResourceRouter,
+  XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201UpdateHost:
+    XAmzTargetComAmazonawsCodestarConnectionsCodeStarConnections20191201UpdateHostRouter,
+})

@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  AttributePathSchema,
+  ExternalIdSchema,
+  ExternalIdIdentifierSchema,
+  ExternalIdIssuerSchema,
+  ExternalIdsSchema,
+  FilterSchema,
+  FiltersSchema,
+  GroupSchema,
+  GroupDisplayNameSchema,
+  GroupsSchema,
+  IdentityStoreIdSchema,
+  InternalServerExceptionSchema,
+  ListGroupsRequestSchema,
+  ListGroupsResponseSchema,
+  MaxResultsSchema,
+  NextTokenSchema,
+  ResourceIdSchema,
+  ResourceNotFoundExceptionSchema,
+  SensitiveStringTypeSchema,
+  ThrottlingExceptionSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsidentitystoreListgroupsModel } from './model'
+
+export const xAmzTargetAwsidentitystoreListgroups = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    AttributePath: AttributePathSchema,
+    ExternalId: ExternalIdSchema,
+    ExternalIdIdentifier: ExternalIdIdentifierSchema,
+    ExternalIdIssuer: ExternalIdIssuerSchema,
+    ExternalIds: ExternalIdsSchema,
+    Filter: FilterSchema,
+    Filters: FiltersSchema,
+    Group: GroupSchema,
+    GroupDisplayName: GroupDisplayNameSchema,
+    Groups: GroupsSchema,
+    IdentityStoreId: IdentityStoreIdSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ListGroupsRequest: ListGroupsRequestSchema,
+    ListGroupsResponse: ListGroupsResponseSchema,
+    MaxResults: MaxResultsSchema,
+    NextToken: NextTokenSchema,
+    ResourceId: ResourceIdSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    SensitiveStringType: SensitiveStringTypeSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AWSIdentityStore.ListGroups', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetAwsidentitystoreListgroupsModel.ListGroupsQuery,
+    headers: XAmzTargetAwsidentitystoreListgroupsModel.ListGroupsHeaders,
+    body: 'ListGroupsRequest',
+    response: {
+      200: 'ListGroupsResponse',
+      480: 'ResourceNotFoundException',
+      481: 'ThrottlingException',
+      482: 'AccessDeniedException',
+      483: 'InternalServerException',
+      484: 'ValidationException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Lists all groups in the identity store. Returns a paginated list of complete <code>Group</code> objects. Filtering for a <code>Group</code> by the <code>DisplayName</code> attribute is deprecated. Instead, use the <code>GetGroupId</code> API action.',
+      operationId: 'ListGroups',
+    },
+  })

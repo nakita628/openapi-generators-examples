@@ -1,0 +1,42 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import { StyleEntitySchema } from '../components'
+
+export const getStylesPath = os
+  .route({
+    method: 'GET',
+    path: '/styles/{path}',
+    tags: ['styles'],
+    summary: 'Show Style',
+    description: 'Show Style',
+    successDescription: 'The Styles object.',
+  })
+  .input(z.object({ path: z.string() }))
+  .output(StyleEntitySchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteStylesPath = os
+  .route({
+    method: 'DELETE',
+    path: '/styles/{path}',
+    tags: ['styles'],
+    summary: 'Delete Style',
+    description: 'Delete Style',
+    successStatus: 204,
+    successDescription: 'No body.',
+  })
+  .input(z.object({ path: z.string() }))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchStylesPath = os
+  .route({
+    method: 'PATCH',
+    path: '/styles/{path}',
+    tags: ['styles'],
+    summary: 'Update Style',
+    description: 'Update Style',
+    successDescription: 'The Styles object.',
+  })
+  .input(z.object({ path: z.string() }))
+  .output(StyleEntitySchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

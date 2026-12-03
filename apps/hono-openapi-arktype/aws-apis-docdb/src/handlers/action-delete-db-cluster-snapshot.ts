@@ -1,0 +1,89 @@
+import { Hono } from 'hono'
+import { describeRoute, resolver, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  DBClusterSnapshotNotFoundFaultSchema,
+  InvalidDBClusterSnapshotStateFaultSchema,
+  DeleteDBClusterSnapshotResultSchema,
+} from '../components'
+
+export const actionDeleteDbClusterSnapshotHandler = new Hono()
+  .get(
+    '/#Action=DeleteDBClusterSnapshot',
+    describeRoute({
+      operationId: 'GET_DeleteDBClusterSnapshot',
+      description:
+        '<p>Deletes a cluster snapshot. If the snapshot is being copied, the copy operation is terminated.</p> <note> <p>The cluster snapshot must be in the <code>available</code> state to be deleted.</p> </note>',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'text/xml': { schema: resolver(DeleteDBClusterSnapshotResultSchema) } },
+        },
+        '480': {
+          description: 'InvalidDBClusterSnapshotStateFault',
+          content: { 'text/xml': { schema: resolver(InvalidDBClusterSnapshotStateFaultSchema) } },
+        },
+        '481': {
+          description: 'DBClusterSnapshotNotFoundFault',
+          content: { 'text/xml': { schema: resolver(DBClusterSnapshotNotFoundFaultSchema) } },
+        },
+      },
+    }),
+    validator(
+      'query',
+      type({
+        DBClusterSnapshotIdentifier: 'string',
+        Action: "'DeleteDBClusterSnapshot'",
+        Version: "'2014-10-31'",
+      }),
+    ),
+    validator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/#Action=DeleteDBClusterSnapshot',
+    describeRoute({
+      operationId: 'POST_DeleteDBClusterSnapshot',
+      description:
+        '<p>Deletes a cluster snapshot. If the snapshot is being copied, the copy operation is terminated.</p> <note> <p>The cluster snapshot must be in the <code>available</code> state to be deleted.</p> </note>',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'text/xml': { schema: resolver(DeleteDBClusterSnapshotResultSchema) } },
+        },
+        '480': {
+          description: 'InvalidDBClusterSnapshotStateFault',
+          content: { 'text/xml': { schema: resolver(InvalidDBClusterSnapshotStateFaultSchema) } },
+        },
+        '481': {
+          description: 'DBClusterSnapshotNotFoundFault',
+          content: { 'text/xml': { schema: resolver(DBClusterSnapshotNotFoundFaultSchema) } },
+        },
+      },
+    }),
+    validator('query', type({ Action: "'DeleteDBClusterSnapshot'", Version: "'2014-10-31'" })),
+    validator(
+      'header',
+      type({
+        'x-amz-content-sha256?': 'string',
+        'x-amz-date?': 'string',
+        'x-amz-algorithm?': 'string',
+        'x-amz-credential?': 'string',
+        'x-amz-security-token?': 'string',
+        'x-amz-signature?': 'string',
+        'x-amz-signedheaders?': 'string',
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

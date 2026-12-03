@@ -77682,7 +77682,7 @@ export const contract = {
     })
     .input(
       v.object({
-        database_name: v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+        database_name: v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec']),
         table_size: v.optional(v.nullable(v.picklist(['small', 'medium', 'large', 'over_limit']))),
       }),
     )
@@ -91152,7 +91152,7 @@ export const contract = {
       v.object({
         database: v.optional(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
         ),
@@ -91182,7 +91182,7 @@ export const contract = {
         database: v.optional(
           v.pipe(
             v.optional(
-              v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+              v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
               'main',
             ),
             v.description('Database name for which the migration is skipped.'),
@@ -91744,7 +91744,7 @@ export const contract = {
       v.object({
         database: v.optional(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
         ),
@@ -91772,7 +91772,7 @@ export const contract = {
         ),
         database: v.optional(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
         ),
@@ -91800,7 +91800,7 @@ export const contract = {
         database: v.optional(
           v.pipe(
             v.optional(
-              v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+              v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
               'main',
             ),
             v.description('Name of the database.'),
@@ -91830,7 +91830,7 @@ export const contract = {
         database: v.optional(
           v.pipe(
             v.optional(
-              v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+              v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
               'main',
             ),
             v.description('Name of the database.'),
@@ -91860,7 +91860,7 @@ export const contract = {
         ),
         database: v.optional(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
         ),
@@ -91880,7 +91880,7 @@ export const contract = {
       v.object({
         database: v.optional(
           v.optional(
-            v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+            v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
             'main',
           ),
         ),
@@ -91909,7 +91909,7 @@ export const contract = {
         database: v.optional(
           v.pipe(
             v.optional(
-              v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+              v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
               'main',
             ),
             v.description('Name of the database.'),
@@ -91939,7 +91939,7 @@ export const contract = {
         database: v.optional(
           v.pipe(
             v.optional(
-              v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
+              v.nullable(v.picklist(['ci', 'embedding', 'geo', 'main', 'mr_diff', 'pm', 'sec'])),
               'main',
             ),
             v.description('Name of the database.'),

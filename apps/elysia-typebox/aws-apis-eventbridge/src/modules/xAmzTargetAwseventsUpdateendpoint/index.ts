@@ -1,0 +1,70 @@
+import { Elysia } from 'elysia'
+import {
+  ConcurrentModificationExceptionSchema,
+  EndpointArnSchema,
+  EndpointDescriptionSchema,
+  EndpointEventBusSchema,
+  EndpointEventBusListSchema,
+  EndpointIdSchema,
+  EndpointNameSchema,
+  EndpointStateSchema,
+  EndpointUrlSchema,
+  FailoverConfigSchema,
+  HealthCheckSchema,
+  IamRoleArnSchema,
+  InternalExceptionSchema,
+  NonPartnerEventBusArnSchema,
+  PrimarySchema,
+  ReplicationConfigSchema,
+  ReplicationStateSchema,
+  ResourceNotFoundExceptionSchema,
+  RouteSchema,
+  RoutingConfigSchema,
+  SecondarySchema,
+  UpdateEndpointRequestSchema,
+  UpdateEndpointResponseSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwseventsUpdateendpointModel } from './model'
+
+export const xAmzTargetAwseventsUpdateendpoint = new Elysia()
+  .model({
+    ConcurrentModificationException: ConcurrentModificationExceptionSchema,
+    EndpointArn: EndpointArnSchema,
+    EndpointDescription: EndpointDescriptionSchema,
+    EndpointEventBus: EndpointEventBusSchema,
+    EndpointEventBusList: EndpointEventBusListSchema,
+    EndpointId: EndpointIdSchema,
+    EndpointName: EndpointNameSchema,
+    EndpointState: EndpointStateSchema,
+    EndpointUrl: EndpointUrlSchema,
+    FailoverConfig: FailoverConfigSchema,
+    HealthCheck: HealthCheckSchema,
+    IamRoleArn: IamRoleArnSchema,
+    InternalException: InternalExceptionSchema,
+    NonPartnerEventBusArn: NonPartnerEventBusArnSchema,
+    Primary: PrimarySchema,
+    ReplicationConfig: ReplicationConfigSchema,
+    ReplicationState: ReplicationStateSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Route: RouteSchema,
+    RoutingConfig: RoutingConfigSchema,
+    Secondary: SecondarySchema,
+    UpdateEndpointRequest: UpdateEndpointRequestSchema,
+    UpdateEndpointResponse: UpdateEndpointResponseSchema,
+  })
+  .post('/#X-Amz-Target=AWSEvents.UpdateEndpoint', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwseventsUpdateendpointModel.UpdateEndpointHeaders,
+    body: 'UpdateEndpointRequest',
+    response: {
+      200: 'UpdateEndpointResponse',
+      480: 'ResourceNotFoundException',
+      481: 'ConcurrentModificationException',
+      482: 'InternalException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Update an existing endpoint. For more information about global endpoints, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html">Making applications Regional-fault tolerant with global endpoints and event replication</a> in the Amazon EventBridge User Guide..',
+      operationId: 'UpdateEndpoint',
+    },
+  })

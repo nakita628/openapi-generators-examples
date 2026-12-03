@@ -1,0 +1,66 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ActionSchema,
+  BlockOverrideDnsTypeSchema,
+  BlockOverrideDomainSchema,
+  BlockOverrideTtlSchema,
+  BlockResponseSchema,
+  ConflictExceptionSchema,
+  CreatorRequestIdSchema,
+  FirewallRuleSchema,
+  InternalServiceErrorExceptionSchema,
+  NameSchema,
+  PrioritySchema,
+  ResourceIdSchema,
+  ResourceNotFoundExceptionSchema,
+  Rfc3339TimeStringSchema,
+  ThrottlingExceptionSchema,
+  UnsignedSchema,
+  UpdateFirewallRuleRequestSchema,
+  UpdateFirewallRuleResponseSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetRoute53resolverUpdatefirewallruleModel } from './model'
+
+export const xAmzTargetRoute53resolverUpdatefirewallrule = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Action: ActionSchema,
+    BlockOverrideDnsType: BlockOverrideDnsTypeSchema,
+    BlockOverrideDomain: BlockOverrideDomainSchema,
+    BlockOverrideTtl: BlockOverrideTtlSchema,
+    BlockResponse: BlockResponseSchema,
+    ConflictException: ConflictExceptionSchema,
+    CreatorRequestId: CreatorRequestIdSchema,
+    FirewallRule: FirewallRuleSchema,
+    InternalServiceErrorException: InternalServiceErrorExceptionSchema,
+    Name: NameSchema,
+    Priority: PrioritySchema,
+    ResourceId: ResourceIdSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Rfc3339TimeString: Rfc3339TimeStringSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Unsigned: UnsignedSchema,
+    UpdateFirewallRuleRequest: UpdateFirewallRuleRequestSchema,
+    UpdateFirewallRuleResponse: UpdateFirewallRuleResponseSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=Route53Resolver.UpdateFirewallRule', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetRoute53resolverUpdatefirewallruleModel.UpdateFirewallRuleHeaders,
+    body: 'UpdateFirewallRuleRequest',
+    response: {
+      200: 'UpdateFirewallRuleResponse',
+      480: 'ResourceNotFoundException',
+      481: 'ValidationException',
+      482: 'ConflictException',
+      483: 'AccessDeniedException',
+      484: 'InternalServiceErrorException',
+      485: 'ThrottlingException',
+    },
+    detail: {
+      tags: [],
+      description: 'Updates the specified firewall rule. ',
+      operationId: 'UpdateFirewallRule',
+    },
+  })

@@ -1,0 +1,18364 @@
+import * as v from 'valibot'
+
+export const AssociateCertificateResponseSchema = v.partial(v.object({}))
+
+export type AssociateCertificateResponseSchema = v.InferOutput<
+  typeof AssociateCertificateResponseSchema
+>
+
+export const BadRequestExceptionSchema = v.any()
+
+export type BadRequestExceptionSchema = v.InferOutput<typeof BadRequestExceptionSchema>
+
+export const InternalServerErrorExceptionSchema = v.any()
+
+export type InternalServerErrorExceptionSchema = v.InferOutput<
+  typeof InternalServerErrorExceptionSchema
+>
+
+export const ForbiddenExceptionSchema = v.any()
+
+export type ForbiddenExceptionSchema = v.InferOutput<typeof ForbiddenExceptionSchema>
+
+export const NotFoundExceptionSchema = v.any()
+
+export type NotFoundExceptionSchema = v.InferOutput<typeof NotFoundExceptionSchema>
+
+export const TooManyRequestsExceptionSchema = v.any()
+
+export type TooManyRequestsExceptionSchema = v.InferOutput<typeof TooManyRequestsExceptionSchema>
+
+export const ConflictExceptionSchema = v.any()
+
+export type ConflictExceptionSchema = v.InferOutput<typeof ConflictExceptionSchema>
+
+export const CancelJobResponseSchema = v.partial(v.object({}))
+
+export type CancelJobResponseSchema = v.InferOutput<typeof CancelJobResponseSchema>
+
+export const AccelerationModeSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED', 'PREFERRED']),
+  v.description(
+    "Specify whether the service runs your job with accelerated transcoding. Choose DISABLED if you don't want accelerated transcoding. Choose ENABLED if you want your job to run with accelerated transcoding and to fail if your input files or your job settings aren't compatible with accelerated transcoding. Choose PREFERRED if you want your job to run with accelerated transcoding if the job is compatible with the feature and to run at standard speed if it's not.",
+  ),
+)
+
+export type AccelerationModeSchema = v.InferOutput<typeof AccelerationModeSchema>
+
+export const AccelerationSettingsSchema = v.pipe(
+  v.object({
+    Mode: v.intersect([
+      AccelerationModeSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Specify the conditions when the service will run your job with accelerated transcoding.',
+        ),
+      ),
+    ]),
+  }),
+  v.description(
+    'Accelerated transcoding can significantly speed up jobs with long, visually complex content.',
+  ),
+)
+
+export type AccelerationSettingsSchema = v.InferOutput<typeof AccelerationSettingsSchema>
+
+export const AccelerationStatusSchema = v.pipe(
+  v.picklist(['NOT_APPLICABLE', 'IN_PROGRESS', 'ACCELERATED', 'NOT_ACCELERATED']),
+  v.description(
+    "Describes whether the current job is running with accelerated transcoding. For jobs that have Acceleration (AccelerationMode) set to DISABLED, AccelerationStatus is always NOT_APPLICABLE. For jobs that have Acceleration (AccelerationMode) set to ENABLED or PREFERRED, AccelerationStatus is one of the other states. AccelerationStatus is IN_PROGRESS initially, while the service determines whether the input files and job settings are compatible with accelerated transcoding. If they are, AcclerationStatus is ACCELERATED. If your input files and job settings aren't compatible with accelerated transcoding, the service either fails your job or runs it without accelerated transcoding, depending on how you set Acceleration (AccelerationMode). When the service runs your job without accelerated transcoding, AccelerationStatus is NOT_ACCELERATED.",
+  ),
+)
+
+export type AccelerationStatusSchema = v.InferOutput<typeof AccelerationStatusSchema>
+
+export const StringSchema = v.string()
+
+export type StringSchema = v.InferOutput<typeof StringSchema>
+
+export const BillingTagsSourceSchema = v.pipe(
+  v.picklist(['QUEUE', 'PRESET', 'JOB_TEMPLATE', 'JOB']),
+  v.description(
+    'The tag type that AWS Billing and Cost Management will use to sort your AWS Elemental MediaConvert costs on any billing report that you set up.',
+  ),
+)
+
+export type BillingTagsSourceSchema = v.InferOutput<typeof BillingTagsSourceSchema>
+
+export const TimestampUnixSchema = v.pipe(
+  v.string(),
+  v.regex(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ),
+)
+
+export type TimestampUnixSchema = v.InferOutput<typeof TimestampUnixSchema>
+
+export const JobPhaseSchema = v.pipe(
+  v.picklist(['PROBING', 'TRANSCODING', 'UPLOADING']),
+  v.description("A job's phase can be PROBING, TRANSCODING OR UPLOADING"),
+)
+
+export type JobPhaseSchema = v.InferOutput<typeof JobPhaseSchema>
+
+export const IntegerSchema = v.pipe(v.number(), v.integer())
+
+export type IntegerSchema = v.InferOutput<typeof IntegerSchema>
+
+export const IntegerMinNegative50Max50Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(-50),
+  v.maxValue(50),
+)
+
+export type IntegerMinNegative50Max50Schema = v.InferOutput<typeof IntegerMinNegative50Max50Schema>
+
+export const HopDestinationSchema = v.pipe(
+  v.partial(
+    v.object({
+      Priority: v.intersect([
+        IntegerMinNegative50Max50Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optional. When you set up a job to use queue hopping, you can specify a different relative priority for the job in the destination queue. If you don't specify, the relative priority will remain the same as in the previous queue.",
+          ),
+        ),
+      ]),
+      Queue: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optional unless the job is submitted on the default queue. When you set up a job to use queue hopping, you can specify a destination queue. This queue cannot be the original queue to which the job is submitted. If the original queue isn't the default queue and you don't specify the destination queue, the job will move to the default queue.",
+          ),
+        ),
+      ]),
+      WaitMinutes: v.intersect([
+        IntegerSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required for setting up a job to use queue hopping. Minimum wait time in minutes until the job can hop to the destination queue. Valid range is 1 to 4320 minutes, inclusive.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Optional. Configuration for a destination queue to which the job can hop once a customer-defined minimum wait time has passed.',
+  ),
+)
+
+export type HopDestinationSchema = v.InferOutput<typeof HopDestinationSchema>
+
+export const ListOfHopDestinationSchema = v.array(HopDestinationSchema)
+
+export type ListOfHopDestinationSchema = v.InferOutput<typeof ListOfHopDestinationSchema>
+
+export const ListOfStringSchema = v.array(StringSchema)
+
+export type ListOfStringSchema = v.InferOutput<typeof ListOfStringSchema>
+
+export const JobMessagesSchema = v.pipe(
+  v.partial(
+    v.object({
+      Info: v.intersect([
+        ListOfStringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "List of messages that are informational only and don't indicate a problem with your job.",
+          ),
+        ),
+      ]),
+      Warning: v.intersect([
+        ListOfStringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'List of messages that warn about conditions that might cause your job not to run or to fail.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Provides messages from the service about jobs that you have already successfully submitted.',
+  ),
+)
+
+export type JobMessagesSchema = v.InferOutput<typeof JobMessagesSchema>
+
+export const VideoDetailSchema = v.pipe(
+  v.partial(
+    v.object({
+      HeightInPx: v.intersect([
+        IntegerSchema,
+        v.pipe(v.any(), v.description('Height in pixels for the output')),
+      ]),
+      WidthInPx: v.intersect([
+        IntegerSchema,
+        v.pipe(v.any(), v.description('Width in pixels for the output')),
+      ]),
+    }),
+  ),
+  v.description("Contains details about the output's video stream"),
+)
+
+export type VideoDetailSchema = v.InferOutput<typeof VideoDetailSchema>
+
+export const OutputDetailSchema = v.pipe(
+  v.partial(
+    v.object({
+      DurationInMs: v.intersect([
+        IntegerSchema,
+        v.pipe(v.any(), v.description('Duration in milliseconds')),
+      ]),
+      VideoDetails: v.intersect([
+        VideoDetailSchema,
+        v.pipe(v.any(), v.description("Contains details about the output's video stream")),
+      ]),
+    }),
+  ),
+  v.description('Details regarding output'),
+)
+
+export type OutputDetailSchema = v.InferOutput<typeof OutputDetailSchema>
+
+export const ListOfOutputDetailSchema = v.array(OutputDetailSchema)
+
+export type ListOfOutputDetailSchema = v.InferOutput<typeof ListOfOutputDetailSchema>
+
+export const OutputGroupDetailSchema = v.pipe(
+  v.partial(
+    v.object({
+      OutputDetails: v.intersect([
+        ListOfOutputDetailSchema,
+        v.pipe(v.any(), v.description('Details about the output')),
+      ]),
+    }),
+  ),
+  v.description('Contains details about the output groups specified in the job settings.'),
+)
+
+export type OutputGroupDetailSchema = v.InferOutput<typeof OutputGroupDetailSchema>
+
+export const ListOfOutputGroupDetailSchema = v.array(OutputGroupDetailSchema)
+
+export type ListOfOutputGroupDetailSchema = v.InferOutput<typeof ListOfOutputGroupDetailSchema>
+
+export const QueueTransitionSchema = v.pipe(
+  v.partial(
+    v.object({
+      DestinationQueue: v.intersect([
+        StringSchema,
+        v.pipe(v.any(), v.description('The queue that the job was on after the transition.')),
+      ]),
+      SourceQueue: v.intersect([
+        StringSchema,
+        v.pipe(v.any(), v.description('The queue that the job was on before the transition.')),
+      ]),
+      Timestamp: v.intersect([
+        TimestampUnixSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The time, in Unix epoch format, that the job moved from the source queue to the destination queue.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Description of the source and destination queues between which the job has moved, along with the timestamp of the move',
+  ),
+)
+
+export type QueueTransitionSchema = v.InferOutput<typeof QueueTransitionSchema>
+
+export const ListOfQueueTransitionSchema = v.array(QueueTransitionSchema)
+
+export type ListOfQueueTransitionSchema = v.InferOutput<typeof ListOfQueueTransitionSchema>
+
+export const IntegerMinNegative1000Max1000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(-1000),
+  v.maxValue(1000),
+)
+
+export type IntegerMinNegative1000Max1000Schema = v.InferOutput<
+  typeof IntegerMinNegative1000Max1000Schema
+>
+
+export const StringMin14PatternS3BmpBMPPngPNGHttpsBmpBMPPngPNGSchema = v.pipe(
+  v.string(),
+  v.regex(
+    /^((s3:\/\/(.*?)\.(bmp|BMP|png|PNG))|(https?:\/\/(.*?)\.(bmp|BMP|png|PNG)(\?([^&=]+=[^&]+&)*[^&=]+=[^&]+)?))$/,
+  ),
+  v.minCodePoints(14),
+)
+
+export type StringMin14PatternS3BmpBMPPngPNGHttpsBmpBMPPngPNGSchema = v.InferOutput<
+  typeof StringMin14PatternS3BmpBMPPngPNGHttpsBmpBMPPngPNGSchema
+>
+
+export const AvailBlankingSchema = v.pipe(
+  v.partial(
+    v.object({
+      AvailBlankingImage: v.intersect([
+        StringMin14PatternS3BmpBMPPngPNGHttpsBmpBMPPngPNGSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Blanking image to be used. Leave empty for solid black. Only bmp and png images are supported.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use ad avail blanking settings to specify your output content during SCTE-35 triggered ad avails. You can blank your video or overlay it with an image. MediaConvert also removes any audio and embedded captions during the ad avail. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/ad-avail-blanking.html.',
+  ),
+)
+
+export type AvailBlankingSchema = v.InferOutput<typeof AvailBlankingSchema>
+
+export const StringPatternSNManifestConfirmConditionNotificationNSSchema = v.pipe(
+  v.string(),
+  v.regex(/^\s*<(.|\n)*ManifestConfirmConditionNotification(.|\n)*>\s*$/),
+)
+
+export type StringPatternSNManifestConfirmConditionNotificationNSSchema = v.InferOutput<
+  typeof StringPatternSNManifestConfirmConditionNotificationNSSchema
+>
+
+export const EsamManifestConfirmConditionNotificationSchema = v.pipe(
+  v.partial(
+    v.object({
+      MccXml: v.intersect([
+        StringPatternSNManifestConfirmConditionNotificationNSSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Provide your ESAM ManifestConfirmConditionNotification XML document inside your JSON job settings. Form the XML document as per OC-SP-ESAM-API-I03-131025. The transcoder will use the Manifest Conditioning instructions in the message that you supply.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('ESAM ManifestConfirmConditionNotification defined by OC-SP-ESAM-API-I03-131025.'),
+)
+
+export type EsamManifestConfirmConditionNotificationSchema = v.InferOutput<
+  typeof EsamManifestConfirmConditionNotificationSchema
+>
+
+export const IntegerMin0Max30000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(30000),
+)
+
+export type IntegerMin0Max30000Schema = v.InferOutput<typeof IntegerMin0Max30000Schema>
+
+export const StringPatternSNSignalProcessingNotificationNSSchema = v.pipe(
+  v.string(),
+  v.regex(/^\s*<(.|\n)*SignalProcessingNotification(.|\n)*>\s*$/),
+)
+
+export type StringPatternSNSignalProcessingNotificationNSSchema = v.InferOutput<
+  typeof StringPatternSNSignalProcessingNotificationNSSchema
+>
+
+export const EsamSignalProcessingNotificationSchema = v.pipe(
+  v.partial(
+    v.object({
+      SccXml: v.intersect([
+        StringPatternSNSignalProcessingNotificationNSSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Provide your ESAM SignalProcessingNotification XML document inside your JSON job settings. Form the XML document as per OC-SP-ESAM-API-I03-131025. The transcoder will use the signal processing instructions in the message that you supply. Provide your ESAM SignalProcessingNotification XML document inside your JSON job settings. For your MPEG2-TS file outputs, if you want the service to place SCTE-35 markers at the insertion points you specify in the XML document, you must also enable SCTE-35 ESAM (scte35Esam). Note that you can either specify an ESAM XML document or enable SCTE-35 passthrough. You can't do both.",
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('ESAM SignalProcessingNotification data defined by OC-SP-ESAM-API-I03-131025.'),
+)
+
+export type EsamSignalProcessingNotificationSchema = v.InferOutput<
+  typeof EsamSignalProcessingNotificationSchema
+>
+
+export const EsamSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      ManifestConfirmConditionNotification: v.intersect([
+        EsamManifestConfirmConditionNotificationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specifies an ESAM ManifestConfirmConditionNotification XML as per OC-SP-ESAM-API-I03-131025. The transcoder uses the manifest conditioning instructions that you provide in the setting MCC XML (mccXml).',
+          ),
+        ),
+      ]),
+      ResponseSignalPreroll: v.intersect([
+        IntegerMin0Max30000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specifies the stream distance, in milliseconds, between the SCTE 35 messages that the transcoder places and the splice points that they refer to. If the time between the start of the asset and the SCTE-35 message is less than this value, then the transcoder places the SCTE-35 marker at the beginning of the stream.',
+          ),
+        ),
+      ]),
+      SignalProcessingNotification: v.intersect([
+        EsamSignalProcessingNotificationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specifies an ESAM SignalProcessingNotification XML as per OC-SP-ESAM-API-I03-131025. The transcoder uses the signal processing instructions that you provide in the setting SCC XML (sccXml).',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    "Settings for Event Signaling And Messaging (ESAM). If you don't do ad insertion, you can ignore these settings.",
+  ),
+)
+
+export type EsamSettingsSchema = v.InferOutput<typeof EsamSettingsSchema>
+
+export const CopyProtectionActionSchema = v.pipe(
+  v.picklist(['PASSTHROUGH', 'STRIP']),
+  v.description(
+    'The action to take on copy and redistribution control XDS packets. If you select PASSTHROUGH, packets will not be changed. If you select STRIP, any packets will be removed in output captions.',
+  ),
+)
+
+export type CopyProtectionActionSchema = v.InferOutput<typeof CopyProtectionActionSchema>
+
+export const VchipActionSchema = v.pipe(
+  v.picklist(['PASSTHROUGH', 'STRIP']),
+  v.description(
+    'The action to take on content advisory XDS packets. If you select PASSTHROUGH, packets will not be changed. If you select STRIP, any packets will be removed in output captions.',
+  ),
+)
+
+export type VchipActionSchema = v.InferOutput<typeof VchipActionSchema>
+
+export const ExtendedDataServicesSchema = v.pipe(
+  v.partial(
+    v.object({
+      CopyProtectionAction: v.intersect([
+        CopyProtectionActionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The action to take on copy and redistribution control XDS packets. If you select PASSTHROUGH, packets will not be changed. If you select STRIP, any packets will be removed in output captions.',
+          ),
+        ),
+      ]),
+      VchipAction: v.intersect([
+        VchipActionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The action to take on content advisory XDS packets. If you select PASSTHROUGH, packets will not be changed. If you select STRIP, any packets will be removed in output captions.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'If your source content has EIA-608 Line 21 Data Services, enable this feature to specify what MediaConvert does with the Extended Data Services (XDS) packets. You can choose to pass through XDS packets, or remove them from the output. For more information about XDS, see EIA-608 Line Data Services, section 9.5.1.5 05h Content Advisory.',
+  ),
+)
+
+export type ExtendedDataServicesSchema = v.InferOutput<typeof ExtendedDataServicesSchema>
+
+export const StringMin1Schema = v.pipe(v.string(), v.minCodePoints(1))
+
+export type StringMin1Schema = v.InferOutput<typeof StringMin1Schema>
+
+export const ListOfStringMin1Schema = v.array(StringMin1Schema)
+
+export type ListOfStringMin1Schema = v.InferOutput<typeof ListOfStringMin1Schema>
+
+export const AudioSelectorGroupSchema = v.pipe(
+  v.partial(
+    v.object({
+      AudioSelectorNames: v.intersect([
+        ListOfStringMin1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Name of an Audio Selector within the same input to include in the group. Audio selector names are standardized, based on their order within the input (e.g., "Audio Selector 1"). The audio selector name parameter can be repeated to add any number of audio selectors to the group.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    "Use audio selector groups to combine multiple sidecar audio inputs so that you can assign them to a single output audio tab (AudioDescription). Note that, if you're working with embedded audio, it's simpler to assign multiple input tracks into a single audio selector rather than use an audio selector group.",
+  ),
+)
+
+export type AudioSelectorGroupSchema = v.InferOutput<typeof AudioSelectorGroupSchema>
+
+export const MapOfAudioSelectorGroupSchema = v.record(v.string(), AudioSelectorGroupSchema)
+
+export type MapOfAudioSelectorGroupSchema = v.InferOutput<typeof MapOfAudioSelectorGroupSchema>
+
+export const AudioDurationCorrectionSchema = v.pipe(
+  v.picklist(['DISABLED', 'AUTO', 'TRACK', 'FRAME']),
+  v.description(
+    'Apply audio timing corrections to help synchronize audio and video in your output. To apply timing corrections, your input must meet the following requirements: * Container: MP4, or MOV, with an accurate time-to-sample (STTS) table. * Audio track: AAC. Choose from the following audio timing correction settings: * Disabled (Default): Apply no correction. * Auto: Recommended for most inputs. MediaConvert analyzes the audio timing in your input and determines which correction setting to use, if needed. * Track: Adjust the duration of each audio frame by a constant amount to align the audio track length with STTS duration. Track-level correction does not affect pitch, and is recommended for tonal audio content such as music. * Frame: Adjust the duration of each audio frame by a variable amount to align audio frames with STTS timestamps. No corrections are made to already-aligned frames. Frame-level correction may affect the pitch of corrected frames, and is recommended for atonal audio content such as speech or percussion.',
+  ),
+)
+
+export type AudioDurationCorrectionSchema = v.InferOutput<typeof AudioDurationCorrectionSchema>
+
+export const StringMin3Max3PatternAZaZ3Schema = v.pipe(
+  v.string(),
+  v.regex(/^[A-Za-z]{3}$/),
+  v.codePoints(3),
+)
+
+export type StringMin3Max3PatternAZaZ3Schema = v.InferOutput<
+  typeof StringMin3Max3PatternAZaZ3Schema
+>
+
+export const AudioDefaultSelectionSchema = v.pipe(
+  v.picklist(['DEFAULT', 'NOT_DEFAULT']),
+  v.description(
+    "Enable this setting on one audio selector to set it as the default for the job. The service uses this default for outputs where it can't find the specified input audio. If you don't set a default, those outputs have no audio.",
+  ),
+)
+
+export type AudioDefaultSelectionSchema = v.InferOutput<typeof AudioDefaultSelectionSchema>
+
+export const StringPatternS3HttpsSchema = v.pipe(
+  v.string(),
+  v.regex(/^s3:\/\/([^\/]+\/+)+((([^\/]*)))|^https?:\/\/[^\/].*[^&]$/),
+)
+
+export type StringPatternS3HttpsSchema = v.InferOutput<typeof StringPatternS3HttpsSchema>
+
+export const LanguageCodeSchema = v.pipe(
+  v.picklist([
+    'ENG',
+    'SPA',
+    'FRA',
+    'DEU',
+    'GER',
+    'ZHO',
+    'ARA',
+    'HIN',
+    'JPN',
+    'RUS',
+    'POR',
+    'ITA',
+    'URD',
+    'VIE',
+    'KOR',
+    'PAN',
+    'ABK',
+    'AAR',
+    'AFR',
+    'AKA',
+    'SQI',
+    'AMH',
+    'ARG',
+    'HYE',
+    'ASM',
+    'AVA',
+    'AVE',
+    'AYM',
+    'AZE',
+    'BAM',
+    'BAK',
+    'EUS',
+    'BEL',
+    'BEN',
+    'BIH',
+    'BIS',
+    'BOS',
+    'BRE',
+    'BUL',
+    'MYA',
+    'CAT',
+    'KHM',
+    'CHA',
+    'CHE',
+    'NYA',
+    'CHU',
+    'CHV',
+    'COR',
+    'COS',
+    'CRE',
+    'HRV',
+    'CES',
+    'DAN',
+    'DIV',
+    'NLD',
+    'DZO',
+    'ENM',
+    'EPO',
+    'EST',
+    'EWE',
+    'FAO',
+    'FIJ',
+    'FIN',
+    'FRM',
+    'FUL',
+    'GLA',
+    'GLG',
+    'LUG',
+    'KAT',
+    'ELL',
+    'GRN',
+    'GUJ',
+    'HAT',
+    'HAU',
+    'HEB',
+    'HER',
+    'HMO',
+    'HUN',
+    'ISL',
+    'IDO',
+    'IBO',
+    'IND',
+    'INA',
+    'ILE',
+    'IKU',
+    'IPK',
+    'GLE',
+    'JAV',
+    'KAL',
+    'KAN',
+    'KAU',
+    'KAS',
+    'KAZ',
+    'KIK',
+    'KIN',
+    'KIR',
+    'KOM',
+    'KON',
+    'KUA',
+    'KUR',
+    'LAO',
+    'LAT',
+    'LAV',
+    'LIM',
+    'LIN',
+    'LIT',
+    'LUB',
+    'LTZ',
+    'MKD',
+    'MLG',
+    'MSA',
+    'MAL',
+    'MLT',
+    'GLV',
+    'MRI',
+    'MAR',
+    'MAH',
+    'MON',
+    'NAU',
+    'NAV',
+    'NDE',
+    'NBL',
+    'NDO',
+    'NEP',
+    'SME',
+    'NOR',
+    'NOB',
+    'NNO',
+    'OCI',
+    'OJI',
+    'ORI',
+    'ORM',
+    'OSS',
+    'PLI',
+    'FAS',
+    'POL',
+    'PUS',
+    'QUE',
+    'QAA',
+    'RON',
+    'ROH',
+    'RUN',
+    'SMO',
+    'SAG',
+    'SAN',
+    'SRD',
+    'SRB',
+    'SNA',
+    'III',
+    'SND',
+    'SIN',
+    'SLK',
+    'SLV',
+    'SOM',
+    'SOT',
+    'SUN',
+    'SWA',
+    'SSW',
+    'SWE',
+    'TGL',
+    'TAH',
+    'TGK',
+    'TAM',
+    'TAT',
+    'TEL',
+    'THA',
+    'BOD',
+    'TIR',
+    'TON',
+    'TSO',
+    'TSN',
+    'TUR',
+    'TUK',
+    'TWI',
+    'UIG',
+    'UKR',
+    'UZB',
+    'VEN',
+    'VOL',
+    'WLN',
+    'CYM',
+    'FRY',
+    'WOL',
+    'XHO',
+    'YID',
+    'YOR',
+    'ZHA',
+    'ZUL',
+    'ORJ',
+    'QPC',
+    'TNG',
+    'SRP',
+  ]),
+  v.description(
+    'Specify the language, using the ISO 639-2 three-letter code listed at https://www.loc.gov/standards/iso639-2/php/code_list.php.',
+  ),
+)
+
+export type LanguageCodeSchema = v.InferOutput<typeof LanguageCodeSchema>
+
+export const HlsRenditionGroupSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      RenditionGroupId: v.intersect([
+        StringSchema,
+        v.pipe(v.any(), v.description('Optional. Specify alternative group ID')),
+      ]),
+      RenditionLanguageCode: v.intersect([
+        LanguageCodeSchema,
+        v.pipe(
+          v.any(),
+          v.description('Optional. Specify ISO 639-2 or ISO 639-3 code in the language property'),
+        ),
+      ]),
+      RenditionName: v.intersect([
+        StringSchema,
+        v.pipe(v.any(), v.description('Optional. Specify media name')),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings specific to audio sources in an HLS alternate rendition group. Specify the properties (renditionGroupId, renditionName or renditionLanguageCode) to identify the unique audio track among the alternative rendition groups present in the HLS manifest. If no unique track is found, or multiple tracks match the properties provided, the job fails. If no properties in hlsRenditionGroupSettings are specified, the default audio track within the video segment is chosen. If there is no audio within video segment, the alternative audio with DEFAULT=YES is chosen instead.',
+  ),
+)
+
+export type HlsRenditionGroupSettingsSchema = v.InferOutput<typeof HlsRenditionGroupSettingsSchema>
+
+export const IntegerMinNegative2147483648Max2147483647Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(-2147483648),
+  v.maxValue(2147483647),
+)
+
+export type IntegerMinNegative2147483648Max2147483647Schema = v.InferOutput<
+  typeof IntegerMinNegative2147483648Max2147483647Schema
+>
+
+export const IntegerMin1Max2147483647Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1),
+  v.maxValue(2147483647),
+)
+
+export type IntegerMin1Max2147483647Schema = v.InferOutput<typeof IntegerMin1Max2147483647Schema>
+
+export const ListOfIntegerMin1Max2147483647Schema = v.array(IntegerMin1Max2147483647Schema)
+
+export type ListOfIntegerMin1Max2147483647Schema = v.InferOutput<
+  typeof ListOfIntegerMin1Max2147483647Schema
+>
+
+export const IntegerMin0Max8Schema = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(8))
+
+export type IntegerMin0Max8Schema = v.InferOutput<typeof IntegerMin0Max8Schema>
+
+export const IntegerMinNegative60Max6Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(-60),
+  v.maxValue(6),
+)
+
+export type IntegerMinNegative60Max6Schema = v.InferOutput<typeof IntegerMinNegative60Max6Schema>
+
+export const ListOfIntegerMinNegative60Max6Schema = v.array(IntegerMinNegative60Max6Schema)
+
+export type ListOfIntegerMinNegative60Max6Schema = v.InferOutput<
+  typeof ListOfIntegerMinNegative60Max6Schema
+>
+
+export const DoubleMinNegative60Max6Schema = v.number()
+
+export type DoubleMinNegative60Max6Schema = v.InferOutput<typeof DoubleMinNegative60Max6Schema>
+
+export const ListOfDoubleMinNegative60Max6Schema = v.array(DoubleMinNegative60Max6Schema)
+
+export type ListOfDoubleMinNegative60Max6Schema = v.InferOutput<
+  typeof ListOfDoubleMinNegative60Max6Schema
+>
+
+export const OutputChannelMappingSchema = v.pipe(
+  v.partial(
+    v.object({
+      InputChannels: v.intersect([
+        ListOfIntegerMinNegative60Max6Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting to specify your remix values when they are integers, such as -10, 0, or 4.',
+          ),
+        ),
+      ]),
+      InputChannelsFineTune: v.intersect([
+        ListOfDoubleMinNegative60Max6Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting to specify your remix values when they have a decimal component, such as -10.312, 0.08, or 4.9. MediaConvert rounds your remixing values to the nearest thousandth.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('OutputChannel mapping settings.'),
+)
+
+export type OutputChannelMappingSchema = v.InferOutput<typeof OutputChannelMappingSchema>
+
+export const ListOfOutputChannelMappingSchema = v.array(OutputChannelMappingSchema)
+
+export type ListOfOutputChannelMappingSchema = v.InferOutput<
+  typeof ListOfOutputChannelMappingSchema
+>
+
+export const ChannelMappingSchema = v.pipe(
+  v.partial(
+    v.object({
+      OutputChannels: v.intersect([
+        ListOfOutputChannelMappingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'In your JSON job specification, include one child of OutputChannels for each audio channel that you want in your output. Each child should contain one instance of InputChannels or InputChannelsFineTune.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    "Channel mapping (ChannelMapping) contains the group of fields that hold the remixing value for each channel, in dB. Specify remix values to indicate how much of the content from your input audio channel you want in your output audio channels. Each instance of the InputChannels or InputChannelsFineTune array specifies these values for one output channel. Use one instance of this array for each output channel. In the console, each array corresponds to a column in the graphical depiction of the mapping matrix. The rows of the graphical matrix correspond to input channels. Valid values are within the range from -60 (mute) through 6. A setting of 0 passes the input channel unchanged to the output channel (no attenuation or amplification). Use InputChannels or InputChannelsFineTune to specify your remix values. Don't use both.",
+  ),
+)
+
+export type ChannelMappingSchema = v.InferOutput<typeof ChannelMappingSchema>
+
+export const IntegerMin1Max64Schema = v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(64))
+
+export type IntegerMin1Max64Schema = v.InferOutput<typeof IntegerMin1Max64Schema>
+
+export const RemixSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      ChannelMapping: v.intersect([
+        ChannelMappingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Channel mapping (ChannelMapping) contains the group of fields that hold the remixing value for each channel, in dB. Specify remix values to indicate how much of the content from your input audio channel you want in your output audio channels. Each instance of the InputChannels or InputChannelsFineTune array specifies these values for one output channel. Use one instance of this array for each output channel. In the console, each array corresponds to a column in the graphical depiction of the mapping matrix. The rows of the graphical matrix correspond to input channels. Valid values are within the range from -60 (mute) through 6. A setting of 0 passes the input channel unchanged to the output channel (no attenuation or amplification). Use InputChannels or InputChannelsFineTune to specify your remix values. Don't use both.",
+          ),
+        ),
+      ]),
+      ChannelsIn: v.intersect([
+        IntegerMin1Max64Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the number of audio channels from your input that you want to use in your output. With remixing, you might combine or split the data in these channels, so the number of channels in your final output might be different. If you are doing both input channel mapping and output channel mapping, the number of output channels in your input mapping must be the same as the number of input channels in your output mapping.',
+          ),
+        ),
+      ]),
+      ChannelsOut: v.intersect([
+        IntegerMin1Max64Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the number of channels in this output after remixing. Valid values: 1, 2, 4, 6, 8... 64. (1 and even numbers to 64.) If you are doing both input channel mapping and output channel mapping, the number of output channels in your input mapping must be the same as the number of input channels in your output mapping.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use Manual audio remixing (RemixSettings) to adjust audio levels for each audio channel in each output of your job. With audio remixing, you can output more or fewer audio channels than your input audio source provides.',
+  ),
+)
+
+export type RemixSettingsSchema = v.InferOutput<typeof RemixSettingsSchema>
+
+export const AudioSelectorTypeSchema = v.pipe(
+  v.picklist(['PID', 'TRACK', 'LANGUAGE_CODE', 'HLS_RENDITION_GROUP']),
+  v.description('Specifies the type of the audio selector.'),
+)
+
+export type AudioSelectorTypeSchema = v.InferOutput<typeof AudioSelectorTypeSchema>
+
+export const AudioSelectorSchema = v.pipe(
+  v.partial(
+    v.object({
+      AudioDurationCorrection: v.intersect([
+        AudioDurationCorrectionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Apply audio timing corrections to help synchronize audio and video in your output. To apply timing corrections, your input must meet the following requirements: * Container: MP4, or MOV, with an accurate time-to-sample (STTS) table. * Audio track: AAC. Choose from the following audio timing correction settings: * Disabled (Default): Apply no correction. * Auto: Recommended for most inputs. MediaConvert analyzes the audio timing in your input and determines which correction setting to use, if needed. * Track: Adjust the duration of each audio frame by a constant amount to align the audio track length with STTS duration. Track-level correction does not affect pitch, and is recommended for tonal audio content such as music. * Frame: Adjust the duration of each audio frame by a variable amount to align audio frames with STTS timestamps. No corrections are made to already-aligned frames. Frame-level correction may affect the pitch of corrected frames, and is recommended for atonal audio content such as speech or percussion.',
+          ),
+        ),
+      ]),
+      CustomLanguageCode: v.intersect([
+        StringMin3Max3PatternAZaZ3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Selects a specific language code from within an audio source, using the ISO 639-2 or ISO 639-3 three-letter language code',
+          ),
+        ),
+      ]),
+      DefaultSelection: v.intersect([
+        AudioDefaultSelectionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Enable this setting on one audio selector to set it as the default for the job. The service uses this default for outputs where it can't find the specified input audio. If you don't set a default, those outputs have no audio.",
+          ),
+        ),
+      ]),
+      ExternalAudioFileInput: v.intersect([
+        StringPatternS3HttpsSchema,
+        v.pipe(v.any(), v.description('Specifies audio data from an external file source.')),
+      ]),
+      HlsRenditionGroupSettings: v.intersect([
+        HlsRenditionGroupSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings specific to audio sources in an HLS alternate rendition group. Specify the properties (renditionGroupId, renditionName or renditionLanguageCode) to identify the unique audio track among the alternative rendition groups present in the HLS manifest. If no unique track is found, or multiple tracks match the properties provided, the job fails. If no properties in hlsRenditionGroupSettings are specified, the default audio track within the video segment is chosen. If there is no audio within video segment, the alternative audio with DEFAULT=YES is chosen instead.',
+          ),
+        ),
+      ]),
+      LanguageCode: v.intersect([
+        LanguageCodeSchema,
+        v.pipe(
+          v.any(),
+          v.description('Selects a specific language code from within an audio source.'),
+        ),
+      ]),
+      Offset: v.intersect([
+        IntegerMinNegative2147483648Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specifies a time delta in milliseconds to offset the audio from the input video.',
+          ),
+        ),
+      ]),
+      Pids: v.intersect([
+        ListOfIntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Selects a specific PID from within an audio source (e.g. 257 selects PID 0x101).',
+          ),
+        ),
+      ]),
+      ProgramSelection: v.intersect([
+        IntegerMin0Max8Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting for input streams that contain Dolby E, to have the service extract specific program data from the track. To select multiple programs, create multiple selectors with the same Track and different Program numbers. In the console, this setting is visible when you set Selector type to Track. Choose the program number from the dropdown list. If you are sending a JSON file, provide the program ID, which is part of the audio metadata. If your input file has incorrect metadata, you can choose All channels instead of a program number to have the service ignore the program IDs and include all the programs in the track.',
+          ),
+        ),
+      ]),
+      RemixSettings: v.intersect([
+        RemixSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use these settings to reorder the audio channels of one input to match those of another input. This allows you to combine the two files into a single output, one after the other.',
+          ),
+        ),
+      ]),
+      SelectorType: v.intersect([
+        AudioSelectorTypeSchema,
+        v.pipe(v.any(), v.description('Specifies the type of the audio selector.')),
+      ]),
+      Tracks: v.intersect([
+        ListOfIntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Identify a track from the input audio to include in this selector by entering the track index number. To include several tracks in a single audio selector, specify multiple tracks as follows. Using the console, enter a comma-separated list. For examle, type "1,2,3" to include tracks 1 through 3. Specifying directly in your JSON job file, provide the track numbers in an array. For example, "tracks": [1,2,3].',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use Audio selectors (AudioSelectors) to specify a track or set of tracks from the input that you will use in your outputs. You can use multiple Audio selectors per input.',
+  ),
+)
+
+export type AudioSelectorSchema = v.InferOutput<typeof AudioSelectorSchema>
+
+export const MapOfAudioSelectorSchema = v.record(v.string(), AudioSelectorSchema)
+
+export type MapOfAudioSelectorSchema = v.InferOutput<typeof MapOfAudioSelectorSchema>
+
+export const AncillaryConvert608To708Schema = v.pipe(
+  v.picklist(['UPCONVERT', 'DISABLED']),
+  v.description(
+    'Specify whether this set of input captions appears in your outputs in both 608 and 708 format. If you choose Upconvert (UPCONVERT), MediaConvert includes the captions data in two ways: it passes the 608 data through using the 608 compatibility bytes fields of the 708 wrapper, and it also translates the 608 data into 708.',
+  ),
+)
+
+export type AncillaryConvert608To708Schema = v.InferOutput<typeof AncillaryConvert608To708Schema>
+
+export const IntegerMin1Max4Schema = v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(4))
+
+export type IntegerMin1Max4Schema = v.InferOutput<typeof IntegerMin1Max4Schema>
+
+export const AncillaryTerminateCaptionsSchema = v.pipe(
+  v.picklist(['END_OF_INPUT', 'DISABLED']),
+  v.description(
+    'By default, the service terminates any unterminated captions at the end of each input. If you want the caption to continue onto your next input, disable this setting.',
+  ),
+)
+
+export type AncillaryTerminateCaptionsSchema = v.InferOutput<
+  typeof AncillaryTerminateCaptionsSchema
+>
+
+export const AncillarySourceSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Convert608To708: v.intersect([
+        AncillaryConvert608To708Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether this set of input captions appears in your outputs in both 608 and 708 format. If you choose Upconvert (UPCONVERT), MediaConvert includes the captions data in two ways: it passes the 608 data through using the 608 compatibility bytes fields of the 708 wrapper, and it also translates the 608 data into 708.',
+          ),
+        ),
+      ]),
+      SourceAncillaryChannelNumber: v.intersect([
+        IntegerMin1Max4Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specifies the 608 channel number in the ancillary data track from which to extract captions. Unused for passthrough.',
+          ),
+        ),
+      ]),
+      TerminateCaptions: v.intersect([
+        AncillaryTerminateCaptionsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'By default, the service terminates any unterminated captions at the end of each input. If you want the caption to continue onto your next input, disable this setting.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Settings for ancillary captions source.'),
+)
+
+export type AncillarySourceSettingsSchema = v.InferOutput<typeof AncillarySourceSettingsSchema>
+
+export const DvbSubSourceSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Pid: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When using DVB-Sub with Burn-In or SMPTE-TT, use this PID for the source content. Unused for DVB-Sub passthrough. All DVB-Sub content is passed through, regardless of selectors.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('DVB Sub Source Settings'),
+)
+
+export type DvbSubSourceSettingsSchema = v.InferOutput<typeof DvbSubSourceSettingsSchema>
+
+export const EmbeddedConvert608To708Schema = v.pipe(
+  v.picklist(['UPCONVERT', 'DISABLED']),
+  v.description(
+    'Specify whether this set of input captions appears in your outputs in both 608 and 708 format. If you choose Upconvert (UPCONVERT), MediaConvert includes the captions data in two ways: it passes the 608 data through using the 608 compatibility bytes fields of the 708 wrapper, and it also translates the 608 data into 708.',
+  ),
+)
+
+export type EmbeddedConvert608To708Schema = v.InferOutput<typeof EmbeddedConvert608To708Schema>
+
+export const IntegerMin1Max1Schema = v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(1))
+
+export type IntegerMin1Max1Schema = v.InferOutput<typeof IntegerMin1Max1Schema>
+
+export const EmbeddedTerminateCaptionsSchema = v.pipe(
+  v.picklist(['END_OF_INPUT', 'DISABLED']),
+  v.description(
+    'By default, the service terminates any unterminated captions at the end of each input. If you want the caption to continue onto your next input, disable this setting.',
+  ),
+)
+
+export type EmbeddedTerminateCaptionsSchema = v.InferOutput<typeof EmbeddedTerminateCaptionsSchema>
+
+export const EmbeddedSourceSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Convert608To708: v.intersect([
+        EmbeddedConvert608To708Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether this set of input captions appears in your outputs in both 608 and 708 format. If you choose Upconvert (UPCONVERT), MediaConvert includes the captions data in two ways: it passes the 608 data through using the 608 compatibility bytes fields of the 708 wrapper, and it also translates the 608 data into 708.',
+          ),
+        ),
+      ]),
+      Source608ChannelNumber: v.intersect([
+        IntegerMin1Max4Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specifies the 608/708 channel number within the video track from which to extract captions. Unused for passthrough.',
+          ),
+        ),
+      ]),
+      Source608TrackNumber: v.intersect([
+        IntegerMin1Max1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specifies the video track index used for extracting captions. The system only supports one input video track, so this should always be set to '1'.",
+          ),
+        ),
+      ]),
+      TerminateCaptions: v.intersect([
+        EmbeddedTerminateCaptionsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'By default, the service terminates any unterminated captions at the end of each input. If you want the caption to continue onto your next input, disable this setting.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Settings for embedded captions Source'),
+)
+
+export type EmbeddedSourceSettingsSchema = v.InferOutput<typeof EmbeddedSourceSettingsSchema>
+
+export const FileSourceConvert608To708Schema = v.pipe(
+  v.picklist(['UPCONVERT', 'DISABLED']),
+  v.description(
+    'Specify whether this set of input captions appears in your outputs in both 608 and 708 format. If you choose Upconvert (UPCONVERT), MediaConvert includes the captions data in two ways: it passes the 608 data through using the 608 compatibility bytes fields of the 708 wrapper, and it also translates the 608 data into 708.',
+  ),
+)
+
+export type FileSourceConvert608To708Schema = v.InferOutput<typeof FileSourceConvert608To708Schema>
+
+export const IntegerMin1Max1001Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1),
+  v.maxValue(1001),
+)
+
+export type IntegerMin1Max1001Schema = v.InferOutput<typeof IntegerMin1Max1001Schema>
+
+export const IntegerMin1Max60000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1),
+  v.maxValue(60000),
+)
+
+export type IntegerMin1Max60000Schema = v.InferOutput<typeof IntegerMin1Max60000Schema>
+
+export const CaptionSourceFramerateSchema = v.pipe(
+  v.partial(
+    v.object({
+      FramerateDenominator: v.intersect([
+        IntegerMin1Max1001Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the denominator of the fraction that represents the frame rate for the setting Caption source frame rate (CaptionSourceFramerate). Use this setting along with the setting Framerate numerator (framerateNumerator).',
+          ),
+        ),
+      ]),
+      FramerateNumerator: v.intersect([
+        IntegerMin1Max60000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the numerator of the fraction that represents the frame rate for the setting Caption source frame rate (CaptionSourceFramerate). Use this setting along with the setting Framerate denominator (framerateDenominator).',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Ignore this setting unless your input captions format is SCC. To have the service compensate for differing frame rates between your input captions and input video, specify the frame rate of the captions file. Specify this value as a fraction. When you work directly in your JSON job specification, use the settings framerateNumerator and framerateDenominator. For example, you might specify 24 / 1 for 24 fps, 25 / 1 for 25 fps, 24000 / 1001 for 23.976 fps, or 30000 / 1001 for 29.97 fps.',
+  ),
+)
+
+export type CaptionSourceFramerateSchema = v.InferOutput<typeof CaptionSourceFramerateSchema>
+
+export const StringMin14PatternS3SccSCCTtmlTTMLDfxpDFXPStlSTLSrtSRTXmlXMLSmiSMIVttVTTWebvttWEBVTTHttpsSccSCCTtmlTTMLDfxpDFXPStlSTLSrtSRTXmlXMLSmiSMIVttVTTWebvttWEBVTTSchema =
+  v.pipe(
+    v.string(),
+    v.regex(
+      /^((s3:\/\/(.*?)\.(scc|SCC|ttml|TTML|dfxp|DFXP|stl|STL|srt|SRT|xml|XML|smi|SMI|vtt|VTT|webvtt|WEBVTT))|(https?:\/\/(.*?)\.(scc|SCC|ttml|TTML|dfxp|DFXP|stl|STL|srt|SRT|xml|XML|smi|SMI|vtt|VTT|webvtt|WEBVTT)(\?([^&=]+=[^&]+&)*[^&=]+=[^&]+)?))$/,
+    ),
+    v.minCodePoints(14),
+  )
+
+export type StringMin14PatternS3SccSCCTtmlTTMLDfxpDFXPStlSTLSrtSRTXmlXMLSmiSMIVttVTTWebvttWEBVTTHttpsSccSCCTtmlTTMLDfxpDFXPStlSTLSrtSRTXmlXMLSmiSMIVttVTTWebvttWEBVTTSchema =
+  v.InferOutput<
+    typeof StringMin14PatternS3SccSCCTtmlTTMLDfxpDFXPStlSTLSrtSRTXmlXMLSmiSMIVttVTTWebvttWEBVTTHttpsSccSCCTtmlTTMLDfxpDFXPStlSTLSrtSRTXmlXMLSmiSMIVttVTTWebvttWEBVTTSchema
+  >
+
+export const FileSourceTimeDeltaUnitsSchema = v.pipe(
+  v.picklist(['SECONDS', 'MILLISECONDS']),
+  v.description(
+    "When you use the setting Time delta (TimeDelta) to adjust the sync between your sidecar captions and your video, use this setting to specify the units for the delta that you specify. When you don't specify a value for Time delta units (TimeDeltaUnits), MediaConvert uses seconds by default.",
+  ),
+)
+
+export type FileSourceTimeDeltaUnitsSchema = v.InferOutput<typeof FileSourceTimeDeltaUnitsSchema>
+
+export const FileSourceSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Convert608To708: v.intersect([
+        FileSourceConvert608To708Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether this set of input captions appears in your outputs in both 608 and 708 format. If you choose Upconvert (UPCONVERT), MediaConvert includes the captions data in two ways: it passes the 608 data through using the 608 compatibility bytes fields of the 708 wrapper, and it also translates the 608 data into 708.',
+          ),
+        ),
+      ]),
+      Framerate: v.intersect([
+        CaptionSourceFramerateSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless your input captions format is SCC. To have the service compensate for differing frame rates between your input captions and input video, specify the frame rate of the captions file. Specify this value as a fraction. When you work directly in your JSON job specification, use the settings framerateNumerator and framerateDenominator. For example, you might specify 24 / 1 for 24 fps, 25 / 1 for 25 fps, 24000 / 1001 for 23.976 fps, or 30000 / 1001 for 29.97 fps.',
+          ),
+        ),
+      ]),
+      SourceFile: v.intersect([
+        StringMin14PatternS3SccSCCTtmlTTMLDfxpDFXPStlSTLSrtSRTXmlXMLSmiSMIVttVTTWebvttWEBVTTHttpsSccSCCTtmlTTMLDfxpDFXPStlSTLSrtSRTXmlXMLSmiSMIVttVTTWebvttWEBVTTSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "External caption file used for loading captions. Accepted file extensions are 'scc', 'ttml', 'dfxp', 'stl', 'srt', 'xml', 'smi', 'webvtt', and 'vtt'.",
+          ),
+        ),
+      ]),
+      TimeDelta: v.intersect([
+        IntegerMinNegative2147483648Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optional. Use this setting when you need to adjust the sync between your sidecar captions and your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/time-delta-use-cases.html. Enter a positive or negative number to modify the times in the captions file. For example, type 15 to add 15 seconds to all the times in the captions file. Type -5 to subtract 5 seconds from the times in the captions file. You can optionally specify your time delta in milliseconds instead of seconds. When you do so, set the related setting, Time delta units (TimeDeltaUnits) to Milliseconds (MILLISECONDS). Note that, when you specify a time delta for timecode-based caption sources, such as SCC and STL, and your time delta isn't a multiple of the input frame rate, MediaConvert snaps the captions to the nearest frame. For example, when your input video frame rate is 25 fps and you specify 1010ms for time delta, MediaConvert delays your captions by 1000 ms.",
+          ),
+        ),
+      ]),
+      TimeDeltaUnits: v.intersect([
+        FileSourceTimeDeltaUnitsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "When you use the setting Time delta (TimeDelta) to adjust the sync between your sidecar captions and your video, use this setting to specify the units for the delta that you specify. When you don't specify a value for Time delta units (TimeDeltaUnits), MediaConvert uses seconds by default.",
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'If your input captions are SCC, SMI, SRT, STL, TTML, WebVTT, or IMSC 1.1 in an xml file, specify the URI of the input caption source file. If your caption source is IMSC in an IMF package, use TrackSourceSettings instead of FileSoureSettings.',
+  ),
+)
+
+export type FileSourceSettingsSchema = v.InferOutput<typeof FileSourceSettingsSchema>
+
+export const CaptionSourceTypeSchema = v.pipe(
+  v.picklist([
+    'ANCILLARY',
+    'DVB_SUB',
+    'EMBEDDED',
+    'SCTE20',
+    'SCC',
+    'TTML',
+    'STL',
+    'SRT',
+    'SMI',
+    'SMPTE_TT',
+    'TELETEXT',
+    'NULL_SOURCE',
+    'IMSC',
+    'WEBVTT',
+  ]),
+  v.description(
+    'Use Source (SourceType) to identify the format of your input captions. The service cannot auto-detect caption format.',
+  ),
+)
+
+export type CaptionSourceTypeSchema = v.InferOutput<typeof CaptionSourceTypeSchema>
+
+export const StringMin3Max3Pattern1809aFAF09aEAESchema = v.pipe(
+  v.string(),
+  v.regex(/^[1-8][0-9a-fA-F][0-9a-eA-E]$/),
+  v.codePoints(3),
+)
+
+export type StringMin3Max3Pattern1809aFAF09aEAESchema = v.InferOutput<
+  typeof StringMin3Max3Pattern1809aFAF09aEAESchema
+>
+
+export const TeletextSourceSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      PageNumber: v.intersect([
+        StringMin3Max3Pattern1809aFAF09aEAESchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Page Number (PageNumber) to specify the three-digit hexadecimal page number that will be used for Teletext captions. Do not use this setting if you are passing through teletext from the input source to output.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Settings specific to Teletext caption sources, including Page number.'),
+)
+
+export type TeletextSourceSettingsSchema = v.InferOutput<typeof TeletextSourceSettingsSchema>
+
+export const TrackSourceSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      TrackNumber: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting to select a single captions track from a source. Track numbers correspond to the order in the captions source file. For IMF sources, track numbering is based on the order that the captions appear in the CPL. For example, use 1 to select the captions asset that is listed first in the CPL. To include more than one captions track in your job outputs, create multiple input captions selectors. Specify one track per selector.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings specific to caption sources that are specified by track number. Currently, this is only IMSC captions in an IMF package. If your caption source is IMSC 1.1 in a separate xml file, use FileSourceSettings instead of TrackSourceSettings.',
+  ),
+)
+
+export type TrackSourceSettingsSchema = v.InferOutput<typeof TrackSourceSettingsSchema>
+
+export const WebvttHlsSourceSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      RenditionGroupId: v.intersect([
+        StringSchema,
+        v.pipe(v.any(), v.description('Optional. Specify alternative group ID')),
+      ]),
+      RenditionLanguageCode: v.intersect([
+        LanguageCodeSchema,
+        v.pipe(
+          v.any(),
+          v.description('Optional. Specify ISO 639-2 or ISO 639-3 code in the language property'),
+        ),
+      ]),
+      RenditionName: v.intersect([
+        StringSchema,
+        v.pipe(v.any(), v.description('Optional. Specify media name')),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings specific to WebVTT sources in HLS alternative rendition group. Specify the properties (renditionGroupId, renditionName or renditionLanguageCode) to identify the unique subtitle track among the alternative rendition groups present in the HLS manifest. If no unique track is found, or multiple tracks match the specified properties, the job fails. If there is only one subtitle track in the rendition group, the settings can be left empty and the default subtitle track will be chosen. If your caption source is a sidecar file, use FileSourceSettings instead of WebvttHlsSourceSettings.',
+  ),
+)
+
+export type WebvttHlsSourceSettingsSchema = v.InferOutput<typeof WebvttHlsSourceSettingsSchema>
+
+export const CaptionSourceSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AncillarySourceSettings: v.intersect([
+        AncillarySourceSettingsSchema,
+        v.pipe(v.any(), v.description('Settings for ancillary captions source.')),
+      ]),
+      DvbSubSourceSettings: v.intersect([
+        DvbSubSourceSettingsSchema,
+        v.pipe(v.any(), v.description('DVB Sub Source Settings')),
+      ]),
+      EmbeddedSourceSettings: v.intersect([
+        EmbeddedSourceSettingsSchema,
+        v.pipe(v.any(), v.description('Settings for embedded captions Source')),
+      ]),
+      FileSourceSettings: v.intersect([
+        FileSourceSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If your input captions are SCC, SMI, SRT, STL, TTML, WebVTT, or IMSC 1.1 in an xml file, specify the URI of the input caption source file. If your caption source is IMSC in an IMF package, use TrackSourceSettings instead of FileSoureSettings.',
+          ),
+        ),
+      ]),
+      SourceType: v.intersect([
+        CaptionSourceTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Source (SourceType) to identify the format of your input captions. The service cannot auto-detect caption format.',
+          ),
+        ),
+      ]),
+      TeletextSourceSettings: v.intersect([
+        TeletextSourceSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description('Settings specific to Teletext caption sources, including Page number.'),
+        ),
+      ]),
+      TrackSourceSettings: v.intersect([
+        TrackSourceSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings specific to caption sources that are specified by track number. Currently, this is only IMSC captions in an IMF package. If your caption source is IMSC 1.1 in a separate xml file, use FileSourceSettings instead of TrackSourceSettings.',
+          ),
+        ),
+      ]),
+      WebvttHlsSourceSettings: v.intersect([
+        WebvttHlsSourceSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings specific to WebVTT sources in HLS alternative rendition group. Specify the properties (renditionGroupId, renditionName or renditionLanguageCode) to identify the unique subtitle track among the alternative rendition groups present in the HLS manifest. If no unique track is found, or multiple tracks match the specified properties, the job fails. If there is only one subtitle track in the rendition group, the settings can be left empty and the default subtitle track will be chosen. If your caption source is a sidecar file, use FileSourceSettings instead of WebvttHlsSourceSettings.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'If your input captions are SCC, TTML, STL, SMI, SRT, or IMSC in an xml file, specify the URI of the input captions source file. If your input captions are IMSC in an IMF package, use TrackSourceSettings instead of FileSoureSettings.',
+  ),
+)
+
+export type CaptionSourceSettingsSchema = v.InferOutput<typeof CaptionSourceSettingsSchema>
+
+export const CaptionSelectorSchema = v.pipe(
+  v.partial(
+    v.object({
+      CustomLanguageCode: v.intersect([
+        StringMin3Max3PatternAZaZ3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The specific language to extract from source, using the ISO 639-2 or ISO 639-3 three-letter language code. If input is SCTE-27, complete this field and/or PID to select the caption language to extract. If input is DVB-Sub and output is Burn-in or SMPTE-TT, complete this field and/or PID to select the caption language to extract. If input is DVB-Sub that is being passed through, omit this field (and PID field); there is no way to extract a specific language with pass-through captions.',
+          ),
+        ),
+      ]),
+      LanguageCode: v.intersect([
+        LanguageCodeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The specific language to extract from source. If input is SCTE-27, complete this field and/or PID to select the caption language to extract. If input is DVB-Sub and output is Burn-in or SMPTE-TT, complete this field and/or PID to select the caption language to extract. If input is DVB-Sub that is being passed through, omit this field (and PID field); there is no way to extract a specific language with pass-through captions.',
+          ),
+        ),
+      ]),
+      SourceSettings: v.intersect([
+        CaptionSourceSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If your input captions are SCC, TTML, STL, SMI, SRT, or IMSC in an xml file, specify the URI of the input captions source file. If your input captions are IMSC in an IMF package, use TrackSourceSettings instead of FileSoureSettings.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use captions selectors to specify the captions data from your input that you use in your outputs. You can use up to 20 captions selectors per input.',
+  ),
+)
+
+export type CaptionSelectorSchema = v.InferOutput<typeof CaptionSelectorSchema>
+
+export const MapOfCaptionSelectorSchema = v.record(v.string(), CaptionSelectorSchema)
+
+export type MapOfCaptionSelectorSchema = v.InferOutput<typeof MapOfCaptionSelectorSchema>
+
+export const IntegerMin2Max2147483647Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(2),
+  v.maxValue(2147483647),
+)
+
+export type IntegerMin2Max2147483647Schema = v.InferOutput<typeof IntegerMin2Max2147483647Schema>
+
+export const IntegerMin0Max2147483647Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(2147483647),
+)
+
+export type IntegerMin0Max2147483647Schema = v.InferOutput<typeof IntegerMin0Max2147483647Schema>
+
+export const RectangleSchema = v.pipe(
+  v.partial(
+    v.object({
+      Height: v.intersect([
+        IntegerMin2Max2147483647Schema,
+        v.pipe(v.any(), v.description('Height of rectangle in pixels. Specify only even numbers.')),
+      ]),
+      Width: v.intersect([
+        IntegerMin2Max2147483647Schema,
+        v.pipe(v.any(), v.description('Width of rectangle in pixels. Specify only even numbers.')),
+      ]),
+      X: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The distance, in pixels, between the rectangle and the left edge of the video frame. Specify only even numbers.',
+          ),
+        ),
+      ]),
+      Y: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The distance, in pixels, between the rectangle and the top edge of the video frame. Specify only even numbers.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Use Rectangle to identify a specific area of the video frame.'),
+)
+
+export type RectangleSchema = v.InferOutput<typeof RectangleSchema>
+
+export const InputDeblockFilterSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description(
+    'Enable Deblock (InputDeblockFilter) to produce smoother motion in the output. Default is disabled. Only manually controllable for MPEG2 and uncompressed video inputs.',
+  ),
+)
+
+export type InputDeblockFilterSchema = v.InferOutput<typeof InputDeblockFilterSchema>
+
+export const DecryptionModeSchema = v.pipe(
+  v.picklist(['AES_CTR', 'AES_CBC', 'AES_GCM']),
+  v.description('Specify the encryption mode that you used to encrypt your input files.'),
+)
+
+export type DecryptionModeSchema = v.InferOutput<typeof DecryptionModeSchema>
+
+export const StringMin24Max512PatternAZaZ0902Schema = v.pipe(
+  v.string(),
+  v.regex(/^[A-Za-z0-9+\/]+={0,2}$/),
+  v.minCodePoints(24),
+  v.maxCodePoints(512),
+)
+
+export type StringMin24Max512PatternAZaZ0902Schema = v.InferOutput<
+  typeof StringMin24Max512PatternAZaZ0902Schema
+>
+
+export const StringMin16Max24PatternAZaZ0922AZaZ0916Schema = v.pipe(
+  v.string(),
+  v.regex(/^[A-Za-z0-9+\/]{22}==$|^[A-Za-z0-9+\/]{16}$/),
+  v.minCodePoints(16),
+  v.maxCodePoints(24),
+)
+
+export type StringMin16Max24PatternAZaZ0922AZaZ0916Schema = v.InferOutput<
+  typeof StringMin16Max24PatternAZaZ0922AZaZ0916Schema
+>
+
+export const StringMin9Max19PatternAZ26EastWestCentralNorthSouthEastWest1912Schema = v.pipe(
+  v.string(),
+  v.regex(/^[a-z-]{2,6}-(east|west|central|((north|south)(east|west)?))-[1-9]{1,2}$/),
+  v.minCodePoints(9),
+  v.maxCodePoints(19),
+)
+
+export type StringMin9Max19PatternAZ26EastWestCentralNorthSouthEastWest1912Schema = v.InferOutput<
+  typeof StringMin9Max19PatternAZ26EastWestCentralNorthSouthEastWest1912Schema
+>
+
+export const InputDecryptionSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      DecryptionMode: v.intersect([
+        DecryptionModeSchema,
+        v.pipe(
+          v.any(),
+          v.description('Specify the encryption mode that you used to encrypt your input files.'),
+        ),
+      ]),
+      EncryptedDecryptionKey: v.intersect([
+        StringMin24Max512PatternAZaZ0902Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Warning! Don't provide your encryption key in plaintext. Your job settings could be intercepted, making your encrypted content vulnerable. Specify the encrypted version of the data key that you used to encrypt your content. The data key must be encrypted by AWS Key Management Service (KMS). The key can be 128, 192, or 256 bits.",
+          ),
+        ),
+      ]),
+      InitializationVector: v.intersect([
+        StringMin16Max24PatternAZaZ0922AZaZ0916Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the initialization vector that you used when you encrypted your content before uploading it to Amazon S3. You can use a 16-byte initialization vector with any encryption mode. Or, you can use a 12-byte initialization vector with GCM or CTR. MediaConvert accepts only initialization vectors that are base64-encoded.',
+          ),
+        ),
+      ]),
+      KmsKeyRegion: v.intersect([
+        StringMin9Max19PatternAZ26EastWestCentralNorthSouthEastWest1912Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the AWS Region for AWS Key Management Service (KMS) that you used to encrypt your data key, if that Region is different from the one you are using for AWS Elemental MediaConvert.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings for decrypting any input files that you encrypt before you upload them to Amazon S3. MediaConvert can decrypt files only when you use AWS Key Management Service (KMS) to encrypt the data key that you use to encrypt your content.',
+  ),
+)
+
+export type InputDecryptionSettingsSchema = v.InferOutput<typeof InputDecryptionSettingsSchema>
+
+export const InputDenoiseFilterSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description(
+    'Enable Denoise (InputDenoiseFilter) to filter noise from the input. Default is disabled. Only applicable to MPEG2, H.264, H.265, and uncompressed video inputs.',
+  ),
+)
+
+export type InputDenoiseFilterSchema = v.InferOutput<typeof InputDenoiseFilterSchema>
+
+export const StringMin14PatternS3XmlXMLHttpsXmlXMLSchema = v.pipe(
+  v.string(),
+  v.regex(
+    /^((s3:\/\/(.*?)\.(xml|XML))|(https?:\/\/(.*?)\.(xml|XML)(\?([^&=]+=[^&]+&)*[^&=]+=[^&]+)?))$/,
+  ),
+  v.minCodePoints(14),
+)
+
+export type StringMin14PatternS3XmlXMLHttpsXmlXMLSchema = v.InferOutput<
+  typeof StringMin14PatternS3XmlXMLHttpsXmlXMLSchema
+>
+
+export const InputFilterEnableSchema = v.pipe(
+  v.picklist(['AUTO', 'DISABLE', 'FORCE']),
+  v.description(
+    'Specify how the transcoding service applies the denoise and deblock filters. You must also enable the filters separately, with Denoise (InputDenoiseFilter) and Deblock (InputDeblockFilter). * Auto - The transcoding service determines whether to apply filtering, depending on input type and quality. * Disable - The input is not filtered. This is true even if you use the API to enable them in (InputDeblockFilter) and (InputDeblockFilter). * Force - The input is filtered regardless of input type.',
+  ),
+)
+
+export type InputFilterEnableSchema = v.InferOutput<typeof InputFilterEnableSchema>
+
+export const IntegerMin0Max5Schema = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(5))
+
+export type IntegerMin0Max5Schema = v.InferOutput<typeof IntegerMin0Max5Schema>
+
+export const StringMin14PatternS3BmpBMPPngPNGTgaTGAHttpsBmpBMPPngPNGTgaTGASchema = v.pipe(
+  v.string(),
+  v.regex(
+    /^((s3:\/\/(.*?)\.(bmp|BMP|png|PNG|tga|TGA))|(https?:\/\/(.*?)\.(bmp|BMP|png|PNG|tga|TGA)(\?([^&=]+=[^&]+&)*[^&=]+=[^&]+)?))$/,
+  ),
+  v.minCodePoints(14),
+)
+
+export type StringMin14PatternS3BmpBMPPngPNGTgaTGAHttpsBmpBMPPngPNGTgaTGASchema = v.InferOutput<
+  typeof StringMin14PatternS3BmpBMPPngPNGTgaTGAHttpsBmpBMPPngPNGTgaTGASchema
+>
+
+export const IntegerMin0Max99Schema = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(99))
+
+export type IntegerMin0Max99Schema = v.InferOutput<typeof IntegerMin0Max99Schema>
+
+export const IntegerMin0Max100Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(100),
+)
+
+export type IntegerMin0Max100Schema = v.InferOutput<typeof IntegerMin0Max100Schema>
+
+export const StringPattern01D20305D205DSchema = v.pipe(
+  v.string(),
+  v.regex(/^((([0-1]\d)|(2[0-3]))(:[0-5]\d){2}([:;][0-5]\d))$/),
+)
+
+export type StringPattern01D20305D205DSchema = v.InferOutput<
+  typeof StringPattern01D20305D205DSchema
+>
+
+export const InsertableImageSchema = v.pipe(
+  v.partial(
+    v.object({
+      Duration: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the time, in milliseconds, for the image to remain on the output video. This duration includes fade-in time but not fade-out time.',
+          ),
+        ),
+      ]),
+      FadeIn: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the length of time, in milliseconds, between the Start time that you specify for the image insertion and the time that the image appears at full opacity. Full opacity is the level that you specify for the opacity setting. If you don't specify a value for Fade-in, the image will appear abruptly at the overlay start time.",
+          ),
+        ),
+      ]),
+      FadeOut: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the length of time, in milliseconds, between the end of the time that you have specified for the image overlay Duration and when the overlaid image has faded to total transparency. If you don't specify a value for Fade-out, the image will disappear abruptly at the end of the inserted image duration.",
+          ),
+        ),
+      ]),
+      Height: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the height of the inserted image in pixels. If you specify a value that's larger than the video resolution height, the service will crop your overlaid image to fit. To use the native height of the image, keep this setting blank.",
+          ),
+        ),
+      ]),
+      ImageInserterInput: v.intersect([
+        StringMin14PatternS3BmpBMPPngPNGTgaTGAHttpsBmpBMPPngPNGTgaTGASchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the HTTP, HTTPS, or Amazon S3 location of the image that you want to overlay on the video. Use a PNG or TGA file.',
+          ),
+        ),
+      ]),
+      ImageX: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the distance, in pixels, between the inserted image and the left edge of the video frame. Required for any image overlay that you specify.',
+          ),
+        ),
+      ]),
+      ImageY: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the distance, in pixels, between the overlaid image and the top edge of the video frame. Required for any image overlay that you specify.',
+          ),
+        ),
+      ]),
+      Layer: v.intersect([
+        IntegerMin0Max99Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how overlapping inserted images appear. Images with higher values for Layer appear on top of images with lower values for Layer.',
+          ),
+        ),
+      ]),
+      Opacity: v.intersect([
+        IntegerMin0Max100Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Opacity (Opacity) to specify how much of the underlying video shows through the inserted image. 0 is transparent and 100 is fully opaque. Default is 50.',
+          ),
+        ),
+      ]),
+      StartTime: v.intersect([
+        StringPattern01D20305D205DSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the timecode of the frame that you want the overlay to first appear on. This must be in timecode (HH:MM:SS:FF or HH:MM:SS;FF) format. Remember to take into account your timecode source settings.',
+          ),
+        ),
+      ]),
+      Width: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the width of the inserted image in pixels. If you specify a value that's larger than the video resolution width, the service will crop your overlaid image to fit. To use the native width of the image, keep this setting blank.",
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'These settings apply to a specific graphic overlay. You can include multiple overlays in your job.',
+  ),
+)
+
+export type InsertableImageSchema = v.InferOutput<typeof InsertableImageSchema>
+
+export const ListOfInsertableImageSchema = v.array(InsertableImageSchema)
+
+export type ListOfInsertableImageSchema = v.InferOutput<typeof ListOfInsertableImageSchema>
+
+export const IntegerMin100Max1000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(100),
+  v.maxValue(1000),
+)
+
+export type IntegerMin100Max1000Schema = v.InferOutput<typeof IntegerMin100Max1000Schema>
+
+export const ImageInserterSchema = v.pipe(
+  v.partial(
+    v.object({
+      InsertableImages: v.intersect([
+        ListOfInsertableImageSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the images that you want to overlay on your video. The images must be PNG or TGA files.',
+          ),
+        ),
+      ]),
+      SdrReferenceWhiteLevel: v.intersect([
+        IntegerMin100Max1000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the reference white level, in nits, for all of your image inserter images. Use to correct brightness levels within HDR10 outputs. For 1,000 nit peak brightness displays, we recommend that you set SDR reference white level to 203 (according to ITU-R BT.2408). Leave blank to use the default value of 100, or specify an integer from 100 to 1000.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use the image inserter feature to include a graphic overlay on your video. Enable or disable this feature for each input or output individually. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/graphic-overlay.html. This setting is disabled by default.',
+  ),
+)
+
+export type ImageInserterSchema = v.InferOutput<typeof ImageInserterSchema>
+
+export const StringPattern010920405090509092Schema = v.pipe(
+  v.string(),
+  v.regex(/^([01][0-9]|2[0-4]):[0-5][0-9]:[0-5][0-9][:;][0-9]{2}$/),
+)
+
+export type StringPattern010920405090509092Schema = v.InferOutput<
+  typeof StringPattern010920405090509092Schema
+>
+
+export const InputClippingSchema = v.pipe(
+  v.partial(
+    v.object({
+      EndTimecode: v.intersect([
+        StringPattern010920405090509092Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set End timecode (EndTimecode) to the end of the portion of the input you are clipping. The frame corresponding to the End timecode value is included in the clip. Start timecode or End timecode may be left blank, but not both. Use the format HH:MM:SS:FF or HH:MM:SS;FF, where HH is the hour, MM is the minute, SS is the second, and FF is the frame number. When choosing this value, take into account your setting for timecode source under input settings (InputTimecodeSource). For example, if you have embedded timecodes that start at 01:00:00:00 and you want your clip to end six minutes into the video, use 01:06:00:00.',
+          ),
+        ),
+      ]),
+      StartTimecode: v.intersect([
+        StringPattern010920405090509092Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set Start timecode (StartTimecode) to the beginning of the portion of the input you are clipping. The frame corresponding to the Start timecode value is included in the clip. Start timecode or End timecode may be left blank, but not both. Use the format HH:MM:SS:FF or HH:MM:SS;FF, where HH is the hour, MM is the minute, SS is the second, and FF is the frame number. When choosing this value, take into account your setting for Input timecode source. For example, if you have embedded timecodes that start at 01:00:00:00 and you want your clip to begin five minutes into the video, use 01:05:00:00.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'To transcode only portions of your input, include one input clip for each part of your input that you want in your output. All input clips that you specify will be included in every output of the job. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/assembling-multiple-inputs-and-input-clips.html.',
+  ),
+)
+
+export type InputClippingSchema = v.InferOutput<typeof InputClippingSchema>
+
+export const ListOfInputClippingSchema = v.array(InputClippingSchema)
+
+export type ListOfInputClippingSchema = v.InferOutput<typeof ListOfInputClippingSchema>
+
+export const InputScanTypeSchema = v.pipe(
+  v.picklist(['AUTO', 'PSF']),
+  v.description(
+    "When you have a progressive segmented frame (PsF) input, use this setting to flag the input as PsF. MediaConvert doesn't automatically detect PsF. Therefore, flagging your input as PsF results in better preservation of video quality when you do deinterlacing and frame rate conversion. If you don't specify, the default value is Auto (AUTO). Auto is the correct setting for all inputs that are not PsF. Don't set this value to PsF when your input is interlaced. Doing so creates horizontal interlacing artifacts.",
+  ),
+)
+
+export type InputScanTypeSchema = v.InferOutput<typeof InputScanTypeSchema>
+
+export const InputPsiControlSchema = v.pipe(
+  v.picklist(['IGNORE_PSI', 'USE_PSI']),
+  v.description(
+    'Set PSI control (InputPsiControl) for transport stream inputs to specify which data the demux process to scans. * Ignore PSI - Scan all PIDs for audio and video. * Use PSI - Scan only PSI data.',
+  ),
+)
+
+export type InputPsiControlSchema = v.InferOutput<typeof InputPsiControlSchema>
+
+export const StringPatternS3ASSETMAPXmlSchema = v.pipe(
+  v.string(),
+  v.regex(/^s3:\/\/.*\/(ASSETMAP.xml)?$/),
+)
+
+export type StringPatternS3ASSETMAPXmlSchema = v.InferOutput<
+  typeof StringPatternS3ASSETMAPXmlSchema
+>
+
+export const ListOfStringPatternS3ASSETMAPXmlSchema = v.array(StringPatternS3ASSETMAPXmlSchema)
+
+export type ListOfStringPatternS3ASSETMAPXmlSchema = v.InferOutput<
+  typeof ListOfStringPatternS3ASSETMAPXmlSchema
+>
+
+export const InputTimecodeSourceSchema = v.pipe(
+  v.picklist(['EMBEDDED', 'ZEROBASED', 'SPECIFIEDSTART']),
+  v.description(
+    "Use this Timecode source setting, located under the input settings (InputTimecodeSource), to specify how the service counts input video frames. This input frame count affects only the behavior of features that apply to a single input at a time, such as input clipping and synchronizing some captions formats. Choose Embedded (EMBEDDED) to use the timecodes in your input video. Choose Start at zero (ZEROBASED) to start the first frame at zero. Choose Specified start (SPECIFIEDSTART) to start the first frame at the timecode that you specify in the setting Start timecode (timecodeStart). If you don't specify a value for Timecode source, the service will use Embedded by default. For more information about timecodes, see https://docs.aws.amazon.com/console/mediaconvert/timecode.",
+  ),
+)
+
+export type InputTimecodeSourceSchema = v.InferOutput<typeof InputTimecodeSourceSchema>
+
+export const StringMin11Max11Pattern01D20305D205DSchema = v.pipe(
+  v.string(),
+  v.regex(/^((([0-1]\d)|(2[0-3]))(:[0-5]\d){2}([:;][0-5]\d))$/),
+  v.codePoints(11),
+)
+
+export type StringMin11Max11Pattern01D20305D205DSchema = v.InferOutput<
+  typeof StringMin11Max11Pattern01D20305D205DSchema
+>
+
+export const IntegerMin50Max86400000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(50),
+  v.maxValue(86400000),
+)
+
+export type IntegerMin50Max86400000Schema = v.InferOutput<typeof IntegerMin50Max86400000Schema>
+
+export const InputVideoGeneratorSchema = v.pipe(
+  v.partial(
+    v.object({
+      Duration: v.intersect([
+        IntegerMin50Max86400000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify an integer value for Black video duration from 50 to 86400000 to generate a black video input for that many milliseconds. Required when you include Video generator.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'When you include Video generator, MediaConvert creates a video input with black frames. Use this setting if you do not have a video input or if you want to add black video frames before, or after, other inputs. You can specify Video generator, or you can specify an Input file, but you cannot specify both. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/video-generator.html',
+  ),
+)
+
+export type InputVideoGeneratorSchema = v.InferOutput<typeof InputVideoGeneratorSchema>
+
+export const AlphaBehaviorSchema = v.pipe(
+  v.picklist(['DISCARD', 'REMAP_TO_LUMA']),
+  v.description(
+    'Ignore this setting unless this input is a QuickTime animation with an alpha channel. Use this setting to create separate Key and Fill outputs. In each output, specify which part of the input MediaConvert uses. Leave this setting at the default value DISCARD to delete the alpha channel and preserve the video. Set it to REMAP_TO_LUMA to delete the video and map the alpha channel to the luma channel of your outputs.',
+  ),
+)
+
+export type AlphaBehaviorSchema = v.InferOutput<typeof AlphaBehaviorSchema>
+
+export const ColorSpaceSchema = v.pipe(
+  v.picklist([
+    'FOLLOW',
+    'REC_601',
+    'REC_709',
+    'HDR10',
+    'HLG_2020',
+    'P3DCI',
+    'P3D65_SDR',
+    'P3D65_HDR',
+  ]),
+  v.description(
+    "If your input video has accurate color space metadata, or if you don't know about color space: Keep the default value, Follow. MediaConvert will automatically detect your input color space. If your input video has metadata indicating the wrong color space, or has missing metadata: Specify the accurate color space here. If your input video is HDR 10 and the SMPTE ST 2086 Mastering Display Color Volume static metadata isn't present in your video stream, or if that metadata is present but not accurate: Choose Force HDR 10. Specify correct values in the input HDR 10 metadata settings. For more information about HDR jobs, see https://docs.aws.amazon.com/console/mediaconvert/hdr. When you specify an input color space, MediaConvert uses the following color space metadata, which includes color primaries, transfer characteristics, and matrix coefficients:\n * HDR 10: BT.2020, PQ, BT.2020 non-constant\n * HLG 2020: BT.2020, HLG, BT.2020 non-constant\n * P3DCI (Theater): DCIP3, SMPTE 428M, BT.709\n * P3D65 (SDR): Display P3, sRGB, BT.709\n * P3D65 (HDR): Display P3, PQ, BT.709",
+  ),
+)
+
+export type ColorSpaceSchema = v.InferOutput<typeof ColorSpaceSchema>
+
+export const ColorSpaceUsageSchema = v.pipe(
+  v.picklist(['FORCE', 'FALLBACK']),
+  v.description(
+    "There are two sources for color metadata, the input file and the job input settings Color space (ColorSpace) and HDR master display information settings(Hdr10Metadata). The Color space usage setting determines which takes precedence. Choose Force (FORCE) to use color metadata from the input job settings. If you don't specify values for those settings, the service defaults to using metadata from your input. FALLBACK - Choose Fallback (FALLBACK) to use color metadata from the source when it is present. If there's no color metadata in your input file, the service defaults to using values you specify in the input settings.",
+  ),
+)
+
+export type ColorSpaceUsageSchema = v.InferOutput<typeof ColorSpaceUsageSchema>
+
+export const EmbeddedTimecodeOverrideSchema = v.pipe(
+  v.picklist(['NONE', 'USE_MDPM']),
+  v.description(
+    'Set Embedded timecode override (embeddedTimecodeOverride) to Use MDPM (USE_MDPM) when your AVCHD input contains timecode tag data in the Modified Digital Video Pack Metadata (MDPM). When you do, we recommend you also set Timecode source (inputTimecodeSource) to Embedded (EMBEDDED). Leave Embedded timecode override blank, or set to None (NONE), when your input does not contain MDPM timecode.',
+  ),
+)
+
+export type EmbeddedTimecodeOverrideSchema = v.InferOutput<typeof EmbeddedTimecodeOverrideSchema>
+
+export const IntegerMin0Max50000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(50000),
+)
+
+export type IntegerMin0Max50000Schema = v.InferOutput<typeof IntegerMin0Max50000Schema>
+
+export const IntegerMin0Max65535Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(65535),
+)
+
+export type IntegerMin0Max65535Schema = v.InferOutput<typeof IntegerMin0Max65535Schema>
+
+export const Hdr10MetadataSchema = v.pipe(
+  v.partial(
+    v.object({
+      BluePrimaryX: v.intersect([
+        IntegerMin0Max50000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'HDR Master Display Information must be provided by a color grader, using color grading tools. Range is 0 to 50,000, each increment represents 0.00002 in CIE1931 color coordinate. Note that this setting is not for color correction.',
+          ),
+        ),
+      ]),
+      BluePrimaryY: v.intersect([
+        IntegerMin0Max50000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'HDR Master Display Information must be provided by a color grader, using color grading tools. Range is 0 to 50,000, each increment represents 0.00002 in CIE1931 color coordinate. Note that this setting is not for color correction.',
+          ),
+        ),
+      ]),
+      GreenPrimaryX: v.intersect([
+        IntegerMin0Max50000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'HDR Master Display Information must be provided by a color grader, using color grading tools. Range is 0 to 50,000, each increment represents 0.00002 in CIE1931 color coordinate. Note that this setting is not for color correction.',
+          ),
+        ),
+      ]),
+      GreenPrimaryY: v.intersect([
+        IntegerMin0Max50000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'HDR Master Display Information must be provided by a color grader, using color grading tools. Range is 0 to 50,000, each increment represents 0.00002 in CIE1931 color coordinate. Note that this setting is not for color correction.',
+          ),
+        ),
+      ]),
+      MaxContentLightLevel: v.intersect([
+        IntegerMin0Max65535Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Maximum light level among all samples in the coded video sequence, in units of candelas per square meter. This setting doesn't have a default value; you must specify a value that is suitable for the content.",
+          ),
+        ),
+      ]),
+      MaxFrameAverageLightLevel: v.intersect([
+        IntegerMin0Max65535Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Maximum average light level of any frame in the coded video sequence, in units of candelas per square meter. This setting doesn't have a default value; you must specify a value that is suitable for the content.",
+          ),
+        ),
+      ]),
+      MaxLuminance: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Nominal maximum mastering display luminance in units of of 0.0001 candelas per square meter.',
+          ),
+        ),
+      ]),
+      MinLuminance: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Nominal minimum mastering display luminance in units of of 0.0001 candelas per square meter',
+          ),
+        ),
+      ]),
+      RedPrimaryX: v.intersect([
+        IntegerMin0Max50000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'HDR Master Display Information must be provided by a color grader, using color grading tools. Range is 0 to 50,000, each increment represents 0.00002 in CIE1931 color coordinate. Note that this setting is not for color correction.',
+          ),
+        ),
+      ]),
+      RedPrimaryY: v.intersect([
+        IntegerMin0Max50000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'HDR Master Display Information must be provided by a color grader, using color grading tools. Range is 0 to 50,000, each increment represents 0.00002 in CIE1931 color coordinate. Note that this setting is not for color correction.',
+          ),
+        ),
+      ]),
+      WhitePointX: v.intersect([
+        IntegerMin0Max50000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'HDR Master Display Information must be provided by a color grader, using color grading tools. Range is 0 to 50,000, each increment represents 0.00002 in CIE1931 color coordinate. Note that this setting is not for color correction.',
+          ),
+        ),
+      ]),
+      WhitePointY: v.intersect([
+        IntegerMin0Max50000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'HDR Master Display Information must be provided by a color grader, using color grading tools. Range is 0 to 50,000, each increment represents 0.00002 in CIE1931 color coordinate. Note that this setting is not for color correction.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    "Use these settings to specify static color calibration metadata, as defined by SMPTE ST 2086. These values don't affect the pixel values that are encoded in the video stream. They are intended to help the downstream video player display content in a way that reflects the intentions of the the content creator.",
+  ),
+)
+
+export type Hdr10MetadataSchema = v.InferOutput<typeof Hdr10MetadataSchema>
+
+export const PadVideoSchema = v.pipe(
+  v.picklist(['DISABLED', 'BLACK']),
+  v.description(
+    "Use this setting if your input has video and audio durations that don't align, and your output or player has strict alignment requirements. Examples: Input audio track has a delayed start. Input video track ends before audio ends. When you set Pad video (padVideo) to Black (BLACK), MediaConvert generates black video frames so that output video and audio durations match. Black video frames are added at the beginning or end, depending on your input. To keep the default behavior and not generate black video, set Pad video to Disabled (DISABLED) or leave blank.",
+  ),
+)
+
+export type PadVideoSchema = v.InferOutput<typeof PadVideoSchema>
+
+export const InputRotateSchema = v.pipe(
+  v.picklist(['DEGREE_0', 'DEGREES_90', 'DEGREES_180', 'DEGREES_270', 'AUTO']),
+  v.description(
+    "Use Rotate (InputRotate) to specify how the service rotates your video. You can choose automatic rotation or specify a rotation. You can specify a clockwise rotation of 0, 90, 180, or 270 degrees. If your input video container is .mov or .mp4 and your input has rotation metadata, you can choose Automatic to have the service rotate your video according to the rotation specified in the metadata. The rotation must be within one degree of 90, 180, or 270 degrees. If the rotation metadata specifies any other rotation, the service will default to no rotation. By default, the service does no rotation, even if your input video has rotation metadata. The service doesn't pass through rotation metadata.",
+  ),
+)
+
+export type InputRotateSchema = v.InferOutput<typeof InputRotateSchema>
+
+export const InputSampleRangeSchema = v.pipe(
+  v.picklist(['FOLLOW', 'FULL_RANGE', 'LIMITED_RANGE']),
+  v.description(
+    "If the sample range metadata in your input video is accurate, or if you don't know about sample range, keep the default value, Follow (FOLLOW), for this setting. When you do, the service automatically detects your input sample range. If your input video has metadata indicating the wrong sample range, specify the accurate sample range here. When you do, MediaConvert ignores any sample range information in the input metadata. Regardless of whether MediaConvert uses the input sample range or the sample range that you specify, MediaConvert uses the sample range for transcoding and also writes it to the output metadata.",
+  ),
+)
+
+export type InputSampleRangeSchema = v.InferOutput<typeof InputSampleRangeSchema>
+
+export const VideoSelectorSchema = v.pipe(
+  v.partial(
+    v.object({
+      AlphaBehavior: v.intersect([
+        AlphaBehaviorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless this input is a QuickTime animation with an alpha channel. Use this setting to create separate Key and Fill outputs. In each output, specify which part of the input MediaConvert uses. Leave this setting at the default value DISCARD to delete the alpha channel and preserve the video. Set it to REMAP_TO_LUMA to delete the video and map the alpha channel to the luma channel of your outputs.',
+          ),
+        ),
+      ]),
+      ColorSpace: v.intersect([
+        ColorSpaceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "If your input video has accurate color space metadata, or if you don't know about color space: Keep the default value, Follow. MediaConvert will automatically detect your input color space. If your input video has metadata indicating the wrong color space, or has missing metadata: Specify the accurate color space here. If your input video is HDR 10 and the SMPTE ST 2086 Mastering Display Color Volume static metadata isn't present in your video stream, or if that metadata is present but not accurate: Choose Force HDR 10. Specify correct values in the input HDR 10 metadata settings. For more information about HDR jobs, see https://docs.aws.amazon.com/console/mediaconvert/hdr. When you specify an input color space, MediaConvert uses the following color space metadata, which includes color primaries, transfer characteristics, and matrix coefficients:\n * HDR 10: BT.2020, PQ, BT.2020 non-constant\n * HLG 2020: BT.2020, HLG, BT.2020 non-constant\n * P3DCI (Theater): DCIP3, SMPTE 428M, BT.709\n * P3D65 (SDR): Display P3, sRGB, BT.709\n * P3D65 (HDR): Display P3, PQ, BT.709",
+          ),
+        ),
+      ]),
+      ColorSpaceUsage: v.intersect([
+        ColorSpaceUsageSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "There are two sources for color metadata, the input file and the job input settings Color space (ColorSpace) and HDR master display information settings(Hdr10Metadata). The Color space usage setting determines which takes precedence. Choose Force (FORCE) to use color metadata from the input job settings. If you don't specify values for those settings, the service defaults to using metadata from your input. FALLBACK - Choose Fallback (FALLBACK) to use color metadata from the source when it is present. If there's no color metadata in your input file, the service defaults to using values you specify in the input settings.",
+          ),
+        ),
+      ]),
+      EmbeddedTimecodeOverride: v.intersect([
+        EmbeddedTimecodeOverrideSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set Embedded timecode override (embeddedTimecodeOverride) to Use MDPM (USE_MDPM) when your AVCHD input contains timecode tag data in the Modified Digital Video Pack Metadata (MDPM). When you do, we recommend you also set Timecode source (inputTimecodeSource) to Embedded (EMBEDDED). Leave Embedded timecode override blank, or set to None (NONE), when your input does not contain MDPM timecode.',
+          ),
+        ),
+      ]),
+      Hdr10Metadata: v.intersect([
+        Hdr10MetadataSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use these settings to provide HDR 10 metadata that is missing or inaccurate in your input video. Appropriate values vary depending on the input video and must be provided by a color grader. The color grader generates these values during the HDR 10 mastering process. The valid range for each of these settings is 0 to 50,000. Each increment represents 0.00002 in CIE1931 color coordinate. Related settings - When you specify these values, you must also set Color space (ColorSpace) to HDR 10 (HDR10). To specify whether the the values you specify here take precedence over the values in the metadata of your input file, set Color space usage (ColorSpaceUsage). To specify whether color metadata is included in an output, set Color metadata (ColorMetadata). For more information about MediaConvert HDR jobs, see https://docs.aws.amazon.com/console/mediaconvert/hdr.',
+          ),
+        ),
+      ]),
+      PadVideo: v.intersect([
+        PadVideoSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use this setting if your input has video and audio durations that don't align, and your output or player has strict alignment requirements. Examples: Input audio track has a delayed start. Input video track ends before audio ends. When you set Pad video (padVideo) to Black (BLACK), MediaConvert generates black video frames so that output video and audio durations match. Black video frames are added at the beginning or end, depending on your input. To keep the default behavior and not generate black video, set Pad video to Disabled (DISABLED) or leave blank.",
+          ),
+        ),
+      ]),
+      Pid: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use PID (Pid) to select specific video data from an input file. Specify this value as an integer; the system automatically converts it to the hexidecimal value. For example, 257 selects PID 0x101. A PID, or packet identifier, is an identifier for a set of data in an MPEG-2 transport stream container.',
+          ),
+        ),
+      ]),
+      ProgramNumber: v.intersect([
+        IntegerMinNegative2147483648Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Selects a specific program from within a multi-program transport stream. Note that Quad 4K is not currently supported.',
+          ),
+        ),
+      ]),
+      Rotate: v.intersect([
+        InputRotateSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use Rotate (InputRotate) to specify how the service rotates your video. You can choose automatic rotation or specify a rotation. You can specify a clockwise rotation of 0, 90, 180, or 270 degrees. If your input video container is .mov or .mp4 and your input has rotation metadata, you can choose Automatic to have the service rotate your video according to the rotation specified in the metadata. The rotation must be within one degree of 90, 180, or 270 degrees. If the rotation metadata specifies any other rotation, the service will default to no rotation. By default, the service does no rotation, even if your input video has rotation metadata. The service doesn't pass through rotation metadata.",
+          ),
+        ),
+      ]),
+      SampleRange: v.intersect([
+        InputSampleRangeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "If the sample range metadata in your input video is accurate, or if you don't know about sample range, keep the default value, Follow (FOLLOW), for this setting. When you do, the service automatically detects your input sample range. If your input video has metadata indicating the wrong sample range, specify the accurate sample range here. When you do, MediaConvert ignores any sample range information in the input metadata. Regardless of whether MediaConvert uses the input sample range or the sample range that you specify, MediaConvert uses the sample range for transcoding and also writes it to the output metadata.",
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Input video selectors contain the video settings for the input. Each of your inputs can have up to one video selector.',
+  ),
+)
+
+export type VideoSelectorSchema = v.InferOutput<typeof VideoSelectorSchema>
+
+export const InputSchema = v.pipe(
+  v.partial(
+    v.object({
+      AudioSelectorGroups: v.intersect([
+        MapOfAudioSelectorGroupSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use audio selector groups to combine multiple sidecar audio inputs so that you can assign them to a single output audio tab (AudioDescription). Note that, if you're working with embedded audio, it's simpler to assign multiple input tracks into a single audio selector rather than use an audio selector group.",
+          ),
+        ),
+      ]),
+      AudioSelectors: v.intersect([
+        MapOfAudioSelectorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Audio selectors (AudioSelectors) to specify a track or set of tracks from the input that you will use in your outputs. You can use multiple Audio selectors per input.',
+          ),
+        ),
+      ]),
+      CaptionSelectors: v.intersect([
+        MapOfCaptionSelectorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use captions selectors to specify the captions data from your input that you use in your outputs. You can use up to 20 captions selectors per input.',
+          ),
+        ),
+      ]),
+      Crop: v.intersect([
+        RectangleSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Cropping selection (crop) to specify the video area that the service will include in the output video frame. If you specify a value here, it will override any value that you specify in the output setting Cropping selection (crop).',
+          ),
+        ),
+      ]),
+      DeblockFilter: v.intersect([
+        InputDeblockFilterSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable Deblock (InputDeblockFilter) to produce smoother motion in the output. Default is disabled. Only manually controllable for MPEG2 and uncompressed video inputs.',
+          ),
+        ),
+      ]),
+      DecryptionSettings: v.intersect([
+        InputDecryptionSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings for decrypting any input files that you encrypt before you upload them to Amazon S3. MediaConvert can decrypt files only when you use AWS Key Management Service (KMS) to encrypt the data key that you use to encrypt your content.',
+          ),
+        ),
+      ]),
+      DenoiseFilter: v.intersect([
+        InputDenoiseFilterSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable Denoise (InputDenoiseFilter) to filter noise from the input. Default is disabled. Only applicable to MPEG2, H.264, H.265, and uncompressed video inputs.',
+          ),
+        ),
+      ]),
+      DolbyVisionMetadataXml: v.intersect([
+        StringMin14PatternS3XmlXMLHttpsXmlXMLSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only when your video source has Dolby Vision studio mastering metadata that is carried in a separate XML file. Specify the Amazon S3 location for the metadata XML file. MediaConvert uses this file to provide global and frame-level metadata for Dolby Vision preprocessing. When you specify a file here and your input also has interleaved global and frame level metadata, MediaConvert ignores the interleaved metadata and uses only the the metadata from this external XML file. Note that your IAM service role must grant MediaConvert read permissions to this file. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/iam-role.html.',
+          ),
+        ),
+      ]),
+      FileInput: v.intersect([
+        StringPatternS3HttpsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the source file for your transcoding job. You can use multiple inputs in a single job. The service concatenates these inputs, in the order that you specify them in the job, to create the outputs. If your input format is IMF, specify your input by providing the path to your CPL. For example, "s3://bucket/vf/cpl.xml". If the CPL is in an incomplete IMP, make sure to use *Supplemental IMPs* (SupplementalImps) to specify any supplemental IMPs that contain assets referenced by the CPL.',
+          ),
+        ),
+      ]),
+      FilterEnable: v.intersect([
+        InputFilterEnableSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how the transcoding service applies the denoise and deblock filters. You must also enable the filters separately, with Denoise (InputDenoiseFilter) and Deblock (InputDeblockFilter). * Auto - The transcoding service determines whether to apply filtering, depending on input type and quality. * Disable - The input is not filtered. This is true even if you use the API to enable them in (InputDeblockFilter) and (InputDeblockFilter). * Force - The input is filtered regardless of input type.',
+          ),
+        ),
+      ]),
+      FilterStrength: v.intersect([
+        IntegerMin0Max5Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Filter strength (FilterStrength) to adjust the magnitude the input filter settings (Deblock and Denoise). The range is 0 to 5. Default is 0.',
+          ),
+        ),
+      ]),
+      ImageInserter: v.intersect([
+        ImageInserterSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable the image inserter feature to include a graphic overlay on your video. Enable or disable this feature for each input individually. This setting is disabled by default.',
+          ),
+        ),
+      ]),
+      InputClippings: v.intersect([
+        ListOfInputClippingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            '(InputClippings) contains sets of start and end times that together specify a portion of the input to be used in the outputs. If you provide only a start time, the clip will be the entire input from that point to the end. If you provide only an end time, it will be the entire input up to that point. When you specify more than one input clip, the transcoding service creates the job outputs by stringing the clips together in the order you specify them.',
+          ),
+        ),
+      ]),
+      InputScanType: v.intersect([
+        InputScanTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "When you have a progressive segmented frame (PsF) input, use this setting to flag the input as PsF. MediaConvert doesn't automatically detect PsF. Therefore, flagging your input as PsF results in better preservation of video quality when you do deinterlacing and frame rate conversion. If you don't specify, the default value is Auto (AUTO). Auto is the correct setting for all inputs that are not PsF. Don't set this value to PsF when your input is interlaced. Doing so creates horizontal interlacing artifacts.",
+          ),
+        ),
+      ]),
+      Position: v.intersect([
+        RectangleSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Selection placement (position) to define the video area in your output frame. The area outside of the rectangle that you specify here is black. If you specify a value here, it will override any value that you specify in the output setting Selection placement (position). If you specify a value here, this will override any AFD values in your input, even if you set Respond to AFD (RespondToAfd) to Respond (RESPOND). If you specify a value here, this will ignore anything that you specify for the setting Scaling Behavior (scalingBehavior).',
+          ),
+        ),
+      ]),
+      ProgramNumber: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use Program (programNumber) to select a specific program from within a multi-program transport stream. Note that Quad 4K is not currently supported. Default is the first program within the transport stream. If the program you specify doesn't exist, the transcoding service will use this default.",
+          ),
+        ),
+      ]),
+      PsiControl: v.intersect([
+        InputPsiControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set PSI control (InputPsiControl) for transport stream inputs to specify which data the demux process to scans. * Ignore PSI - Scan all PIDs for audio and video. * Use PSI - Scan only PSI data.',
+          ),
+        ),
+      ]),
+      SupplementalImps: v.intersect([
+        ListOfStringPatternS3ASSETMAPXmlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Provide a list of any necessary supplemental IMPs. You need supplemental IMPs if the CPL that you\'re using for your input is in an incomplete IMP. Specify either the supplemental IMP directories with a trailing slash or the ASSETMAP.xml files. For example ["s3://bucket/ov/", "s3://bucket/vf2/ASSETMAP.xml"]. You don\'t need to specify the IMP that contains your input CPL, because the service automatically detects it.',
+          ),
+        ),
+      ]),
+      TimecodeSource: v.intersect([
+        InputTimecodeSourceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use this Timecode source setting, located under the input settings (InputTimecodeSource), to specify how the service counts input video frames. This input frame count affects only the behavior of features that apply to a single input at a time, such as input clipping and synchronizing some captions formats. Choose Embedded (EMBEDDED) to use the timecodes in your input video. Choose Start at zero (ZEROBASED) to start the first frame at zero. Choose Specified start (SPECIFIEDSTART) to start the first frame at the timecode that you specify in the setting Start timecode (timecodeStart). If you don't specify a value for Timecode source, the service will use Embedded by default. For more information about timecodes, see https://docs.aws.amazon.com/console/mediaconvert/timecode.",
+          ),
+        ),
+      ]),
+      TimecodeStart: v.intersect([
+        StringMin11Max11Pattern01D20305D205DSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the timecode that you want the service to use for this input's initial frame. To use this setting, you must set the Timecode source setting, located under the input settings (InputTimecodeSource), to Specified start (SPECIFIEDSTART). For more information about timecodes, see https://docs.aws.amazon.com/console/mediaconvert/timecode.",
+          ),
+        ),
+      ]),
+      VideoGenerator: v.intersect([
+        InputVideoGeneratorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you include Video generator, MediaConvert creates a video input with black frames. Use this setting if you do not have a video input or if you want to add black video frames before, or after, other inputs. You can specify Video generator, or you can specify an Input file, but you cannot specify both. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/video-generator.html',
+          ),
+        ),
+      ]),
+      VideoSelector: v.intersect([
+        VideoSelectorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Input video selectors contain the video settings for the input. Each of your inputs can have up to one video selector.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use inputs to define the source files used in your transcoding job. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/specify-input-settings.html. You can use multiple video inputs to do input stitching. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/assembling-multiple-inputs-and-input-clips.html',
+  ),
+)
+
+export type InputSchema = v.InferOutput<typeof InputSchema>
+
+export const ListOfInputSchema = v.array(InputSchema)
+
+export type ListOfInputSchema = v.InferOutput<typeof ListOfInputSchema>
+
+export const StringMin1Max20Schema = v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(20))
+
+export type StringMin1Max20Schema = v.InferOutput<typeof StringMin1Max20Schema>
+
+export const StringMin1Max50PatternAZAZ09Schema = v.pipe(
+  v.string(),
+  v.regex(/^[a-zA-Z0-9_\/_+=.@-]*$/),
+  v.minCodePoints(1),
+  v.maxCodePoints(50),
+)
+
+export type StringMin1Max50PatternAZAZ09Schema = v.InferOutput<
+  typeof StringMin1Max50PatternAZAZ09Schema
+>
+
+export const StringMin1Max512PatternAZAZ09Schema = v.pipe(
+  v.string(),
+  v.regex(/^[a-zA-Z0-9_\/_+=.@-]*$/),
+  v.minCodePoints(1),
+  v.maxCodePoints(512),
+)
+
+export type StringMin1Max512PatternAZAZ09Schema = v.InferOutput<
+  typeof StringMin1Max512PatternAZAZ09Schema
+>
+
+export const DoubleMin0Schema = v.number()
+
+export type DoubleMin0Schema = v.InferOutput<typeof DoubleMin0Schema>
+
+export const StringPatternHttpsKantarmediaComSchema = v.pipe(
+  v.string(),
+  v.regex(/^https:\/\/.*.kantarmedia.com$/),
+)
+
+export type StringPatternHttpsKantarmediaComSchema = v.InferOutput<
+  typeof StringPatternHttpsKantarmediaComSchema
+>
+
+export const StringPatternS3Schema = v.pipe(v.string(), v.regex(/^s3:\/\//))
+
+export type StringPatternS3Schema = v.InferOutput<typeof StringPatternS3Schema>
+
+export const StringMin1Max50Schema = v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(50))
+
+export type StringMin1Max50Schema = v.InferOutput<typeof StringMin1Max50Schema>
+
+export const KantarWatermarkSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      ChannelName: v.intersect([
+        StringMin1Max20Schema,
+        v.pipe(
+          v.any(),
+          v.description('Provide an audio channel name from your Kantar audio license.'),
+        ),
+      ]),
+      ContentReference: v.intersect([
+        StringMin1Max50PatternAZAZ09Schema,
+        v.pipe(
+          v.any(),
+          v.description('Specify a unique identifier for Kantar to use for this piece of content.'),
+        ),
+      ]),
+      CredentialsSecretName: v.intersect([
+        StringMin1Max512PatternAZAZ09Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Provide the name of the AWS Secrets Manager secret where your Kantar credentials are stored. Note that your MediaConvert service role must provide access to this secret. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/granting-permissions-for-mediaconvert-to-access-secrets-manager-secret.html. For instructions on creating a secret, see https://docs.aws.amazon.com/secretsmanager/latest/userguide/tutorials_basic.html, in the AWS Secrets Manager User Guide.',
+          ),
+        ),
+      ]),
+      FileOffset: v.intersect([
+        DoubleMin0Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optional. Specify an offset, in whole seconds, from the start of your output and the beginning of the watermarking. When you don't specify an offset, Kantar defaults to zero.",
+          ),
+        ),
+      ]),
+      KantarLicenseId: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Provide your Kantar license ID number. You should get this number from Kantar.',
+          ),
+        ),
+      ]),
+      KantarServerUrl: v.intersect([
+        StringPatternHttpsKantarmediaComSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Provide the HTTPS endpoint to the Kantar server. You should get this endpoint from Kantar.',
+          ),
+        ),
+      ]),
+      LogDestination: v.intersect([
+        StringPatternS3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optional. Specify the Amazon S3 bucket where you want MediaConvert to store your Kantar watermark XML logs. When you don't specify a bucket, MediaConvert doesn't save these logs. Note that your MediaConvert service role must provide access to this location. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/iam-role.html",
+          ),
+        ),
+      ]),
+      Metadata3: v.intersect([
+        StringMin1Max50Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'You can optionally use this field to specify the first timestamp that Kantar embeds during watermarking. Kantar suggests that you be very cautious when using this Kantar feature, and that you use it only on channels that are managed specifically for use with this feature by your Audience Measurement Operator. For more information about this feature, contact Kantar technical support.',
+          ),
+        ),
+      ]),
+      Metadata4: v.intersect([
+        StringMin1Max50Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Additional metadata that MediaConvert sends to Kantar. Maximum length is 50 characters.',
+          ),
+        ),
+      ]),
+      Metadata5: v.intersect([
+        StringMin1Max50Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Additional metadata that MediaConvert sends to Kantar. Maximum length is 50 characters.',
+          ),
+        ),
+      ]),
+      Metadata6: v.intersect([
+        StringMin1Max50Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Additional metadata that MediaConvert sends to Kantar. Maximum length is 50 characters.',
+          ),
+        ),
+      ]),
+      Metadata7: v.intersect([
+        StringMin1Max50Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Additional metadata that MediaConvert sends to Kantar. Maximum length is 50 characters.',
+          ),
+        ),
+      ]),
+      Metadata8: v.intersect([
+        StringMin1Max50Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Additional metadata that MediaConvert sends to Kantar. Maximum length is 50 characters.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use these settings only when you use Kantar watermarking. Specify the values that MediaConvert uses to generate and place Kantar watermarks in your output audio. These settings apply to every output in your job. In addition to specifying these values, you also need to store your Kantar credentials in AWS Secrets Manager. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/kantar-watermarking.html.',
+  ),
+)
+
+export type KantarWatermarkSettingsSchema = v.InferOutput<typeof KantarWatermarkSettingsSchema>
+
+export const IntegerMin1Max17895697Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1),
+  v.maxValue(17895697),
+)
+
+export type IntegerMin1Max17895697Schema = v.InferOutput<typeof IntegerMin1Max17895697Schema>
+
+export const IntegerMin1Max2147483640Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1),
+  v.maxValue(2147483640),
+)
+
+export type IntegerMin1Max2147483640Schema = v.InferOutput<typeof IntegerMin1Max2147483640Schema>
+
+export const MotionImageInsertionFramerateSchema = v.pipe(
+  v.partial(
+    v.object({
+      FramerateDenominator: v.intersect([
+        IntegerMin1Max17895697Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The bottom of the fraction that expresses your overlay frame rate. For example, if your frame rate is 24 fps, set this value to 1.',
+          ),
+        ),
+      ]),
+      FramerateNumerator: v.intersect([
+        IntegerMin1Max2147483640Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The top of the fraction that expresses your overlay frame rate. For example, if your frame rate is 24 fps, set this value to 24.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    "For motion overlays that don't have a built-in frame rate, specify the frame rate of the overlay in frames per second, as a fraction. For example, specify 24 fps as 24/1. The overlay frame rate doesn't need to match the frame rate of the underlying video.",
+  ),
+)
+
+export type MotionImageInsertionFramerateSchema = v.InferOutput<
+  typeof MotionImageInsertionFramerateSchema
+>
+
+export const StringMin14PatternS3Mov09PngHttpsMov09PngSchema = v.pipe(
+  v.string(),
+  v.regex(
+    /^((s3:\/\/(.*)(\.mov|[0-9]+\.png))|(https?:\/\/(.*)(\.mov|[0-9]+\.png)(\?([^&=]+=[^&]+&)*[^&=]+=[^&]+)?))$/,
+  ),
+  v.minCodePoints(14),
+)
+
+export type StringMin14PatternS3Mov09PngHttpsMov09PngSchema = v.InferOutput<
+  typeof StringMin14PatternS3Mov09PngHttpsMov09PngSchema
+>
+
+export const MotionImageInsertionModeSchema = v.pipe(
+  v.picklist(['MOV', 'PNG']),
+  v.description(
+    'Choose the type of motion graphic asset that you are providing for your overlay. You can choose either a .mov file or a series of .png files.',
+  ),
+)
+
+export type MotionImageInsertionModeSchema = v.InferOutput<typeof MotionImageInsertionModeSchema>
+
+export const MotionImageInsertionOffsetSchema = v.pipe(
+  v.partial(
+    v.object({
+      ImageX: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set the distance, in pixels, between the overlay and the left edge of the video frame.',
+          ),
+        ),
+      ]),
+      ImageY: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set the distance, in pixels, between the overlay and the top edge of the video frame.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Specify the offset between the upper-left corner of the video frame and the top left corner of the overlay.',
+  ),
+)
+
+export type MotionImageInsertionOffsetSchema = v.InferOutput<
+  typeof MotionImageInsertionOffsetSchema
+>
+
+export const MotionImagePlaybackSchema = v.pipe(
+  v.picklist(['ONCE', 'REPEAT']),
+  v.description(
+    'Specify whether your motion graphic overlay repeats on a loop or plays only once.',
+  ),
+)
+
+export type MotionImagePlaybackSchema = v.InferOutput<typeof MotionImagePlaybackSchema>
+
+export const MotionImageInserterSchema = v.pipe(
+  v.partial(
+    v.object({
+      Framerate: v.intersect([
+        MotionImageInsertionFramerateSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "If your motion graphic asset is a .mov file, keep this setting unspecified. If your motion graphic asset is a series of .png files, specify the frame rate of the overlay in frames per second, as a fraction. For example, specify 24 fps as 24/1. Make sure that the number of images in your series matches the frame rate and your intended overlay duration. For example, if you want a 30-second overlay at 30 fps, you should have 900 .png images. This overlay frame rate doesn't need to match the frame rate of the underlying video.",
+          ),
+        ),
+      ]),
+      Input: v.intersect([
+        StringMin14PatternS3Mov09PngHttpsMov09PngSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the .mov file or series of .png files that you want to overlay on your video. For .png files, provide the file name of the first file in the series. Make sure that the names of the .png files end with sequential numbers that specify the order that they are played in. For example, overlay_000.png, overlay_001.png, overlay_002.png, and so on. The sequence must start at zero, and each image file name must have the same number of digits. Pad your initial file names with enough zeros to complete the sequence. For example, if the first image is overlay_0.png, there can be only 10 images in the sequence, with the last image being overlay_9.png. But if the first image is overlay_00.png, there can be 100 images in the sequence.',
+          ),
+        ),
+      ]),
+      InsertionMode: v.intersect([
+        MotionImageInsertionModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the type of motion graphic asset that you are providing for your overlay. You can choose either a .mov file or a series of .png files.',
+          ),
+        ),
+      ]),
+      Offset: v.intersect([
+        MotionImageInsertionOffsetSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use Offset to specify the placement of your motion graphic overlay on the video frame. Specify in pixels, from the upper-left corner of the frame. If you don't specify an offset, the service scales your overlay to the full size of the frame. Otherwise, the service inserts the overlay at its native resolution and scales the size up or down with any video scaling.",
+          ),
+        ),
+      ]),
+      Playback: v.intersect([
+        MotionImagePlaybackSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether your motion graphic overlay repeats on a loop or plays only once.',
+          ),
+        ),
+      ]),
+      StartTime: v.intersect([
+        StringMin11Max11Pattern01D20305D205DSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify when the motion overlay begins. Use timecode format (HH:MM:SS:FF or HH:MM:SS;FF). Make sure that the timecode you provide here takes into account how you have set up your timecode configuration under both job settings and input settings. The simplest way to do that is to set both to start at 0. If you need to set up your job to follow timecodes embedded in your source that don't start at zero, make sure that you specify a start time that is after the first embedded timecode. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/setting-up-timecode.html Find job-wide and input timecode configuration settings in your JSON job settings specification at settings>timecodeConfig>source and settings>inputs>timecodeSource.",
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Overlay motion graphics on top of your video. The motion graphics that you specify here appear on all outputs in all output groups. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/motion-graphic-overlay.html.',
+  ),
+)
+
+export type MotionImageInserterSchema = v.InferOutput<typeof MotionImageInserterSchema>
+
+export const IntegerMin0Max0Schema = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(0))
+
+export type IntegerMin0Max0Schema = v.InferOutput<typeof IntegerMin0Max0Schema>
+
+export const NielsenConfigurationSchema = v.pipe(
+  v.partial(
+    v.object({
+      BreakoutCode: v.intersect([
+        IntegerMin0Max0Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Nielsen has discontinued the use of breakout code functionality. If you must include this property, set the value to zero.',
+          ),
+        ),
+      ]),
+      DistributorId: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Distributor ID (DistributorID) to specify the distributor ID that is assigned to your organization by Neilsen.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    "Settings for your Nielsen configuration. If you don't do Nielsen measurement and analytics, ignore these settings. When you enable Nielsen configuration (nielsenConfiguration), MediaConvert enables PCM to ID3 tagging for all outputs in the job. To enable Nielsen configuration programmatically, include an instance of nielsenConfiguration in your JSON job specification. Even if you don't include any children of nielsenConfiguration, you still enable the setting.",
+  ),
+)
+
+export type NielsenConfigurationSchema = v.InferOutput<typeof NielsenConfigurationSchema>
+
+export const NielsenActiveWatermarkProcessTypeSchema = v.pipe(
+  v.picklist(['NAES2_AND_NW', 'CBET', 'NAES2_AND_NW_AND_CBET']),
+  v.description(
+    'Choose the type of Nielsen watermarks that you want in your outputs. When you choose NAES 2 and NW (NAES2_AND_NW), you must provide a value for the setting SID (sourceId). When you choose CBET (CBET), you must provide a value for the setting CSID (cbetSourceId). When you choose NAES 2, NW, and CBET (NAES2_AND_NW_AND_CBET), you must provide values for both of these settings.',
+  ),
+)
+
+export type NielsenActiveWatermarkProcessTypeSchema = v.InferOutput<
+  typeof NielsenActiveWatermarkProcessTypeSchema
+>
+
+export const StringPattern0xAFaF0908190908Schema = v.pipe(
+  v.string(),
+  v.regex(/(^0x[A-Fa-f0-9]{0,8}$|^[1-9][0-9]{0,8}$)/),
+)
+
+export type StringPattern0xAFaF0908190908Schema = v.InferOutput<
+  typeof StringPattern0xAFaF0908190908Schema
+>
+
+export const IntegerMin0Max65534Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(65534),
+)
+
+export type IntegerMin0Max65534Schema = v.InferOutput<typeof IntegerMin0Max65534Schema>
+
+export const NielsenSourceWatermarkStatusTypeSchema = v.pipe(
+  v.picklist(['CLEAN', 'WATERMARKED']),
+  v.description(
+    "Required. Specify whether your source content already contains Nielsen non-linear watermarks. When you set this value to Watermarked (WATERMARKED), the service fails the job. Nielsen requires that you add non-linear watermarking to only clean content that doesn't already have non-linear Nielsen watermarks.",
+  ),
+)
+
+export type NielsenSourceWatermarkStatusTypeSchema = v.InferOutput<
+  typeof NielsenSourceWatermarkStatusTypeSchema
+>
+
+export const StringPatternHttpsSchema = v.pipe(v.string(), v.regex(/^https:\/\//))
+
+export type StringPatternHttpsSchema = v.InferOutput<typeof StringPatternHttpsSchema>
+
+export const NielsenUniqueTicPerAudioTrackTypeSchema = v.pipe(
+  v.picklist(['RESERVE_UNIQUE_TICS_PER_TRACK', 'SAME_TICS_PER_TRACK']),
+  v.description(
+    'To create assets that have the same TIC values in each audio track, keep the default value Share TICs (SAME_TICS_PER_TRACK). To create assets that have unique TIC values for each audio track, choose Use unique TICs (RESERVE_UNIQUE_TICS_PER_TRACK).',
+  ),
+)
+
+export type NielsenUniqueTicPerAudioTrackTypeSchema = v.InferOutput<
+  typeof NielsenUniqueTicPerAudioTrackTypeSchema
+>
+
+export const NielsenNonLinearWatermarkSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      ActiveWatermarkProcess: v.intersect([
+        NielsenActiveWatermarkProcessTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the type of Nielsen watermarks that you want in your outputs. When you choose NAES 2 and NW (NAES2_AND_NW), you must provide a value for the setting SID (sourceId). When you choose CBET (CBET), you must provide a value for the setting CSID (cbetSourceId). When you choose NAES 2, NW, and CBET (NAES2_AND_NW_AND_CBET), you must provide values for both of these settings.',
+          ),
+        ),
+      ]),
+      AdiFilename: v.intersect([
+        StringPatternS3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Use this setting when you want the service to include an ADI file in the Nielsen metadata .zip file. To provide an ADI file, store it in Amazon S3 and provide a URL to it here. The URL should be in the following format: S3://bucket/path/ADI-file. For more information about the metadata .zip file, see the setting Metadata destination (metadataDestination).',
+          ),
+        ),
+      ]),
+      AssetId: v.intersect([
+        StringMin1Max20Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use the asset ID that you provide to Nielsen to uniquely identify this asset. Required for all Nielsen non-linear watermarking.',
+          ),
+        ),
+      ]),
+      AssetName: v.intersect([
+        StringMin1Max50Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use the asset name that you provide to Nielsen for this asset. Required for all Nielsen non-linear watermarking.',
+          ),
+        ),
+      ]),
+      CbetSourceId: v.intersect([
+        StringPattern0xAFaF0908190908Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use the CSID that Nielsen provides to you. This CBET source ID should be unique to your Nielsen account but common to all of your output assets that have CBET watermarking. Required when you choose a value for the setting Watermark types (ActiveWatermarkProcess) that includes CBET.',
+          ),
+        ),
+      ]),
+      EpisodeId: v.intersect([
+        StringMin1Max20Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. If this asset uses an episode ID with Nielsen, provide it here.',
+          ),
+        ),
+      ]),
+      MetadataDestination: v.intersect([
+        StringPatternS3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the Amazon S3 location where you want MediaConvert to save your Nielsen non-linear metadata .zip file. This Amazon S3 bucket must be in the same Region as the one where you do your MediaConvert transcoding. If you want to include an ADI file in this .zip file, use the setting ADI file (adiFilename) to specify it. MediaConvert delivers the Nielsen metadata .zip files only to your metadata destination Amazon S3 bucket. It doesn't deliver the .zip files to Nielsen. You are responsible for delivering the metadata .zip files to Nielsen.",
+          ),
+        ),
+      ]),
+      SourceId: v.intersect([
+        IntegerMin0Max65534Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use the SID that Nielsen provides to you. This source ID should be unique to your Nielsen account but common to all of your output assets. Required for all Nielsen non-linear watermarking. This ID should be unique to your Nielsen account but common to all of your output assets. Required for all Nielsen non-linear watermarking.',
+          ),
+        ),
+      ]),
+      SourceWatermarkStatus: v.intersect([
+        NielsenSourceWatermarkStatusTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Required. Specify whether your source content already contains Nielsen non-linear watermarks. When you set this value to Watermarked (WATERMARKED), the service fails the job. Nielsen requires that you add non-linear watermarking to only clean content that doesn't already have non-linear Nielsen watermarks.",
+          ),
+        ),
+      ]),
+      TicServerUrl: v.intersect([
+        StringPatternHttpsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the endpoint for the TIC server that you have deployed and configured in the AWS Cloud. Required for all Nielsen non-linear watermarking. MediaConvert can't connect directly to a TIC server. Instead, you must use API Gateway to provide a RESTful interface between MediaConvert and a TIC server that you deploy in your AWS account. For more information on deploying a TIC server in your AWS account and the required API Gateway, contact Nielsen support.",
+          ),
+        ),
+      ]),
+      UniqueTicPerAudioTrack: v.intersect([
+        NielsenUniqueTicPerAudioTrackTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'To create assets that have the same TIC values in each audio track, keep the default value Share TICs (SAME_TICS_PER_TRACK). To create assets that have unique TIC values for each audio track, choose Use unique TICs (RESERVE_UNIQUE_TICS_PER_TRACK).',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Ignore these settings unless you are using Nielsen non-linear watermarking. Specify the values that MediaConvert uses to generate and place Nielsen watermarks in your output audio. In addition to specifying these values, you also need to set up your cloud TIC server. These settings apply to every output in your job. The MediaConvert implementation is currently with the following Nielsen versions: Nielsen Watermark SDK Version 5.2.1 Nielsen NLM Watermark Engine Version 1.2.7 Nielsen Watermark Authenticator [SID_TIC] Version [5.0.0]',
+  ),
+)
+
+export type NielsenNonLinearWatermarkSettingsSchema = v.InferOutput<
+  typeof NielsenNonLinearWatermarkSettingsSchema
+>
+
+export const IntegerMin100000Max100000000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(100000),
+  v.maxValue(100000000),
+)
+
+export type IntegerMin100000Max100000000Schema = v.InferOutput<
+  typeof IntegerMin100000Max100000000Schema
+>
+
+export const IntegerMin3Max15Schema = v.pipe(v.number(), v.integer(), v.minValue(3), v.maxValue(15))
+
+export type IntegerMin3Max15Schema = v.InferOutput<typeof IntegerMin3Max15Schema>
+
+export const IntegerMin32Max8192Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(32),
+  v.maxValue(8192),
+)
+
+export type IntegerMin32Max8192Schema = v.InferOutput<typeof IntegerMin32Max8192Schema>
+
+export const RequiredFlagSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description('Set to ENABLED to force a rendition to be included.'),
+)
+
+export type RequiredFlagSchema = v.InferOutput<typeof RequiredFlagSchema>
+
+export const AllowedRenditionSizeSchema = v.pipe(
+  v.partial(
+    v.object({
+      Height: v.intersect([
+        IntegerMin32Max8192Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Height to define the video resolution height, in pixels, for this rule.',
+          ),
+        ),
+      ]),
+      Required: v.intersect([
+        RequiredFlagSchema,
+        v.pipe(v.any(), v.description('Set to ENABLED to force a rendition to be included.')),
+      ]),
+      Width: v.intersect([
+        IntegerMin32Max8192Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Width to define the video resolution width, in pixels, for this rule.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use Allowed renditions to specify a list of possible resolutions in your ABR stack. * MediaConvert will create an ABR stack exclusively from the list of resolutions that you specify. * Some resolutions in the Allowed renditions list may not be included, however you can force a resolution to be included by setting Required to ENABLED. * You must specify at least one resolution that is greater than or equal to any resolutions that you specify in Min top rendition size or Min bottom rendition size. * If you specify Allowed renditions, you must not specify a separate rule for Force include renditions.',
+  ),
+)
+
+export type AllowedRenditionSizeSchema = v.InferOutput<typeof AllowedRenditionSizeSchema>
+
+export const ListOfAllowedRenditionSizeSchema = v.array(AllowedRenditionSizeSchema)
+
+export type ListOfAllowedRenditionSizeSchema = v.InferOutput<
+  typeof ListOfAllowedRenditionSizeSchema
+>
+
+export const ForceIncludeRenditionSizeSchema = v.pipe(
+  v.partial(
+    v.object({
+      Height: v.intersect([
+        IntegerMin32Max8192Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Height to define the video resolution height, in pixels, for this rule.',
+          ),
+        ),
+      ]),
+      Width: v.intersect([
+        IntegerMin32Max8192Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Width to define the video resolution width, in pixels, for this rule.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use Force include renditions to specify one or more resolutions to include your ABR stack. * (Recommended) To optimize automated ABR, specify as few resolutions as possible. * (Required) The number of resolutions that you specify must be equal to, or less than, the Max renditions setting. * If you specify a Min top rendition size rule, specify at least one resolution that is equal to, or greater than, Min top rendition size. * If you specify a Min bottom rendition size rule, only specify resolutions that are equal to, or greater than, Min bottom rendition size. * If you specify a Force include renditions rule, do not specify a separate rule for Allowed renditions. * Note: The ABR stack may include other resolutions that you do not specify here, depending on the Max renditions setting.',
+  ),
+)
+
+export type ForceIncludeRenditionSizeSchema = v.InferOutput<typeof ForceIncludeRenditionSizeSchema>
+
+export const ListOfForceIncludeRenditionSizeSchema = v.array(ForceIncludeRenditionSizeSchema)
+
+export type ListOfForceIncludeRenditionSizeSchema = v.InferOutput<
+  typeof ListOfForceIncludeRenditionSizeSchema
+>
+
+export const MinBottomRenditionSizeSchema = v.pipe(
+  v.partial(
+    v.object({
+      Height: v.intersect([
+        IntegerMin32Max8192Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Height to define the video resolution height, in pixels, for this rule.',
+          ),
+        ),
+      ]),
+      Width: v.intersect([
+        IntegerMin32Max8192Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Width to define the video resolution width, in pixels, for this rule.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use Min bottom rendition size to specify a minimum size for the lowest resolution in your ABR stack. * The lowest resolution in your ABR stack will be equal to or greater than the value that you enter. For example: If you specify 640x360 the lowest resolution in your ABR stack will be equal to or greater than to 640x360. * If you specify a Min top rendition size rule, the value that you specify for Min bottom rendition size must be less than, or equal to, Min top rendition size.',
+  ),
+)
+
+export type MinBottomRenditionSizeSchema = v.InferOutput<typeof MinBottomRenditionSizeSchema>
+
+export const MinTopRenditionSizeSchema = v.pipe(
+  v.partial(
+    v.object({
+      Height: v.intersect([
+        IntegerMin32Max8192Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Height to define the video resolution height, in pixels, for this rule.',
+          ),
+        ),
+      ]),
+      Width: v.intersect([
+        IntegerMin32Max8192Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Width to define the video resolution width, in pixels, for this rule.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use Min top rendition size to specify a minimum size for the highest resolution in your ABR stack. * The highest resolution in your ABR stack will be equal to or greater than the value that you enter. For example: If you specify 1280x720 the highest resolution in your ABR stack will be equal to or greater than 1280x720. * If you specify a value for Max resolution, the value that you specify for Min top rendition size must be less than, or equal to, Max resolution.',
+  ),
+)
+
+export type MinTopRenditionSizeSchema = v.InferOutput<typeof MinTopRenditionSizeSchema>
+
+export const RuleTypeSchema = v.pipe(
+  v.picklist([
+    'MIN_TOP_RENDITION_SIZE',
+    'MIN_BOTTOM_RENDITION_SIZE',
+    'FORCE_INCLUDE_RENDITIONS',
+    'ALLOWED_RENDITIONS',
+  ]),
+  v.description(
+    'Use Min top rendition size to specify a minimum size for the highest resolution in your ABR stack. * The highest resolution in your ABR stack will be equal to or greater than the value that you enter. For example: If you specify 1280x720 the highest resolution in your ABR stack will be equal to or greater than 1280x720. * If you specify a value for Max resolution, the value that you specify for Min top rendition size must be less than, or equal to, Max resolution. Use Min bottom rendition size to specify a minimum size for the lowest resolution in your ABR stack. * The lowest resolution in your ABR stack will be equal to or greater than the value that you enter. For example: If you specify 640x360 the lowest resolution in your ABR stack will be equal to or greater than to 640x360. * If you specify a Min top rendition size rule, the value that you specify for Min bottom rendition size must be less than, or equal to, Min top rendition size. Use Force include renditions to specify one or more resolutions to include your ABR stack. * (Recommended) To optimize automated ABR, specify as few resolutions as possible. * (Required) The number of resolutions that you specify must be equal to, or less than, the Max renditions setting. * If you specify a Min top rendition size rule, specify at least one resolution that is equal to, or greater than, Min top rendition size. * If you specify a Min bottom rendition size rule, only specify resolutions that are equal to, or greater than, Min bottom rendition size. * If you specify a Force include renditions rule, do not specify a separate rule for Allowed renditions. * Note: The ABR stack may include other resolutions that you do not specify here, depending on the Max renditions setting. Use Allowed renditions to specify a list of possible resolutions in your ABR stack. * (Required) The number of resolutions that you specify must be equal to, or greater than, the Max renditions setting. * MediaConvert will create an ABR stack exclusively from the list of resolutions that you specify. * Some resolutions in the Allowed renditions list may not be included, however you can force a resolution to be included by setting Required to ENABLED. * You must specify at least one resolution that is greater than or equal to any resolutions that you specify in Min top rendition size or Min bottom rendition size. * If you specify Allowed renditions, you must not specify a separate rule for Force include renditions.',
+  ),
+)
+
+export type RuleTypeSchema = v.InferOutput<typeof RuleTypeSchema>
+
+export const AutomatedAbrRuleSchema = v.pipe(
+  v.partial(
+    v.object({
+      AllowedRenditions: v.intersect([
+        ListOfAllowedRenditionSizeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When customer adds the allowed renditions rule for auto ABR ladder, they are required to add at leat one rendition to allowedRenditions list',
+          ),
+        ),
+      ]),
+      ForceIncludeRenditions: v.intersect([
+        ListOfForceIncludeRenditionSizeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When customer adds the force include renditions rule for auto ABR ladder, they are required to add at leat one rendition to forceIncludeRenditions list',
+          ),
+        ),
+      ]),
+      MinBottomRenditionSize: v.intersect([
+        MinBottomRenditionSizeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Min bottom rendition size to specify a minimum size for the lowest resolution in your ABR stack. * The lowest resolution in your ABR stack will be equal to or greater than the value that you enter. For example: If you specify 640x360 the lowest resolution in your ABR stack will be equal to or greater than to 640x360. * If you specify a Min top rendition size rule, the value that you specify for Min bottom rendition size must be less than, or equal to, Min top rendition size.',
+          ),
+        ),
+      ]),
+      MinTopRenditionSize: v.intersect([
+        MinTopRenditionSizeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Min top rendition size to specify a minimum size for the highest resolution in your ABR stack. * The highest resolution in your ABR stack will be equal to or greater than the value that you enter. For example: If you specify 1280x720 the highest resolution in your ABR stack will be equal to or greater than 1280x720. * If you specify a value for Max resolution, the value that you specify for Min top rendition size must be less than, or equal to, Max resolution.',
+          ),
+        ),
+      ]),
+      Type: v.intersect([
+        RuleTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Min top rendition size to specify a minimum size for the highest resolution in your ABR stack. * The highest resolution in your ABR stack will be equal to or greater than the value that you enter. For example: If you specify 1280x720 the highest resolution in your ABR stack will be equal to or greater than 1280x720. * If you specify a value for Max resolution, the value that you specify for Min top rendition size must be less than, or equal to, Max resolution. Use Min bottom rendition size to specify a minimum size for the lowest resolution in your ABR stack. * The lowest resolution in your ABR stack will be equal to or greater than the value that you enter. For example: If you specify 640x360 the lowest resolution in your ABR stack will be equal to or greater than to 640x360. * If you specify a Min top rendition size rule, the value that you specify for Min bottom rendition size must be less than, or equal to, Min top rendition size. Use Force include renditions to specify one or more resolutions to include your ABR stack. * (Recommended) To optimize automated ABR, specify as few resolutions as possible. * (Required) The number of resolutions that you specify must be equal to, or less than, the Max renditions setting. * If you specify a Min top rendition size rule, specify at least one resolution that is equal to, or greater than, Min top rendition size. * If you specify a Min bottom rendition size rule, only specify resolutions that are equal to, or greater than, Min bottom rendition size. * If you specify a Force include renditions rule, do not specify a separate rule for Allowed renditions. * Note: The ABR stack may include other resolutions that you do not specify here, depending on the Max renditions setting. Use Allowed renditions to specify a list of possible resolutions in your ABR stack. * (Required) The number of resolutions that you specify must be equal to, or greater than, the Max renditions setting. * MediaConvert will create an ABR stack exclusively from the list of resolutions that you specify. * Some resolutions in the Allowed renditions list may not be included, however you can force a resolution to be included by setting Required to ENABLED. * You must specify at least one resolution that is greater than or equal to any resolutions that you specify in Min top rendition size or Min bottom rendition size. * If you specify Allowed renditions, you must not specify a separate rule for Force include renditions.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Specify one or more Automated ABR rule types. Note: Force include and Allowed renditions are mutually exclusive.',
+  ),
+)
+
+export type AutomatedAbrRuleSchema = v.InferOutput<typeof AutomatedAbrRuleSchema>
+
+export const ListOfAutomatedAbrRuleSchema = v.array(AutomatedAbrRuleSchema)
+
+export type ListOfAutomatedAbrRuleSchema = v.InferOutput<typeof ListOfAutomatedAbrRuleSchema>
+
+export const AutomatedAbrSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      MaxAbrBitrate: v.intersect([
+        IntegerMin100000Max100000000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optional. The maximum target bit rate used in your automated ABR stack. Use this value to set an upper limit on the bandwidth consumed by the highest-quality rendition. This is the rendition that is delivered to viewers with the fastest internet connections. If you don't specify a value, MediaConvert uses 8,000,000 (8 mb/s) by default.",
+          ),
+        ),
+      ]),
+      MaxRenditions: v.intersect([
+        IntegerMin3Max15Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. The maximum number of renditions that MediaConvert will create in your automated ABR stack. The number of renditions is determined automatically, based on analysis of each job, but will never exceed this limit. When you set this to Auto in the console, which is equivalent to excluding it from your JSON job specification, MediaConvert defaults to a limit of 15.',
+          ),
+        ),
+      ]),
+      MinAbrBitrate: v.intersect([
+        IntegerMin100000Max100000000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optional. The minimum target bitrate used in your automated ABR stack. Use this value to set a lower limit on the bitrate of video delivered to viewers with slow internet connections. If you don't specify a value, MediaConvert uses 600,000 (600 kb/s) by default.",
+          ),
+        ),
+      ]),
+      Rules: v.intersect([
+        ListOfAutomatedAbrRuleSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Use Automated ABR rules to specify restrictions for the rendition sizes MediaConvert will create in your ABR stack. You can use these rules if your ABR workflow has specific rendition size requirements, but you still want MediaConvert to optimize for video quality and overall file size.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use automated ABR to have MediaConvert set up the renditions in your ABR package for you automatically, based on characteristics of your input video. This feature optimizes video quality while minimizing the overall size of your ABR package.',
+  ),
+)
+
+export type AutomatedAbrSettingsSchema = v.InferOutput<typeof AutomatedAbrSettingsSchema>
+
+export const AutomatedEncodingSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AbrSettings: v.intersect([
+        AutomatedAbrSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use automated ABR to have MediaConvert set up the renditions in your ABR package for you automatically, based on characteristics of your input video. This feature optimizes video quality while minimizing the overall size of your ABR package.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use automated encoding to have MediaConvert choose your encoding settings for you, based on characteristics of your input video.',
+  ),
+)
+
+export type AutomatedEncodingSettingsSchema = v.InferOutput<typeof AutomatedEncodingSettingsSchema>
+
+export const CmafAdditionalManifestSchema = v.pipe(
+  v.partial(
+    v.object({
+      ManifestNameModifier: v.intersect([
+        StringMin1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a name modifier that the service adds to the name of this manifest to make it different from the file names of the other main manifests in the output group. For example, say that the default main manifest for your HLS group is film-name.m3u8. If you enter "-no-premium" for this setting, then the file name the service generates for this top-level manifest is film-name-no-premium.m3u8. For HLS output groups, specify a manifestNameModifier that is different from the nameModifier of the output. The service uses the output name modifier to create unique names for the individual variant manifests.',
+          ),
+        ),
+      ]),
+      SelectedOutputs: v.intersect([
+        ListOfStringMin1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the outputs that you want this additional top-level manifest to reference.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Specify the details for each pair of HLS and DASH additional manifests that you want the service to generate for this CMAF output group. Each pair of manifests can reference a different subset of outputs in the group.',
+  ),
+)
+
+export type CmafAdditionalManifestSchema = v.InferOutput<typeof CmafAdditionalManifestSchema>
+
+export const ListOfCmafAdditionalManifestSchema = v.array(CmafAdditionalManifestSchema)
+
+export type ListOfCmafAdditionalManifestSchema = v.InferOutput<
+  typeof ListOfCmafAdditionalManifestSchema
+>
+
+export const CmafClientCacheSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Disable this setting only when your workflow requires the #EXT-X-ALLOW-CACHE:no tag. Otherwise, keep the default value Enabled (ENABLED) and control caching in your video distribution set up. For example, use the Cache-Control http header.',
+  ),
+)
+
+export type CmafClientCacheSchema = v.InferOutput<typeof CmafClientCacheSchema>
+
+export const CmafCodecSpecificationSchema = v.pipe(
+  v.picklist(['RFC_6381', 'RFC_4281']),
+  v.description(
+    'Specification to use (RFC-6381 or the default RFC-4281) during m3u8 playlist generation.',
+  ),
+)
+
+export type CmafCodecSpecificationSchema = v.InferOutput<typeof CmafCodecSpecificationSchema>
+
+export const DashManifestStyleSchema = v.pipe(
+  v.picklist(['BASIC', 'COMPACT', 'DISTINCT']),
+  v.description(
+    'Specify how MediaConvert writes SegmentTimeline in your output DASH manifest. To write a SegmentTimeline in each video Representation: Keep the default value, Basic. To write a common SegmentTimeline in the video AdaptationSet: Choose Compact. Note that MediaConvert will still write a SegmentTimeline in any Representation that does not share a common timeline. To write a video AdaptationSet for each different output framerate, and a common SegmentTimeline in each AdaptationSet: Choose Distinct.',
+  ),
+)
+
+export type DashManifestStyleSchema = v.InferOutput<typeof DashManifestStyleSchema>
+
+export const S3ObjectCannedAclSchema = v.pipe(
+  v.picklist([
+    'PUBLIC_READ',
+    'AUTHENTICATED_READ',
+    'BUCKET_OWNER_READ',
+    'BUCKET_OWNER_FULL_CONTROL',
+  ]),
+  v.description('Choose an Amazon S3 canned ACL for MediaConvert to apply to this output.'),
+)
+
+export type S3ObjectCannedAclSchema = v.InferOutput<typeof S3ObjectCannedAclSchema>
+
+export const S3DestinationAccessControlSchema = v.pipe(
+  v.partial(
+    v.object({
+      CannedAcl: v.intersect([
+        S3ObjectCannedAclSchema,
+        v.pipe(
+          v.any(),
+          v.description('Choose an Amazon S3 canned ACL for MediaConvert to apply to this output.'),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    "Optional. Have MediaConvert automatically apply Amazon S3 access control for the outputs in this output group. When you don't use this setting, S3 automatically applies the default access control list PRIVATE.",
+  ),
+)
+
+export type S3DestinationAccessControlSchema = v.InferOutput<
+  typeof S3DestinationAccessControlSchema
+>
+
+export const S3ServerSideEncryptionTypeSchema = v.pipe(
+  v.picklist(['SERVER_SIDE_ENCRYPTION_S3', 'SERVER_SIDE_ENCRYPTION_KMS']),
+  v.description(
+    'Specify how you want your data keys managed. AWS uses data keys to encrypt your content. AWS also encrypts the data keys themselves, using a customer master key (CMK), and then stores the encrypted data keys alongside your encrypted content. Use this setting to specify which AWS service manages the CMK. For simplest set up, choose Amazon S3 (SERVER_SIDE_ENCRYPTION_S3). If you want your master key to be managed by AWS Key Management Service (KMS), choose AWS KMS (SERVER_SIDE_ENCRYPTION_KMS). By default, when you choose AWS KMS, KMS uses the AWS managed customer master key (CMK) associated with Amazon S3 to encrypt your data keys. You can optionally choose to specify a different, customer managed CMK. Do so by specifying the Amazon Resource Name (ARN) of the key for the setting KMS ARN (kmsKeyArn).',
+  ),
+)
+
+export type S3ServerSideEncryptionTypeSchema = v.InferOutput<
+  typeof S3ServerSideEncryptionTypeSchema
+>
+
+export const StringPatternAZaZ0902Schema = v.pipe(v.string(), v.regex(/^[A-Za-z0-9+\/]+={0,2}$/))
+
+export type StringPatternAZaZ0902Schema = v.InferOutput<typeof StringPatternAZaZ0902Schema>
+
+export const StringPatternArnAwsUsGovCnKmsAZ26EastWestCentralNorthSouthEastWest1912D12KeyAFAF098AFAF094AFAF094AFAF094AFAF0912MrkAFAF0932Schema =
+  v.pipe(
+    v.string(),
+    v.regex(
+      /^arn:aws(-us-gov|-cn)?:kms:[a-z-]{2,6}-(east|west|central|((north|south)(east|west)?))-[1-9]{1,2}:\d{12}:key\/([a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}|mrk-[a-fA-F0-9]{32})$/,
+    ),
+  )
+
+export type StringPatternArnAwsUsGovCnKmsAZ26EastWestCentralNorthSouthEastWest1912D12KeyAFAF098AFAF094AFAF094AFAF094AFAF0912MrkAFAF0932Schema =
+  v.InferOutput<
+    typeof StringPatternArnAwsUsGovCnKmsAZ26EastWestCentralNorthSouthEastWest1912D12KeyAFAF098AFAF094AFAF094AFAF094AFAF0912MrkAFAF0932Schema
+  >
+
+export const S3EncryptionSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      EncryptionType: v.intersect([
+        S3ServerSideEncryptionTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how you want your data keys managed. AWS uses data keys to encrypt your content. AWS also encrypts the data keys themselves, using a customer master key (CMK), and then stores the encrypted data keys alongside your encrypted content. Use this setting to specify which AWS service manages the CMK. For simplest set up, choose Amazon S3 (SERVER_SIDE_ENCRYPTION_S3). If you want your master key to be managed by AWS Key Management Service (KMS), choose AWS KMS (SERVER_SIDE_ENCRYPTION_KMS). By default, when you choose AWS KMS, KMS uses the AWS managed customer master key (CMK) associated with Amazon S3 to encrypt your data keys. You can optionally choose to specify a different, customer managed CMK. Do so by specifying the Amazon Resource Name (ARN) of the key for the setting KMS ARN (kmsKeyArn).',
+          ),
+        ),
+      ]),
+      KmsEncryptionContext: v.intersect([
+        StringPatternAZaZ0902Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optionally, specify the encryption context that you want to use alongside your KMS key. AWS KMS uses this encryption context as additional authenticated data (AAD) to support authenticated encryption. This value must be a base64-encoded UTF-8 string holding JSON which represents a string-string map. To use this setting, you must also set Server-side encryption (S3ServerSideEncryptionType) to AWS KMS (SERVER_SIDE_ENCRYPTION_KMS). For more information about encryption context, see: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context.',
+          ),
+        ),
+      ]),
+      KmsKeyArn: v.intersect([
+        StringPatternArnAwsUsGovCnKmsAZ26EastWestCentralNorthSouthEastWest1912D12KeyAFAF098AFAF094AFAF094AFAF094AFAF0912MrkAFAF0932Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optionally, specify the customer master key (CMK) that you want to use to encrypt the data key that AWS uses to encrypt your output content. Enter the Amazon Resource Name (ARN) of the CMK. To use this setting, you must also set Server-side encryption (S3ServerSideEncryptionType) to AWS KMS (SERVER_SIDE_ENCRYPTION_KMS). If you set Server-side encryption to AWS KMS but don't specify a CMK here, AWS uses the AWS managed CMK associated with Amazon S3.",
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings for how your job outputs are encrypted as they are uploaded to Amazon S3.',
+  ),
+)
+
+export type S3EncryptionSettingsSchema = v.InferOutput<typeof S3EncryptionSettingsSchema>
+
+export const S3DestinationSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AccessControl: v.intersect([
+        S3DestinationAccessControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optional. Have MediaConvert automatically apply Amazon S3 access control for the outputs in this output group. When you don't use this setting, S3 automatically applies the default access control list PRIVATE.",
+          ),
+        ),
+      ]),
+      Encryption: v.intersect([
+        S3EncryptionSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings for how your job outputs are encrypted as they are uploaded to Amazon S3.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Settings associated with S3 destination'),
+)
+
+export type S3DestinationSettingsSchema = v.InferOutput<typeof S3DestinationSettingsSchema>
+
+export const DestinationSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      S3Settings: v.intersect([
+        S3DestinationSettingsSchema,
+        v.pipe(v.any(), v.description('Settings associated with S3 destination')),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings associated with the destination. Will vary based on the type of destination',
+  ),
+)
+
+export type DestinationSettingsSchema = v.InferOutput<typeof DestinationSettingsSchema>
+
+export const StringMin32Max32Pattern09aFAF32Schema = v.pipe(
+  v.string(),
+  v.regex(/^[0-9a-fA-F]{32}$/),
+  v.codePoints(32),
+)
+
+export type StringMin32Max32Pattern09aFAF32Schema = v.InferOutput<
+  typeof StringMin32Max32Pattern09aFAF32Schema
+>
+
+export const CmafEncryptionTypeSchema = v.pipe(
+  v.picklist(['SAMPLE_AES', 'AES_CTR']),
+  v.description(
+    'Specify the encryption scheme that you want the service to use when encrypting your CMAF segments. Choose AES-CBC subsample (SAMPLE-AES) or AES_CTR (AES-CTR).',
+  ),
+)
+
+export type CmafEncryptionTypeSchema = v.InferOutput<typeof CmafEncryptionTypeSchema>
+
+export const CmafInitializationVectorInManifestSchema = v.pipe(
+  v.picklist(['INCLUDE', 'EXCLUDE']),
+  v.description(
+    'When you use DRM with CMAF outputs, choose whether the service writes the 128-bit encryption initialization vector in the HLS and DASH manifests.',
+  ),
+)
+
+export type CmafInitializationVectorInManifestSchema = v.InferOutput<
+  typeof CmafInitializationVectorInManifestSchema
+>
+
+export const StringPatternArnAwsUsGovAcmSchema = v.pipe(
+  v.string(),
+  v.regex(/^arn:aws(-us-gov)?:acm:/),
+)
+
+export type StringPatternArnAwsUsGovAcmSchema = v.InferOutput<
+  typeof StringPatternArnAwsUsGovAcmSchema
+>
+
+export const StringMin36Max36Pattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema = v.pipe(
+  v.string(),
+  v.regex(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/),
+  v.codePoints(36),
+)
+
+export type StringMin36Max36Pattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema = v.InferOutput<
+  typeof StringMin36Max36Pattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema
+>
+
+export const ListOfStringMin36Max36Pattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema = v.array(
+  StringMin36Max36Pattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema,
+)
+
+export type ListOfStringMin36Max36Pattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema = v.InferOutput<
+  typeof ListOfStringMin36Max36Pattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema
+>
+
+export const StringPatternWSchema = v.pipe(v.string(), v.regex(/^[\w-]+$/))
+
+export type StringPatternWSchema = v.InferOutput<typeof StringPatternWSchema>
+
+export const SpekeKeyProviderCmafSchema = v.pipe(
+  v.partial(
+    v.object({
+      CertificateArn: v.intersect([
+        StringPatternArnAwsUsGovAcmSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "If you want your key provider to encrypt the content keys that it provides to MediaConvert, set up a certificate with a master key using AWS Certificate Manager. Specify the certificate's Amazon Resource Name (ARN) here.",
+          ),
+        ),
+      ]),
+      DashSignaledSystemIds: v.intersect([
+        ListOfStringMin36Max36Pattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the DRM system IDs that you want signaled in the DASH manifest that MediaConvert creates as part of this CMAF package. The DASH manifest can currently signal up to three system IDs. For more information, see https://dashif.org/identifiers/content_protection/.',
+          ),
+        ),
+      ]),
+      HlsSignaledSystemIds: v.intersect([
+        ListOfStringMin36Max36Pattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the DRM system ID that you want signaled in the HLS manifest that MediaConvert creates as part of this CMAF package. The HLS manifest can currently signal only one system ID. For more information, see https://dashif.org/identifiers/content_protection/.',
+          ),
+        ),
+      ]),
+      ResourceId: v.intersect([
+        StringPatternWSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the resource ID that your SPEKE-compliant key provider uses to identify this content.',
+          ),
+        ),
+      ]),
+      Url: v.intersect([
+        StringPatternHttpsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the URL to the key server that your SPEKE-compliant DRM key provider uses to provide keys for encrypting your content.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'If your output group type is CMAF, use these settings when doing DRM encryption with a SPEKE-compliant key provider. If your output group type is HLS, DASH, or Microsoft Smooth, use the SpekeKeyProvider settings instead.',
+  ),
+)
+
+export type SpekeKeyProviderCmafSchema = v.InferOutput<typeof SpekeKeyProviderCmafSchema>
+
+export const StringPatternIdentityAZaZ26AZaZ09163Schema = v.pipe(
+  v.string(),
+  v.regex(/^(identity|[A-Za-z]{2,6}(\.[A-Za-z0-9-]{1,63})+)$/),
+)
+
+export type StringPatternIdentityAZaZ26AZaZ09163Schema = v.InferOutput<
+  typeof StringPatternIdentityAZaZ26AZaZ09163Schema
+>
+
+export const StringPatternDDSchema = v.pipe(v.string(), v.regex(/^(\d+(\/\d+)*)$/))
+
+export type StringPatternDDSchema = v.InferOutput<typeof StringPatternDDSchema>
+
+export const StringPatternAZaZ0932Schema = v.pipe(v.string(), v.regex(/^[A-Za-z0-9]{32}$/))
+
+export type StringPatternAZaZ0932Schema = v.InferOutput<typeof StringPatternAZaZ0932Schema>
+
+export const StaticKeyProviderSchema = v.pipe(
+  v.partial(
+    v.object({
+      KeyFormat: v.intersect([
+        StringPatternIdentityAZaZ26AZaZ09163Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Relates to DRM implementation. Sets the value of the KEYFORMAT attribute. Must be 'identity' or a reverse DNS string. May be omitted to indicate an implicit value of 'identity'.",
+          ),
+        ),
+      ]),
+      KeyFormatVersions: v.intersect([
+        StringPatternDDSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Relates to DRM implementation. Either a single positive integer version value or a slash delimited list of version values (1/2/3).',
+          ),
+        ),
+      ]),
+      StaticKeyValue: v.intersect([
+        StringPatternAZaZ0932Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Relates to DRM implementation. Use a 32-character hexidecimal string to specify Key Value (StaticKeyValue).',
+          ),
+        ),
+      ]),
+      Url: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Relates to DRM implementation. The location of the license server used for protecting content.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Use these settings to set up encryption with a static key provider.'),
+)
+
+export type StaticKeyProviderSchema = v.InferOutput<typeof StaticKeyProviderSchema>
+
+export const CmafKeyProviderTypeSchema = v.pipe(
+  v.picklist(['SPEKE', 'STATIC_KEY']),
+  v.description(
+    'Specify whether your DRM encryption key is static or from a key provider that follows the SPEKE standard. For more information about SPEKE, see https://docs.aws.amazon.com/speke/latest/documentation/what-is-speke.html.',
+  ),
+)
+
+export type CmafKeyProviderTypeSchema = v.InferOutput<typeof CmafKeyProviderTypeSchema>
+
+export const CmafEncryptionSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      ConstantInitializationVector: v.intersect([
+        StringMin32Max32Pattern09aFAF32Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'This is a 128-bit, 16-byte hex value represented by a 32-character text string. If this parameter is not set then the Initialization Vector will follow the segment number by default.',
+          ),
+        ),
+      ]),
+      EncryptionMethod: v.intersect([
+        CmafEncryptionTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the encryption scheme that you want the service to use when encrypting your CMAF segments. Choose AES-CBC subsample (SAMPLE-AES) or AES_CTR (AES-CTR).',
+          ),
+        ),
+      ]),
+      InitializationVectorInManifest: v.intersect([
+        CmafInitializationVectorInManifestSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use DRM with CMAF outputs, choose whether the service writes the 128-bit encryption initialization vector in the HLS and DASH manifests.',
+          ),
+        ),
+      ]),
+      SpekeKeyProvider: v.intersect([
+        SpekeKeyProviderCmafSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If your output group type is CMAF, use these settings when doing DRM encryption with a SPEKE-compliant key provider. If your output group type is HLS, DASH, or Microsoft Smooth, use the SpekeKeyProvider settings instead.',
+          ),
+        ),
+      ]),
+      StaticKeyProvider: v.intersect([
+        StaticKeyProviderSchema,
+        v.pipe(
+          v.any(),
+          v.description('Use these settings to set up encryption with a static key provider.'),
+        ),
+      ]),
+      Type: v.intersect([
+        CmafKeyProviderTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether your DRM encryption key is static or from a key provider that follows the SPEKE standard. For more information about SPEKE, see https://docs.aws.amazon.com/speke/latest/documentation/what-is-speke.html.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Settings for CMAF encryption'),
+)
+
+export type CmafEncryptionSettingsSchema = v.InferOutput<typeof CmafEncryptionSettingsSchema>
+
+export const CmafImageBasedTrickPlaySchema = v.pipe(
+  v.picklist(['NONE', 'THUMBNAIL', 'THUMBNAIL_AND_FULLFRAME', 'ADVANCED']),
+  v.description(
+    'Specify whether MediaConvert generates images for trick play. Keep the default value, None (NONE), to not generate any images. Choose Thumbnail (THUMBNAIL) to generate tiled thumbnails. Choose Thumbnail and full frame (THUMBNAIL_AND_FULLFRAME) to generate tiled thumbnails and full-resolution images of single frames. When you enable Write HLS manifest (WriteHlsManifest), MediaConvert creates a child manifest for each set of images that you generate and adds corresponding entries to the parent manifest. When you enable Write DASH manifest (WriteDashManifest), MediaConvert adds an entry in the .mpd manifest for each set of images that you generate. A common application for these images is Roku trick mode. The thumbnails and full-frame images that MediaConvert creates with this feature are compatible with this Roku specification: https://developer.roku.com/docs/developer-program/media-playback/trick-mode/hls-and-dash.md',
+  ),
+)
+
+export type CmafImageBasedTrickPlaySchema = v.InferOutput<typeof CmafImageBasedTrickPlaySchema>
+
+export const CmafIntervalCadenceSchema = v.pipe(
+  v.picklist(['FOLLOW_IFRAME', 'FOLLOW_CUSTOM']),
+  v.description(
+    'The cadence MediaConvert follows for generating thumbnails. If set to FOLLOW_IFRAME, MediaConvert generates thumbnails for each IDR frame in the output (matching the GOP cadence). If set to FOLLOW_CUSTOM, MediaConvert generates thumbnails according to the interval you specify in thumbnailInterval.',
+  ),
+)
+
+export type CmafIntervalCadenceSchema = v.InferOutput<typeof CmafIntervalCadenceSchema>
+
+export const IntegerMin2Max4096Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(2),
+  v.maxValue(4096),
+)
+
+export type IntegerMin2Max4096Schema = v.InferOutput<typeof IntegerMin2Max4096Schema>
+
+export const DoubleMin0Max2147483647Schema = v.number()
+
+export type DoubleMin0Max2147483647Schema = v.InferOutput<typeof DoubleMin0Max2147483647Schema>
+
+export const IntegerMin8Max4096Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(8),
+  v.maxValue(4096),
+)
+
+export type IntegerMin8Max4096Schema = v.InferOutput<typeof IntegerMin8Max4096Schema>
+
+export const IntegerMin1Max2048Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1),
+  v.maxValue(2048),
+)
+
+export type IntegerMin1Max2048Schema = v.InferOutput<typeof IntegerMin1Max2048Schema>
+
+export const IntegerMin1Max512Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1),
+  v.maxValue(512),
+)
+
+export type IntegerMin1Max512Schema = v.InferOutput<typeof IntegerMin1Max512Schema>
+
+export const CmafImageBasedTrickPlaySettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      IntervalCadence: v.intersect([
+        CmafIntervalCadenceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The cadence MediaConvert follows for generating thumbnails. If set to FOLLOW_IFRAME, MediaConvert generates thumbnails for each IDR frame in the output (matching the GOP cadence). If set to FOLLOW_CUSTOM, MediaConvert generates thumbnails according to the interval you specify in thumbnailInterval.',
+          ),
+        ),
+      ]),
+      ThumbnailHeight: v.intersect([
+        IntegerMin2Max4096Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Height of each thumbnail within each tile image, in pixels. Leave blank to maintain aspect ratio with thumbnail width. If following the aspect ratio would lead to a total tile height greater than 4096, then the job will be rejected. Must be divisible by 2.',
+          ),
+        ),
+      ]),
+      ThumbnailInterval: v.intersect([
+        DoubleMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Enter the interval, in seconds, that MediaConvert uses to generate thumbnails. If the interval you enter doesn't align with the output frame rate, MediaConvert automatically rounds the interval to align with the output frame rate. For example, if the output frame rate is 29.97 frames per second and you enter 5, MediaConvert uses a 150 frame interval to generate thumbnails.",
+          ),
+        ),
+      ]),
+      ThumbnailWidth: v.intersect([
+        IntegerMin8Max4096Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Width of each thumbnail within each tile image, in pixels. Default is 312. Must be divisible by 8.',
+          ),
+        ),
+      ]),
+      TileHeight: v.intersect([
+        IntegerMin1Max2048Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Number of thumbnails in each column of a tile image. Set a value between 2 and 2048. Must be divisible by 2.',
+          ),
+        ),
+      ]),
+      TileWidth: v.intersect([
+        IntegerMin1Max512Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Number of thumbnails in each row of a tile image. Set a value between 1 and 512.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Tile and thumbnail settings applicable when imageBasedTrickPlay is ADVANCED'),
+)
+
+export type CmafImageBasedTrickPlaySettingsSchema = v.InferOutput<
+  typeof CmafImageBasedTrickPlaySettingsSchema
+>
+
+export const CmafManifestCompressionSchema = v.pipe(
+  v.picklist(['GZIP', 'NONE']),
+  v.description('When set to GZIP, compresses HLS playlist.'),
+)
+
+export type CmafManifestCompressionSchema = v.InferOutput<typeof CmafManifestCompressionSchema>
+
+export const CmafManifestDurationFormatSchema = v.pipe(
+  v.picklist(['FLOATING_POINT', 'INTEGER']),
+  v.description(
+    'Indicates whether the output manifest should use floating point values for segment duration.',
+  ),
+)
+
+export type CmafManifestDurationFormatSchema = v.InferOutput<
+  typeof CmafManifestDurationFormatSchema
+>
+
+export const CmafMpdManifestBandwidthTypeSchema = v.pipe(
+  v.picklist(['AVERAGE', 'MAX']),
+  v.description(
+    'Specify how the value for bandwidth is determined for each video Representation in your output MPD manifest. We recommend that you choose a MPD manifest bandwidth type that is compatible with your downstream player configuration. Max: Use the same value that you specify for Max bitrate in the video output, in bits per second. Average: Use the calculated average bitrate of the encoded video output, in bits per second.',
+  ),
+)
+
+export type CmafMpdManifestBandwidthTypeSchema = v.InferOutput<
+  typeof CmafMpdManifestBandwidthTypeSchema
+>
+
+export const CmafMpdProfileSchema = v.pipe(
+  v.picklist(['MAIN_PROFILE', 'ON_DEMAND_PROFILE']),
+  v.description(
+    'Specify whether your DASH profile is on-demand or main. When you choose Main profile (MAIN_PROFILE), the service signals urn:mpeg:dash:profile:isoff-main:2011 in your .mpd DASH manifest. When you choose On-demand (ON_DEMAND_PROFILE), the service signals urn:mpeg:dash:profile:isoff-on-demand:2011 in your .mpd. When you choose On-demand, you must also set the output group setting Segment control (SegmentControl) to Single file (SINGLE_FILE).',
+  ),
+)
+
+export type CmafMpdProfileSchema = v.InferOutput<typeof CmafMpdProfileSchema>
+
+export const CmafPtsOffsetHandlingForBFramesSchema = v.pipe(
+  v.picklist(['ZERO_BASED', 'MATCH_INITIAL_PTS']),
+  v.description(
+    "Use this setting only when your output video stream has B-frames, which causes the initial presentation time stamp (PTS) to be offset from the initial decode time stamp (DTS). Specify how MediaConvert handles PTS when writing time stamps in output DASH manifests. Choose Match initial PTS (MATCH_INITIAL_PTS) when you want MediaConvert to use the initial PTS as the first time stamp in the manifest. Choose Zero-based (ZERO_BASED) to have MediaConvert ignore the initial PTS in the video stream and instead write the initial time stamp as zero in the manifest. For outputs that don't have B-frames, the time stamps in your DASH manifests start at zero regardless of your choice here.",
+  ),
+)
+
+export type CmafPtsOffsetHandlingForBFramesSchema = v.InferOutput<
+  typeof CmafPtsOffsetHandlingForBFramesSchema
+>
+
+export const CmafSegmentControlSchema = v.pipe(
+  v.picklist(['SINGLE_FILE', 'SEGMENTED_FILES']),
+  v.description(
+    'When set to SINGLE_FILE, a single output file is generated, which is internally segmented using the Fragment Length and Segment Length. When set to SEGMENTED_FILES, separate segment files will be created.',
+  ),
+)
+
+export type CmafSegmentControlSchema = v.InferOutput<typeof CmafSegmentControlSchema>
+
+export const CmafSegmentLengthControlSchema = v.pipe(
+  v.picklist(['EXACT', 'GOP_MULTIPLE']),
+  v.description(
+    'Specify how you want MediaConvert to determine the segment length. Choose Exact (EXACT) to have the encoder use the exact length that you specify with the setting Segment length (SegmentLength). This might result in extra I-frames. Choose Multiple of GOP (GOP_MULTIPLE) to have the encoder round up the segment lengths to match the next GOP boundary.',
+  ),
+)
+
+export type CmafSegmentLengthControlSchema = v.InferOutput<typeof CmafSegmentLengthControlSchema>
+
+export const CmafStreamInfResolutionSchema = v.pipe(
+  v.picklist(['INCLUDE', 'EXCLUDE']),
+  v.description(
+    'Include or exclude RESOLUTION attribute for video in EXT-X-STREAM-INF tag of variant manifest.',
+  ),
+)
+
+export type CmafStreamInfResolutionSchema = v.InferOutput<typeof CmafStreamInfResolutionSchema>
+
+export const CmafTargetDurationCompatibilityModeSchema = v.pipe(
+  v.picklist(['LEGACY', 'SPEC_COMPLIANT']),
+  v.description(
+    'When set to LEGACY, the segment target duration is always rounded up to the nearest integer value above its current value in seconds. When set to SPEC\\\\_COMPLIANT, the segment target duration is rounded up to the nearest integer value if fraction seconds are greater than or equal to 0.5 (>= 0.5) and rounded down if less than 0.5 (< 0.5). You may need to use LEGACY if your client needs to ensure that the target duration is always longer than the actual duration of the segment. Some older players may experience interrupted playback when the actual duration of a track in a segment is longer than the target duration.',
+  ),
+)
+
+export type CmafTargetDurationCompatibilityModeSchema = v.InferOutput<
+  typeof CmafTargetDurationCompatibilityModeSchema
+>
+
+export const CmafVideoCompositionOffsetsSchema = v.pipe(
+  v.picklist(['SIGNED', 'UNSIGNED']),
+  v.description(
+    'Specify the video sample composition time offset mode in the output fMP4 TRUN box. For wider player compatibility, set Video composition offsets to Unsigned or leave blank. The earliest presentation time may be greater than zero, and sample composition time offsets will increment using unsigned integers. For strict fMP4 video and audio timing, set Video composition offsets to Signed. The earliest presentation time will be equal to zero, and sample composition time offsets will increment using signed integers.',
+  ),
+)
+
+export type CmafVideoCompositionOffsetsSchema = v.InferOutput<
+  typeof CmafVideoCompositionOffsetsSchema
+>
+
+export const CmafWriteDASHManifestSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description('When set to ENABLED, a DASH MPD manifest will be generated for this output.'),
+)
+
+export type CmafWriteDASHManifestSchema = v.InferOutput<typeof CmafWriteDASHManifestSchema>
+
+export const CmafWriteHLSManifestSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description('When set to ENABLED, an Apple HLS manifest will be generated for this output.'),
+)
+
+export type CmafWriteHLSManifestSchema = v.InferOutput<typeof CmafWriteHLSManifestSchema>
+
+export const CmafWriteSegmentTimelineInRepresentationSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description(
+    "When you enable Precise segment duration in DASH manifests (writeSegmentTimelineInRepresentation), your DASH manifest shows precise segment durations. The segment duration information appears inside the SegmentTimeline element, inside SegmentTemplate at the Representation level. When this feature isn't enabled, the segment durations in your DASH manifest are approximate. The segment duration information appears in the duration attribute of the SegmentTemplate element.",
+  ),
+)
+
+export type CmafWriteSegmentTimelineInRepresentationSchema = v.InferOutput<
+  typeof CmafWriteSegmentTimelineInRepresentationSchema
+>
+
+export const CmafGroupSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AdditionalManifests: v.intersect([
+        ListOfCmafAdditionalManifestSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'By default, the service creates one top-level .m3u8 HLS manifest and one top -level .mpd DASH manifest for each CMAF output group in your job. These default manifests reference every output in the output group. To create additional top-level manifests that reference a subset of the outputs in the output group, specify a list of them here. For each additional manifest that you specify, the service creates one HLS manifest and one DASH manifest.',
+          ),
+        ),
+      ]),
+      BaseUrl: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'A partial URI prefix that will be put in the manifest file at the top level BaseURL element. Can be used if streams are delivered from a different URL than the manifest file.',
+          ),
+        ),
+      ]),
+      ClientCache: v.intersect([
+        CmafClientCacheSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Disable this setting only when your workflow requires the #EXT-X-ALLOW-CACHE:no tag. Otherwise, keep the default value Enabled (ENABLED) and control caching in your video distribution set up. For example, use the Cache-Control http header.',
+          ),
+        ),
+      ]),
+      CodecSpecification: v.intersect([
+        CmafCodecSpecificationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specification to use (RFC-6381 or the default RFC-4281) during m3u8 playlist generation.',
+          ),
+        ),
+      ]),
+      DashManifestStyle: v.intersect([
+        DashManifestStyleSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how MediaConvert writes SegmentTimeline in your output DASH manifest. To write a SegmentTimeline in each video Representation: Keep the default value, Basic. To write a common SegmentTimeline in the video AdaptationSet: Choose Compact. Note that MediaConvert will still write a SegmentTimeline in any Representation that does not share a common timeline. To write a video AdaptationSet for each different output framerate, and a common SegmentTimeline in each AdaptationSet: Choose Distinct.',
+          ),
+        ),
+      ]),
+      Destination: v.intersect([
+        StringPatternS3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Destination (Destination) to specify the S3 output location and the output filename base. Destination accepts format identifiers. If you do not specify the base filename in the URI, the service will use the filename of the input file. If your job has multiple inputs, the service uses the filename of the first input file.',
+          ),
+        ),
+      ]),
+      DestinationSettings: v.intersect([
+        DestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings associated with the destination. Will vary based on the type of destination',
+          ),
+        ),
+      ]),
+      Encryption: v.intersect([
+        CmafEncryptionSettingsSchema,
+        v.pipe(v.any(), v.description('DRM settings.')),
+      ]),
+      FragmentLength: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the length, in whole seconds, of the mp4 fragments. When you don't specify a value, MediaConvert defaults to 2. Related setting: Use Fragment length control (FragmentLengthControl) to specify whether the encoder enforces this value strictly.",
+          ),
+        ),
+      ]),
+      ImageBasedTrickPlay: v.intersect([
+        CmafImageBasedTrickPlaySchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether MediaConvert generates images for trick play. Keep the default value, None (NONE), to not generate any images. Choose Thumbnail (THUMBNAIL) to generate tiled thumbnails. Choose Thumbnail and full frame (THUMBNAIL_AND_FULLFRAME) to generate tiled thumbnails and full-resolution images of single frames. When you enable Write HLS manifest (WriteHlsManifest), MediaConvert creates a child manifest for each set of images that you generate and adds corresponding entries to the parent manifest. When you enable Write DASH manifest (WriteDashManifest), MediaConvert adds an entry in the .mpd manifest for each set of images that you generate. A common application for these images is Roku trick mode. The thumbnails and full-frame images that MediaConvert creates with this feature are compatible with this Roku specification: https://developer.roku.com/docs/developer-program/media-playback/trick-mode/hls-and-dash.md',
+          ),
+        ),
+      ]),
+      ImageBasedTrickPlaySettings: v.intersect([
+        CmafImageBasedTrickPlaySettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Tile and thumbnail settings applicable when imageBasedTrickPlay is ADVANCED',
+          ),
+        ),
+      ]),
+      ManifestCompression: v.intersect([
+        CmafManifestCompressionSchema,
+        v.pipe(v.any(), v.description('When set to GZIP, compresses HLS playlist.')),
+      ]),
+      ManifestDurationFormat: v.intersect([
+        CmafManifestDurationFormatSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Indicates whether the output manifest should use floating point values for segment duration.',
+          ),
+        ),
+      ]),
+      MinBufferTime: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Minimum time of initially buffered media that is needed to ensure smooth playout.',
+          ),
+        ),
+      ]),
+      MinFinalSegmentLength: v.intersect([
+        DoubleMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Keep this setting at the default value of 0, unless you are troubleshooting a problem with how devices play back the end of your video asset. If you know that player devices are hanging on the final segment of your video because the length of your final segment is too short, use this setting to specify a minimum final segment length, in seconds. Choose a value that is greater than or equal to 1 and less than your segment length. When you specify a value for this setting, the encoder will combine any final segment that is shorter than the length that you specify with the previous segment. For example, your segment length is 3 seconds and your final segment is .5 seconds without a minimum final segment length; when you set the minimum final segment length to 1, your final segment is 3.5 seconds.',
+          ),
+        ),
+      ]),
+      MpdManifestBandwidthType: v.intersect([
+        CmafMpdManifestBandwidthTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how the value for bandwidth is determined for each video Representation in your output MPD manifest. We recommend that you choose a MPD manifest bandwidth type that is compatible with your downstream player configuration. Max: Use the same value that you specify for Max bitrate in the video output, in bits per second. Average: Use the calculated average bitrate of the encoded video output, in bits per second.',
+          ),
+        ),
+      ]),
+      MpdProfile: v.intersect([
+        CmafMpdProfileSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether your DASH profile is on-demand or main. When you choose Main profile (MAIN_PROFILE), the service signals urn:mpeg:dash:profile:isoff-main:2011 in your .mpd DASH manifest. When you choose On-demand (ON_DEMAND_PROFILE), the service signals urn:mpeg:dash:profile:isoff-on-demand:2011 in your .mpd. When you choose On-demand, you must also set the output group setting Segment control (SegmentControl) to Single file (SINGLE_FILE).',
+          ),
+        ),
+      ]),
+      PtsOffsetHandlingForBFrames: v.intersect([
+        CmafPtsOffsetHandlingForBFramesSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use this setting only when your output video stream has B-frames, which causes the initial presentation time stamp (PTS) to be offset from the initial decode time stamp (DTS). Specify how MediaConvert handles PTS when writing time stamps in output DASH manifests. Choose Match initial PTS (MATCH_INITIAL_PTS) when you want MediaConvert to use the initial PTS as the first time stamp in the manifest. Choose Zero-based (ZERO_BASED) to have MediaConvert ignore the initial PTS in the video stream and instead write the initial time stamp as zero in the manifest. For outputs that don't have B-frames, the time stamps in your DASH manifests start at zero regardless of your choice here.",
+          ),
+        ),
+      ]),
+      SegmentControl: v.intersect([
+        CmafSegmentControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to SINGLE_FILE, a single output file is generated, which is internally segmented using the Fragment Length and Segment Length. When set to SEGMENTED_FILES, separate segment files will be created.',
+          ),
+        ),
+      ]),
+      SegmentLength: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the length, in whole seconds, of each segment. When you don't specify a value, MediaConvert defaults to 10. Related settings: Use Segment length control (SegmentLengthControl) to specify whether the encoder enforces this value strictly. Use Segment control (CmafSegmentControl) to specify whether MediaConvert creates separate segment files or one content file that has metadata to mark the segment boundaries.",
+          ),
+        ),
+      ]),
+      SegmentLengthControl: v.intersect([
+        CmafSegmentLengthControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how you want MediaConvert to determine the segment length. Choose Exact (EXACT) to have the encoder use the exact length that you specify with the setting Segment length (SegmentLength). This might result in extra I-frames. Choose Multiple of GOP (GOP_MULTIPLE) to have the encoder round up the segment lengths to match the next GOP boundary.',
+          ),
+        ),
+      ]),
+      StreamInfResolution: v.intersect([
+        CmafStreamInfResolutionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Include or exclude RESOLUTION attribute for video in EXT-X-STREAM-INF tag of variant manifest.',
+          ),
+        ),
+      ]),
+      TargetDurationCompatibilityMode: v.intersect([
+        CmafTargetDurationCompatibilityModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to LEGACY, the segment target duration is always rounded up to the nearest integer value above its current value in seconds. When set to SPEC\\\\_COMPLIANT, the segment target duration is rounded up to the nearest integer value if fraction seconds are greater than or equal to 0.5 (>= 0.5) and rounded down if less than 0.5 (< 0.5). You may need to use LEGACY if your client needs to ensure that the target duration is always longer than the actual duration of the segment. Some older players may experience interrupted playback when the actual duration of a track in a segment is longer than the target duration.',
+          ),
+        ),
+      ]),
+      VideoCompositionOffsets: v.intersect([
+        CmafVideoCompositionOffsetsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the video sample composition time offset mode in the output fMP4 TRUN box. For wider player compatibility, set Video composition offsets to Unsigned or leave blank. The earliest presentation time may be greater than zero, and sample composition time offsets will increment using unsigned integers. For strict fMP4 video and audio timing, set Video composition offsets to Signed. The earliest presentation time will be equal to zero, and sample composition time offsets will increment using signed integers.',
+          ),
+        ),
+      ]),
+      WriteDashManifest: v.intersect([
+        CmafWriteDASHManifestSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to ENABLED, a DASH MPD manifest will be generated for this output.',
+          ),
+        ),
+      ]),
+      WriteHlsManifest: v.intersect([
+        CmafWriteHLSManifestSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to ENABLED, an Apple HLS manifest will be generated for this output.',
+          ),
+        ),
+      ]),
+      WriteSegmentTimelineInRepresentation: v.intersect([
+        CmafWriteSegmentTimelineInRepresentationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "When you enable Precise segment duration in DASH manifests (writeSegmentTimelineInRepresentation), your DASH manifest shows precise segment durations. The segment duration information appears inside the SegmentTimeline element, inside SegmentTemplate at the Representation level. When this feature isn't enabled, the segment durations in your DASH manifest are approximate. The segment duration information appears in the duration attribute of the SegmentTemplate element.",
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to your CMAF output package. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/outputs-file-ABR.html. When you work directly in your JSON job specification, include this object and any required children when you set Type, under OutputGroupSettings, to CMAF_GROUP_SETTINGS.',
+  ),
+)
+
+export type CmafGroupSettingsSchema = v.InferOutput<typeof CmafGroupSettingsSchema>
+
+export const DashAdditionalManifestSchema = v.pipe(
+  v.partial(
+    v.object({
+      ManifestNameModifier: v.intersect([
+        StringMin1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a name modifier that the service adds to the name of this manifest to make it different from the file names of the other main manifests in the output group. For example, say that the default main manifest for your DASH group is film-name.mpd. If you enter "-no-premium" for this setting, then the file name the service generates for this top-level manifest is film-name-no-premium.mpd.',
+          ),
+        ),
+      ]),
+      SelectedOutputs: v.intersect([
+        ListOfStringMin1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the outputs that you want this additional top-level manifest to reference.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Specify the details for each additional DASH manifest that you want the service to generate for this output group. Each manifest can reference a different subset of outputs in the group.',
+  ),
+)
+
+export type DashAdditionalManifestSchema = v.InferOutput<typeof DashAdditionalManifestSchema>
+
+export const ListOfDashAdditionalManifestSchema = v.array(DashAdditionalManifestSchema)
+
+export type ListOfDashAdditionalManifestSchema = v.InferOutput<
+  typeof ListOfDashAdditionalManifestSchema
+>
+
+export const DashIsoGroupAudioChannelConfigSchemeIdUriSchema = v.pipe(
+  v.picklist(['MPEG_CHANNEL_CONFIGURATION', 'DOLBY_CHANNEL_CONFIGURATION']),
+  v.description(
+    'Use this setting only when your audio codec is a Dolby one (AC3, EAC3, or Atmos) and your downstream workflow requires that your DASH manifest use the Dolby channel configuration tag, rather than the MPEG one. For example, you might need to use this to make dynamic ad insertion work. Specify which audio channel configuration scheme ID URI MediaConvert writes in your DASH manifest. Keep the default value, MPEG channel configuration (MPEG_CHANNEL_CONFIGURATION), to have MediaConvert write this: urn:mpeg:mpegB:cicp:ChannelConfiguration. Choose Dolby channel configuration (DOLBY_CHANNEL_CONFIGURATION) to have MediaConvert write this instead: tag:dolby.com,2014:dash:audio_channel_configuration:2011.',
+  ),
+)
+
+export type DashIsoGroupAudioChannelConfigSchemeIdUriSchema = v.InferOutput<
+  typeof DashIsoGroupAudioChannelConfigSchemeIdUriSchema
+>
+
+export const DashIsoPlaybackDeviceCompatibilitySchema = v.pipe(
+  v.picklist(['CENC_V1', 'UNENCRYPTED_SEI']),
+  v.description(
+    'This setting can improve the compatibility of your output with video players on obsolete devices. It applies only to DASH H.264 outputs with DRM encryption. Choose Unencrypted SEI (UNENCRYPTED_SEI) only to correct problems with playback on older devices. Otherwise, keep the default setting CENC v1 (CENC_V1). If you choose Unencrypted SEI, for that output, the service will exclude the access unit delimiter and will leave the SEI NAL units unencrypted.',
+  ),
+)
+
+export type DashIsoPlaybackDeviceCompatibilitySchema = v.InferOutput<
+  typeof DashIsoPlaybackDeviceCompatibilitySchema
+>
+
+export const StringPattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema = v.pipe(
+  v.string(),
+  v.regex(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/),
+)
+
+export type StringPattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema = v.InferOutput<
+  typeof StringPattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema
+>
+
+export const ListOfStringPattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema = v.array(
+  StringPattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema,
+)
+
+export type ListOfStringPattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema = v.InferOutput<
+  typeof ListOfStringPattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema
+>
+
+export const SpekeKeyProviderSchema = v.pipe(
+  v.partial(
+    v.object({
+      CertificateArn: v.intersect([
+        StringPatternArnAwsUsGovAcmSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "If you want your key provider to encrypt the content keys that it provides to MediaConvert, set up a certificate with a master key using AWS Certificate Manager. Specify the certificate's Amazon Resource Name (ARN) here.",
+          ),
+        ),
+      ]),
+      ResourceId: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the resource ID that your SPEKE-compliant key provider uses to identify this content.',
+          ),
+        ),
+      ]),
+      SystemIds: v.intersect([
+        ListOfStringPattern09aFAF809aFAF409aFAF409aFAF409aFAF12Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Relates to SPEKE implementation. DRM system identifiers. DASH output groups support a max of two system ids. Other group types support one system id. See\n https://dashif.org/identifiers/content_protection/ for more details.',
+          ),
+        ),
+      ]),
+      Url: v.intersect([
+        StringPatternHttpsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the URL to the key server that your SPEKE-compliant DRM key provider uses to provide keys for encrypting your content.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'If your output group type is HLS, DASH, or Microsoft Smooth, use these settings when doing DRM encryption with a SPEKE-compliant key provider. If your output group type is CMAF, use the SpekeKeyProviderCmaf settings instead.',
+  ),
+)
+
+export type SpekeKeyProviderSchema = v.InferOutput<typeof SpekeKeyProviderSchema>
+
+export const DashIsoEncryptionSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      PlaybackDeviceCompatibility: v.intersect([
+        DashIsoPlaybackDeviceCompatibilitySchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'This setting can improve the compatibility of your output with video players on obsolete devices. It applies only to DASH H.264 outputs with DRM encryption. Choose Unencrypted SEI (UNENCRYPTED_SEI) only to correct problems with playback on older devices. Otherwise, keep the default setting CENC v1 (CENC_V1). If you choose Unencrypted SEI, for that output, the service will exclude the access unit delimiter and will leave the SEI NAL units unencrypted.',
+          ),
+        ),
+      ]),
+      SpekeKeyProvider: v.intersect([
+        SpekeKeyProviderSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If your output group type is HLS, DASH, or Microsoft Smooth, use these settings when doing DRM encryption with a SPEKE-compliant key provider. If your output group type is CMAF, use the SpekeKeyProviderCmaf settings instead.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Specifies DRM settings for DASH outputs.'),
+)
+
+export type DashIsoEncryptionSettingsSchema = v.InferOutput<typeof DashIsoEncryptionSettingsSchema>
+
+export const DashIsoHbbtvComplianceSchema = v.pipe(
+  v.picklist(['HBBTV_1_5', 'NONE']),
+  v.description('Supports HbbTV specification as indicated'),
+)
+
+export type DashIsoHbbtvComplianceSchema = v.InferOutput<typeof DashIsoHbbtvComplianceSchema>
+
+export const DashIsoImageBasedTrickPlaySchema = v.pipe(
+  v.picklist(['NONE', 'THUMBNAIL', 'THUMBNAIL_AND_FULLFRAME', 'ADVANCED']),
+  v.description(
+    'Specify whether MediaConvert generates images for trick play. Keep the default value, None (NONE), to not generate any images. Choose Thumbnail (THUMBNAIL) to generate tiled thumbnails. Choose Thumbnail and full frame (THUMBNAIL_AND_FULLFRAME) to generate tiled thumbnails and full-resolution images of single frames. MediaConvert adds an entry in the .mpd manifest for each set of images that you generate. A common application for these images is Roku trick mode. The thumbnails and full-frame images that MediaConvert creates with this feature are compatible with this Roku specification: https://developer.roku.com/docs/developer-program/media-playback/trick-mode/hls-and-dash.md',
+  ),
+)
+
+export type DashIsoImageBasedTrickPlaySchema = v.InferOutput<
+  typeof DashIsoImageBasedTrickPlaySchema
+>
+
+export const DashIsoIntervalCadenceSchema = v.pipe(
+  v.picklist(['FOLLOW_IFRAME', 'FOLLOW_CUSTOM']),
+  v.description(
+    'The cadence MediaConvert follows for generating thumbnails. If set to FOLLOW_IFRAME, MediaConvert generates thumbnails for each IDR frame in the output (matching the GOP cadence). If set to FOLLOW_CUSTOM, MediaConvert generates thumbnails according to the interval you specify in thumbnailInterval.',
+  ),
+)
+
+export type DashIsoIntervalCadenceSchema = v.InferOutput<typeof DashIsoIntervalCadenceSchema>
+
+export const IntegerMin1Max4096Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1),
+  v.maxValue(4096),
+)
+
+export type IntegerMin1Max4096Schema = v.InferOutput<typeof IntegerMin1Max4096Schema>
+
+export const DashIsoImageBasedTrickPlaySettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      IntervalCadence: v.intersect([
+        DashIsoIntervalCadenceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The cadence MediaConvert follows for generating thumbnails. If set to FOLLOW_IFRAME, MediaConvert generates thumbnails for each IDR frame in the output (matching the GOP cadence). If set to FOLLOW_CUSTOM, MediaConvert generates thumbnails according to the interval you specify in thumbnailInterval.',
+          ),
+        ),
+      ]),
+      ThumbnailHeight: v.intersect([
+        IntegerMin1Max4096Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Height of each thumbnail within each tile image, in pixels. Leave blank to maintain aspect ratio with thumbnail width. If following the aspect ratio would lead to a total tile height greater than 4096, then the job will be rejected. Must be divisible by 2.',
+          ),
+        ),
+      ]),
+      ThumbnailInterval: v.intersect([
+        DoubleMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Enter the interval, in seconds, that MediaConvert uses to generate thumbnails. If the interval you enter doesn't align with the output frame rate, MediaConvert automatically rounds the interval to align with the output frame rate. For example, if the output frame rate is 29.97 frames per second and you enter 5, MediaConvert uses a 150 frame interval to generate thumbnails.",
+          ),
+        ),
+      ]),
+      ThumbnailWidth: v.intersect([
+        IntegerMin8Max4096Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Width of each thumbnail within each tile image, in pixels. Default is 312. Must be divisible by 8.',
+          ),
+        ),
+      ]),
+      TileHeight: v.intersect([
+        IntegerMin1Max2048Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Number of thumbnails in each column of a tile image. Set a value between 2 and 2048. Must be divisible by 2.',
+          ),
+        ),
+      ]),
+      TileWidth: v.intersect([
+        IntegerMin1Max512Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Number of thumbnails in each row of a tile image. Set a value between 1 and 512.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Tile and thumbnail settings applicable when imageBasedTrickPlay is ADVANCED'),
+)
+
+export type DashIsoImageBasedTrickPlaySettingsSchema = v.InferOutput<
+  typeof DashIsoImageBasedTrickPlaySettingsSchema
+>
+
+export const DashIsoMpdManifestBandwidthTypeSchema = v.pipe(
+  v.picklist(['AVERAGE', 'MAX']),
+  v.description(
+    'Specify how the value for bandwidth is determined for each video Representation in your output MPD manifest. We recommend that you choose a MPD manifest bandwidth type that is compatible with your downstream player configuration. Max: Use the same value that you specify for Max bitrate in the video output, in bits per second. Average: Use the calculated average bitrate of the encoded video output, in bits per second.',
+  ),
+)
+
+export type DashIsoMpdManifestBandwidthTypeSchema = v.InferOutput<
+  typeof DashIsoMpdManifestBandwidthTypeSchema
+>
+
+export const DashIsoMpdProfileSchema = v.pipe(
+  v.picklist(['MAIN_PROFILE', 'ON_DEMAND_PROFILE']),
+  v.description(
+    'Specify whether your DASH profile is on-demand or main. When you choose Main profile (MAIN_PROFILE), the service signals urn:mpeg:dash:profile:isoff-main:2011 in your .mpd DASH manifest. When you choose On-demand (ON_DEMAND_PROFILE), the service signals urn:mpeg:dash:profile:isoff-on-demand:2011 in your .mpd. When you choose On-demand, you must also set the output group setting Segment control (SegmentControl) to Single file (SINGLE_FILE).',
+  ),
+)
+
+export type DashIsoMpdProfileSchema = v.InferOutput<typeof DashIsoMpdProfileSchema>
+
+export const DashIsoPtsOffsetHandlingForBFramesSchema = v.pipe(
+  v.picklist(['ZERO_BASED', 'MATCH_INITIAL_PTS']),
+  v.description(
+    "Use this setting only when your output video stream has B-frames, which causes the initial presentation time stamp (PTS) to be offset from the initial decode time stamp (DTS). Specify how MediaConvert handles PTS when writing time stamps in output DASH manifests. Choose Match initial PTS (MATCH_INITIAL_PTS) when you want MediaConvert to use the initial PTS as the first time stamp in the manifest. Choose Zero-based (ZERO_BASED) to have MediaConvert ignore the initial PTS in the video stream and instead write the initial time stamp as zero in the manifest. For outputs that don't have B-frames, the time stamps in your DASH manifests start at zero regardless of your choice here.",
+  ),
+)
+
+export type DashIsoPtsOffsetHandlingForBFramesSchema = v.InferOutput<
+  typeof DashIsoPtsOffsetHandlingForBFramesSchema
+>
+
+export const DashIsoSegmentControlSchema = v.pipe(
+  v.picklist(['SINGLE_FILE', 'SEGMENTED_FILES']),
+  v.description(
+    'When set to SINGLE_FILE, a single output file is generated, which is internally segmented using the Fragment Length and Segment Length. When set to SEGMENTED_FILES, separate segment files will be created.',
+  ),
+)
+
+export type DashIsoSegmentControlSchema = v.InferOutput<typeof DashIsoSegmentControlSchema>
+
+export const DashIsoSegmentLengthControlSchema = v.pipe(
+  v.picklist(['EXACT', 'GOP_MULTIPLE']),
+  v.description(
+    'Specify how you want MediaConvert to determine the segment length. Choose Exact (EXACT) to have the encoder use the exact length that you specify with the setting Segment length (SegmentLength). This might result in extra I-frames. Choose Multiple of GOP (GOP_MULTIPLE) to have the encoder round up the segment lengths to match the next GOP boundary.',
+  ),
+)
+
+export type DashIsoSegmentLengthControlSchema = v.InferOutput<
+  typeof DashIsoSegmentLengthControlSchema
+>
+
+export const DashIsoVideoCompositionOffsetsSchema = v.pipe(
+  v.picklist(['SIGNED', 'UNSIGNED']),
+  v.description(
+    'Specify the video sample composition time offset mode in the output fMP4 TRUN box. For wider player compatibility, set Video composition offsets to Unsigned or leave blank. The earliest presentation time may be greater than zero, and sample composition time offsets will increment using unsigned integers. For strict fMP4 video and audio timing, set Video composition offsets to Signed. The earliest presentation time will be equal to zero, and sample composition time offsets will increment using signed integers.',
+  ),
+)
+
+export type DashIsoVideoCompositionOffsetsSchema = v.InferOutput<
+  typeof DashIsoVideoCompositionOffsetsSchema
+>
+
+export const DashIsoWriteSegmentTimelineInRepresentationSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description(
+    "When you enable Precise segment duration in manifests (writeSegmentTimelineInRepresentation), your DASH manifest shows precise segment durations. The segment duration information appears inside the SegmentTimeline element, inside SegmentTemplate at the Representation level. When this feature isn't enabled, the segment durations in your DASH manifest are approximate. The segment duration information appears in the duration attribute of the SegmentTemplate element.",
+  ),
+)
+
+export type DashIsoWriteSegmentTimelineInRepresentationSchema = v.InferOutput<
+  typeof DashIsoWriteSegmentTimelineInRepresentationSchema
+>
+
+export const DashIsoGroupSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AdditionalManifests: v.intersect([
+        ListOfDashAdditionalManifestSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'By default, the service creates one .mpd DASH manifest for each DASH ISO output group in your job. This default manifest references every output in the output group. To create additional DASH manifests that reference a subset of the outputs in the output group, specify a list of them here.',
+          ),
+        ),
+      ]),
+      AudioChannelConfigSchemeIdUri: v.intersect([
+        DashIsoGroupAudioChannelConfigSchemeIdUriSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only when your audio codec is a Dolby one (AC3, EAC3, or Atmos) and your downstream workflow requires that your DASH manifest use the Dolby channel configuration tag, rather than the MPEG one. For example, you might need to use this to make dynamic ad insertion work. Specify which audio channel configuration scheme ID URI MediaConvert writes in your DASH manifest. Keep the default value, MPEG channel configuration (MPEG_CHANNEL_CONFIGURATION), to have MediaConvert write this: urn:mpeg:mpegB:cicp:ChannelConfiguration. Choose Dolby channel configuration (DOLBY_CHANNEL_CONFIGURATION) to have MediaConvert write this instead: tag:dolby.com,2014:dash:audio_channel_configuration:2011.',
+          ),
+        ),
+      ]),
+      BaseUrl: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'A partial URI prefix that will be put in the manifest (.mpd) file at the top level BaseURL element. Can be used if streams are delivered from a different URL than the manifest file.',
+          ),
+        ),
+      ]),
+      DashManifestStyle: v.intersect([
+        DashManifestStyleSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how MediaConvert writes SegmentTimeline in your output DASH manifest. To write a SegmentTimeline in each video Representation: Keep the default value, Basic. To write a common SegmentTimeline in the video AdaptationSet: Choose Compact. Note that MediaConvert will still write a SegmentTimeline in any Representation that does not share a common timeline. To write a video AdaptationSet for each different output framerate, and a common SegmentTimeline in each AdaptationSet: Choose Distinct.',
+          ),
+        ),
+      ]),
+      Destination: v.intersect([
+        StringPatternS3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Destination (Destination) to specify the S3 output location and the output filename base. Destination accepts format identifiers. If you do not specify the base filename in the URI, the service will use the filename of the input file. If your job has multiple inputs, the service uses the filename of the first input file.',
+          ),
+        ),
+      ]),
+      DestinationSettings: v.intersect([
+        DestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings associated with the destination. Will vary based on the type of destination',
+          ),
+        ),
+      ]),
+      Encryption: v.intersect([
+        DashIsoEncryptionSettingsSchema,
+        v.pipe(v.any(), v.description('DRM settings.')),
+      ]),
+      FragmentLength: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Length of fragments to generate (in seconds). Fragment length must be compatible with GOP size and Framerate. Note that fragments will end on the next keyframe after this number of seconds, so actual fragment length may be longer. When Emit Single File is checked, the fragmentation is internal to a single output file and it does not cause the creation of many output files as in other output types.',
+          ),
+        ),
+      ]),
+      HbbtvCompliance: v.intersect([
+        DashIsoHbbtvComplianceSchema,
+        v.pipe(v.any(), v.description('Supports HbbTV specification as indicated')),
+      ]),
+      ImageBasedTrickPlay: v.intersect([
+        DashIsoImageBasedTrickPlaySchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether MediaConvert generates images for trick play. Keep the default value, None (NONE), to not generate any images. Choose Thumbnail (THUMBNAIL) to generate tiled thumbnails. Choose Thumbnail and full frame (THUMBNAIL_AND_FULLFRAME) to generate tiled thumbnails and full-resolution images of single frames. MediaConvert adds an entry in the .mpd manifest for each set of images that you generate. A common application for these images is Roku trick mode. The thumbnails and full-frame images that MediaConvert creates with this feature are compatible with this Roku specification: https://developer.roku.com/docs/developer-program/media-playback/trick-mode/hls-and-dash.md',
+          ),
+        ),
+      ]),
+      ImageBasedTrickPlaySettings: v.intersect([
+        DashIsoImageBasedTrickPlaySettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Tile and thumbnail settings applicable when imageBasedTrickPlay is ADVANCED',
+          ),
+        ),
+      ]),
+      MinBufferTime: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Minimum time of initially buffered media that is needed to ensure smooth playout.',
+          ),
+        ),
+      ]),
+      MinFinalSegmentLength: v.intersect([
+        DoubleMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Keep this setting at the default value of 0, unless you are troubleshooting a problem with how devices play back the end of your video asset. If you know that player devices are hanging on the final segment of your video because the length of your final segment is too short, use this setting to specify a minimum final segment length, in seconds. Choose a value that is greater than or equal to 1 and less than your segment length. When you specify a value for this setting, the encoder will combine any final segment that is shorter than the length that you specify with the previous segment. For example, your segment length is 3 seconds and your final segment is .5 seconds without a minimum final segment length; when you set the minimum final segment length to 1, your final segment is 3.5 seconds.',
+          ),
+        ),
+      ]),
+      MpdManifestBandwidthType: v.intersect([
+        DashIsoMpdManifestBandwidthTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how the value for bandwidth is determined for each video Representation in your output MPD manifest. We recommend that you choose a MPD manifest bandwidth type that is compatible with your downstream player configuration. Max: Use the same value that you specify for Max bitrate in the video output, in bits per second. Average: Use the calculated average bitrate of the encoded video output, in bits per second.',
+          ),
+        ),
+      ]),
+      MpdProfile: v.intersect([
+        DashIsoMpdProfileSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether your DASH profile is on-demand or main. When you choose Main profile (MAIN_PROFILE), the service signals urn:mpeg:dash:profile:isoff-main:2011 in your .mpd DASH manifest. When you choose On-demand (ON_DEMAND_PROFILE), the service signals urn:mpeg:dash:profile:isoff-on-demand:2011 in your .mpd. When you choose On-demand, you must also set the output group setting Segment control (SegmentControl) to Single file (SINGLE_FILE).',
+          ),
+        ),
+      ]),
+      PtsOffsetHandlingForBFrames: v.intersect([
+        DashIsoPtsOffsetHandlingForBFramesSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use this setting only when your output video stream has B-frames, which causes the initial presentation time stamp (PTS) to be offset from the initial decode time stamp (DTS). Specify how MediaConvert handles PTS when writing time stamps in output DASH manifests. Choose Match initial PTS (MATCH_INITIAL_PTS) when you want MediaConvert to use the initial PTS as the first time stamp in the manifest. Choose Zero-based (ZERO_BASED) to have MediaConvert ignore the initial PTS in the video stream and instead write the initial time stamp as zero in the manifest. For outputs that don't have B-frames, the time stamps in your DASH manifests start at zero regardless of your choice here.",
+          ),
+        ),
+      ]),
+      SegmentControl: v.intersect([
+        DashIsoSegmentControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to SINGLE_FILE, a single output file is generated, which is internally segmented using the Fragment Length and Segment Length. When set to SEGMENTED_FILES, separate segment files will be created.',
+          ),
+        ),
+      ]),
+      SegmentLength: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the length, in whole seconds, of each segment. When you don't specify a value, MediaConvert defaults to 30. Related settings: Use Segment length control (SegmentLengthControl) to specify whether the encoder enforces this value strictly. Use Segment control (DashIsoSegmentControl) to specify whether MediaConvert creates separate segment files or one content file that has metadata to mark the segment boundaries.",
+          ),
+        ),
+      ]),
+      SegmentLengthControl: v.intersect([
+        DashIsoSegmentLengthControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how you want MediaConvert to determine the segment length. Choose Exact (EXACT) to have the encoder use the exact length that you specify with the setting Segment length (SegmentLength). This might result in extra I-frames. Choose Multiple of GOP (GOP_MULTIPLE) to have the encoder round up the segment lengths to match the next GOP boundary.',
+          ),
+        ),
+      ]),
+      VideoCompositionOffsets: v.intersect([
+        DashIsoVideoCompositionOffsetsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the video sample composition time offset mode in the output fMP4 TRUN box. For wider player compatibility, set Video composition offsets to Unsigned or leave blank. The earliest presentation time may be greater than zero, and sample composition time offsets will increment using unsigned integers. For strict fMP4 video and audio timing, set Video composition offsets to Signed. The earliest presentation time will be equal to zero, and sample composition time offsets will increment using signed integers.',
+          ),
+        ),
+      ]),
+      WriteSegmentTimelineInRepresentation: v.intersect([
+        DashIsoWriteSegmentTimelineInRepresentationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "If you get an HTTP error in the 400 range when you play back your DASH output, enable this setting and run your transcoding job again. When you enable this setting, the service writes precise segment durations in the DASH manifest. The segment duration information appears inside the SegmentTimeline element, inside SegmentTemplate at the Representation level. When you don't enable this setting, the service writes approximate segment durations in your DASH manifest.",
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to your DASH output package. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/outputs-file-ABR.html. When you work directly in your JSON job specification, include this object and any required children when you set Type, under OutputGroupSettings, to DASH_ISO_GROUP_SETTINGS.',
+  ),
+)
+
+export type DashIsoGroupSettingsSchema = v.InferOutput<typeof DashIsoGroupSettingsSchema>
+
+export const FileGroupSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Destination: v.intersect([
+        StringPatternS3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Destination (Destination) to specify the S3 output location and the output filename base. Destination accepts format identifiers. If you do not specify the base filename in the URI, the service will use the filename of the input file. If your job has multiple inputs, the service uses the filename of the first input file.',
+          ),
+        ),
+      ]),
+      DestinationSettings: v.intersect([
+        DestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings associated with the destination. Will vary based on the type of destination',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to your File output group. MediaConvert uses this group of settings to generate a single standalone file, rather than a streaming package. When you work directly in your JSON job specification, include this object and any required children when you set Type, under OutputGroupSettings, to FILE_GROUP_SETTINGS.',
+  ),
+)
+
+export type FileGroupSettingsSchema = v.InferOutput<typeof FileGroupSettingsSchema>
+
+export const HlsAdMarkersSchema = v.pipe(
+  v.picklist(['ELEMENTAL', 'ELEMENTAL_SCTE35']),
+  v.description('Ad marker for Apple HLS manifest.'),
+)
+
+export type HlsAdMarkersSchema = v.InferOutput<typeof HlsAdMarkersSchema>
+
+export const ListOfHlsAdMarkersSchema = v.array(HlsAdMarkersSchema)
+
+export type ListOfHlsAdMarkersSchema = v.InferOutput<typeof ListOfHlsAdMarkersSchema>
+
+export const HlsAdditionalManifestSchema = v.pipe(
+  v.partial(
+    v.object({
+      ManifestNameModifier: v.intersect([
+        StringMin1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a name modifier that the service adds to the name of this manifest to make it different from the file names of the other main manifests in the output group. For example, say that the default main manifest for your HLS group is film-name.m3u8. If you enter "-no-premium" for this setting, then the file name the service generates for this top-level manifest is film-name-no-premium.m3u8. For HLS output groups, specify a manifestNameModifier that is different from the nameModifier of the output. The service uses the output name modifier to create unique names for the individual variant manifests.',
+          ),
+        ),
+      ]),
+      SelectedOutputs: v.intersect([
+        ListOfStringMin1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the outputs that you want this additional top-level manifest to reference.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Specify the details for each additional HLS manifest that you want the service to generate for this output group. Each manifest can reference a different subset of outputs in the group.',
+  ),
+)
+
+export type HlsAdditionalManifestSchema = v.InferOutput<typeof HlsAdditionalManifestSchema>
+
+export const ListOfHlsAdditionalManifestSchema = v.array(HlsAdditionalManifestSchema)
+
+export type ListOfHlsAdditionalManifestSchema = v.InferOutput<
+  typeof ListOfHlsAdditionalManifestSchema
+>
+
+export const HlsAudioOnlyHeaderSchema = v.pipe(
+  v.picklist(['INCLUDE', 'EXCLUDE']),
+  v.description(
+    'Ignore this setting unless you are using FairPlay DRM with Verimatrix and you encounter playback issues. Keep the default value, Include (INCLUDE), to output audio-only headers. Choose Exclude (EXCLUDE) to remove the audio-only headers from your audio segments.',
+  ),
+)
+
+export type HlsAudioOnlyHeaderSchema = v.InferOutput<typeof HlsAudioOnlyHeaderSchema>
+
+export const HlsCaptionLanguageMappingSchema = v.pipe(
+  v.partial(
+    v.object({
+      CaptionChannel: v.intersect([
+        IntegerMinNegative2147483648Max2147483647Schema,
+        v.pipe(v.any(), v.description('Caption channel.')),
+      ]),
+      CustomLanguageCode: v.intersect([
+        StringMin3Max3PatternAZaZ3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the language for this captions channel, using the ISO 639-2 or ISO 639-3 three-letter language code',
+          ),
+        ),
+      ]),
+      LanguageCode: v.intersect([
+        LanguageCodeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the language, using the ISO 639-2 three-letter code listed at https://www.loc.gov/standards/iso639-2/php/code_list.php.',
+          ),
+        ),
+      ]),
+      LanguageDescription: v.intersect([
+        StringSchema,
+        v.pipe(v.any(), v.description('Caption language description.')),
+      ]),
+    }),
+  ),
+  v.description('Caption Language Mapping'),
+)
+
+export type HlsCaptionLanguageMappingSchema = v.InferOutput<typeof HlsCaptionLanguageMappingSchema>
+
+export const ListOfHlsCaptionLanguageMappingSchema = v.array(HlsCaptionLanguageMappingSchema)
+
+export type ListOfHlsCaptionLanguageMappingSchema = v.InferOutput<
+  typeof ListOfHlsCaptionLanguageMappingSchema
+>
+
+export const HlsCaptionLanguageSettingSchema = v.pipe(
+  v.picklist(['INSERT', 'OMIT', 'NONE']),
+  v.description(
+    'Applies only to 608 Embedded output captions. Insert: Include CLOSED-CAPTIONS lines in the manifest. Specify at least one language in the CC1 Language Code field. One CLOSED-CAPTION line is added for each Language Code you specify. Make sure to specify the languages in the order in which they appear in the original source (if the source is embedded format) or the order of the caption selectors (if the source is other than embedded). Otherwise, languages in the manifest will not match up properly with the output captions. None: Include CLOSED-CAPTIONS=NONE line in the manifest. Omit: Omit any CLOSED-CAPTIONS line from the manifest.',
+  ),
+)
+
+export type HlsCaptionLanguageSettingSchema = v.InferOutput<typeof HlsCaptionLanguageSettingSchema>
+
+export const HlsCaptionSegmentLengthControlSchema = v.pipe(
+  v.picklist(['LARGE_SEGMENTS', 'MATCH_VIDEO']),
+  v.description(
+    'Set Caption segment length control (CaptionSegmentLengthControl) to Match video (MATCH_VIDEO) to create caption segments that align with the video segments from the first video output in this output group. For example, if the video segments are 2 seconds long, your WebVTT segments will also be 2 seconds long. Keep the default setting, Large segments (LARGE_SEGMENTS) to create caption segments that are 300 seconds long.',
+  ),
+)
+
+export type HlsCaptionSegmentLengthControlSchema = v.InferOutput<
+  typeof HlsCaptionSegmentLengthControlSchema
+>
+
+export const HlsClientCacheSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Disable this setting only when your workflow requires the #EXT-X-ALLOW-CACHE:no tag. Otherwise, keep the default value Enabled (ENABLED) and control caching in your video distribution set up. For example, use the Cache-Control http header.',
+  ),
+)
+
+export type HlsClientCacheSchema = v.InferOutput<typeof HlsClientCacheSchema>
+
+export const HlsCodecSpecificationSchema = v.pipe(
+  v.picklist(['RFC_6381', 'RFC_4281']),
+  v.description(
+    'Specification to use (RFC-6381 or the default RFC-4281) during m3u8 playlist generation.',
+  ),
+)
+
+export type HlsCodecSpecificationSchema = v.InferOutput<typeof HlsCodecSpecificationSchema>
+
+export const HlsDirectoryStructureSchema = v.pipe(
+  v.picklist(['SINGLE_DIRECTORY', 'SUBDIRECTORY_PER_STREAM']),
+  v.description('Indicates whether segments should be placed in subdirectories.'),
+)
+
+export type HlsDirectoryStructureSchema = v.InferOutput<typeof HlsDirectoryStructureSchema>
+
+export const HlsEncryptionTypeSchema = v.pipe(
+  v.picklist(['AES128', 'SAMPLE_AES']),
+  v.description(
+    "Encrypts the segments with the given encryption scheme. Leave blank to disable. Selecting 'Disabled' in the web interface also disables encryption.",
+  ),
+)
+
+export type HlsEncryptionTypeSchema = v.InferOutput<typeof HlsEncryptionTypeSchema>
+
+export const HlsInitializationVectorInManifestSchema = v.pipe(
+  v.picklist(['INCLUDE', 'EXCLUDE']),
+  v.description(
+    'The Initialization Vector is a 128-bit number used in conjunction with the key for encrypting blocks. If set to INCLUDE, Initialization Vector is listed in the manifest. Otherwise Initialization Vector is not in the manifest.',
+  ),
+)
+
+export type HlsInitializationVectorInManifestSchema = v.InferOutput<
+  typeof HlsInitializationVectorInManifestSchema
+>
+
+export const HlsOfflineEncryptedSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description(
+    'Enable this setting to insert the EXT-X-SESSION-KEY element into the master playlist. This allows for offline Apple HLS FairPlay content protection.',
+  ),
+)
+
+export type HlsOfflineEncryptedSchema = v.InferOutput<typeof HlsOfflineEncryptedSchema>
+
+export const HlsKeyProviderTypeSchema = v.pipe(
+  v.picklist(['SPEKE', 'STATIC_KEY']),
+  v.description(
+    'Specify whether your DRM encryption key is static or from a key provider that follows the SPEKE standard. For more information about SPEKE, see https://docs.aws.amazon.com/speke/latest/documentation/what-is-speke.html.',
+  ),
+)
+
+export type HlsKeyProviderTypeSchema = v.InferOutput<typeof HlsKeyProviderTypeSchema>
+
+export const HlsEncryptionSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      ConstantInitializationVector: v.intersect([
+        StringMin32Max32Pattern09aFAF32Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'This is a 128-bit, 16-byte hex value represented by a 32-character text string. If this parameter is not set then the Initialization Vector will follow the segment number by default.',
+          ),
+        ),
+      ]),
+      EncryptionMethod: v.intersect([
+        HlsEncryptionTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Encrypts the segments with the given encryption scheme. Leave blank to disable. Selecting 'Disabled' in the web interface also disables encryption.",
+          ),
+        ),
+      ]),
+      InitializationVectorInManifest: v.intersect([
+        HlsInitializationVectorInManifestSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The Initialization Vector is a 128-bit number used in conjunction with the key for encrypting blocks. If set to INCLUDE, Initialization Vector is listed in the manifest. Otherwise Initialization Vector is not in the manifest.',
+          ),
+        ),
+      ]),
+      OfflineEncrypted: v.intersect([
+        HlsOfflineEncryptedSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable this setting to insert the EXT-X-SESSION-KEY element into the master playlist. This allows for offline Apple HLS FairPlay content protection.',
+          ),
+        ),
+      ]),
+      SpekeKeyProvider: v.intersect([
+        SpekeKeyProviderSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If your output group type is HLS, DASH, or Microsoft Smooth, use these settings when doing DRM encryption with a SPEKE-compliant key provider. If your output group type is CMAF, use the SpekeKeyProviderCmaf settings instead.',
+          ),
+        ),
+      ]),
+      StaticKeyProvider: v.intersect([
+        StaticKeyProviderSchema,
+        v.pipe(
+          v.any(),
+          v.description('Use these settings to set up encryption with a static key provider.'),
+        ),
+      ]),
+      Type: v.intersect([
+        HlsKeyProviderTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether your DRM encryption key is static or from a key provider that follows the SPEKE standard. For more information about SPEKE, see https://docs.aws.amazon.com/speke/latest/documentation/what-is-speke.html.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Settings for HLS encryption'),
+)
+
+export type HlsEncryptionSettingsSchema = v.InferOutput<typeof HlsEncryptionSettingsSchema>
+
+export const HlsImageBasedTrickPlaySchema = v.pipe(
+  v.picklist(['NONE', 'THUMBNAIL', 'THUMBNAIL_AND_FULLFRAME', 'ADVANCED']),
+  v.description(
+    'Specify whether MediaConvert generates images for trick play. Keep the default value, None (NONE), to not generate any images. Choose Thumbnail (THUMBNAIL) to generate tiled thumbnails. Choose Thumbnail and full frame (THUMBNAIL_AND_FULLFRAME) to generate tiled thumbnails and full-resolution images of single frames. MediaConvert creates a child manifest for each set of images that you generate and adds corresponding entries to the parent manifest. A common application for these images is Roku trick mode. The thumbnails and full-frame images that MediaConvert creates with this feature are compatible with this Roku specification: https://developer.roku.com/docs/developer-program/media-playback/trick-mode/hls-and-dash.md',
+  ),
+)
+
+export type HlsImageBasedTrickPlaySchema = v.InferOutput<typeof HlsImageBasedTrickPlaySchema>
+
+export const HlsIntervalCadenceSchema = v.pipe(
+  v.picklist(['FOLLOW_IFRAME', 'FOLLOW_CUSTOM']),
+  v.description(
+    'The cadence MediaConvert follows for generating thumbnails. If set to FOLLOW_IFRAME, MediaConvert generates thumbnails for each IDR frame in the output (matching the GOP cadence). If set to FOLLOW_CUSTOM, MediaConvert generates thumbnails according to the interval you specify in thumbnailInterval.',
+  ),
+)
+
+export type HlsIntervalCadenceSchema = v.InferOutput<typeof HlsIntervalCadenceSchema>
+
+export const HlsImageBasedTrickPlaySettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      IntervalCadence: v.intersect([
+        HlsIntervalCadenceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The cadence MediaConvert follows for generating thumbnails. If set to FOLLOW_IFRAME, MediaConvert generates thumbnails for each IDR frame in the output (matching the GOP cadence). If set to FOLLOW_CUSTOM, MediaConvert generates thumbnails according to the interval you specify in thumbnailInterval.',
+          ),
+        ),
+      ]),
+      ThumbnailHeight: v.intersect([
+        IntegerMin2Max4096Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Height of each thumbnail within each tile image, in pixels. Leave blank to maintain aspect ratio with thumbnail width. If following the aspect ratio would lead to a total tile height greater than 4096, then the job will be rejected. Must be divisible by 2.',
+          ),
+        ),
+      ]),
+      ThumbnailInterval: v.intersect([
+        DoubleMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Enter the interval, in seconds, that MediaConvert uses to generate thumbnails. If the interval you enter doesn't align with the output frame rate, MediaConvert automatically rounds the interval to align with the output frame rate. For example, if the output frame rate is 29.97 frames per second and you enter 5, MediaConvert uses a 150 frame interval to generate thumbnails.",
+          ),
+        ),
+      ]),
+      ThumbnailWidth: v.intersect([
+        IntegerMin8Max4096Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Width of each thumbnail within each tile image, in pixels. Default is 312. Must be divisible by 8.',
+          ),
+        ),
+      ]),
+      TileHeight: v.intersect([
+        IntegerMin1Max2048Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Number of thumbnails in each column of a tile image. Set a value between 2 and 2048. Must be divisible by 2.',
+          ),
+        ),
+      ]),
+      TileWidth: v.intersect([
+        IntegerMin1Max512Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Number of thumbnails in each row of a tile image. Set a value between 1 and 512.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Tile and thumbnail settings applicable when imageBasedTrickPlay is ADVANCED'),
+)
+
+export type HlsImageBasedTrickPlaySettingsSchema = v.InferOutput<
+  typeof HlsImageBasedTrickPlaySettingsSchema
+>
+
+export const HlsManifestCompressionSchema = v.pipe(
+  v.picklist(['GZIP', 'NONE']),
+  v.description('When set to GZIP, compresses HLS playlist.'),
+)
+
+export type HlsManifestCompressionSchema = v.InferOutput<typeof HlsManifestCompressionSchema>
+
+export const HlsManifestDurationFormatSchema = v.pipe(
+  v.picklist(['FLOATING_POINT', 'INTEGER']),
+  v.description(
+    'Indicates whether the output manifest should use floating point values for segment duration.',
+  ),
+)
+
+export type HlsManifestDurationFormatSchema = v.InferOutput<typeof HlsManifestDurationFormatSchema>
+
+export const HlsOutputSelectionSchema = v.pipe(
+  v.picklist(['MANIFESTS_AND_SEGMENTS', 'SEGMENTS_ONLY']),
+  v.description(
+    'Indicates whether the .m3u8 manifest file should be generated for this HLS output group.',
+  ),
+)
+
+export type HlsOutputSelectionSchema = v.InferOutput<typeof HlsOutputSelectionSchema>
+
+export const HlsProgramDateTimeSchema = v.pipe(
+  v.picklist(['INCLUDE', 'EXCLUDE']),
+  v.description(
+    'Includes or excludes EXT-X-PROGRAM-DATE-TIME tag in .m3u8 manifest files. The value is calculated as follows: either the program date and time are initialized using the input timecode source, or the time is initialized using the input timecode source and the date is initialized using the timestamp_offset.',
+  ),
+)
+
+export type HlsProgramDateTimeSchema = v.InferOutput<typeof HlsProgramDateTimeSchema>
+
+export const IntegerMin0Max3600Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(3600),
+)
+
+export type IntegerMin0Max3600Schema = v.InferOutput<typeof IntegerMin0Max3600Schema>
+
+export const HlsSegmentControlSchema = v.pipe(
+  v.picklist(['SINGLE_FILE', 'SEGMENTED_FILES']),
+  v.description(
+    'When set to SINGLE_FILE, emits program as a single media resource (.ts) file, uses #EXT-X-BYTERANGE tags to index segment for playback.',
+  ),
+)
+
+export type HlsSegmentControlSchema = v.InferOutput<typeof HlsSegmentControlSchema>
+
+export const HlsSegmentLengthControlSchema = v.pipe(
+  v.picklist(['EXACT', 'GOP_MULTIPLE']),
+  v.description(
+    'Specify how you want MediaConvert to determine the segment length. Choose Exact (EXACT) to have the encoder use the exact length that you specify with the setting Segment length (SegmentLength). This might result in extra I-frames. Choose Multiple of GOP (GOP_MULTIPLE) to have the encoder round up the segment lengths to match the next GOP boundary.',
+  ),
+)
+
+export type HlsSegmentLengthControlSchema = v.InferOutput<typeof HlsSegmentLengthControlSchema>
+
+export const HlsStreamInfResolutionSchema = v.pipe(
+  v.picklist(['INCLUDE', 'EXCLUDE']),
+  v.description(
+    'Include or exclude RESOLUTION attribute for video in EXT-X-STREAM-INF tag of variant manifest.',
+  ),
+)
+
+export type HlsStreamInfResolutionSchema = v.InferOutput<typeof HlsStreamInfResolutionSchema>
+
+export const HlsTargetDurationCompatibilityModeSchema = v.pipe(
+  v.picklist(['LEGACY', 'SPEC_COMPLIANT']),
+  v.description(
+    'When set to LEGACY, the segment target duration is always rounded up to the nearest integer value above its current value in seconds. When set to SPEC\\\\_COMPLIANT, the segment target duration is rounded up to the nearest integer value if fraction seconds are greater than or equal to 0.5 (>= 0.5) and rounded down if less than 0.5 (< 0.5). You may need to use LEGACY if your client needs to ensure that the target duration is always longer than the actual duration of the segment. Some older players may experience interrupted playback when the actual duration of a track in a segment is longer than the target duration.',
+  ),
+)
+
+export type HlsTargetDurationCompatibilityModeSchema = v.InferOutput<
+  typeof HlsTargetDurationCompatibilityModeSchema
+>
+
+export const HlsTimedMetadataId3FrameSchema = v.pipe(
+  v.picklist(['NONE', 'PRIV', 'TDRL']),
+  v.description(
+    'Specify the type of the ID3 frame (timedMetadataId3Frame) to use for ID3 timestamps (timedMetadataId3Period) in your output. To include ID3 timestamps: Specify PRIV (PRIV) or TDRL (TDRL) and set ID3 metadata (timedMetadata) to Passthrough (PASSTHROUGH). To exclude ID3 timestamps: Set ID3 timestamp frame type to None (NONE).',
+  ),
+)
+
+export type HlsTimedMetadataId3FrameSchema = v.InferOutput<typeof HlsTimedMetadataId3FrameSchema>
+
+export const HlsGroupSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AdMarkers: v.intersect([
+        ListOfHlsAdMarkersSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose one or more ad marker types to decorate your Apple HLS manifest. This setting does not determine whether SCTE-35 markers appear in the outputs themselves.',
+          ),
+        ),
+      ]),
+      AdditionalManifests: v.intersect([
+        ListOfHlsAdditionalManifestSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'By default, the service creates one top-level .m3u8 HLS manifest for each HLS output group in your job. This default manifest references every output in the output group. To create additional top-level manifests that reference a subset of the outputs in the output group, specify a list of them here.',
+          ),
+        ),
+      ]),
+      AudioOnlyHeader: v.intersect([
+        HlsAudioOnlyHeaderSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless you are using FairPlay DRM with Verimatrix and you encounter playback issues. Keep the default value, Include (INCLUDE), to output audio-only headers. Choose Exclude (EXCLUDE) to remove the audio-only headers from your audio segments.',
+          ),
+        ),
+      ]),
+      BaseUrl: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'A partial URI prefix that will be prepended to each output in the media .m3u8 file. Can be used if base manifest is delivered from a different URL than the main .m3u8 file.',
+          ),
+        ),
+      ]),
+      CaptionLanguageMappings: v.intersect([
+        ListOfHlsCaptionLanguageMappingSchema,
+        v.pipe(v.any(), v.description('Language to be used on Caption outputs')),
+      ]),
+      CaptionLanguageSetting: v.intersect([
+        HlsCaptionLanguageSettingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Applies only to 608 Embedded output captions. Insert: Include CLOSED-CAPTIONS lines in the manifest. Specify at least one language in the CC1 Language Code field. One CLOSED-CAPTION line is added for each Language Code you specify. Make sure to specify the languages in the order in which they appear in the original source (if the source is embedded format) or the order of the caption selectors (if the source is other than embedded). Otherwise, languages in the manifest will not match up properly with the output captions. None: Include CLOSED-CAPTIONS=NONE line in the manifest. Omit: Omit any CLOSED-CAPTIONS line from the manifest.',
+          ),
+        ),
+      ]),
+      CaptionSegmentLengthControl: v.intersect([
+        HlsCaptionSegmentLengthControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set Caption segment length control (CaptionSegmentLengthControl) to Match video (MATCH_VIDEO) to create caption segments that align with the video segments from the first video output in this output group. For example, if the video segments are 2 seconds long, your WebVTT segments will also be 2 seconds long. Keep the default setting, Large segments (LARGE_SEGMENTS) to create caption segments that are 300 seconds long.',
+          ),
+        ),
+      ]),
+      ClientCache: v.intersect([
+        HlsClientCacheSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Disable this setting only when your workflow requires the #EXT-X-ALLOW-CACHE:no tag. Otherwise, keep the default value Enabled (ENABLED) and control caching in your video distribution set up. For example, use the Cache-Control http header.',
+          ),
+        ),
+      ]),
+      CodecSpecification: v.intersect([
+        HlsCodecSpecificationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specification to use (RFC-6381 or the default RFC-4281) during m3u8 playlist generation.',
+          ),
+        ),
+      ]),
+      Destination: v.intersect([
+        StringPatternS3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Destination (Destination) to specify the S3 output location and the output filename base. Destination accepts format identifiers. If you do not specify the base filename in the URI, the service will use the filename of the input file. If your job has multiple inputs, the service uses the filename of the first input file.',
+          ),
+        ),
+      ]),
+      DestinationSettings: v.intersect([
+        DestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings associated with the destination. Will vary based on the type of destination',
+          ),
+        ),
+      ]),
+      DirectoryStructure: v.intersect([
+        HlsDirectoryStructureSchema,
+        v.pipe(
+          v.any(),
+          v.description('Indicates whether segments should be placed in subdirectories.'),
+        ),
+      ]),
+      Encryption: v.intersect([
+        HlsEncryptionSettingsSchema,
+        v.pipe(v.any(), v.description('DRM settings.')),
+      ]),
+      ImageBasedTrickPlay: v.intersect([
+        HlsImageBasedTrickPlaySchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether MediaConvert generates images for trick play. Keep the default value, None (NONE), to not generate any images. Choose Thumbnail (THUMBNAIL) to generate tiled thumbnails. Choose Thumbnail and full frame (THUMBNAIL_AND_FULLFRAME) to generate tiled thumbnails and full-resolution images of single frames. MediaConvert creates a child manifest for each set of images that you generate and adds corresponding entries to the parent manifest. A common application for these images is Roku trick mode. The thumbnails and full-frame images that MediaConvert creates with this feature are compatible with this Roku specification: https://developer.roku.com/docs/developer-program/media-playback/trick-mode/hls-and-dash.md',
+          ),
+        ),
+      ]),
+      ImageBasedTrickPlaySettings: v.intersect([
+        HlsImageBasedTrickPlaySettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Tile and thumbnail settings applicable when imageBasedTrickPlay is ADVANCED',
+          ),
+        ),
+      ]),
+      ManifestCompression: v.intersect([
+        HlsManifestCompressionSchema,
+        v.pipe(v.any(), v.description('When set to GZIP, compresses HLS playlist.')),
+      ]),
+      ManifestDurationFormat: v.intersect([
+        HlsManifestDurationFormatSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Indicates whether the output manifest should use floating point values for segment duration.',
+          ),
+        ),
+      ]),
+      MinFinalSegmentLength: v.intersect([
+        DoubleMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Keep this setting at the default value of 0, unless you are troubleshooting a problem with how devices play back the end of your video asset. If you know that player devices are hanging on the final segment of your video because the length of your final segment is too short, use this setting to specify a minimum final segment length, in seconds. Choose a value that is greater than or equal to 1 and less than your segment length. When you specify a value for this setting, the encoder will combine any final segment that is shorter than the length that you specify with the previous segment. For example, your segment length is 3 seconds and your final segment is .5 seconds without a minimum final segment length; when you set the minimum final segment length to 1, your final segment is 3.5 seconds.',
+          ),
+        ),
+      ]),
+      MinSegmentLength: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set, Minimum Segment Size is enforced by looking ahead and back within the specified range for a nearby avail and extending the segment size if needed.',
+          ),
+        ),
+      ]),
+      OutputSelection: v.intersect([
+        HlsOutputSelectionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Indicates whether the .m3u8 manifest file should be generated for this HLS output group.',
+          ),
+        ),
+      ]),
+      ProgramDateTime: v.intersect([
+        HlsProgramDateTimeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Includes or excludes EXT-X-PROGRAM-DATE-TIME tag in .m3u8 manifest files. The value is calculated as follows: either the program date and time are initialized using the input timecode source, or the time is initialized using the input timecode source and the date is initialized using the timestamp_offset.',
+          ),
+        ),
+      ]),
+      ProgramDateTimePeriod: v.intersect([
+        IntegerMin0Max3600Schema,
+        v.pipe(
+          v.any(),
+          v.description('Period of insertion of EXT-X-PROGRAM-DATE-TIME entry, in seconds.'),
+        ),
+      ]),
+      SegmentControl: v.intersect([
+        HlsSegmentControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to SINGLE_FILE, emits program as a single media resource (.ts) file, uses #EXT-X-BYTERANGE tags to index segment for playback.',
+          ),
+        ),
+      ]),
+      SegmentLength: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the length, in whole seconds, of each segment. When you don't specify a value, MediaConvert defaults to 10. Related settings: Use Segment length control (SegmentLengthControl) to specify whether the encoder enforces this value strictly. Use Segment control (HlsSegmentControl) to specify whether MediaConvert creates separate segment files or one content file that has metadata to mark the segment boundaries.",
+          ),
+        ),
+      ]),
+      SegmentLengthControl: v.intersect([
+        HlsSegmentLengthControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how you want MediaConvert to determine the segment length. Choose Exact (EXACT) to have the encoder use the exact length that you specify with the setting Segment length (SegmentLength). This might result in extra I-frames. Choose Multiple of GOP (GOP_MULTIPLE) to have the encoder round up the segment lengths to match the next GOP boundary.',
+          ),
+        ),
+      ]),
+      SegmentsPerSubdirectory: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Number of segments to write to a subdirectory before starting a new one. directoryStructure must be SINGLE_DIRECTORY for this setting to have an effect.',
+          ),
+        ),
+      ]),
+      StreamInfResolution: v.intersect([
+        HlsStreamInfResolutionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Include or exclude RESOLUTION attribute for video in EXT-X-STREAM-INF tag of variant manifest.',
+          ),
+        ),
+      ]),
+      TargetDurationCompatibilityMode: v.intersect([
+        HlsTargetDurationCompatibilityModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to LEGACY, the segment target duration is always rounded up to the nearest integer value above its current value in seconds. When set to SPEC\\\\_COMPLIANT, the segment target duration is rounded up to the nearest integer value if fraction seconds are greater than or equal to 0.5 (>= 0.5) and rounded down if less than 0.5 (< 0.5). You may need to use LEGACY if your client needs to ensure that the target duration is always longer than the actual duration of the segment. Some older players may experience interrupted playback when the actual duration of a track in a segment is longer than the target duration.',
+          ),
+        ),
+      ]),
+      TimedMetadataId3Frame: v.intersect([
+        HlsTimedMetadataId3FrameSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the type of the ID3 frame (timedMetadataId3Frame) to use for ID3 timestamps (timedMetadataId3Period) in your output. To include ID3 timestamps: Specify PRIV (PRIV) or TDRL (TDRL) and set ID3 metadata (timedMetadata) to Passthrough (PASSTHROUGH). To exclude ID3 timestamps: Set ID3 timestamp frame type to None (NONE).',
+          ),
+        ),
+      ]),
+      TimedMetadataId3Period: v.intersect([
+        IntegerMinNegative2147483648Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the interval in seconds to write ID3 timestamps in your output. The first timestamp starts at the output timecode and date, and increases incrementally with each ID3 timestamp. To use the default interval of 10 seconds: Leave blank. To include this metadata in your output: Set ID3 timestamp frame type (timedMetadataId3Frame) to PRIV (PRIV) or TDRL (TDRL), and set ID3 metadata (timedMetadata) to Passthrough (PASSTHROUGH).',
+          ),
+        ),
+      ]),
+      TimestampDeltaMilliseconds: v.intersect([
+        IntegerMinNegative2147483648Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description('Provides an extra millisecond delta offset to fine tune the timestamps.'),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to your HLS output package. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/outputs-file-ABR.html. When you work directly in your JSON job specification, include this object and any required children when you set Type, under OutputGroupSettings, to HLS_GROUP_SETTINGS.',
+  ),
+)
+
+export type HlsGroupSettingsSchema = v.InferOutput<typeof HlsGroupSettingsSchema>
+
+export const MsSmoothAdditionalManifestSchema = v.pipe(
+  v.partial(
+    v.object({
+      ManifestNameModifier: v.intersect([
+        StringMin1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a name modifier that the service adds to the name of this manifest to make it different from the file names of the other main manifests in the output group. For example, say that the default main manifest for your Microsoft Smooth group is film-name.ismv. If you enter "-no-premium" for this setting, then the file name the service generates for this top-level manifest is film-name-no-premium.ismv.',
+          ),
+        ),
+      ]),
+      SelectedOutputs: v.intersect([
+        ListOfStringMin1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the outputs that you want this additional top-level manifest to reference.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Specify the details for each additional Microsoft Smooth Streaming manifest that you want the service to generate for this output group. Each manifest can reference a different subset of outputs in the group.',
+  ),
+)
+
+export type MsSmoothAdditionalManifestSchema = v.InferOutput<
+  typeof MsSmoothAdditionalManifestSchema
+>
+
+export const ListOfMsSmoothAdditionalManifestSchema = v.array(MsSmoothAdditionalManifestSchema)
+
+export type ListOfMsSmoothAdditionalManifestSchema = v.InferOutput<
+  typeof ListOfMsSmoothAdditionalManifestSchema
+>
+
+export const MsSmoothAudioDeduplicationSchema = v.pipe(
+  v.picklist(['COMBINE_DUPLICATE_STREAMS', 'NONE']),
+  v.description(
+    'COMBINE_DUPLICATE_STREAMS combines identical audio encoding settings across a Microsoft Smooth output group into a single audio stream.',
+  ),
+)
+
+export type MsSmoothAudioDeduplicationSchema = v.InferOutput<
+  typeof MsSmoothAudioDeduplicationSchema
+>
+
+export const MsSmoothEncryptionSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      SpekeKeyProvider: v.intersect([
+        SpekeKeyProviderSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If your output group type is HLS, DASH, or Microsoft Smooth, use these settings when doing DRM encryption with a SPEKE-compliant key provider. If your output group type is CMAF, use the SpekeKeyProviderCmaf settings instead.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'If you are using DRM, set DRM System (MsSmoothEncryptionSettings) to specify the value SpekeKeyProvider.',
+  ),
+)
+
+export type MsSmoothEncryptionSettingsSchema = v.InferOutput<
+  typeof MsSmoothEncryptionSettingsSchema
+>
+
+export const MsSmoothFragmentLengthControlSchema = v.pipe(
+  v.picklist(['EXACT', 'GOP_MULTIPLE']),
+  v.description(
+    'Specify how you want MediaConvert to determine the fragment length. Choose Exact (EXACT) to have the encoder use the exact length that you specify with the setting Fragment length (FragmentLength). This might result in extra I-frames. Choose Multiple of GOP (GOP_MULTIPLE) to have the encoder round up the segment lengths to match the next GOP boundary.',
+  ),
+)
+
+export type MsSmoothFragmentLengthControlSchema = v.InferOutput<
+  typeof MsSmoothFragmentLengthControlSchema
+>
+
+export const MsSmoothManifestEncodingSchema = v.pipe(
+  v.picklist(['UTF8', 'UTF16']),
+  v.description(
+    'Use Manifest encoding (MsSmoothManifestEncoding) to specify the encoding format for the server and client manifest. Valid options are utf8 and utf16.',
+  ),
+)
+
+export type MsSmoothManifestEncodingSchema = v.InferOutput<typeof MsSmoothManifestEncodingSchema>
+
+export const MsSmoothGroupSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AdditionalManifests: v.intersect([
+        ListOfMsSmoothAdditionalManifestSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'By default, the service creates one .ism Microsoft Smooth Streaming manifest for each Microsoft Smooth Streaming output group in your job. This default manifest references every output in the output group. To create additional manifests that reference a subset of the outputs in the output group, specify a list of them here.',
+          ),
+        ),
+      ]),
+      AudioDeduplication: v.intersect([
+        MsSmoothAudioDeduplicationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'COMBINE_DUPLICATE_STREAMS combines identical audio encoding settings across a Microsoft Smooth output group into a single audio stream.',
+          ),
+        ),
+      ]),
+      Destination: v.intersect([
+        StringPatternS3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Destination (Destination) to specify the S3 output location and the output filename base. Destination accepts format identifiers. If you do not specify the base filename in the URI, the service will use the filename of the input file. If your job has multiple inputs, the service uses the filename of the first input file.',
+          ),
+        ),
+      ]),
+      DestinationSettings: v.intersect([
+        DestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings associated with the destination. Will vary based on the type of destination',
+          ),
+        ),
+      ]),
+      Encryption: v.intersect([
+        MsSmoothEncryptionSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If you are using DRM, set DRM System (MsSmoothEncryptionSettings) to specify the value SpekeKeyProvider.',
+          ),
+        ),
+      ]),
+      FragmentLength: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how you want MediaConvert to determine the fragment length. Choose Exact (EXACT) to have the encoder use the exact length that you specify with the setting Fragment length (FragmentLength). This might result in extra I-frames. Choose Multiple of GOP (GOP_MULTIPLE) to have the encoder round up the segment lengths to match the next GOP boundary.',
+          ),
+        ),
+      ]),
+      FragmentLengthControl: v.intersect([
+        MsSmoothFragmentLengthControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how you want MediaConvert to determine the fragment length. Choose Exact (EXACT) to have the encoder use the exact length that you specify with the setting Fragment length (FragmentLength). This might result in extra I-frames. Choose Multiple of GOP (GOP_MULTIPLE) to have the encoder round up the segment lengths to match the next GOP boundary.',
+          ),
+        ),
+      ]),
+      ManifestEncoding: v.intersect([
+        MsSmoothManifestEncodingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Manifest encoding (MsSmoothManifestEncoding) to specify the encoding format for the server and client manifest. Valid options are utf8 and utf16.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to your Microsoft Smooth Streaming output package. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/outputs-file-ABR.html. When you work directly in your JSON job specification, include this object and any required children when you set Type, under OutputGroupSettings, to MS_SMOOTH_GROUP_SETTINGS.',
+  ),
+)
+
+export type MsSmoothGroupSettingsSchema = v.InferOutput<typeof MsSmoothGroupSettingsSchema>
+
+export const OutputGroupTypeSchema = v.pipe(
+  v.picklist([
+    'HLS_GROUP_SETTINGS',
+    'DASH_ISO_GROUP_SETTINGS',
+    'FILE_GROUP_SETTINGS',
+    'MS_SMOOTH_GROUP_SETTINGS',
+    'CMAF_GROUP_SETTINGS',
+  ]),
+  v.description(
+    'Type of output group (File group, Apple HLS, DASH ISO, Microsoft Smooth Streaming, CMAF)',
+  ),
+)
+
+export type OutputGroupTypeSchema = v.InferOutput<typeof OutputGroupTypeSchema>
+
+export const OutputGroupSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      CmafGroupSettings: v.intersect([
+        CmafGroupSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to your CMAF output package. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/outputs-file-ABR.html. When you work directly in your JSON job specification, include this object and any required children when you set Type, under OutputGroupSettings, to CMAF_GROUP_SETTINGS.',
+          ),
+        ),
+      ]),
+      DashIsoGroupSettings: v.intersect([
+        DashIsoGroupSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to your DASH output package. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/outputs-file-ABR.html. When you work directly in your JSON job specification, include this object and any required children when you set Type, under OutputGroupSettings, to DASH_ISO_GROUP_SETTINGS.',
+          ),
+        ),
+      ]),
+      FileGroupSettings: v.intersect([
+        FileGroupSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to your File output group. MediaConvert uses this group of settings to generate a single standalone file, rather than a streaming package. When you work directly in your JSON job specification, include this object and any required children when you set Type, under OutputGroupSettings, to FILE_GROUP_SETTINGS.',
+          ),
+        ),
+      ]),
+      HlsGroupSettings: v.intersect([
+        HlsGroupSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to your HLS output package. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/outputs-file-ABR.html. When you work directly in your JSON job specification, include this object and any required children when you set Type, under OutputGroupSettings, to HLS_GROUP_SETTINGS.',
+          ),
+        ),
+      ]),
+      MsSmoothGroupSettings: v.intersect([
+        MsSmoothGroupSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to your Microsoft Smooth Streaming output package. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/outputs-file-ABR.html. When you work directly in your JSON job specification, include this object and any required children when you set Type, under OutputGroupSettings, to MS_SMOOTH_GROUP_SETTINGS.',
+          ),
+        ),
+      ]),
+      Type: v.intersect([
+        OutputGroupTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Type of output group (File group, Apple HLS, DASH ISO, Microsoft Smooth Streaming, CMAF)',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Output Group settings, including type'),
+)
+
+export type OutputGroupSettingsSchema = v.InferOutput<typeof OutputGroupSettingsSchema>
+
+export const AudioChannelTagSchema = v.pipe(
+  v.picklist([
+    'L',
+    'R',
+    'C',
+    'LFE',
+    'LS',
+    'RS',
+    'LC',
+    'RC',
+    'CS',
+    'LSD',
+    'RSD',
+    'TCS',
+    'VHL',
+    'VHC',
+    'VHR',
+  ]),
+  v.description(
+    'You can add a tag for this mono-channel audio track to mimic its placement in a multi-channel layout. For example, if this track is the left surround channel, choose Left surround (LS).',
+  ),
+)
+
+export type AudioChannelTagSchema = v.InferOutput<typeof AudioChannelTagSchema>
+
+export const AudioChannelTaggingSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      ChannelTag: v.intersect([
+        AudioChannelTagSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'You can add a tag for this mono-channel audio track to mimic its placement in a multi-channel layout. For example, if this track is the left surround channel, choose Left surround (LS).',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    "When you mimic a multi-channel audio layout with multiple mono-channel tracks, you can tag each channel layout manually. For example, you would tag the tracks that contain your left, right, and center audio with Left (L), Right (R), and Center (C), respectively. When you don't specify a value, MediaConvert labels your track as Center (C) by default. To use audio layout tagging, your output must be in a QuickTime (.mov) container; your audio codec must be AAC, WAV, or AIFF; and you must set up your audio track to have only one channel.",
+  ),
+)
+
+export type AudioChannelTaggingSettingsSchema = v.InferOutput<
+  typeof AudioChannelTaggingSettingsSchema
+>
+
+export const AudioNormalizationAlgorithmSchema = v.pipe(
+  v.picklist(['ITU_BS_1770_1', 'ITU_BS_1770_2', 'ITU_BS_1770_3', 'ITU_BS_1770_4']),
+  v.description(
+    'Choose one of the following audio normalization algorithms: ITU-R BS.1770-1: Ungated loudness. A measurement of ungated average loudness for an entire piece of content, suitable for measurement of short-form content under ATSC recommendation A/85. Supports up to 5.1 audio channels. ITU-R BS.1770-2: Gated loudness. A measurement of gated average loudness compliant with the requirements of EBU-R128. Supports up to 5.1 audio channels. ITU-R BS.1770-3: Modified peak. The same loudness measurement algorithm as 1770-2, with an updated true peak measurement. ITU-R BS.1770-4: Higher channel count. Allows for more audio channels than the other algorithms, including configurations such as 7.1.',
+  ),
+)
+
+export type AudioNormalizationAlgorithmSchema = v.InferOutput<
+  typeof AudioNormalizationAlgorithmSchema
+>
+
+export const AudioNormalizationAlgorithmControlSchema = v.pipe(
+  v.picklist(['CORRECT_AUDIO', 'MEASURE_ONLY']),
+  v.description(
+    'When enabled the output audio is corrected using the chosen algorithm. If disabled, the audio will be measured but not adjusted.',
+  ),
+)
+
+export type AudioNormalizationAlgorithmControlSchema = v.InferOutput<
+  typeof AudioNormalizationAlgorithmControlSchema
+>
+
+export const IntegerMinNegative70Max0Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(-70),
+  v.maxValue(0),
+)
+
+export type IntegerMinNegative70Max0Schema = v.InferOutput<typeof IntegerMinNegative70Max0Schema>
+
+export const AudioNormalizationLoudnessLoggingSchema = v.pipe(
+  v.picklist(['LOG', 'DONT_LOG']),
+  v.description("If set to LOG, log each output's audio track loudness to a CSV file."),
+)
+
+export type AudioNormalizationLoudnessLoggingSchema = v.InferOutput<
+  typeof AudioNormalizationLoudnessLoggingSchema
+>
+
+export const AudioNormalizationPeakCalculationSchema = v.pipe(
+  v.picklist(['TRUE_PEAK', 'NONE']),
+  v.description(
+    "If set to TRUE_PEAK, calculate and log the TruePeak for each output's audio track loudness.",
+  ),
+)
+
+export type AudioNormalizationPeakCalculationSchema = v.InferOutput<
+  typeof AudioNormalizationPeakCalculationSchema
+>
+
+export const DoubleMinNegative59Max0Schema = v.number()
+
+export type DoubleMinNegative59Max0Schema = v.InferOutput<typeof DoubleMinNegative59Max0Schema>
+
+export const DoubleMinNegative20Max0Schema = v.number()
+
+export type DoubleMinNegative20Max0Schema = v.InferOutput<typeof DoubleMinNegative20Max0Schema>
+
+export const AudioNormalizationSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Algorithm: v.intersect([
+        AudioNormalizationAlgorithmSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose one of the following audio normalization algorithms: ITU-R BS.1770-1: Ungated loudness. A measurement of ungated average loudness for an entire piece of content, suitable for measurement of short-form content under ATSC recommendation A/85. Supports up to 5.1 audio channels. ITU-R BS.1770-2: Gated loudness. A measurement of gated average loudness compliant with the requirements of EBU-R128. Supports up to 5.1 audio channels. ITU-R BS.1770-3: Modified peak. The same loudness measurement algorithm as 1770-2, with an updated true peak measurement. ITU-R BS.1770-4: Higher channel count. Allows for more audio channels than the other algorithms, including configurations such as 7.1.',
+          ),
+        ),
+      ]),
+      AlgorithmControl: v.intersect([
+        AudioNormalizationAlgorithmControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When enabled the output audio is corrected using the chosen algorithm. If disabled, the audio will be measured but not adjusted.',
+          ),
+        ),
+      ]),
+      CorrectionGateLevel: v.intersect([
+        IntegerMinNegative70Max0Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Content measuring above this level will be corrected to the target level. Content measuring below this level will not be corrected.',
+          ),
+        ),
+      ]),
+      LoudnessLogging: v.intersect([
+        AudioNormalizationLoudnessLoggingSchema,
+        v.pipe(
+          v.any(),
+          v.description("If set to LOG, log each output's audio track loudness to a CSV file."),
+        ),
+      ]),
+      PeakCalculation: v.intersect([
+        AudioNormalizationPeakCalculationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "If set to TRUE_PEAK, calculate and log the TruePeak for each output's audio track loudness.",
+          ),
+        ),
+      ]),
+      TargetLkfs: v.intersect([
+        DoubleMinNegative59Max0Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "When you use Audio normalization (AudioNormalizationSettings), optionally use this setting to specify a target loudness. If you don't specify a value here, the encoder chooses a value for you, based on the algorithm that you choose for Algorithm (algorithm). If you choose algorithm 1770-1, the encoder will choose -24 LKFS; otherwise, the encoder will choose -23 LKFS.",
+          ),
+        ),
+      ]),
+      TruePeakLimiterThreshold: v.intersect([
+        DoubleMinNegative20Max0Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the True-peak limiter threshold in decibels relative to full scale (dBFS). The peak inter-audio sample loudness in your output will be limited to the value that you specify, without affecting the overall target LKFS. Enter a value from 0 to -20. Leave blank to use the default value 0.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Advanced audio normalization settings. Ignore these settings unless you need to comply with a loudness standard.',
+  ),
+)
+
+export type AudioNormalizationSettingsSchema = v.InferOutput<
+  typeof AudioNormalizationSettingsSchema
+>
+
+export const IntegerMin0Max255Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(255),
+)
+
+export type IntegerMin0Max255Schema = v.InferOutput<typeof IntegerMin0Max255Schema>
+
+export const AudioTypeControlSchema = v.pipe(
+  v.picklist(['FOLLOW_INPUT', 'USE_CONFIGURED']),
+  v.description(
+    'When set to FOLLOW_INPUT, if the input contains an ISO 639 audio_type, then that value is passed through to the output. If the input contains no ISO 639 audio_type, the value in Audio Type is included in the output. Otherwise the value in Audio Type is included in the output. Note that this field and audioType are both ignored if audioDescriptionBroadcasterMix is set to BROADCASTER_MIXED_AD.',
+  ),
+)
+
+export type AudioTypeControlSchema = v.InferOutput<typeof AudioTypeControlSchema>
+
+export const AacAudioDescriptionBroadcasterMixSchema = v.pipe(
+  v.picklist(['BROADCASTER_MIXED_AD', 'NORMAL']),
+  v.description(
+    'Choose BROADCASTER_MIXED_AD when the input contains pre-mixed main audio + audio description (AD) as a stereo pair. The value for AudioType will be set to 3, which signals to downstream systems that this stream contains "broadcaster mixed AD". Note that the input received by the encoder must contain pre-mixed audio; the encoder does not perform the mixing. When you choose BROADCASTER_MIXED_AD, the encoder ignores any values you provide in AudioType and FollowInputAudioType. Choose NORMAL when the input does not contain pre-mixed audio + audio description (AD). In this case, the encoder will use any values you provide for AudioType and FollowInputAudioType.',
+  ),
+)
+
+export type AacAudioDescriptionBroadcasterMixSchema = v.InferOutput<
+  typeof AacAudioDescriptionBroadcasterMixSchema
+>
+
+export const IntegerMin6000Max1024000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(6000),
+  v.maxValue(1024000),
+)
+
+export type IntegerMin6000Max1024000Schema = v.InferOutput<typeof IntegerMin6000Max1024000Schema>
+
+export const AacCodecProfileSchema = v.pipe(
+  v.picklist(['LC', 'HEV1', 'HEV2']),
+  v.description('AAC Profile.'),
+)
+
+export type AacCodecProfileSchema = v.InferOutput<typeof AacCodecProfileSchema>
+
+export const AacCodingModeSchema = v.pipe(
+  v.picklist([
+    'AD_RECEIVER_MIX',
+    'CODING_MODE_1_0',
+    'CODING_MODE_1_1',
+    'CODING_MODE_2_0',
+    'CODING_MODE_5_1',
+  ]),
+  v.description(
+    'The Coding mode that you specify determines the number of audio channels and the audio channel layout metadata in your AAC output. Valid coding modes depend on the Rate control mode and Profile that you select. The following list shows the number of audio channels and channel layout for each coding mode. * 1.0 Audio Description (Receiver Mix): One channel, C. Includes audio description data from your stereo input. For more information see ETSI TS 101 154 Annex E. * 1.0 Mono: One channel, C. * 2.0 Stereo: Two channels, L, R. * 5.1 Surround: Five channels, C, L, R, Ls, Rs, LFE.',
+  ),
+)
+
+export type AacCodingModeSchema = v.InferOutput<typeof AacCodingModeSchema>
+
+export const AacRateControlModeSchema = v.pipe(
+  v.picklist(['CBR', 'VBR']),
+  v.description('Rate Control Mode.'),
+)
+
+export type AacRateControlModeSchema = v.InferOutput<typeof AacRateControlModeSchema>
+
+export const AacRawFormatSchema = v.pipe(
+  v.picklist(['LATM_LOAS', 'NONE']),
+  v.description(
+    'Enables LATM/LOAS AAC output. Note that if you use LATM/LOAS AAC in an output, you must choose "No container" for the output container.',
+  ),
+)
+
+export type AacRawFormatSchema = v.InferOutput<typeof AacRawFormatSchema>
+
+export const IntegerMin8000Max96000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(8000),
+  v.maxValue(96000),
+)
+
+export type IntegerMin8000Max96000Schema = v.InferOutput<typeof IntegerMin8000Max96000Schema>
+
+export const AacSpecificationSchema = v.pipe(
+  v.picklist(['MPEG2', 'MPEG4']),
+  v.description(
+    'Use MPEG-2 AAC instead of MPEG-4 AAC audio for raw or MPEG-2 Transport Stream containers.',
+  ),
+)
+
+export type AacSpecificationSchema = v.InferOutput<typeof AacSpecificationSchema>
+
+export const AacVbrQualitySchema = v.pipe(
+  v.picklist(['LOW', 'MEDIUM_LOW', 'MEDIUM_HIGH', 'HIGH']),
+  v.description('VBR Quality Level - Only used if rate_control_mode is VBR.'),
+)
+
+export type AacVbrQualitySchema = v.InferOutput<typeof AacVbrQualitySchema>
+
+export const AacSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AudioDescriptionBroadcasterMix: v.intersect([
+        AacAudioDescriptionBroadcasterMixSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose BROADCASTER_MIXED_AD when the input contains pre-mixed main audio + audio description (AD) as a stereo pair. The value for AudioType will be set to 3, which signals to downstream systems that this stream contains "broadcaster mixed AD". Note that the input received by the encoder must contain pre-mixed audio; the encoder does not perform the mixing. When you choose BROADCASTER_MIXED_AD, the encoder ignores any values you provide in AudioType and FollowInputAudioType. Choose NORMAL when the input does not contain pre-mixed audio + audio description (AD). In this case, the encoder will use any values you provide for AudioType and FollowInputAudioType.',
+          ),
+        ),
+      ]),
+      Bitrate: v.intersect([
+        IntegerMin6000Max1024000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the average bitrate in bits per second. The set of valid values for this setting is: 6000, 8000, 10000, 12000, 14000, 16000, 20000, 24000, 28000, 32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 288000, 320000, 384000, 448000, 512000, 576000, 640000, 768000, 896000, 1024000. The value you set is also constrained by the values that you choose for Profile (codecProfile), Bitrate control mode (codingMode), and Sample rate (sampleRate). Default values depend on Bitrate control mode and Profile.',
+          ),
+        ),
+      ]),
+      CodecProfile: v.intersect([
+        AacCodecProfileSchema,
+        v.pipe(v.any(), v.description('AAC Profile.')),
+      ]),
+      CodingMode: v.intersect([
+        AacCodingModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The Coding mode that you specify determines the number of audio channels and the audio channel layout metadata in your AAC output. Valid coding modes depend on the Rate control mode and Profile that you select. The following list shows the number of audio channels and channel layout for each coding mode. * 1.0 Audio Description (Receiver Mix): One channel, C. Includes audio description data from your stereo input. For more information see ETSI TS 101 154 Annex E. * 1.0 Mono: One channel, C. * 2.0 Stereo: Two channels, L, R. * 5.1 Surround: Five channels, C, L, R, Ls, Rs, LFE.',
+          ),
+        ),
+      ]),
+      RateControlMode: v.intersect([
+        AacRateControlModeSchema,
+        v.pipe(v.any(), v.description('Rate Control Mode.')),
+      ]),
+      RawFormat: v.intersect([
+        AacRawFormatSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enables LATM/LOAS AAC output. Note that if you use LATM/LOAS AAC in an output, you must choose "No container" for the output container.',
+          ),
+        ),
+      ]),
+      SampleRate: v.intersect([
+        IntegerMin8000Max96000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the Sample rate in Hz. Valid sample rates depend on the Profile and Coding mode that you select. The following list shows valid sample rates for each Profile and Coding mode. * LC Profile, Coding mode 1.0, 2.0, and Receiver Mix: 8000, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 88200, 96000. * LC Profile, Coding mode 5.1: 32000, 44100, 48000, 96000. * HEV1 Profile, Coding mode 1.0 and Receiver Mix: 22050, 24000, 32000, 44100, 48000. * HEV1 Profile, Coding mode 2.0 and 5.1: 32000, 44100, 48000, 96000. * HEV2 Profile, Coding mode 2.0: 22050, 24000, 32000, 44100, 48000.',
+          ),
+        ),
+      ]),
+      Specification: v.intersect([
+        AacSpecificationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use MPEG-2 AAC instead of MPEG-4 AAC audio for raw or MPEG-2 Transport Stream containers.',
+          ),
+        ),
+      ]),
+      VbrQuality: v.intersect([
+        AacVbrQualitySchema,
+        v.pipe(
+          v.any(),
+          v.description('VBR Quality Level - Only used if rate_control_mode is VBR.'),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Codec) under (AudioDescriptions)>(CodecSettings) to the value AAC. The service accepts one of two mutually exclusive groups of AAC settings--VBR and CBR. To select one of these modes, set the value of Bitrate control mode (rateControlMode) to "VBR" or "CBR". In VBR mode, you control the audio quality with the setting VBR quality (vbrQuality). In CBR mode, you use the setting Bitrate (bitrate). Defaults and valid values depend on the rate control mode.',
+  ),
+)
+
+export type AacSettingsSchema = v.InferOutput<typeof AacSettingsSchema>
+
+export const IntegerMin64000Max640000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(64000),
+  v.maxValue(640000),
+)
+
+export type IntegerMin64000Max640000Schema = v.InferOutput<typeof IntegerMin64000Max640000Schema>
+
+export const Ac3BitstreamModeSchema = v.pipe(
+  v.picklist([
+    'COMPLETE_MAIN',
+    'COMMENTARY',
+    'DIALOGUE',
+    'EMERGENCY',
+    'HEARING_IMPAIRED',
+    'MUSIC_AND_EFFECTS',
+    'VISUALLY_IMPAIRED',
+    'VOICE_OVER',
+  ]),
+  v.description(
+    'Specify the bitstream mode for the AC-3 stream that the encoder emits. For more information about the AC3 bitstream mode, see ATSC A/52-2012 (Annex E).',
+  ),
+)
+
+export type Ac3BitstreamModeSchema = v.InferOutput<typeof Ac3BitstreamModeSchema>
+
+export const Ac3CodingModeSchema = v.pipe(
+  v.picklist(['CODING_MODE_1_0', 'CODING_MODE_1_1', 'CODING_MODE_2_0', 'CODING_MODE_3_2_LFE']),
+  v.description('Dolby Digital coding mode. Determines number of channels.'),
+)
+
+export type Ac3CodingModeSchema = v.InferOutput<typeof Ac3CodingModeSchema>
+
+export const IntegerMin1Max31Schema = v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(31))
+
+export type IntegerMin1Max31Schema = v.InferOutput<typeof IntegerMin1Max31Schema>
+
+export const Ac3DynamicRangeCompressionLineSchema = v.pipe(
+  v.picklist(['FILM_STANDARD', 'FILM_LIGHT', 'MUSIC_STANDARD', 'MUSIC_LIGHT', 'SPEECH', 'NONE']),
+  v.description(
+    'Choose the Dolby Digital dynamic range control (DRC) profile that MediaConvert uses when encoding the metadata in the Dolby Digital stream for the line operating mode. Related setting: When you use this setting, MediaConvert ignores any value you provide for Dynamic range compression profile (DynamicRangeCompressionProfile). For information about the Dolby Digital DRC operating modes and profiles, see the Dynamic Range Control chapter of the Dolby Metadata Guide at https://developer.dolby.com/globalassets/professional/documents/dolby-metadata-guide.pdf.',
+  ),
+)
+
+export type Ac3DynamicRangeCompressionLineSchema = v.InferOutput<
+  typeof Ac3DynamicRangeCompressionLineSchema
+>
+
+export const Ac3DynamicRangeCompressionProfileSchema = v.pipe(
+  v.picklist(['FILM_STANDARD', 'NONE']),
+  v.description(
+    "When you want to add Dolby dynamic range compression (DRC) signaling to your output stream, we recommend that you use the mode-specific settings instead of Dynamic range compression profile (DynamicRangeCompressionProfile). The mode-specific settings are Dynamic range compression profile, line mode (dynamicRangeCompressionLine) and Dynamic range compression profile, RF mode (dynamicRangeCompressionRf). Note that when you specify values for all three settings, MediaConvert ignores the value of this setting in favor of the mode-specific settings. If you do use this setting instead of the mode-specific settings, choose None (NONE) to leave out DRC signaling. Keep the default Film standard (FILM_STANDARD) to set the profile to Dolby's film standard profile for all operating modes.",
+  ),
+)
+
+export type Ac3DynamicRangeCompressionProfileSchema = v.InferOutput<
+  typeof Ac3DynamicRangeCompressionProfileSchema
+>
+
+export const Ac3DynamicRangeCompressionRfSchema = v.pipe(
+  v.picklist(['FILM_STANDARD', 'FILM_LIGHT', 'MUSIC_STANDARD', 'MUSIC_LIGHT', 'SPEECH', 'NONE']),
+  v.description(
+    'Choose the Dolby Digital dynamic range control (DRC) profile that MediaConvert uses when encoding the metadata in the Dolby Digital stream for the RF operating mode. Related setting: When you use this setting, MediaConvert ignores any value you provide for Dynamic range compression profile (DynamicRangeCompressionProfile). For information about the Dolby Digital DRC operating modes and profiles, see the Dynamic Range Control chapter of the Dolby Metadata Guide at https://developer.dolby.com/globalassets/professional/documents/dolby-metadata-guide.pdf.',
+  ),
+)
+
+export type Ac3DynamicRangeCompressionRfSchema = v.InferOutput<
+  typeof Ac3DynamicRangeCompressionRfSchema
+>
+
+export const Ac3LfeFilterSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description(
+    'Applies a 120Hz lowpass filter to the LFE channel prior to encoding. Only valid with 3_2_LFE coding mode.',
+  ),
+)
+
+export type Ac3LfeFilterSchema = v.InferOutput<typeof Ac3LfeFilterSchema>
+
+export const Ac3MetadataControlSchema = v.pipe(
+  v.picklist(['FOLLOW_INPUT', 'USE_CONFIGURED']),
+  v.description(
+    'When set to FOLLOW_INPUT, encoder metadata will be sourced from the DD, DD+, or DolbyE decoder that supplied this audio data. If audio was not supplied from one of these streams, then the static metadata settings will be used.',
+  ),
+)
+
+export type Ac3MetadataControlSchema = v.InferOutput<typeof Ac3MetadataControlSchema>
+
+export const IntegerMin48000Max48000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(48000),
+  v.maxValue(48000),
+)
+
+export type IntegerMin48000Max48000Schema = v.InferOutput<typeof IntegerMin48000Max48000Schema>
+
+export const Ac3SettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Bitrate: v.intersect([
+        IntegerMin64000Max640000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the average bitrate in bits per second. The bitrate that you specify must be a multiple of 8000 within the allowed minimum and maximum values. Leave blank to use the default bitrate for the coding mode you select according ETSI TS 102 366. Valid bitrates for coding mode 1/0: Default: 96000. Minimum: 64000. Maximum: 128000. Valid bitrates for coding mode 1/1: Default: 192000. Minimum: 128000. Maximum: 384000. Valid bitrates for coding mode 2/0: Default: 192000. Minimum: 128000. Maximum: 384000. Valid bitrates for coding mode 3/2 with FLE: Default: 384000. Minimum: 384000. Maximum: 640000.',
+          ),
+        ),
+      ]),
+      BitstreamMode: v.intersect([
+        Ac3BitstreamModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the bitstream mode for the AC-3 stream that the encoder emits. For more information about the AC3 bitstream mode, see ATSC A/52-2012 (Annex E).',
+          ),
+        ),
+      ]),
+      CodingMode: v.intersect([
+        Ac3CodingModeSchema,
+        v.pipe(v.any(), v.description('Dolby Digital coding mode. Determines number of channels.')),
+      ]),
+      Dialnorm: v.intersect([
+        IntegerMin1Max31Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Sets the dialnorm for the output. If blank and input audio is Dolby Digital, dialnorm will be passed through.',
+          ),
+        ),
+      ]),
+      DynamicRangeCompressionLine: v.intersect([
+        Ac3DynamicRangeCompressionLineSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the Dolby Digital dynamic range control (DRC) profile that MediaConvert uses when encoding the metadata in the Dolby Digital stream for the line operating mode. Related setting: When you use this setting, MediaConvert ignores any value you provide for Dynamic range compression profile (DynamicRangeCompressionProfile). For information about the Dolby Digital DRC operating modes and profiles, see the Dynamic Range Control chapter of the Dolby Metadata Guide at https://developer.dolby.com/globalassets/professional/documents/dolby-metadata-guide.pdf.',
+          ),
+        ),
+      ]),
+      DynamicRangeCompressionProfile: v.intersect([
+        Ac3DynamicRangeCompressionProfileSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "When you want to add Dolby dynamic range compression (DRC) signaling to your output stream, we recommend that you use the mode-specific settings instead of Dynamic range compression profile (DynamicRangeCompressionProfile). The mode-specific settings are Dynamic range compression profile, line mode (dynamicRangeCompressionLine) and Dynamic range compression profile, RF mode (dynamicRangeCompressionRf). Note that when you specify values for all three settings, MediaConvert ignores the value of this setting in favor of the mode-specific settings. If you do use this setting instead of the mode-specific settings, choose None (NONE) to leave out DRC signaling. Keep the default Film standard (FILM_STANDARD) to set the profile to Dolby's film standard profile for all operating modes.",
+          ),
+        ),
+      ]),
+      DynamicRangeCompressionRf: v.intersect([
+        Ac3DynamicRangeCompressionRfSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the Dolby Digital dynamic range control (DRC) profile that MediaConvert uses when encoding the metadata in the Dolby Digital stream for the RF operating mode. Related setting: When you use this setting, MediaConvert ignores any value you provide for Dynamic range compression profile (DynamicRangeCompressionProfile). For information about the Dolby Digital DRC operating modes and profiles, see the Dynamic Range Control chapter of the Dolby Metadata Guide at https://developer.dolby.com/globalassets/professional/documents/dolby-metadata-guide.pdf.',
+          ),
+        ),
+      ]),
+      LfeFilter: v.intersect([
+        Ac3LfeFilterSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Applies a 120Hz lowpass filter to the LFE channel prior to encoding. Only valid with 3_2_LFE coding mode.',
+          ),
+        ),
+      ]),
+      MetadataControl: v.intersect([
+        Ac3MetadataControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to FOLLOW_INPUT, encoder metadata will be sourced from the DD, DD+, or DolbyE decoder that supplied this audio data. If audio was not supplied from one of these streams, then the static metadata settings will be used.',
+          ),
+        ),
+      ]),
+      SampleRate: v.intersect([
+        IntegerMin48000Max48000Schema,
+        v.pipe(
+          v.any(),
+          v.description('This value is always 48000. It represents the sample rate in Hz.'),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Codec) under (AudioDescriptions)>(CodecSettings) to the value AC3.',
+  ),
+)
+
+export type Ac3SettingsSchema = v.InferOutput<typeof Ac3SettingsSchema>
+
+export const IntegerMin16Max24Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(16),
+  v.maxValue(24),
+)
+
+export type IntegerMin16Max24Schema = v.InferOutput<typeof IntegerMin16Max24Schema>
+
+export const IntegerMin8000Max192000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(8000),
+  v.maxValue(192000),
+)
+
+export type IntegerMin8000Max192000Schema = v.InferOutput<typeof IntegerMin8000Max192000Schema>
+
+export const AiffSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      BitDepth: v.intersect([
+        IntegerMin16Max24Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify Bit depth (BitDepth), in bits per sample, to choose the encoding quality for this audio track.',
+          ),
+        ),
+      ]),
+      Channels: v.intersect([
+        IntegerMin1Max64Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the number of channels in this output audio track. Valid values are 1 and even numbers up to 64. For example, 1, 2, 4, 6, and so on, up to 64.',
+          ),
+        ),
+      ]),
+      SampleRate: v.intersect([
+        IntegerMin8000Max192000Schema,
+        v.pipe(v.any(), v.description('Sample rate in hz.')),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Codec) under (AudioDescriptions)>(CodecSettings) to the value AIFF.',
+  ),
+)
+
+export type AiffSettingsSchema = v.InferOutput<typeof AiffSettingsSchema>
+
+export const AudioCodecSchema = v.pipe(
+  v.picklist([
+    'AAC',
+    'MP2',
+    'MP3',
+    'WAV',
+    'AIFF',
+    'AC3',
+    'EAC3',
+    'EAC3_ATMOS',
+    'VORBIS',
+    'OPUS',
+    'PASSTHROUGH',
+  ]),
+  v.description(
+    "Choose the audio codec for this output. Note that the option Dolby Digital passthrough (PASSTHROUGH) applies only to Dolby Digital and Dolby Digital Plus audio inputs. Make sure that you choose a codec that's supported with your output container: https://docs.aws.amazon.com/mediaconvert/latest/ug/reference-codecs-containers.html#reference-codecs-containers-output-audio For audio-only outputs, make sure that both your input audio codec and your output audio codec are supported for audio-only workflows. For more information, see: https://docs.aws.amazon.com/mediaconvert/latest/ug/reference-codecs-containers-input.html#reference-codecs-containers-input-audio-only and https://docs.aws.amazon.com/mediaconvert/latest/ug/reference-codecs-containers.html#audio-only-output",
+  ),
+)
+
+export type AudioCodecSchema = v.InferOutput<typeof AudioCodecSchema>
+
+export const IntegerMin384000Max1024000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(384000),
+  v.maxValue(1024000),
+)
+
+export type IntegerMin384000Max1024000Schema = v.InferOutput<
+  typeof IntegerMin384000Max1024000Schema
+>
+
+export const Eac3AtmosBitstreamModeSchema = v.pipe(
+  v.literal('COMPLETE_MAIN'),
+  v.description(
+    'Specify the bitstream mode for the E-AC-3 stream that the encoder emits. For more information about the EAC3 bitstream mode, see ATSC A/52-2012 (Annex E).',
+  ),
+)
+
+export type Eac3AtmosBitstreamModeSchema = v.InferOutput<typeof Eac3AtmosBitstreamModeSchema>
+
+export const Eac3AtmosCodingModeSchema = v.pipe(
+  v.picklist(['CODING_MODE_AUTO', 'CODING_MODE_5_1_4', 'CODING_MODE_7_1_4', 'CODING_MODE_9_1_6']),
+  v.description('The coding mode for Dolby Digital Plus JOC (Atmos).'),
+)
+
+export type Eac3AtmosCodingModeSchema = v.InferOutput<typeof Eac3AtmosCodingModeSchema>
+
+export const Eac3AtmosDialogueIntelligenceSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description(
+    'Enable Dolby Dialogue Intelligence to adjust loudness based on dialogue analysis.',
+  ),
+)
+
+export type Eac3AtmosDialogueIntelligenceSchema = v.InferOutput<
+  typeof Eac3AtmosDialogueIntelligenceSchema
+>
+
+export const Eac3AtmosDownmixControlSchema = v.pipe(
+  v.picklist(['SPECIFIED', 'INITIALIZE_FROM_SOURCE']),
+  v.description(
+    "Specify whether MediaConvert should use any downmix metadata from your input file. Keep the default value, Custom (SPECIFIED) to provide downmix values in your job settings. Choose Follow source (INITIALIZE_FROM_SOURCE) to use the metadata from your input. Related settings--Use these settings to specify your downmix values: Left only/Right only surround (LoRoSurroundMixLevel), Left total/Right total surround (LtRtSurroundMixLevel), Left total/Right total center (LtRtCenterMixLevel), Left only/Right only center (LoRoCenterMixLevel), and Stereo downmix (StereoDownmix). When you keep Custom (SPECIFIED) for Downmix control (DownmixControl) and you don't specify values for the related settings, MediaConvert uses default values for those settings.",
+  ),
+)
+
+export type Eac3AtmosDownmixControlSchema = v.InferOutput<typeof Eac3AtmosDownmixControlSchema>
+
+export const Eac3AtmosDynamicRangeCompressionLineSchema = v.pipe(
+  v.picklist(['NONE', 'FILM_STANDARD', 'FILM_LIGHT', 'MUSIC_STANDARD', 'MUSIC_LIGHT', 'SPEECH']),
+  v.description(
+    'Choose the Dolby dynamic range control (DRC) profile that MediaConvert uses when encoding the metadata in the Dolby stream for the line operating mode. Default value: Film light (ATMOS_STORAGE_DDP_COMPR_FILM_LIGHT) Related setting: To have MediaConvert use the value you specify here, keep the default value, Custom (SPECIFIED) for the setting Dynamic range control (DynamicRangeControl). Otherwise, MediaConvert ignores Dynamic range compression line (DynamicRangeCompressionLine). For information about the Dolby DRC operating modes and profiles, see the Dynamic Range Control chapter of the Dolby Metadata Guide at https://developer.dolby.com/globalassets/professional/documents/dolby-metadata-guide.pdf.',
+  ),
+)
+
+export type Eac3AtmosDynamicRangeCompressionLineSchema = v.InferOutput<
+  typeof Eac3AtmosDynamicRangeCompressionLineSchema
+>
+
+export const Eac3AtmosDynamicRangeCompressionRfSchema = v.pipe(
+  v.picklist(['NONE', 'FILM_STANDARD', 'FILM_LIGHT', 'MUSIC_STANDARD', 'MUSIC_LIGHT', 'SPEECH']),
+  v.description(
+    'Choose the Dolby dynamic range control (DRC) profile that MediaConvert uses when encoding the metadata in the Dolby stream for the RF operating mode. Default value: Film light (ATMOS_STORAGE_DDP_COMPR_FILM_LIGHT) Related setting: To have MediaConvert use the value you specify here, keep the default value, Custom (SPECIFIED) for the setting Dynamic range control (DynamicRangeControl). Otherwise, MediaConvert ignores Dynamic range compression RF (DynamicRangeCompressionRf). For information about the Dolby DRC operating modes and profiles, see the Dynamic Range Control chapter of the Dolby Metadata Guide at https://developer.dolby.com/globalassets/professional/documents/dolby-metadata-guide.pdf.',
+  ),
+)
+
+export type Eac3AtmosDynamicRangeCompressionRfSchema = v.InferOutput<
+  typeof Eac3AtmosDynamicRangeCompressionRfSchema
+>
+
+export const Eac3AtmosDynamicRangeControlSchema = v.pipe(
+  v.picklist(['SPECIFIED', 'INITIALIZE_FROM_SOURCE']),
+  v.description(
+    "Specify whether MediaConvert should use any dynamic range control metadata from your input file. Keep the default value, Custom (SPECIFIED), to provide dynamic range control values in your job settings. Choose Follow source (INITIALIZE_FROM_SOURCE) to use the metadata from your input. Related settings--Use these settings to specify your dynamic range control values: Dynamic range compression line (DynamicRangeCompressionLine) and Dynamic range compression RF (DynamicRangeCompressionRf). When you keep the value Custom (SPECIFIED) for Dynamic range control (DynamicRangeControl) and you don't specify values for the related settings, MediaConvert uses default values for those settings.",
+  ),
+)
+
+export type Eac3AtmosDynamicRangeControlSchema = v.InferOutput<
+  typeof Eac3AtmosDynamicRangeControlSchema
+>
+
+export const DoubleMinNegative6Max3Schema = v.number()
+
+export type DoubleMinNegative6Max3Schema = v.InferOutput<typeof DoubleMinNegative6Max3Schema>
+
+export const DoubleMinNegative60MaxNegative1Schema = v.number()
+
+export type DoubleMinNegative60MaxNegative1Schema = v.InferOutput<
+  typeof DoubleMinNegative60MaxNegative1Schema
+>
+
+export const Eac3AtmosMeteringModeSchema = v.pipe(
+  v.picklist(['LEQ_A', 'ITU_BS_1770_1', 'ITU_BS_1770_2', 'ITU_BS_1770_3', 'ITU_BS_1770_4']),
+  v.description('Choose how the service meters the loudness of your audio.'),
+)
+
+export type Eac3AtmosMeteringModeSchema = v.InferOutput<typeof Eac3AtmosMeteringModeSchema>
+
+export const Eac3AtmosStereoDownmixSchema = v.pipe(
+  v.picklist(['NOT_INDICATED', 'STEREO', 'SURROUND', 'DPL2']),
+  v.description(
+    'Choose how the service does stereo downmixing. Default value: Not indicated (ATMOS_STORAGE_DDP_DMIXMOD_NOT_INDICATED) Related setting: To have MediaConvert use this value, keep the default value, Custom (SPECIFIED) for the setting Downmix control (DownmixControl). Otherwise, MediaConvert ignores Stereo downmix (StereoDownmix).',
+  ),
+)
+
+export type Eac3AtmosStereoDownmixSchema = v.InferOutput<typeof Eac3AtmosStereoDownmixSchema>
+
+export const Eac3AtmosSurroundExModeSchema = v.pipe(
+  v.picklist(['NOT_INDICATED', 'ENABLED', 'DISABLED']),
+  v.description(
+    'Specify whether your input audio has an additional center rear surround channel matrix encoded into your left and right surround channels.',
+  ),
+)
+
+export type Eac3AtmosSurroundExModeSchema = v.InferOutput<typeof Eac3AtmosSurroundExModeSchema>
+
+export const Eac3AtmosSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Bitrate: v.intersect([
+        IntegerMin384000Max1024000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the average bitrate for this output in bits per second. Valid values: 384k, 448k, 576k, 640k, 768k, 1024k Default value: 448k Note that MediaConvert supports 384k only with channel-based immersive (CBI) 7.1.4 and 5.1.4 inputs. For CBI 9.1.6 and other input types, MediaConvert automatically increases your output bitrate to 448k.',
+          ),
+        ),
+      ]),
+      BitstreamMode: v.intersect([
+        Eac3AtmosBitstreamModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the bitstream mode for the E-AC-3 stream that the encoder emits. For more information about the EAC3 bitstream mode, see ATSC A/52-2012 (Annex E).',
+          ),
+        ),
+      ]),
+      CodingMode: v.intersect([
+        Eac3AtmosCodingModeSchema,
+        v.pipe(v.any(), v.description('The coding mode for Dolby Digital Plus JOC (Atmos).')),
+      ]),
+      DialogueIntelligence: v.intersect([
+        Eac3AtmosDialogueIntelligenceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable Dolby Dialogue Intelligence to adjust loudness based on dialogue analysis.',
+          ),
+        ),
+      ]),
+      DownmixControl: v.intersect([
+        Eac3AtmosDownmixControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify whether MediaConvert should use any downmix metadata from your input file. Keep the default value, Custom (SPECIFIED) to provide downmix values in your job settings. Choose Follow source (INITIALIZE_FROM_SOURCE) to use the metadata from your input. Related settings--Use these settings to specify your downmix values: Left only/Right only surround (LoRoSurroundMixLevel), Left total/Right total surround (LtRtSurroundMixLevel), Left total/Right total center (LtRtCenterMixLevel), Left only/Right only center (LoRoCenterMixLevel), and Stereo downmix (StereoDownmix). When you keep Custom (SPECIFIED) for Downmix control (DownmixControl) and you don't specify values for the related settings, MediaConvert uses default values for those settings.",
+          ),
+        ),
+      ]),
+      DynamicRangeCompressionLine: v.intersect([
+        Eac3AtmosDynamicRangeCompressionLineSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the Dolby dynamic range control (DRC) profile that MediaConvert uses when encoding the metadata in the Dolby stream for the line operating mode. Default value: Film light (ATMOS_STORAGE_DDP_COMPR_FILM_LIGHT) Related setting: To have MediaConvert use the value you specify here, keep the default value, Custom (SPECIFIED) for the setting Dynamic range control (DynamicRangeControl). Otherwise, MediaConvert ignores Dynamic range compression line (DynamicRangeCompressionLine). For information about the Dolby DRC operating modes and profiles, see the Dynamic Range Control chapter of the Dolby Metadata Guide at https://developer.dolby.com/globalassets/professional/documents/dolby-metadata-guide.pdf.',
+          ),
+        ),
+      ]),
+      DynamicRangeCompressionRf: v.intersect([
+        Eac3AtmosDynamicRangeCompressionRfSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the Dolby dynamic range control (DRC) profile that MediaConvert uses when encoding the metadata in the Dolby stream for the RF operating mode. Default value: Film light (ATMOS_STORAGE_DDP_COMPR_FILM_LIGHT) Related setting: To have MediaConvert use the value you specify here, keep the default value, Custom (SPECIFIED) for the setting Dynamic range control (DynamicRangeControl). Otherwise, MediaConvert ignores Dynamic range compression RF (DynamicRangeCompressionRf). For information about the Dolby DRC operating modes and profiles, see the Dynamic Range Control chapter of the Dolby Metadata Guide at https://developer.dolby.com/globalassets/professional/documents/dolby-metadata-guide.pdf.',
+          ),
+        ),
+      ]),
+      DynamicRangeControl: v.intersect([
+        Eac3AtmosDynamicRangeControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify whether MediaConvert should use any dynamic range control metadata from your input file. Keep the default value, Custom (SPECIFIED), to provide dynamic range control values in your job settings. Choose Follow source (INITIALIZE_FROM_SOURCE) to use the metadata from your input. Related settings--Use these settings to specify your dynamic range control values: Dynamic range compression line (DynamicRangeCompressionLine) and Dynamic range compression RF (DynamicRangeCompressionRf). When you keep the value Custom (SPECIFIED) for Dynamic range control (DynamicRangeControl) and you don't specify values for the related settings, MediaConvert uses default values for those settings.",
+          ),
+        ),
+      ]),
+      LoRoCenterMixLevel: v.intersect([
+        DoubleMinNegative6Max3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a value for the following Dolby Atmos setting: Left only/Right only center mix (Lo/Ro center). MediaConvert uses this value for downmixing. Default value: -3 dB (ATMOS_STORAGE_DDP_MIXLEV_MINUS_3_DB). Valid values: 3.0, 1.5, 0.0, -1.5, -3.0, -4.5, and -6.0. Related setting: How the service uses this value depends on the value that you choose for Stereo downmix (Eac3AtmosStereoDownmix). Related setting: To have MediaConvert use this value, keep the default value, Custom (SPECIFIED) for the setting Downmix control (DownmixControl). Otherwise, MediaConvert ignores Left only/Right only center (LoRoCenterMixLevel).',
+          ),
+        ),
+      ]),
+      LoRoSurroundMixLevel: v.intersect([
+        DoubleMinNegative60MaxNegative1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a value for the following Dolby Atmos setting: Left only/Right only (Lo/Ro surround). MediaConvert uses this value for downmixing. Default value: -3 dB (ATMOS_STORAGE_DDP_MIXLEV_MINUS_3_DB). Valid values: -1.5, -3.0, -4.5, -6.0, and -60. The value -60 mutes the channel. Related setting: How the service uses this value depends on the value that you choose for Stereo downmix (Eac3AtmosStereoDownmix). Related setting: To have MediaConvert use this value, keep the default value, Custom (SPECIFIED) for the setting Downmix control (DownmixControl). Otherwise, MediaConvert ignores Left only/Right only surround (LoRoSurroundMixLevel).',
+          ),
+        ),
+      ]),
+      LtRtCenterMixLevel: v.intersect([
+        DoubleMinNegative6Max3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a value for the following Dolby Atmos setting: Left total/Right total center mix (Lt/Rt center). MediaConvert uses this value for downmixing. Default value: -3 dB (ATMOS_STORAGE_DDP_MIXLEV_MINUS_3_DB) Valid values: 3.0, 1.5, 0.0, -1.5, -3.0, -4.5, and -6.0. Related setting: How the service uses this value depends on the value that you choose for Stereo downmix (Eac3AtmosStereoDownmix). Related setting: To have MediaConvert use this value, keep the default value, Custom (SPECIFIED) for the setting Downmix control (DownmixControl). Otherwise, MediaConvert ignores Left total/Right total center (LtRtCenterMixLevel).',
+          ),
+        ),
+      ]),
+      LtRtSurroundMixLevel: v.intersect([
+        DoubleMinNegative60MaxNegative1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a value for the following Dolby Atmos setting: Left total/Right total surround mix (Lt/Rt surround). MediaConvert uses this value for downmixing. Default value: -3 dB (ATMOS_STORAGE_DDP_MIXLEV_MINUS_3_DB) Valid values: -1.5, -3.0, -4.5, -6.0, and -60. The value -60 mutes the channel. Related setting: How the service uses this value depends on the value that you choose for Stereo downmix (Eac3AtmosStereoDownmix). Related setting: To have MediaConvert use this value, keep the default value, Custom (SPECIFIED) for the setting Downmix control (DownmixControl). Otherwise, the service ignores Left total/Right total surround (LtRtSurroundMixLevel).',
+          ),
+        ),
+      ]),
+      MeteringMode: v.intersect([
+        Eac3AtmosMeteringModeSchema,
+        v.pipe(v.any(), v.description('Choose how the service meters the loudness of your audio.')),
+      ]),
+      SampleRate: v.intersect([
+        IntegerMin48000Max48000Schema,
+        v.pipe(
+          v.any(),
+          v.description('This value is always 48000. It represents the sample rate in Hz.'),
+        ),
+      ]),
+      SpeechThreshold: v.intersect([
+        IntegerMin0Max100Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the percentage of audio content, from 0% to 100%, that must be speech in order for the encoder to use the measured speech loudness as the overall program loudness. Default value: 15%',
+          ),
+        ),
+      ]),
+      StereoDownmix: v.intersect([
+        Eac3AtmosStereoDownmixSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose how the service does stereo downmixing. Default value: Not indicated (ATMOS_STORAGE_DDP_DMIXMOD_NOT_INDICATED) Related setting: To have MediaConvert use this value, keep the default value, Custom (SPECIFIED) for the setting Downmix control (DownmixControl). Otherwise, MediaConvert ignores Stereo downmix (StereoDownmix).',
+          ),
+        ),
+      ]),
+      SurroundExMode: v.intersect([
+        Eac3AtmosSurroundExModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether your input audio has an additional center rear surround channel matrix encoded into your left and right surround channels.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Codec) under (AudioDescriptions)>(CodecSettings) to the value EAC3_ATMOS.',
+  ),
+)
+
+export type Eac3AtmosSettingsSchema = v.InferOutput<typeof Eac3AtmosSettingsSchema>
+
+export const Eac3AttenuationControlSchema = v.pipe(
+  v.picklist(['ATTENUATE_3_DB', 'NONE']),
+  v.description(
+    'If set to ATTENUATE_3_DB, applies a 3 dB attenuation to the surround channels. Only used for 3/2 coding mode.',
+  ),
+)
+
+export type Eac3AttenuationControlSchema = v.InferOutput<typeof Eac3AttenuationControlSchema>
+
+export const IntegerMin32000Max3024000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(32000),
+  v.maxValue(3024000),
+)
+
+export type IntegerMin32000Max3024000Schema = v.InferOutput<typeof IntegerMin32000Max3024000Schema>
+
+export const Eac3BitstreamModeSchema = v.pipe(
+  v.picklist(['COMPLETE_MAIN', 'COMMENTARY', 'EMERGENCY', 'HEARING_IMPAIRED', 'VISUALLY_IMPAIRED']),
+  v.description(
+    'Specify the bitstream mode for the E-AC-3 stream that the encoder emits. For more information about the EAC3 bitstream mode, see ATSC A/52-2012 (Annex E).',
+  ),
+)
+
+export type Eac3BitstreamModeSchema = v.InferOutput<typeof Eac3BitstreamModeSchema>
+
+export const Eac3CodingModeSchema = v.pipe(
+  v.picklist(['CODING_MODE_1_0', 'CODING_MODE_2_0', 'CODING_MODE_3_2']),
+  v.description('Dolby Digital Plus coding mode. Determines number of channels.'),
+)
+
+export type Eac3CodingModeSchema = v.InferOutput<typeof Eac3CodingModeSchema>
+
+export const Eac3DcFilterSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description('Activates a DC highpass filter for all input channels.'),
+)
+
+export type Eac3DcFilterSchema = v.InferOutput<typeof Eac3DcFilterSchema>
+
+export const Eac3DynamicRangeCompressionLineSchema = v.pipe(
+  v.picklist(['NONE', 'FILM_STANDARD', 'FILM_LIGHT', 'MUSIC_STANDARD', 'MUSIC_LIGHT', 'SPEECH']),
+  v.description(
+    'Choose the Dolby Digital dynamic range control (DRC) profile that MediaConvert uses when encoding the metadata in the Dolby Digital stream for the line operating mode. Related setting: When you use this setting, MediaConvert ignores any value you provide for Dynamic range compression profile (DynamicRangeCompressionProfile). For information about the Dolby Digital DRC operating modes and profiles, see the Dynamic Range Control chapter of the Dolby Metadata Guide at https://developer.dolby.com/globalassets/professional/documents/dolby-metadata-guide.pdf.',
+  ),
+)
+
+export type Eac3DynamicRangeCompressionLineSchema = v.InferOutput<
+  typeof Eac3DynamicRangeCompressionLineSchema
+>
+
+export const Eac3DynamicRangeCompressionRfSchema = v.pipe(
+  v.picklist(['NONE', 'FILM_STANDARD', 'FILM_LIGHT', 'MUSIC_STANDARD', 'MUSIC_LIGHT', 'SPEECH']),
+  v.description(
+    'Choose the Dolby Digital dynamic range control (DRC) profile that MediaConvert uses when encoding the metadata in the Dolby Digital stream for the RF operating mode. Related setting: When you use this setting, MediaConvert ignores any value you provide for Dynamic range compression profile (DynamicRangeCompressionProfile). For information about the Dolby Digital DRC operating modes and profiles, see the Dynamic Range Control chapter of the Dolby Metadata Guide at https://developer.dolby.com/globalassets/professional/documents/dolby-metadata-guide.pdf.',
+  ),
+)
+
+export type Eac3DynamicRangeCompressionRfSchema = v.InferOutput<
+  typeof Eac3DynamicRangeCompressionRfSchema
+>
+
+export const Eac3LfeControlSchema = v.pipe(
+  v.picklist(['LFE', 'NO_LFE']),
+  v.description('When encoding 3/2 audio, controls whether the LFE channel is enabled'),
+)
+
+export type Eac3LfeControlSchema = v.InferOutput<typeof Eac3LfeControlSchema>
+
+export const Eac3LfeFilterSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description(
+    'Applies a 120Hz lowpass filter to the LFE channel prior to encoding. Only valid with 3_2_LFE coding mode.',
+  ),
+)
+
+export type Eac3LfeFilterSchema = v.InferOutput<typeof Eac3LfeFilterSchema>
+
+export const DoubleMinNegative60Max3Schema = v.number()
+
+export type DoubleMinNegative60Max3Schema = v.InferOutput<typeof DoubleMinNegative60Max3Schema>
+
+export const Eac3MetadataControlSchema = v.pipe(
+  v.picklist(['FOLLOW_INPUT', 'USE_CONFIGURED']),
+  v.description(
+    'When set to FOLLOW_INPUT, encoder metadata will be sourced from the DD, DD+, or DolbyE decoder that supplied this audio data. If audio was not supplied from one of these streams, then the static metadata settings will be used.',
+  ),
+)
+
+export type Eac3MetadataControlSchema = v.InferOutput<typeof Eac3MetadataControlSchema>
+
+export const Eac3PassthroughControlSchema = v.pipe(
+  v.picklist(['WHEN_POSSIBLE', 'NO_PASSTHROUGH']),
+  v.description(
+    'When set to WHEN_POSSIBLE, input DD+ audio will be passed through if it is present on the input. this detection is dynamic over the life of the transcode. Inputs that alternate between DD+ and non-DD+ content will have a consistent DD+ output as the system alternates between passthrough and encoding.',
+  ),
+)
+
+export type Eac3PassthroughControlSchema = v.InferOutput<typeof Eac3PassthroughControlSchema>
+
+export const Eac3PhaseControlSchema = v.pipe(
+  v.picklist(['SHIFT_90_DEGREES', 'NO_SHIFT']),
+  v.description(
+    'Controls the amount of phase-shift applied to the surround channels. Only used for 3/2 coding mode.',
+  ),
+)
+
+export type Eac3PhaseControlSchema = v.InferOutput<typeof Eac3PhaseControlSchema>
+
+export const Eac3StereoDownmixSchema = v.pipe(
+  v.picklist(['NOT_INDICATED', 'LO_RO', 'LT_RT', 'DPL2']),
+  v.description(
+    'Choose how the service does stereo downmixing. This setting only applies if you keep the default value of 3/2 - L, R, C, Ls, Rs (CODING_MODE_3_2) for the setting Coding mode (Eac3CodingMode). If you choose a different value for Coding mode, the service ignores Stereo downmix (Eac3StereoDownmix).',
+  ),
+)
+
+export type Eac3StereoDownmixSchema = v.InferOutput<typeof Eac3StereoDownmixSchema>
+
+export const Eac3SurroundExModeSchema = v.pipe(
+  v.picklist(['NOT_INDICATED', 'ENABLED', 'DISABLED']),
+  v.description(
+    'When encoding 3/2 audio, sets whether an extra center back surround channel is matrix encoded into the left and right surround channels.',
+  ),
+)
+
+export type Eac3SurroundExModeSchema = v.InferOutput<typeof Eac3SurroundExModeSchema>
+
+export const Eac3SurroundModeSchema = v.pipe(
+  v.picklist(['NOT_INDICATED', 'ENABLED', 'DISABLED']),
+  v.description(
+    'When encoding 2/0 audio, sets whether Dolby Surround is matrix encoded into the two channels.',
+  ),
+)
+
+export type Eac3SurroundModeSchema = v.InferOutput<typeof Eac3SurroundModeSchema>
+
+export const Eac3SettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AttenuationControl: v.intersect([
+        Eac3AttenuationControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If set to ATTENUATE_3_DB, applies a 3 dB attenuation to the surround channels. Only used for 3/2 coding mode.',
+          ),
+        ),
+      ]),
+      Bitrate: v.intersect([
+        IntegerMin32000Max3024000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the average bitrate in bits per second. The bitrate that you specify must be a multiple of 8000 within the allowed minimum and maximum values. Leave blank to use the default bitrate for the coding mode you select according ETSI TS 102 366. Valid bitrates for coding mode 1/0: Default: 96000. Minimum: 32000. Maximum: 3024000. Valid bitrates for coding mode 2/0: Default: 192000. Minimum: 96000. Maximum: 3024000. Valid bitrates for coding mode 3/2: Default: 384000. Minimum: 192000. Maximum: 3024000.',
+          ),
+        ),
+      ]),
+      BitstreamMode: v.intersect([
+        Eac3BitstreamModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the bitstream mode for the E-AC-3 stream that the encoder emits. For more information about the EAC3 bitstream mode, see ATSC A/52-2012 (Annex E).',
+          ),
+        ),
+      ]),
+      CodingMode: v.intersect([
+        Eac3CodingModeSchema,
+        v.pipe(
+          v.any(),
+          v.description('Dolby Digital Plus coding mode. Determines number of channels.'),
+        ),
+      ]),
+      DcFilter: v.intersect([
+        Eac3DcFilterSchema,
+        v.pipe(v.any(), v.description('Activates a DC highpass filter for all input channels.')),
+      ]),
+      Dialnorm: v.intersect([
+        IntegerMin1Max31Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Sets the dialnorm for the output. If blank and input audio is Dolby Digital Plus, dialnorm will be passed through.',
+          ),
+        ),
+      ]),
+      DynamicRangeCompressionLine: v.intersect([
+        Eac3DynamicRangeCompressionLineSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the Dolby Digital dynamic range control (DRC) profile that MediaConvert uses when encoding the metadata in the Dolby Digital stream for the line operating mode. Related setting: When you use this setting, MediaConvert ignores any value you provide for Dynamic range compression profile (DynamicRangeCompressionProfile). For information about the Dolby Digital DRC operating modes and profiles, see the Dynamic Range Control chapter of the Dolby Metadata Guide at https://developer.dolby.com/globalassets/professional/documents/dolby-metadata-guide.pdf.',
+          ),
+        ),
+      ]),
+      DynamicRangeCompressionRf: v.intersect([
+        Eac3DynamicRangeCompressionRfSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the Dolby Digital dynamic range control (DRC) profile that MediaConvert uses when encoding the metadata in the Dolby Digital stream for the RF operating mode. Related setting: When you use this setting, MediaConvert ignores any value you provide for Dynamic range compression profile (DynamicRangeCompressionProfile). For information about the Dolby Digital DRC operating modes and profiles, see the Dynamic Range Control chapter of the Dolby Metadata Guide at https://developer.dolby.com/globalassets/professional/documents/dolby-metadata-guide.pdf.',
+          ),
+        ),
+      ]),
+      LfeControl: v.intersect([
+        Eac3LfeControlSchema,
+        v.pipe(
+          v.any(),
+          v.description('When encoding 3/2 audio, controls whether the LFE channel is enabled'),
+        ),
+      ]),
+      LfeFilter: v.intersect([
+        Eac3LfeFilterSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Applies a 120Hz lowpass filter to the LFE channel prior to encoding. Only valid with 3_2_LFE coding mode.',
+          ),
+        ),
+      ]),
+      LoRoCenterMixLevel: v.intersect([
+        DoubleMinNegative60Max3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a value for the following Dolby Digital Plus setting: Left only/Right only center mix (Lo/Ro center). MediaConvert uses this value for downmixing. How the service uses this value depends on the value that you choose for Stereo downmix (Eac3StereoDownmix). Valid values: 3.0, 1.5, 0.0, -1.5, -3.0, -4.5, -6.0, and -60. The value -60 mutes the channel. This setting applies only if you keep the default value of 3/2 - L, R, C, Ls, Rs (CODING_MODE_3_2) for the setting Coding mode (Eac3CodingMode). If you choose a different value for Coding mode, the service ignores Left only/Right only center (loRoCenterMixLevel).',
+          ),
+        ),
+      ]),
+      LoRoSurroundMixLevel: v.intersect([
+        DoubleMinNegative60MaxNegative1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a value for the following Dolby Digital Plus setting: Left only/Right only (Lo/Ro surround). MediaConvert uses this value for downmixing. How the service uses this value depends on the value that you choose for Stereo downmix (Eac3StereoDownmix). Valid values: -1.5, -3.0, -4.5, -6.0, and -60. The value -60 mutes the channel. This setting applies only if you keep the default value of 3/2 - L, R, C, Ls, Rs (CODING_MODE_3_2) for the setting Coding mode (Eac3CodingMode). If you choose a different value for Coding mode, the service ignores Left only/Right only surround (loRoSurroundMixLevel).',
+          ),
+        ),
+      ]),
+      LtRtCenterMixLevel: v.intersect([
+        DoubleMinNegative60Max3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a value for the following Dolby Digital Plus setting: Left total/Right total center mix (Lt/Rt center). MediaConvert uses this value for downmixing. How the service uses this value depends on the value that you choose for Stereo downmix (Eac3StereoDownmix). Valid values: 3.0, 1.5, 0.0, -1.5, -3.0, -4.5, -6.0, and -60. The value -60 mutes the channel. This setting applies only if you keep the default value of 3/2 - L, R, C, Ls, Rs (CODING_MODE_3_2) for the setting Coding mode (Eac3CodingMode). If you choose a different value for Coding mode, the service ignores Left total/Right total center (ltRtCenterMixLevel).',
+          ),
+        ),
+      ]),
+      LtRtSurroundMixLevel: v.intersect([
+        DoubleMinNegative60MaxNegative1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a value for the following Dolby Digital Plus setting: Left total/Right total surround mix (Lt/Rt surround). MediaConvert uses this value for downmixing. How the service uses this value depends on the value that you choose for Stereo downmix (Eac3StereoDownmix). Valid values: -1.5, -3.0, -4.5, -6.0, and -60. The value -60 mutes the channel. This setting applies only if you keep the default value of 3/2 - L, R, C, Ls, Rs (CODING_MODE_3_2) for the setting Coding mode (Eac3CodingMode). If you choose a different value for Coding mode, the service ignores Left total/Right total surround (ltRtSurroundMixLevel).',
+          ),
+        ),
+      ]),
+      MetadataControl: v.intersect([
+        Eac3MetadataControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to FOLLOW_INPUT, encoder metadata will be sourced from the DD, DD+, or DolbyE decoder that supplied this audio data. If audio was not supplied from one of these streams, then the static metadata settings will be used.',
+          ),
+        ),
+      ]),
+      PassthroughControl: v.intersect([
+        Eac3PassthroughControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to WHEN_POSSIBLE, input DD+ audio will be passed through if it is present on the input. this detection is dynamic over the life of the transcode. Inputs that alternate between DD+ and non-DD+ content will have a consistent DD+ output as the system alternates between passthrough and encoding.',
+          ),
+        ),
+      ]),
+      PhaseControl: v.intersect([
+        Eac3PhaseControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Controls the amount of phase-shift applied to the surround channels. Only used for 3/2 coding mode.',
+          ),
+        ),
+      ]),
+      SampleRate: v.intersect([
+        IntegerMin48000Max48000Schema,
+        v.pipe(
+          v.any(),
+          v.description('This value is always 48000. It represents the sample rate in Hz.'),
+        ),
+      ]),
+      StereoDownmix: v.intersect([
+        Eac3StereoDownmixSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose how the service does stereo downmixing. This setting only applies if you keep the default value of 3/2 - L, R, C, Ls, Rs (CODING_MODE_3_2) for the setting Coding mode (Eac3CodingMode). If you choose a different value for Coding mode, the service ignores Stereo downmix (Eac3StereoDownmix).',
+          ),
+        ),
+      ]),
+      SurroundExMode: v.intersect([
+        Eac3SurroundExModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When encoding 3/2 audio, sets whether an extra center back surround channel is matrix encoded into the left and right surround channels.',
+          ),
+        ),
+      ]),
+      SurroundMode: v.intersect([
+        Eac3SurroundModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When encoding 2/0 audio, sets whether Dolby Surround is matrix encoded into the two channels.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Codec) under (AudioDescriptions)>(CodecSettings) to the value EAC3.',
+  ),
+)
+
+export type Eac3SettingsSchema = v.InferOutput<typeof Eac3SettingsSchema>
+
+export const IntegerMin32000Max384000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(32000),
+  v.maxValue(384000),
+)
+
+export type IntegerMin32000Max384000Schema = v.InferOutput<typeof IntegerMin32000Max384000Schema>
+
+export const IntegerMin1Max2Schema = v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(2))
+
+export type IntegerMin1Max2Schema = v.InferOutput<typeof IntegerMin1Max2Schema>
+
+export const IntegerMin32000Max48000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(32000),
+  v.maxValue(48000),
+)
+
+export type IntegerMin32000Max48000Schema = v.InferOutput<typeof IntegerMin32000Max48000Schema>
+
+export const Mp2SettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Bitrate: v.intersect([
+        IntegerMin32000Max384000Schema,
+        v.pipe(v.any(), v.description('Specify the average bitrate in bits per second.')),
+      ]),
+      Channels: v.intersect([
+        IntegerMin1Max2Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set Channels to specify the number of channels in this output audio track. Choosing Mono in the console will give you 1 output channel; choosing Stereo will give you 2. In the API, valid values are 1 and 2.',
+          ),
+        ),
+      ]),
+      SampleRate: v.intersect([
+        IntegerMin32000Max48000Schema,
+        v.pipe(v.any(), v.description('Sample rate in hz.')),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Codec) under (AudioDescriptions)>(CodecSettings) to the value MP2.',
+  ),
+)
+
+export type Mp2SettingsSchema = v.InferOutput<typeof Mp2SettingsSchema>
+
+export const IntegerMin16000Max320000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(16000),
+  v.maxValue(320000),
+)
+
+export type IntegerMin16000Max320000Schema = v.InferOutput<typeof IntegerMin16000Max320000Schema>
+
+export const Mp3RateControlModeSchema = v.pipe(
+  v.picklist(['CBR', 'VBR']),
+  v.description(
+    'Specify whether the service encodes this MP3 audio output with a constant bitrate (CBR) or a variable bitrate (VBR).',
+  ),
+)
+
+export type Mp3RateControlModeSchema = v.InferOutput<typeof Mp3RateControlModeSchema>
+
+export const IntegerMin22050Max48000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(22050),
+  v.maxValue(48000),
+)
+
+export type IntegerMin22050Max48000Schema = v.InferOutput<typeof IntegerMin22050Max48000Schema>
+
+export const IntegerMin0Max9Schema = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(9))
+
+export type IntegerMin0Max9Schema = v.InferOutput<typeof IntegerMin0Max9Schema>
+
+export const Mp3SettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Bitrate: v.intersect([
+        IntegerMin16000Max320000Schema,
+        v.pipe(v.any(), v.description('Specify the average bitrate in bits per second.')),
+      ]),
+      Channels: v.intersect([
+        IntegerMin1Max2Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the number of channels in this output audio track. Choosing Mono on the console gives you 1 output channel; choosing Stereo gives you 2. In the API, valid values are 1 and 2.',
+          ),
+        ),
+      ]),
+      RateControlMode: v.intersect([
+        Mp3RateControlModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether the service encodes this MP3 audio output with a constant bitrate (CBR) or a variable bitrate (VBR).',
+          ),
+        ),
+      ]),
+      SampleRate: v.intersect([
+        IntegerMin22050Max48000Schema,
+        v.pipe(v.any(), v.description('Sample rate in hz.')),
+      ]),
+      VbrQuality: v.intersect([
+        IntegerMin0Max9Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Bitrate control mode (rateControlMode) to VBR. Specify the audio quality of this MP3 output from 0 (highest quality) to 9 (lowest quality).',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set Codec, under AudioDescriptions>CodecSettings, to the value MP3.',
+  ),
+)
+
+export type Mp3SettingsSchema = v.InferOutput<typeof Mp3SettingsSchema>
+
+export const IntegerMin32000Max192000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(32000),
+  v.maxValue(192000),
+)
+
+export type IntegerMin32000Max192000Schema = v.InferOutput<typeof IntegerMin32000Max192000Schema>
+
+export const IntegerMin16000Max48000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(16000),
+  v.maxValue(48000),
+)
+
+export type IntegerMin16000Max48000Schema = v.InferOutput<typeof IntegerMin16000Max48000Schema>
+
+export const OpusSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Bitrate: v.intersect([
+        IntegerMin32000Max192000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Specify the average bitrate in bits per second. Valid values are multiples of 8000, from 32000 through 192000. The default value is 96000, which we recommend for quality and bandwidth.',
+          ),
+        ),
+      ]),
+      Channels: v.intersect([
+        IntegerMin1Max2Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the number of channels in this output audio track. Choosing Mono on the console gives you 1 output channel; choosing Stereo gives you 2. In the API, valid values are 1 and 2.',
+          ),
+        ),
+      ]),
+      SampleRate: v.intersect([
+        IntegerMin16000Max48000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Sample rate in hz. Valid values are 16000, 24000, and 48000. The default value is 48000.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set Codec, under AudioDescriptions>CodecSettings, to the value OPUS.',
+  ),
+)
+
+export type OpusSettingsSchema = v.InferOutput<typeof OpusSettingsSchema>
+
+export const IntegerMinNegative1Max10Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(-1),
+  v.maxValue(10),
+)
+
+export type IntegerMinNegative1Max10Schema = v.InferOutput<typeof IntegerMinNegative1Max10Schema>
+
+export const VorbisSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Channels: v.intersect([
+        IntegerMin1Max2Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Specify the number of channels in this output audio track. Choosing Mono on the console gives you 1 output channel; choosing Stereo gives you 2. In the API, valid values are 1 and 2. The default value is 2.',
+          ),
+        ),
+      ]),
+      SampleRate: v.intersect([
+        IntegerMin22050Max48000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Specify the audio sample rate in Hz. Valid values are 22050, 32000, 44100, and 48000. The default value is 48000.',
+          ),
+        ),
+      ]),
+      VbrQuality: v.intersect([
+        IntegerMinNegative1Max10Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Specify the variable audio quality of this Vorbis output from -1 (lowest quality, ~45 kbit/s) to 10 (highest quality, ~500 kbit/s). The default value is 4 (~128 kbit/s). Values 5 and 6 are approximately 160 and 192 kbit/s, respectively.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set Codec, under AudioDescriptions>CodecSettings, to the value Vorbis.',
+  ),
+)
+
+export type VorbisSettingsSchema = v.InferOutput<typeof VorbisSettingsSchema>
+
+export const WavFormatSchema = v.pipe(
+  v.picklist(['RIFF', 'RF64']),
+  v.description(
+    'The service defaults to using RIFF for WAV outputs. If your output audio is likely to exceed 4 GB in file size, or if you otherwise need the extended support of the RF64 format, set your output WAV file format to RF64.',
+  ),
+)
+
+export type WavFormatSchema = v.InferOutput<typeof WavFormatSchema>
+
+export const WavSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      BitDepth: v.intersect([
+        IntegerMin16Max24Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify Bit depth (BitDepth), in bits per sample, to choose the encoding quality for this audio track.',
+          ),
+        ),
+      ]),
+      Channels: v.intersect([
+        IntegerMin1Max64Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the number of channels in this output audio track. Valid values are 1 and even numbers up to 64. For example, 1, 2, 4, 6, and so on, up to 64.',
+          ),
+        ),
+      ]),
+      Format: v.intersect([
+        WavFormatSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The service defaults to using RIFF for WAV outputs. If your output audio is likely to exceed 4 GB in file size, or if you otherwise need the extended support of the RF64 format, set your output WAV file format to RF64.',
+          ),
+        ),
+      ]),
+      SampleRate: v.intersect([
+        IntegerMin8000Max192000Schema,
+        v.pipe(v.any(), v.description('Sample rate in Hz.')),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Codec) under (AudioDescriptions)>(CodecSettings) to the value WAV.',
+  ),
+)
+
+export type WavSettingsSchema = v.InferOutput<typeof WavSettingsSchema>
+
+export const AudioCodecSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AacSettings: v.intersect([
+        AacSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Codec) under (AudioDescriptions)>(CodecSettings) to the value AAC. The service accepts one of two mutually exclusive groups of AAC settings--VBR and CBR. To select one of these modes, set the value of Bitrate control mode (rateControlMode) to "VBR" or "CBR". In VBR mode, you control the audio quality with the setting VBR quality (vbrQuality). In CBR mode, you use the setting Bitrate (bitrate). Defaults and valid values depend on the rate control mode.',
+          ),
+        ),
+      ]),
+      Ac3Settings: v.intersect([
+        Ac3SettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Codec) under (AudioDescriptions)>(CodecSettings) to the value AC3.',
+          ),
+        ),
+      ]),
+      AiffSettings: v.intersect([
+        AiffSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Codec) under (AudioDescriptions)>(CodecSettings) to the value AIFF.',
+          ),
+        ),
+      ]),
+      Codec: v.intersect([
+        AudioCodecSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Choose the audio codec for this output. Note that the option Dolby Digital passthrough (PASSTHROUGH) applies only to Dolby Digital and Dolby Digital Plus audio inputs. Make sure that you choose a codec that's supported with your output container: https://docs.aws.amazon.com/mediaconvert/latest/ug/reference-codecs-containers.html#reference-codecs-containers-output-audio For audio-only outputs, make sure that both your input audio codec and your output audio codec are supported for audio-only workflows. For more information, see: https://docs.aws.amazon.com/mediaconvert/latest/ug/reference-codecs-containers-input.html#reference-codecs-containers-input-audio-only and https://docs.aws.amazon.com/mediaconvert/latest/ug/reference-codecs-containers.html#audio-only-output",
+          ),
+        ),
+      ]),
+      Eac3AtmosSettings: v.intersect([
+        Eac3AtmosSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Codec) under (AudioDescriptions)>(CodecSettings) to the value EAC3_ATMOS.',
+          ),
+        ),
+      ]),
+      Eac3Settings: v.intersect([
+        Eac3SettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Codec) under (AudioDescriptions)>(CodecSettings) to the value EAC3.',
+          ),
+        ),
+      ]),
+      Mp2Settings: v.intersect([
+        Mp2SettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Codec) under (AudioDescriptions)>(CodecSettings) to the value MP2.',
+          ),
+        ),
+      ]),
+      Mp3Settings: v.intersect([
+        Mp3SettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Codec, under AudioDescriptions>CodecSettings, to the value MP3.',
+          ),
+        ),
+      ]),
+      OpusSettings: v.intersect([
+        OpusSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Codec, under AudioDescriptions>CodecSettings, to the value OPUS.',
+          ),
+        ),
+      ]),
+      VorbisSettings: v.intersect([
+        VorbisSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Codec, under AudioDescriptions>CodecSettings, to the value Vorbis.',
+          ),
+        ),
+      ]),
+      WavSettings: v.intersect([
+        WavSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Codec) under (AudioDescriptions)>(CodecSettings) to the value WAV.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to audio encoding. The settings in this group vary depending on the value that you choose for your audio codec.',
+  ),
+)
+
+export type AudioCodecSettingsSchema = v.InferOutput<typeof AudioCodecSettingsSchema>
+
+export const StringPatternAZaZ23AZaZSchema = v.pipe(
+  v.string(),
+  v.regex(/^[A-Za-z]{2,3}(-[A-Za-z-]+)?$/),
+)
+
+export type StringPatternAZaZ23AZaZSchema = v.InferOutput<typeof StringPatternAZaZ23AZaZSchema>
+
+export const AudioLanguageCodeControlSchema = v.pipe(
+  v.picklist(['FOLLOW_INPUT', 'USE_CONFIGURED']),
+  v.description(
+    "Specify which source for language code takes precedence for this audio track. When you choose Follow input (FOLLOW_INPUT), the service uses the language code from the input track if it's present. If there's no languge code on the input track, the service uses the code that you specify in the setting Language code (languageCode or customLanguageCode). When you choose Use configured (USE_CONFIGURED), the service uses the language code that you specify.",
+  ),
+)
+
+export type AudioLanguageCodeControlSchema = v.InferOutput<typeof AudioLanguageCodeControlSchema>
+
+export const StringPatternWSSchema = v.pipe(v.string(), v.regex(/^[\w\s]*$/))
+
+export type StringPatternWSSchema = v.InferOutput<typeof StringPatternWSSchema>
+
+export const AudioDescriptionSchema = v.pipe(
+  v.partial(
+    v.object({
+      AudioChannelTaggingSettings: v.intersect([
+        AudioChannelTaggingSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "When you mimic a multi-channel audio layout with multiple mono-channel tracks, you can tag each channel layout manually. For example, you would tag the tracks that contain your left, right, and center audio with Left (L), Right (R), and Center (C), respectively. When you don't specify a value, MediaConvert labels your track as Center (C) by default. To use audio layout tagging, your output must be in a QuickTime (.mov) container; your audio codec must be AAC, WAV, or AIFF; and you must set up your audio track to have only one channel.",
+          ),
+        ),
+      ]),
+      AudioNormalizationSettings: v.intersect([
+        AudioNormalizationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Advanced audio normalization settings. Ignore these settings unless you need to comply with a loudness standard.',
+          ),
+        ),
+      ]),
+      AudioSourceName: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specifies which audio data to use from each input. In the simplest case, specify an "Audio Selector":#inputs-audio_selector by name based on its order within each input. For example if you specify "Audio Selector 3", then the third audio selector will be used from each input. If an input does not have an "Audio Selector 3", then the audio selector marked as "default" in that input will be used. If there is no audio selector marked as "default", silence will be inserted for the duration of that input. Alternatively, an "Audio Selector Group":#inputs-audio_selector_group name may be specified, with similar default/silence behavior. If no audio_source_name is specified, then "Audio Selector 1" will be chosen automatically.',
+          ),
+        ),
+      ]),
+      AudioType: v.intersect([
+        IntegerMin0Max255Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Applies only if Follow Input Audio Type is unchecked (false). A number between 0 and 255. The following are defined in ISO-IEC 13818-1: 0 = Undefined, 1 = Clean Effects, 2 = Hearing Impaired, 3 = Visually Impaired Commentary, 4-255 = Reserved.',
+          ),
+        ),
+      ]),
+      AudioTypeControl: v.intersect([
+        AudioTypeControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to FOLLOW_INPUT, if the input contains an ISO 639 audio_type, then that value is passed through to the output. If the input contains no ISO 639 audio_type, the value in Audio Type is included in the output. Otherwise the value in Audio Type is included in the output. Note that this field and audioType are both ignored if audioDescriptionBroadcasterMix is set to BROADCASTER_MIXED_AD.',
+          ),
+        ),
+      ]),
+      CodecSettings: v.intersect([
+        AudioCodecSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to audio encoding. The settings in this group vary depending on the value that you choose for your audio codec.',
+          ),
+        ),
+      ]),
+      CustomLanguageCode: v.intersect([
+        StringPatternAZaZ23AZaZSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the language for this audio output track. The service puts this language code into your output audio track when you set Language code control (AudioLanguageCodeControl) to Use configured (USE_CONFIGURED). The service also uses your specified custom language code when you set Language code control (AudioLanguageCodeControl) to Follow input (FOLLOW_INPUT), but your input file doesn't specify a language code. For all outputs, you can use an ISO 639-2 or ISO 639-3 code. For streaming outputs, you can also use any other code in the full RFC-5646 specification. Streaming outputs are those that are in one of the following output groups: CMAF, DASH ISO, Apple HLS, or Microsoft Smooth Streaming.",
+          ),
+        ),
+      ]),
+      LanguageCode: v.intersect([
+        LanguageCodeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Indicates the language of the audio output track. The ISO 639 language specified in the 'Language Code' drop down will be used when 'Follow Input Language Code' is not selected or when 'Follow Input Language Code' is selected but there is no ISO 639 language code specified by the input.",
+          ),
+        ),
+      ]),
+      LanguageCodeControl: v.intersect([
+        AudioLanguageCodeControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify which source for language code takes precedence for this audio track. When you choose Follow input (FOLLOW_INPUT), the service uses the language code from the input track if it's present. If there's no languge code on the input track, the service uses the code that you specify in the setting Language code (languageCode or customLanguageCode). When you choose Use configured (USE_CONFIGURED), the service uses the language code that you specify.",
+          ),
+        ),
+      ]),
+      RemixSettings: v.intersect([
+        RemixSettingsSchema,
+        v.pipe(v.any(), v.description('Advanced audio remixing settings.')),
+      ]),
+      StreamName: v.intersect([
+        StringPatternWSSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a label for this output audio stream. For example, "English", "Director commentary", or "track_2". For streaming outputs, MediaConvert passes this information into destination manifests for display on the end-viewer\'s player device. For outputs in other output groups, the service ignores this setting.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to one audio tab on the MediaConvert console. In your job JSON, an instance of AudioDescription is equivalent to one audio tab in the console. Usually, one audio tab corresponds to one output audio track. Depending on how you set up your input audio selectors and whether you use audio selector groups, one audio tab can correspond to a group of output audio tracks.',
+  ),
+)
+
+export type AudioDescriptionSchema = v.InferOutput<typeof AudioDescriptionSchema>
+
+export const ListOfAudioDescriptionSchema = v.array(AudioDescriptionSchema)
+
+export type ListOfAudioDescriptionSchema = v.InferOutput<typeof ListOfAudioDescriptionSchema>
+
+export const BurninSubtitleAlignmentSchema = v.pipe(
+  v.picklist(['CENTERED', 'LEFT', 'AUTO']),
+  v.description(
+    'Specify the alignment of your captions. If no explicit x_position is provided, setting alignment to centered will placethe captions at the bottom center of the output. Similarly, setting a left alignment willalign captions to the bottom left of the output. If x and y positions are given in conjunction with the alignment parameter, the font will be justified (either left or centered) relative to those coordinates.',
+  ),
+)
+
+export type BurninSubtitleAlignmentSchema = v.InferOutput<typeof BurninSubtitleAlignmentSchema>
+
+export const BurninSubtitleApplyFontColorSchema = v.pipe(
+  v.picklist(['WHITE_TEXT_ONLY', 'ALL_TEXT']),
+  v.description(
+    'Ignore this setting unless Style passthrough (StylePassthrough) is set to Enabled and Font color (FontColor) set to Black, Yellow, Red, Green, Blue, or Hex. Use Apply font color (ApplyFontColor) for additional font color controls. When you choose White text only (WHITE_TEXT_ONLY), or leave blank, your font color setting only applies to white text in your input captions. For example, if your font color setting is Yellow, and your input captions have red and white text, your output captions will have red and yellow text. When you choose ALL_TEXT, your font color setting applies to all of your output captions text.',
+  ),
+)
+
+export type BurninSubtitleApplyFontColorSchema = v.InferOutput<
+  typeof BurninSubtitleApplyFontColorSchema
+>
+
+export const BurninSubtitleBackgroundColorSchema = v.pipe(
+  v.picklist(['NONE', 'BLACK', 'WHITE', 'AUTO']),
+  v.description(
+    'Specify the color of the rectangle behind the captions. Leave background color (BackgroundColor) blank and set Style passthrough (StylePassthrough) to enabled to use the background color data from your input captions, if present.',
+  ),
+)
+
+export type BurninSubtitleBackgroundColorSchema = v.InferOutput<
+  typeof BurninSubtitleBackgroundColorSchema
+>
+
+export const BurninSubtitleFallbackFontSchema = v.pipe(
+  v.picklist([
+    'BEST_MATCH',
+    'MONOSPACED_SANSSERIF',
+    'MONOSPACED_SERIF',
+    'PROPORTIONAL_SANSSERIF',
+    'PROPORTIONAL_SERIF',
+  ]),
+  v.description(
+    "Specify the font that you want the service to use for your burn in captions when your input captions specify a font that MediaConvert doesn't support. When you set Fallback font (FallbackFont) to best match (BEST_MATCH), or leave blank, MediaConvert uses a supported font that most closely matches the font that your input captions specify. When there are multiple unsupported fonts in your input captions, MediaConvert matches each font with the supported font that matches best. When you explicitly choose a replacement font, MediaConvert uses that font to replace all unsupported fonts from your input.",
+  ),
+)
+
+export type BurninSubtitleFallbackFontSchema = v.InferOutput<
+  typeof BurninSubtitleFallbackFontSchema
+>
+
+export const BurninSubtitleFontColorSchema = v.pipe(
+  v.picklist(['WHITE', 'BLACK', 'YELLOW', 'RED', 'GREEN', 'BLUE', 'HEX', 'AUTO']),
+  v.description(
+    'Specify the color of the burned-in captions text. Leave Font color (FontColor) blank and set Style passthrough (StylePassthrough) to enabled to use the font color data from your input captions, if present.',
+  ),
+)
+
+export type BurninSubtitleFontColorSchema = v.InferOutput<typeof BurninSubtitleFontColorSchema>
+
+export const IntegerMin96Max600Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(96),
+  v.maxValue(600),
+)
+
+export type IntegerMin96Max600Schema = v.InferOutput<typeof IntegerMin96Max600Schema>
+
+export const FontScriptSchema = v.pipe(
+  v.picklist(['AUTOMATIC', 'HANS', 'HANT']),
+  v.description(
+    'Provide the font script, using an ISO 15924 script code, if the LanguageCode is not sufficient for determining the script type. Where LanguageCode or CustomLanguageCode is sufficient, use "AUTOMATIC" or leave unset.',
+  ),
+)
+
+export type FontScriptSchema = v.InferOutput<typeof FontScriptSchema>
+
+export const IntegerMin0Max96Schema = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(96))
+
+export type IntegerMin0Max96Schema = v.InferOutput<typeof IntegerMin0Max96Schema>
+
+export const StringMin6Max8Pattern09aFAF609aFAF2Schema = v.pipe(
+  v.string(),
+  v.regex(/^[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/),
+  v.minCodePoints(6),
+  v.maxCodePoints(8),
+)
+
+export type StringMin6Max8Pattern09aFAF609aFAF2Schema = v.InferOutput<
+  typeof StringMin6Max8Pattern09aFAF609aFAF2Schema
+>
+
+export const BurninSubtitleOutlineColorSchema = v.pipe(
+  v.picklist(['BLACK', 'WHITE', 'YELLOW', 'RED', 'GREEN', 'BLUE', 'AUTO']),
+  v.description(
+    'Specify font outline color. Leave Outline color (OutlineColor) blank and set Style passthrough (StylePassthrough) to enabled to use the font outline color data from your input captions, if present.',
+  ),
+)
+
+export type BurninSubtitleOutlineColorSchema = v.InferOutput<
+  typeof BurninSubtitleOutlineColorSchema
+>
+
+export const IntegerMin0Max10Schema = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(10))
+
+export type IntegerMin0Max10Schema = v.InferOutput<typeof IntegerMin0Max10Schema>
+
+export const BurninSubtitleShadowColorSchema = v.pipe(
+  v.picklist(['NONE', 'BLACK', 'WHITE', 'AUTO']),
+  v.description(
+    'Specify the color of the shadow cast by the captions. Leave Shadow color (ShadowColor) blank and set Style passthrough (StylePassthrough) to enabled to use the shadow color data from your input captions, if present.',
+  ),
+)
+
+export type BurninSubtitleShadowColorSchema = v.InferOutput<typeof BurninSubtitleShadowColorSchema>
+
+export const BurnInSubtitleStylePassthroughSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description(
+    'Set Style passthrough (StylePassthrough) to ENABLED to use the available style, color, and position information from your input captions. MediaConvert uses default settings for any missing style and position information in your input captions. Set Style passthrough to DISABLED, or leave blank, to ignore the style and position information from your input captions and use default settings: white text with black outlining, bottom-center positioning, and automatic sizing. Whether you set Style passthrough to enabled or not, you can also choose to manually override any of the individual style and position settings.',
+  ),
+)
+
+export type BurnInSubtitleStylePassthroughSchema = v.InferOutput<
+  typeof BurnInSubtitleStylePassthroughSchema
+>
+
+export const BurninSubtitleTeletextSpacingSchema = v.pipe(
+  v.picklist(['FIXED_GRID', 'PROPORTIONAL', 'AUTO']),
+  v.description(
+    'Specify whether the text spacing (TeletextSpacing) in your captions is set by the captions grid, or varies depending on letter width. Choose fixed grid (FIXED_GRID) to conform to the spacing specified in the captions file more accurately. Choose proportional (PROPORTIONAL) to make the text easier to read for closed captions.',
+  ),
+)
+
+export type BurninSubtitleTeletextSpacingSchema = v.InferOutput<
+  typeof BurninSubtitleTeletextSpacingSchema
+>
+
+export const BurninDestinationSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Alignment: v.intersect([
+        BurninSubtitleAlignmentSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the alignment of your captions. If no explicit x_position is provided, setting alignment to centered will placethe captions at the bottom center of the output. Similarly, setting a left alignment willalign captions to the bottom left of the output. If x and y positions are given in conjunction with the alignment parameter, the font will be justified (either left or centered) relative to those coordinates.',
+          ),
+        ),
+      ]),
+      ApplyFontColor: v.intersect([
+        BurninSubtitleApplyFontColorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless Style passthrough (StylePassthrough) is set to Enabled and Font color (FontColor) set to Black, Yellow, Red, Green, Blue, or Hex. Use Apply font color (ApplyFontColor) for additional font color controls. When you choose White text only (WHITE_TEXT_ONLY), or leave blank, your font color setting only applies to white text in your input captions. For example, if your font color setting is Yellow, and your input captions have red and white text, your output captions will have red and yellow text. When you choose ALL_TEXT, your font color setting applies to all of your output captions text.',
+          ),
+        ),
+      ]),
+      BackgroundColor: v.intersect([
+        BurninSubtitleBackgroundColorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the color of the rectangle behind the captions. Leave background color (BackgroundColor) blank and set Style passthrough (StylePassthrough) to enabled to use the background color data from your input captions, if present.',
+          ),
+        ),
+      ]),
+      BackgroundOpacity: v.intersect([
+        IntegerMin0Max255Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the opacity of the background rectangle. Enter a value from 0 to 255, where 0 is transparent and 255 is opaque. If Style passthrough (StylePassthrough) is set to enabled, leave blank to pass through the background style information in your input captions to your output captions. If Style passthrough is set to disabled, leave blank to use a value of 0 and remove all backgrounds from your output captions.',
+          ),
+        ),
+      ]),
+      FallbackFont: v.intersect([
+        BurninSubtitleFallbackFontSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the font that you want the service to use for your burn in captions when your input captions specify a font that MediaConvert doesn't support. When you set Fallback font (FallbackFont) to best match (BEST_MATCH), or leave blank, MediaConvert uses a supported font that most closely matches the font that your input captions specify. When there are multiple unsupported fonts in your input captions, MediaConvert matches each font with the supported font that matches best. When you explicitly choose a replacement font, MediaConvert uses that font to replace all unsupported fonts from your input.",
+          ),
+        ),
+      ]),
+      FontColor: v.intersect([
+        BurninSubtitleFontColorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the color of the burned-in captions text. Leave Font color (FontColor) blank and set Style passthrough (StylePassthrough) to enabled to use the font color data from your input captions, if present.',
+          ),
+        ),
+      ]),
+      FontOpacity: v.intersect([
+        IntegerMin0Max255Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the opacity of the burned-in captions. 255 is opaque; 0 is transparent.',
+          ),
+        ),
+      ]),
+      FontResolution: v.intersect([
+        IntegerMin96Max600Schema,
+        v.pipe(
+          v.any(),
+          v.description('Specify the Font resolution (FontResolution) in DPI (dots per inch).'),
+        ),
+      ]),
+      FontScript: v.intersect([
+        FontScriptSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set Font script (FontScript) to Automatically determined (AUTOMATIC), or leave blank, to automatically determine the font script in your input captions. Otherwise, set to Simplified Chinese (HANS) or Traditional Chinese (HANT) if your input font script uses Simplified or Traditional Chinese.',
+          ),
+        ),
+      ]),
+      FontSize: v.intersect([
+        IntegerMin0Max96Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the Font size (FontSize) in pixels. Must be a positive integer. Set to 0, or leave blank, for automatic font size.',
+          ),
+        ),
+      ]),
+      HexFontColor: v.intersect([
+        StringMin6Max8Pattern09aFAF609aFAF2Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless your Font color is set to Hex. Enter either six or eight hexidecimal digits, representing red, green, and blue, with two optional extra digits for alpha. For example a value of 1122AABB is a red value of 0x11, a green value of 0x22, a blue value of 0xAA, and an alpha value of 0xBB.',
+          ),
+        ),
+      ]),
+      OutlineColor: v.intersect([
+        BurninSubtitleOutlineColorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify font outline color. Leave Outline color (OutlineColor) blank and set Style passthrough (StylePassthrough) to enabled to use the font outline color data from your input captions, if present.',
+          ),
+        ),
+      ]),
+      OutlineSize: v.intersect([
+        IntegerMin0Max10Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the Outline size (OutlineSize) of the caption text, in pixels. Leave Outline size blank and set Style passthrough (StylePassthrough) to enabled to use the outline size data from your input captions, if present.',
+          ),
+        ),
+      ]),
+      ShadowColor: v.intersect([
+        BurninSubtitleShadowColorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the color of the shadow cast by the captions. Leave Shadow color (ShadowColor) blank and set Style passthrough (StylePassthrough) to enabled to use the shadow color data from your input captions, if present.',
+          ),
+        ),
+      ]),
+      ShadowOpacity: v.intersect([
+        IntegerMin0Max255Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the opacity of the shadow. Enter a value from 0 to 255, where 0 is transparent and 255 is opaque. If Style passthrough (StylePassthrough) is set to Enabled, leave Shadow opacity (ShadowOpacity) blank to pass through the shadow style information in your input captions to your output captions. If Style passthrough is set to disabled, leave blank to use a value of 0 and remove all shadows from your output captions.',
+          ),
+        ),
+      ]),
+      ShadowXOffset: v.intersect([
+        IntegerMinNegative2147483648Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the horizontal offset of the shadow, relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels to the left.',
+          ),
+        ),
+      ]),
+      ShadowYOffset: v.intersect([
+        IntegerMinNegative2147483648Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the vertical offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels above the text. Leave Shadow y-offset (ShadowYOffset) blank and set Style passthrough (StylePassthrough) to enabled to use the shadow y-offset data from your input captions, if present.',
+          ),
+        ),
+      ]),
+      StylePassthrough: v.intersect([
+        BurnInSubtitleStylePassthroughSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set Style passthrough (StylePassthrough) to ENABLED to use the available style, color, and position information from your input captions. MediaConvert uses default settings for any missing style and position information in your input captions. Set Style passthrough to DISABLED, or leave blank, to ignore the style and position information from your input captions and use default settings: white text with black outlining, bottom-center positioning, and automatic sizing. Whether you set Style passthrough to enabled or not, you can also choose to manually override any of the individual style and position settings.',
+          ),
+        ),
+      ]),
+      TeletextSpacing: v.intersect([
+        BurninSubtitleTeletextSpacingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether the text spacing (TeletextSpacing) in your captions is set by the captions grid, or varies depending on letter width. Choose fixed grid (FIXED_GRID) to conform to the spacing specified in the captions file more accurately. Choose proportional (PROPORTIONAL) to make the text easier to read for closed captions.',
+          ),
+        ),
+      ]),
+      XPosition: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the horizontal position (XPosition) of the captions, relative to the left side of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the left of the output. If no explicit x_position is provided, the horizontal caption position will be determined by the alignment parameter.',
+          ),
+        ),
+      ]),
+      YPosition: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the vertical position (YPosition) of the captions, relative to the top of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the top of the output. If no explicit y_position is provided, the caption will be positioned towards the bottom of the output.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Burn-in is a captions delivery method, rather than a captions format. Burn-in writes the captions directly on your video frames, replacing pixels of video content with the captions. Set up burn-in captions in the same output as your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/burn-in-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to BURN_IN.',
+  ),
+)
+
+export type BurninDestinationSettingsSchema = v.InferOutput<typeof BurninDestinationSettingsSchema>
+
+export const CaptionDestinationTypeSchema = v.pipe(
+  v.picklist([
+    'BURN_IN',
+    'DVB_SUB',
+    'EMBEDDED',
+    'EMBEDDED_PLUS_SCTE20',
+    'IMSC',
+    'SCTE20_PLUS_EMBEDDED',
+    'SCC',
+    'SRT',
+    'SMI',
+    'TELETEXT',
+    'TTML',
+    'WEBVTT',
+  ]),
+  v.description(
+    'Specify the format for this set of captions on this output. The default format is embedded without SCTE-20. Note that your choice of video output container constrains your choice of output captions format. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/captions-support-tables.html. If you are using SCTE-20 and you want to create an output that complies with the SCTE-43 spec, choose SCTE-20 plus embedded (SCTE20_PLUS_EMBEDDED). To create a non-compliant output where the embedded captions come first, choose Embedded plus SCTE-20 (EMBEDDED_PLUS_SCTE20).',
+  ),
+)
+
+export type CaptionDestinationTypeSchema = v.InferOutput<typeof CaptionDestinationTypeSchema>
+
+export const DvbSubtitleAlignmentSchema = v.pipe(
+  v.picklist(['CENTERED', 'LEFT', 'AUTO']),
+  v.description(
+    'Specify the alignment of your captions. If no explicit x_position is provided, setting alignment to centered will placethe captions at the bottom center of the output. Similarly, setting a left alignment willalign captions to the bottom left of the output. If x and y positions are given in conjunction with the alignment parameter, the font will be justified (either left or centered) relative to those coordinates. Within your job settings, all of your DVB-Sub settings must be identical.',
+  ),
+)
+
+export type DvbSubtitleAlignmentSchema = v.InferOutput<typeof DvbSubtitleAlignmentSchema>
+
+export const DvbSubtitleApplyFontColorSchema = v.pipe(
+  v.picklist(['WHITE_TEXT_ONLY', 'ALL_TEXT']),
+  v.description(
+    'Ignore this setting unless Style Passthrough (StylePassthrough) is set to Enabled and Font color (FontColor) set to Black, Yellow, Red, Green, Blue, or Hex. Use Apply font color (ApplyFontColor) for additional font color controls. When you choose White text only (WHITE_TEXT_ONLY), or leave blank, your font color setting only applies to white text in your input captions. For example, if your font color setting is Yellow, and your input captions have red and white text, your output captions will have red and yellow text. When you choose ALL_TEXT, your font color setting applies to all of your output captions text.',
+  ),
+)
+
+export type DvbSubtitleApplyFontColorSchema = v.InferOutput<typeof DvbSubtitleApplyFontColorSchema>
+
+export const DvbSubtitleBackgroundColorSchema = v.pipe(
+  v.picklist(['NONE', 'BLACK', 'WHITE', 'AUTO']),
+  v.description(
+    'Specify the color of the rectangle behind the captions. Leave background color (BackgroundColor) blank and set Style passthrough (StylePassthrough) to enabled to use the background color data from your input captions, if present.',
+  ),
+)
+
+export type DvbSubtitleBackgroundColorSchema = v.InferOutput<
+  typeof DvbSubtitleBackgroundColorSchema
+>
+
+export const DvbddsHandlingSchema = v.pipe(
+  v.picklist(['NONE', 'SPECIFIED', 'NO_DISPLAY_WINDOW']),
+  v.description(
+    "Specify how MediaConvert handles the display definition segment (DDS). To exclude the DDS from this set of captions: Keep the default, None. To include the DDS: Choose Specified. When you do, also specify the offset coordinates of the display window with DDS x-coordinate and DDS y-coordinate. To include the DDS, but not include display window data: Choose No display window. When you do, you can write position metadata to the page composition segment (PCS) with DDS x-coordinate and DDS y-coordinate. For video resolutions with a height of 576 pixels or less, MediaConvert doesn't include the DDS, regardless of the value you choose for DDS handling. All burn-in and DVB-Sub font settings must match.",
+  ),
+)
+
+export type DvbddsHandlingSchema = v.InferOutput<typeof DvbddsHandlingSchema>
+
+export const DvbSubSubtitleFallbackFontSchema = v.pipe(
+  v.picklist([
+    'BEST_MATCH',
+    'MONOSPACED_SANSSERIF',
+    'MONOSPACED_SERIF',
+    'PROPORTIONAL_SANSSERIF',
+    'PROPORTIONAL_SERIF',
+  ]),
+  v.description(
+    "Specify the font that you want the service to use for your burn in captions when your input captions specify a font that MediaConvert doesn't support. When you set Fallback font (FallbackFont) to best match (BEST_MATCH), or leave blank, MediaConvert uses a supported font that most closely matches the font that your input captions specify. When there are multiple unsupported fonts in your input captions, MediaConvert matches each font with the supported font that matches best. When you explicitly choose a replacement font, MediaConvert uses that font to replace all unsupported fonts from your input.",
+  ),
+)
+
+export type DvbSubSubtitleFallbackFontSchema = v.InferOutput<
+  typeof DvbSubSubtitleFallbackFontSchema
+>
+
+export const DvbSubtitleFontColorSchema = v.pipe(
+  v.picklist(['WHITE', 'BLACK', 'YELLOW', 'RED', 'GREEN', 'BLUE', 'HEX', 'AUTO']),
+  v.description(
+    'Specify the color of the captions text. Leave Font color (FontColor) blank and set Style passthrough (StylePassthrough) to enabled to use the font color data from your input captions, if present. Within your job settings, all of your DVB-Sub settings must be identical.',
+  ),
+)
+
+export type DvbSubtitleFontColorSchema = v.InferOutput<typeof DvbSubtitleFontColorSchema>
+
+export const DvbSubtitleOutlineColorSchema = v.pipe(
+  v.picklist(['BLACK', 'WHITE', 'YELLOW', 'RED', 'GREEN', 'BLUE', 'AUTO']),
+  v.description(
+    'Specify font outline color. Leave Outline color (OutlineColor) blank and set Style passthrough (StylePassthrough) to enabled to use the font outline color data from your input captions, if present. Within your job settings, all of your DVB-Sub settings must be identical.',
+  ),
+)
+
+export type DvbSubtitleOutlineColorSchema = v.InferOutput<typeof DvbSubtitleOutlineColorSchema>
+
+export const DvbSubtitleShadowColorSchema = v.pipe(
+  v.picklist(['NONE', 'BLACK', 'WHITE', 'AUTO']),
+  v.description(
+    'Specify the color of the shadow cast by the captions. Leave Shadow color (ShadowColor) blank and set Style passthrough (StylePassthrough) to enabled to use the shadow color data from your input captions, if present. Within your job settings, all of your DVB-Sub settings must be identical.',
+  ),
+)
+
+export type DvbSubtitleShadowColorSchema = v.InferOutput<typeof DvbSubtitleShadowColorSchema>
+
+export const DvbSubtitleStylePassthroughSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description(
+    'Set Style passthrough (StylePassthrough) to ENABLED to use the available style, color, and position information from your input captions. MediaConvert uses default settings for any missing style and position information in your input captions. Set Style passthrough to DISABLED, or leave blank, to ignore the style and position information from your input captions and use default settings: white text with black outlining, bottom-center positioning, and automatic sizing. Whether you set Style passthrough to enabled or not, you can also choose to manually override any of the individual style and position settings.',
+  ),
+)
+
+export type DvbSubtitleStylePassthroughSchema = v.InferOutput<
+  typeof DvbSubtitleStylePassthroughSchema
+>
+
+export const DvbSubtitlingTypeSchema = v.pipe(
+  v.picklist(['HEARING_IMPAIRED', 'STANDARD']),
+  v.description(
+    'Specify whether your DVB subtitles are standard or for hearing impaired. Choose hearing impaired if your subtitles include audio descriptions and dialogue. Choose standard if your subtitles include only dialogue.',
+  ),
+)
+
+export type DvbSubtitlingTypeSchema = v.InferOutput<typeof DvbSubtitlingTypeSchema>
+
+export const DvbSubtitleTeletextSpacingSchema = v.pipe(
+  v.picklist(['FIXED_GRID', 'PROPORTIONAL', 'AUTO']),
+  v.description(
+    'Specify whether the Text spacing (TeletextSpacing) in your captions is set by the captions grid, or varies depending on letter width. Choose fixed grid (FIXED_GRID) to conform to the spacing specified in the captions file more accurately. Choose proportional (PROPORTIONAL) to make the text easier to read for closed captions. Within your job settings, all of your DVB-Sub settings must be identical.',
+  ),
+)
+
+export type DvbSubtitleTeletextSpacingSchema = v.InferOutput<
+  typeof DvbSubtitleTeletextSpacingSchema
+>
+
+export const DvbSubDestinationSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Alignment: v.intersect([
+        DvbSubtitleAlignmentSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the alignment of your captions. If no explicit x_position is provided, setting alignment to centered will placethe captions at the bottom center of the output. Similarly, setting a left alignment willalign captions to the bottom left of the output. If x and y positions are given in conjunction with the alignment parameter, the font will be justified (either left or centered) relative to those coordinates. Within your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+      ApplyFontColor: v.intersect([
+        DvbSubtitleApplyFontColorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless Style Passthrough (StylePassthrough) is set to Enabled and Font color (FontColor) set to Black, Yellow, Red, Green, Blue, or Hex. Use Apply font color (ApplyFontColor) for additional font color controls. When you choose White text only (WHITE_TEXT_ONLY), or leave blank, your font color setting only applies to white text in your input captions. For example, if your font color setting is Yellow, and your input captions have red and white text, your output captions will have red and yellow text. When you choose ALL_TEXT, your font color setting applies to all of your output captions text.',
+          ),
+        ),
+      ]),
+      BackgroundColor: v.intersect([
+        DvbSubtitleBackgroundColorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the color of the rectangle behind the captions. Leave background color (BackgroundColor) blank and set Style passthrough (StylePassthrough) to enabled to use the background color data from your input captions, if present.',
+          ),
+        ),
+      ]),
+      BackgroundOpacity: v.intersect([
+        IntegerMin0Max255Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the opacity of the background rectangle. Enter a value from 0 to 255, where 0 is transparent and 255 is opaque. If Style passthrough (StylePassthrough) is set to enabled, leave blank to pass through the background style information in your input captions to your output captions. If Style passthrough is set to disabled, leave blank to use a value of 0 and remove all backgrounds from your output captions. Within your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+      DdsHandling: v.intersect([
+        DvbddsHandlingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify how MediaConvert handles the display definition segment (DDS). To exclude the DDS from this set of captions: Keep the default, None. To include the DDS: Choose Specified. When you do, also specify the offset coordinates of the display window with DDS x-coordinate and DDS y-coordinate. To include the DDS, but not include display window data: Choose No display window. When you do, you can write position metadata to the page composition segment (PCS) with DDS x-coordinate and DDS y-coordinate. For video resolutions with a height of 576 pixels or less, MediaConvert doesn't include the DDS, regardless of the value you choose for DDS handling. All burn-in and DVB-Sub font settings must match.",
+          ),
+        ),
+      ]),
+      DdsXCoordinate: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting, along with DDS y-coordinate (ddsYCoordinate), to specify the upper left corner of the display definition segment (DDS) display window. With this setting, specify the distance, in pixels, between the left side of the frame and the left side of the DDS display window. Keep the default value, 0, to have MediaConvert automatically choose this offset. Related setting: When you use this setting, you must set DDS handling (ddsHandling) to a value other than None (NONE). MediaConvert uses these values to determine whether to write page position data to the DDS or to the page composition segment (PCS). All burn-in and DVB-Sub font settings must match.',
+          ),
+        ),
+      ]),
+      DdsYCoordinate: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting, along with DDS x-coordinate (ddsXCoordinate), to specify the upper left corner of the display definition segment (DDS) display window. With this setting, specify the distance, in pixels, between the top of the frame and the top of the DDS display window. Keep the default value, 0, to have MediaConvert automatically choose this offset. Related setting: When you use this setting, you must set DDS handling (ddsHandling) to a value other than None (NONE). MediaConvert uses these values to determine whether to write page position data to the DDS or to the page composition segment (PCS). All burn-in and DVB-Sub font settings must match.',
+          ),
+        ),
+      ]),
+      FallbackFont: v.intersect([
+        DvbSubSubtitleFallbackFontSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the font that you want the service to use for your burn in captions when your input captions specify a font that MediaConvert doesn't support. When you set Fallback font (FallbackFont) to best match (BEST_MATCH), or leave blank, MediaConvert uses a supported font that most closely matches the font that your input captions specify. When there are multiple unsupported fonts in your input captions, MediaConvert matches each font with the supported font that matches best. When you explicitly choose a replacement font, MediaConvert uses that font to replace all unsupported fonts from your input.",
+          ),
+        ),
+      ]),
+      FontColor: v.intersect([
+        DvbSubtitleFontColorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the color of the captions text. Leave Font color (FontColor) blank and set Style passthrough (StylePassthrough) to enabled to use the font color data from your input captions, if present. Within your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+      FontOpacity: v.intersect([
+        IntegerMin0Max255Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the opacity of the burned-in captions. 255 is opaque; 0 is transparent.\nWithin your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+      FontResolution: v.intersect([
+        IntegerMin96Max600Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the Font resolution (FontResolution) in DPI (dots per inch).\nWithin your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+      FontScript: v.intersect([
+        FontScriptSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set Font script (FontScript) to Automatically determined (AUTOMATIC), or leave blank, to automatically determine the font script in your input captions. Otherwise, set to Simplified Chinese (HANS) or Traditional Chinese (HANT) if your input font script uses Simplified or Traditional Chinese. Within your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+      FontSize: v.intersect([
+        IntegerMin0Max96Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the Font size (FontSize) in pixels. Must be a positive integer. Set to 0, or leave blank, for automatic font size. Within your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+      Height: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the height, in pixels, of this set of DVB-Sub captions. The default value is 576 pixels. Related setting: When you use this setting, you must set DDS handling (ddsHandling) to a value other than None (NONE). All burn-in and DVB-Sub font settings must match.',
+          ),
+        ),
+      ]),
+      HexFontColor: v.intersect([
+        StringMin6Max8Pattern09aFAF609aFAF2Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless your Font color is set to Hex. Enter either six or eight hexidecimal digits, representing red, green, and blue, with two optional extra digits for alpha. For example a value of 1122AABB is a red value of 0x11, a green value of 0x22, a blue value of 0xAA, and an alpha value of 0xBB.',
+          ),
+        ),
+      ]),
+      OutlineColor: v.intersect([
+        DvbSubtitleOutlineColorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify font outline color. Leave Outline color (OutlineColor) blank and set Style passthrough (StylePassthrough) to enabled to use the font outline color data from your input captions, if present. Within your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+      OutlineSize: v.intersect([
+        IntegerMin0Max10Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the Outline size (OutlineSize) of the caption text, in pixels. Leave Outline size blank and set Style passthrough (StylePassthrough) to enabled to use the outline size data from your input captions, if present. Within your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+      ShadowColor: v.intersect([
+        DvbSubtitleShadowColorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the color of the shadow cast by the captions. Leave Shadow color (ShadowColor) blank and set Style passthrough (StylePassthrough) to enabled to use the shadow color data from your input captions, if present. Within your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+      ShadowOpacity: v.intersect([
+        IntegerMin0Max255Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the opacity of the shadow. Enter a value from 0 to 255, where 0 is transparent and 255 is opaque. If Style passthrough (StylePassthrough) is set to Enabled, leave Shadow opacity (ShadowOpacity) blank to pass through the shadow style information in your input captions to your output captions. If Style passthrough is set to disabled, leave blank to use a value of 0 and remove all shadows from your output captions. Within your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+      ShadowXOffset: v.intersect([
+        IntegerMinNegative2147483648Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the horizontal offset of the shadow, relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels to the left. Within your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+      ShadowYOffset: v.intersect([
+        IntegerMinNegative2147483648Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the vertical offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels above the text. Leave Shadow y-offset (ShadowYOffset) blank and set Style passthrough (StylePassthrough) to enabled to use the shadow y-offset data from your input captions, if present. Within your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+      StylePassthrough: v.intersect([
+        DvbSubtitleStylePassthroughSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set Style passthrough (StylePassthrough) to ENABLED to use the available style, color, and position information from your input captions. MediaConvert uses default settings for any missing style and position information in your input captions. Set Style passthrough to DISABLED, or leave blank, to ignore the style and position information from your input captions and use default settings: white text with black outlining, bottom-center positioning, and automatic sizing. Whether you set Style passthrough to enabled or not, you can also choose to manually override any of the individual style and position settings.',
+          ),
+        ),
+      ]),
+      SubtitlingType: v.intersect([
+        DvbSubtitlingTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether your DVB subtitles are standard or for hearing impaired. Choose hearing impaired if your subtitles include audio descriptions and dialogue. Choose standard if your subtitles include only dialogue.',
+          ),
+        ),
+      ]),
+      TeletextSpacing: v.intersect([
+        DvbSubtitleTeletextSpacingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether the Text spacing (TeletextSpacing) in your captions is set by the captions grid, or varies depending on letter width. Choose fixed grid (FIXED_GRID) to conform to the spacing specified in the captions file more accurately. Choose proportional (PROPORTIONAL) to make the text easier to read for closed captions. Within your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+      Width: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the width, in pixels, of this set of DVB-Sub captions. The default value is 720 pixels. Related setting: When you use this setting, you must set DDS handling (ddsHandling) to a value other than None (NONE). All burn-in and DVB-Sub font settings must match.',
+          ),
+        ),
+      ]),
+      XPosition: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the horizontal position (XPosition) of the captions, relative to the left side of the outputin pixels. A value of 10 would result in the captions starting 10 pixels from the left ofthe output. If no explicit x_position is provided, the horizontal caption position will bedetermined by the alignment parameter. Within your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+      YPosition: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the vertical position (YPosition) of the captions, relative to the top of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the top of the output. If no explicit y_position is provided, the caption will be positioned towards the bottom of the output. Within your job settings, all of your DVB-Sub settings must be identical.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to DVB-Sub captions. Set up DVB-Sub captions in the same output as your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/dvb-sub-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to DVB_SUB.',
+  ),
+)
+
+export type DvbSubDestinationSettingsSchema = v.InferOutput<typeof DvbSubDestinationSettingsSchema>
+
+export const IntegerMin1Max6Schema = v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(6))
+
+export type IntegerMin1Max6Schema = v.InferOutput<typeof IntegerMin1Max6Schema>
+
+export const EmbeddedDestinationSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Destination608ChannelNumber: v.intersect([
+        IntegerMin1Max4Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Ignore this setting unless your input captions are SCC format and your output captions are embedded in the video stream. Specify a CC number for each captions channel in this output. If you have two channels, choose CC numbers that aren't in the same field. For example, choose 1 and 3. For more information, see https://docs.aws.amazon.com/console/mediaconvert/dual-scc-to-embedded.",
+          ),
+        ),
+      ]),
+      Destination708ServiceNumber: v.intersect([
+        IntegerMin1Max6Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Ignore this setting unless your input captions are SCC format and you want both 608 and 708 captions embedded in your output stream. Optionally, specify the 708 service number for each output captions channel. Choose a different number for each channel. To use this setting, also set Force 608 to 708 upconvert (Convert608To708) to Upconvert (UPCONVERT) in your input captions selector settings. If you choose to upconvert but don't specify a 708 service number, MediaConvert uses the number that you specify for CC channel number (destination608ChannelNumber) for the 708 service number. For more information, see https://docs.aws.amazon.com/console/mediaconvert/dual-scc-to-embedded.",
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to CEA/EIA-608 and CEA/EIA-708 (also called embedded or ancillary) captions. Set up embedded captions in the same output as your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/embedded-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to EMBEDDED, EMBEDDED_PLUS_SCTE20, or SCTE20_PLUS_EMBEDDED.',
+  ),
+)
+
+export type EmbeddedDestinationSettingsSchema = v.InferOutput<
+  typeof EmbeddedDestinationSettingsSchema
+>
+
+export const ImscAccessibilitySubsSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Set Accessibility subtitles to Enabled if the ISMC or WebVTT captions track is intended to provide accessibility for people who are deaf or hard of hearing. When you enable this feature, MediaConvert adds the following attributes under EXT-X-MEDIA in the HLS or CMAF manifest for this track: CHARACTERISTICS="public.accessibility.describes-spoken-dialog,public.accessibility.describes-music-and-sound" and AUTOSELECT="YES". Keep the default value, Disabled, if the captions track is not intended to provide such accessibility. MediaConvert will not add the above attributes.',
+  ),
+)
+
+export type ImscAccessibilitySubsSchema = v.InferOutput<typeof ImscAccessibilitySubsSchema>
+
+export const ImscStylePassthroughSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description(
+    'Keep this setting enabled to have MediaConvert use the font style and position information from the captions source in the output. This option is available only when your input captions are IMSC, SMPTE-TT, or TTML. Disable this setting for simplified output captions.',
+  ),
+)
+
+export type ImscStylePassthroughSchema = v.InferOutput<typeof ImscStylePassthroughSchema>
+
+export const ImscDestinationSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Accessibility: v.intersect([
+        ImscAccessibilitySubsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set Accessibility subtitles to Enabled if the ISMC or WebVTT captions track is intended to provide accessibility for people who are deaf or hard of hearing. When you enable this feature, MediaConvert adds the following attributes under EXT-X-MEDIA in the HLS or CMAF manifest for this track: CHARACTERISTICS="public.accessibility.describes-spoken-dialog,public.accessibility.describes-music-and-sound" and AUTOSELECT="YES". Keep the default value, Disabled, if the captions track is not intended to provide such accessibility. MediaConvert will not add the above attributes.',
+          ),
+        ),
+      ]),
+      StylePassthrough: v.intersect([
+        ImscStylePassthroughSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Keep this setting enabled to have MediaConvert use the font style and position information from the captions source in the output. This option is available only when your input captions are IMSC, SMPTE-TT, or TTML. Disable this setting for simplified output captions.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to IMSC captions. IMSC is a sidecar format that holds captions in a file that is separate from the video container. Set up sidecar captions in the same output group, but different output from your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/ttml-and-webvtt-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to IMSC.',
+  ),
+)
+
+export type ImscDestinationSettingsSchema = v.InferOutput<typeof ImscDestinationSettingsSchema>
+
+export const SccDestinationFramerateSchema = v.pipe(
+  v.picklist([
+    'FRAMERATE_23_97',
+    'FRAMERATE_24',
+    'FRAMERATE_25',
+    'FRAMERATE_29_97_DROPFRAME',
+    'FRAMERATE_29_97_NON_DROPFRAME',
+  ]),
+  v.description(
+    'Set Framerate (SccDestinationFramerate) to make sure that the captions and the video are synchronized in the output. Specify a frame rate that matches the frame rate of the associated video. If the video frame rate is 29.97, choose 29.97 dropframe (FRAMERATE_29_97_DROPFRAME) only if the video has video_insertion=true and drop_frame_timecode=true; otherwise, choose 29.97 non-dropframe (FRAMERATE_29_97_NON_DROPFRAME).',
+  ),
+)
+
+export type SccDestinationFramerateSchema = v.InferOutput<typeof SccDestinationFramerateSchema>
+
+export const SccDestinationSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Framerate: v.intersect([
+        SccDestinationFramerateSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set Framerate (SccDestinationFramerate) to make sure that the captions and the video are synchronized in the output. Specify a frame rate that matches the frame rate of the associated video. If the video frame rate is 29.97, choose 29.97 dropframe (FRAMERATE_29_97_DROPFRAME) only if the video has video_insertion=true and drop_frame_timecode=true; otherwise, choose 29.97 non-dropframe (FRAMERATE_29_97_NON_DROPFRAME).',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to SCC captions. SCC is a sidecar format that holds captions in a file that is separate from the video container. Set up sidecar captions in the same output group, but different output from your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/scc-srt-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to SCC.',
+  ),
+)
+
+export type SccDestinationSettingsSchema = v.InferOutput<typeof SccDestinationSettingsSchema>
+
+export const SrtStylePassthroughSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description(
+    'Set Style passthrough (StylePassthrough) to ENABLED to use the available style, color, and position information from your input captions. MediaConvert uses default settings for any missing style and position information in your input captions. Set Style passthrough to DISABLED, or leave blank, to ignore the style and position information from your input captions and use simplified output captions.',
+  ),
+)
+
+export type SrtStylePassthroughSchema = v.InferOutput<typeof SrtStylePassthroughSchema>
+
+export const SrtDestinationSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      StylePassthrough: v.intersect([
+        SrtStylePassthroughSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set Style passthrough (StylePassthrough) to ENABLED to use the available style, color, and position information from your input captions. MediaConvert uses default settings for any missing style and position information in your input captions. Set Style passthrough to DISABLED, or leave blank, to ignore the style and position information from your input captions and use simplified output captions.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to SRT captions. SRT is a sidecar format that holds captions in a file that is separate from the video container. Set up sidecar captions in the same output group, but different output from your video. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to SRT.',
+  ),
+)
+
+export type SrtDestinationSettingsSchema = v.InferOutput<typeof SrtDestinationSettingsSchema>
+
+export const TeletextPageTypeSchema = v.pipe(
+  v.picklist([
+    'PAGE_TYPE_INITIAL',
+    'PAGE_TYPE_SUBTITLE',
+    'PAGE_TYPE_ADDL_INFO',
+    'PAGE_TYPE_PROGRAM_SCHEDULE',
+    'PAGE_TYPE_HEARING_IMPAIRED_SUBTITLE',
+  ]),
+  v.description('A page type as defined in the standard ETSI EN 300 468, Table 94'),
+)
+
+export type TeletextPageTypeSchema = v.InferOutput<typeof TeletextPageTypeSchema>
+
+export const ListOfTeletextPageTypeSchema = v.array(TeletextPageTypeSchema)
+
+export type ListOfTeletextPageTypeSchema = v.InferOutput<typeof ListOfTeletextPageTypeSchema>
+
+export const TeletextDestinationSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      PageNumber: v.intersect([
+        StringMin3Max3Pattern1809aFAF09aEAESchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set pageNumber to the Teletext page number for the destination captions for this output. This value must be a three-digit hexadecimal string; strings ending in -FF are invalid. If you are passing through the entire set of Teletext data, do not use this field.',
+          ),
+        ),
+      ]),
+      PageTypes: v.intersect([
+        ListOfTeletextPageTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the page types for this Teletext page. If you don't specify a value here, the service sets the page type to the default value Subtitle (PAGE_TYPE_SUBTITLE). If you pass through the entire set of Teletext data, don't use this field. When you pass through a set of Teletext pages, your output has the same page types as your input.",
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to teletext captions. Set up teletext captions in the same output as your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/teletext-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to TELETEXT.',
+  ),
+)
+
+export type TeletextDestinationSettingsSchema = v.InferOutput<
+  typeof TeletextDestinationSettingsSchema
+>
+
+export const TtmlStylePassthroughSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description(
+    'Pass through style and position information from a TTML-like input source (TTML, IMSC, SMPTE-TT) to the TTML output.',
+  ),
+)
+
+export type TtmlStylePassthroughSchema = v.InferOutput<typeof TtmlStylePassthroughSchema>
+
+export const TtmlDestinationSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      StylePassthrough: v.intersect([
+        TtmlStylePassthroughSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Pass through style and position information from a TTML-like input source (TTML, IMSC, SMPTE-TT) to the TTML output.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to TTML captions. TTML is a sidecar format that holds captions in a file that is separate from the video container. Set up sidecar captions in the same output group, but different output from your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/ttml-and-webvtt-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to TTML.',
+  ),
+)
+
+export type TtmlDestinationSettingsSchema = v.InferOutput<typeof TtmlDestinationSettingsSchema>
+
+export const WebvttAccessibilitySubsSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Set Accessibility subtitles to Enabled if the ISMC or WebVTT captions track is intended to provide accessibility for people who are deaf or hard of hearing. When you enable this feature, MediaConvert adds the following attributes under EXT-X-MEDIA in the HLS or CMAF manifest for this track: CHARACTERISTICS="public.accessibility.describes-spoken-dialog,public.accessibility.describes-music-and-sound" and AUTOSELECT="YES". Keep the default value, Disabled, if the captions track is not intended to provide such accessibility. MediaConvert will not add the above attributes.',
+  ),
+)
+
+export type WebvttAccessibilitySubsSchema = v.InferOutput<typeof WebvttAccessibilitySubsSchema>
+
+export const WebvttStylePassthroughSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED', 'STRICT']),
+  v.description(
+    'To use the available style, color, and position information from your input captions: Set Style passthrough (stylePassthrough) to Enabled (ENABLED). MediaConvert uses default settings when style and position information is missing from your input captions. To recreate the input captions exactly: Set Style passthrough to Strict (STRICT). MediaConvert automatically applies timing adjustments, including adjustments for frame rate conversion, ad avails, and input clipping. Your input captions format must be WebVTT. To ignore the style and position information from your input captions and use simplified output captions: Set Style passthrough to Disabled (DISABLED), or leave blank.',
+  ),
+)
+
+export type WebvttStylePassthroughSchema = v.InferOutput<typeof WebvttStylePassthroughSchema>
+
+export const WebvttDestinationSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Accessibility: v.intersect([
+        WebvttAccessibilitySubsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set Accessibility subtitles to Enabled if the ISMC or WebVTT captions track is intended to provide accessibility for people who are deaf or hard of hearing. When you enable this feature, MediaConvert adds the following attributes under EXT-X-MEDIA in the HLS or CMAF manifest for this track: CHARACTERISTICS="public.accessibility.describes-spoken-dialog,public.accessibility.describes-music-and-sound" and AUTOSELECT="YES". Keep the default value, Disabled, if the captions track is not intended to provide such accessibility. MediaConvert will not add the above attributes.',
+          ),
+        ),
+      ]),
+      StylePassthrough: v.intersect([
+        WebvttStylePassthroughSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'To use the available style, color, and position information from your input captions: Set Style passthrough (stylePassthrough) to Enabled (ENABLED). MediaConvert uses default settings when style and position information is missing from your input captions. To recreate the input captions exactly: Set Style passthrough to Strict (STRICT). MediaConvert automatically applies timing adjustments, including adjustments for frame rate conversion, ad avails, and input clipping. Your input captions format must be WebVTT. To ignore the style and position information from your input captions and use simplified output captions: Set Style passthrough to Disabled (DISABLED), or leave blank.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to WebVTT captions. WebVTT is a sidecar format that holds captions in a file that is separate from the video container. Set up sidecar captions in the same output group, but different output from your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/ttml-and-webvtt-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to WebVTT.',
+  ),
+)
+
+export type WebvttDestinationSettingsSchema = v.InferOutput<typeof WebvttDestinationSettingsSchema>
+
+export const CaptionDestinationSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      BurninDestinationSettings: v.intersect([
+        BurninDestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Burn-in is a captions delivery method, rather than a captions format. Burn-in writes the captions directly on your video frames, replacing pixels of video content with the captions. Set up burn-in captions in the same output as your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/burn-in-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to BURN_IN.',
+          ),
+        ),
+      ]),
+      DestinationType: v.intersect([
+        CaptionDestinationTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the format for this set of captions on this output. The default format is embedded without SCTE-20. Note that your choice of video output container constrains your choice of output captions format. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/captions-support-tables.html. If you are using SCTE-20 and you want to create an output that complies with the SCTE-43 spec, choose SCTE-20 plus embedded (SCTE20_PLUS_EMBEDDED). To create a non-compliant output where the embedded captions come first, choose Embedded plus SCTE-20 (EMBEDDED_PLUS_SCTE20).',
+          ),
+        ),
+      ]),
+      DvbSubDestinationSettings: v.intersect([
+        DvbSubDestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to DVB-Sub captions. Set up DVB-Sub captions in the same output as your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/dvb-sub-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to DVB_SUB.',
+          ),
+        ),
+      ]),
+      EmbeddedDestinationSettings: v.intersect([
+        EmbeddedDestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to CEA/EIA-608 and CEA/EIA-708 (also called embedded or ancillary) captions. Set up embedded captions in the same output as your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/embedded-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to EMBEDDED, EMBEDDED_PLUS_SCTE20, or SCTE20_PLUS_EMBEDDED.',
+          ),
+        ),
+      ]),
+      ImscDestinationSettings: v.intersect([
+        ImscDestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to IMSC captions. IMSC is a sidecar format that holds captions in a file that is separate from the video container. Set up sidecar captions in the same output group, but different output from your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/ttml-and-webvtt-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to IMSC.',
+          ),
+        ),
+      ]),
+      SccDestinationSettings: v.intersect([
+        SccDestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to SCC captions. SCC is a sidecar format that holds captions in a file that is separate from the video container. Set up sidecar captions in the same output group, but different output from your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/scc-srt-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to SCC.',
+          ),
+        ),
+      ]),
+      SrtDestinationSettings: v.intersect([
+        SrtDestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to SRT captions. SRT is a sidecar format that holds captions in a file that is separate from the video container. Set up sidecar captions in the same output group, but different output from your video. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to SRT.',
+          ),
+        ),
+      ]),
+      TeletextDestinationSettings: v.intersect([
+        TeletextDestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to teletext captions. Set up teletext captions in the same output as your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/teletext-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to TELETEXT.',
+          ),
+        ),
+      ]),
+      TtmlDestinationSettings: v.intersect([
+        TtmlDestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to TTML captions. TTML is a sidecar format that holds captions in a file that is separate from the video container. Set up sidecar captions in the same output group, but different output from your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/ttml-and-webvtt-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to TTML.',
+          ),
+        ),
+      ]),
+      WebvttDestinationSettings: v.intersect([
+        WebvttDestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to WebVTT captions. WebVTT is a sidecar format that holds captions in a file that is separate from the video container. Set up sidecar captions in the same output group, but different output from your video. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/ttml-and-webvtt-output-captions.html. When you work directly in your JSON job specification, include this object and any required children when you set destinationType to WebVTT.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to one captions tab on the MediaConvert console. In your job JSON, an instance of captions DestinationSettings is equivalent to one captions tab in the console. Usually, one captions tab corresponds to one output captions track. Depending on your output captions format, one tab might correspond to a set of output captions tracks. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/including-captions.html.',
+  ),
+)
+
+export type CaptionDestinationSettingsSchema = v.InferOutput<
+  typeof CaptionDestinationSettingsSchema
+>
+
+export const CaptionDescriptionSchema = v.pipe(
+  v.partial(
+    v.object({
+      CaptionSelectorName: v.intersect([
+        StringMin1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specifies which "Caption Selector":#inputs-caption_selector to use from each input when generating captions. The name should be of the format "Caption Selector <N>", which denotes that the Nth Caption Selector will be used from each input.',
+          ),
+        ),
+      ]),
+      CustomLanguageCode: v.intersect([
+        StringPatternAZaZ23AZaZSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the language for this captions output track. For most captions output formats, the encoder puts this language information in the output captions metadata. If your output captions format is DVB-Sub or Burn in, the encoder uses this language information when automatically selecting the font script for rendering the captions text. For all outputs, you can use an ISO 639-2 or ISO 639-3 code. For streaming outputs, you can also use any other code in the full RFC-5646 specification. Streaming outputs are those that are in one of the following output groups: CMAF, DASH ISO, Apple HLS, or Microsoft Smooth Streaming.',
+          ),
+        ),
+      ]),
+      DestinationSettings: v.intersect([
+        CaptionDestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to one captions tab on the MediaConvert console. In your job JSON, an instance of captions DestinationSettings is equivalent to one captions tab in the console. Usually, one captions tab corresponds to one output captions track. Depending on your output captions format, one tab might correspond to a set of output captions tracks. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/including-captions.html.',
+          ),
+        ),
+      ]),
+      LanguageCode: v.intersect([
+        LanguageCodeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the language of this captions output track. For most captions output formats, the encoder puts this language information in the output captions metadata. If your output captions format is DVB-Sub or Burn in, the encoder uses this language information to choose the font language for rendering the captions text.',
+          ),
+        ),
+      ]),
+      LanguageDescription: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a label for this set of output captions. For example, "English", "Director commentary", or "track_2". For streaming outputs, MediaConvert passes this information into destination manifests for display on the end-viewer\'s player device. For outputs in other output groups, the service ignores this setting.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'This object holds groups of settings related to captions for one output. For each output that has captions, include one instance of CaptionDescriptions.',
+  ),
+)
+
+export type CaptionDescriptionSchema = v.InferOutput<typeof CaptionDescriptionSchema>
+
+export const ListOfCaptionDescriptionSchema = v.array(CaptionDescriptionSchema)
+
+export type ListOfCaptionDescriptionSchema = v.InferOutput<typeof ListOfCaptionDescriptionSchema>
+
+export const CmfcAudioDurationSchema = v.pipe(
+  v.picklist(['DEFAULT_CODEC_DURATION', 'MATCH_VIDEO_DURATION']),
+  v.description(
+    'Specify this setting only when your output will be consumed by a downstream repackaging workflow that is sensitive to very small duration differences between video and audio. For this situation, choose Match video duration (MATCH_VIDEO_DURATION). In all other cases, keep the default value, Default codec duration (DEFAULT_CODEC_DURATION). When you choose Match video duration, MediaConvert pads the output audio streams with silence or trims them to ensure that the total duration of each audio stream is at least as long as the total duration of the video stream. After padding or trimming, the audio stream duration is no more than one frame longer than the video stream. MediaConvert applies audio padding or trimming only to the end of the last segment of the output. For unsegmented outputs, MediaConvert adds padding only to the end of the file. When you keep the default value, any minor discrepancies between audio and video duration will depend on your output audio codec.',
+  ),
+)
+
+export type CmfcAudioDurationSchema = v.InferOutput<typeof CmfcAudioDurationSchema>
+
+export const CmfcAudioTrackTypeSchema = v.pipe(
+  v.picklist([
+    'ALTERNATE_AUDIO_AUTO_SELECT_DEFAULT',
+    'ALTERNATE_AUDIO_AUTO_SELECT',
+    'ALTERNATE_AUDIO_NOT_AUTO_SELECT',
+  ]),
+  v.description(
+    "Use this setting to control the values that MediaConvert puts in your HLS parent playlist to control how the client player selects which audio track to play. The other options for this setting determine the values that MediaConvert writes for the DEFAULT and AUTOSELECT attributes of the EXT-X-MEDIA entry for the audio variant. For more information about these attributes, see the Apple documentation article https://developer.apple.com/documentation/http_live_streaming/example_playlists_for_http_live_streaming/adding_alternate_media_to_a_playlist. Choose Alternate audio, auto select, default (ALTERNATE_AUDIO_AUTO_SELECT_DEFAULT) to set DEFAULT=YES and AUTOSELECT=YES. Choose this value for only one variant in your output group. Choose Alternate audio, auto select, not default (ALTERNATE_AUDIO_AUTO_SELECT) to set DEFAULT=NO and AUTOSELECT=YES. Choose Alternate Audio, Not Auto Select to set DEFAULT=NO and AUTOSELECT=NO. When you don't specify a value for this setting, MediaConvert defaults to Alternate audio, auto select, default. When there is more than one variant in your output group, you must explicitly choose a value for this setting.",
+  ),
+)
+
+export type CmfcAudioTrackTypeSchema = v.InferOutput<typeof CmfcAudioTrackTypeSchema>
+
+export const CmfcDescriptiveVideoServiceFlagSchema = v.pipe(
+  v.picklist(['DONT_FLAG', 'FLAG']),
+  v.description(
+    'Specify whether to flag this audio track as descriptive video service (DVS) in your HLS parent manifest. When you choose Flag (FLAG), MediaConvert includes the parameter CHARACTERISTICS="public.accessibility.describes-video" in the EXT-X-MEDIA entry for this track. When you keep the default choice, Don\'t flag (DONT_FLAG), MediaConvert leaves this parameter out. The DVS flag can help with accessibility on Apple devices. For more information, see the Apple documentation.',
+  ),
+)
+
+export type CmfcDescriptiveVideoServiceFlagSchema = v.InferOutput<
+  typeof CmfcDescriptiveVideoServiceFlagSchema
+>
+
+export const CmfcIFrameOnlyManifestSchema = v.pipe(
+  v.picklist(['INCLUDE', 'EXCLUDE']),
+  v.description(
+    "Choose Include (INCLUDE) to have MediaConvert generate an HLS child manifest that lists only the I-frames for this rendition, in addition to your regular manifest for this rendition. You might use this manifest as part of a workflow that creates preview functions for your video. MediaConvert adds both the I-frame only child manifest and the regular child manifest to the parent manifest. When you don't need the I-frame only child manifest, keep the default value Exclude (EXCLUDE).",
+  ),
+)
+
+export type CmfcIFrameOnlyManifestSchema = v.InferOutput<typeof CmfcIFrameOnlyManifestSchema>
+
+export const CmfcKlvMetadataSchema = v.pipe(
+  v.picklist(['PASSTHROUGH', 'NONE']),
+  v.description(
+    'To include key-length-value metadata in this output: Set KLV metadata insertion to Passthrough. MediaConvert reads KLV metadata present in your input and writes each instance to a separate event message box in the output, according to MISB ST1910.1. To exclude this KLV metadata: Set KLV metadata insertion to None or leave blank.',
+  ),
+)
+
+export type CmfcKlvMetadataSchema = v.InferOutput<typeof CmfcKlvMetadataSchema>
+
+export const CmfcManifestMetadataSignalingSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description(
+    'To add an InbandEventStream element in your output MPD manifest for each type of event message, set Manifest metadata signaling to Enabled. For ID3 event messages, the InbandEventStream element schemeIdUri will be same value that you specify for ID3 metadata scheme ID URI. For SCTE35 event messages, the InbandEventStream element schemeIdUri will be "urn:scte:scte35:2013:bin". To leave these elements out of your output MPD manifest, set Manifest metadata signaling to Disabled. To enable Manifest metadata signaling, you must also set SCTE-35 source to Passthrough, ESAM SCTE-35 to insert, or ID3 metadata (TimedMetadata) to Passthrough.',
+  ),
+)
+
+export type CmfcManifestMetadataSignalingSchema = v.InferOutput<
+  typeof CmfcManifestMetadataSignalingSchema
+>
+
+export const CmfcScte35EsamSchema = v.pipe(
+  v.picklist(['INSERT', 'NONE']),
+  v.description(
+    'Use this setting only when you specify SCTE-35 markers from ESAM. Choose INSERT to put SCTE-35 markers in this output at the insertion points that you specify in an ESAM XML document. Provide the document in the setting SCC XML (sccXml).',
+  ),
+)
+
+export type CmfcScte35EsamSchema = v.InferOutput<typeof CmfcScte35EsamSchema>
+
+export const CmfcScte35SourceSchema = v.pipe(
+  v.picklist(['PASSTHROUGH', 'NONE']),
+  v.description(
+    "Ignore this setting unless you have SCTE-35 markers in your input video file. Choose Passthrough (PASSTHROUGH) if you want SCTE-35 markers that appear in your input to also appear in this output. Choose None (NONE) if you don't want those SCTE-35 markers in this output.",
+  ),
+)
+
+export type CmfcScte35SourceSchema = v.InferOutput<typeof CmfcScte35SourceSchema>
+
+export const CmfcTimedMetadataSchema = v.pipe(
+  v.picklist(['PASSTHROUGH', 'NONE']),
+  v.description(
+    'To include ID3 metadata in this output: Set ID3 metadata (timedMetadata) to Passthrough (PASSTHROUGH). Specify this ID3 metadata in Custom ID3 metadata inserter (timedMetadataInsertion). MediaConvert writes each instance of ID3 metadata in a separate Event Message (eMSG) box. To exclude this ID3 metadata: Set ID3 metadata to None (NONE) or leave blank.',
+  ),
+)
+
+export type CmfcTimedMetadataSchema = v.InferOutput<typeof CmfcTimedMetadataSchema>
+
+export const CmfcTimedMetadataBoxVersionSchema = v.pipe(
+  v.picklist(['VERSION_0', 'VERSION_1']),
+  v.description(
+    'Specify the event message box (eMSG) version for ID3 timed metadata in your output.\nFor more information, see ISO/IEC 23009-1:2022 section 5.10.3.3.3 Syntax.\nLeave blank to use the default value Version 0.\nWhen you specify Version 1, you must also set ID3 metadata (timedMetadata) to Passthrough.',
+  ),
+)
+
+export type CmfcTimedMetadataBoxVersionSchema = v.InferOutput<
+  typeof CmfcTimedMetadataBoxVersionSchema
+>
+
+export const StringMax1000Schema = v.pipe(v.string(), v.maxCodePoints(1000))
+
+export type StringMax1000Schema = v.InferOutput<typeof StringMax1000Schema>
+
+export const CmfcSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AudioDuration: v.intersect([
+        CmfcAudioDurationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify this setting only when your output will be consumed by a downstream repackaging workflow that is sensitive to very small duration differences between video and audio. For this situation, choose Match video duration (MATCH_VIDEO_DURATION). In all other cases, keep the default value, Default codec duration (DEFAULT_CODEC_DURATION). When you choose Match video duration, MediaConvert pads the output audio streams with silence or trims them to ensure that the total duration of each audio stream is at least as long as the total duration of the video stream. After padding or trimming, the audio stream duration is no more than one frame longer than the video stream. MediaConvert applies audio padding or trimming only to the end of the last segment of the output. For unsegmented outputs, MediaConvert adds padding only to the end of the file. When you keep the default value, any minor discrepancies between audio and video duration will depend on your output audio codec.',
+          ),
+        ),
+      ]),
+      AudioGroupId: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the audio rendition group for this audio rendition. Specify up to one value for each audio output in your output group. This value appears in your HLS parent manifest in the EXT-X-MEDIA tag of TYPE=AUDIO, as the value for the GROUP-ID attribute. For example, if you specify "audio_aac_1" for Audio group ID, it appears in your manifest like this: #EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio_aac_1". Related setting: To associate the rendition group that this audio track belongs to with a video rendition, include the same value that you provide here for that video output\'s setting Audio rendition sets (audioRenditionSets).',
+          ),
+        ),
+      ]),
+      AudioRenditionSets: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'List the audio rendition groups that you want included with this video rendition. Use a comma-separated list. For example, say you want to include the audio rendition groups that have the audio group IDs "audio_aac_1" and "audio_dolby". Then you would specify this value: "audio_aac_1,audio_dolby". Related setting: The rendition groups that you include in your comma-separated list should all match values that you specify in the setting Audio group ID (AudioGroupId) for audio renditions in the same output group as this video rendition. Default behavior: If you don\'t specify anything here and for Audio group ID, MediaConvert puts each audio variant in its own audio rendition group and associates it with every video variant. Each value in your list appears in your HLS parent manifest in the EXT-X-STREAM-INF tag as the value for the AUDIO attribute. To continue the previous example, say that the file name for the child manifest for your video rendition is "amazing_video_1.m3u8". Then, in your parent manifest, each value will appear on separate lines, like this: #EXT-X-STREAM-INF:AUDIO="audio_aac_1"... amazing_video_1.m3u8 #EXT-X-STREAM-INF:AUDIO="audio_dolby"... amazing_video_1.m3u8',
+          ),
+        ),
+      ]),
+      AudioTrackType: v.intersect([
+        CmfcAudioTrackTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use this setting to control the values that MediaConvert puts in your HLS parent playlist to control how the client player selects which audio track to play. The other options for this setting determine the values that MediaConvert writes for the DEFAULT and AUTOSELECT attributes of the EXT-X-MEDIA entry for the audio variant. For more information about these attributes, see the Apple documentation article https://developer.apple.com/documentation/http_live_streaming/example_playlists_for_http_live_streaming/adding_alternate_media_to_a_playlist. Choose Alternate audio, auto select, default (ALTERNATE_AUDIO_AUTO_SELECT_DEFAULT) to set DEFAULT=YES and AUTOSELECT=YES. Choose this value for only one variant in your output group. Choose Alternate audio, auto select, not default (ALTERNATE_AUDIO_AUTO_SELECT) to set DEFAULT=NO and AUTOSELECT=YES. Choose Alternate Audio, Not Auto Select to set DEFAULT=NO and AUTOSELECT=NO. When you don't specify a value for this setting, MediaConvert defaults to Alternate audio, auto select, default. When there is more than one variant in your output group, you must explicitly choose a value for this setting.",
+          ),
+        ),
+      ]),
+      DescriptiveVideoServiceFlag: v.intersect([
+        CmfcDescriptiveVideoServiceFlagSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether to flag this audio track as descriptive video service (DVS) in your HLS parent manifest. When you choose Flag (FLAG), MediaConvert includes the parameter CHARACTERISTICS="public.accessibility.describes-video" in the EXT-X-MEDIA entry for this track. When you keep the default choice, Don\'t flag (DONT_FLAG), MediaConvert leaves this parameter out. The DVS flag can help with accessibility on Apple devices. For more information, see the Apple documentation.',
+          ),
+        ),
+      ]),
+      IFrameOnlyManifest: v.intersect([
+        CmfcIFrameOnlyManifestSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Choose Include (INCLUDE) to have MediaConvert generate an HLS child manifest that lists only the I-frames for this rendition, in addition to your regular manifest for this rendition. You might use this manifest as part of a workflow that creates preview functions for your video. MediaConvert adds both the I-frame only child manifest and the regular child manifest to the parent manifest. When you don't need the I-frame only child manifest, keep the default value Exclude (EXCLUDE).",
+          ),
+        ),
+      ]),
+      KlvMetadata: v.intersect([
+        CmfcKlvMetadataSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'To include key-length-value metadata in this output: Set KLV metadata insertion to Passthrough. MediaConvert reads KLV metadata present in your input and writes each instance to a separate event message box in the output, according to MISB ST1910.1. To exclude this KLV metadata: Set KLV metadata insertion to None or leave blank.',
+          ),
+        ),
+      ]),
+      ManifestMetadataSignaling: v.intersect([
+        CmfcManifestMetadataSignalingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'To add an InbandEventStream element in your output MPD manifest for each type of event message, set Manifest metadata signaling to Enabled. For ID3 event messages, the InbandEventStream element schemeIdUri will be same value that you specify for ID3 metadata scheme ID URI. For SCTE35 event messages, the InbandEventStream element schemeIdUri will be "urn:scte:scte35:2013:bin". To leave these elements out of your output MPD manifest, set Manifest metadata signaling to Disabled. To enable Manifest metadata signaling, you must also set SCTE-35 source to Passthrough, ESAM SCTE-35 to insert, or ID3 metadata (TimedMetadata) to Passthrough.',
+          ),
+        ),
+      ]),
+      Scte35Esam: v.intersect([
+        CmfcScte35EsamSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only when you specify SCTE-35 markers from ESAM. Choose INSERT to put SCTE-35 markers in this output at the insertion points that you specify in an ESAM XML document. Provide the document in the setting SCC XML (sccXml).',
+          ),
+        ),
+      ]),
+      Scte35Source: v.intersect([
+        CmfcScte35SourceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Ignore this setting unless you have SCTE-35 markers in your input video file. Choose Passthrough (PASSTHROUGH) if you want SCTE-35 markers that appear in your input to also appear in this output. Choose None (NONE) if you don't want those SCTE-35 markers in this output.",
+          ),
+        ),
+      ]),
+      TimedMetadata: v.intersect([
+        CmfcTimedMetadataSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'To include ID3 metadata in this output: Set ID3 metadata (timedMetadata) to Passthrough (PASSTHROUGH). Specify this ID3 metadata in Custom ID3 metadata inserter (timedMetadataInsertion). MediaConvert writes each instance of ID3 metadata in a separate Event Message (eMSG) box. To exclude this ID3 metadata: Set ID3 metadata to None (NONE) or leave blank.',
+          ),
+        ),
+      ]),
+      TimedMetadataBoxVersion: v.intersect([
+        CmfcTimedMetadataBoxVersionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the event message box (eMSG) version for ID3 timed metadata in your output.\nFor more information, see ISO/IEC 23009-1:2022 section 5.10.3.3.3 Syntax.\nLeave blank to use the default value Version 0.\nWhen you specify Version 1, you must also set ID3 metadata (timedMetadata) to Passthrough.',
+          ),
+        ),
+      ]),
+      TimedMetadataSchemeIdUri: v.intersect([
+        StringMax1000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the event message box (eMSG) scheme ID URI (scheme_id_uri) for ID3 timed metadata in your output. For more information, see ISO/IEC 23009-1:2022 section 5.10.3.3.4 Semantics. Leave blank to use the default value: https://aomedia.org/emsg/ID3 When you specify a value for ID3 metadata scheme ID URI, you must also set ID3 metadata (timedMetadata) to Passthrough.',
+          ),
+        ),
+      ]),
+      TimedMetadataValue: v.intersect([
+        StringMax1000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the event message box (eMSG) value for ID3 timed metadata in your output. For more information, see ISO/IEC 23009-1:2022 section 5.10.3.3.4 Semantics. When you specify a value for ID3 Metadata Value, you must also set ID3 metadata (timedMetadata) to Passthrough.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'These settings relate to the fragmented MP4 container for the segments in your CMAF outputs.',
+  ),
+)
+
+export type CmfcSettingsSchema = v.InferOutput<typeof CmfcSettingsSchema>
+
+export const ContainerTypeSchema = v.pipe(
+  v.picklist(['F4V', 'ISMV', 'M2TS', 'M3U8', 'CMFC', 'MOV', 'MP4', 'MPD', 'MXF', 'WEBM', 'RAW']),
+  v.description(
+    'Container for this output. Some containers require a container settings object. If not specified, the default object will be created.',
+  ),
+)
+
+export type ContainerTypeSchema = v.InferOutput<typeof ContainerTypeSchema>
+
+export const F4vMoovPlacementSchema = v.pipe(
+  v.picklist(['PROGRESSIVE_DOWNLOAD', 'NORMAL']),
+  v.description(
+    'If set to PROGRESSIVE_DOWNLOAD, the MOOV atom is relocated to the beginning of the archive as required for progressive downloading. Otherwise it is placed normally at the end.',
+  ),
+)
+
+export type F4vMoovPlacementSchema = v.InferOutput<typeof F4vMoovPlacementSchema>
+
+export const F4vSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      MoovPlacement: v.intersect([
+        F4vMoovPlacementSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If set to PROGRESSIVE_DOWNLOAD, the MOOV atom is relocated to the beginning of the archive as required for progressive downloading. Otherwise it is placed normally at the end.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Settings for F4v container'),
+)
+
+export type F4vSettingsSchema = v.InferOutput<typeof F4vSettingsSchema>
+
+export const M2tsAudioBufferModelSchema = v.pipe(
+  v.picklist(['DVB', 'ATSC']),
+  v.description('Selects between the DVB and ATSC buffer models for Dolby Digital audio.'),
+)
+
+export type M2tsAudioBufferModelSchema = v.InferOutput<typeof M2tsAudioBufferModelSchema>
+
+export const M2tsAudioDurationSchema = v.pipe(
+  v.picklist(['DEFAULT_CODEC_DURATION', 'MATCH_VIDEO_DURATION']),
+  v.description(
+    'Specify this setting only when your output will be consumed by a downstream repackaging workflow that is sensitive to very small duration differences between video and audio. For this situation, choose Match video duration (MATCH_VIDEO_DURATION). In all other cases, keep the default value, Default codec duration (DEFAULT_CODEC_DURATION). When you choose Match video duration, MediaConvert pads the output audio streams with silence or trims them to ensure that the total duration of each audio stream is at least as long as the total duration of the video stream. After padding or trimming, the audio stream duration is no more than one frame longer than the video stream. MediaConvert applies audio padding or trimming only to the end of the last segment of the output. For unsegmented outputs, MediaConvert adds padding only to the end of the file. When you keep the default value, any minor discrepancies between audio and video duration will depend on your output audio codec.',
+  ),
+)
+
+export type M2tsAudioDurationSchema = v.InferOutput<typeof M2tsAudioDurationSchema>
+
+export const IntegerMin32Max8182Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(32),
+  v.maxValue(8182),
+)
+
+export type IntegerMin32Max8182Schema = v.InferOutput<typeof IntegerMin32Max8182Schema>
+
+export const ListOfIntegerMin32Max8182Schema = v.array(IntegerMin32Max8182Schema)
+
+export type ListOfIntegerMin32Max8182Schema = v.InferOutput<typeof ListOfIntegerMin32Max8182Schema>
+
+export const M2tsBufferModelSchema = v.pipe(
+  v.picklist(['MULTIPLEX', 'NONE']),
+  v.description(
+    'Controls what buffer model to use for accurate interleaving. If set to MULTIPLEX, use multiplex buffer model. If set to NONE, this can lead to lower latency, but low-memory devices may not be able to play back the stream without interruptions.',
+  ),
+)
+
+export type M2tsBufferModelSchema = v.InferOutput<typeof M2tsBufferModelSchema>
+
+export const M2tsDataPtsControlSchema = v.pipe(
+  v.picklist(['AUTO', 'ALIGN_TO_VIDEO']),
+  v.description(
+    'If you select ALIGN_TO_VIDEO, MediaConvert writes captions and data packets with Presentation Timestamp (PTS) values greater than or equal to the first video packet PTS (MediaConvert drops captions and data packets with lesser PTS values). Keep the default value (AUTO) to allow all PTS values.',
+  ),
+)
+
+export type M2tsDataPtsControlSchema = v.InferOutput<typeof M2tsDataPtsControlSchema>
+
+export const StringMin1Max256Schema = v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256))
+
+export type StringMin1Max256Schema = v.InferOutput<typeof StringMin1Max256Schema>
+
+export const IntegerMin25Max10000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(25),
+  v.maxValue(10000),
+)
+
+export type IntegerMin25Max10000Schema = v.InferOutput<typeof IntegerMin25Max10000Schema>
+
+export const DvbNitSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      NetworkId: v.intersect([
+        IntegerMin0Max65535Schema,
+        v.pipe(
+          v.any(),
+          v.description('The numeric value placed in the Network Information Table (NIT).'),
+        ),
+      ]),
+      NetworkName: v.intersect([
+        StringMin1Max256Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The network name text placed in the network_name_descriptor inside the Network Information Table. Maximum length is 256 characters.',
+          ),
+        ),
+      ]),
+      NitInterval: v.intersect([
+        IntegerMin25Max10000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The number of milliseconds between instances of this table in the output transport stream.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use these settings to insert a DVB Network Information Table (NIT) in the transport stream of this output. When you work directly in your JSON job specification, include this object only when your job has a transport stream output and the container settings contain the object M2tsSettings.',
+  ),
+)
+
+export type DvbNitSettingsSchema = v.InferOutput<typeof DvbNitSettingsSchema>
+
+export const OutputSdtSchema = v.pipe(
+  v.picklist(['SDT_FOLLOW', 'SDT_FOLLOW_IF_PRESENT', 'SDT_MANUAL', 'SDT_NONE']),
+  v.description(
+    'Selects method of inserting SDT information into output stream. "Follow input SDT" copies SDT information from input stream to output stream. "Follow input SDT if present" copies SDT information from input stream to output stream if SDT information is present in the input, otherwise it will fall back on the user-defined values. Enter "SDT Manually" means user will enter the SDT information. "No SDT" means output stream will not contain SDT information.',
+  ),
+)
+
+export type OutputSdtSchema = v.InferOutput<typeof OutputSdtSchema>
+
+export const IntegerMin25Max2000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(25),
+  v.maxValue(2000),
+)
+
+export type IntegerMin25Max2000Schema = v.InferOutput<typeof IntegerMin25Max2000Schema>
+
+export const DvbSdtSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      OutputSdt: v.intersect([
+        OutputSdtSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Selects method of inserting SDT information into output stream. "Follow input SDT" copies SDT information from input stream to output stream. "Follow input SDT if present" copies SDT information from input stream to output stream if SDT information is present in the input, otherwise it will fall back on the user-defined values. Enter "SDT Manually" means user will enter the SDT information. "No SDT" means output stream will not contain SDT information.',
+          ),
+        ),
+      ]),
+      SdtInterval: v.intersect([
+        IntegerMin25Max2000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The number of milliseconds between instances of this table in the output transport stream.',
+          ),
+        ),
+      ]),
+      ServiceName: v.intersect([
+        StringMin1Max256Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The service name placed in the service_descriptor in the Service Description Table. Maximum length is 256 characters.',
+          ),
+        ),
+      ]),
+      ServiceProviderName: v.intersect([
+        StringMin1Max256Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The service provider name placed in the service_descriptor in the Service Description Table. Maximum length is 256 characters.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use these settings to insert a DVB Service Description Table (SDT) in the transport stream of this output. When you work directly in your JSON job specification, include this object only when your job has a transport stream output and the container settings contain the object M2tsSettings.',
+  ),
+)
+
+export type DvbSdtSettingsSchema = v.InferOutput<typeof DvbSdtSettingsSchema>
+
+export const IntegerMin1000Max30000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1000),
+  v.maxValue(30000),
+)
+
+export type IntegerMin1000Max30000Schema = v.InferOutput<typeof IntegerMin1000Max30000Schema>
+
+export const DvbTdtSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      TdtInterval: v.intersect([
+        IntegerMin1000Max30000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The number of milliseconds between instances of this table in the output transport stream.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use these settings to insert a DVB Time and Date Table (TDT) in the transport stream of this output. When you work directly in your JSON job specification, include this object only when your job has a transport stream output and the container settings contain the object M2tsSettings.',
+  ),
+)
+
+export type DvbTdtSettingsSchema = v.InferOutput<typeof DvbTdtSettingsSchema>
+
+export const M2tsEbpAudioIntervalSchema = v.pipe(
+  v.picklist(['VIDEO_AND_FIXED_INTERVALS', 'VIDEO_INTERVAL']),
+  v.description(
+    'When set to VIDEO_AND_FIXED_INTERVALS, audio EBP markers will be added to partitions 3 and 4. The interval between these additional markers will be fixed, and will be slightly shorter than the video EBP marker interval. When set to VIDEO_INTERVAL, these additional markers will not be inserted. Only applicable when EBP segmentation markers are is selected (segmentationMarkers is EBP or EBP_LEGACY).',
+  ),
+)
+
+export type M2tsEbpAudioIntervalSchema = v.InferOutput<typeof M2tsEbpAudioIntervalSchema>
+
+export const M2tsEbpPlacementSchema = v.pipe(
+  v.picklist(['VIDEO_AND_AUDIO_PIDS', 'VIDEO_PID']),
+  v.description(
+    'Selects which PIDs to place EBP markers on. They can either be placed only on the video PID, or on both the video PID and all audio PIDs. Only applicable when EBP segmentation markers are is selected (segmentationMarkers is EBP or EBP_LEGACY).',
+  ),
+)
+
+export type M2tsEbpPlacementSchema = v.InferOutput<typeof M2tsEbpPlacementSchema>
+
+export const M2tsEsRateInPesSchema = v.pipe(
+  v.picklist(['INCLUDE', 'EXCLUDE']),
+  v.description('Controls whether to include the ES Rate field in the PES header.'),
+)
+
+export type M2tsEsRateInPesSchema = v.InferOutput<typeof M2tsEsRateInPesSchema>
+
+export const M2tsForceTsVideoEbpOrderSchema = v.pipe(
+  v.picklist(['FORCE', 'DEFAULT']),
+  v.description(
+    'Keep the default value (DEFAULT) unless you know that your audio EBP markers are incorrectly appearing before your video EBP markers. To correct this problem, set this value to Force (FORCE).',
+  ),
+)
+
+export type M2tsForceTsVideoEbpOrderSchema = v.InferOutput<typeof M2tsForceTsVideoEbpOrderSchema>
+
+export const M2tsKlvMetadataSchema = v.pipe(
+  v.picklist(['PASSTHROUGH', 'NONE']),
+  v.description(
+    'To include key-length-value metadata in this output: Set KLV metadata insertion to Passthrough. MediaConvert reads KLV metadata present in your input and passes it through to the output transport stream. To exclude this KLV metadata: Set KLV metadata insertion to None or leave blank.',
+  ),
+)
+
+export type M2tsKlvMetadataSchema = v.InferOutput<typeof M2tsKlvMetadataSchema>
+
+export const IntegerMin0Max500Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(500),
+)
+
+export type IntegerMin0Max500Schema = v.InferOutput<typeof IntegerMin0Max500Schema>
+
+export const IntegerMin0Max10000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(10000),
+)
+
+export type IntegerMin0Max10000Schema = v.InferOutput<typeof IntegerMin0Max10000Schema>
+
+export const M2tsNielsenId3Schema = v.pipe(
+  v.picklist(['INSERT', 'NONE']),
+  v.description(
+    'If INSERT, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.',
+  ),
+)
+
+export type M2tsNielsenId3Schema = v.InferOutput<typeof M2tsNielsenId3Schema>
+
+export const IntegerMin0Max1000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(1000),
+)
+
+export type IntegerMin0Max1000Schema = v.InferOutput<typeof IntegerMin0Max1000Schema>
+
+export const M2tsPcrControlSchema = v.pipe(
+  v.picklist(['PCR_EVERY_PES_PACKET', 'CONFIGURED_PCR_PERIOD']),
+  v.description(
+    'When set to PCR_EVERY_PES_PACKET, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This is effective only when the PCR PID is the same as the video or audio elementary stream.',
+  ),
+)
+
+export type M2tsPcrControlSchema = v.InferOutput<typeof M2tsPcrControlSchema>
+
+export const M2tsRateModeSchema = v.pipe(
+  v.picklist(['VBR', 'CBR']),
+  v.description(
+    'When set to CBR, inserts null packets into transport stream to fill specified bitrate. When set to VBR, the bitrate setting acts as the maximum bitrate, but the output will not be padded up to that bitrate.',
+  ),
+)
+
+export type M2tsRateModeSchema = v.InferOutput<typeof M2tsRateModeSchema>
+
+export const M2tsScte35EsamSchema = v.pipe(
+  v.partial(
+    v.object({
+      Scte35EsamPid: v.intersect([
+        IntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Packet Identifier (PID) of the SCTE-35 stream in the transport stream generated by ESAM.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings for SCTE-35 signals from ESAM. Include this in your job settings to put SCTE-35 markers in your HLS and transport stream outputs at the insertion points that you specify in an ESAM XML document. Provide the document in the setting SCC XML (sccXml).',
+  ),
+)
+
+export type M2tsScte35EsamSchema = v.InferOutput<typeof M2tsScte35EsamSchema>
+
+export const M2tsScte35SourceSchema = v.pipe(
+  v.picklist(['PASSTHROUGH', 'NONE']),
+  v.description(
+    "For SCTE-35 markers from your input-- Choose Passthrough (PASSTHROUGH) if you want SCTE-35 markers that appear in your input to also appear in this output. Choose None (NONE) if you don't want SCTE-35 markers in this output. For SCTE-35 markers from an ESAM XML document-- Choose None (NONE). Also provide the ESAM XML as a string in the setting Signal processing notification XML (sccXml). Also enable ESAM SCTE-35 (include the property scte35Esam).",
+  ),
+)
+
+export type M2tsScte35SourceSchema = v.InferOutput<typeof M2tsScte35SourceSchema>
+
+export const M2tsSegmentationMarkersSchema = v.pipe(
+  v.picklist(['NONE', 'RAI_SEGSTART', 'RAI_ADAPT', 'PSI_SEGSTART', 'EBP', 'EBP_LEGACY']),
+  v.description(
+    'Inserts segmentation markers at each segmentation_time period. rai_segstart sets the Random Access Indicator bit in the adaptation field. rai_adapt sets the RAI bit and adds the current timecode in the private data bytes. psi_segstart inserts PAT and PMT tables at the start of segments. ebp adds Encoder Boundary Point information to the adaptation field as per OpenCable specification OC-SP-EBP-I01-130118. ebp_legacy adds Encoder Boundary Point information to the adaptation field using a legacy proprietary format.',
+  ),
+)
+
+export type M2tsSegmentationMarkersSchema = v.InferOutput<typeof M2tsSegmentationMarkersSchema>
+
+export const M2tsSegmentationStyleSchema = v.pipe(
+  v.picklist(['MAINTAIN_CADENCE', 'RESET_CADENCE']),
+  v.description(
+    'The segmentation style parameter controls how segmentation markers are inserted into the transport stream. With avails, it is possible that segments may be truncated, which can influence where future segmentation markers are inserted. When a segmentation style of "reset_cadence" is selected and a segment is truncated due to an avail, we will reset the segmentation cadence. This means the subsequent segment will have a duration of of $segmentation_time seconds. When a segmentation style of "maintain_cadence" is selected and a segment is truncated due to an avail, we will not reset the segmentation cadence. This means the subsequent segment will likely be truncated as well. However, all segments after that will have a duration of $segmentation_time seconds. Note that EBP lookahead is a slight exception to this rule.',
+  ),
+)
+
+export type M2tsSegmentationStyleSchema = v.InferOutput<typeof M2tsSegmentationStyleSchema>
+
+export const M2tsSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AudioBufferModel: v.intersect([
+        M2tsAudioBufferModelSchema,
+        v.pipe(
+          v.any(),
+          v.description('Selects between the DVB and ATSC buffer models for Dolby Digital audio.'),
+        ),
+      ]),
+      AudioDuration: v.intersect([
+        M2tsAudioDurationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify this setting only when your output will be consumed by a downstream repackaging workflow that is sensitive to very small duration differences between video and audio. For this situation, choose Match video duration (MATCH_VIDEO_DURATION). In all other cases, keep the default value, Default codec duration (DEFAULT_CODEC_DURATION). When you choose Match video duration, MediaConvert pads the output audio streams with silence or trims them to ensure that the total duration of each audio stream is at least as long as the total duration of the video stream. After padding or trimming, the audio stream duration is no more than one frame longer than the video stream. MediaConvert applies audio padding or trimming only to the end of the last segment of the output. For unsegmented outputs, MediaConvert adds padding only to the end of the file. When you keep the default value, any minor discrepancies between audio and video duration will depend on your output audio codec.',
+          ),
+        ),
+      ]),
+      AudioFramesPerPes: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(v.any(), v.description('The number of audio frames to insert for each PES packet.')),
+      ]),
+      AudioPids: v.intersect([
+        ListOfIntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the packet identifiers (PIDs) for any elementary audio streams you include in this output. Specify multiple PIDs as a JSON array. Default is the range 482-492.',
+          ),
+        ),
+      ]),
+      Bitrate: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the output bitrate of the transport stream in bits per second. Setting to 0 lets the muxer automatically determine the appropriate bitrate. Other common values are 3750000, 7500000, and 15000000.',
+          ),
+        ),
+      ]),
+      BufferModel: v.intersect([
+        M2tsBufferModelSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Controls what buffer model to use for accurate interleaving. If set to MULTIPLEX, use multiplex buffer model. If set to NONE, this can lead to lower latency, but low-memory devices may not be able to play back the stream without interruptions.',
+          ),
+        ),
+      ]),
+      DataPTSControl: v.intersect([
+        M2tsDataPtsControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If you select ALIGN_TO_VIDEO, MediaConvert writes captions and data packets with Presentation Timestamp (PTS) values greater than or equal to the first video packet PTS (MediaConvert drops captions and data packets with lesser PTS values). Keep the default value (AUTO) to allow all PTS values.',
+          ),
+        ),
+      ]),
+      DvbNitSettings: v.intersect([
+        DvbNitSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use these settings to insert a DVB Network Information Table (NIT) in the transport stream of this output. When you work directly in your JSON job specification, include this object only when your job has a transport stream output and the container settings contain the object M2tsSettings.',
+          ),
+        ),
+      ]),
+      DvbSdtSettings: v.intersect([
+        DvbSdtSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use these settings to insert a DVB Service Description Table (SDT) in the transport stream of this output. When you work directly in your JSON job specification, include this object only when your job has a transport stream output and the container settings contain the object M2tsSettings.',
+          ),
+        ),
+      ]),
+      DvbSubPids: v.intersect([
+        ListOfIntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the packet identifiers (PIDs) for DVB subtitle data included in this output. Specify multiple PIDs as a JSON array. Default is the range 460-479.',
+          ),
+        ),
+      ]),
+      DvbTdtSettings: v.intersect([
+        DvbTdtSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use these settings to insert a DVB Time and Date Table (TDT) in the transport stream of this output. When you work directly in your JSON job specification, include this object only when your job has a transport stream output and the container settings contain the object M2tsSettings.',
+          ),
+        ),
+      ]),
+      DvbTeletextPid: v.intersect([
+        IntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the packet identifier (PID) for DVB teletext data you include in this output. Default is 499.',
+          ),
+        ),
+      ]),
+      EbpAudioInterval: v.intersect([
+        M2tsEbpAudioIntervalSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to VIDEO_AND_FIXED_INTERVALS, audio EBP markers will be added to partitions 3 and 4. The interval between these additional markers will be fixed, and will be slightly shorter than the video EBP marker interval. When set to VIDEO_INTERVAL, these additional markers will not be inserted. Only applicable when EBP segmentation markers are is selected (segmentationMarkers is EBP or EBP_LEGACY).',
+          ),
+        ),
+      ]),
+      EbpPlacement: v.intersect([
+        M2tsEbpPlacementSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Selects which PIDs to place EBP markers on. They can either be placed only on the video PID, or on both the video PID and all audio PIDs. Only applicable when EBP segmentation markers are is selected (segmentationMarkers is EBP or EBP_LEGACY).',
+          ),
+        ),
+      ]),
+      EsRateInPes: v.intersect([
+        M2tsEsRateInPesSchema,
+        v.pipe(
+          v.any(),
+          v.description('Controls whether to include the ES Rate field in the PES header.'),
+        ),
+      ]),
+      ForceTsVideoEbpOrder: v.intersect([
+        M2tsForceTsVideoEbpOrderSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Keep the default value (DEFAULT) unless you know that your audio EBP markers are incorrectly appearing before your video EBP markers. To correct this problem, set this value to Force (FORCE).',
+          ),
+        ),
+      ]),
+      FragmentTime: v.intersect([
+        DoubleMin0Schema,
+        v.pipe(
+          v.any(),
+          v.description('The length, in seconds, of each fragment. Only used with EBP markers.'),
+        ),
+      ]),
+      KlvMetadata: v.intersect([
+        M2tsKlvMetadataSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'To include key-length-value metadata in this output: Set KLV metadata insertion to Passthrough. MediaConvert reads KLV metadata present in your input and passes it through to the output transport stream. To exclude this KLV metadata: Set KLV metadata insertion to None or leave blank.',
+          ),
+        ),
+      ]),
+      MaxPcrInterval: v.intersect([
+        IntegerMin0Max500Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the maximum time, in milliseconds, between Program Clock References (PCRs) inserted into the transport stream.',
+          ),
+        ),
+      ]),
+      MinEbpInterval: v.intersect([
+        IntegerMin0Max10000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set, enforces that Encoder Boundary Points do not come within the specified time interval of each other by looking ahead at input video. If another EBP is going to come in within the specified time interval, the current EBP is not emitted, and the segment is "stretched" to the next marker. The lookahead value does not add latency to the system. The Live Event must be configured elsewhere to create sufficient latency to make the lookahead accurate.',
+          ),
+        ),
+      ]),
+      NielsenId3: v.intersect([
+        M2tsNielsenId3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If INSERT, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.',
+          ),
+        ),
+      ]),
+      NullPacketBitrate: v.intersect([
+        DoubleMin0Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Value in bits per second of extra null packets to insert into the transport stream. This can be used if a downstream encryption system requires periodic null packets.',
+          ),
+        ),
+      ]),
+      PatInterval: v.intersect([
+        IntegerMin0Max1000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The number of milliseconds between instances of this table in the output transport stream.',
+          ),
+        ),
+      ]),
+      PcrControl: v.intersect([
+        M2tsPcrControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to PCR_EVERY_PES_PACKET, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This is effective only when the PCR PID is the same as the video or audio elementary stream.',
+          ),
+        ),
+      ]),
+      PcrPid: v.intersect([
+        IntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the packet identifier (PID) for the program clock reference (PCR) in this output. If you do not specify a value, the service will use the value for Video PID (VideoPid).',
+          ),
+        ),
+      ]),
+      PmtInterval: v.intersect([
+        IntegerMin0Max1000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the number of milliseconds between instances of the program map table (PMT) in the output transport stream.',
+          ),
+        ),
+      ]),
+      PmtPid: v.intersect([
+        IntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the packet identifier (PID) for the program map table (PMT) itself. Default is 480.',
+          ),
+        ),
+      ]),
+      PrivateMetadataPid: v.intersect([
+        IntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the packet identifier (PID) of the private metadata stream. Default is 503.',
+          ),
+        ),
+      ]),
+      ProgramNumber: v.intersect([
+        IntegerMin0Max65535Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Program number (programNumber) to specify the program number used in the program map table (PMT) for this output. Default is 1. Program numbers and program map tables are parts of MPEG-2 transport stream containers, used for organizing data.',
+          ),
+        ),
+      ]),
+      RateMode: v.intersect([
+        M2tsRateModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to CBR, inserts null packets into transport stream to fill specified bitrate. When set to VBR, the bitrate setting acts as the maximum bitrate, but the output will not be padded up to that bitrate.',
+          ),
+        ),
+      ]),
+      Scte35Esam: v.intersect([
+        M2tsScte35EsamSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Include this in your job settings to put SCTE-35 markers in your HLS and transport stream outputs at the insertion points that you specify in an ESAM XML document. Provide the document in the setting SCC XML (sccXml).',
+          ),
+        ),
+      ]),
+      Scte35Pid: v.intersect([
+        IntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the packet identifier (PID) of the SCTE-35 stream in the transport stream.',
+          ),
+        ),
+      ]),
+      Scte35Source: v.intersect([
+        M2tsScte35SourceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "For SCTE-35 markers from your input-- Choose Passthrough (PASSTHROUGH) if you want SCTE-35 markers that appear in your input to also appear in this output. Choose None (NONE) if you don't want SCTE-35 markers in this output. For SCTE-35 markers from an ESAM XML document-- Choose None (NONE). Also provide the ESAM XML as a string in the setting Signal processing notification XML (sccXml). Also enable ESAM SCTE-35 (include the property scte35Esam).",
+          ),
+        ),
+      ]),
+      SegmentationMarkers: v.intersect([
+        M2tsSegmentationMarkersSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Inserts segmentation markers at each segmentation_time period. rai_segstart sets the Random Access Indicator bit in the adaptation field. rai_adapt sets the RAI bit and adds the current timecode in the private data bytes. psi_segstart inserts PAT and PMT tables at the start of segments. ebp adds Encoder Boundary Point information to the adaptation field as per OpenCable specification OC-SP-EBP-I01-130118. ebp_legacy adds Encoder Boundary Point information to the adaptation field using a legacy proprietary format.',
+          ),
+        ),
+      ]),
+      SegmentationStyle: v.intersect([
+        M2tsSegmentationStyleSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The segmentation style parameter controls how segmentation markers are inserted into the transport stream. With avails, it is possible that segments may be truncated, which can influence where future segmentation markers are inserted. When a segmentation style of "reset_cadence" is selected and a segment is truncated due to an avail, we will reset the segmentation cadence. This means the subsequent segment will have a duration of of $segmentation_time seconds. When a segmentation style of "maintain_cadence" is selected and a segment is truncated due to an avail, we will not reset the segmentation cadence. This means the subsequent segment will likely be truncated as well. However, all segments after that will have a duration of $segmentation_time seconds. Note that EBP lookahead is a slight exception to this rule.',
+          ),
+        ),
+      ]),
+      SegmentationTime: v.intersect([
+        DoubleMin0Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the length, in seconds, of each segment. Required unless markers is set to _none_.',
+          ),
+        ),
+      ]),
+      TimedMetadataPid: v.intersect([
+        IntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Packet Identifier (PID) of the ID3 metadata stream in the transport stream.',
+          ),
+        ),
+      ]),
+      TransportStreamId: v.intersect([
+        IntegerMin0Max65535Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the ID for the transport stream itself in the program map table for this output. Transport stream IDs and program map tables are parts of MPEG-2 transport stream containers, used for organizing data.',
+          ),
+        ),
+      ]),
+      VideoPid: v.intersect([
+        IntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the packet identifier (PID) of the elementary video stream in the transport stream.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    "MPEG-2 TS container settings. These apply to outputs in a File output group when the output's container (ContainerType) is MPEG-2 Transport Stream (M2TS). In these assets, data is organized by the program map table (PMT). Each transport stream program contains subsets of data, including audio, video, and metadata. Each of these subsets of data has a numerical label called a packet identifier (PID). Each transport stream program corresponds to one MediaConvert output. The PMT lists the types of data in a program along with their PID. Downstream systems and players use the program map table to look up the PID for each type of data it accesses and then uses the PIDs to locate specific data within the asset.",
+  ),
+)
+
+export type M2tsSettingsSchema = v.InferOutput<typeof M2tsSettingsSchema>
+
+export const M3u8AudioDurationSchema = v.pipe(
+  v.picklist(['DEFAULT_CODEC_DURATION', 'MATCH_VIDEO_DURATION']),
+  v.description(
+    'Specify this setting only when your output will be consumed by a downstream repackaging workflow that is sensitive to very small duration differences between video and audio. For this situation, choose Match video duration (MATCH_VIDEO_DURATION). In all other cases, keep the default value, Default codec duration (DEFAULT_CODEC_DURATION). When you choose Match video duration, MediaConvert pads the output audio streams with silence or trims them to ensure that the total duration of each audio stream is at least as long as the total duration of the video stream. After padding or trimming, the audio stream duration is no more than one frame longer than the video stream. MediaConvert applies audio padding or trimming only to the end of the last segment of the output. For unsegmented outputs, MediaConvert adds padding only to the end of the file. When you keep the default value, any minor discrepancies between audio and video duration will depend on your output audio codec.',
+  ),
+)
+
+export type M3u8AudioDurationSchema = v.InferOutput<typeof M3u8AudioDurationSchema>
+
+export const M3u8DataPtsControlSchema = v.pipe(
+  v.picklist(['AUTO', 'ALIGN_TO_VIDEO']),
+  v.description(
+    'If you select ALIGN_TO_VIDEO, MediaConvert writes captions and data packets with Presentation Timestamp (PTS) values greater than or equal to the first video packet PTS (MediaConvert drops captions and data packets with lesser PTS values). Keep the default value (AUTO) to allow all PTS values.',
+  ),
+)
+
+export type M3u8DataPtsControlSchema = v.InferOutput<typeof M3u8DataPtsControlSchema>
+
+export const M3u8NielsenId3Schema = v.pipe(
+  v.picklist(['INSERT', 'NONE']),
+  v.description(
+    'If INSERT, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.',
+  ),
+)
+
+export type M3u8NielsenId3Schema = v.InferOutput<typeof M3u8NielsenId3Schema>
+
+export const M3u8PcrControlSchema = v.pipe(
+  v.picklist(['PCR_EVERY_PES_PACKET', 'CONFIGURED_PCR_PERIOD']),
+  v.description(
+    'When set to PCR_EVERY_PES_PACKET a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This parameter is effective only when the PCR PID is the same as the video or audio elementary stream.',
+  ),
+)
+
+export type M3u8PcrControlSchema = v.InferOutput<typeof M3u8PcrControlSchema>
+
+export const M3u8Scte35SourceSchema = v.pipe(
+  v.picklist(['PASSTHROUGH', 'NONE']),
+  v.description(
+    "For SCTE-35 markers from your input-- Choose Passthrough (PASSTHROUGH) if you want SCTE-35 markers that appear in your input to also appear in this output. Choose None (NONE) if you don't want SCTE-35 markers in this output. For SCTE-35 markers from an ESAM XML document-- Choose None (NONE) if you don't want manifest conditioning. Choose Passthrough (PASSTHROUGH) and choose Ad markers (adMarkers) if you do want manifest conditioning. In both cases, also provide the ESAM XML as a string in the setting Signal processing notification XML (sccXml).",
+  ),
+)
+
+export type M3u8Scte35SourceSchema = v.InferOutput<typeof M3u8Scte35SourceSchema>
+
+export const TimedMetadataSchema = v.pipe(
+  v.picklist(['PASSTHROUGH', 'NONE']),
+  v.description(
+    'Set ID3 metadata (timedMetadata) to Passthrough (PASSTHROUGH) to include ID3 metadata in this output. This includes ID3 metadata from the following features: ID3 timestamp period (timedMetadataId3Period), and Custom ID3 metadata inserter (timedMetadataInsertion). To exclude this ID3 metadata in this output: set ID3 metadata to None (NONE) or leave blank.',
+  ),
+)
+
+export type TimedMetadataSchema = v.InferOutput<typeof TimedMetadataSchema>
+
+export const M3u8SettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AudioDuration: v.intersect([
+        M3u8AudioDurationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify this setting only when your output will be consumed by a downstream repackaging workflow that is sensitive to very small duration differences between video and audio. For this situation, choose Match video duration (MATCH_VIDEO_DURATION). In all other cases, keep the default value, Default codec duration (DEFAULT_CODEC_DURATION). When you choose Match video duration, MediaConvert pads the output audio streams with silence or trims them to ensure that the total duration of each audio stream is at least as long as the total duration of the video stream. After padding or trimming, the audio stream duration is no more than one frame longer than the video stream. MediaConvert applies audio padding or trimming only to the end of the last segment of the output. For unsegmented outputs, MediaConvert adds padding only to the end of the file. When you keep the default value, any minor discrepancies between audio and video duration will depend on your output audio codec.',
+          ),
+        ),
+      ]),
+      AudioFramesPerPes: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(v.any(), v.description('The number of audio frames to insert for each PES packet.')),
+      ]),
+      AudioPids: v.intersect([
+        ListOfIntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Packet Identifier (PID) of the elementary audio stream(s) in the transport stream. Multiple values are accepted, and can be entered in ranges and/or by comma separation.',
+          ),
+        ),
+      ]),
+      DataPTSControl: v.intersect([
+        M3u8DataPtsControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If you select ALIGN_TO_VIDEO, MediaConvert writes captions and data packets with Presentation Timestamp (PTS) values greater than or equal to the first video packet PTS (MediaConvert drops captions and data packets with lesser PTS values). Keep the default value (AUTO) to allow all PTS values.',
+          ),
+        ),
+      ]),
+      MaxPcrInterval: v.intersect([
+        IntegerMin0Max500Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the maximum time, in milliseconds, between Program Clock References (PCRs) inserted into the transport stream.',
+          ),
+        ),
+      ]),
+      NielsenId3: v.intersect([
+        M3u8NielsenId3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If INSERT, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.',
+          ),
+        ),
+      ]),
+      PatInterval: v.intersect([
+        IntegerMin0Max1000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The number of milliseconds between instances of this table in the output transport stream.',
+          ),
+        ),
+      ]),
+      PcrControl: v.intersect([
+        M3u8PcrControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to PCR_EVERY_PES_PACKET a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This parameter is effective only when the PCR PID is the same as the video or audio elementary stream.',
+          ),
+        ),
+      ]),
+      PcrPid: v.intersect([
+        IntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Packet Identifier (PID) of the Program Clock Reference (PCR) in the transport stream. When no value is given, the encoder will assign the same value as the Video PID.',
+          ),
+        ),
+      ]),
+      PmtInterval: v.intersect([
+        IntegerMin0Max1000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The number of milliseconds between instances of this table in the output transport stream.',
+          ),
+        ),
+      ]),
+      PmtPid: v.intersect([
+        IntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Packet Identifier (PID) for the Program Map Table (PMT) in the transport stream.',
+          ),
+        ),
+      ]),
+      PrivateMetadataPid: v.intersect([
+        IntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Packet Identifier (PID) of the private metadata stream in the transport stream.',
+          ),
+        ),
+      ]),
+      ProgramNumber: v.intersect([
+        IntegerMin0Max65535Schema,
+        v.pipe(
+          v.any(),
+          v.description('The value of the program number field in the Program Map Table.'),
+        ),
+      ]),
+      Scte35Pid: v.intersect([
+        IntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description('Packet Identifier (PID) of the SCTE-35 stream in the transport stream.'),
+        ),
+      ]),
+      Scte35Source: v.intersect([
+        M3u8Scte35SourceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "For SCTE-35 markers from your input-- Choose Passthrough (PASSTHROUGH) if you want SCTE-35 markers that appear in your input to also appear in this output. Choose None (NONE) if you don't want SCTE-35 markers in this output. For SCTE-35 markers from an ESAM XML document-- Choose None (NONE) if you don't want manifest conditioning. Choose Passthrough (PASSTHROUGH) and choose Ad markers (adMarkers) if you do want manifest conditioning. In both cases, also provide the ESAM XML as a string in the setting Signal processing notification XML (sccXml).",
+          ),
+        ),
+      ]),
+      TimedMetadata: v.intersect([
+        TimedMetadataSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set ID3 metadata (timedMetadata) to Passthrough (PASSTHROUGH) to include ID3 metadata in this output. This includes ID3 metadata from the following features: ID3 timestamp period (timedMetadataId3Period), and Custom ID3 metadata inserter (timedMetadataInsertion). To exclude this ID3 metadata in this output: set ID3 metadata to None (NONE) or leave blank.',
+          ),
+        ),
+      ]),
+      TimedMetadataPid: v.intersect([
+        IntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Packet Identifier (PID) of the ID3 metadata stream in the transport stream.',
+          ),
+        ),
+      ]),
+      TransportStreamId: v.intersect([
+        IntegerMin0Max65535Schema,
+        v.pipe(
+          v.any(),
+          v.description('The value of the transport stream ID field in the Program Map Table.'),
+        ),
+      ]),
+      VideoPid: v.intersect([
+        IntegerMin32Max8182Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Packet Identifier (PID) of the elementary video stream in the transport stream.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'These settings relate to the MPEG-2 transport stream (MPEG2-TS) container for the MPEG2-TS segments in your HLS outputs.',
+  ),
+)
+
+export type M3u8SettingsSchema = v.InferOutput<typeof M3u8SettingsSchema>
+
+export const MovClapAtomSchema = v.pipe(
+  v.picklist(['INCLUDE', 'EXCLUDE']),
+  v.description("When enabled, include 'clap' atom if appropriate for the video output settings."),
+)
+
+export type MovClapAtomSchema = v.InferOutput<typeof MovClapAtomSchema>
+
+export const MovCslgAtomSchema = v.pipe(
+  v.picklist(['INCLUDE', 'EXCLUDE']),
+  v.description(
+    "When enabled, file composition times will start at zero, composition times in the 'ctts' (composition time to sample) box for B-frames will be negative, and a 'cslg' (composition shift least greatest) box will be included per 14496-1 amendment 1. This improves compatibility with Apple players and tools.",
+  ),
+)
+
+export type MovCslgAtomSchema = v.InferOutput<typeof MovCslgAtomSchema>
+
+export const MovMpeg2FourCCControlSchema = v.pipe(
+  v.picklist(['XDCAM', 'MPEG']),
+  v.description(
+    'When set to XDCAM, writes MPEG2 video streams into the QuickTime file using XDCAM fourcc codes. This increases compatibility with Apple editors and players, but may decrease compatibility with other players. Only applicable when the video codec is MPEG2.',
+  ),
+)
+
+export type MovMpeg2FourCCControlSchema = v.InferOutput<typeof MovMpeg2FourCCControlSchema>
+
+export const MovPaddingControlSchema = v.pipe(
+  v.picklist(['OMNEON', 'NONE']),
+  v.description(
+    "Unless you need Omneon compatibility: Keep the default value, None. To make this output compatible with Omneon: Choose Omneon. When you do, MediaConvert increases the length of the 'elst' edit list atom. Note that this might cause file rejections when a recipient of the output file doesn't expect this extra padding.",
+  ),
+)
+
+export type MovPaddingControlSchema = v.InferOutput<typeof MovPaddingControlSchema>
+
+export const MovReferenceSchema = v.pipe(
+  v.picklist(['SELF_CONTAINED', 'EXTERNAL']),
+  v.description('Always keep the default value (SELF_CONTAINED) for this setting.'),
+)
+
+export type MovReferenceSchema = v.InferOutput<typeof MovReferenceSchema>
+
+export const MovSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      ClapAtom: v.intersect([
+        MovClapAtomSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "When enabled, include 'clap' atom if appropriate for the video output settings.",
+          ),
+        ),
+      ]),
+      CslgAtom: v.intersect([
+        MovCslgAtomSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "When enabled, file composition times will start at zero, composition times in the 'ctts' (composition time to sample) box for B-frames will be negative, and a 'cslg' (composition shift least greatest) box will be included per 14496-1 amendment 1. This improves compatibility with Apple players and tools.",
+          ),
+        ),
+      ]),
+      Mpeg2FourCCControl: v.intersect([
+        MovMpeg2FourCCControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When set to XDCAM, writes MPEG2 video streams into the QuickTime file using XDCAM fourcc codes. This increases compatibility with Apple editors and players, but may decrease compatibility with other players. Only applicable when the video codec is MPEG2.',
+          ),
+        ),
+      ]),
+      PaddingControl: v.intersect([
+        MovPaddingControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Unless you need Omneon compatibility: Keep the default value, None. To make this output compatible with Omneon: Choose Omneon. When you do, MediaConvert increases the length of the 'elst' edit list atom. Note that this might cause file rejections when a recipient of the output file doesn't expect this extra padding.",
+          ),
+        ),
+      ]),
+      Reference: v.intersect([
+        MovReferenceSchema,
+        v.pipe(
+          v.any(),
+          v.description('Always keep the default value (SELF_CONTAINED) for this setting.'),
+        ),
+      ]),
+    }),
+  ),
+  v.description('These settings relate to your QuickTime MOV output container.'),
+)
+
+export type MovSettingsSchema = v.InferOutput<typeof MovSettingsSchema>
+
+export const Mp4CslgAtomSchema = v.pipe(
+  v.picklist(['INCLUDE', 'EXCLUDE']),
+  v.description(
+    "When enabled, file composition times will start at zero, composition times in the 'ctts' (composition time to sample) box for B-frames will be negative, and a 'cslg' (composition shift least greatest) box will be included per 14496-1 amendment 1. This improves compatibility with Apple players and tools.",
+  ),
+)
+
+export type Mp4CslgAtomSchema = v.InferOutput<typeof Mp4CslgAtomSchema>
+
+export const IntegerMin0Max1Schema = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(1))
+
+export type IntegerMin0Max1Schema = v.InferOutput<typeof IntegerMin0Max1Schema>
+
+export const Mp4FreeSpaceBoxSchema = v.pipe(
+  v.picklist(['INCLUDE', 'EXCLUDE']),
+  v.description('Inserts a free-space box immediately after the moov box.'),
+)
+
+export type Mp4FreeSpaceBoxSchema = v.InferOutput<typeof Mp4FreeSpaceBoxSchema>
+
+export const Mp4MoovPlacementSchema = v.pipe(
+  v.picklist(['PROGRESSIVE_DOWNLOAD', 'NORMAL']),
+  v.description(
+    'If set to PROGRESSIVE_DOWNLOAD, the MOOV atom is relocated to the beginning of the archive as required for progressive downloading. Otherwise it is placed normally at the end.',
+  ),
+)
+
+export type Mp4MoovPlacementSchema = v.InferOutput<typeof Mp4MoovPlacementSchema>
+
+export const Mp4SettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AudioDuration: v.intersect([
+        CmfcAudioDurationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify this setting only when your output will be consumed by a downstream repackaging workflow that is sensitive to very small duration differences between video and audio. For this situation, choose Match video duration (MATCH_VIDEO_DURATION). In all other cases, keep the default value, Default codec duration (DEFAULT_CODEC_DURATION). When you choose Match video duration, MediaConvert pads the output audio streams with silence or trims them to ensure that the total duration of each audio stream is at least as long as the total duration of the video stream. After padding or trimming, the audio stream duration is no more than one frame longer than the video stream. MediaConvert applies audio padding or trimming only to the end of the last segment of the output. For unsegmented outputs, MediaConvert adds padding only to the end of the file. When you keep the default value, any minor discrepancies between audio and video duration will depend on your output audio codec.',
+          ),
+        ),
+      ]),
+      CslgAtom: v.intersect([
+        Mp4CslgAtomSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "When enabled, file composition times will start at zero, composition times in the 'ctts' (composition time to sample) box for B-frames will be negative, and a 'cslg' (composition shift least greatest) box will be included per 14496-1 amendment 1. This improves compatibility with Apple players and tools.",
+          ),
+        ),
+      ]),
+      CttsVersion: v.intersect([
+        IntegerMin0Max1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless compliance to the CTTS box version specification matters in your workflow. Specify a value of 1 to set your CTTS box version to 1 and make your output compliant with the specification. When you specify a value of 1, you must also set CSLG atom (cslgAtom) to the value INCLUDE. Keep the default value 0 to set your CTTS box version to 0. This can provide backward compatibility for some players and packagers.',
+          ),
+        ),
+      ]),
+      FreeSpaceBox: v.intersect([
+        Mp4FreeSpaceBoxSchema,
+        v.pipe(v.any(), v.description('Inserts a free-space box immediately after the moov box.')),
+      ]),
+      MoovPlacement: v.intersect([
+        Mp4MoovPlacementSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If set to PROGRESSIVE_DOWNLOAD, the MOOV atom is relocated to the beginning of the archive as required for progressive downloading. Otherwise it is placed normally at the end.',
+          ),
+        ),
+      ]),
+      Mp4MajorBrand: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Overrides the "Major Brand" field in the output file. Usually not necessary to specify.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'These settings relate to your MP4 output container. You can create audio only outputs with this container. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/supported-codecs-containers-audio-only.html#output-codecs-and-containers-supported-for-audio-only.',
+  ),
+)
+
+export type Mp4SettingsSchema = v.InferOutput<typeof Mp4SettingsSchema>
+
+export const MpdAccessibilityCaptionHintsSchema = v.pipe(
+  v.picklist(['INCLUDE', 'EXCLUDE']),
+  v.description(
+    'Optional. Choose Include (INCLUDE) to have MediaConvert mark up your DASH manifest with <Accessibility> elements for embedded 608 captions. This markup isn\'t generally required, but some video players require it to discover and play embedded 608 captions. Keep the default value, Exclude (EXCLUDE), to leave these elements out. When you enable this setting, this is the markup that MediaConvert includes in your manifest: <Accessibility schemeIdUri="urn:scte:dash:cc:cea-608:2015" value="CC1=eng"/>',
+  ),
+)
+
+export type MpdAccessibilityCaptionHintsSchema = v.InferOutput<
+  typeof MpdAccessibilityCaptionHintsSchema
+>
+
+export const MpdAudioDurationSchema = v.pipe(
+  v.picklist(['DEFAULT_CODEC_DURATION', 'MATCH_VIDEO_DURATION']),
+  v.description(
+    'Specify this setting only when your output will be consumed by a downstream repackaging workflow that is sensitive to very small duration differences between video and audio. For this situation, choose Match video duration (MATCH_VIDEO_DURATION). In all other cases, keep the default value, Default codec duration (DEFAULT_CODEC_DURATION). When you choose Match video duration, MediaConvert pads the output audio streams with silence or trims them to ensure that the total duration of each audio stream is at least as long as the total duration of the video stream. After padding or trimming, the audio stream duration is no more than one frame longer than the video stream. MediaConvert applies audio padding or trimming only to the end of the last segment of the output. For unsegmented outputs, MediaConvert adds padding only to the end of the file. When you keep the default value, any minor discrepancies between audio and video duration will depend on your output audio codec.',
+  ),
+)
+
+export type MpdAudioDurationSchema = v.InferOutput<typeof MpdAudioDurationSchema>
+
+export const MpdCaptionContainerTypeSchema = v.pipe(
+  v.picklist(['RAW', 'FRAGMENTED_MP4']),
+  v.description(
+    'Use this setting only in DASH output groups that include sidecar TTML or IMSC captions. You specify sidecar captions in a separate output from your audio and video. Choose Raw (RAW) for captions in a single XML file in a raw container. Choose Fragmented MPEG-4 (FRAGMENTED_MP4) for captions in XML format contained within fragmented MP4 files. This set of fragmented MP4 files is separate from your video and audio fragmented MP4 files.',
+  ),
+)
+
+export type MpdCaptionContainerTypeSchema = v.InferOutput<typeof MpdCaptionContainerTypeSchema>
+
+export const MpdKlvMetadataSchema = v.pipe(
+  v.picklist(['NONE', 'PASSTHROUGH']),
+  v.description(
+    'To include key-length-value metadata in this output: Set KLV metadata insertion to Passthrough. MediaConvert reads KLV metadata present in your input and writes each instance to a separate event message box in the output, according to MISB ST1910.1. To exclude this KLV metadata: Set KLV metadata insertion to None or leave blank.',
+  ),
+)
+
+export type MpdKlvMetadataSchema = v.InferOutput<typeof MpdKlvMetadataSchema>
+
+export const MpdManifestMetadataSignalingSchema = v.pipe(
+  v.picklist(['ENABLED', 'DISABLED']),
+  v.description(
+    'To add an InbandEventStream element in your output MPD manifest for each type of event message, set Manifest metadata signaling to Enabled. For ID3 event messages, the InbandEventStream element schemeIdUri will be same value that you specify for ID3 metadata scheme ID URI. For SCTE35 event messages, the InbandEventStream element schemeIdUri will be "urn:scte:scte35:2013:bin". To leave these elements out of your output MPD manifest, set Manifest metadata signaling to Disabled. To enable Manifest metadata signaling, you must also set SCTE-35 source to Passthrough, ESAM SCTE-35 to insert, or ID3 metadata (TimedMetadata) to Passthrough.',
+  ),
+)
+
+export type MpdManifestMetadataSignalingSchema = v.InferOutput<
+  typeof MpdManifestMetadataSignalingSchema
+>
+
+export const MpdScte35EsamSchema = v.pipe(
+  v.picklist(['INSERT', 'NONE']),
+  v.description(
+    'Use this setting only when you specify SCTE-35 markers from ESAM. Choose INSERT to put SCTE-35 markers in this output at the insertion points that you specify in an ESAM XML document. Provide the document in the setting SCC XML (sccXml).',
+  ),
+)
+
+export type MpdScte35EsamSchema = v.InferOutput<typeof MpdScte35EsamSchema>
+
+export const MpdScte35SourceSchema = v.pipe(
+  v.picklist(['PASSTHROUGH', 'NONE']),
+  v.description(
+    "Ignore this setting unless you have SCTE-35 markers in your input video file. Choose Passthrough (PASSTHROUGH) if you want SCTE-35 markers that appear in your input to also appear in this output. Choose None (NONE) if you don't want those SCTE-35 markers in this output.",
+  ),
+)
+
+export type MpdScte35SourceSchema = v.InferOutput<typeof MpdScte35SourceSchema>
+
+export const MpdTimedMetadataSchema = v.pipe(
+  v.picklist(['PASSTHROUGH', 'NONE']),
+  v.description(
+    'To include ID3 metadata in this output: Set ID3 metadata (timedMetadata) to Passthrough (PASSTHROUGH). Specify this ID3 metadata in Custom ID3 metadata inserter (timedMetadataInsertion). MediaConvert writes each instance of ID3 metadata in a separate Event Message (eMSG) box. To exclude this ID3 metadata: Set ID3 metadata to None (NONE) or leave blank.',
+  ),
+)
+
+export type MpdTimedMetadataSchema = v.InferOutput<typeof MpdTimedMetadataSchema>
+
+export const MpdTimedMetadataBoxVersionSchema = v.pipe(
+  v.picklist(['VERSION_0', 'VERSION_1']),
+  v.description(
+    'Specify the event message box (eMSG) version for ID3 timed metadata in your output.\nFor more information, see ISO/IEC 23009-1:2022 section 5.10.3.3.3 Syntax.\nLeave blank to use the default value Version 0.\nWhen you specify Version 1, you must also set ID3 metadata (timedMetadata) to Passthrough.',
+  ),
+)
+
+export type MpdTimedMetadataBoxVersionSchema = v.InferOutput<
+  typeof MpdTimedMetadataBoxVersionSchema
+>
+
+export const MpdSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AccessibilityCaptionHints: v.intersect([
+        MpdAccessibilityCaptionHintsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Choose Include (INCLUDE) to have MediaConvert mark up your DASH manifest with <Accessibility> elements for embedded 608 captions. This markup isn\'t generally required, but some video players require it to discover and play embedded 608 captions. Keep the default value, Exclude (EXCLUDE), to leave these elements out. When you enable this setting, this is the markup that MediaConvert includes in your manifest: <Accessibility schemeIdUri="urn:scte:dash:cc:cea-608:2015" value="CC1=eng"/>',
+          ),
+        ),
+      ]),
+      AudioDuration: v.intersect([
+        MpdAudioDurationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify this setting only when your output will be consumed by a downstream repackaging workflow that is sensitive to very small duration differences between video and audio. For this situation, choose Match video duration (MATCH_VIDEO_DURATION). In all other cases, keep the default value, Default codec duration (DEFAULT_CODEC_DURATION). When you choose Match video duration, MediaConvert pads the output audio streams with silence or trims them to ensure that the total duration of each audio stream is at least as long as the total duration of the video stream. After padding or trimming, the audio stream duration is no more than one frame longer than the video stream. MediaConvert applies audio padding or trimming only to the end of the last segment of the output. For unsegmented outputs, MediaConvert adds padding only to the end of the file. When you keep the default value, any minor discrepancies between audio and video duration will depend on your output audio codec.',
+          ),
+        ),
+      ]),
+      CaptionContainerType: v.intersect([
+        MpdCaptionContainerTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only in DASH output groups that include sidecar TTML or IMSC captions. You specify sidecar captions in a separate output from your audio and video. Choose Raw (RAW) for captions in a single XML file in a raw container. Choose Fragmented MPEG-4 (FRAGMENTED_MP4) for captions in XML format contained within fragmented MP4 files. This set of fragmented MP4 files is separate from your video and audio fragmented MP4 files.',
+          ),
+        ),
+      ]),
+      KlvMetadata: v.intersect([
+        MpdKlvMetadataSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'To include key-length-value metadata in this output: Set KLV metadata insertion to Passthrough. MediaConvert reads KLV metadata present in your input and writes each instance to a separate event message box in the output, according to MISB ST1910.1. To exclude this KLV metadata: Set KLV metadata insertion to None or leave blank.',
+          ),
+        ),
+      ]),
+      ManifestMetadataSignaling: v.intersect([
+        MpdManifestMetadataSignalingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'To add an InbandEventStream element in your output MPD manifest for each type of event message, set Manifest metadata signaling to Enabled. For ID3 event messages, the InbandEventStream element schemeIdUri will be same value that you specify for ID3 metadata scheme ID URI. For SCTE35 event messages, the InbandEventStream element schemeIdUri will be "urn:scte:scte35:2013:bin". To leave these elements out of your output MPD manifest, set Manifest metadata signaling to Disabled. To enable Manifest metadata signaling, you must also set SCTE-35 source to Passthrough, ESAM SCTE-35 to insert, or ID3 metadata (TimedMetadata) to Passthrough.',
+          ),
+        ),
+      ]),
+      Scte35Esam: v.intersect([
+        MpdScte35EsamSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only when you specify SCTE-35 markers from ESAM. Choose INSERT to put SCTE-35 markers in this output at the insertion points that you specify in an ESAM XML document. Provide the document in the setting SCC XML (sccXml).',
+          ),
+        ),
+      ]),
+      Scte35Source: v.intersect([
+        MpdScte35SourceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Ignore this setting unless you have SCTE-35 markers in your input video file. Choose Passthrough (PASSTHROUGH) if you want SCTE-35 markers that appear in your input to also appear in this output. Choose None (NONE) if you don't want those SCTE-35 markers in this output.",
+          ),
+        ),
+      ]),
+      TimedMetadata: v.intersect([
+        MpdTimedMetadataSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'To include ID3 metadata in this output: Set ID3 metadata (timedMetadata) to Passthrough (PASSTHROUGH). Specify this ID3 metadata in Custom ID3 metadata inserter (timedMetadataInsertion). MediaConvert writes each instance of ID3 metadata in a separate Event Message (eMSG) box. To exclude this ID3 metadata: Set ID3 metadata to None (NONE) or leave blank.',
+          ),
+        ),
+      ]),
+      TimedMetadataBoxVersion: v.intersect([
+        MpdTimedMetadataBoxVersionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the event message box (eMSG) version for ID3 timed metadata in your output.\nFor more information, see ISO/IEC 23009-1:2022 section 5.10.3.3.3 Syntax.\nLeave blank to use the default value Version 0.\nWhen you specify Version 1, you must also set ID3 metadata (timedMetadata) to Passthrough.',
+          ),
+        ),
+      ]),
+      TimedMetadataSchemeIdUri: v.intersect([
+        StringMax1000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the event message box (eMSG) scheme ID URI (scheme_id_uri) for ID3 timed metadata in your output. For more information, see ISO/IEC 23009-1:2022 section 5.10.3.3.4 Semantics. Leave blank to use the default value: https://aomedia.org/emsg/ID3 When you specify a value for ID3 metadata scheme ID URI, you must also set ID3 metadata (timedMetadata) to Passthrough.',
+          ),
+        ),
+      ]),
+      TimedMetadataValue: v.intersect([
+        StringMax1000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the event message box (eMSG) value for ID3 timed metadata in your output. For more information, see ISO/IEC 23009-1:2022 section 5.10.3.3.4 Semantics. When you specify a value for ID3 Metadata Value, you must also set ID3 metadata (timedMetadata) to Passthrough.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'These settings relate to the fragmented MP4 container for the segments in your DASH outputs.',
+  ),
+)
+
+export type MpdSettingsSchema = v.InferOutput<typeof MpdSettingsSchema>
+
+export const MxfAfdSignalingSchema = v.pipe(
+  v.picklist(['NO_COPY', 'COPY_FROM_VIDEO']),
+  v.description(
+    "Optional. When you have AFD signaling set up in your output video stream, use this setting to choose whether to also include it in the MXF wrapper. Choose Don't copy (NO_COPY) to exclude AFD signaling from the MXF wrapper. Choose Copy from video stream (COPY_FROM_VIDEO) to copy the AFD values from the video stream for this output to the MXF wrapper. Regardless of which option you choose, the AFD values remain in the video stream. Related settings: To set up your output to include or exclude AFD values, see AfdSignaling, under VideoDescription. On the console, find AFD signaling under the output's video encoding settings.",
+  ),
+)
+
+export type MxfAfdSignalingSchema = v.InferOutput<typeof MxfAfdSignalingSchema>
+
+export const MxfProfileSchema = v.pipe(
+  v.picklist(['D_10', 'XDCAM', 'OP1A', 'XAVC']),
+  v.description(
+    'Specify the MXF profile, also called shim, for this output. When you choose Auto, MediaConvert chooses a profile based on the video codec and resolution. For a list of codecs supported with each MXF profile, see https://docs.aws.amazon.com/mediaconvert/latest/ug/codecs-supported-with-each-mxf-profile.html. For more information about the automatic selection behavior, see https://docs.aws.amazon.com/mediaconvert/latest/ug/default-automatic-selection-of-mxf-profiles.html.',
+  ),
+)
+
+export type MxfProfileSchema = v.InferOutput<typeof MxfProfileSchema>
+
+export const MxfXavcDurationModeSchema = v.pipe(
+  v.picklist(['ALLOW_ANY_DURATION', 'DROP_FRAMES_FOR_COMPLIANCE']),
+  v.description(
+    'To create an output that complies with the XAVC file format guidelines for interoperability, keep the default value, Drop frames for compliance (DROP_FRAMES_FOR_COMPLIANCE). To include all frames from your input in this output, keep the default setting, Allow any duration (ALLOW_ANY_DURATION). The number of frames that MediaConvert excludes when you set this to Drop frames for compliance depends on the output frame rate and duration.',
+  ),
+)
+
+export type MxfXavcDurationModeSchema = v.InferOutput<typeof MxfXavcDurationModeSchema>
+
+export const MxfXavcProfileSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      DurationMode: v.intersect([
+        MxfXavcDurationModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'To create an output that complies with the XAVC file format guidelines for interoperability, keep the default value, Drop frames for compliance (DROP_FRAMES_FOR_COMPLIANCE). To include all frames from your input in this output, keep the default setting, Allow any duration (ALLOW_ANY_DURATION). The number of frames that MediaConvert excludes when you set this to Drop frames for compliance depends on the output frame rate and duration.',
+          ),
+        ),
+      ]),
+      MaxAncDataSize: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a value for this setting only for outputs that you set up with one of these two XAVC profiles: XAVC HD Intra CBG (XAVC_HD_INTRA_CBG) or XAVC 4K Intra CBG (XAVC_4K_INTRA_CBG). Specify the amount of space in each frame that the service reserves for ancillary data, such as teletext captions. The default value for this setting is 1492 bytes per frame. This should be sufficient to prevent overflow unless you have multiple pages of teletext captions data. If you have a large amount of teletext data, specify a larger number.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Specify the XAVC profile settings for MXF outputs when you set your MXF profile to XAVC.',
+  ),
+)
+
+export type MxfXavcProfileSettingsSchema = v.InferOutput<typeof MxfXavcProfileSettingsSchema>
+
+export const MxfSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AfdSignaling: v.intersect([
+        MxfAfdSignalingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optional. When you have AFD signaling set up in your output video stream, use this setting to choose whether to also include it in the MXF wrapper. Choose Don't copy (NO_COPY) to exclude AFD signaling from the MXF wrapper. Choose Copy from video stream (COPY_FROM_VIDEO) to copy the AFD values from the video stream for this output to the MXF wrapper. Regardless of which option you choose, the AFD values remain in the video stream. Related settings: To set up your output to include or exclude AFD values, see AfdSignaling, under VideoDescription. On the console, find AFD signaling under the output's video encoding settings.",
+          ),
+        ),
+      ]),
+      Profile: v.intersect([
+        MxfProfileSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the MXF profile, also called shim, for this output. When you choose Auto, MediaConvert chooses a profile based on the video codec and resolution. For a list of codecs supported with each MXF profile, see https://docs.aws.amazon.com/mediaconvert/latest/ug/codecs-supported-with-each-mxf-profile.html. For more information about the automatic selection behavior, see https://docs.aws.amazon.com/mediaconvert/latest/ug/default-automatic-selection-of-mxf-profiles.html.',
+          ),
+        ),
+      ]),
+      XavcProfileSettings: v.intersect([
+        MxfXavcProfileSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the XAVC profile settings for MXF outputs when you set your MXF profile to XAVC.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('These settings relate to your MXF output container.'),
+)
+
+export type MxfSettingsSchema = v.InferOutput<typeof MxfSettingsSchema>
+
+export const ContainerSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      CmfcSettings: v.intersect([
+        CmfcSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'These settings relate to the fragmented MP4 container for the segments in your CMAF outputs.',
+          ),
+        ),
+      ]),
+      Container: v.intersect([
+        ContainerTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Container for this output. Some containers require a container settings object. If not specified, the default object will be created.',
+          ),
+        ),
+      ]),
+      F4vSettings: v.intersect([
+        F4vSettingsSchema,
+        v.pipe(v.any(), v.description('Settings for F4v container')),
+      ]),
+      M2tsSettings: v.intersect([
+        M2tsSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "MPEG-2 TS container settings. These apply to outputs in a File output group when the output's container (ContainerType) is MPEG-2 Transport Stream (M2TS). In these assets, data is organized by the program map table (PMT). Each transport stream program contains subsets of data, including audio, video, and metadata. Each of these subsets of data has a numerical label called a packet identifier (PID). Each transport stream program corresponds to one MediaConvert output. The PMT lists the types of data in a program along with their PID. Downstream systems and players use the program map table to look up the PID for each type of data it accesses and then uses the PIDs to locate specific data within the asset.",
+          ),
+        ),
+      ]),
+      M3u8Settings: v.intersect([
+        M3u8SettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'These settings relate to the MPEG-2 transport stream (MPEG2-TS) container for the MPEG2-TS segments in your HLS outputs.',
+          ),
+        ),
+      ]),
+      MovSettings: v.intersect([
+        MovSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description('These settings relate to your QuickTime MOV output container.'),
+        ),
+      ]),
+      Mp4Settings: v.intersect([
+        Mp4SettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'These settings relate to your MP4 output container. You can create audio only outputs with this container. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/supported-codecs-containers-audio-only.html#output-codecs-and-containers-supported-for-audio-only.',
+          ),
+        ),
+      ]),
+      MpdSettings: v.intersect([
+        MpdSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'These settings relate to the fragmented MP4 container for the segments in your DASH outputs.',
+          ),
+        ),
+      ]),
+      MxfSettings: v.intersect([
+        MxfSettingsSchema,
+        v.pipe(v.any(), v.description('These settings relate to your MXF output container.')),
+      ]),
+    }),
+  ),
+  v.description('Container specific settings.'),
+)
+
+export type ContainerSettingsSchema = v.InferOutput<typeof ContainerSettingsSchema>
+
+export const HlsAudioOnlyContainerSchema = v.pipe(
+  v.picklist(['AUTOMATIC', 'M2TS']),
+  v.description(
+    'Use this setting only in audio-only outputs. Choose MPEG-2 Transport Stream (M2TS) to create a file in an MPEG2-TS container. Keep the default value Automatic (AUTOMATIC) to create a raw audio-only file with no container. Regardless of the value that you specify here, if this output has video, the service will place outputs into an MPEG2-TS container.',
+  ),
+)
+
+export type HlsAudioOnlyContainerSchema = v.InferOutput<typeof HlsAudioOnlyContainerSchema>
+
+export const HlsAudioTrackTypeSchema = v.pipe(
+  v.picklist([
+    'ALTERNATE_AUDIO_AUTO_SELECT_DEFAULT',
+    'ALTERNATE_AUDIO_AUTO_SELECT',
+    'ALTERNATE_AUDIO_NOT_AUTO_SELECT',
+    'AUDIO_ONLY_VARIANT_STREAM',
+  ]),
+  v.description(
+    'Four types of audio-only tracks are supported: Audio-Only Variant Stream The client can play back this audio-only stream instead of video in low-bandwidth scenarios. Represented as an EXT-X-STREAM-INF in the HLS manifest. Alternate Audio, Auto Select, Default Alternate rendition that the client should try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=YES, AUTOSELECT=YES Alternate Audio, Auto Select, Not Default Alternate rendition that the client may try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=NO, AUTOSELECT=YES Alternate Audio, not Auto Select Alternate rendition that the client will not try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=NO, AUTOSELECT=NO',
+  ),
+)
+
+export type HlsAudioTrackTypeSchema = v.InferOutput<typeof HlsAudioTrackTypeSchema>
+
+export const HlsDescriptiveVideoServiceFlagSchema = v.pipe(
+  v.picklist(['DONT_FLAG', 'FLAG']),
+  v.description(
+    'Specify whether to flag this audio track as descriptive video service (DVS) in your HLS parent manifest. When you choose Flag (FLAG), MediaConvert includes the parameter CHARACTERISTICS="public.accessibility.describes-video" in the EXT-X-MEDIA entry for this track. When you keep the default choice, Don\'t flag (DONT_FLAG), MediaConvert leaves this parameter out. The DVS flag can help with accessibility on Apple devices. For more information, see the Apple documentation.',
+  ),
+)
+
+export type HlsDescriptiveVideoServiceFlagSchema = v.InferOutput<
+  typeof HlsDescriptiveVideoServiceFlagSchema
+>
+
+export const HlsIFrameOnlyManifestSchema = v.pipe(
+  v.picklist(['INCLUDE', 'EXCLUDE']),
+  v.description(
+    "Choose Include (INCLUDE) to have MediaConvert generate a child manifest that lists only the I-frames for this rendition, in addition to your regular manifest for this rendition. You might use this manifest as part of a workflow that creates preview functions for your video. MediaConvert adds both the I-frame only child manifest and the regular child manifest to the parent manifest. When you don't need the I-frame only child manifest, keep the default value Exclude (EXCLUDE).",
+  ),
+)
+
+export type HlsIFrameOnlyManifestSchema = v.InferOutput<typeof HlsIFrameOnlyManifestSchema>
+
+export const HlsSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AudioGroupId: v.intersect([
+        StringSchema,
+        v.pipe(v.any(), v.description('Specifies the group to which the audio rendition belongs.')),
+      ]),
+      AudioOnlyContainer: v.intersect([
+        HlsAudioOnlyContainerSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only in audio-only outputs. Choose MPEG-2 Transport Stream (M2TS) to create a file in an MPEG2-TS container. Keep the default value Automatic (AUTOMATIC) to create an audio-only file in a raw container. Regardless of the value that you specify here, if this output has video, the service will place the output into an MPEG2-TS container.',
+          ),
+        ),
+      ]),
+      AudioRenditionSets: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "List all the audio groups that are used with the video output stream. Input all the audio GROUP-IDs that are associated to the video, separate by ','.",
+          ),
+        ),
+      ]),
+      AudioTrackType: v.intersect([
+        HlsAudioTrackTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Four types of audio-only tracks are supported: Audio-Only Variant Stream The client can play back this audio-only stream instead of video in low-bandwidth scenarios. Represented as an EXT-X-STREAM-INF in the HLS manifest. Alternate Audio, Auto Select, Default Alternate rendition that the client should try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=YES, AUTOSELECT=YES Alternate Audio, Auto Select, Not Default Alternate rendition that the client may try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=NO, AUTOSELECT=YES Alternate Audio, not Auto Select Alternate rendition that the client will not try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=NO, AUTOSELECT=NO',
+          ),
+        ),
+      ]),
+      DescriptiveVideoServiceFlag: v.intersect([
+        HlsDescriptiveVideoServiceFlagSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify whether to flag this audio track as descriptive video service (DVS) in your HLS parent manifest. When you choose Flag (FLAG), MediaConvert includes the parameter CHARACTERISTICS="public.accessibility.describes-video" in the EXT-X-MEDIA entry for this track. When you keep the default choice, Don\'t flag (DONT_FLAG), MediaConvert leaves this parameter out. The DVS flag can help with accessibility on Apple devices. For more information, see the Apple documentation.',
+          ),
+        ),
+      ]),
+      IFrameOnlyManifest: v.intersect([
+        HlsIFrameOnlyManifestSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Choose Include (INCLUDE) to have MediaConvert generate a child manifest that lists only the I-frames for this rendition, in addition to your regular manifest for this rendition. You might use this manifest as part of a workflow that creates preview functions for your video. MediaConvert adds both the I-frame only child manifest and the regular child manifest to the parent manifest. When you don't need the I-frame only child manifest, keep the default value Exclude (EXCLUDE).",
+          ),
+        ),
+      ]),
+      SegmentModifier: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting to add an identifying string to the filename of each segment. The service adds this string between the name modifier and segment index number. You can use format identifiers in the string. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/using-variables-in-your-job-settings.html',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Settings for HLS output groups'),
+)
+
+export type HlsSettingsSchema = v.InferOutput<typeof HlsSettingsSchema>
+
+export const OutputSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      HlsSettings: v.intersect([
+        HlsSettingsSchema,
+        v.pipe(v.any(), v.description('Settings for HLS output groups')),
+      ]),
+    }),
+  ),
+  v.description('Specific settings for this type of output.'),
+)
+
+export type OutputSettingsSchema = v.InferOutput<typeof OutputSettingsSchema>
+
+export const StringMin0Schema = v.pipe(v.string(), v.minCodePoints(0))
+
+export type StringMin0Schema = v.InferOutput<typeof StringMin0Schema>
+
+export const AfdSignalingSchema = v.pipe(
+  v.picklist(['NONE', 'AUTO', 'FIXED']),
+  v.description(
+    'This setting only applies to H.264, H.265, and MPEG2 outputs. Use Insert AFD signaling (AfdSignaling) to specify whether the service includes AFD values in the output video data and what those values are. * Choose None to remove all AFD values from this output. * Choose Fixed to ignore input AFD values and instead encode the value specified in the job. * Choose Auto to calculate output AFD values based on the input AFD scaler data.',
+  ),
+)
+
+export type AfdSignalingSchema = v.InferOutput<typeof AfdSignalingSchema>
+
+export const AntiAliasSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'The anti-alias filter is automatically applied to all outputs. The service no longer accepts the value DISABLED for AntiAlias. If you specify that in your job, the service will ignore the setting.',
+  ),
+)
+
+export type AntiAliasSchema = v.InferOutput<typeof AntiAliasSchema>
+
+export const Av1AdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['OFF', 'LOW', 'MEDIUM', 'HIGH', 'HIGHER', 'MAX']),
+  v.description(
+    'Specify the strength of any adaptive quantization filters that you enable. The value that you choose here applies to Spatial adaptive quantization (spatialAdaptiveQuantization).',
+  ),
+)
+
+export type Av1AdaptiveQuantizationSchema = v.InferOutput<typeof Av1AdaptiveQuantizationSchema>
+
+export const Av1BitDepthSchema = v.pipe(
+  v.picklist(['BIT_8', 'BIT_10']),
+  v.description(
+    'Specify the Bit depth (Av1BitDepth). You can choose 8-bit (BIT_8) or 10-bit (BIT_10).',
+  ),
+)
+
+export type Av1BitDepthSchema = v.InferOutput<typeof Av1BitDepthSchema>
+
+export const Av1FramerateControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+  ),
+)
+
+export type Av1FramerateControlSchema = v.InferOutput<typeof Av1FramerateControlSchema>
+
+export const Av1FramerateConversionAlgorithmSchema = v.pipe(
+  v.picklist(['DUPLICATE_DROP', 'INTERPOLATE', 'FRAMEFORMER']),
+  v.description(
+    'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+  ),
+)
+
+export type Av1FramerateConversionAlgorithmSchema = v.InferOutput<
+  typeof Av1FramerateConversionAlgorithmSchema
+>
+
+export const IntegerMin1000Max1152000000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1000),
+  v.maxValue(1152000000),
+)
+
+export type IntegerMin1000Max1152000000Schema = v.InferOutput<
+  typeof IntegerMin1000Max1152000000Schema
+>
+
+export const IntegerMin0Max15Schema = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(15))
+
+export type IntegerMin0Max15Schema = v.InferOutput<typeof IntegerMin0Max15Schema>
+
+export const IntegerMin1Max10Schema = v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(10))
+
+export type IntegerMin1Max10Schema = v.InferOutput<typeof IntegerMin1Max10Schema>
+
+export const DoubleMin0Max1Schema = v.number()
+
+export type DoubleMin0Max1Schema = v.InferOutput<typeof DoubleMin0Max1Schema>
+
+export const Av1QvbrSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      QvbrQualityLevel: v.intersect([
+        IntegerMin1Max10Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only when you set Rate control mode (RateControlMode) to QVBR. Specify the target quality level for this output. MediaConvert determines the right number of bits to use for each part of the video to maintain the video quality that you specify. When you keep the default value, AUTO, MediaConvert picks a quality level for you, based on characteristics of your input video. If you prefer to specify a quality level, specify a number from 1 through 10. Use higher numbers for greater quality. Level 10 results in nearly lossless compression. The quality level for most broadcast-quality transcodes is between 6 and 9. Optionally, to specify a value between whole numbers, also provide a value for the setting qvbrQualityLevelFineTune. For example, if you want your QVBR quality level to be 7.33, set qvbrQualityLevel to 7 and set qvbrQualityLevelFineTune to .33.',
+          ),
+        ),
+      ]),
+      QvbrQualityLevelFineTune: v.intersect([
+        DoubleMin0Max1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Specify a value here to set the QVBR quality to a level that is between whole numbers. For example, if you want your QVBR quality level to be 7.33, set qvbrQualityLevel to 7 and set qvbrQualityLevelFineTune to .33. MediaConvert rounds your QVBR quality level to the nearest third of a whole number. For example, if you set qvbrQualityLevel to 7 and you set qvbrQualityLevelFineTune to .25, your actual QVBR quality level is 7.33.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings for quality-defined variable bitrate encoding with the AV1 codec. Use these settings only when you set QVBR for Rate control mode (RateControlMode).',
+  ),
+)
+
+export type Av1QvbrSettingsSchema = v.InferOutput<typeof Av1QvbrSettingsSchema>
+
+export const Av1RateControlModeSchema = v.pipe(
+  v.literal('QVBR'),
+  v.description(
+    "'With AV1 outputs, for rate control mode, MediaConvert supports only quality-defined variable bitrate (QVBR). You can''t use CBR or VBR.'",
+  ),
+)
+
+export type Av1RateControlModeSchema = v.InferOutput<typeof Av1RateControlModeSchema>
+
+export const IntegerMin1Max32Schema = v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(32))
+
+export type IntegerMin1Max32Schema = v.InferOutput<typeof IntegerMin1Max32Schema>
+
+export const Av1SpatialAdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    "Keep the default value, Enabled (ENABLED), to adjust quantization within each frame based on spatial variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen with a lot of complex texture, you might choose to disable this feature. Related setting: When you enable spatial adaptive quantization, set the value for Adaptive quantization (adaptiveQuantization) depending on your content. For homogeneous content, such as cartoons and video games, set it to Low. For content with a wider variety of textures, set it to High or Higher.",
+  ),
+)
+
+export type Av1SpatialAdaptiveQuantizationSchema = v.InferOutput<
+  typeof Av1SpatialAdaptiveQuantizationSchema
+>
+
+export const Av1SettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AdaptiveQuantization: v.intersect([
+        Av1AdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the strength of any adaptive quantization filters that you enable. The value that you choose here applies to Spatial adaptive quantization (spatialAdaptiveQuantization).',
+          ),
+        ),
+      ]),
+      BitDepth: v.intersect([
+        Av1BitDepthSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the Bit depth (Av1BitDepth). You can choose 8-bit (BIT_8) or 10-bit (BIT_10).',
+          ),
+        ),
+      ]),
+      FramerateControl: v.intersect([
+        Av1FramerateControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+          ),
+        ),
+      ]),
+      FramerateConversionAlgorithm: v.intersect([
+        Av1FramerateConversionAlgorithmSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+          ),
+        ),
+      ]),
+      FramerateDenominator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateDenominator to specify the denominator of this fraction. In this example, use 1001 for the value of FramerateDenominator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      FramerateNumerator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateNumerator to specify the numerator of this fraction. In this example, use 24000 for the value of FramerateNumerator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      GopSize: v.intersect([
+        DoubleMin0Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the GOP length (keyframe interval) in frames. With AV1, MediaConvert doesn't support GOP length in seconds. This value must be greater than zero and preferably equal to 1 + ((numberBFrames + 1) * x), where x is an integer value.",
+          ),
+        ),
+      ]),
+      MaxBitrate: v.intersect([
+        IntegerMin1000Max1152000000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Maximum bitrate in bits/second. For example, enter five megabits per second as 5000000. Required when Rate control mode is QVBR.',
+          ),
+        ),
+      ]),
+      NumberBFramesBetweenReferenceFrames: v.intersect([
+        IntegerMin0Max15Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify from the number of B-frames, in the range of 0-15. For AV1 encoding, we recommend using 7 or 15. Choose a larger number for a lower bitrate and smaller file size; choose a smaller number for better video quality.',
+          ),
+        ),
+      ]),
+      QvbrSettings: v.intersect([
+        Av1QvbrSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings for quality-defined variable bitrate encoding with the H.265 codec. Use these settings only when you set QVBR for Rate control mode (RateControlMode).',
+          ),
+        ),
+      ]),
+      RateControlMode: v.intersect([
+        Av1RateControlModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "'With AV1 outputs, for rate control mode, MediaConvert supports only quality-defined variable bitrate (QVBR). You can''t use CBR or VBR.'",
+          ),
+        ),
+      ]),
+      Slices: v.intersect([
+        IntegerMin1Max32Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the number of slices per picture. This value must be 1, 2, 4, 8, 16, or 32. For progressive pictures, this value must be less than or equal to the number of macroblock rows. For interlaced pictures, this value must be less than or equal to half the number of macroblock rows.',
+          ),
+        ),
+      ]),
+      SpatialAdaptiveQuantization: v.intersect([
+        Av1SpatialAdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Keep the default value, Enabled (ENABLED), to adjust quantization within each frame based on spatial variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen with a lot of complex texture, you might choose to disable this feature. Related setting: When you enable spatial adaptive quantization, set the value for Adaptive quantization (adaptiveQuantization) depending on your content. For homogeneous content, such as cartoons and video games, set it to Low. For content with a wider variety of textures, set it to High or Higher.",
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set Codec, under VideoDescription>CodecSettings to the value AV1.',
+  ),
+)
+
+export type Av1SettingsSchema = v.InferOutput<typeof Av1SettingsSchema>
+
+export const AvcIntraClassSchema = v.pipe(
+  v.picklist(['CLASS_50', 'CLASS_100', 'CLASS_200', 'CLASS_4K_2K']),
+  v.description(
+    'Specify the AVC-Intra class of your output. The AVC-Intra class selection determines the output video bit rate depending on the frame rate of the output. Outputs with higher class values have higher bitrates and improved image quality. Note that for Class 4K/2K, MediaConvert supports only 4:2:2 chroma subsampling.',
+  ),
+)
+
+export type AvcIntraClassSchema = v.InferOutput<typeof AvcIntraClassSchema>
+
+export const AvcIntraUhdQualityTuningLevelSchema = v.pipe(
+  v.picklist(['SINGLE_PASS', 'MULTI_PASS']),
+  v.description(
+    'Optional. Use Quality tuning level (qualityTuningLevel) to choose how many transcoding passes MediaConvert does with your video. When you choose Multi-pass (MULTI_PASS), your video quality is better and your output bitrate is more accurate. That is, the actual bitrate of your output is closer to the target bitrate defined in the specification. When you choose Single-pass (SINGLE_PASS), your encoding time is faster. The default behavior is Single-pass (SINGLE_PASS).',
+  ),
+)
+
+export type AvcIntraUhdQualityTuningLevelSchema = v.InferOutput<
+  typeof AvcIntraUhdQualityTuningLevelSchema
+>
+
+export const AvcIntraUhdSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      QualityTuningLevel: v.intersect([
+        AvcIntraUhdQualityTuningLevelSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Use Quality tuning level (qualityTuningLevel) to choose how many transcoding passes MediaConvert does with your video. When you choose Multi-pass (MULTI_PASS), your video quality is better and your output bitrate is more accurate. That is, the actual bitrate of your output is closer to the target bitrate defined in the specification. When you choose Single-pass (SINGLE_PASS), your encoding time is faster. The default behavior is Single-pass (SINGLE_PASS).',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    "Optional when you set AVC-Intra class (avcIntraClass) to Class 4K/2K (CLASS_4K_2K). When you set AVC-Intra class to a different value, this object isn't allowed.",
+  ),
+)
+
+export type AvcIntraUhdSettingsSchema = v.InferOutput<typeof AvcIntraUhdSettingsSchema>
+
+export const AvcIntraFramerateControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+  ),
+)
+
+export type AvcIntraFramerateControlSchema = v.InferOutput<typeof AvcIntraFramerateControlSchema>
+
+export const AvcIntraFramerateConversionAlgorithmSchema = v.pipe(
+  v.picklist(['DUPLICATE_DROP', 'INTERPOLATE', 'FRAMEFORMER']),
+  v.description(
+    'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+  ),
+)
+
+export type AvcIntraFramerateConversionAlgorithmSchema = v.InferOutput<
+  typeof AvcIntraFramerateConversionAlgorithmSchema
+>
+
+export const IntegerMin24Max60000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(24),
+  v.maxValue(60000),
+)
+
+export type IntegerMin24Max60000Schema = v.InferOutput<typeof IntegerMin24Max60000Schema>
+
+export const AvcIntraInterlaceModeSchema = v.pipe(
+  v.picklist([
+    'PROGRESSIVE',
+    'TOP_FIELD',
+    'BOTTOM_FIELD',
+    'FOLLOW_TOP_FIELD',
+    'FOLLOW_BOTTOM_FIELD',
+  ]),
+  v.description(
+    "Choose the scan line type for the output. Keep the default value, Progressive (PROGRESSIVE) to create a progressive output, regardless of the scan type of your input. Use Top field first (TOP_FIELD) or Bottom field first (BOTTOM_FIELD) to create an output that's interlaced with the same field polarity throughout. Use Follow, default top (FOLLOW_TOP_FIELD) or Follow, default bottom (FOLLOW_BOTTOM_FIELD) to produce outputs with the same field polarity as the source. For jobs that have multiple inputs, the output field polarity might change over the course of the output. Follow behavior depends on the input scan type. If the source is interlaced, the output will be interlaced with the same polarity as the source. If the source is progressive, the output will be interlaced with top field bottom field first, depending on which of the Follow options you choose.",
+  ),
+)
+
+export type AvcIntraInterlaceModeSchema = v.InferOutput<typeof AvcIntraInterlaceModeSchema>
+
+export const AvcIntraScanTypeConversionModeSchema = v.pipe(
+  v.picklist(['INTERLACED', 'INTERLACED_OPTIMIZE']),
+  v.description(
+    "Use this setting for interlaced outputs, when your output frame rate is half of your input frame rate. In this situation, choose Optimized interlacing (INTERLACED_OPTIMIZE) to create a better quality interlaced output. In this case, each progressive frame from the input corresponds to an interlaced field in the output. Keep the default value, Basic interlacing (INTERLACED), for all other output frame rates. With basic interlacing, MediaConvert performs any frame rate conversion first and then interlaces the frames. When you choose Optimized interlacing and you set your output frame rate to a value that isn't suitable for optimized interlacing, MediaConvert automatically falls back to basic interlacing. Required settings: To use optimized interlacing, you must set Telecine (telecine) to None (NONE) or Soft (SOFT). You can't use optimized interlacing for hard telecine outputs. You must also set Interlace mode (interlaceMode) to a value other than Progressive (PROGRESSIVE).",
+  ),
+)
+
+export type AvcIntraScanTypeConversionModeSchema = v.InferOutput<
+  typeof AvcIntraScanTypeConversionModeSchema
+>
+
+export const AvcIntraSlowPalSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output. When you enable slow PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio to keep it synchronized with the video. Note that enabling this setting will slightly reduce the duration of your video. Required settings: You must also set Framerate to 25. In your JSON job specification, set (framerateControl) to (SPECIFIED), (framerateNumerator) to 25 and (framerateDenominator) to 1.',
+  ),
+)
+
+export type AvcIntraSlowPalSchema = v.InferOutput<typeof AvcIntraSlowPalSchema>
+
+export const AvcIntraTelecineSchema = v.pipe(
+  v.picklist(['NONE', 'HARD']),
+  v.description(
+    'When you do frame rate conversion from 23.976 frames per second (fps) to 29.97 fps, and your output scan type is interlaced, you can optionally enable hard telecine (HARD) to create a smoother picture. When you keep the default value, None (NONE), MediaConvert does a standard frame rate conversion to 29.97 without doing anything with the field polarity to create a smoother picture.',
+  ),
+)
+
+export type AvcIntraTelecineSchema = v.InferOutput<typeof AvcIntraTelecineSchema>
+
+export const AvcIntraSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AvcIntraClass: v.intersect([
+        AvcIntraClassSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the AVC-Intra class of your output. The AVC-Intra class selection determines the output video bit rate depending on the frame rate of the output. Outputs with higher class values have higher bitrates and improved image quality. Note that for Class 4K/2K, MediaConvert supports only 4:2:2 chroma subsampling.',
+          ),
+        ),
+      ]),
+      AvcIntraUhdSettings: v.intersect([
+        AvcIntraUhdSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optional when you set AVC-Intra class (avcIntraClass) to Class 4K/2K (CLASS_4K_2K). When you set AVC-Intra class to a different value, this object isn't allowed.",
+          ),
+        ),
+      ]),
+      FramerateControl: v.intersect([
+        AvcIntraFramerateControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+          ),
+        ),
+      ]),
+      FramerateConversionAlgorithm: v.intersect([
+        AvcIntraFramerateConversionAlgorithmSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+          ),
+        ),
+      ]),
+      FramerateDenominator: v.intersect([
+        IntegerMin1Max1001Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateDenominator to specify the denominator of this fraction. In this example, use 1001 for the value of FramerateDenominator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      FramerateNumerator: v.intersect([
+        IntegerMin24Max60000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateNumerator to specify the numerator of this fraction. In this example, use 24000 for the value of FramerateNumerator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      InterlaceMode: v.intersect([
+        AvcIntraInterlaceModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Choose the scan line type for the output. Keep the default value, Progressive (PROGRESSIVE) to create a progressive output, regardless of the scan type of your input. Use Top field first (TOP_FIELD) or Bottom field first (BOTTOM_FIELD) to create an output that's interlaced with the same field polarity throughout. Use Follow, default top (FOLLOW_TOP_FIELD) or Follow, default bottom (FOLLOW_BOTTOM_FIELD) to produce outputs with the same field polarity as the source. For jobs that have multiple inputs, the output field polarity might change over the course of the output. Follow behavior depends on the input scan type. If the source is interlaced, the output will be interlaced with the same polarity as the source. If the source is progressive, the output will be interlaced with top field bottom field first, depending on which of the Follow options you choose.",
+          ),
+        ),
+      ]),
+      ScanTypeConversionMode: v.intersect([
+        AvcIntraScanTypeConversionModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use this setting for interlaced outputs, when your output frame rate is half of your input frame rate. In this situation, choose Optimized interlacing (INTERLACED_OPTIMIZE) to create a better quality interlaced output. In this case, each progressive frame from the input corresponds to an interlaced field in the output. Keep the default value, Basic interlacing (INTERLACED), for all other output frame rates. With basic interlacing, MediaConvert performs any frame rate conversion first and then interlaces the frames. When you choose Optimized interlacing and you set your output frame rate to a value that isn't suitable for optimized interlacing, MediaConvert automatically falls back to basic interlacing. Required settings: To use optimized interlacing, you must set Telecine (telecine) to None (NONE) or Soft (SOFT). You can't use optimized interlacing for hard telecine outputs. You must also set Interlace mode (interlaceMode) to a value other than Progressive (PROGRESSIVE).",
+          ),
+        ),
+      ]),
+      SlowPal: v.intersect([
+        AvcIntraSlowPalSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output. When you enable slow PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio to keep it synchronized with the video. Note that enabling this setting will slightly reduce the duration of your video. Required settings: You must also set Framerate to 25. In your JSON job specification, set (framerateControl) to (SPECIFIED), (framerateNumerator) to 25 and (framerateDenominator) to 1.',
+          ),
+        ),
+      ]),
+      Telecine: v.intersect([
+        AvcIntraTelecineSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you do frame rate conversion from 23.976 frames per second (fps) to 29.97 fps, and your output scan type is interlaced, you can optionally enable hard telecine (HARD) to create a smoother picture. When you keep the default value, None (NONE), MediaConvert does a standard frame rate conversion to 29.97 without doing anything with the field polarity to create a smoother picture.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you choose AVC-Intra for your output video codec. For more information about the AVC-Intra settings, see the relevant specification. For detailed information about SD and HD in AVC-Intra, see https://ieeexplore.ieee.org/document/7290936. For information about 4K/2K in AVC-Intra, see https://pro-av.panasonic.net/en/avc-ultra/AVC-ULTRAoverview.pdf.',
+  ),
+)
+
+export type AvcIntraSettingsSchema = v.InferOutput<typeof AvcIntraSettingsSchema>
+
+export const VideoCodecSchema = v.pipe(
+  v.picklist([
+    'AV1',
+    'AVC_INTRA',
+    'FRAME_CAPTURE',
+    'H_264',
+    'H_265',
+    'MPEG2',
+    'PRORES',
+    'VC3',
+    'VP8',
+    'VP9',
+    'XAVC',
+  ]),
+  v.description('Type of video codec'),
+)
+
+export type VideoCodecSchema = v.InferOutput<typeof VideoCodecSchema>
+
+export const IntegerMin1Max10000000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1),
+  v.maxValue(10000000),
+)
+
+export type IntegerMin1Max10000000Schema = v.InferOutput<typeof IntegerMin1Max10000000Schema>
+
+export const IntegerMin1Max100Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1),
+  v.maxValue(100),
+)
+
+export type IntegerMin1Max100Schema = v.InferOutput<typeof IntegerMin1Max100Schema>
+
+export const FrameCaptureSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      FramerateDenominator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Frame capture will encode the first frame of the output stream, then one frame every framerateDenominator/framerateNumerator seconds. For example, settings of framerateNumerator = 1 and framerateDenominator = 3 (a rate of 1/3 frame per second) will capture the first frame, then 1 frame every 3s. Files will be named as filename.n.jpg where n is the 0-based sequence number of each Capture.',
+          ),
+        ),
+      ]),
+      FramerateNumerator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Frame capture will encode the first frame of the output stream, then one frame every framerateDenominator/framerateNumerator seconds. For example, settings of framerateNumerator = 1 and framerateDenominator = 3 (a rate of 1/3 frame per second) will capture the first frame, then 1 frame every 3s. Files will be named as filename.NNNNNNN.jpg where N is the 0-based frame sequence number zero padded to 7 decimal places.',
+          ),
+        ),
+      ]),
+      MaxCaptures: v.intersect([
+        IntegerMin1Max10000000Schema,
+        v.pipe(v.any(), v.description('Maximum number of captures (encoded jpg output files).')),
+      ]),
+      Quality: v.intersect([
+        IntegerMin1Max100Schema,
+        v.pipe(v.any(), v.description('JPEG Quality - a higher value equals higher quality.')),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value FRAME_CAPTURE.',
+  ),
+)
+
+export type FrameCaptureSettingsSchema = v.InferOutput<typeof FrameCaptureSettingsSchema>
+
+export const H264AdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['OFF', 'AUTO', 'LOW', 'MEDIUM', 'HIGH', 'HIGHER', 'MAX']),
+  v.description(
+    "Keep the default value, Auto (AUTO), for this setting to have MediaConvert automatically apply the best types of quantization for your video content. When you want to apply your quantization settings manually, you must set H264AdaptiveQuantization to a value other than Auto (AUTO). Use this setting to specify the strength of any adaptive quantization filters that you enable. If you don't want MediaConvert to do any adaptive quantization in this transcode, set Adaptive quantization (H264AdaptiveQuantization) to Off (OFF). Related settings: The value that you choose here applies to the following settings: H264FlickerAdaptiveQuantization, H264SpatialAdaptiveQuantization, and H264TemporalAdaptiveQuantization.",
+  ),
+)
+
+export type H264AdaptiveQuantizationSchema = v.InferOutput<typeof H264AdaptiveQuantizationSchema>
+
+export const BandwidthReductionFilterSharpeningSchema = v.pipe(
+  v.picklist(['LOW', 'MEDIUM', 'HIGH', 'OFF']),
+  v.description(
+    'Optionally specify the level of sharpening to apply when you use the Bandwidth reduction filter.  Sharpening adds contrast to the edges of your video content and can reduce softness. Keep the default value Off to apply no sharpening. Set Sharpening strength to Low to apply a minimal amount of sharpening, or High to apply a maximum amount of sharpening.',
+  ),
+)
+
+export type BandwidthReductionFilterSharpeningSchema = v.InferOutput<
+  typeof BandwidthReductionFilterSharpeningSchema
+>
+
+export const BandwidthReductionFilterStrengthSchema = v.pipe(
+  v.picklist(['LOW', 'MEDIUM', 'HIGH', 'AUTO', 'OFF']),
+  v.description(
+    'Specify the strength of the Bandwidth reduction filter. For most workflows, we recommend that you choose Auto to reduce the bandwidth of your output with little to no perceptual decrease in video quality. For high quality and high bitrate outputs, choose Low. For the most bandwidth reduction, choose High. We recommend that you choose High for low bitrate outputs. Note that High may incur a slight increase in the softness of your output.',
+  ),
+)
+
+export type BandwidthReductionFilterStrengthSchema = v.InferOutput<
+  typeof BandwidthReductionFilterStrengthSchema
+>
+
+export const BandwidthReductionFilterSchema = v.pipe(
+  v.partial(
+    v.object({
+      Sharpening: v.intersect([
+        BandwidthReductionFilterSharpeningSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optionally specify the level of sharpening to apply when you use the Bandwidth reduction filter.  Sharpening adds contrast to the edges of your video content and can reduce softness. Keep the default value Off to apply no sharpening. Set Sharpening strength to Low to apply a minimal amount of sharpening, or High to apply a maximum amount of sharpening.',
+          ),
+        ),
+      ]),
+      Strength: v.intersect([
+        BandwidthReductionFilterStrengthSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the strength of the Bandwidth reduction filter. For most workflows, we recommend that you choose Auto to reduce the bandwidth of your output with little to no perceptual decrease in video quality. For high quality and high bitrate outputs, choose Low. For the most bandwidth reduction, choose High. We recommend that you choose High for low bitrate outputs. Note that High may incur a slight increase in the softness of your output.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'The Bandwidth reduction filter increases the video quality of your output relative to its bitrate. Use to lower the bitrate of your constant quality QVBR output, with little or no perceptual decrease in quality. Or, use to increase the video quality of outputs with other rate control modes relative to the bitrate that you specify. Bandwidth reduction increases further when your input is low quality or noisy. Outputs that use this feature incur pro-tier pricing. When you include Bandwidth reduction filter, you cannot include the Noise reducer preprocessor.',
+  ),
+)
+
+export type BandwidthReductionFilterSchema = v.InferOutput<typeof BandwidthReductionFilterSchema>
+
+export const H264CodecLevelSchema = v.pipe(
+  v.picklist([
+    'AUTO',
+    'LEVEL_1',
+    'LEVEL_1_1',
+    'LEVEL_1_2',
+    'LEVEL_1_3',
+    'LEVEL_2',
+    'LEVEL_2_1',
+    'LEVEL_2_2',
+    'LEVEL_3',
+    'LEVEL_3_1',
+    'LEVEL_3_2',
+    'LEVEL_4',
+    'LEVEL_4_1',
+    'LEVEL_4_2',
+    'LEVEL_5',
+    'LEVEL_5_1',
+    'LEVEL_5_2',
+  ]),
+  v.description(
+    "Specify an H.264 level that is consistent with your output video settings. If you aren't sure what level to specify, choose Auto (AUTO).",
+  ),
+)
+
+export type H264CodecLevelSchema = v.InferOutput<typeof H264CodecLevelSchema>
+
+export const H264CodecProfileSchema = v.pipe(
+  v.picklist(['BASELINE', 'HIGH', 'HIGH_10BIT', 'HIGH_422', 'HIGH_422_10BIT', 'MAIN']),
+  v.description(
+    'H.264 Profile. High 4:2:2 and 10-bit profiles are only available with the AVC-I License.',
+  ),
+)
+
+export type H264CodecProfileSchema = v.InferOutput<typeof H264CodecProfileSchema>
+
+export const H264DynamicSubGopSchema = v.pipe(
+  v.picklist(['ADAPTIVE', 'STATIC']),
+  v.description(
+    'Choose Adaptive to improve subjective video quality for high-motion content. This will cause the service to use fewer B-frames (which infer information based on other frames) for high-motion portions of the video and more B-frames for low-motion portions. The maximum number of B-frames is limited by the value you provide for the setting B frames between reference frames (numberBFramesBetweenReferenceFrames).',
+  ),
+)
+
+export type H264DynamicSubGopSchema = v.InferOutput<typeof H264DynamicSubGopSchema>
+
+export const H264EntropyEncodingSchema = v.pipe(
+  v.picklist(['CABAC', 'CAVLC']),
+  v.description('Entropy encoding mode. Use CABAC (must be in Main or High profile) or CAVLC.'),
+)
+
+export type H264EntropyEncodingSchema = v.InferOutput<typeof H264EntropyEncodingSchema>
+
+export const H264FieldEncodingSchema = v.pipe(
+  v.picklist(['PAFF', 'FORCE_FIELD', 'MBAFF']),
+  v.description(
+    'The video encoding method for your MPEG-4 AVC output. Keep the default value, PAFF, to have MediaConvert use PAFF encoding for interlaced outputs. Choose Force field (FORCE_FIELD) to disable PAFF encoding and create separate interlaced fields. Choose MBAFF to disable PAFF and have MediaConvert use MBAFF encoding for interlaced outputs.',
+  ),
+)
+
+export type H264FieldEncodingSchema = v.InferOutput<typeof H264FieldEncodingSchema>
+
+export const H264FlickerAdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Only use this setting when you change the default value, AUTO, for the setting H264AdaptiveQuantization. When you keep all defaults, excluding H264AdaptiveQuantization and all other adaptive quantization from your JSON job specification, MediaConvert automatically applies the best types of quantization for your video content. When you set H264AdaptiveQuantization to a value other than AUTO, the default value for H264FlickerAdaptiveQuantization is Disabled (DISABLED). Change this value to Enabled (ENABLED) to reduce I-frame pop. I-frame pop appears as a visual flicker that can arise when the encoder saves bits by copying some macroblocks many times from frame to frame, and then refreshes them at the I-frame. When you enable this setting, the encoder updates these macroblocks slightly more often to smooth out the flicker. To manually enable or disable H264FlickerAdaptiveQuantization, you must set Adaptive quantization (H264AdaptiveQuantization) to a value other than AUTO.',
+  ),
+)
+
+export type H264FlickerAdaptiveQuantizationSchema = v.InferOutput<
+  typeof H264FlickerAdaptiveQuantizationSchema
+>
+
+export const H264FramerateControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+  ),
+)
+
+export type H264FramerateControlSchema = v.InferOutput<typeof H264FramerateControlSchema>
+
+export const H264FramerateConversionAlgorithmSchema = v.pipe(
+  v.picklist(['DUPLICATE_DROP', 'INTERPOLATE', 'FRAMEFORMER']),
+  v.description(
+    'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+  ),
+)
+
+export type H264FramerateConversionAlgorithmSchema = v.InferOutput<
+  typeof H264FramerateConversionAlgorithmSchema
+>
+
+export const H264GopBReferenceSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description('If enable, use reference B frames for GOP structures that have B frames > 1.'),
+)
+
+export type H264GopBReferenceSchema = v.InferOutput<typeof H264GopBReferenceSchema>
+
+export const H264GopSizeUnitsSchema = v.pipe(
+  v.picklist(['FRAMES', 'SECONDS', 'AUTO']),
+  v.description(
+    "Specify how the transcoder determines GOP size for this output. We recommend that you have the transcoder automatically choose this value for you based on characteristics of your input video. To enable this automatic behavior, choose Auto (AUTO) and and leave GOP size (GopSize) blank. By default, if you don't specify GOP mode control (GopSizeUnits), MediaConvert will use automatic behavior. If your output group specifies HLS, DASH, or CMAF, set GOP mode control to Auto and leave GOP size blank in each output in your output group. To explicitly specify the GOP length, choose Specified, frames (FRAMES) or Specified, seconds (SECONDS) and then provide the GOP length in the related setting GOP size (GopSize).",
+  ),
+)
+
+export type H264GopSizeUnitsSchema = v.InferOutput<typeof H264GopSizeUnitsSchema>
+
+export const IntegerMin0Max1152000000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(1152000000),
+)
+
+export type IntegerMin0Max1152000000Schema = v.InferOutput<typeof IntegerMin0Max1152000000Schema>
+
+export const H264InterlaceModeSchema = v.pipe(
+  v.picklist([
+    'PROGRESSIVE',
+    'TOP_FIELD',
+    'BOTTOM_FIELD',
+    'FOLLOW_TOP_FIELD',
+    'FOLLOW_BOTTOM_FIELD',
+  ]),
+  v.description(
+    "Choose the scan line type for the output. Keep the default value, Progressive (PROGRESSIVE) to create a progressive output, regardless of the scan type of your input. Use Top field first (TOP_FIELD) or Bottom field first (BOTTOM_FIELD) to create an output that's interlaced with the same field polarity throughout. Use Follow, default top (FOLLOW_TOP_FIELD) or Follow, default bottom (FOLLOW_BOTTOM_FIELD) to produce outputs with the same field polarity as the source. For jobs that have multiple inputs, the output field polarity might change over the course of the output. Follow behavior depends on the input scan type. If the source is interlaced, the output will be interlaced with the same polarity as the source. If the source is progressive, the output will be interlaced with top field bottom field first, depending on which of the Follow options you choose.",
+  ),
+)
+
+export type H264InterlaceModeSchema = v.InferOutput<typeof H264InterlaceModeSchema>
+
+export const IntegerMin0Max30Schema = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(30))
+
+export type IntegerMin0Max30Schema = v.InferOutput<typeof IntegerMin0Max30Schema>
+
+export const IntegerMin0Max7Schema = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(7))
+
+export type IntegerMin0Max7Schema = v.InferOutput<typeof IntegerMin0Max7Schema>
+
+export const H264ParControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'Optional. Specify how the service determines the pixel aspect ratio (PAR) for this output. The default behavior, Follow source (INITIALIZE_FROM_SOURCE), uses the PAR from your input video for your output. To specify a different PAR in the console, choose any value other than Follow source. To specify a different PAR by editing the JSON job specification, choose SPECIFIED. When you choose SPECIFIED for this setting, you must also specify values for the parNumerator and parDenominator settings.',
+  ),
+)
+
+export type H264ParControlSchema = v.InferOutput<typeof H264ParControlSchema>
+
+export const H264QualityTuningLevelSchema = v.pipe(
+  v.picklist(['SINGLE_PASS', 'SINGLE_PASS_HQ', 'MULTI_PASS_HQ']),
+  v.description(
+    'Optional. Use Quality tuning level (qualityTuningLevel) to choose how you want to trade off encoding speed for output video quality. The default behavior is faster, lower quality, single-pass encoding.',
+  ),
+)
+
+export type H264QualityTuningLevelSchema = v.InferOutput<typeof H264QualityTuningLevelSchema>
+
+export const H264QvbrSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      MaxAverageBitrate: v.intersect([
+        IntegerMin1000Max1152000000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only when Rate control mode is QVBR and Quality tuning level is Multi-pass HQ. For Max average bitrate values suited to the complexity of your input video, the service limits the average bitrate of the video part of this output to the value that you choose. That is, the total size of the video element is less than or equal to the value you set multiplied by the number of seconds of encoded output.',
+          ),
+        ),
+      ]),
+      QvbrQualityLevel: v.intersect([
+        IntegerMin1Max10Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only when you set Rate control mode (RateControlMode) to QVBR. Specify the target quality level for this output. MediaConvert determines the right number of bits to use for each part of the video to maintain the video quality that you specify. When you keep the default value, AUTO, MediaConvert picks a quality level for you, based on characteristics of your input video. If you prefer to specify a quality level, specify a number from 1 through 10. Use higher numbers for greater quality. Level 10 results in nearly lossless compression. The quality level for most broadcast-quality transcodes is between 6 and 9. Optionally, to specify a value between whole numbers, also provide a value for the setting qvbrQualityLevelFineTune. For example, if you want your QVBR quality level to be 7.33, set qvbrQualityLevel to 7 and set qvbrQualityLevelFineTune to .33.',
+          ),
+        ),
+      ]),
+      QvbrQualityLevelFineTune: v.intersect([
+        DoubleMin0Max1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Specify a value here to set the QVBR quality to a level that is between whole numbers. For example, if you want your QVBR quality level to be 7.33, set qvbrQualityLevel to 7 and set qvbrQualityLevelFineTune to .33. MediaConvert rounds your QVBR quality level to the nearest third of a whole number. For example, if you set qvbrQualityLevel to 7 and you set qvbrQualityLevelFineTune to .25, your actual QVBR quality level is 7.33.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings for quality-defined variable bitrate encoding with the H.264 codec. Use these settings only when you set QVBR for Rate control mode (RateControlMode).',
+  ),
+)
+
+export type H264QvbrSettingsSchema = v.InferOutput<typeof H264QvbrSettingsSchema>
+
+export const H264RateControlModeSchema = v.pipe(
+  v.picklist(['VBR', 'CBR', 'QVBR']),
+  v.description(
+    'Use this setting to specify whether this output has a variable bitrate (VBR), constant bitrate (CBR) or quality-defined variable bitrate (QVBR).',
+  ),
+)
+
+export type H264RateControlModeSchema = v.InferOutput<typeof H264RateControlModeSchema>
+
+export const H264RepeatPpsSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description('Places a PPS header on each encoded picture, even if repeated.'),
+)
+
+export type H264RepeatPpsSchema = v.InferOutput<typeof H264RepeatPpsSchema>
+
+export const H264ScanTypeConversionModeSchema = v.pipe(
+  v.picklist(['INTERLACED', 'INTERLACED_OPTIMIZE']),
+  v.description(
+    "Use this setting for interlaced outputs, when your output frame rate is half of your input frame rate. In this situation, choose Optimized interlacing (INTERLACED_OPTIMIZE) to create a better quality interlaced output. In this case, each progressive frame from the input corresponds to an interlaced field in the output. Keep the default value, Basic interlacing (INTERLACED), for all other output frame rates. With basic interlacing, MediaConvert performs any frame rate conversion first and then interlaces the frames. When you choose Optimized interlacing and you set your output frame rate to a value that isn't suitable for optimized interlacing, MediaConvert automatically falls back to basic interlacing. Required settings: To use optimized interlacing, you must set Telecine (telecine) to None (NONE) or Soft (SOFT). You can't use optimized interlacing for hard telecine outputs. You must also set Interlace mode (interlaceMode) to a value other than Progressive (PROGRESSIVE).",
+  ),
+)
+
+export type H264ScanTypeConversionModeSchema = v.InferOutput<
+  typeof H264ScanTypeConversionModeSchema
+>
+
+export const H264SceneChangeDetectSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED', 'TRANSITION_DETECTION']),
+  v.description(
+    'Enable this setting to insert I-frames at scene changes that the service automatically detects. This improves video quality and is enabled by default. If this output uses QVBR, choose Transition detection (TRANSITION_DETECTION) for further video quality improvement. For more information about QVBR, see https://docs.aws.amazon.com/console/mediaconvert/cbr-vbr-qvbr.',
+  ),
+)
+
+export type H264SceneChangeDetectSchema = v.InferOutput<typeof H264SceneChangeDetectSchema>
+
+export const H264SlowPalSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output. When you enable slow PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio to keep it synchronized with the video. Note that enabling this setting will slightly reduce the duration of your video. Required settings: You must also set Framerate to 25. In your JSON job specification, set (framerateControl) to (SPECIFIED), (framerateNumerator) to 25 and (framerateDenominator) to 1.',
+  ),
+)
+
+export type H264SlowPalSchema = v.InferOutput<typeof H264SlowPalSchema>
+
+export const IntegerMin0Max128Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(128),
+)
+
+export type IntegerMin0Max128Schema = v.InferOutput<typeof IntegerMin0Max128Schema>
+
+export const H264SpatialAdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    "Only use this setting when you change the default value, Auto (AUTO), for the setting H264AdaptiveQuantization. When you keep all defaults, excluding H264AdaptiveQuantization and all other adaptive quantization from your JSON job specification, MediaConvert automatically applies the best types of quantization for your video content. When you set H264AdaptiveQuantization to a value other than AUTO, the default value for H264SpatialAdaptiveQuantization is Enabled (ENABLED). Keep this default value to adjust quantization within each frame based on spatial variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen with a lot of complex texture, you might choose to set H264SpatialAdaptiveQuantization to Disabled (DISABLED). Related setting: When you enable spatial adaptive quantization, set the value for Adaptive quantization (H264AdaptiveQuantization) depending on your content. For homogeneous content, such as cartoons and video games, set it to Low. For content with a wider variety of textures, set it to High or Higher. To manually enable or disable H264SpatialAdaptiveQuantization, you must set Adaptive quantization (H264AdaptiveQuantization) to a value other than AUTO.",
+  ),
+)
+
+export type H264SpatialAdaptiveQuantizationSchema = v.InferOutput<
+  typeof H264SpatialAdaptiveQuantizationSchema
+>
+
+export const H264SyntaxSchema = v.pipe(
+  v.picklist(['DEFAULT', 'RP2027']),
+  v.description('Produces a bitstream compliant with SMPTE RP-2027.'),
+)
+
+export type H264SyntaxSchema = v.InferOutput<typeof H264SyntaxSchema>
+
+export const H264TelecineSchema = v.pipe(
+  v.picklist(['NONE', 'SOFT', 'HARD']),
+  v.description(
+    'When you do frame rate conversion from 23.976 frames per second (fps) to 29.97 fps, and your output scan type is interlaced, you can optionally enable hard or soft telecine to create a smoother picture. Hard telecine (HARD) produces a 29.97i output. Soft telecine (SOFT) produces an output with a 23.976 output that signals to the video player device to do the conversion during play back. When you keep the default value, None (NONE), MediaConvert does a standard frame rate conversion to 29.97 without doing anything with the field polarity to create a smoother picture.',
+  ),
+)
+
+export type H264TelecineSchema = v.InferOutput<typeof H264TelecineSchema>
+
+export const H264TemporalAdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    "Only use this setting when you change the default value, AUTO, for the setting H264AdaptiveQuantization. When you keep all defaults, excluding H264AdaptiveQuantization and all other adaptive quantization from your JSON job specification, MediaConvert automatically applies the best types of quantization for your video content. When you set H264AdaptiveQuantization to a value other than AUTO, the default value for H264TemporalAdaptiveQuantization is Enabled (ENABLED). Keep this default value to adjust quantization within each frame based on temporal variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas of the frame that aren't moving and uses more bits on complex objects with sharp edges that move a lot. For example, this feature improves the readability of text tickers on newscasts and scoreboards on sports matches. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen that doesn't have moving objects with sharp edges, such as sports athletes' faces, you might choose to set H264TemporalAdaptiveQuantization to Disabled (DISABLED). Related setting: When you enable temporal quantization, adjust the strength of the filter with the setting Adaptive quantization (adaptiveQuantization). To manually enable or disable H264TemporalAdaptiveQuantization, you must set Adaptive quantization (H264AdaptiveQuantization) to a value other than AUTO.",
+  ),
+)
+
+export type H264TemporalAdaptiveQuantizationSchema = v.InferOutput<
+  typeof H264TemporalAdaptiveQuantizationSchema
+>
+
+export const H264UnregisteredSeiTimecodeSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description('Inserts timecode for each frame as 4 bytes of an unregistered SEI message.'),
+)
+
+export type H264UnregisteredSeiTimecodeSchema = v.InferOutput<
+  typeof H264UnregisteredSeiTimecodeSchema
+>
+
+export const H264SettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AdaptiveQuantization: v.intersect([
+        H264AdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Keep the default value, Auto (AUTO), for this setting to have MediaConvert automatically apply the best types of quantization for your video content. When you want to apply your quantization settings manually, you must set H264AdaptiveQuantization to a value other than Auto (AUTO). Use this setting to specify the strength of any adaptive quantization filters that you enable. If you don't want MediaConvert to do any adaptive quantization in this transcode, set Adaptive quantization (H264AdaptiveQuantization) to Off (OFF). Related settings: The value that you choose here applies to the following settings: H264FlickerAdaptiveQuantization, H264SpatialAdaptiveQuantization, and H264TemporalAdaptiveQuantization.",
+          ),
+        ),
+      ]),
+      BandwidthReductionFilter: v.intersect([
+        BandwidthReductionFilterSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The Bandwidth reduction filter increases the video quality of your output relative to its bitrate. Use to lower the bitrate of your constant quality QVBR output, with little or no perceptual decrease in quality. Or, use to increase the video quality of outputs with other rate control modes relative to the bitrate that you specify. Bandwidth reduction increases further when your input is low quality or noisy. Outputs that use this feature incur pro-tier pricing. When you include Bandwidth reduction filter, you cannot include the Noise reducer preprocessor.',
+          ),
+        ),
+      ]),
+      Bitrate: v.intersect([
+        IntegerMin1000Max1152000000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the average bitrate in bits per second. Required for VBR and CBR. For MS Smooth outputs, bitrates must be unique when rounded down to the nearest multiple of 1000.',
+          ),
+        ),
+      ]),
+      CodecLevel: v.intersect([
+        H264CodecLevelSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify an H.264 level that is consistent with your output video settings. If you aren't sure what level to specify, choose Auto (AUTO).",
+          ),
+        ),
+      ]),
+      CodecProfile: v.intersect([
+        H264CodecProfileSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'H.264 Profile. High 4:2:2 and 10-bit profiles are only available with the AVC-I License.',
+          ),
+        ),
+      ]),
+      DynamicSubGop: v.intersect([
+        H264DynamicSubGopSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose Adaptive to improve subjective video quality for high-motion content. This will cause the service to use fewer B-frames (which infer information based on other frames) for high-motion portions of the video and more B-frames for low-motion portions. The maximum number of B-frames is limited by the value you provide for the setting B frames between reference frames (numberBFramesBetweenReferenceFrames).',
+          ),
+        ),
+      ]),
+      EntropyEncoding: v.intersect([
+        H264EntropyEncodingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Entropy encoding mode. Use CABAC (must be in Main or High profile) or CAVLC.',
+          ),
+        ),
+      ]),
+      FieldEncoding: v.intersect([
+        H264FieldEncodingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The video encoding method for your MPEG-4 AVC output. Keep the default value, PAFF, to have MediaConvert use PAFF encoding for interlaced outputs. Choose Force field (FORCE_FIELD) to disable PAFF encoding and create separate interlaced fields. Choose MBAFF to disable PAFF and have MediaConvert use MBAFF encoding for interlaced outputs.',
+          ),
+        ),
+      ]),
+      FlickerAdaptiveQuantization: v.intersect([
+        H264FlickerAdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Only use this setting when you change the default value, AUTO, for the setting H264AdaptiveQuantization. When you keep all defaults, excluding H264AdaptiveQuantization and all other adaptive quantization from your JSON job specification, MediaConvert automatically applies the best types of quantization for your video content. When you set H264AdaptiveQuantization to a value other than AUTO, the default value for H264FlickerAdaptiveQuantization is Disabled (DISABLED). Change this value to Enabled (ENABLED) to reduce I-frame pop. I-frame pop appears as a visual flicker that can arise when the encoder saves bits by copying some macroblocks many times from frame to frame, and then refreshes them at the I-frame. When you enable this setting, the encoder updates these macroblocks slightly more often to smooth out the flicker. To manually enable or disable H264FlickerAdaptiveQuantization, you must set Adaptive quantization (H264AdaptiveQuantization) to a value other than AUTO.',
+          ),
+        ),
+      ]),
+      FramerateControl: v.intersect([
+        H264FramerateControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+          ),
+        ),
+      ]),
+      FramerateConversionAlgorithm: v.intersect([
+        H264FramerateConversionAlgorithmSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+          ),
+        ),
+      ]),
+      FramerateDenominator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateDenominator to specify the denominator of this fraction. In this example, use 1001 for the value of FramerateDenominator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      FramerateNumerator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateNumerator to specify the numerator of this fraction. In this example, use 24000 for the value of FramerateNumerator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      GopBReference: v.intersect([
+        H264GopBReferenceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If enable, use reference B frames for GOP structures that have B frames > 1.',
+          ),
+        ),
+      ]),
+      GopClosedCadence: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the relative frequency of open to closed GOPs in this output. For example, if you want to allow four open GOPs and then require a closed GOP, set this value to 5. We recommend that you have the transcoder automatically choose this value for you based on characteristics of your input video. To enable this automatic behavior, keep the default value by leaving this setting out of your JSON job specification. In the console, do this by keeping the default empty value. If you do explicitly specify a value, for segmented outputs, don't set this value to 0.",
+          ),
+        ),
+      ]),
+      GopSize: v.intersect([
+        DoubleMin0Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only when you set GOP mode control (GopSizeUnits) to Specified, frames (FRAMES) or Specified, seconds (SECONDS). Specify the GOP length using a whole number of frames or a decimal value of seconds. MediaConvert will interpret this value as frames or seconds depending on the value you choose for GOP mode control (GopSizeUnits). If you want to allow MediaConvert to automatically determine GOP size, leave GOP size blank and set GOP mode control to Auto (AUTO). If your output group specifies HLS, DASH, or CMAF, leave GOP size blank and set GOP mode control to Auto in each output in your output group.',
+          ),
+        ),
+      ]),
+      GopSizeUnits: v.intersect([
+        H264GopSizeUnitsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify how the transcoder determines GOP size for this output. We recommend that you have the transcoder automatically choose this value for you based on characteristics of your input video. To enable this automatic behavior, choose Auto (AUTO) and and leave GOP size (GopSize) blank. By default, if you don't specify GOP mode control (GopSizeUnits), MediaConvert will use automatic behavior. If your output group specifies HLS, DASH, or CMAF, set GOP mode control to Auto and leave GOP size blank in each output in your output group. To explicitly specify the GOP length, choose Specified, frames (FRAMES) or Specified, seconds (SECONDS) and then provide the GOP length in the related setting GOP size (GopSize).",
+          ),
+        ),
+      ]),
+      HrdBufferFinalFillPercentage: v.intersect([
+        IntegerMin0Max100Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "If your downstream systems have strict buffer requirements: Specify the minimum percentage of the HRD buffer that's available at the end of each encoded video segment. For the best video quality: Set to 0 or leave blank to automatically determine the final buffer fill percentage.",
+          ),
+        ),
+      ]),
+      HrdBufferInitialFillPercentage: v.intersect([
+        IntegerMin0Max100Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Percentage of the buffer that should initially be filled (HRD buffer model).',
+          ),
+        ),
+      ]),
+      HrdBufferSize: v.intersect([
+        IntegerMin0Max1152000000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Size of buffer (HRD buffer model) in bits. For example, enter five megabits as 5000000.',
+          ),
+        ),
+      ]),
+      InterlaceMode: v.intersect([
+        H264InterlaceModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Choose the scan line type for the output. Keep the default value, Progressive (PROGRESSIVE) to create a progressive output, regardless of the scan type of your input. Use Top field first (TOP_FIELD) or Bottom field first (BOTTOM_FIELD) to create an output that's interlaced with the same field polarity throughout. Use Follow, default top (FOLLOW_TOP_FIELD) or Follow, default bottom (FOLLOW_BOTTOM_FIELD) to produce outputs with the same field polarity as the source. For jobs that have multiple inputs, the output field polarity might change over the course of the output. Follow behavior depends on the input scan type. If the source is interlaced, the output will be interlaced with the same polarity as the source. If the source is progressive, the output will be interlaced with top field bottom field first, depending on which of the Follow options you choose.",
+          ),
+        ),
+      ]),
+      MaxBitrate: v.intersect([
+        IntegerMin1000Max1152000000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Maximum bitrate in bits/second. For example, enter five megabits per second as 5000000. Required when Rate control mode is QVBR.',
+          ),
+        ),
+      ]),
+      MinIInterval: v.intersect([
+        IntegerMin0Max30Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only when you also enable Scene change detection (SceneChangeDetect). This setting determines how the encoder manages the spacing between I-frames that it inserts as part of the I-frame cadence and the I-frames that it inserts for Scene change detection. We recommend that you have the transcoder automatically choose this value for you based on characteristics of your input video. To enable this automatic behavior, keep the default value by leaving this setting out of your JSON job specification. In the console, do this by keeping the default empty value. When you explicitly specify a value for this setting, the encoder determines whether to skip a cadence-driven I-frame by the value you set. For example, if you set Min I interval (minIInterval) to 5 and a cadence-driven I-frame would fall within 5 frames of a scene-change I-frame, then the encoder skips the cadence-driven I-frame. In this way, one GOP is shrunk slightly and one GOP is stretched slightly. When the cadence-driven I-frames are farther from the scene-change I-frame than the value you set, then the encoder leaves all I-frames in place and the GOPs surrounding the scene change are smaller than the usual cadence GOPs.',
+          ),
+        ),
+      ]),
+      NumberBFramesBetweenReferenceFrames: v.intersect([
+        IntegerMin0Max7Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'This setting to determines the number of B-frames that MediaConvert puts between reference frames in this output. We recommend that you use automatic behavior to allow the transcoder to choose the best value based on characteristics of your input video. In the console, choose AUTO to select this automatic behavior. When you manually edit your JSON job specification, leave this setting out to choose automatic behavior. When you want to specify this number explicitly, choose a whole number from 0 through 7.',
+          ),
+        ),
+      ]),
+      NumberReferenceFrames: v.intersect([
+        IntegerMin1Max6Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Number of reference frames to use. The encoder may use more than requested if using B-frames and/or interlaced encoding.',
+          ),
+        ),
+      ]),
+      ParControl: v.intersect([
+        H264ParControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Specify how the service determines the pixel aspect ratio (PAR) for this output. The default behavior, Follow source (INITIALIZE_FROM_SOURCE), uses the PAR from your input video for your output. To specify a different PAR in the console, choose any value other than Follow source. To specify a different PAR by editing the JSON job specification, choose SPECIFIED. When you choose SPECIFIED for this setting, you must also specify values for the parNumerator and parDenominator settings.',
+          ),
+        ),
+      ]),
+      ParDenominator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Pixel aspect ratio (parControl) to SPECIFIED. On the console, this corresponds to any value other than Follow source. When you specify an output pixel aspect ratio (PAR) that is different from your input video PAR, provide your output PAR as a ratio. For example, for D1/DV NTSC widescreen, you would specify the ratio 40:33. In this example, the value for parDenominator is 33.',
+          ),
+        ),
+      ]),
+      ParNumerator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Pixel aspect ratio (parControl) to SPECIFIED. On the console, this corresponds to any value other than Follow source. When you specify an output pixel aspect ratio (PAR) that is different from your input video PAR, provide your output PAR as a ratio. For example, for D1/DV NTSC widescreen, you would specify the ratio 40:33. In this example, the value for parNumerator is 40.',
+          ),
+        ),
+      ]),
+      QualityTuningLevel: v.intersect([
+        H264QualityTuningLevelSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Use Quality tuning level (qualityTuningLevel) to choose how you want to trade off encoding speed for output video quality. The default behavior is faster, lower quality, single-pass encoding.',
+          ),
+        ),
+      ]),
+      QvbrSettings: v.intersect([
+        H264QvbrSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings for quality-defined variable bitrate encoding with the H.265 codec. Use these settings only when you set QVBR for Rate control mode (RateControlMode).',
+          ),
+        ),
+      ]),
+      RateControlMode: v.intersect([
+        H264RateControlModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting to specify whether this output has a variable bitrate (VBR), constant bitrate (CBR) or quality-defined variable bitrate (QVBR).',
+          ),
+        ),
+      ]),
+      RepeatPps: v.intersect([
+        H264RepeatPpsSchema,
+        v.pipe(
+          v.any(),
+          v.description('Places a PPS header on each encoded picture, even if repeated.'),
+        ),
+      ]),
+      ScanTypeConversionMode: v.intersect([
+        H264ScanTypeConversionModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use this setting for interlaced outputs, when your output frame rate is half of your input frame rate. In this situation, choose Optimized interlacing (INTERLACED_OPTIMIZE) to create a better quality interlaced output. In this case, each progressive frame from the input corresponds to an interlaced field in the output. Keep the default value, Basic interlacing (INTERLACED), for all other output frame rates. With basic interlacing, MediaConvert performs any frame rate conversion first and then interlaces the frames. When you choose Optimized interlacing and you set your output frame rate to a value that isn't suitable for optimized interlacing, MediaConvert automatically falls back to basic interlacing. Required settings: To use optimized interlacing, you must set Telecine (telecine) to None (NONE) or Soft (SOFT). You can't use optimized interlacing for hard telecine outputs. You must also set Interlace mode (interlaceMode) to a value other than Progressive (PROGRESSIVE).",
+          ),
+        ),
+      ]),
+      SceneChangeDetect: v.intersect([
+        H264SceneChangeDetectSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable this setting to insert I-frames at scene changes that the service automatically detects. This improves video quality and is enabled by default. If this output uses QVBR, choose Transition detection (TRANSITION_DETECTION) for further video quality improvement. For more information about QVBR, see https://docs.aws.amazon.com/console/mediaconvert/cbr-vbr-qvbr.',
+          ),
+        ),
+      ]),
+      Slices: v.intersect([
+        IntegerMin1Max32Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.',
+          ),
+        ),
+      ]),
+      SlowPal: v.intersect([
+        H264SlowPalSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output. When you enable slow PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio to keep it synchronized with the video. Note that enabling this setting will slightly reduce the duration of your video. Required settings: You must also set Framerate to 25. In your JSON job specification, set (framerateControl) to (SPECIFIED), (framerateNumerator) to 25 and (framerateDenominator) to 1.',
+          ),
+        ),
+      ]),
+      Softness: v.intersect([
+        IntegerMin0Max128Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Ignore this setting unless you need to comply with a specification that requires a specific value. If you don't have a specification requirement, we recommend that you adjust the softness of your output by using a lower value for the setting Sharpness (sharpness) or by enabling a noise reducer filter (noiseReducerFilter). The Softness (softness) setting specifies the quantization matrices that the encoder uses. Keep the default value, 0, for flat quantization. Choose the value 1 or 16 to use the default JVT softening quantization matricies from the H.264 specification. Choose a value from 17 to 128 to use planar interpolation. Increasing values from 17 to 128 result in increasing reduction of high-frequency data. The value 128 results in the softest video.",
+          ),
+        ),
+      ]),
+      SpatialAdaptiveQuantization: v.intersect([
+        H264SpatialAdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Only use this setting when you change the default value, Auto (AUTO), for the setting H264AdaptiveQuantization. When you keep all defaults, excluding H264AdaptiveQuantization and all other adaptive quantization from your JSON job specification, MediaConvert automatically applies the best types of quantization for your video content. When you set H264AdaptiveQuantization to a value other than AUTO, the default value for H264SpatialAdaptiveQuantization is Enabled (ENABLED). Keep this default value to adjust quantization within each frame based on spatial variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen with a lot of complex texture, you might choose to set H264SpatialAdaptiveQuantization to Disabled (DISABLED). Related setting: When you enable spatial adaptive quantization, set the value for Adaptive quantization (H264AdaptiveQuantization) depending on your content. For homogeneous content, such as cartoons and video games, set it to Low. For content with a wider variety of textures, set it to High or Higher. To manually enable or disable H264SpatialAdaptiveQuantization, you must set Adaptive quantization (H264AdaptiveQuantization) to a value other than AUTO.",
+          ),
+        ),
+      ]),
+      Syntax: v.intersect([
+        H264SyntaxSchema,
+        v.pipe(v.any(), v.description('Produces a bitstream compliant with SMPTE RP-2027.')),
+      ]),
+      Telecine: v.intersect([
+        H264TelecineSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you do frame rate conversion from 23.976 frames per second (fps) to 29.97 fps, and your output scan type is interlaced, you can optionally enable hard or soft telecine to create a smoother picture. Hard telecine (HARD) produces a 29.97i output. Soft telecine (SOFT) produces an output with a 23.976 output that signals to the video player device to do the conversion during play back. When you keep the default value, None (NONE), MediaConvert does a standard frame rate conversion to 29.97 without doing anything with the field polarity to create a smoother picture.',
+          ),
+        ),
+      ]),
+      TemporalAdaptiveQuantization: v.intersect([
+        H264TemporalAdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Only use this setting when you change the default value, AUTO, for the setting H264AdaptiveQuantization. When you keep all defaults, excluding H264AdaptiveQuantization and all other adaptive quantization from your JSON job specification, MediaConvert automatically applies the best types of quantization for your video content. When you set H264AdaptiveQuantization to a value other than AUTO, the default value for H264TemporalAdaptiveQuantization is Enabled (ENABLED). Keep this default value to adjust quantization within each frame based on temporal variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas of the frame that aren't moving and uses more bits on complex objects with sharp edges that move a lot. For example, this feature improves the readability of text tickers on newscasts and scoreboards on sports matches. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen that doesn't have moving objects with sharp edges, such as sports athletes' faces, you might choose to set H264TemporalAdaptiveQuantization to Disabled (DISABLED). Related setting: When you enable temporal quantization, adjust the strength of the filter with the setting Adaptive quantization (adaptiveQuantization). To manually enable or disable H264TemporalAdaptiveQuantization, you must set Adaptive quantization (H264AdaptiveQuantization) to a value other than AUTO.",
+          ),
+        ),
+      ]),
+      UnregisteredSeiTimecode: v.intersect([
+        H264UnregisteredSeiTimecodeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Inserts timecode for each frame as 4 bytes of an unregistered SEI message.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value H_264.',
+  ),
+)
+
+export type H264SettingsSchema = v.InferOutput<typeof H264SettingsSchema>
+
+export const H265AdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['OFF', 'LOW', 'MEDIUM', 'HIGH', 'HIGHER', 'MAX', 'AUTO']),
+  v.description(
+    'When you set Adaptive Quantization (H265AdaptiveQuantization) to Auto (AUTO), or leave blank, MediaConvert automatically applies quantization to improve the video quality of your output. Set Adaptive Quantization to Low (LOW), Medium (MEDIUM), High (HIGH), Higher (HIGHER), or Max (MAX) to manually control the strength of the quantization filter. When you do, you can specify a value for Spatial Adaptive Quantization (H265SpatialAdaptiveQuantization), Temporal Adaptive Quantization (H265TemporalAdaptiveQuantization), and Flicker Adaptive Quantization (H265FlickerAdaptiveQuantization), to further control the quantization filter. Set Adaptive Quantization to Off (OFF) to apply no quantization to your output.',
+  ),
+)
+
+export type H265AdaptiveQuantizationSchema = v.InferOutput<typeof H265AdaptiveQuantizationSchema>
+
+export const H265AlternateTransferFunctionSeiSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Enables Alternate Transfer Function SEI message for outputs using Hybrid Log Gamma (HLG) Electro-Optical Transfer Function (EOTF).',
+  ),
+)
+
+export type H265AlternateTransferFunctionSeiSchema = v.InferOutput<
+  typeof H265AlternateTransferFunctionSeiSchema
+>
+
+export const IntegerMin1000Max1466400000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1000),
+  v.maxValue(1466400000),
+)
+
+export type IntegerMin1000Max1466400000Schema = v.InferOutput<
+  typeof IntegerMin1000Max1466400000Schema
+>
+
+export const H265CodecLevelSchema = v.pipe(
+  v.picklist([
+    'AUTO',
+    'LEVEL_1',
+    'LEVEL_2',
+    'LEVEL_2_1',
+    'LEVEL_3',
+    'LEVEL_3_1',
+    'LEVEL_4',
+    'LEVEL_4_1',
+    'LEVEL_5',
+    'LEVEL_5_1',
+    'LEVEL_5_2',
+    'LEVEL_6',
+    'LEVEL_6_1',
+    'LEVEL_6_2',
+  ]),
+  v.description('H.265 Level.'),
+)
+
+export type H265CodecLevelSchema = v.InferOutput<typeof H265CodecLevelSchema>
+
+export const H265CodecProfileSchema = v.pipe(
+  v.picklist([
+    'MAIN_MAIN',
+    'MAIN_HIGH',
+    'MAIN10_MAIN',
+    'MAIN10_HIGH',
+    'MAIN_422_8BIT_MAIN',
+    'MAIN_422_8BIT_HIGH',
+    'MAIN_422_10BIT_MAIN',
+    'MAIN_422_10BIT_HIGH',
+  ]),
+  v.description(
+    'Represents the Profile and Tier, per the HEVC (H.265) specification. Selections are grouped as [Profile] / [Tier], so "Main/High" represents Main Profile with High Tier. 4:2:2 profiles are only available with the HEVC 4:2:2 License.',
+  ),
+)
+
+export type H265CodecProfileSchema = v.InferOutput<typeof H265CodecProfileSchema>
+
+export const H265DynamicSubGopSchema = v.pipe(
+  v.picklist(['ADAPTIVE', 'STATIC']),
+  v.description(
+    'Choose Adaptive to improve subjective video quality for high-motion content. This will cause the service to use fewer B-frames (which infer information based on other frames) for high-motion portions of the video and more B-frames for low-motion portions. The maximum number of B-frames is limited by the value you provide for the setting B frames between reference frames (numberBFramesBetweenReferenceFrames).',
+  ),
+)
+
+export type H265DynamicSubGopSchema = v.InferOutput<typeof H265DynamicSubGopSchema>
+
+export const H265FlickerAdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Enable this setting to have the encoder reduce I-frame pop. I-frame pop appears as a visual flicker that can arise when the encoder saves bits by copying some macroblocks many times from frame to frame, and then refreshes them at the I-frame. When you enable this setting, the encoder updates these macroblocks slightly more often to smooth out the flicker. This setting is disabled by default. Related setting: In addition to enabling this setting, you must also set adaptiveQuantization to a value other than Off (OFF).',
+  ),
+)
+
+export type H265FlickerAdaptiveQuantizationSchema = v.InferOutput<
+  typeof H265FlickerAdaptiveQuantizationSchema
+>
+
+export const H265FramerateControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+  ),
+)
+
+export type H265FramerateControlSchema = v.InferOutput<typeof H265FramerateControlSchema>
+
+export const H265FramerateConversionAlgorithmSchema = v.pipe(
+  v.picklist(['DUPLICATE_DROP', 'INTERPOLATE', 'FRAMEFORMER']),
+  v.description(
+    'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+  ),
+)
+
+export type H265FramerateConversionAlgorithmSchema = v.InferOutput<
+  typeof H265FramerateConversionAlgorithmSchema
+>
+
+export const H265GopBReferenceSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description('If enable, use reference B frames for GOP structures that have B frames > 1.'),
+)
+
+export type H265GopBReferenceSchema = v.InferOutput<typeof H265GopBReferenceSchema>
+
+export const H265GopSizeUnitsSchema = v.pipe(
+  v.picklist(['FRAMES', 'SECONDS', 'AUTO']),
+  v.description(
+    "Specify how the transcoder determines GOP size for this output. We recommend that you have the transcoder automatically choose this value for you based on characteristics of your input video. To enable this automatic behavior, choose Auto (AUTO) and and leave GOP size (GopSize) blank. By default, if you don't specify GOP mode control (GopSizeUnits), MediaConvert will use automatic behavior. If your output group specifies HLS, DASH, or CMAF, set GOP mode control to Auto and leave GOP size blank in each output in your output group. To explicitly specify the GOP length, choose Specified, frames (FRAMES) or Specified, seconds (SECONDS) and then provide the GOP length in the related setting GOP size (GopSize).",
+  ),
+)
+
+export type H265GopSizeUnitsSchema = v.InferOutput<typeof H265GopSizeUnitsSchema>
+
+export const IntegerMin0Max1466400000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(1466400000),
+)
+
+export type IntegerMin0Max1466400000Schema = v.InferOutput<typeof IntegerMin0Max1466400000Schema>
+
+export const H265InterlaceModeSchema = v.pipe(
+  v.picklist([
+    'PROGRESSIVE',
+    'TOP_FIELD',
+    'BOTTOM_FIELD',
+    'FOLLOW_TOP_FIELD',
+    'FOLLOW_BOTTOM_FIELD',
+  ]),
+  v.description(
+    "Choose the scan line type for the output. Keep the default value, Progressive (PROGRESSIVE) to create a progressive output, regardless of the scan type of your input. Use Top field first (TOP_FIELD) or Bottom field first (BOTTOM_FIELD) to create an output that's interlaced with the same field polarity throughout. Use Follow, default top (FOLLOW_TOP_FIELD) or Follow, default bottom (FOLLOW_BOTTOM_FIELD) to produce outputs with the same field polarity as the source. For jobs that have multiple inputs, the output field polarity might change over the course of the output. Follow behavior depends on the input scan type. If the source is interlaced, the output will be interlaced with the same polarity as the source. If the source is progressive, the output will be interlaced with top field bottom field first, depending on which of the Follow options you choose.",
+  ),
+)
+
+export type H265InterlaceModeSchema = v.InferOutput<typeof H265InterlaceModeSchema>
+
+export const H265ParControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'Optional. Specify how the service determines the pixel aspect ratio (PAR) for this output. The default behavior, Follow source (INITIALIZE_FROM_SOURCE), uses the PAR from your input video for your output. To specify a different PAR in the console, choose any value other than Follow source. To specify a different PAR by editing the JSON job specification, choose SPECIFIED. When you choose SPECIFIED for this setting, you must also specify values for the parNumerator and parDenominator settings.',
+  ),
+)
+
+export type H265ParControlSchema = v.InferOutput<typeof H265ParControlSchema>
+
+export const H265QualityTuningLevelSchema = v.pipe(
+  v.picklist(['SINGLE_PASS', 'SINGLE_PASS_HQ', 'MULTI_PASS_HQ']),
+  v.description(
+    'Optional. Use Quality tuning level (qualityTuningLevel) to choose how you want to trade off encoding speed for output video quality. The default behavior is faster, lower quality, single-pass encoding.',
+  ),
+)
+
+export type H265QualityTuningLevelSchema = v.InferOutput<typeof H265QualityTuningLevelSchema>
+
+export const H265QvbrSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      MaxAverageBitrate: v.intersect([
+        IntegerMin1000Max1466400000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only when Rate control mode is QVBR and Quality tuning level is Multi-pass HQ. For Max average bitrate values suited to the complexity of your input video, the service limits the average bitrate of the video part of this output to the value that you choose. That is, the total size of the video element is less than or equal to the value you set multiplied by the number of seconds of encoded output.',
+          ),
+        ),
+      ]),
+      QvbrQualityLevel: v.intersect([
+        IntegerMin1Max10Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only when you set Rate control mode (RateControlMode) to QVBR. Specify the target quality level for this output. MediaConvert determines the right number of bits to use for each part of the video to maintain the video quality that you specify. When you keep the default value, AUTO, MediaConvert picks a quality level for you, based on characteristics of your input video. If you prefer to specify a quality level, specify a number from 1 through 10. Use higher numbers for greater quality. Level 10 results in nearly lossless compression. The quality level for most broadcast-quality transcodes is between 6 and 9. Optionally, to specify a value between whole numbers, also provide a value for the setting qvbrQualityLevelFineTune. For example, if you want your QVBR quality level to be 7.33, set qvbrQualityLevel to 7 and set qvbrQualityLevelFineTune to .33.',
+          ),
+        ),
+      ]),
+      QvbrQualityLevelFineTune: v.intersect([
+        DoubleMin0Max1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Specify a value here to set the QVBR quality to a level that is between whole numbers. For example, if you want your QVBR quality level to be 7.33, set qvbrQualityLevel to 7 and set qvbrQualityLevelFineTune to .33. MediaConvert rounds your QVBR quality level to the nearest third of a whole number. For example, if you set qvbrQualityLevel to 7 and you set qvbrQualityLevelFineTune to .25, your actual QVBR quality level is 7.33.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings for quality-defined variable bitrate encoding with the H.265 codec. Use these settings only when you set QVBR for Rate control mode (RateControlMode).',
+  ),
+)
+
+export type H265QvbrSettingsSchema = v.InferOutput<typeof H265QvbrSettingsSchema>
+
+export const H265RateControlModeSchema = v.pipe(
+  v.picklist(['VBR', 'CBR', 'QVBR']),
+  v.description(
+    'Use this setting to specify whether this output has a variable bitrate (VBR), constant bitrate (CBR) or quality-defined variable bitrate (QVBR).',
+  ),
+)
+
+export type H265RateControlModeSchema = v.InferOutput<typeof H265RateControlModeSchema>
+
+export const H265SampleAdaptiveOffsetFilterModeSchema = v.pipe(
+  v.picklist(['DEFAULT', 'ADAPTIVE', 'OFF']),
+  v.description(
+    'Specify Sample Adaptive Offset (SAO) filter strength. Adaptive mode dynamically selects best strength based on content',
+  ),
+)
+
+export type H265SampleAdaptiveOffsetFilterModeSchema = v.InferOutput<
+  typeof H265SampleAdaptiveOffsetFilterModeSchema
+>
+
+export const H265ScanTypeConversionModeSchema = v.pipe(
+  v.picklist(['INTERLACED', 'INTERLACED_OPTIMIZE']),
+  v.description(
+    "Use this setting for interlaced outputs, when your output frame rate is half of your input frame rate. In this situation, choose Optimized interlacing (INTERLACED_OPTIMIZE) to create a better quality interlaced output. In this case, each progressive frame from the input corresponds to an interlaced field in the output. Keep the default value, Basic interlacing (INTERLACED), for all other output frame rates. With basic interlacing, MediaConvert performs any frame rate conversion first and then interlaces the frames. When you choose Optimized interlacing and you set your output frame rate to a value that isn't suitable for optimized interlacing, MediaConvert automatically falls back to basic interlacing. Required settings: To use optimized interlacing, you must set Telecine (telecine) to None (NONE) or Soft (SOFT). You can't use optimized interlacing for hard telecine outputs. You must also set Interlace mode (interlaceMode) to a value other than Progressive (PROGRESSIVE).",
+  ),
+)
+
+export type H265ScanTypeConversionModeSchema = v.InferOutput<
+  typeof H265ScanTypeConversionModeSchema
+>
+
+export const H265SceneChangeDetectSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED', 'TRANSITION_DETECTION']),
+  v.description(
+    'Enable this setting to insert I-frames at scene changes that the service automatically detects. This improves video quality and is enabled by default. If this output uses QVBR, choose Transition detection (TRANSITION_DETECTION) for further video quality improvement. For more information about QVBR, see https://docs.aws.amazon.com/console/mediaconvert/cbr-vbr-qvbr.',
+  ),
+)
+
+export type H265SceneChangeDetectSchema = v.InferOutput<typeof H265SceneChangeDetectSchema>
+
+export const H265SlowPalSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output. When you enable slow PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio to keep it synchronized with the video. Note that enabling this setting will slightly reduce the duration of your video. Required settings: You must also set Framerate to 25. In your JSON job specification, set (framerateControl) to (SPECIFIED), (framerateNumerator) to 25 and (framerateDenominator) to 1.',
+  ),
+)
+
+export type H265SlowPalSchema = v.InferOutput<typeof H265SlowPalSchema>
+
+export const H265SpatialAdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    "Keep the default value, Enabled (ENABLED), to adjust quantization within each frame based on spatial variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen with a lot of complex texture, you might choose to disable this feature. Related setting: When you enable spatial adaptive quantization, set the value for Adaptive quantization (adaptiveQuantization) depending on your content. For homogeneous content, such as cartoons and video games, set it to Low. For content with a wider variety of textures, set it to High or Higher.",
+  ),
+)
+
+export type H265SpatialAdaptiveQuantizationSchema = v.InferOutput<
+  typeof H265SpatialAdaptiveQuantizationSchema
+>
+
+export const H265TelecineSchema = v.pipe(
+  v.picklist(['NONE', 'SOFT', 'HARD']),
+  v.description(
+    'This field applies only if the Streams > Advanced > Framerate (framerate) field is set to 29.970. This field works with the Streams > Advanced > Preprocessors > Deinterlacer field (deinterlace_mode) and the Streams > Advanced > Interlaced Mode field (interlace_mode) to identify the scan type for the output: Progressive, Interlaced, Hard Telecine or Soft Telecine. - Hard: produces 29.97i output from 23.976 input. - Soft: produces 23.976; the player converts this output to 29.97i.',
+  ),
+)
+
+export type H265TelecineSchema = v.InferOutput<typeof H265TelecineSchema>
+
+export const H265TemporalAdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    "Keep the default value, Enabled (ENABLED), to adjust quantization within each frame based on temporal variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas of the frame that aren't moving and uses more bits on complex objects with sharp edges that move a lot. For example, this feature improves the readability of text tickers on newscasts and scoreboards on sports matches. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen that doesn't have moving objects with sharp edges, such as sports athletes' faces, you might choose to disable this feature. Related setting: When you enable temporal quantization, adjust the strength of the filter with the setting Adaptive quantization (adaptiveQuantization).",
+  ),
+)
+
+export type H265TemporalAdaptiveQuantizationSchema = v.InferOutput<
+  typeof H265TemporalAdaptiveQuantizationSchema
+>
+
+export const H265TemporalIdsSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Enables temporal layer identifiers in the encoded bitstream. Up to 3 layers are supported depending on GOP structure: I- and P-frames form one layer, reference B-frames can form a second layer and non-reference b-frames can form a third layer. Decoders can optionally decode only the lower temporal layers to generate a lower frame rate output. For example, given a bitstream with temporal IDs and with b-frames = 1 (i.e. IbPbPb display order), a decoder could decode all the frames for full frame rate output or only the I and P frames (lowest temporal layer) for a half frame rate output.',
+  ),
+)
+
+export type H265TemporalIdsSchema = v.InferOutput<typeof H265TemporalIdsSchema>
+
+export const H265TilesSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Enable use of tiles, allowing horizontal as well as vertical subdivision of the encoded pictures.',
+  ),
+)
+
+export type H265TilesSchema = v.InferOutput<typeof H265TilesSchema>
+
+export const H265UnregisteredSeiTimecodeSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description('Inserts timecode for each frame as 4 bytes of an unregistered SEI message.'),
+)
+
+export type H265UnregisteredSeiTimecodeSchema = v.InferOutput<
+  typeof H265UnregisteredSeiTimecodeSchema
+>
+
+export const H265WriteMp4PackagingTypeSchema = v.pipe(
+  v.picklist(['HVC1', 'HEV1']),
+  v.description(
+    "If the location of parameter set NAL units doesn't matter in your workflow, ignore this setting. Use this setting only with CMAF or DASH outputs, or with standalone file outputs in an MPEG-4 container (MP4 outputs). Choose HVC1 to mark your output as HVC1. This makes your output compliant with the following specification: ISO IECJTC1 SC29 N13798 Text ISO/IEC FDIS 14496-15 3rd Edition. For these outputs, the service stores parameter set NAL units in the sample headers but not in the samples directly. For MP4 outputs, when you choose HVC1, your output video might not work properly with some downstream systems and video players. The service defaults to marking your output as HEV1. For these outputs, the service writes parameter set NAL units directly into the samples.",
+  ),
+)
+
+export type H265WriteMp4PackagingTypeSchema = v.InferOutput<typeof H265WriteMp4PackagingTypeSchema>
+
+export const H265SettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AdaptiveQuantization: v.intersect([
+        H265AdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you set Adaptive Quantization (H265AdaptiveQuantization) to Auto (AUTO), or leave blank, MediaConvert automatically applies quantization to improve the video quality of your output. Set Adaptive Quantization to Low (LOW), Medium (MEDIUM), High (HIGH), Higher (HIGHER), or Max (MAX) to manually control the strength of the quantization filter. When you do, you can specify a value for Spatial Adaptive Quantization (H265SpatialAdaptiveQuantization), Temporal Adaptive Quantization (H265TemporalAdaptiveQuantization), and Flicker Adaptive Quantization (H265FlickerAdaptiveQuantization), to further control the quantization filter. Set Adaptive Quantization to Off (OFF) to apply no quantization to your output.',
+          ),
+        ),
+      ]),
+      AlternateTransferFunctionSei: v.intersect([
+        H265AlternateTransferFunctionSeiSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enables Alternate Transfer Function SEI message for outputs using Hybrid Log Gamma (HLG) Electro-Optical Transfer Function (EOTF).',
+          ),
+        ),
+      ]),
+      Bitrate: v.intersect([
+        IntegerMin1000Max1466400000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the average bitrate in bits per second. Required for VBR and CBR. For MS Smooth outputs, bitrates must be unique when rounded down to the nearest multiple of 1000.',
+          ),
+        ),
+      ]),
+      CodecLevel: v.intersect([
+        H265CodecLevelSchema,
+        v.pipe(v.any(), v.description('H.265 Level.')),
+      ]),
+      CodecProfile: v.intersect([
+        H265CodecProfileSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Represents the Profile and Tier, per the HEVC (H.265) specification. Selections are grouped as [Profile] / [Tier], so "Main/High" represents Main Profile with High Tier. 4:2:2 profiles are only available with the HEVC 4:2:2 License.',
+          ),
+        ),
+      ]),
+      DynamicSubGop: v.intersect([
+        H265DynamicSubGopSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose Adaptive to improve subjective video quality for high-motion content. This will cause the service to use fewer B-frames (which infer information based on other frames) for high-motion portions of the video and more B-frames for low-motion portions. The maximum number of B-frames is limited by the value you provide for the setting B frames between reference frames (numberBFramesBetweenReferenceFrames).',
+          ),
+        ),
+      ]),
+      FlickerAdaptiveQuantization: v.intersect([
+        H265FlickerAdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable this setting to have the encoder reduce I-frame pop. I-frame pop appears as a visual flicker that can arise when the encoder saves bits by copying some macroblocks many times from frame to frame, and then refreshes them at the I-frame. When you enable this setting, the encoder updates these macroblocks slightly more often to smooth out the flicker. This setting is disabled by default. Related setting: In addition to enabling this setting, you must also set adaptiveQuantization to a value other than Off (OFF).',
+          ),
+        ),
+      ]),
+      FramerateControl: v.intersect([
+        H265FramerateControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+          ),
+        ),
+      ]),
+      FramerateConversionAlgorithm: v.intersect([
+        H265FramerateConversionAlgorithmSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+          ),
+        ),
+      ]),
+      FramerateDenominator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateDenominator to specify the denominator of this fraction. In this example, use 1001 for the value of FramerateDenominator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      FramerateNumerator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateNumerator to specify the numerator of this fraction. In this example, use 24000 for the value of FramerateNumerator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      GopBReference: v.intersect([
+        H265GopBReferenceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If enable, use reference B frames for GOP structures that have B frames > 1.',
+          ),
+        ),
+      ]),
+      GopClosedCadence: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the relative frequency of open to closed GOPs in this output. For example, if you want to allow four open GOPs and then require a closed GOP, set this value to 5. We recommend that you have the transcoder automatically choose this value for you based on characteristics of your input video. To enable this automatic behavior, keep the default value by leaving this setting out of your JSON job specification. In the console, do this by keeping the default empty value. If you do explicitly specify a value, for segmented outputs, don't set this value to 0.",
+          ),
+        ),
+      ]),
+      GopSize: v.intersect([
+        DoubleMin0Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only when you set GOP mode control (GopSizeUnits) to Specified, frames (FRAMES) or Specified, seconds (SECONDS). Specify the GOP length using a whole number of frames or a decimal value of seconds. MediaConvert will interpret this value as frames or seconds depending on the value you choose for GOP mode control (GopSizeUnits). If you want to allow MediaConvert to automatically determine GOP size, leave GOP size blank and set GOP mode control to Auto (AUTO). If your output group specifies HLS, DASH, or CMAF, leave GOP size blank and set GOP mode control to Auto in each output in your output group.',
+          ),
+        ),
+      ]),
+      GopSizeUnits: v.intersect([
+        H265GopSizeUnitsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify how the transcoder determines GOP size for this output. We recommend that you have the transcoder automatically choose this value for you based on characteristics of your input video. To enable this automatic behavior, choose Auto (AUTO) and and leave GOP size (GopSize) blank. By default, if you don't specify GOP mode control (GopSizeUnits), MediaConvert will use automatic behavior. If your output group specifies HLS, DASH, or CMAF, set GOP mode control to Auto and leave GOP size blank in each output in your output group. To explicitly specify the GOP length, choose Specified, frames (FRAMES) or Specified, seconds (SECONDS) and then provide the GOP length in the related setting GOP size (GopSize).",
+          ),
+        ),
+      ]),
+      HrdBufferFinalFillPercentage: v.intersect([
+        IntegerMin0Max100Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "If your downstream systems have strict buffer requirements: Specify the minimum percentage of the HRD buffer that's available at the end of each encoded video segment. For the best video quality: Set to 0 or leave blank to automatically determine the final buffer fill percentage.",
+          ),
+        ),
+      ]),
+      HrdBufferInitialFillPercentage: v.intersect([
+        IntegerMin0Max100Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Percentage of the buffer that should initially be filled (HRD buffer model).',
+          ),
+        ),
+      ]),
+      HrdBufferSize: v.intersect([
+        IntegerMin0Max1466400000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Size of buffer (HRD buffer model) in bits. For example, enter five megabits as 5000000.',
+          ),
+        ),
+      ]),
+      InterlaceMode: v.intersect([
+        H265InterlaceModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Choose the scan line type for the output. Keep the default value, Progressive (PROGRESSIVE) to create a progressive output, regardless of the scan type of your input. Use Top field first (TOP_FIELD) or Bottom field first (BOTTOM_FIELD) to create an output that's interlaced with the same field polarity throughout. Use Follow, default top (FOLLOW_TOP_FIELD) or Follow, default bottom (FOLLOW_BOTTOM_FIELD) to produce outputs with the same field polarity as the source. For jobs that have multiple inputs, the output field polarity might change over the course of the output. Follow behavior depends on the input scan type. If the source is interlaced, the output will be interlaced with the same polarity as the source. If the source is progressive, the output will be interlaced with top field bottom field first, depending on which of the Follow options you choose.",
+          ),
+        ),
+      ]),
+      MaxBitrate: v.intersect([
+        IntegerMin1000Max1466400000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Maximum bitrate in bits/second. For example, enter five megabits per second as 5000000. Required when Rate control mode is QVBR.',
+          ),
+        ),
+      ]),
+      MinIInterval: v.intersect([
+        IntegerMin0Max30Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only when you also enable Scene change detection (SceneChangeDetect). This setting determines how the encoder manages the spacing between I-frames that it inserts as part of the I-frame cadence and the I-frames that it inserts for Scene change detection. We recommend that you have the transcoder automatically choose this value for you based on characteristics of your input video. To enable this automatic behavior, keep the default value by leaving this setting out of your JSON job specification. In the console, do this by keeping the default empty value. When you explicitly specify a value for this setting, the encoder determines whether to skip a cadence-driven I-frame by the value you set. For example, if you set Min I interval (minIInterval) to 5 and a cadence-driven I-frame would fall within 5 frames of a scene-change I-frame, then the encoder skips the cadence-driven I-frame. In this way, one GOP is shrunk slightly and one GOP is stretched slightly. When the cadence-driven I-frames are farther from the scene-change I-frame than the value you set, then the encoder leaves all I-frames in place and the GOPs surrounding the scene change are smaller than the usual cadence GOPs.',
+          ),
+        ),
+      ]),
+      NumberBFramesBetweenReferenceFrames: v.intersect([
+        IntegerMin0Max7Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the number of B-frames that MediaConvert puts between reference frames in this output. Valid values are whole numbers from 0 through 7. When you don't specify a value, MediaConvert defaults to 2.",
+          ),
+        ),
+      ]),
+      NumberReferenceFrames: v.intersect([
+        IntegerMin1Max6Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Number of reference frames to use. The encoder may use more than requested if using B-frames and/or interlaced encoding.',
+          ),
+        ),
+      ]),
+      ParControl: v.intersect([
+        H265ParControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Specify how the service determines the pixel aspect ratio (PAR) for this output. The default behavior, Follow source (INITIALIZE_FROM_SOURCE), uses the PAR from your input video for your output. To specify a different PAR in the console, choose any value other than Follow source. To specify a different PAR by editing the JSON job specification, choose SPECIFIED. When you choose SPECIFIED for this setting, you must also specify values for the parNumerator and parDenominator settings.',
+          ),
+        ),
+      ]),
+      ParDenominator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Pixel aspect ratio (parControl) to SPECIFIED. On the console, this corresponds to any value other than Follow source. When you specify an output pixel aspect ratio (PAR) that is different from your input video PAR, provide your output PAR as a ratio. For example, for D1/DV NTSC widescreen, you would specify the ratio 40:33. In this example, the value for parDenominator is 33.',
+          ),
+        ),
+      ]),
+      ParNumerator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Pixel aspect ratio (parControl) to SPECIFIED. On the console, this corresponds to any value other than Follow source. When you specify an output pixel aspect ratio (PAR) that is different from your input video PAR, provide your output PAR as a ratio. For example, for D1/DV NTSC widescreen, you would specify the ratio 40:33. In this example, the value for parNumerator is 40.',
+          ),
+        ),
+      ]),
+      QualityTuningLevel: v.intersect([
+        H265QualityTuningLevelSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Use Quality tuning level (qualityTuningLevel) to choose how you want to trade off encoding speed for output video quality. The default behavior is faster, lower quality, single-pass encoding.',
+          ),
+        ),
+      ]),
+      QvbrSettings: v.intersect([
+        H265QvbrSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings for quality-defined variable bitrate encoding with the H.265 codec. Use these settings only when you set QVBR for Rate control mode (RateControlMode).',
+          ),
+        ),
+      ]),
+      RateControlMode: v.intersect([
+        H265RateControlModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting to specify whether this output has a variable bitrate (VBR), constant bitrate (CBR) or quality-defined variable bitrate (QVBR).',
+          ),
+        ),
+      ]),
+      SampleAdaptiveOffsetFilterMode: v.intersect([
+        H265SampleAdaptiveOffsetFilterModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify Sample Adaptive Offset (SAO) filter strength. Adaptive mode dynamically selects best strength based on content',
+          ),
+        ),
+      ]),
+      ScanTypeConversionMode: v.intersect([
+        H265ScanTypeConversionModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use this setting for interlaced outputs, when your output frame rate is half of your input frame rate. In this situation, choose Optimized interlacing (INTERLACED_OPTIMIZE) to create a better quality interlaced output. In this case, each progressive frame from the input corresponds to an interlaced field in the output. Keep the default value, Basic interlacing (INTERLACED), for all other output frame rates. With basic interlacing, MediaConvert performs any frame rate conversion first and then interlaces the frames. When you choose Optimized interlacing and you set your output frame rate to a value that isn't suitable for optimized interlacing, MediaConvert automatically falls back to basic interlacing. Required settings: To use optimized interlacing, you must set Telecine (telecine) to None (NONE) or Soft (SOFT). You can't use optimized interlacing for hard telecine outputs. You must also set Interlace mode (interlaceMode) to a value other than Progressive (PROGRESSIVE).",
+          ),
+        ),
+      ]),
+      SceneChangeDetect: v.intersect([
+        H265SceneChangeDetectSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable this setting to insert I-frames at scene changes that the service automatically detects. This improves video quality and is enabled by default. If this output uses QVBR, choose Transition detection (TRANSITION_DETECTION) for further video quality improvement. For more information about QVBR, see https://docs.aws.amazon.com/console/mediaconvert/cbr-vbr-qvbr.',
+          ),
+        ),
+      ]),
+      Slices: v.intersect([
+        IntegerMin1Max32Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.',
+          ),
+        ),
+      ]),
+      SlowPal: v.intersect([
+        H265SlowPalSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output. When you enable slow PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio to keep it synchronized with the video. Note that enabling this setting will slightly reduce the duration of your video. Required settings: You must also set Framerate to 25. In your JSON job specification, set (framerateControl) to (SPECIFIED), (framerateNumerator) to 25 and (framerateDenominator) to 1.',
+          ),
+        ),
+      ]),
+      SpatialAdaptiveQuantization: v.intersect([
+        H265SpatialAdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Keep the default value, Enabled (ENABLED), to adjust quantization within each frame based on spatial variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen with a lot of complex texture, you might choose to disable this feature. Related setting: When you enable spatial adaptive quantization, set the value for Adaptive quantization (adaptiveQuantization) depending on your content. For homogeneous content, such as cartoons and video games, set it to Low. For content with a wider variety of textures, set it to High or Higher.",
+          ),
+        ),
+      ]),
+      Telecine: v.intersect([
+        H265TelecineSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'This field applies only if the Streams > Advanced > Framerate (framerate) field is set to 29.970. This field works with the Streams > Advanced > Preprocessors > Deinterlacer field (deinterlace_mode) and the Streams > Advanced > Interlaced Mode field (interlace_mode) to identify the scan type for the output: Progressive, Interlaced, Hard Telecine or Soft Telecine. - Hard: produces 29.97i output from 23.976 input. - Soft: produces 23.976; the player converts this output to 29.97i.',
+          ),
+        ),
+      ]),
+      TemporalAdaptiveQuantization: v.intersect([
+        H265TemporalAdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Keep the default value, Enabled (ENABLED), to adjust quantization within each frame based on temporal variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas of the frame that aren't moving and uses more bits on complex objects with sharp edges that move a lot. For example, this feature improves the readability of text tickers on newscasts and scoreboards on sports matches. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen that doesn't have moving objects with sharp edges, such as sports athletes' faces, you might choose to disable this feature. Related setting: When you enable temporal quantization, adjust the strength of the filter with the setting Adaptive quantization (adaptiveQuantization).",
+          ),
+        ),
+      ]),
+      TemporalIds: v.intersect([
+        H265TemporalIdsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enables temporal layer identifiers in the encoded bitstream. Up to 3 layers are supported depending on GOP structure: I- and P-frames form one layer, reference B-frames can form a second layer and non-reference b-frames can form a third layer. Decoders can optionally decode only the lower temporal layers to generate a lower frame rate output. For example, given a bitstream with temporal IDs and with b-frames = 1 (i.e. IbPbPb display order), a decoder could decode all the frames for full frame rate output or only the I and P frames (lowest temporal layer) for a half frame rate output.',
+          ),
+        ),
+      ]),
+      Tiles: v.intersect([
+        H265TilesSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable use of tiles, allowing horizontal as well as vertical subdivision of the encoded pictures.',
+          ),
+        ),
+      ]),
+      UnregisteredSeiTimecode: v.intersect([
+        H265UnregisteredSeiTimecodeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Inserts timecode for each frame as 4 bytes of an unregistered SEI message.',
+          ),
+        ),
+      ]),
+      WriteMp4PackagingType: v.intersect([
+        H265WriteMp4PackagingTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "If the location of parameter set NAL units doesn't matter in your workflow, ignore this setting. Use this setting only with CMAF or DASH outputs, or with standalone file outputs in an MPEG-4 container (MP4 outputs). Choose HVC1 to mark your output as HVC1. This makes your output compliant with the following specification: ISO IECJTC1 SC29 N13798 Text ISO/IEC FDIS 14496-15 3rd Edition. For these outputs, the service stores parameter set NAL units in the sample headers but not in the samples directly. For MP4 outputs, when you choose HVC1, your output video might not work properly with some downstream systems and video players. The service defaults to marking your output as HEV1. For these outputs, the service writes parameter set NAL units directly into the samples.",
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Settings for H265 codec'),
+)
+
+export type H265SettingsSchema = v.InferOutput<typeof H265SettingsSchema>
+
+export const Mpeg2AdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['OFF', 'LOW', 'MEDIUM', 'HIGH']),
+  v.description(
+    'Specify the strength of any adaptive quantization filters that you enable. The value that you choose here applies to the following settings: Spatial adaptive quantization (spatialAdaptiveQuantization), and Temporal adaptive quantization (temporalAdaptiveQuantization).',
+  ),
+)
+
+export type Mpeg2AdaptiveQuantizationSchema = v.InferOutput<typeof Mpeg2AdaptiveQuantizationSchema>
+
+export const IntegerMin1000Max288000000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1000),
+  v.maxValue(288000000),
+)
+
+export type IntegerMin1000Max288000000Schema = v.InferOutput<
+  typeof IntegerMin1000Max288000000Schema
+>
+
+export const Mpeg2CodecLevelSchema = v.pipe(
+  v.picklist(['AUTO', 'LOW', 'MAIN', 'HIGH1440', 'HIGH']),
+  v.description('Use Level (Mpeg2CodecLevel) to set the MPEG-2 level for the video output.'),
+)
+
+export type Mpeg2CodecLevelSchema = v.InferOutput<typeof Mpeg2CodecLevelSchema>
+
+export const Mpeg2CodecProfileSchema = v.pipe(
+  v.picklist(['MAIN', 'PROFILE_422']),
+  v.description('Use Profile (Mpeg2CodecProfile) to set the MPEG-2 profile for the video output.'),
+)
+
+export type Mpeg2CodecProfileSchema = v.InferOutput<typeof Mpeg2CodecProfileSchema>
+
+export const Mpeg2DynamicSubGopSchema = v.pipe(
+  v.picklist(['ADAPTIVE', 'STATIC']),
+  v.description(
+    'Choose Adaptive to improve subjective video quality for high-motion content. This will cause the service to use fewer B-frames (which infer information based on other frames) for high-motion portions of the video and more B-frames for low-motion portions. The maximum number of B-frames is limited by the value you provide for the setting B frames between reference frames (numberBFramesBetweenReferenceFrames).',
+  ),
+)
+
+export type Mpeg2DynamicSubGopSchema = v.InferOutput<typeof Mpeg2DynamicSubGopSchema>
+
+export const Mpeg2FramerateControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+  ),
+)
+
+export type Mpeg2FramerateControlSchema = v.InferOutput<typeof Mpeg2FramerateControlSchema>
+
+export const Mpeg2FramerateConversionAlgorithmSchema = v.pipe(
+  v.picklist(['DUPLICATE_DROP', 'INTERPOLATE', 'FRAMEFORMER']),
+  v.description(
+    'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+  ),
+)
+
+export type Mpeg2FramerateConversionAlgorithmSchema = v.InferOutput<
+  typeof Mpeg2FramerateConversionAlgorithmSchema
+>
+
+export const Mpeg2GopSizeUnitsSchema = v.pipe(
+  v.picklist(['FRAMES', 'SECONDS']),
+  v.description(
+    "Specify the units for GOP size (GopSize). If you don't specify a value here, by default the encoder measures GOP size in frames.",
+  ),
+)
+
+export type Mpeg2GopSizeUnitsSchema = v.InferOutput<typeof Mpeg2GopSizeUnitsSchema>
+
+export const IntegerMin0Max47185920Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(47185920),
+)
+
+export type IntegerMin0Max47185920Schema = v.InferOutput<typeof IntegerMin0Max47185920Schema>
+
+export const Mpeg2InterlaceModeSchema = v.pipe(
+  v.picklist([
+    'PROGRESSIVE',
+    'TOP_FIELD',
+    'BOTTOM_FIELD',
+    'FOLLOW_TOP_FIELD',
+    'FOLLOW_BOTTOM_FIELD',
+  ]),
+  v.description(
+    "Choose the scan line type for the output. Keep the default value, Progressive (PROGRESSIVE) to create a progressive output, regardless of the scan type of your input. Use Top field first (TOP_FIELD) or Bottom field first (BOTTOM_FIELD) to create an output that's interlaced with the same field polarity throughout. Use Follow, default top (FOLLOW_TOP_FIELD) or Follow, default bottom (FOLLOW_BOTTOM_FIELD) to produce outputs with the same field polarity as the source. For jobs that have multiple inputs, the output field polarity might change over the course of the output. Follow behavior depends on the input scan type. If the source is interlaced, the output will be interlaced with the same polarity as the source. If the source is progressive, the output will be interlaced with top field bottom field first, depending on which of the Follow options you choose.",
+  ),
+)
+
+export type Mpeg2InterlaceModeSchema = v.InferOutput<typeof Mpeg2InterlaceModeSchema>
+
+export const Mpeg2IntraDcPrecisionSchema = v.pipe(
+  v.picklist([
+    'AUTO',
+    'INTRA_DC_PRECISION_8',
+    'INTRA_DC_PRECISION_9',
+    'INTRA_DC_PRECISION_10',
+    'INTRA_DC_PRECISION_11',
+  ]),
+  v.description(
+    'Use Intra DC precision (Mpeg2IntraDcPrecision) to set quantization precision for intra-block DC coefficients. If you choose the value auto, the service will automatically select the precision based on the per-frame compression ratio.',
+  ),
+)
+
+export type Mpeg2IntraDcPrecisionSchema = v.InferOutput<typeof Mpeg2IntraDcPrecisionSchema>
+
+export const IntegerMin1000Max300000000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1000),
+  v.maxValue(300000000),
+)
+
+export type IntegerMin1000Max300000000Schema = v.InferOutput<
+  typeof IntegerMin1000Max300000000Schema
+>
+
+export const Mpeg2ParControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'Optional. Specify how the service determines the pixel aspect ratio (PAR) for this output. The default behavior, Follow source (INITIALIZE_FROM_SOURCE), uses the PAR from your input video for your output. To specify a different PAR in the console, choose any value other than Follow source. To specify a different PAR by editing the JSON job specification, choose SPECIFIED. When you choose SPECIFIED for this setting, you must also specify values for the parNumerator and parDenominator settings.',
+  ),
+)
+
+export type Mpeg2ParControlSchema = v.InferOutput<typeof Mpeg2ParControlSchema>
+
+export const Mpeg2QualityTuningLevelSchema = v.pipe(
+  v.picklist(['SINGLE_PASS', 'MULTI_PASS']),
+  v.description(
+    'Optional. Use Quality tuning level (qualityTuningLevel) to choose how you want to trade off encoding speed for output video quality. The default behavior is faster, lower quality, single-pass encoding.',
+  ),
+)
+
+export type Mpeg2QualityTuningLevelSchema = v.InferOutput<typeof Mpeg2QualityTuningLevelSchema>
+
+export const Mpeg2RateControlModeSchema = v.pipe(
+  v.picklist(['VBR', 'CBR']),
+  v.description(
+    'Use Rate control mode (Mpeg2RateControlMode) to specify whether the bitrate is variable (vbr) or constant (cbr).',
+  ),
+)
+
+export type Mpeg2RateControlModeSchema = v.InferOutput<typeof Mpeg2RateControlModeSchema>
+
+export const Mpeg2ScanTypeConversionModeSchema = v.pipe(
+  v.picklist(['INTERLACED', 'INTERLACED_OPTIMIZE']),
+  v.description(
+    "Use this setting for interlaced outputs, when your output frame rate is half of your input frame rate. In this situation, choose Optimized interlacing (INTERLACED_OPTIMIZE) to create a better quality interlaced output. In this case, each progressive frame from the input corresponds to an interlaced field in the output. Keep the default value, Basic interlacing (INTERLACED), for all other output frame rates. With basic interlacing, MediaConvert performs any frame rate conversion first and then interlaces the frames. When you choose Optimized interlacing and you set your output frame rate to a value that isn't suitable for optimized interlacing, MediaConvert automatically falls back to basic interlacing. Required settings: To use optimized interlacing, you must set Telecine (telecine) to None (NONE) or Soft (SOFT). You can't use optimized interlacing for hard telecine outputs. You must also set Interlace mode (interlaceMode) to a value other than Progressive (PROGRESSIVE).",
+  ),
+)
+
+export type Mpeg2ScanTypeConversionModeSchema = v.InferOutput<
+  typeof Mpeg2ScanTypeConversionModeSchema
+>
+
+export const Mpeg2SceneChangeDetectSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Enable this setting to insert I-frames at scene changes that the service automatically detects. This improves video quality and is enabled by default.',
+  ),
+)
+
+export type Mpeg2SceneChangeDetectSchema = v.InferOutput<typeof Mpeg2SceneChangeDetectSchema>
+
+export const Mpeg2SlowPalSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output. When you enable slow PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio to keep it synchronized with the video. Note that enabling this setting will slightly reduce the duration of your video. Required settings: You must also set Framerate to 25. In your JSON job specification, set (framerateControl) to (SPECIFIED), (framerateNumerator) to 25 and (framerateDenominator) to 1.',
+  ),
+)
+
+export type Mpeg2SlowPalSchema = v.InferOutput<typeof Mpeg2SlowPalSchema>
+
+export const Mpeg2SpatialAdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    "Keep the default value, Enabled (ENABLED), to adjust quantization within each frame based on spatial variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen with a lot of complex texture, you might choose to disable this feature. Related setting: When you enable spatial adaptive quantization, set the value for Adaptive quantization (adaptiveQuantization) depending on your content. For homogeneous content, such as cartoons and video games, set it to Low. For content with a wider variety of textures, set it to High or Higher.",
+  ),
+)
+
+export type Mpeg2SpatialAdaptiveQuantizationSchema = v.InferOutput<
+  typeof Mpeg2SpatialAdaptiveQuantizationSchema
+>
+
+export const Mpeg2SyntaxSchema = v.pipe(
+  v.picklist(['DEFAULT', 'D_10']),
+  v.description(
+    "Specify whether this output's video uses the D10 syntax. Keep the default value to not use the syntax. Related settings: When you choose D10 (D_10) for your MXF profile (profile), you must also set this value to D10 (D_10).",
+  ),
+)
+
+export type Mpeg2SyntaxSchema = v.InferOutput<typeof Mpeg2SyntaxSchema>
+
+export const Mpeg2TelecineSchema = v.pipe(
+  v.picklist(['NONE', 'SOFT', 'HARD']),
+  v.description(
+    'When you do frame rate conversion from 23.976 frames per second (fps) to 29.97 fps, and your output scan type is interlaced, you can optionally enable hard or soft telecine to create a smoother picture. Hard telecine (HARD) produces a 29.97i output. Soft telecine (SOFT) produces an output with a 23.976 output that signals to the video player device to do the conversion during play back. When you keep the default value, None (NONE), MediaConvert does a standard frame rate conversion to 29.97 without doing anything with the field polarity to create a smoother picture.',
+  ),
+)
+
+export type Mpeg2TelecineSchema = v.InferOutput<typeof Mpeg2TelecineSchema>
+
+export const Mpeg2TemporalAdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    "Keep the default value, Enabled (ENABLED), to adjust quantization within each frame based on temporal variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas of the frame that aren't moving and uses more bits on complex objects with sharp edges that move a lot. For example, this feature improves the readability of text tickers on newscasts and scoreboards on sports matches. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen that doesn't have moving objects with sharp edges, such as sports athletes' faces, you might choose to disable this feature. Related setting: When you enable temporal quantization, adjust the strength of the filter with the setting Adaptive quantization (adaptiveQuantization).",
+  ),
+)
+
+export type Mpeg2TemporalAdaptiveQuantizationSchema = v.InferOutput<
+  typeof Mpeg2TemporalAdaptiveQuantizationSchema
+>
+
+export const Mpeg2SettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AdaptiveQuantization: v.intersect([
+        Mpeg2AdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the strength of any adaptive quantization filters that you enable. The value that you choose here applies to the following settings: Spatial adaptive quantization (spatialAdaptiveQuantization), and Temporal adaptive quantization (temporalAdaptiveQuantization).',
+          ),
+        ),
+      ]),
+      Bitrate: v.intersect([
+        IntegerMin1000Max288000000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the average bitrate in bits per second. Required for VBR and CBR. For MS Smooth outputs, bitrates must be unique when rounded down to the nearest multiple of 1000.',
+          ),
+        ),
+      ]),
+      CodecLevel: v.intersect([
+        Mpeg2CodecLevelSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Level (Mpeg2CodecLevel) to set the MPEG-2 level for the video output.',
+          ),
+        ),
+      ]),
+      CodecProfile: v.intersect([
+        Mpeg2CodecProfileSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Profile (Mpeg2CodecProfile) to set the MPEG-2 profile for the video output.',
+          ),
+        ),
+      ]),
+      DynamicSubGop: v.intersect([
+        Mpeg2DynamicSubGopSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose Adaptive to improve subjective video quality for high-motion content. This will cause the service to use fewer B-frames (which infer information based on other frames) for high-motion portions of the video and more B-frames for low-motion portions. The maximum number of B-frames is limited by the value you provide for the setting B frames between reference frames (numberBFramesBetweenReferenceFrames).',
+          ),
+        ),
+      ]),
+      FramerateControl: v.intersect([
+        Mpeg2FramerateControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+          ),
+        ),
+      ]),
+      FramerateConversionAlgorithm: v.intersect([
+        Mpeg2FramerateConversionAlgorithmSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+          ),
+        ),
+      ]),
+      FramerateDenominator: v.intersect([
+        IntegerMin1Max1001Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateDenominator to specify the denominator of this fraction. In this example, use 1001 for the value of FramerateDenominator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      FramerateNumerator: v.intersect([
+        IntegerMin24Max60000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateNumerator to specify the numerator of this fraction. In this example, use 24000 for the value of FramerateNumerator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      GopClosedCadence: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the relative frequency of open to closed GOPs in this output. For example, if you want to allow four open GOPs and then require a closed GOP, set this value to 5. When you create a streaming output, we recommend that you keep the default value, 1, so that players starting mid-stream receive an IDR frame as quickly as possible. Don't set this value to 0; that would break output segmenting.",
+          ),
+        ),
+      ]),
+      GopSize: v.intersect([
+        DoubleMin0Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the interval between keyframes, in seconds or frames, for this output. Default: 12 Related settings: When you specify the GOP size in seconds, set GOP mode control (GopSizeUnits) to Specified, seconds (SECONDS). The default value for GOP mode control (GopSizeUnits) is Frames (FRAMES).',
+          ),
+        ),
+      ]),
+      GopSizeUnits: v.intersect([
+        Mpeg2GopSizeUnitsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the units for GOP size (GopSize). If you don't specify a value here, by default the encoder measures GOP size in frames.",
+          ),
+        ),
+      ]),
+      HrdBufferFinalFillPercentage: v.intersect([
+        IntegerMin0Max100Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "If your downstream systems have strict buffer requirements: Specify the minimum percentage of the HRD buffer that's available at the end of each encoded video segment. For the best video quality: Set to 0 or leave blank to automatically determine the final buffer fill percentage.",
+          ),
+        ),
+      ]),
+      HrdBufferInitialFillPercentage: v.intersect([
+        IntegerMin0Max100Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Percentage of the buffer that should initially be filled (HRD buffer model).',
+          ),
+        ),
+      ]),
+      HrdBufferSize: v.intersect([
+        IntegerMin0Max47185920Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Size of buffer (HRD buffer model) in bits. For example, enter five megabits as 5000000.',
+          ),
+        ),
+      ]),
+      InterlaceMode: v.intersect([
+        Mpeg2InterlaceModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Choose the scan line type for the output. Keep the default value, Progressive (PROGRESSIVE) to create a progressive output, regardless of the scan type of your input. Use Top field first (TOP_FIELD) or Bottom field first (BOTTOM_FIELD) to create an output that's interlaced with the same field polarity throughout. Use Follow, default top (FOLLOW_TOP_FIELD) or Follow, default bottom (FOLLOW_BOTTOM_FIELD) to produce outputs with the same field polarity as the source. For jobs that have multiple inputs, the output field polarity might change over the course of the output. Follow behavior depends on the input scan type. If the source is interlaced, the output will be interlaced with the same polarity as the source. If the source is progressive, the output will be interlaced with top field bottom field first, depending on which of the Follow options you choose.",
+          ),
+        ),
+      ]),
+      IntraDcPrecision: v.intersect([
+        Mpeg2IntraDcPrecisionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Intra DC precision (Mpeg2IntraDcPrecision) to set quantization precision for intra-block DC coefficients. If you choose the value auto, the service will automatically select the precision based on the per-frame compression ratio.',
+          ),
+        ),
+      ]),
+      MaxBitrate: v.intersect([
+        IntegerMin1000Max300000000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Maximum bitrate in bits/second. For example, enter five megabits per second as 5000000.',
+          ),
+        ),
+      ]),
+      MinIInterval: v.intersect([
+        IntegerMin0Max30Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only when you also enable Scene change detection (SceneChangeDetect). This setting determines how the encoder manages the spacing between I-frames that it inserts as part of the I-frame cadence and the I-frames that it inserts for Scene change detection. When you specify a value for this setting, the encoder determines whether to skip a cadence-driven I-frame by the value you set. For example, if you set Min I interval (minIInterval) to 5 and a cadence-driven I-frame would fall within 5 frames of a scene-change I-frame, then the encoder skips the cadence-driven I-frame. In this way, one GOP is shrunk slightly and one GOP is stretched slightly. When the cadence-driven I-frames are farther from the scene-change I-frame than the value you set, then the encoder leaves all I-frames in place and the GOPs surrounding the scene change are smaller than the usual cadence GOPs.',
+          ),
+        ),
+      ]),
+      NumberBFramesBetweenReferenceFrames: v.intersect([
+        IntegerMin0Max7Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the number of B-frames that MediaConvert puts between reference frames in this output. Valid values are whole numbers from 0 through 7. When you don't specify a value, MediaConvert defaults to 2.",
+          ),
+        ),
+      ]),
+      ParControl: v.intersect([
+        Mpeg2ParControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Specify how the service determines the pixel aspect ratio (PAR) for this output. The default behavior, Follow source (INITIALIZE_FROM_SOURCE), uses the PAR from your input video for your output. To specify a different PAR in the console, choose any value other than Follow source. To specify a different PAR by editing the JSON job specification, choose SPECIFIED. When you choose SPECIFIED for this setting, you must also specify values for the parNumerator and parDenominator settings.',
+          ),
+        ),
+      ]),
+      ParDenominator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Pixel aspect ratio (parControl) to SPECIFIED. On the console, this corresponds to any value other than Follow source. When you specify an output pixel aspect ratio (PAR) that is different from your input video PAR, provide your output PAR as a ratio. For example, for D1/DV NTSC widescreen, you would specify the ratio 40:33. In this example, the value for parDenominator is 33.',
+          ),
+        ),
+      ]),
+      ParNumerator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Pixel aspect ratio (parControl) to SPECIFIED. On the console, this corresponds to any value other than Follow source. When you specify an output pixel aspect ratio (PAR) that is different from your input video PAR, provide your output PAR as a ratio. For example, for D1/DV NTSC widescreen, you would specify the ratio 40:33. In this example, the value for parNumerator is 40.',
+          ),
+        ),
+      ]),
+      QualityTuningLevel: v.intersect([
+        Mpeg2QualityTuningLevelSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Use Quality tuning level (qualityTuningLevel) to choose how you want to trade off encoding speed for output video quality. The default behavior is faster, lower quality, single-pass encoding.',
+          ),
+        ),
+      ]),
+      RateControlMode: v.intersect([
+        Mpeg2RateControlModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Rate control mode (Mpeg2RateControlMode) to specify whether the bitrate is variable (vbr) or constant (cbr).',
+          ),
+        ),
+      ]),
+      ScanTypeConversionMode: v.intersect([
+        Mpeg2ScanTypeConversionModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use this setting for interlaced outputs, when your output frame rate is half of your input frame rate. In this situation, choose Optimized interlacing (INTERLACED_OPTIMIZE) to create a better quality interlaced output. In this case, each progressive frame from the input corresponds to an interlaced field in the output. Keep the default value, Basic interlacing (INTERLACED), for all other output frame rates. With basic interlacing, MediaConvert performs any frame rate conversion first and then interlaces the frames. When you choose Optimized interlacing and you set your output frame rate to a value that isn't suitable for optimized interlacing, MediaConvert automatically falls back to basic interlacing. Required settings: To use optimized interlacing, you must set Telecine (telecine) to None (NONE) or Soft (SOFT). You can't use optimized interlacing for hard telecine outputs. You must also set Interlace mode (interlaceMode) to a value other than Progressive (PROGRESSIVE).",
+          ),
+        ),
+      ]),
+      SceneChangeDetect: v.intersect([
+        Mpeg2SceneChangeDetectSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable this setting to insert I-frames at scene changes that the service automatically detects. This improves video quality and is enabled by default.',
+          ),
+        ),
+      ]),
+      SlowPal: v.intersect([
+        Mpeg2SlowPalSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output. When you enable slow PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio to keep it synchronized with the video. Note that enabling this setting will slightly reduce the duration of your video. Required settings: You must also set Framerate to 25. In your JSON job specification, set (framerateControl) to (SPECIFIED), (framerateNumerator) to 25 and (framerateDenominator) to 1.',
+          ),
+        ),
+      ]),
+      Softness: v.intersect([
+        IntegerMin0Max128Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Ignore this setting unless you need to comply with a specification that requires a specific value. If you don't have a specification requirement, we recommend that you adjust the softness of your output by using a lower value for the setting Sharpness (sharpness) or by enabling a noise reducer filter (noiseReducerFilter). The Softness (softness) setting specifies the quantization matrices that the encoder uses. Keep the default value, 0, to use the AWS Elemental default matrices. Choose a value from 17 to 128 to use planar interpolation. Increasing values from 17 to 128 result in increasing reduction of high-frequency data. The value 128 results in the softest video.",
+          ),
+        ),
+      ]),
+      SpatialAdaptiveQuantization: v.intersect([
+        Mpeg2SpatialAdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Keep the default value, Enabled (ENABLED), to adjust quantization within each frame based on spatial variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen with a lot of complex texture, you might choose to disable this feature. Related setting: When you enable spatial adaptive quantization, set the value for Adaptive quantization (adaptiveQuantization) depending on your content. For homogeneous content, such as cartoons and video games, set it to Low. For content with a wider variety of textures, set it to High or Higher.",
+          ),
+        ),
+      ]),
+      Syntax: v.intersect([
+        Mpeg2SyntaxSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify whether this output's video uses the D10 syntax. Keep the default value to not use the syntax. Related settings: When you choose D10 (D_10) for your MXF profile (profile), you must also set this value to D10 (D_10).",
+          ),
+        ),
+      ]),
+      Telecine: v.intersect([
+        Mpeg2TelecineSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you do frame rate conversion from 23.976 frames per second (fps) to 29.97 fps, and your output scan type is interlaced, you can optionally enable hard or soft telecine to create a smoother picture. Hard telecine (HARD) produces a 29.97i output. Soft telecine (SOFT) produces an output with a 23.976 output that signals to the video player device to do the conversion during play back. When you keep the default value, None (NONE), MediaConvert does a standard frame rate conversion to 29.97 without doing anything with the field polarity to create a smoother picture.',
+          ),
+        ),
+      ]),
+      TemporalAdaptiveQuantization: v.intersect([
+        Mpeg2TemporalAdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Keep the default value, Enabled (ENABLED), to adjust quantization within each frame based on temporal variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas of the frame that aren't moving and uses more bits on complex objects with sharp edges that move a lot. For example, this feature improves the readability of text tickers on newscasts and scoreboards on sports matches. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen that doesn't have moving objects with sharp edges, such as sports athletes' faces, you might choose to disable this feature. Related setting: When you enable temporal quantization, adjust the strength of the filter with the setting Adaptive quantization (adaptiveQuantization).",
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value MPEG2.',
+  ),
+)
+
+export type Mpeg2SettingsSchema = v.InferOutput<typeof Mpeg2SettingsSchema>
+
+export const ProresChromaSamplingSchema = v.pipe(
+  v.picklist(['PRESERVE_444_SAMPLING', 'SUBSAMPLE_TO_422']),
+  v.description(
+    'This setting applies only to ProRes 4444 and ProRes 4444 XQ outputs that you create from inputs that use 4:4:4 chroma sampling. Set Preserve 4:4:4 sampling (PRESERVE_444_SAMPLING) to allow outputs to also use 4:4:4 chroma sampling. You must specify a value for this setting when your output codec profile supports 4:4:4 chroma sampling. Related Settings: When you set Chroma sampling to Preserve 4:4:4 sampling (PRESERVE_444_SAMPLING), you must choose an output codec profile that supports 4:4:4 chroma sampling. These values for Profile (CodecProfile) support 4:4:4 chroma sampling: Apple ProRes 4444 (APPLE_PRORES_4444) or Apple ProRes 4444 XQ (APPLE_PRORES_4444_XQ). When you set Chroma sampling to Preserve 4:4:4 sampling, you must disable all video preprocessors except for Nexguard file marker (PartnerWatermarking). When you set Chroma sampling to Preserve 4:4:4 sampling and use framerate conversion, you must set Frame rate conversion algorithm (FramerateConversionAlgorithm) to Drop duplicate (DUPLICATE_DROP).',
+  ),
+)
+
+export type ProresChromaSamplingSchema = v.InferOutput<typeof ProresChromaSamplingSchema>
+
+export const ProresCodecProfileSchema = v.pipe(
+  v.picklist([
+    'APPLE_PRORES_422',
+    'APPLE_PRORES_422_HQ',
+    'APPLE_PRORES_422_LT',
+    'APPLE_PRORES_422_PROXY',
+    'APPLE_PRORES_4444',
+    'APPLE_PRORES_4444_XQ',
+  ]),
+  v.description(
+    'Use Profile (ProResCodecProfile) to specify the type of Apple ProRes codec to use for this output.',
+  ),
+)
+
+export type ProresCodecProfileSchema = v.InferOutput<typeof ProresCodecProfileSchema>
+
+export const ProresFramerateControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+  ),
+)
+
+export type ProresFramerateControlSchema = v.InferOutput<typeof ProresFramerateControlSchema>
+
+export const ProresFramerateConversionAlgorithmSchema = v.pipe(
+  v.picklist(['DUPLICATE_DROP', 'INTERPOLATE', 'FRAMEFORMER']),
+  v.description(
+    'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+  ),
+)
+
+export type ProresFramerateConversionAlgorithmSchema = v.InferOutput<
+  typeof ProresFramerateConversionAlgorithmSchema
+>
+
+export const ProresInterlaceModeSchema = v.pipe(
+  v.picklist([
+    'PROGRESSIVE',
+    'TOP_FIELD',
+    'BOTTOM_FIELD',
+    'FOLLOW_TOP_FIELD',
+    'FOLLOW_BOTTOM_FIELD',
+  ]),
+  v.description(
+    "Choose the scan line type for the output. Keep the default value, Progressive (PROGRESSIVE) to create a progressive output, regardless of the scan type of your input. Use Top field first (TOP_FIELD) or Bottom field first (BOTTOM_FIELD) to create an output that's interlaced with the same field polarity throughout. Use Follow, default top (FOLLOW_TOP_FIELD) or Follow, default bottom (FOLLOW_BOTTOM_FIELD) to produce outputs with the same field polarity as the source. For jobs that have multiple inputs, the output field polarity might change over the course of the output. Follow behavior depends on the input scan type. If the source is interlaced, the output will be interlaced with the same polarity as the source. If the source is progressive, the output will be interlaced with top field bottom field first, depending on which of the Follow options you choose.",
+  ),
+)
+
+export type ProresInterlaceModeSchema = v.InferOutput<typeof ProresInterlaceModeSchema>
+
+export const ProresParControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'Optional. Specify how the service determines the pixel aspect ratio (PAR) for this output. The default behavior, Follow source (INITIALIZE_FROM_SOURCE), uses the PAR from your input video for your output. To specify a different PAR in the console, choose any value other than Follow source. To specify a different PAR by editing the JSON job specification, choose SPECIFIED. When you choose SPECIFIED for this setting, you must also specify values for the parNumerator and parDenominator settings.',
+  ),
+)
+
+export type ProresParControlSchema = v.InferOutput<typeof ProresParControlSchema>
+
+export const ProresScanTypeConversionModeSchema = v.pipe(
+  v.picklist(['INTERLACED', 'INTERLACED_OPTIMIZE']),
+  v.description(
+    "Use this setting for interlaced outputs, when your output frame rate is half of your input frame rate. In this situation, choose Optimized interlacing (INTERLACED_OPTIMIZE) to create a better quality interlaced output. In this case, each progressive frame from the input corresponds to an interlaced field in the output. Keep the default value, Basic interlacing (INTERLACED), for all other output frame rates. With basic interlacing, MediaConvert performs any frame rate conversion first and then interlaces the frames. When you choose Optimized interlacing and you set your output frame rate to a value that isn't suitable for optimized interlacing, MediaConvert automatically falls back to basic interlacing. Required settings: To use optimized interlacing, you must set Telecine (telecine) to None (NONE) or Soft (SOFT). You can't use optimized interlacing for hard telecine outputs. You must also set Interlace mode (interlaceMode) to a value other than Progressive (PROGRESSIVE).",
+  ),
+)
+
+export type ProresScanTypeConversionModeSchema = v.InferOutput<
+  typeof ProresScanTypeConversionModeSchema
+>
+
+export const ProresSlowPalSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output. When you enable slow PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio to keep it synchronized with the video. Note that enabling this setting will slightly reduce the duration of your video. Required settings: You must also set Framerate to 25. In your JSON job specification, set (framerateControl) to (SPECIFIED), (framerateNumerator) to 25 and (framerateDenominator) to 1.',
+  ),
+)
+
+export type ProresSlowPalSchema = v.InferOutput<typeof ProresSlowPalSchema>
+
+export const ProresTelecineSchema = v.pipe(
+  v.picklist(['NONE', 'HARD']),
+  v.description(
+    'When you do frame rate conversion from 23.976 frames per second (fps) to 29.97 fps, and your output scan type is interlaced, you can optionally enable hard telecine (HARD) to create a smoother picture. When you keep the default value, None (NONE), MediaConvert does a standard frame rate conversion to 29.97 without doing anything with the field polarity to create a smoother picture.',
+  ),
+)
+
+export type ProresTelecineSchema = v.InferOutput<typeof ProresTelecineSchema>
+
+export const ProresSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      ChromaSampling: v.intersect([
+        ProresChromaSamplingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'This setting applies only to ProRes 4444 and ProRes 4444 XQ outputs that you create from inputs that use 4:4:4 chroma sampling. Set Preserve 4:4:4 sampling (PRESERVE_444_SAMPLING) to allow outputs to also use 4:4:4 chroma sampling. You must specify a value for this setting when your output codec profile supports 4:4:4 chroma sampling. Related Settings: When you set Chroma sampling to Preserve 4:4:4 sampling (PRESERVE_444_SAMPLING), you must choose an output codec profile that supports 4:4:4 chroma sampling. These values for Profile (CodecProfile) support 4:4:4 chroma sampling: Apple ProRes 4444 (APPLE_PRORES_4444) or Apple ProRes 4444 XQ (APPLE_PRORES_4444_XQ). When you set Chroma sampling to Preserve 4:4:4 sampling, you must disable all video preprocessors except for Nexguard file marker (PartnerWatermarking). When you set Chroma sampling to Preserve 4:4:4 sampling and use framerate conversion, you must set Frame rate conversion algorithm (FramerateConversionAlgorithm) to Drop duplicate (DUPLICATE_DROP).',
+          ),
+        ),
+      ]),
+      CodecProfile: v.intersect([
+        ProresCodecProfileSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Profile (ProResCodecProfile) to specify the type of Apple ProRes codec to use for this output.',
+          ),
+        ),
+      ]),
+      FramerateControl: v.intersect([
+        ProresFramerateControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+          ),
+        ),
+      ]),
+      FramerateConversionAlgorithm: v.intersect([
+        ProresFramerateConversionAlgorithmSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+          ),
+        ),
+      ]),
+      FramerateDenominator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateDenominator to specify the denominator of this fraction. In this example, use 1001 for the value of FramerateDenominator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      FramerateNumerator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateNumerator to specify the numerator of this fraction. In this example, use 24000 for the value of FramerateNumerator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      InterlaceMode: v.intersect([
+        ProresInterlaceModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Choose the scan line type for the output. Keep the default value, Progressive (PROGRESSIVE) to create a progressive output, regardless of the scan type of your input. Use Top field first (TOP_FIELD) or Bottom field first (BOTTOM_FIELD) to create an output that's interlaced with the same field polarity throughout. Use Follow, default top (FOLLOW_TOP_FIELD) or Follow, default bottom (FOLLOW_BOTTOM_FIELD) to produce outputs with the same field polarity as the source. For jobs that have multiple inputs, the output field polarity might change over the course of the output. Follow behavior depends on the input scan type. If the source is interlaced, the output will be interlaced with the same polarity as the source. If the source is progressive, the output will be interlaced with top field bottom field first, depending on which of the Follow options you choose.",
+          ),
+        ),
+      ]),
+      ParControl: v.intersect([
+        ProresParControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Specify how the service determines the pixel aspect ratio (PAR) for this output. The default behavior, Follow source (INITIALIZE_FROM_SOURCE), uses the PAR from your input video for your output. To specify a different PAR in the console, choose any value other than Follow source. To specify a different PAR by editing the JSON job specification, choose SPECIFIED. When you choose SPECIFIED for this setting, you must also specify values for the parNumerator and parDenominator settings.',
+          ),
+        ),
+      ]),
+      ParDenominator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Pixel aspect ratio (parControl) to SPECIFIED. On the console, this corresponds to any value other than Follow source. When you specify an output pixel aspect ratio (PAR) that is different from your input video PAR, provide your output PAR as a ratio. For example, for D1/DV NTSC widescreen, you would specify the ratio 40:33. In this example, the value for parDenominator is 33.',
+          ),
+        ),
+      ]),
+      ParNumerator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Pixel aspect ratio (parControl) to SPECIFIED. On the console, this corresponds to any value other than Follow source. When you specify an output pixel aspect ratio (PAR) that is different from your input video PAR, provide your output PAR as a ratio. For example, for D1/DV NTSC widescreen, you would specify the ratio 40:33. In this example, the value for parNumerator is 40.',
+          ),
+        ),
+      ]),
+      ScanTypeConversionMode: v.intersect([
+        ProresScanTypeConversionModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use this setting for interlaced outputs, when your output frame rate is half of your input frame rate. In this situation, choose Optimized interlacing (INTERLACED_OPTIMIZE) to create a better quality interlaced output. In this case, each progressive frame from the input corresponds to an interlaced field in the output. Keep the default value, Basic interlacing (INTERLACED), for all other output frame rates. With basic interlacing, MediaConvert performs any frame rate conversion first and then interlaces the frames. When you choose Optimized interlacing and you set your output frame rate to a value that isn't suitable for optimized interlacing, MediaConvert automatically falls back to basic interlacing. Required settings: To use optimized interlacing, you must set Telecine (telecine) to None (NONE) or Soft (SOFT). You can't use optimized interlacing for hard telecine outputs. You must also set Interlace mode (interlaceMode) to a value other than Progressive (PROGRESSIVE).",
+          ),
+        ),
+      ]),
+      SlowPal: v.intersect([
+        ProresSlowPalSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output. When you enable slow PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio to keep it synchronized with the video. Note that enabling this setting will slightly reduce the duration of your video. Required settings: You must also set Framerate to 25. In your JSON job specification, set (framerateControl) to (SPECIFIED), (framerateNumerator) to 25 and (framerateDenominator) to 1.',
+          ),
+        ),
+      ]),
+      Telecine: v.intersect([
+        ProresTelecineSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you do frame rate conversion from 23.976 frames per second (fps) to 29.97 fps, and your output scan type is interlaced, you can optionally enable hard telecine (HARD) to create a smoother picture. When you keep the default value, None (NONE), MediaConvert does a standard frame rate conversion to 29.97 without doing anything with the field polarity to create a smoother picture.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value PRORES.',
+  ),
+)
+
+export type ProresSettingsSchema = v.InferOutput<typeof ProresSettingsSchema>
+
+export const Vc3FramerateControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+  ),
+)
+
+export type Vc3FramerateControlSchema = v.InferOutput<typeof Vc3FramerateControlSchema>
+
+export const Vc3FramerateConversionAlgorithmSchema = v.pipe(
+  v.picklist(['DUPLICATE_DROP', 'INTERPOLATE', 'FRAMEFORMER']),
+  v.description(
+    'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+  ),
+)
+
+export type Vc3FramerateConversionAlgorithmSchema = v.InferOutput<
+  typeof Vc3FramerateConversionAlgorithmSchema
+>
+
+export const Vc3InterlaceModeSchema = v.pipe(
+  v.picklist(['INTERLACED', 'PROGRESSIVE']),
+  v.description(
+    "Optional. Choose the scan line type for this output. If you don't specify a value, MediaConvert will create a progressive output.",
+  ),
+)
+
+export type Vc3InterlaceModeSchema = v.InferOutput<typeof Vc3InterlaceModeSchema>
+
+export const Vc3ScanTypeConversionModeSchema = v.pipe(
+  v.picklist(['INTERLACED', 'INTERLACED_OPTIMIZE']),
+  v.description(
+    "Use this setting for interlaced outputs, when your output frame rate is half of your input frame rate. In this situation, choose Optimized interlacing (INTERLACED_OPTIMIZE) to create a better quality interlaced output. In this case, each progressive frame from the input corresponds to an interlaced field in the output. Keep the default value, Basic interlacing (INTERLACED), for all other output frame rates. With basic interlacing, MediaConvert performs any frame rate conversion first and then interlaces the frames. When you choose Optimized interlacing and you set your output frame rate to a value that isn't suitable for optimized interlacing, MediaConvert automatically falls back to basic interlacing. Required settings: To use optimized interlacing, you must set Telecine (telecine) to None (NONE) or Soft (SOFT). You can't use optimized interlacing for hard telecine outputs. You must also set Interlace mode (interlaceMode) to a value other than Progressive (PROGRESSIVE).",
+  ),
+)
+
+export type Vc3ScanTypeConversionModeSchema = v.InferOutput<typeof Vc3ScanTypeConversionModeSchema>
+
+export const Vc3SlowPalSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output by relabeling the video frames and resampling your audio. Note that enabling this setting will slightly reduce the duration of your video. Related settings: You must also set Framerate to 25. In your JSON job specification, set (framerateControl) to (SPECIFIED), (framerateNumerator) to 25 and (framerateDenominator) to 1.',
+  ),
+)
+
+export type Vc3SlowPalSchema = v.InferOutput<typeof Vc3SlowPalSchema>
+
+export const Vc3TelecineSchema = v.pipe(
+  v.picklist(['NONE', 'HARD']),
+  v.description(
+    'When you do frame rate conversion from 23.976 frames per second (fps) to 29.97 fps, and your output scan type is interlaced, you can optionally enable hard telecine (HARD) to create a smoother picture. When you keep the default value, None (NONE), MediaConvert does a standard frame rate conversion to 29.97 without doing anything with the field polarity to create a smoother picture.',
+  ),
+)
+
+export type Vc3TelecineSchema = v.InferOutput<typeof Vc3TelecineSchema>
+
+export const Vc3ClassSchema = v.pipe(
+  v.picklist(['CLASS_145_8BIT', 'CLASS_220_8BIT', 'CLASS_220_10BIT']),
+  v.description(
+    'Specify the VC3 class to choose the quality characteristics for this output. VC3 class, together with the settings Framerate (framerateNumerator and framerateDenominator) and Resolution (height and width), determine your output bitrate. For example, say that your video resolution is 1920x1080 and your framerate is 29.97. Then Class 145 (CLASS_145) gives you an output with a bitrate of approximately 145 Mbps and Class 220 (CLASS_220) gives you and output with a bitrate of approximately 220 Mbps. VC3 class also specifies the color bit depth of your output.',
+  ),
+)
+
+export type Vc3ClassSchema = v.InferOutput<typeof Vc3ClassSchema>
+
+export const Vc3SettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      FramerateControl: v.intersect([
+        Vc3FramerateControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+          ),
+        ),
+      ]),
+      FramerateConversionAlgorithm: v.intersect([
+        Vc3FramerateConversionAlgorithmSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+          ),
+        ),
+      ]),
+      FramerateDenominator: v.intersect([
+        IntegerMin1Max1001Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateDenominator to specify the denominator of this fraction. In this example, use 1001 for the value of FramerateDenominator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      FramerateNumerator: v.intersect([
+        IntegerMin24Max60000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateNumerator to specify the numerator of this fraction. In this example, use 24000 for the value of FramerateNumerator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      InterlaceMode: v.intersect([
+        Vc3InterlaceModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optional. Choose the scan line type for this output. If you don't specify a value, MediaConvert will create a progressive output.",
+          ),
+        ),
+      ]),
+      ScanTypeConversionMode: v.intersect([
+        Vc3ScanTypeConversionModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use this setting for interlaced outputs, when your output frame rate is half of your input frame rate. In this situation, choose Optimized interlacing (INTERLACED_OPTIMIZE) to create a better quality interlaced output. In this case, each progressive frame from the input corresponds to an interlaced field in the output. Keep the default value, Basic interlacing (INTERLACED), for all other output frame rates. With basic interlacing, MediaConvert performs any frame rate conversion first and then interlaces the frames. When you choose Optimized interlacing and you set your output frame rate to a value that isn't suitable for optimized interlacing, MediaConvert automatically falls back to basic interlacing. Required settings: To use optimized interlacing, you must set Telecine (telecine) to None (NONE) or Soft (SOFT). You can't use optimized interlacing for hard telecine outputs. You must also set Interlace mode (interlaceMode) to a value other than Progressive (PROGRESSIVE).",
+          ),
+        ),
+      ]),
+      SlowPal: v.intersect([
+        Vc3SlowPalSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output by relabeling the video frames and resampling your audio. Note that enabling this setting will slightly reduce the duration of your video. Related settings: You must also set Framerate to 25. In your JSON job specification, set (framerateControl) to (SPECIFIED), (framerateNumerator) to 25 and (framerateDenominator) to 1.',
+          ),
+        ),
+      ]),
+      Telecine: v.intersect([
+        Vc3TelecineSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you do frame rate conversion from 23.976 frames per second (fps) to 29.97 fps, and your output scan type is interlaced, you can optionally enable hard telecine (HARD) to create a smoother picture. When you keep the default value, None (NONE), MediaConvert does a standard frame rate conversion to 29.97 without doing anything with the field polarity to create a smoother picture.',
+          ),
+        ),
+      ]),
+      Vc3Class: v.intersect([
+        Vc3ClassSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the VC3 class to choose the quality characteristics for this output. VC3 class, together with the settings Framerate (framerateNumerator and framerateDenominator) and Resolution (height and width), determine your output bitrate. For example, say that your video resolution is 1920x1080 and your framerate is 29.97. Then Class 145 (CLASS_145) gives you an output with a bitrate of approximately 145 Mbps and Class 220 (CLASS_220) gives you and output with a bitrate of approximately 220 Mbps. VC3 class also specifies the color bit depth of your output.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value VC3',
+  ),
+)
+
+export type Vc3SettingsSchema = v.InferOutput<typeof Vc3SettingsSchema>
+
+export const Vp8FramerateControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+  ),
+)
+
+export type Vp8FramerateControlSchema = v.InferOutput<typeof Vp8FramerateControlSchema>
+
+export const Vp8FramerateConversionAlgorithmSchema = v.pipe(
+  v.picklist(['DUPLICATE_DROP', 'INTERPOLATE', 'FRAMEFORMER']),
+  v.description(
+    'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+  ),
+)
+
+export type Vp8FramerateConversionAlgorithmSchema = v.InferOutput<
+  typeof Vp8FramerateConversionAlgorithmSchema
+>
+
+export const Vp8ParControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'Optional. Specify how the service determines the pixel aspect ratio (PAR) for this output. The default behavior, Follow source (INITIALIZE_FROM_SOURCE), uses the PAR from your input video for your output. To specify a different PAR in the console, choose any value other than Follow source. To specify a different PAR by editing the JSON job specification, choose SPECIFIED. When you choose SPECIFIED for this setting, you must also specify values for the parNumerator and parDenominator settings.',
+  ),
+)
+
+export type Vp8ParControlSchema = v.InferOutput<typeof Vp8ParControlSchema>
+
+export const Vp8QualityTuningLevelSchema = v.pipe(
+  v.picklist(['MULTI_PASS', 'MULTI_PASS_HQ']),
+  v.description(
+    'Optional. Use Quality tuning level (qualityTuningLevel) to choose how you want to trade off encoding speed for output video quality. The default behavior is faster, lower quality, multi-pass encoding.',
+  ),
+)
+
+export type Vp8QualityTuningLevelSchema = v.InferOutput<typeof Vp8QualityTuningLevelSchema>
+
+export const Vp8RateControlModeSchema = v.pipe(
+  v.literal('VBR'),
+  v.description(
+    'With the VP8 codec, you can use only the variable bitrate (VBR) rate control mode.',
+  ),
+)
+
+export type Vp8RateControlModeSchema = v.InferOutput<typeof Vp8RateControlModeSchema>
+
+export const Vp8SettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Bitrate: v.intersect([
+        IntegerMin1000Max1152000000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Target bitrate in bits/second. For example, enter five megabits per second as 5000000.',
+          ),
+        ),
+      ]),
+      FramerateControl: v.intersect([
+        Vp8FramerateControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+          ),
+        ),
+      ]),
+      FramerateConversionAlgorithm: v.intersect([
+        Vp8FramerateConversionAlgorithmSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+          ),
+        ),
+      ]),
+      FramerateDenominator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateDenominator to specify the denominator of this fraction. In this example, use 1001 for the value of FramerateDenominator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      FramerateNumerator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateNumerator to specify the numerator of this fraction. In this example, use 24000 for the value of FramerateNumerator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      GopSize: v.intersect([
+        DoubleMin0Schema,
+        v.pipe(
+          v.any(),
+          v.description('GOP Length (keyframe interval) in frames. Must be greater than zero.'),
+        ),
+      ]),
+      HrdBufferSize: v.intersect([
+        IntegerMin0Max47185920Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Size of buffer (HRD buffer model) in bits. For example, enter five megabits as 5000000.',
+          ),
+        ),
+      ]),
+      MaxBitrate: v.intersect([
+        IntegerMin1000Max1152000000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless you set qualityTuningLevel to MULTI_PASS. Optional. Specify the maximum bitrate in bits/second. For example, enter five megabits per second as 5000000. The default behavior uses twice the target bitrate as the maximum bitrate.',
+          ),
+        ),
+      ]),
+      ParControl: v.intersect([
+        Vp8ParControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Specify how the service determines the pixel aspect ratio (PAR) for this output. The default behavior, Follow source (INITIALIZE_FROM_SOURCE), uses the PAR from your input video for your output. To specify a different PAR in the console, choose any value other than Follow source. To specify a different PAR by editing the JSON job specification, choose SPECIFIED. When you choose SPECIFIED for this setting, you must also specify values for the parNumerator and parDenominator settings.',
+          ),
+        ),
+      ]),
+      ParDenominator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Pixel aspect ratio (parControl) to SPECIFIED. On the console, this corresponds to any value other than Follow source. When you specify an output pixel aspect ratio (PAR) that is different from your input video PAR, provide your output PAR as a ratio. For example, for D1/DV NTSC widescreen, you would specify the ratio 40:33. In this example, the value for parDenominator is 33.',
+          ),
+        ),
+      ]),
+      ParNumerator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Pixel aspect ratio (parControl) to SPECIFIED. On the console, this corresponds to any value other than Follow source. When you specify an output pixel aspect ratio (PAR) that is different from your input video PAR, provide your output PAR as a ratio. For example, for D1/DV NTSC widescreen, you would specify the ratio 40:33. In this example, the value for parNumerator is 40.',
+          ),
+        ),
+      ]),
+      QualityTuningLevel: v.intersect([
+        Vp8QualityTuningLevelSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Use Quality tuning level (qualityTuningLevel) to choose how you want to trade off encoding speed for output video quality. The default behavior is faster, lower quality, multi-pass encoding.',
+          ),
+        ),
+      ]),
+      RateControlMode: v.intersect([
+        Vp8RateControlModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'With the VP8 codec, you can use only the variable bitrate (VBR) rate control mode.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value VP8.',
+  ),
+)
+
+export type Vp8SettingsSchema = v.InferOutput<typeof Vp8SettingsSchema>
+
+export const IntegerMin1000Max480000000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(1000),
+  v.maxValue(480000000),
+)
+
+export type IntegerMin1000Max480000000Schema = v.InferOutput<
+  typeof IntegerMin1000Max480000000Schema
+>
+
+export const Vp9FramerateControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+  ),
+)
+
+export type Vp9FramerateControlSchema = v.InferOutput<typeof Vp9FramerateControlSchema>
+
+export const Vp9FramerateConversionAlgorithmSchema = v.pipe(
+  v.picklist(['DUPLICATE_DROP', 'INTERPOLATE', 'FRAMEFORMER']),
+  v.description(
+    'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+  ),
+)
+
+export type Vp9FramerateConversionAlgorithmSchema = v.InferOutput<
+  typeof Vp9FramerateConversionAlgorithmSchema
+>
+
+export const Vp9ParControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'Optional. Specify how the service determines the pixel aspect ratio (PAR) for this output. The default behavior, Follow source (INITIALIZE_FROM_SOURCE), uses the PAR from your input video for your output. To specify a different PAR in the console, choose any value other than Follow source. To specify a different PAR by editing the JSON job specification, choose SPECIFIED. When you choose SPECIFIED for this setting, you must also specify values for the parNumerator and parDenominator settings.',
+  ),
+)
+
+export type Vp9ParControlSchema = v.InferOutput<typeof Vp9ParControlSchema>
+
+export const Vp9QualityTuningLevelSchema = v.pipe(
+  v.picklist(['MULTI_PASS', 'MULTI_PASS_HQ']),
+  v.description(
+    'Optional. Use Quality tuning level (qualityTuningLevel) to choose how you want to trade off encoding speed for output video quality. The default behavior is faster, lower quality, multi-pass encoding.',
+  ),
+)
+
+export type Vp9QualityTuningLevelSchema = v.InferOutput<typeof Vp9QualityTuningLevelSchema>
+
+export const Vp9RateControlModeSchema = v.pipe(
+  v.literal('VBR'),
+  v.description(
+    'With the VP9 codec, you can use only the variable bitrate (VBR) rate control mode.',
+  ),
+)
+
+export type Vp9RateControlModeSchema = v.InferOutput<typeof Vp9RateControlModeSchema>
+
+export const Vp9SettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Bitrate: v.intersect([
+        IntegerMin1000Max480000000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Target bitrate in bits/second. For example, enter five megabits per second as 5000000.',
+          ),
+        ),
+      ]),
+      FramerateControl: v.intersect([
+        Vp9FramerateControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If you are using the console, use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate you specify in the settings FramerateNumerator and FramerateDenominator.',
+          ),
+        ),
+      ]),
+      FramerateConversionAlgorithm: v.intersect([
+        Vp9FramerateConversionAlgorithmSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+          ),
+        ),
+      ]),
+      FramerateDenominator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateDenominator to specify the denominator of this fraction. In this example, use 1001 for the value of FramerateDenominator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      FramerateNumerator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateNumerator to specify the numerator of this fraction. In this example, use 24000 for the value of FramerateNumerator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      GopSize: v.intersect([
+        DoubleMin0Schema,
+        v.pipe(
+          v.any(),
+          v.description('GOP Length (keyframe interval) in frames. Must be greater than zero.'),
+        ),
+      ]),
+      HrdBufferSize: v.intersect([
+        IntegerMin0Max47185920Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Size of buffer (HRD buffer model) in bits. For example, enter five megabits as 5000000.',
+          ),
+        ),
+      ]),
+      MaxBitrate: v.intersect([
+        IntegerMin1000Max480000000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless you set qualityTuningLevel to MULTI_PASS. Optional. Specify the maximum bitrate in bits/second. For example, enter five megabits per second as 5000000. The default behavior uses twice the target bitrate as the maximum bitrate.',
+          ),
+        ),
+      ]),
+      ParControl: v.intersect([
+        Vp9ParControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Specify how the service determines the pixel aspect ratio for this output. The default behavior is to use the same pixel aspect ratio as your input video.',
+          ),
+        ),
+      ]),
+      ParDenominator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Pixel aspect ratio (parControl) to SPECIFIED. On the console, this corresponds to any value other than Follow source. When you specify an output pixel aspect ratio (PAR) that is different from your input video PAR, provide your output PAR as a ratio. For example, for D1/DV NTSC widescreen, you would specify the ratio 40:33. In this example, the value for parDenominator is 33.',
+          ),
+        ),
+      ]),
+      ParNumerator: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Pixel aspect ratio (parControl) to SPECIFIED. On the console, this corresponds to any value other than Follow source. When you specify an output pixel aspect ratio (PAR) that is different from your input video PAR, provide your output PAR as a ratio. For example, for D1/DV NTSC widescreen, you would specify the ratio 40:33. In this example, the value for parNumerator is 40.',
+          ),
+        ),
+      ]),
+      QualityTuningLevel: v.intersect([
+        Vp9QualityTuningLevelSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Use Quality tuning level (qualityTuningLevel) to choose how you want to trade off encoding speed for output video quality. The default behavior is faster, lower quality, multi-pass encoding.',
+          ),
+        ),
+      ]),
+      RateControlMode: v.intersect([
+        Vp9RateControlModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'With the VP9 codec, you can use only the variable bitrate (VBR) rate control mode.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value VP9.',
+  ),
+)
+
+export type Vp9SettingsSchema = v.InferOutput<typeof Vp9SettingsSchema>
+
+export const XavcAdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['OFF', 'AUTO', 'LOW', 'MEDIUM', 'HIGH', 'HIGHER', 'MAX']),
+  v.description(
+    "Keep the default value, Auto (AUTO), for this setting to have MediaConvert automatically apply the best types of quantization for your video content. When you want to apply your quantization settings manually, you must set Adaptive quantization (adaptiveQuantization) to a value other than Auto (AUTO). Use this setting to specify the strength of any adaptive quantization filters that you enable. If you don't want MediaConvert to do any adaptive quantization in this transcode, set Adaptive quantization to Off (OFF). Related settings: The value that you choose here applies to the following settings: Flicker adaptive quantization (flickerAdaptiveQuantization), Spatial adaptive quantization (spatialAdaptiveQuantization), and Temporal adaptive quantization (temporalAdaptiveQuantization).",
+  ),
+)
+
+export type XavcAdaptiveQuantizationSchema = v.InferOutput<typeof XavcAdaptiveQuantizationSchema>
+
+export const XavcEntropyEncodingSchema = v.pipe(
+  v.picklist(['AUTO', 'CABAC', 'CAVLC']),
+  v.description(
+    "Optional. Choose a specific entropy encoding mode only when you want to override XAVC recommendations. If you choose the value auto, MediaConvert uses the mode that the XAVC file format specifies given this output's operating point.",
+  ),
+)
+
+export type XavcEntropyEncodingSchema = v.InferOutput<typeof XavcEntropyEncodingSchema>
+
+export const XavcFramerateControlSchema = v.pipe(
+  v.picklist(['INITIALIZE_FROM_SOURCE', 'SPECIFIED']),
+  v.description(
+    'If you are using the console, use the Frame rate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list. The framerates shown in the dropdown list are decimal approximations of fractions. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate that you specify in the settings FramerateNumerator and FramerateDenominator.',
+  ),
+)
+
+export type XavcFramerateControlSchema = v.InferOutput<typeof XavcFramerateControlSchema>
+
+export const XavcFramerateConversionAlgorithmSchema = v.pipe(
+  v.picklist(['DUPLICATE_DROP', 'INTERPOLATE', 'FRAMEFORMER']),
+  v.description(
+    'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+  ),
+)
+
+export type XavcFramerateConversionAlgorithmSchema = v.InferOutput<
+  typeof XavcFramerateConversionAlgorithmSchema
+>
+
+export const XavcProfileSchema = v.pipe(
+  v.picklist(['XAVC_HD_INTRA_CBG', 'XAVC_4K_INTRA_CBG', 'XAVC_4K_INTRA_VBR', 'XAVC_HD', 'XAVC_4K']),
+  v.description(
+    "Specify the XAVC profile for this output. For more information, see the Sony documentation at https://www.xavc-info.org/. Note that MediaConvert doesn't support the interlaced video XAVC operating points for XAVC_HD_INTRA_CBG. To create an interlaced XAVC output, choose the profile XAVC_HD.",
+  ),
+)
+
+export type XavcProfileSchema = v.InferOutput<typeof XavcProfileSchema>
+
+export const XavcSlowPalSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output by relabeling the video frames and resampling your audio. Note that enabling this setting will slightly reduce the duration of your video. Related settings: You must also set Frame rate to 25. In your JSON job specification, set (framerateControl) to (SPECIFIED), (framerateNumerator) to 25 and (framerateDenominator) to 1.',
+  ),
+)
+
+export type XavcSlowPalSchema = v.InferOutput<typeof XavcSlowPalSchema>
+
+export const XavcSpatialAdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    "The best way to set up adaptive quantization is to keep the default value, Auto (AUTO), for the setting Adaptive quantization (adaptiveQuantization). When you do so, MediaConvert automatically applies the best types of quantization for your video content. Include this setting in your JSON job specification only when you choose to change the default value for Adaptive quantization. For this setting, keep the default value, Enabled (ENABLED), to adjust quantization within each frame based on spatial variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen with a lot of complex texture, you might choose to disable this feature. Related setting: When you enable spatial adaptive quantization, set the value for Adaptive quantization (adaptiveQuantization) depending on your content. For homogeneous content, such as cartoons and video games, set it to Low. For content with a wider variety of textures, set it to High or Higher.",
+  ),
+)
+
+export type XavcSpatialAdaptiveQuantizationSchema = v.InferOutput<
+  typeof XavcSpatialAdaptiveQuantizationSchema
+>
+
+export const XavcTemporalAdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    "The best way to set up adaptive quantization is to keep the default value, Auto (AUTO), for the setting Adaptive quantization (adaptiveQuantization). When you do so, MediaConvert automatically applies the best types of quantization for your video content. Include this setting in your JSON job specification only when you choose to change the default value for Adaptive quantization. For this setting, keep the default value, Enabled (ENABLED), to adjust quantization within each frame based on temporal variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas of the frame that aren't moving and uses more bits on complex objects with sharp edges that move a lot. For example, this feature improves the readability of text tickers on newscasts and scoreboards on sports matches. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen that doesn't have moving objects with sharp edges, such as sports athletes' faces, you might choose to disable this feature. Related setting: When you enable temporal adaptive quantization, adjust the strength of the filter with the setting Adaptive quantization (adaptiveQuantization).",
+  ),
+)
+
+export type XavcTemporalAdaptiveQuantizationSchema = v.InferOutput<
+  typeof XavcTemporalAdaptiveQuantizationSchema
+>
+
+export const Xavc4kIntraCbgProfileClassSchema = v.pipe(
+  v.picklist(['CLASS_100', 'CLASS_300', 'CLASS_480']),
+  v.description(
+    'Specify the XAVC Intra 4k (CBG) Class to set the bitrate of your output. Outputs of the same class have similar image quality over the operating points that are valid for that class.',
+  ),
+)
+
+export type Xavc4kIntraCbgProfileClassSchema = v.InferOutput<
+  typeof Xavc4kIntraCbgProfileClassSchema
+>
+
+export const Xavc4kIntraCbgProfileSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      XavcClass: v.intersect([
+        Xavc4kIntraCbgProfileClassSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the XAVC Intra 4k (CBG) Class to set the bitrate of your output. Outputs of the same class have similar image quality over the operating points that are valid for that class.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Profile) under (VideoDescription)>(CodecSettings)>(XavcSettings) to the value XAVC_4K_INTRA_CBG.',
+  ),
+)
+
+export type Xavc4kIntraCbgProfileSettingsSchema = v.InferOutput<
+  typeof Xavc4kIntraCbgProfileSettingsSchema
+>
+
+export const Xavc4kIntraVbrProfileClassSchema = v.pipe(
+  v.picklist(['CLASS_100', 'CLASS_300', 'CLASS_480']),
+  v.description(
+    'Specify the XAVC Intra 4k (VBR) Class to set the bitrate of your output. Outputs of the same class have similar image quality over the operating points that are valid for that class.',
+  ),
+)
+
+export type Xavc4kIntraVbrProfileClassSchema = v.InferOutput<
+  typeof Xavc4kIntraVbrProfileClassSchema
+>
+
+export const Xavc4kIntraVbrProfileSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      XavcClass: v.intersect([
+        Xavc4kIntraVbrProfileClassSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the XAVC Intra 4k (VBR) Class to set the bitrate of your output. Outputs of the same class have similar image quality over the operating points that are valid for that class.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Profile) under (VideoDescription)>(CodecSettings)>(XavcSettings) to the value XAVC_4K_INTRA_VBR.',
+  ),
+)
+
+export type Xavc4kIntraVbrProfileSettingsSchema = v.InferOutput<
+  typeof Xavc4kIntraVbrProfileSettingsSchema
+>
+
+export const Xavc4kProfileBitrateClassSchema = v.pipe(
+  v.picklist(['BITRATE_CLASS_100', 'BITRATE_CLASS_140', 'BITRATE_CLASS_200']),
+  v.description(
+    'Specify the XAVC 4k (Long GOP) Bitrate Class to set the bitrate of your output. Outputs of the same class have similar image quality over the operating points that are valid for that class.',
+  ),
+)
+
+export type Xavc4kProfileBitrateClassSchema = v.InferOutput<typeof Xavc4kProfileBitrateClassSchema>
+
+export const Xavc4kProfileCodecProfileSchema = v.pipe(
+  v.picklist(['HIGH', 'HIGH_422']),
+  v.description(
+    'Specify the codec profile for this output. Choose High, 8-bit, 4:2:0 (HIGH) or High, 10-bit, 4:2:2 (HIGH_422). These profiles are specified in ITU-T H.264.',
+  ),
+)
+
+export type Xavc4kProfileCodecProfileSchema = v.InferOutput<typeof Xavc4kProfileCodecProfileSchema>
+
+export const XavcFlickerAdaptiveQuantizationSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'The best way to set up adaptive quantization is to keep the default value, Auto (AUTO), for the setting Adaptive quantization (XavcAdaptiveQuantization). When you do so, MediaConvert automatically applies the best types of quantization for your video content. Include this setting in your JSON job specification only when you choose to change the default value for Adaptive quantization. Enable this setting to have the encoder reduce I-frame pop. I-frame pop appears as a visual flicker that can arise when the encoder saves bits by copying some macroblocks many times from frame to frame, and then refreshes them at the I-frame. When you enable this setting, the encoder updates these macroblocks slightly more often to smooth out the flicker. This setting is disabled by default. Related setting: In addition to enabling this setting, you must also set Adaptive quantization (adaptiveQuantization) to a value other than Off (OFF) or Auto (AUTO). Use Adaptive quantization to adjust the degree of smoothing that Flicker adaptive quantization provides.',
+  ),
+)
+
+export type XavcFlickerAdaptiveQuantizationSchema = v.InferOutput<
+  typeof XavcFlickerAdaptiveQuantizationSchema
+>
+
+export const XavcGopBReferenceSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    "Specify whether the encoder uses B-frames as reference frames for other pictures in the same GOP. Choose Allow (ENABLED) to allow the encoder to use B-frames as reference frames. Choose Don't allow (DISABLED) to prevent the encoder from using B-frames as reference frames.",
+  ),
+)
+
+export type XavcGopBReferenceSchema = v.InferOutput<typeof XavcGopBReferenceSchema>
+
+export const Xavc4kProfileQualityTuningLevelSchema = v.pipe(
+  v.picklist(['SINGLE_PASS', 'SINGLE_PASS_HQ', 'MULTI_PASS_HQ']),
+  v.description(
+    'Optional. Use Quality tuning level (qualityTuningLevel) to choose how you want to trade off encoding speed for output video quality. The default behavior is faster, lower quality, single-pass encoding.',
+  ),
+)
+
+export type Xavc4kProfileQualityTuningLevelSchema = v.InferOutput<
+  typeof Xavc4kProfileQualityTuningLevelSchema
+>
+
+export const IntegerMin8Max12Schema = v.pipe(v.number(), v.integer(), v.minValue(8), v.maxValue(12))
+
+export type IntegerMin8Max12Schema = v.InferOutput<typeof IntegerMin8Max12Schema>
+
+export const Xavc4kProfileSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      BitrateClass: v.intersect([
+        Xavc4kProfileBitrateClassSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the XAVC 4k (Long GOP) Bitrate Class to set the bitrate of your output. Outputs of the same class have similar image quality over the operating points that are valid for that class.',
+          ),
+        ),
+      ]),
+      CodecProfile: v.intersect([
+        Xavc4kProfileCodecProfileSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the codec profile for this output. Choose High, 8-bit, 4:2:0 (HIGH) or High, 10-bit, 4:2:2 (HIGH_422). These profiles are specified in ITU-T H.264.',
+          ),
+        ),
+      ]),
+      FlickerAdaptiveQuantization: v.intersect([
+        XavcFlickerAdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The best way to set up adaptive quantization is to keep the default value, Auto (AUTO), for the setting Adaptive quantization (XavcAdaptiveQuantization). When you do so, MediaConvert automatically applies the best types of quantization for your video content. Include this setting in your JSON job specification only when you choose to change the default value for Adaptive quantization. Enable this setting to have the encoder reduce I-frame pop. I-frame pop appears as a visual flicker that can arise when the encoder saves bits by copying some macroblocks many times from frame to frame, and then refreshes them at the I-frame. When you enable this setting, the encoder updates these macroblocks slightly more often to smooth out the flicker. This setting is disabled by default. Related setting: In addition to enabling this setting, you must also set Adaptive quantization (adaptiveQuantization) to a value other than Off (OFF) or Auto (AUTO). Use Adaptive quantization to adjust the degree of smoothing that Flicker adaptive quantization provides.',
+          ),
+        ),
+      ]),
+      GopBReference: v.intersect([
+        XavcGopBReferenceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify whether the encoder uses B-frames as reference frames for other pictures in the same GOP. Choose Allow (ENABLED) to allow the encoder to use B-frames as reference frames. Choose Don't allow (DISABLED) to prevent the encoder from using B-frames as reference frames.",
+          ),
+        ),
+      ]),
+      GopClosedCadence: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Frequency of closed GOPs. In streaming applications, it is recommended that this be set to 1 so a decoder joining mid-stream will receive an IDR frame as quickly as possible. Setting this value to 0 will break output segmenting.',
+          ),
+        ),
+      ]),
+      HrdBufferSize: v.intersect([
+        IntegerMin0Max1152000000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the size of the buffer that MediaConvert uses in the HRD buffer model for this output. Specify this value in bits; for example, enter five megabits as 5000000. When you don't set this value, or you set it to zero, MediaConvert calculates the default by doubling the bitrate of this output point.",
+          ),
+        ),
+      ]),
+      QualityTuningLevel: v.intersect([
+        Xavc4kProfileQualityTuningLevelSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Use Quality tuning level (qualityTuningLevel) to choose how you want to trade off encoding speed for output video quality. The default behavior is faster, lower quality, single-pass encoding.',
+          ),
+        ),
+      ]),
+      Slices: v.intersect([
+        IntegerMin8Max12Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Profile) under (VideoDescription)>(CodecSettings)>(XavcSettings) to the value XAVC_4K.',
+  ),
+)
+
+export type Xavc4kProfileSettingsSchema = v.InferOutput<typeof Xavc4kProfileSettingsSchema>
+
+export const XavcHdIntraCbgProfileClassSchema = v.pipe(
+  v.picklist(['CLASS_50', 'CLASS_100', 'CLASS_200']),
+  v.description(
+    'Specify the XAVC Intra HD (CBG) Class to set the bitrate of your output. Outputs of the same class have similar image quality over the operating points that are valid for that class.',
+  ),
+)
+
+export type XavcHdIntraCbgProfileClassSchema = v.InferOutput<
+  typeof XavcHdIntraCbgProfileClassSchema
+>
+
+export const XavcHdIntraCbgProfileSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      XavcClass: v.intersect([
+        XavcHdIntraCbgProfileClassSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the XAVC Intra HD (CBG) Class to set the bitrate of your output. Outputs of the same class have similar image quality over the operating points that are valid for that class.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Profile) under (VideoDescription)>(CodecSettings)>(XavcSettings) to the value XAVC_HD_INTRA_CBG.',
+  ),
+)
+
+export type XavcHdIntraCbgProfileSettingsSchema = v.InferOutput<
+  typeof XavcHdIntraCbgProfileSettingsSchema
+>
+
+export const XavcHdProfileBitrateClassSchema = v.pipe(
+  v.picklist(['BITRATE_CLASS_25', 'BITRATE_CLASS_35', 'BITRATE_CLASS_50']),
+  v.description(
+    'Specify the XAVC HD (Long GOP) Bitrate Class to set the bitrate of your output. Outputs of the same class have similar image quality over the operating points that are valid for that class.',
+  ),
+)
+
+export type XavcHdProfileBitrateClassSchema = v.InferOutput<typeof XavcHdProfileBitrateClassSchema>
+
+export const XavcInterlaceModeSchema = v.pipe(
+  v.picklist([
+    'PROGRESSIVE',
+    'TOP_FIELD',
+    'BOTTOM_FIELD',
+    'FOLLOW_TOP_FIELD',
+    'FOLLOW_BOTTOM_FIELD',
+  ]),
+  v.description(
+    "Choose the scan line type for the output. Keep the default value, Progressive (PROGRESSIVE) to create a progressive output, regardless of the scan type of your input. Use Top field first (TOP_FIELD) or Bottom field first (BOTTOM_FIELD) to create an output that's interlaced with the same field polarity throughout. Use Follow, default top (FOLLOW_TOP_FIELD) or Follow, default bottom (FOLLOW_BOTTOM_FIELD) to produce outputs with the same field polarity as the source. For jobs that have multiple inputs, the output field polarity might change over the course of the output. Follow behavior depends on the input scan type. If the source is interlaced, the output will be interlaced with the same polarity as the source. If the source is progressive, the output will be interlaced with top field bottom field first, depending on which of the Follow options you choose.",
+  ),
+)
+
+export type XavcInterlaceModeSchema = v.InferOutput<typeof XavcInterlaceModeSchema>
+
+export const XavcHdProfileQualityTuningLevelSchema = v.pipe(
+  v.picklist(['SINGLE_PASS', 'SINGLE_PASS_HQ', 'MULTI_PASS_HQ']),
+  v.description(
+    'Optional. Use Quality tuning level (qualityTuningLevel) to choose how you want to trade off encoding speed for output video quality. The default behavior is faster, lower quality, single-pass encoding.',
+  ),
+)
+
+export type XavcHdProfileQualityTuningLevelSchema = v.InferOutput<
+  typeof XavcHdProfileQualityTuningLevelSchema
+>
+
+export const IntegerMin4Max12Schema = v.pipe(v.number(), v.integer(), v.minValue(4), v.maxValue(12))
+
+export type IntegerMin4Max12Schema = v.InferOutput<typeof IntegerMin4Max12Schema>
+
+export const XavcHdProfileTelecineSchema = v.pipe(
+  v.picklist(['NONE', 'HARD']),
+  v.description(
+    'Ignore this setting unless you set Frame rate (framerateNumerator divided by framerateDenominator) to 29.970. If your input framerate is 23.976, choose Hard (HARD). Otherwise, keep the default value None (NONE). For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/working-with-telecine-and-inverse-telecine.html.',
+  ),
+)
+
+export type XavcHdProfileTelecineSchema = v.InferOutput<typeof XavcHdProfileTelecineSchema>
+
+export const XavcHdProfileSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      BitrateClass: v.intersect([
+        XavcHdProfileBitrateClassSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the XAVC HD (Long GOP) Bitrate Class to set the bitrate of your output. Outputs of the same class have similar image quality over the operating points that are valid for that class.',
+          ),
+        ),
+      ]),
+      FlickerAdaptiveQuantization: v.intersect([
+        XavcFlickerAdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The best way to set up adaptive quantization is to keep the default value, Auto (AUTO), for the setting Adaptive quantization (XavcAdaptiveQuantization). When you do so, MediaConvert automatically applies the best types of quantization for your video content. Include this setting in your JSON job specification only when you choose to change the default value for Adaptive quantization. Enable this setting to have the encoder reduce I-frame pop. I-frame pop appears as a visual flicker that can arise when the encoder saves bits by copying some macroblocks many times from frame to frame, and then refreshes them at the I-frame. When you enable this setting, the encoder updates these macroblocks slightly more often to smooth out the flicker. This setting is disabled by default. Related setting: In addition to enabling this setting, you must also set Adaptive quantization (adaptiveQuantization) to a value other than Off (OFF) or Auto (AUTO). Use Adaptive quantization to adjust the degree of smoothing that Flicker adaptive quantization provides.',
+          ),
+        ),
+      ]),
+      GopBReference: v.intersect([
+        XavcGopBReferenceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify whether the encoder uses B-frames as reference frames for other pictures in the same GOP. Choose Allow (ENABLED) to allow the encoder to use B-frames as reference frames. Choose Don't allow (DISABLED) to prevent the encoder from using B-frames as reference frames.",
+          ),
+        ),
+      ]),
+      GopClosedCadence: v.intersect([
+        IntegerMin0Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Frequency of closed GOPs. In streaming applications, it is recommended that this be set to 1 so a decoder joining mid-stream will receive an IDR frame as quickly as possible. Setting this value to 0 will break output segmenting.',
+          ),
+        ),
+      ]),
+      HrdBufferSize: v.intersect([
+        IntegerMin0Max1152000000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the size of the buffer that MediaConvert uses in the HRD buffer model for this output. Specify this value in bits; for example, enter five megabits as 5000000. When you don't set this value, or you set it to zero, MediaConvert calculates the default by doubling the bitrate of this output point.",
+          ),
+        ),
+      ]),
+      InterlaceMode: v.intersect([
+        XavcInterlaceModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Choose the scan line type for the output. Keep the default value, Progressive (PROGRESSIVE) to create a progressive output, regardless of the scan type of your input. Use Top field first (TOP_FIELD) or Bottom field first (BOTTOM_FIELD) to create an output that's interlaced with the same field polarity throughout. Use Follow, default top (FOLLOW_TOP_FIELD) or Follow, default bottom (FOLLOW_BOTTOM_FIELD) to produce outputs with the same field polarity as the source. For jobs that have multiple inputs, the output field polarity might change over the course of the output. Follow behavior depends on the input scan type. If the source is interlaced, the output will be interlaced with the same polarity as the source. If the source is progressive, the output will be interlaced with top field bottom field first, depending on which of the Follow options you choose.",
+          ),
+        ),
+      ]),
+      QualityTuningLevel: v.intersect([
+        XavcHdProfileQualityTuningLevelSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Use Quality tuning level (qualityTuningLevel) to choose how you want to trade off encoding speed for output video quality. The default behavior is faster, lower quality, single-pass encoding.',
+          ),
+        ),
+      ]),
+      Slices: v.intersect([
+        IntegerMin4Max12Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.',
+          ),
+        ),
+      ]),
+      Telecine: v.intersect([
+        XavcHdProfileTelecineSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless you set Frame rate (framerateNumerator divided by framerateDenominator) to 29.970. If your input framerate is 23.976, choose Hard (HARD). Otherwise, keep the default value None (NONE). For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/working-with-telecine-and-inverse-telecine.html.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Profile) under (VideoDescription)>(CodecSettings)>(XavcSettings) to the value XAVC_HD.',
+  ),
+)
+
+export type XavcHdProfileSettingsSchema = v.InferOutput<typeof XavcHdProfileSettingsSchema>
+
+export const XavcSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AdaptiveQuantization: v.intersect([
+        XavcAdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Keep the default value, Auto (AUTO), for this setting to have MediaConvert automatically apply the best types of quantization for your video content. When you want to apply your quantization settings manually, you must set Adaptive quantization (adaptiveQuantization) to a value other than Auto (AUTO). Use this setting to specify the strength of any adaptive quantization filters that you enable. If you don't want MediaConvert to do any adaptive quantization in this transcode, set Adaptive quantization to Off (OFF). Related settings: The value that you choose here applies to the following settings: Flicker adaptive quantization (flickerAdaptiveQuantization), Spatial adaptive quantization (spatialAdaptiveQuantization), and Temporal adaptive quantization (temporalAdaptiveQuantization).",
+          ),
+        ),
+      ]),
+      EntropyEncoding: v.intersect([
+        XavcEntropyEncodingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optional. Choose a specific entropy encoding mode only when you want to override XAVC recommendations. If you choose the value auto, MediaConvert uses the mode that the XAVC file format specifies given this output's operating point.",
+          ),
+        ),
+      ]),
+      FramerateControl: v.intersect([
+        XavcFramerateControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If you are using the console, use the Frame rate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list. The framerates shown in the dropdown list are decimal approximations of fractions. If you are creating your transcoding job specification as a JSON file without the console, use FramerateControl to specify which value the service uses for the frame rate for this output. Choose INITIALIZE_FROM_SOURCE if you want the service to use the frame rate from the input. Choose SPECIFIED if you want the service to use the frame rate that you specify in the settings FramerateNumerator and FramerateDenominator.',
+          ),
+        ),
+      ]),
+      FramerateConversionAlgorithm: v.intersect([
+        XavcFramerateConversionAlgorithmSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Choose the method that you want MediaConvert to use when increasing or decreasing the frame rate. We recommend using drop duplicate (DUPLICATE_DROP) for numerically simple conversions, such as 60 fps to 30 fps. For numerically complex conversions, you can use interpolate (INTERPOLATE) to avoid stutter. This results in a smooth picture, but might introduce undesirable video artifacts. For complex frame rate conversions, especially if your source video has already been converted from its original cadence, use FrameFormer (FRAMEFORMER) to do motion-compensated interpolation. FrameFormer chooses the best conversion method frame by frame. Note that using FrameFormer increases the transcoding time and incurs a significant add-on cost.',
+          ),
+        ),
+      ]),
+      FramerateDenominator: v.intersect([
+        IntegerMin1Max1001Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateDenominator to specify the denominator of this fraction. In this example, use 1001 for the value of FramerateDenominator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Frame rate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      FramerateNumerator: v.intersect([
+        IntegerMin24Max60000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateNumerator to specify the numerator of this fraction. In this example, use 24000 for the value of FramerateNumerator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.',
+          ),
+        ),
+      ]),
+      Profile: v.intersect([
+        XavcProfileSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the XAVC profile for this output. For more information, see the Sony documentation at https://www.xavc-info.org/. Note that MediaConvert doesn't support the interlaced video XAVC operating points for XAVC_HD_INTRA_CBG. To create an interlaced XAVC output, choose the profile XAVC_HD.",
+          ),
+        ),
+      ]),
+      SlowPal: v.intersect([
+        XavcSlowPalSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output by relabeling the video frames and resampling your audio. Note that enabling this setting will slightly reduce the duration of your video. Related settings: You must also set Frame rate to 25. In your JSON job specification, set (framerateControl) to (SPECIFIED), (framerateNumerator) to 25 and (framerateDenominator) to 1.',
+          ),
+        ),
+      ]),
+      Softness: v.intersect([
+        IntegerMin0Max128Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore this setting unless your downstream workflow requires that you specify it explicitly. Otherwise, we recommend that you adjust the softness of your output by using a lower value for the setting Sharpness (sharpness) or by enabling a noise reducer filter (noiseReducerFilter). The Softness (softness) setting specifies the quantization matrices that the encoder uses. Keep the default value, 0, for flat quantization. Choose the value 1 or 16 to use the default JVT softening quantization matricies from the H.264 specification. Choose a value from 17 to 128 to use planar interpolation. Increasing values from 17 to 128 result in increasing reduction of high-frequency data. The value 128 results in the softest video.',
+          ),
+        ),
+      ]),
+      SpatialAdaptiveQuantization: v.intersect([
+        XavcSpatialAdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "The best way to set up adaptive quantization is to keep the default value, Auto (AUTO), for the setting Adaptive quantization (adaptiveQuantization). When you do so, MediaConvert automatically applies the best types of quantization for your video content. Include this setting in your JSON job specification only when you choose to change the default value for Adaptive quantization. For this setting, keep the default value, Enabled (ENABLED), to adjust quantization within each frame based on spatial variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen with a lot of complex texture, you might choose to disable this feature. Related setting: When you enable spatial adaptive quantization, set the value for Adaptive quantization (adaptiveQuantization) depending on your content. For homogeneous content, such as cartoons and video games, set it to Low. For content with a wider variety of textures, set it to High or Higher.",
+          ),
+        ),
+      ]),
+      TemporalAdaptiveQuantization: v.intersect([
+        XavcTemporalAdaptiveQuantizationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "The best way to set up adaptive quantization is to keep the default value, Auto (AUTO), for the setting Adaptive quantization (adaptiveQuantization). When you do so, MediaConvert automatically applies the best types of quantization for your video content. Include this setting in your JSON job specification only when you choose to change the default value for Adaptive quantization. For this setting, keep the default value, Enabled (ENABLED), to adjust quantization within each frame based on temporal variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas of the frame that aren't moving and uses more bits on complex objects with sharp edges that move a lot. For example, this feature improves the readability of text tickers on newscasts and scoreboards on sports matches. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen that doesn't have moving objects with sharp edges, such as sports athletes' faces, you might choose to disable this feature. Related setting: When you enable temporal adaptive quantization, adjust the strength of the filter with the setting Adaptive quantization (adaptiveQuantization).",
+          ),
+        ),
+      ]),
+      Xavc4kIntraCbgProfileSettings: v.intersect([
+        Xavc4kIntraCbgProfileSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Profile) under (VideoDescription)>(CodecSettings)>(XavcSettings) to the value XAVC_4K_INTRA_CBG.',
+          ),
+        ),
+      ]),
+      Xavc4kIntraVbrProfileSettings: v.intersect([
+        Xavc4kIntraVbrProfileSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Profile) under (VideoDescription)>(CodecSettings)>(XavcSettings) to the value XAVC_4K_INTRA_VBR.',
+          ),
+        ),
+      ]),
+      Xavc4kProfileSettings: v.intersect([
+        Xavc4kProfileSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Profile) under (VideoDescription)>(CodecSettings)>(XavcSettings) to the value XAVC_4K.',
+          ),
+        ),
+      ]),
+      XavcHdIntraCbgProfileSettings: v.intersect([
+        XavcHdIntraCbgProfileSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Profile) under (VideoDescription)>(CodecSettings)>(XavcSettings) to the value XAVC_HD_INTRA_CBG.',
+          ),
+        ),
+      ]),
+      XavcHdProfileSettings: v.intersect([
+        XavcHdProfileSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Profile) under (VideoDescription)>(CodecSettings)>(XavcSettings) to the value XAVC_HD.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value XAVC.',
+  ),
+)
+
+export type XavcSettingsSchema = v.InferOutput<typeof XavcSettingsSchema>
+
+export const VideoCodecSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Av1Settings: v.intersect([
+        Av1SettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Codec, under VideoDescription>CodecSettings to the value AV1.',
+          ),
+        ),
+      ]),
+      AvcIntraSettings: v.intersect([
+        AvcIntraSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you choose AVC-Intra for your output video codec. For more information about the AVC-Intra settings, see the relevant specification. For detailed information about SD and HD in AVC-Intra, see https://ieeexplore.ieee.org/document/7290936. For information about 4K/2K in AVC-Intra, see https://pro-av.panasonic.net/en/avc-ultra/AVC-ULTRAoverview.pdf.',
+          ),
+        ),
+      ]),
+      Codec: v.intersect([
+        VideoCodecSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specifies the video codec. This must be equal to one of the enum values defined by the object VideoCodec.',
+          ),
+        ),
+      ]),
+      FrameCaptureSettings: v.intersect([
+        FrameCaptureSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value FRAME_CAPTURE.',
+          ),
+        ),
+      ]),
+      H264Settings: v.intersect([
+        H264SettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value H_264.',
+          ),
+        ),
+      ]),
+      H265Settings: v.intersect([
+        H265SettingsSchema,
+        v.pipe(v.any(), v.description('Settings for H265 codec')),
+      ]),
+      Mpeg2Settings: v.intersect([
+        Mpeg2SettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value MPEG2.',
+          ),
+        ),
+      ]),
+      ProresSettings: v.intersect([
+        ProresSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value PRORES.',
+          ),
+        ),
+      ]),
+      Vc3Settings: v.intersect([
+        Vc3SettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value VC3',
+          ),
+        ),
+      ]),
+      Vp8Settings: v.intersect([
+        Vp8SettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value VP8.',
+          ),
+        ),
+      ]),
+      Vp9Settings: v.intersect([
+        Vp9SettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value VP9.',
+          ),
+        ),
+      ]),
+      XavcSettings: v.intersect([
+        XavcSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set (Codec) under (VideoDescription)>(CodecSettings) to the value XAVC.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Video codec settings, (CodecSettings) under (VideoDescription), contains the group of settings related to video encoding. The settings in this group vary depending on the value that you choose for Video codec (Codec). For each codec enum that you choose, define the corresponding settings object. The following lists the codec enum, settings object pairs. * AV1, Av1Settings * AVC_INTRA, AvcIntraSettings * FRAME_CAPTURE, FrameCaptureSettings * H_264, H264Settings * H_265, H265Settings * MPEG2, Mpeg2Settings * PRORES, ProresSettings * VC3, Vc3Settings * VP8, Vp8Settings * VP9, Vp9Settings * XAVC, XavcSettings',
+  ),
+)
+
+export type VideoCodecSettingsSchema = v.InferOutput<typeof VideoCodecSettingsSchema>
+
+export const ColorMetadataSchema = v.pipe(
+  v.picklist(['IGNORE', 'INSERT']),
+  v.description(
+    "Choose Insert (INSERT) for this setting to include color metadata in this output. Choose Ignore (IGNORE) to exclude color metadata from this output. If you don't specify a value, the service sets this to Insert by default.",
+  ),
+)
+
+export type ColorMetadataSchema = v.InferOutput<typeof ColorMetadataSchema>
+
+export const DropFrameTimecodeSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Applies only to 29.97 fps outputs. When this feature is enabled, the service will use drop-frame timecode on outputs. If it is not possible to use drop-frame timecode, the system will fall back to non-drop-frame. This setting is enabled by default when Timecode insertion (TimecodeInsertion) is enabled.',
+  ),
+)
+
+export type DropFrameTimecodeSchema = v.InferOutput<typeof DropFrameTimecodeSchema>
+
+export const RespondToAfdSchema = v.pipe(
+  v.picklist(['NONE', 'RESPOND', 'PASSTHROUGH']),
+  v.description(
+    'Use Respond to AFD (RespondToAfd) to specify how the service changes the video itself in response to AFD values in the input. * Choose Respond to clip the input video frame according to the AFD value, input display aspect ratio, and output display aspect ratio. * Choose Passthrough to include the input AFD values. Do not choose this when AfdSignaling is set to (NONE). A preferred implementation of this workflow is to set RespondToAfd to (NONE) and set AfdSignaling to (AUTO). * Choose None to remove all input AFD values from this output.',
+  ),
+)
+
+export type RespondToAfdSchema = v.InferOutput<typeof RespondToAfdSchema>
+
+export const ScalingBehaviorSchema = v.pipe(
+  v.picklist(['DEFAULT', 'STRETCH_TO_OUTPUT']),
+  v.description(
+    'Specify how the service handles outputs that have a different aspect ratio from the input aspect ratio. Choose Stretch to output (STRETCH_TO_OUTPUT) to have the service stretch your video image to fit. Keep the setting Default (DEFAULT) to have the service letterbox your video instead. This setting overrides any value that you specify for the setting Selection placement (position) in this output.',
+  ),
+)
+
+export type ScalingBehaviorSchema = v.InferOutput<typeof ScalingBehaviorSchema>
+
+export const VideoTimecodeInsertionSchema = v.pipe(
+  v.picklist(['DISABLED', 'PIC_TIMING_SEI']),
+  v.description(
+    'Applies only to H.264, H.265, MPEG2, and ProRes outputs. Only enable Timecode insertion when the input frame rate is identical to the output frame rate. To include timecodes in this output, set Timecode insertion (VideoTimecodeInsertion) to PIC_TIMING_SEI. To leave them out, set it to DISABLED. Default is DISABLED. When the service inserts timecodes in an output, by default, it uses any embedded timecodes from the input. If none are present, the service will set the timecode for the first output frame to zero. To change this default behavior, adjust the settings under Timecode configuration (TimecodeConfig). In the console, these settings are located under Job > Job settings > Timecode configuration. Note - Timecode source under input settings (InputTimecodeSource) does not affect the timecodes that are inserted in the output. Source under Job settings > Timecode configuration (TimecodeSource) does.',
+  ),
+)
+
+export type VideoTimecodeInsertionSchema = v.InferOutput<typeof VideoTimecodeInsertionSchema>
+
+export const IntegerMin90Max105Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(90),
+  v.maxValue(105),
+)
+
+export type IntegerMin90Max105Schema = v.InferOutput<typeof IntegerMin90Max105Schema>
+
+export const IntegerMin920Max1023Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(920),
+  v.maxValue(1023),
+)
+
+export type IntegerMin920Max1023Schema = v.InferOutput<typeof IntegerMin920Max1023Schema>
+
+export const IntegerMinNegative5Max10Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(-5),
+  v.maxValue(10),
+)
+
+export type IntegerMinNegative5Max10Schema = v.InferOutput<typeof IntegerMinNegative5Max10Schema>
+
+export const ClipLimitsSchema = v.pipe(
+  v.partial(
+    v.object({
+      MaximumRGBTolerance: v.intersect([
+        IntegerMin90Max105Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the Maximum RGB color sample range tolerance for your output. MediaConvert corrects any YUV values that, when converted to RGB, would be outside the upper tolerance that you specify. Enter an integer from 90 to 105 as an offset percentage to the maximum possible value. Leave blank to use the default value 100. When you specify a value for Maximum RGB tolerance, you must set Sample range conversion to Limited range clip.',
+          ),
+        ),
+      ]),
+      MaximumYUV: v.intersect([
+        IntegerMin920Max1023Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the Maximum YUV color sample limit. MediaConvert conforms any pixels in your input above the value that you specify to typical limited range bounds. Enter an integer from 920 to 1023. Leave blank to use the default value 940. The value that you enter applies to 10-bit ranges. For 8-bit ranges, MediaConvert automatically scales this value down. When you specify a value for Maximum YUV, you must set Sample range conversion to Limited range clip.',
+          ),
+        ),
+      ]),
+      MinimumRGBTolerance: v.intersect([
+        IntegerMinNegative5Max10Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the Minimum RGB color sample range tolerance for your output. MediaConvert corrects any YUV values that, when converted to RGB, would be outside the lower tolerance that you specify. Enter an integer from -5 to 10 as an offset percentage to the minimum possible value. Leave blank to use the default value 0. When you specify a value for Minimum RGB tolerance, you must set Sample range conversion to Limited range clip.',
+          ),
+        ),
+      ]),
+      MinimumYUV: v.intersect([
+        IntegerMin0Max128Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the Minimum YUV color sample limit. MediaConvert conforms any pixels in your input below the value that you specify to typical limited range bounds. Enter an integer from 0 to 128. Leave blank to use the default value 64. The value that you enter applies to 10-bit ranges. For 8-bit ranges, MediaConvert automatically scales this value down. When you specify a value for Minumum YUV, you must set Sample range conversion to Limited range clip.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Specify YUV limits and RGB tolerances when you set Sample range conversion to Limited range clip.',
+  ),
+)
+
+export type ClipLimitsSchema = v.InferOutput<typeof ClipLimitsSchema>
+
+export const ColorSpaceConversionSchema = v.pipe(
+  v.picklist([
+    'NONE',
+    'FORCE_601',
+    'FORCE_709',
+    'FORCE_HDR10',
+    'FORCE_HLG_2020',
+    'FORCE_P3DCI',
+    'FORCE_P3D65_SDR',
+    'FORCE_P3D65_HDR',
+  ]),
+  v.description(
+    "Specify the color space you want for this output. The service supports conversion between HDR formats, between SDR formats, from SDR to HDR, and from HDR to SDR. SDR to HDR conversion doesn't upgrade the dynamic range. The converted video has an HDR format, but visually appears the same as an unconverted output. HDR to SDR conversion uses tone mapping to approximate the outcome of manually regrading from HDR to SDR. When you specify an output color space, MediaConvert uses the following color space metadata, which includes color primaries, transfer characteristics, and matrix coefficients:\n  * HDR 10: BT.2020, PQ, BT.2020 non-constant\n  * HLG 2020: BT.2020, HLG, BT.2020 non-constant\n  * P3DCI (Theater): DCIP3, SMPTE 428M, BT.709\n  * P3D65 (SDR): Display P3, sRGB, BT.709\n  * P3D65 (HDR): Display P3, PQ, BT.709",
+  ),
+)
+
+export type ColorSpaceConversionSchema = v.InferOutput<typeof ColorSpaceConversionSchema>
+
+export const HDRToSDRToneMapperSchema = v.pipe(
+  v.picklist(['PRESERVE_DETAILS', 'VIBRANT']),
+  v.description(
+    'Specify how MediaConvert maps brightness and colors from your HDR input to your SDR output. The mode that you select represents a creative choice, with different tradeoffs in the details and tones of your output. To maintain details in bright or saturated areas of your output: Choose Preserve details. For some sources, your SDR output may look less bright and less saturated when compared to your HDR source. MediaConvert automatically applies this mode for HLG sources, regardless of your choice. For a bright and saturated output: Choose Vibrant. We recommend that you choose this mode when any of your source content is HDR10, and for the best results when it is mastered for 1000 nits. You may notice loss of details in bright or saturated areas of your output. HDR to SDR tone mapping has no effect when your input is SDR.',
+  ),
+)
+
+export type HDRToSDRToneMapperSchema = v.InferOutput<typeof HDRToSDRToneMapperSchema>
+
+export const IntegerMinNegative180Max180Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(-180),
+  v.maxValue(180),
+)
+
+export type IntegerMinNegative180Max180Schema = v.InferOutput<
+  typeof IntegerMinNegative180Max180Schema
+>
+
+export const SampleRangeConversionSchema = v.pipe(
+  v.picklist(['LIMITED_RANGE_SQUEEZE', 'NONE', 'LIMITED_RANGE_CLIP']),
+  v.description(
+    'Specify how MediaConvert limits the color sample range for this output. To create a limited range output from a full range input: Choose Limited range squeeze. For full range inputs, MediaConvert performs a linear offset to color samples equally across all pixels and frames. Color samples in 10-bit outputs are limited to 64 through 940, and 8-bit outputs are limited to 16 through 235. Note: For limited range inputs, values for color samples are passed through to your output unchanged. MediaConvert does not limit the sample range. To correct pixels in your input that are out of range or out of gamut: Choose Limited range clip. Use for broadcast applications. MediaConvert conforms any pixels outside of the values that you specify under Minimum YUV and Maximum YUV to limited range bounds. MediaConvert also corrects any YUV values that, when converted to RGB, would be outside the bounds you specify under Minimum RGB tolerance and Maximum RGB tolerance. With either limited range conversion, MediaConvert writes the sample range metadata in the output.',
+  ),
+)
+
+export type SampleRangeConversionSchema = v.InferOutput<typeof SampleRangeConversionSchema>
+
+export const ColorCorrectorSchema = v.pipe(
+  v.partial(
+    v.object({
+      Brightness: v.intersect([
+        IntegerMin1Max100Schema,
+        v.pipe(v.any(), v.description('Brightness level.')),
+      ]),
+      ClipLimits: v.intersect([
+        ClipLimitsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify YUV limits and RGB tolerances when you set Sample range conversion to Limited range clip.',
+          ),
+        ),
+      ]),
+      ColorSpaceConversion: v.intersect([
+        ColorSpaceConversionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the color space you want for this output. The service supports conversion between HDR formats, between SDR formats, from SDR to HDR, and from HDR to SDR. SDR to HDR conversion doesn't upgrade the dynamic range. The converted video has an HDR format, but visually appears the same as an unconverted output. HDR to SDR conversion uses tone mapping to approximate the outcome of manually regrading from HDR to SDR. When you specify an output color space, MediaConvert uses the following color space metadata, which includes color primaries, transfer characteristics, and matrix coefficients:\n  * HDR 10: BT.2020, PQ, BT.2020 non-constant\n  * HLG 2020: BT.2020, HLG, BT.2020 non-constant\n  * P3DCI (Theater): DCIP3, SMPTE 428M, BT.709\n  * P3D65 (SDR): Display P3, sRGB, BT.709\n  * P3D65 (HDR): Display P3, PQ, BT.709",
+          ),
+        ),
+      ]),
+      Contrast: v.intersect([
+        IntegerMin1Max100Schema,
+        v.pipe(v.any(), v.description('Contrast level.')),
+      ]),
+      Hdr10Metadata: v.intersect([
+        Hdr10MetadataSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use these settings when you convert to the HDR 10 color space. Specify the SMPTE ST 2086 Mastering Display Color Volume static metadata that you want signaled in the output. These values don't affect the pixel values that are encoded in the video stream. They are intended to help the downstream video player display content in a way that reflects the intentions of the the content creator. When you set Color space conversion (ColorSpaceConversion) to HDR 10 (FORCE_HDR10), these settings are required. You must set values for Max frame average light level (maxFrameAverageLightLevel) and Max content light level (maxContentLightLevel); these settings don't have a default value. The default values for the other HDR 10 metadata settings are defined by the P3D65 color space. For more information about MediaConvert HDR jobs, see https://docs.aws.amazon.com/console/mediaconvert/hdr.",
+          ),
+        ),
+      ]),
+      HdrToSdrToneMapper: v.intersect([
+        HDRToSDRToneMapperSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how MediaConvert maps brightness and colors from your HDR input to your SDR output. The mode that you select represents a creative choice, with different tradeoffs in the details and tones of your output. To maintain details in bright or saturated areas of your output: Choose Preserve details. For some sources, your SDR output may look less bright and less saturated when compared to your HDR source. MediaConvert automatically applies this mode for HLG sources, regardless of your choice. For a bright and saturated output: Choose Vibrant. We recommend that you choose this mode when any of your source content is HDR10, and for the best results when it is mastered for 1000 nits. You may notice loss of details in bright or saturated areas of your output. HDR to SDR tone mapping has no effect when your input is SDR.',
+          ),
+        ),
+      ]),
+      Hue: v.intersect([
+        IntegerMinNegative180Max180Schema,
+        v.pipe(v.any(), v.description('Hue in degrees.')),
+      ]),
+      SampleRangeConversion: v.intersect([
+        SampleRangeConversionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how MediaConvert limits the color sample range for this output. To create a limited range output from a full range input: Choose Limited range squeeze. For full range inputs, MediaConvert performs a linear offset to color samples equally across all pixels and frames. Color samples in 10-bit outputs are limited to 64 through 940, and 8-bit outputs are limited to 16 through 235. Note: For limited range inputs, values for color samples are passed through to your output unchanged. MediaConvert does not limit the sample range. To correct pixels in your input that are out of range or out of gamut: Choose Limited range clip. Use for broadcast applications. MediaConvert conforms any pixels outside of the values that you specify under Minimum YUV and Maximum YUV to limited range bounds. MediaConvert also corrects any YUV values that, when converted to RGB, would be outside the bounds you specify under Minimum RGB tolerance and Maximum RGB tolerance. With either limited range conversion, MediaConvert writes the sample range metadata in the output.',
+          ),
+        ),
+      ]),
+      Saturation: v.intersect([
+        IntegerMin1Max100Schema,
+        v.pipe(v.any(), v.description('Saturation level.')),
+      ]),
+      SdrReferenceWhiteLevel: v.intersect([
+        IntegerMin100Max1000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the reference white level, in nits, for all of your SDR inputs. Use to correct brightness levels within HDR10 outputs. The following color metadata must be present in your SDR input: color primaries, transfer characteristics, and matrix coefficients. If your SDR input has missing color metadata, or if you want to correct input color metadata, manually specify a color space in the input video selector. For 1,000 nit peak brightness displays, we recommend that you set SDR reference white level to 203 (according to ITU-R BT.2408). Leave blank to use the default value of 100, or specify an integer from 100 to 1000.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Settings for color correction.'),
+)
+
+export type ColorCorrectorSchema = v.InferOutput<typeof ColorCorrectorSchema>
+
+export const DeinterlaceAlgorithmSchema = v.pipe(
+  v.picklist(['INTERPOLATE', 'INTERPOLATE_TICKER', 'BLEND', 'BLEND_TICKER']),
+  v.description(
+    'Only applies when you set Deinterlacer (DeinterlaceMode) to Deinterlace (DEINTERLACE) or Adaptive (ADAPTIVE). Motion adaptive interpolate (INTERPOLATE) produces sharper pictures, while blend (BLEND) produces smoother motion. Use (INTERPOLATE_TICKER) OR (BLEND_TICKER) if your source file includes a ticker, such as a scrolling headline at the bottom of the frame.',
+  ),
+)
+
+export type DeinterlaceAlgorithmSchema = v.InferOutput<typeof DeinterlaceAlgorithmSchema>
+
+export const DeinterlacerControlSchema = v.pipe(
+  v.picklist(['FORCE_ALL_FRAMES', 'NORMAL']),
+  v.description(
+    '- When set to NORMAL (default), the deinterlacer does not convert frames that are tagged in metadata as progressive. It will only convert those that are tagged as some other type. - When set to FORCE_ALL_FRAMES, the deinterlacer converts every frame to progressive - even those that are already tagged as progressive. Turn Force mode on only if there is a good chance that the metadata has tagged frames as progressive when they are not progressive. Do not turn on otherwise; processing frames that are already progressive into progressive will probably result in lower quality video.',
+  ),
+)
+
+export type DeinterlacerControlSchema = v.InferOutput<typeof DeinterlacerControlSchema>
+
+export const DeinterlacerModeSchema = v.pipe(
+  v.picklist(['DEINTERLACE', 'INVERSE_TELECINE', 'ADAPTIVE']),
+  v.description(
+    'Use Deinterlacer (DeinterlaceMode) to choose how the service will do deinterlacing. Default is Deinterlace. - Deinterlace converts interlaced to progressive. - Inverse telecine converts Hard Telecine 29.97i to progressive 23.976p. - Adaptive auto-detects and converts to progressive.',
+  ),
+)
+
+export type DeinterlacerModeSchema = v.InferOutput<typeof DeinterlacerModeSchema>
+
+export const DeinterlacerSchema = v.pipe(
+  v.partial(
+    v.object({
+      Algorithm: v.intersect([
+        DeinterlaceAlgorithmSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Only applies when you set Deinterlacer (DeinterlaceMode) to Deinterlace (DEINTERLACE) or Adaptive (ADAPTIVE). Motion adaptive interpolate (INTERPOLATE) produces sharper pictures, while blend (BLEND) produces smoother motion. Use (INTERPOLATE_TICKER) OR (BLEND_TICKER) if your source file includes a ticker, such as a scrolling headline at the bottom of the frame.',
+          ),
+        ),
+      ]),
+      Control: v.intersect([
+        DeinterlacerControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            '- When set to NORMAL (default), the deinterlacer does not convert frames that are tagged in metadata as progressive. It will only convert those that are tagged as some other type. - When set to FORCE_ALL_FRAMES, the deinterlacer converts every frame to progressive - even those that are already tagged as progressive. Turn Force mode on only if there is a good chance that the metadata has tagged frames as progressive when they are not progressive. Do not turn on otherwise; processing frames that are already progressive into progressive will probably result in lower quality video.',
+          ),
+        ),
+      ]),
+      Mode: v.intersect([
+        DeinterlacerModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Deinterlacer (DeinterlaceMode) to choose how the service will do deinterlacing. Default is Deinterlace. - Deinterlace converts interlaced to progressive. - Inverse telecine converts Hard Telecine 29.97i to progressive 23.976p. - Adaptive auto-detects and converts to progressive.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Settings for deinterlacer'),
+)
+
+export type DeinterlacerSchema = v.InferOutput<typeof DeinterlacerSchema>
+
+export const DolbyVisionLevel6MetadataSchema = v.pipe(
+  v.partial(
+    v.object({
+      MaxCll: v.intersect([
+        IntegerMin0Max65535Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Maximum Content Light Level. Static HDR metadata that corresponds to the brightest pixel in the entire stream. Measured in nits.',
+          ),
+        ),
+      ]),
+      MaxFall: v.intersect([
+        IntegerMin0Max65535Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Maximum Frame-Average Light Level. Static HDR metadata that corresponds to the highest frame-average brightness in the entire stream. Measured in nits.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Use these settings when you set DolbyVisionLevel6Mode to SPECIFY to override the MaxCLL and MaxFALL values in your input with new values.',
+  ),
+)
+
+export type DolbyVisionLevel6MetadataSchema = v.InferOutput<typeof DolbyVisionLevel6MetadataSchema>
+
+export const DolbyVisionLevel6ModeSchema = v.pipe(
+  v.picklist(['PASSTHROUGH', 'RECALCULATE', 'SPECIFY']),
+  v.description(
+    'Use Dolby Vision Mode to choose how the service will handle Dolby Vision MaxCLL and MaxFALL properies.',
+  ),
+)
+
+export type DolbyVisionLevel6ModeSchema = v.InferOutput<typeof DolbyVisionLevel6ModeSchema>
+
+export const DolbyVisionMappingSchema = v.pipe(
+  v.picklist(['HDR10_NOMAP', 'HDR10_1000']),
+  v.description(
+    'Required when you set Dolby Vision Profile to Profile 8.1. When you set Content mapping to None, content mapping is not applied to the HDR10-compatible signal. Depending on the source peak nit level, clipping might occur on HDR devices without Dolby Vision. When you set Content mapping to HDR10 1000, the transcoder creates a 1,000 nits peak HDR10-compatible signal by applying static content mapping to the source. This mode is speed-optimized for PQ10 sources with metadata that is created from analysis. For graded Dolby Vision content, be aware that creative intent might not be guaranteed with extreme 1,000 nits trims.',
+  ),
+)
+
+export type DolbyVisionMappingSchema = v.InferOutput<typeof DolbyVisionMappingSchema>
+
+export const DolbyVisionProfileSchema = v.pipe(
+  v.picklist(['PROFILE_5', 'PROFILE_8_1']),
+  v.description(
+    'Required when you enable Dolby Vision. Use Profile 5 to include frame-interleaved Dolby Vision metadata in your output. Your input must include Dolby Vision metadata or an HDR10 YUV color space. Use Profile 8.1 to include frame-interleaved Dolby Vision metadata and HDR10 metadata in your output. Your input must include Dolby Vision metadata.',
+  ),
+)
+
+export type DolbyVisionProfileSchema = v.InferOutput<typeof DolbyVisionProfileSchema>
+
+export const DolbyVisionSchema = v.pipe(
+  v.partial(
+    v.object({
+      L6Metadata: v.intersect([
+        DolbyVisionLevel6MetadataSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use these settings when you set DolbyVisionLevel6Mode to SPECIFY to override the MaxCLL and MaxFALL values in your input with new values.',
+          ),
+        ),
+      ]),
+      L6Mode: v.intersect([
+        DolbyVisionLevel6ModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Dolby Vision Mode to choose how the service will handle Dolby Vision MaxCLL and MaxFALL properies.',
+          ),
+        ),
+      ]),
+      Mapping: v.intersect([
+        DolbyVisionMappingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you set Dolby Vision Profile to Profile 8.1. When you set Content mapping to None, content mapping is not applied to the HDR10-compatible signal. Depending on the source peak nit level, clipping might occur on HDR devices without Dolby Vision. When you set Content mapping to HDR10 1000, the transcoder creates a 1,000 nits peak HDR10-compatible signal by applying static content mapping to the source. This mode is speed-optimized for PQ10 sources with metadata that is created from analysis. For graded Dolby Vision content, be aware that creative intent might not be guaranteed with extreme 1,000 nits trims.',
+          ),
+        ),
+      ]),
+      Profile: v.intersect([
+        DolbyVisionProfileSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Required when you enable Dolby Vision. Use Profile 5 to include frame-interleaved Dolby Vision metadata in your output. Your input must include Dolby Vision metadata or an HDR10 YUV color space. Use Profile 8.1 to include frame-interleaved Dolby Vision metadata and HDR10 metadata in your output. Your input must include Dolby Vision metadata.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Create Dolby Vision Profile 5 or Profile 8.1 compatible video output.'),
+)
+
+export type DolbyVisionSchema = v.InferOutput<typeof DolbyVisionSchema>
+
+export const IntegerMin0Max4000Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(4000),
+)
+
+export type IntegerMin0Max4000Schema = v.InferOutput<typeof IntegerMin0Max4000Schema>
+
+export const Hdr10PlusSchema = v.pipe(
+  v.partial(
+    v.object({
+      MasteringMonitorNits: v.intersect([
+        IntegerMin0Max4000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the HDR10+ mastering display normalized peak luminance, in nits. This is the normalized actual peak luminance of the mastering display, as defined by ST 2094-40.',
+          ),
+        ),
+      ]),
+      TargetMonitorNits: v.intersect([
+        IntegerMin0Max4000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the HDR10+ target display nominal peak luminance, in nits. This is the nominal maximum luminance of the target display as defined by ST 2094-40.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Setting for HDR10+ metadata insertion'),
+)
+
+export type Hdr10PlusSchema = v.InferOutput<typeof Hdr10PlusSchema>
+
+export const NoiseReducerFilterSchema = v.pipe(
+  v.picklist([
+    'BILATERAL',
+    'MEAN',
+    'GAUSSIAN',
+    'LANCZOS',
+    'SHARPEN',
+    'CONSERVE',
+    'SPATIAL',
+    'TEMPORAL',
+  ]),
+  v.description(
+    'Use Noise reducer filter (NoiseReducerFilter) to select one of the following spatial image filtering functions. To use this setting, you must also enable Noise reducer (NoiseReducer). * Bilateral preserves edges while reducing noise. * Mean (softest), Gaussian, Lanczos, and Sharpen (sharpest) do convolution filtering. * Conserve does min/max noise reduction. * Spatial does frequency-domain filtering based on JND principles. * Temporal optimizes video quality for complex motion.',
+  ),
+)
+
+export type NoiseReducerFilterSchema = v.InferOutput<typeof NoiseReducerFilterSchema>
+
+export const IntegerMin0Max3Schema = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(3))
+
+export type IntegerMin0Max3Schema = v.InferOutput<typeof IntegerMin0Max3Schema>
+
+export const NoiseReducerFilterSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Strength: v.intersect([
+        IntegerMin0Max3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Relative strength of noise reducing filter. Higher values produce stronger filtering.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Settings for a noise reducer filter'),
+)
+
+export type NoiseReducerFilterSettingsSchema = v.InferOutput<
+  typeof NoiseReducerFilterSettingsSchema
+>
+
+export const IntegerMinNegative2Max3Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(-2),
+  v.maxValue(3),
+)
+
+export type IntegerMinNegative2Max3Schema = v.InferOutput<typeof IntegerMinNegative2Max3Schema>
+
+export const IntegerMin0Max16Schema = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(16))
+
+export type IntegerMin0Max16Schema = v.InferOutput<typeof IntegerMin0Max16Schema>
+
+export const NoiseReducerSpatialFilterSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      PostFilterSharpenStrength: v.intersect([
+        IntegerMin0Max3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify strength of post noise reduction sharpening filter, with 0 disabling the filter and 3 enabling it at maximum strength.',
+          ),
+        ),
+      ]),
+      Speed: v.intersect([
+        IntegerMinNegative2Max3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The speed of the filter, from -2 (lower speed) to 3 (higher speed), with 0 being the nominal value.',
+          ),
+        ),
+      ]),
+      Strength: v.intersect([
+        IntegerMin0Max16Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Relative strength of noise reducing filter. Higher values produce stronger filtering.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Noise reducer filter settings for spatial filter.'),
+)
+
+export type NoiseReducerSpatialFilterSettingsSchema = v.InferOutput<
+  typeof NoiseReducerSpatialFilterSettingsSchema
+>
+
+export const IntegerMin0Max4Schema = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(4))
+
+export type IntegerMin0Max4Schema = v.InferOutput<typeof IntegerMin0Max4Schema>
+
+export const NoiseFilterPostTemporalSharpeningSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED', 'AUTO']),
+  v.description(
+    'When you set Noise reducer (noiseReducer) to Temporal (TEMPORAL), the bandwidth and sharpness of your output is reduced. You can optionally use Post temporal sharpening (postTemporalSharpening) to apply sharpening to the edges of your output. Note that Post temporal sharpening will also make the bandwidth reduction from the Noise reducer smaller. The default behavior, Auto (AUTO), allows the transcoder to determine whether to apply sharpening, depending on your input type and quality. When you set Post temporal sharpening to Enabled (ENABLED), specify how much sharpening is applied using Post temporal sharpening strength (postTemporalSharpeningStrength). Set Post temporal sharpening to Disabled (DISABLED) to not apply sharpening.',
+  ),
+)
+
+export type NoiseFilterPostTemporalSharpeningSchema = v.InferOutput<
+  typeof NoiseFilterPostTemporalSharpeningSchema
+>
+
+export const NoiseFilterPostTemporalSharpeningStrengthSchema = v.pipe(
+  v.picklist(['LOW', 'MEDIUM', 'HIGH']),
+  v.description(
+    'Use Post temporal sharpening strength (postTemporalSharpeningStrength) to define the amount of sharpening the transcoder applies to your output. Set Post temporal sharpening strength to Low (LOW), Medium (MEDIUM), or High (HIGH) to indicate the amount of sharpening.',
+  ),
+)
+
+export type NoiseFilterPostTemporalSharpeningStrengthSchema = v.InferOutput<
+  typeof NoiseFilterPostTemporalSharpeningStrengthSchema
+>
+
+export const IntegerMinNegative1Max3Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(-1),
+  v.maxValue(3),
+)
+
+export type IntegerMinNegative1Max3Schema = v.InferOutput<typeof IntegerMinNegative1Max3Schema>
+
+export const NoiseReducerTemporalFilterSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AggressiveMode: v.intersect([
+        IntegerMin0Max4Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Aggressive mode for content that has complex motion. Higher values produce stronger temporal filtering. This filters highly complex scenes more aggressively and creates better VQ for low bitrate outputs.',
+          ),
+        ),
+      ]),
+      PostTemporalSharpening: v.intersect([
+        NoiseFilterPostTemporalSharpeningSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When you set Noise reducer (noiseReducer) to Temporal (TEMPORAL), the bandwidth and sharpness of your output is reduced. You can optionally use Post temporal sharpening (postTemporalSharpening) to apply sharpening to the edges of your output. Note that Post temporal sharpening will also make the bandwidth reduction from the Noise reducer smaller. The default behavior, Auto (AUTO), allows the transcoder to determine whether to apply sharpening, depending on your input type and quality. When you set Post temporal sharpening to Enabled (ENABLED), specify how much sharpening is applied using Post temporal sharpening strength (postTemporalSharpeningStrength). Set Post temporal sharpening to Disabled (DISABLED) to not apply sharpening.',
+          ),
+        ),
+      ]),
+      PostTemporalSharpeningStrength: v.intersect([
+        NoiseFilterPostTemporalSharpeningStrengthSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Post temporal sharpening strength (postTemporalSharpeningStrength) to define the amount of sharpening the transcoder applies to your output. Set Post temporal sharpening strength to Low (LOW), Medium (MEDIUM), or High (HIGH) to indicate the amount of sharpening.',
+          ),
+        ),
+      ]),
+      Speed: v.intersect([
+        IntegerMinNegative1Max3Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The speed of the filter (higher number is faster). Low setting reduces bit rate at the cost of transcode time, high setting improves transcode time at the cost of bit rate.',
+          ),
+        ),
+      ]),
+      Strength: v.intersect([
+        IntegerMin0Max16Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the strength of the noise reducing filter on this output. Higher values produce stronger filtering. We recommend the following value ranges, depending on the result that you want: * 0-2 for complexity reduction with minimal sharpness loss * 2-8 for complexity reduction with image preservation * 8-16 for a high level of complexity reduction',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Noise reducer filter settings for temporal filter.'),
+)
+
+export type NoiseReducerTemporalFilterSettingsSchema = v.InferOutput<
+  typeof NoiseReducerTemporalFilterSettingsSchema
+>
+
+export const NoiseReducerSchema = v.pipe(
+  v.partial(
+    v.object({
+      Filter: v.intersect([
+        NoiseReducerFilterSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Noise reducer filter (NoiseReducerFilter) to select one of the following spatial image filtering functions. To use this setting, you must also enable Noise reducer (NoiseReducer). * Bilateral preserves edges while reducing noise. * Mean (softest), Gaussian, Lanczos, and Sharpen (sharpest) do convolution filtering. * Conserve does min/max noise reduction. * Spatial does frequency-domain filtering based on JND principles. * Temporal optimizes video quality for complex motion.',
+          ),
+        ),
+      ]),
+      FilterSettings: v.intersect([
+        NoiseReducerFilterSettingsSchema,
+        v.pipe(v.any(), v.description('Settings for a noise reducer filter')),
+      ]),
+      SpatialFilterSettings: v.intersect([
+        NoiseReducerSpatialFilterSettingsSchema,
+        v.pipe(v.any(), v.description('Noise reducer filter settings for spatial filter.')),
+      ]),
+      TemporalFilterSettings: v.intersect([
+        NoiseReducerTemporalFilterSettingsSchema,
+        v.pipe(v.any(), v.description('Noise reducer filter settings for temporal filter.')),
+      ]),
+    }),
+  ),
+  v.description(
+    'Enable the Noise reducer feature to remove noise from your video output if necessary. Enable or disable this feature for each output individually. This setting is disabled by default. When you enable Noise reducer, you must also select a value for Noise reducer filter. For AVC outputs, when you include Noise reducer, you cannot include the Bandwidth reduction filter.',
+  ),
+)
+
+export type NoiseReducerSchema = v.InferOutput<typeof NoiseReducerSchema>
+
+export const StringMin1Max100000Schema = v.pipe(
+  v.string(),
+  v.minCodePoints(1),
+  v.maxCodePoints(100000),
+)
+
+export type StringMin1Max100000Schema = v.InferOutput<typeof StringMin1Max100000Schema>
+
+export const IntegerMin0Max4194303Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(0),
+  v.maxValue(4194303),
+)
+
+export type IntegerMin0Max4194303Schema = v.InferOutput<typeof IntegerMin0Max4194303Schema>
+
+export const WatermarkingStrengthSchema = v.pipe(
+  v.picklist(['LIGHTEST', 'LIGHTER', 'DEFAULT', 'STRONGER', 'STRONGEST']),
+  v.description(
+    "Optional. Ignore this setting unless Nagra support directs you to specify a value. When you don't specify a value here, the Nagra NexGuard library uses its default value.",
+  ),
+)
+
+export type WatermarkingStrengthSchema = v.InferOutput<typeof WatermarkingStrengthSchema>
+
+export const NexGuardFileMarkerSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      License: v.intersect([
+        StringMin1Max100000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use the base64 license string that Nagra provides you. Enter it directly in your JSON job specification or in the console. Required when you include Nagra NexGuard File Marker watermarking (NexGuardWatermarkingSettings) in your job.',
+          ),
+        ),
+      ]),
+      Payload: v.intersect([
+        IntegerMin0Max4194303Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the payload ID that you want associated with this output. Valid values vary depending on your Nagra NexGuard forensic watermarking workflow. Required when you include Nagra NexGuard File Marker watermarking (NexGuardWatermarkingSettings) in your job. For PreRelease Content (NGPR/G2), specify an integer from 1 through 4,194,303. You must generate a unique ID for each asset you watermark, and keep a record of which ID you have assigned to each asset. Neither Nagra nor MediaConvert keep track of the relationship between output files and your IDs. For OTT Streaming, create two adaptive bitrate (ABR) stacks for each asset. Do this by setting up two output groups. For one output group, set the value of Payload ID (payload) to 0 in every output. For the other output group, set Payload ID (payload) to 1 in every output.',
+          ),
+        ),
+      ]),
+      Preset: v.intersect([
+        StringMin1Max256Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enter one of the watermarking preset strings that Nagra provides you. Required when you include Nagra NexGuard File Marker watermarking (NexGuardWatermarkingSettings) in your job.',
+          ),
+        ),
+      ]),
+      Strength: v.intersect([
+        WatermarkingStrengthSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optional. Ignore this setting unless Nagra support directs you to specify a value. When you don't specify a value here, the Nagra NexGuard library uses its default value.",
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'For forensic video watermarking, MediaConvert supports Nagra NexGuard File Marker watermarking. MediaConvert supports both PreRelease Content (NGPR/G2) and OTT Streaming workflows.',
+  ),
+)
+
+export type NexGuardFileMarkerSettingsSchema = v.InferOutput<
+  typeof NexGuardFileMarkerSettingsSchema
+>
+
+export const PartnerWatermarkingSchema = v.pipe(
+  v.partial(
+    v.object({
+      NexguardFileMarkerSettings: v.intersect([
+        NexGuardFileMarkerSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'For forensic video watermarking, MediaConvert supports Nagra NexGuard File Marker watermarking. MediaConvert supports both PreRelease Content (NGPR/G2) and OTT Streaming workflows.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'If you work with a third party video watermarking partner, use the group of settings that correspond with your watermarking partner to include watermarks in your output.',
+  ),
+)
+
+export type PartnerWatermarkingSchema = v.InferOutput<typeof PartnerWatermarkingSchema>
+
+export const IntegerMin10Max48Schema = v.pipe(
+  v.number(),
+  v.integer(),
+  v.minValue(10),
+  v.maxValue(48),
+)
+
+export type IntegerMin10Max48Schema = v.InferOutput<typeof IntegerMin10Max48Schema>
+
+export const TimecodeBurninPositionSchema = v.pipe(
+  v.picklist([
+    'TOP_CENTER',
+    'TOP_LEFT',
+    'TOP_RIGHT',
+    'MIDDLE_LEFT',
+    'MIDDLE_CENTER',
+    'MIDDLE_RIGHT',
+    'BOTTOM_LEFT',
+    'BOTTOM_CENTER',
+    'BOTTOM_RIGHT',
+  ]),
+  v.description(
+    'Use Position (Position) under under Timecode burn-in (TimecodeBurnIn) to specify the location the burned-in timecode on output video.',
+  ),
+)
+
+export type TimecodeBurninPositionSchema = v.InferOutput<typeof TimecodeBurninPositionSchema>
+
+export const StringPatternSchema = v.pipe(v.string(), v.regex(/^[ -~]+$/))
+
+export type StringPatternSchema = v.InferOutput<typeof StringPatternSchema>
+
+export const TimecodeBurninSchema = v.pipe(
+  v.partial(
+    v.object({
+      FontSize: v.intersect([
+        IntegerMin10Max48Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Font Size (FontSize) to set the font size of any burned-in timecode. Valid values are 10, 16, 32, 48.',
+          ),
+        ),
+      ]),
+      Position: v.intersect([
+        TimecodeBurninPositionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Position (Position) under under Timecode burn-in (TimecodeBurnIn) to specify the location the burned-in timecode on output video.',
+          ),
+        ),
+      ]),
+      Prefix: v.intersect([
+        StringPatternSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Prefix (Prefix) to place ASCII characters before any burned-in timecode. For example, a prefix of "EZ-" will result in the timecode "EZ-00:00:00:00". Provide either the characters themselves or the ASCII code equivalents. The supported range of characters is 0x20 through 0x7e. This includes letters, numbers, and all special characters represented on a standard English keyboard.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Settings for burning the output timecode and specified prefix into the output.'),
+)
+
+export type TimecodeBurninSchema = v.InferOutput<typeof TimecodeBurninSchema>
+
+export const VideoPreprocessorSchema = v.pipe(
+  v.partial(
+    v.object({
+      ColorCorrector: v.intersect([
+        ColorCorrectorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use these settings to convert the color space or to modify properties such as hue and contrast for this output. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/converting-the-color-space.html.',
+          ),
+        ),
+      ]),
+      Deinterlacer: v.intersect([
+        DeinterlacerSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use the deinterlacer to produce smoother motion and a clearer picture. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/working-with-scan-type.html.',
+          ),
+        ),
+      ]),
+      DolbyVision: v.intersect([
+        DolbyVisionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable Dolby Vision feature to produce Dolby Vision compatible video output.',
+          ),
+        ),
+      ]),
+      Hdr10Plus: v.intersect([
+        Hdr10PlusSchema,
+        v.pipe(
+          v.any(),
+          v.description('Enable HDR10+ analyis and metadata injection. Compatible with HEVC only.'),
+        ),
+      ]),
+      ImageInserter: v.intersect([
+        ImageInserterSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable the Image inserter (ImageInserter) feature to include a graphic overlay on your video. Enable or disable this feature for each output individually. This setting is disabled by default.',
+          ),
+        ),
+      ]),
+      NoiseReducer: v.intersect([
+        NoiseReducerSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable the Noise reducer feature to remove noise from your video output if necessary. Enable or disable this feature for each output individually. This setting is disabled by default. When you enable Noise reducer, you must also select a value for Noise reducer filter. For AVC outputs, when you include Noise reducer, you cannot include the Bandwidth reduction filter.',
+          ),
+        ),
+      ]),
+      PartnerWatermarking: v.intersect([
+        PartnerWatermarkingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If you work with a third party video watermarking partner, use the group of settings that correspond with your watermarking partner to include watermarks in your output.',
+          ),
+        ),
+      ]),
+      TimecodeBurnin: v.intersect([
+        TimecodeBurninSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings for burning the output timecode and specified prefix into the output.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Find additional transcoding features under Preprocessors (VideoPreprocessors). Enable the features at each output individually. These features are disabled by default.',
+  ),
+)
+
+export type VideoPreprocessorSchema = v.InferOutput<typeof VideoPreprocessorSchema>
+
+export const VideoDescriptionSchema = v.pipe(
+  v.partial(
+    v.object({
+      AfdSignaling: v.intersect([
+        AfdSignalingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'This setting only applies to H.264, H.265, and MPEG2 outputs. Use Insert AFD signaling (AfdSignaling) to specify whether the service includes AFD values in the output video data and what those values are. * Choose None to remove all AFD values from this output. * Choose Fixed to ignore input AFD values and instead encode the value specified in the job. * Choose Auto to calculate output AFD values based on the input AFD scaler data.',
+          ),
+        ),
+      ]),
+      AntiAlias: v.intersect([
+        AntiAliasSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The anti-alias filter is automatically applied to all outputs. The service no longer accepts the value DISABLED for AntiAlias. If you specify that in your job, the service will ignore the setting.',
+          ),
+        ),
+      ]),
+      CodecSettings: v.intersect([
+        VideoCodecSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Video codec settings, (CodecSettings) under (VideoDescription), contains the group of settings related to video encoding. The settings in this group vary depending on the value that you choose for Video codec (Codec). For each codec enum that you choose, define the corresponding settings object. The following lists the codec enum, settings object pairs. * AV1, Av1Settings * AVC_INTRA, AvcIntraSettings * FRAME_CAPTURE, FrameCaptureSettings * H_264, H264Settings * H_265, H265Settings * MPEG2, Mpeg2Settings * PRORES, ProresSettings * VC3, Vc3Settings * VP8, Vp8Settings * VP9, Vp9Settings * XAVC, XavcSettings',
+          ),
+        ),
+      ]),
+      ColorMetadata: v.intersect([
+        ColorMetadataSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Choose Insert (INSERT) for this setting to include color metadata in this output. Choose Ignore (IGNORE) to exclude color metadata from this output. If you don't specify a value, the service sets this to Insert by default.",
+          ),
+        ),
+      ]),
+      Crop: v.intersect([
+        RectangleSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Cropping selection (crop) to specify the video area that the service will include in the output video frame.',
+          ),
+        ),
+      ]),
+      DropFrameTimecode: v.intersect([
+        DropFrameTimecodeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Applies only to 29.97 fps outputs. When this feature is enabled, the service will use drop-frame timecode on outputs. If it is not possible to use drop-frame timecode, the system will fall back to non-drop-frame. This setting is enabled by default when Timecode insertion (TimecodeInsertion) is enabled.',
+          ),
+        ),
+      ]),
+      FixedAfd: v.intersect([
+        IntegerMin0Max15Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Applies only if you set AFD Signaling(AfdSignaling) to Fixed (FIXED). Use Fixed (FixedAfd) to specify a four-bit AFD value which the service will write on all frames of this video output.',
+          ),
+        ),
+      ]),
+      Height: v.intersect([
+        IntegerMin32Max8192Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use the Height (Height) setting to define the video resolution height for this output. Specify in pixels. If you don't provide a value here, the service will use the input height.",
+          ),
+        ),
+      ]),
+      Position: v.intersect([
+        RectangleSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Selection placement (position) to define the video area in your output frame. The area outside of the rectangle that you specify here is black.',
+          ),
+        ),
+      ]),
+      RespondToAfd: v.intersect([
+        RespondToAfdSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Respond to AFD (RespondToAfd) to specify how the service changes the video itself in response to AFD values in the input. * Choose Respond to clip the input video frame according to the AFD value, input display aspect ratio, and output display aspect ratio. * Choose Passthrough to include the input AFD values. Do not choose this when AfdSignaling is set to (NONE). A preferred implementation of this workflow is to set RespondToAfd to (NONE) and set AfdSignaling to (AUTO). * Choose None to remove all input AFD values from this output.',
+          ),
+        ),
+      ]),
+      ScalingBehavior: v.intersect([
+        ScalingBehaviorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how the service handles outputs that have a different aspect ratio from the input aspect ratio. Choose Stretch to output (STRETCH_TO_OUTPUT) to have the service stretch your video image to fit. Keep the setting Default (DEFAULT) to have the service letterbox your video instead. This setting overrides any value that you specify for the setting Selection placement (position) in this output.',
+          ),
+        ),
+      ]),
+      Sharpness: v.intersect([
+        IntegerMin0Max100Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Sharpness (Sharpness) setting to specify the strength of anti-aliasing. This setting changes the width of the anti-alias filter kernel used for scaling. Sharpness only applies if your output resolution is different from your input resolution. 0 is the softest setting, 100 the sharpest, and 50 recommended for most content.',
+          ),
+        ),
+      ]),
+      TimecodeInsertion: v.intersect([
+        VideoTimecodeInsertionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Applies only to H.264, H.265, MPEG2, and ProRes outputs. Only enable Timecode insertion when the input frame rate is identical to the output frame rate. To include timecodes in this output, set Timecode insertion (VideoTimecodeInsertion) to PIC_TIMING_SEI. To leave them out, set it to DISABLED. Default is DISABLED. When the service inserts timecodes in an output, by default, it uses any embedded timecodes from the input. If none are present, the service will set the timecode for the first output frame to zero. To change this default behavior, adjust the settings under Timecode configuration (TimecodeConfig). In the console, these settings are located under Job > Job settings > Timecode configuration. Note - Timecode source under input settings (InputTimecodeSource) does not affect the timecodes that are inserted in the output. Source under Job settings > Timecode configuration (TimecodeSource) does.',
+          ),
+        ),
+      ]),
+      VideoPreprocessors: v.intersect([
+        VideoPreprocessorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Find additional transcoding features under Preprocessors (VideoPreprocessors). Enable the features at each output individually. These features are disabled by default.',
+          ),
+        ),
+      ]),
+      Width: v.intersect([
+        IntegerMin32Max8192Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use Width (Width) to define the video resolution width, in pixels, for this output. If you don't provide a value here, the service will use the input width.",
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Settings related to video encoding of your output. The specific video settings depend on the video codec that you choose. When you work directly in your JSON job specification, include one instance of Video description (VideoDescription) per output.',
+  ),
+)
+
+export type VideoDescriptionSchema = v.InferOutput<typeof VideoDescriptionSchema>
+
+export const OutputSchema = v.pipe(
+  v.partial(
+    v.object({
+      AudioDescriptions: v.intersect([
+        ListOfAudioDescriptionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            '(AudioDescriptions) contains groups of audio encoding settings organized by audio codec. Include one instance of (AudioDescriptions) per output. (AudioDescriptions) can contain multiple groups of encoding settings.',
+          ),
+        ),
+      ]),
+      CaptionDescriptions: v.intersect([
+        ListOfCaptionDescriptionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            '(CaptionDescriptions) contains groups of captions settings. For each output that has captions, include one instance of (CaptionDescriptions). (CaptionDescriptions) can contain multiple groups of captions settings.',
+          ),
+        ),
+      ]),
+      ContainerSettings: v.intersect([
+        ContainerSettingsSchema,
+        v.pipe(v.any(), v.description('Container specific settings.')),
+      ]),
+      Extension: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Extension (Extension) to specify the file extension for outputs in File output groups. If you do not specify a value, the service will use default extensions by container type as follows * MPEG-2 transport stream, m2ts * Quicktime, mov * MXF container, mxf * MPEG-4 container, mp4 * WebM container, webm * No Container, the service will use codec extensions (e.g. AAC, H265, H265, AC3)',
+          ),
+        ),
+      ]),
+      NameModifier: v.intersect([
+        StringMin1Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Name modifier (NameModifier) to have the service add a string to the end of each output filename. You specify the base filename as part of your destination URI. When you create multiple outputs in the same output group, Name modifier (NameModifier) is required. Name modifier also accepts format identifiers. For DASH ISO outputs, if you use the format identifiers $Number$ or $Time$ in one output, you must use them in the same way in all outputs of the output group.',
+          ),
+        ),
+      ]),
+      OutputSettings: v.intersect([
+        OutputSettingsSchema,
+        v.pipe(v.any(), v.description('Specific settings for this type of output.')),
+      ]),
+      Preset: v.intersect([
+        StringMin0Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Preset (Preset) to specify a preset for your transcoding settings. Provide the system or custom preset name. You can specify either Preset (Preset) or Container settings (ContainerSettings), but not both.',
+          ),
+        ),
+      ]),
+      VideoDescription: v.intersect([
+        VideoDescriptionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'VideoDescription contains a group of video encoding settings. The specific video settings depend on the video codec that you choose for the property codec. Include one instance of VideoDescription per output.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Each output in your job is a collection of settings that describes how you want MediaConvert to encode a single output file or stream. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/create-outputs.html.',
+  ),
+)
+
+export type OutputSchema = v.InferOutput<typeof OutputSchema>
+
+export const ListOfOutputSchema = v.array(OutputSchema)
+
+export type ListOfOutputSchema = v.InferOutput<typeof ListOfOutputSchema>
+
+export const OutputGroupSchema = v.pipe(
+  v.partial(
+    v.object({
+      AutomatedEncodingSettings: v.intersect([
+        AutomatedEncodingSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use automated encoding to have MediaConvert choose your encoding settings for you, based on characteristics of your input video.',
+          ),
+        ),
+      ]),
+      CustomName: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Custom Group Name (CustomName) to specify a name for the output group. This value is displayed on the console and can make your job settings JSON more human-readable. It does not affect your outputs. Use up to twelve characters that are either letters, numbers, spaces, or underscores.',
+          ),
+        ),
+      ]),
+      Name: v.intersect([StringSchema, v.pipe(v.any(), v.description('Name of the output group'))]),
+      OutputGroupSettings: v.intersect([
+        OutputGroupSettingsSchema,
+        v.pipe(v.any(), v.description('Output Group settings, including type')),
+      ]),
+      Outputs: v.intersect([
+        ListOfOutputSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'This object holds groups of encoding settings, one group of settings per output.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Group of outputs'),
+)
+
+export type OutputGroupSchema = v.InferOutput<typeof OutputGroupSchema>
+
+export const ListOfOutputGroupSchema = v.array(OutputGroupSchema)
+
+export type ListOfOutputGroupSchema = v.InferOutput<typeof ListOfOutputGroupSchema>
+
+export const TimecodeSourceSchema = v.pipe(
+  v.picklist(['EMBEDDED', 'ZEROBASED', 'SPECIFIEDSTART']),
+  v.description(
+    'Use Source (TimecodeSource) to set how timecodes are handled within this job. To make sure that your video, audio, captions, and markers are synchronized and that time-based features, such as image inserter, work correctly, choose the Timecode source option that matches your assets. All timecodes are in a 24-hour format with frame number (HH:MM:SS:FF). * Embedded (EMBEDDED) - Use the timecode that is in the input video. If no embedded timecode is in the source, the service will use Start at 0 (ZEROBASED) instead. * Start at 0 (ZEROBASED) - Set the timecode of the initial frame to 00:00:00:00. * Specified Start (SPECIFIEDSTART) - Set the timecode of the initial frame to a value other than zero. You use Start timecode (Start) to provide this value.',
+  ),
+)
+
+export type TimecodeSourceSchema = v.InferOutput<typeof TimecodeSourceSchema>
+
+export const StringPattern0940191020191209301Schema = v.pipe(
+  v.string(),
+  v.regex(/^([0-9]{4})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/),
+)
+
+export type StringPattern0940191020191209301Schema = v.InferOutput<
+  typeof StringPattern0940191020191209301Schema
+>
+
+export const TimecodeConfigSchema = v.pipe(
+  v.partial(
+    v.object({
+      Anchor: v.intersect([
+        StringPattern010920405090509092Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If you use an editing platform that relies on an anchor timecode, use Anchor Timecode (Anchor) to specify a timecode that will match the input video frame to the output video frame. Use 24-hour format with frame number, (HH:MM:SS:FF) or (HH:MM:SS;FF). This setting ignores frame rate conversion. System behavior for Anchor Timecode varies depending on your setting for Source (TimecodeSource). * If Source (TimecodeSource) is set to Specified Start (SPECIFIEDSTART), the first input frame is the specified value in Start Timecode (Start). Anchor Timecode (Anchor) and Start Timecode (Start) are used calculate output timecode. * If Source (TimecodeSource) is set to Start at 0 (ZEROBASED) the first frame is 00:00:00:00. * If Source (TimecodeSource) is set to Embedded (EMBEDDED), the first frame is the timecode value on the first input frame of the input.',
+          ),
+        ),
+      ]),
+      Source: v.intersect([
+        TimecodeSourceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Source (TimecodeSource) to set how timecodes are handled within this job. To make sure that your video, audio, captions, and markers are synchronized and that time-based features, such as image inserter, work correctly, choose the Timecode source option that matches your assets. All timecodes are in a 24-hour format with frame number (HH:MM:SS:FF). * Embedded (EMBEDDED) - Use the timecode that is in the input video. If no embedded timecode is in the source, the service will use Start at 0 (ZEROBASED) instead. * Start at 0 (ZEROBASED) - Set the timecode of the initial frame to 00:00:00:00. * Specified Start (SPECIFIEDSTART) - Set the timecode of the initial frame to a value other than zero. You use Start timecode (Start) to provide this value.',
+          ),
+        ),
+      ]),
+      Start: v.intersect([
+        StringPattern010920405090509092Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Only use when you set Source (TimecodeSource) to Specified start (SPECIFIEDSTART). Use Start timecode (Start) to specify the timecode for the initial frame. Use 24-hour format with frame number, (HH:MM:SS:FF) or (HH:MM:SS;FF).',
+          ),
+        ),
+      ]),
+      TimestampOffset: v.intersect([
+        StringPattern0940191020191209301Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Only applies to outputs that support program-date-time stamp. Use Timestamp offset (TimestampOffset) to overwrite the timecode date without affecting the time and frame number. Provide the new date as a string in the format "yyyy-mm-dd". To use Time stamp offset, you must also enable Insert program-date-time (InsertProgramDateTime) in the output settings. For example, if the date part of your timecodes is 2002-1-25 and you want to change it to one year later, set Timestamp offset (TimestampOffset) to 2003-1-25.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    "These settings control how the service handles timecodes throughout the job. These settings don't affect input clipping.",
+  ),
+)
+
+export type TimecodeConfigSchema = v.InferOutput<typeof TimecodeConfigSchema>
+
+export const Id3InsertionSchema = v.pipe(
+  v.partial(
+    v.object({
+      Id3: v.intersect([
+        StringPatternAZaZ0902Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use ID3 tag (Id3) to provide a fully formed ID3 tag in base64-encode format.',
+          ),
+        ),
+      ]),
+      Timecode: v.intersect([
+        StringPattern010920405090509092Schema,
+        v.pipe(
+          v.any(),
+          v.description('Provide a Timecode (TimeCode) in HH:MM:SS:FF or HH:MM:SS;FF format.'),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'To insert ID3 tags in your output, specify two values. Use ID3 tag (Id3) to specify the base 64 encoded string and use Timecode (TimeCode) to specify the time when the tag should be inserted. To insert multiple ID3 tags in your output, create multiple instances of ID3 insertion (Id3Insertion).',
+  ),
+)
+
+export type Id3InsertionSchema = v.InferOutput<typeof Id3InsertionSchema>
+
+export const ListOfId3InsertionSchema = v.array(Id3InsertionSchema)
+
+export type ListOfId3InsertionSchema = v.InferOutput<typeof ListOfId3InsertionSchema>
+
+export const TimedMetadataInsertionSchema = v.pipe(
+  v.partial(
+    v.object({
+      Id3Insertions: v.intersect([
+        ListOfId3InsertionSchema,
+        v.pipe(
+          v.any(),
+          v.description('Id3Insertions contains the array of Id3Insertion instances.'),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Insert user-defined custom ID3 metadata (id3) at timecodes (timecode) that you specify. In each output that you want to include this metadata, you must set ID3 metadata (timedMetadata) to Passthrough (PASSTHROUGH).',
+  ),
+)
+
+export type TimedMetadataInsertionSchema = v.InferOutput<typeof TimedMetadataInsertionSchema>
+
+export const JobSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AdAvailOffset: v.intersect([
+        IntegerMinNegative1000Max1000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time.',
+          ),
+        ),
+      ]),
+      AvailBlanking: v.intersect([
+        AvailBlankingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings for ad avail blanking. Video can be blanked or overlaid with an image, and audio muted during SCTE-35 triggered ad avails.',
+          ),
+        ),
+      ]),
+      Esam: v.intersect([
+        EsamSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Settings for Event Signaling And Messaging (ESAM). If you don't do ad insertion, you can ignore these settings.",
+          ),
+        ),
+      ]),
+      ExtendedDataServices: v.intersect([
+        ExtendedDataServicesSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If your source content has EIA-608 Line 21 Data Services, enable this feature to specify what MediaConvert does with the Extended Data Services (XDS) packets. You can choose to pass through XDS packets, or remove them from the output. For more information about XDS, see EIA-608 Line Data Services, section 9.5.1.5 05h Content Advisory.',
+          ),
+        ),
+      ]),
+      Inputs: v.intersect([
+        ListOfInputSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Inputs (inputs) to define source file used in the transcode job. There can be multiple inputs add in a job. These inputs will be concantenated together to create the output.',
+          ),
+        ),
+      ]),
+      KantarWatermark: v.intersect([
+        KantarWatermarkSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use these settings only when you use Kantar watermarking. Specify the values that MediaConvert uses to generate and place Kantar watermarks in your output audio. These settings apply to every output in your job. In addition to specifying these values, you also need to store your Kantar credentials in AWS Secrets Manager. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/kantar-watermarking.html.',
+          ),
+        ),
+      ]),
+      MotionImageInserter: v.intersect([
+        MotionImageInserterSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Overlay motion graphics on top of your video. The motion graphics that you specify here appear on all outputs in all output groups. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/motion-graphic-overlay.html.',
+          ),
+        ),
+      ]),
+      NielsenConfiguration: v.intersect([
+        NielsenConfigurationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Settings for your Nielsen configuration. If you don't do Nielsen measurement and analytics, ignore these settings. When you enable Nielsen configuration (nielsenConfiguration), MediaConvert enables PCM to ID3 tagging for all outputs in the job. To enable Nielsen configuration programmatically, include an instance of nielsenConfiguration in your JSON job specification. Even if you don't include any children of nielsenConfiguration, you still enable the setting.",
+          ),
+        ),
+      ]),
+      NielsenNonLinearWatermark: v.intersect([
+        NielsenNonLinearWatermarkSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore these settings unless you are using Nielsen non-linear watermarking. Specify the values that MediaConvert uses to generate and place Nielsen watermarks in your output audio. In addition to specifying these values, you also need to set up your cloud TIC server. These settings apply to every output in your job. The MediaConvert implementation is currently with the following Nielsen versions: Nielsen Watermark SDK Version 5.2.1 Nielsen NLM Watermark Engine Version 1.2.7 Nielsen Watermark Authenticator [SID_TIC] Version [5.0.0]',
+          ),
+        ),
+      ]),
+      OutputGroups: v.intersect([
+        ListOfOutputGroupSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            '(OutputGroups) contains one group of settings for each set of outputs that share a common package type. All unpackaged files (MPEG-4, MPEG-2 TS, Quicktime, MXF, and no container) are grouped in a single output group as well. Required in (OutputGroups) is a group of settings that apply to the whole group. This required object depends on the value you set for (Type) under (OutputGroups)>(OutputGroupSettings). Type, settings object pairs are as follows. * FILE_GROUP_SETTINGS, FileGroupSettings * HLS_GROUP_SETTINGS, HlsGroupSettings * DASH_ISO_GROUP_SETTINGS, DashIsoGroupSettings * MS_SMOOTH_GROUP_SETTINGS, MsSmoothGroupSettings * CMAF_GROUP_SETTINGS, CmafGroupSettings',
+          ),
+        ),
+      ]),
+      TimecodeConfig: v.intersect([
+        TimecodeConfigSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "These settings control how the service handles timecodes throughout the job. These settings don't affect input clipping.",
+          ),
+        ),
+      ]),
+      TimedMetadataInsertion: v.intersect([
+        TimedMetadataInsertionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Insert user-defined custom ID3 metadata (id3) at timecodes (timecode) that you specify. In each output that you want to include this metadata, you must set ID3 metadata (timedMetadata) to Passthrough (PASSTHROUGH).',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('JobSettings contains all the transcode settings for a job.'),
+)
+
+export type JobSettingsSchema = v.InferOutput<typeof JobSettingsSchema>
+
+export const SimulateReservedQueueSchema = v.pipe(
+  v.picklist(['DISABLED', 'ENABLED']),
+  v.description(
+    'Enable this setting when you run a test job to estimate how many reserved transcoding slots (RTS) you need. When this is enabled, MediaConvert runs your job from an on-demand queue with similar performance to what you will see with one RTS in a reserved queue. This setting is disabled by default.',
+  ),
+)
+
+export type SimulateReservedQueueSchema = v.InferOutput<typeof SimulateReservedQueueSchema>
+
+export const JobStatusSchema = v.pipe(
+  v.picklist(['SUBMITTED', 'PROGRESSING', 'COMPLETE', 'CANCELED', 'ERROR']),
+  v.description("A job's status can be SUBMITTED, PROGRESSING, COMPLETE, CANCELED, or ERROR."),
+)
+
+export type JobStatusSchema = v.InferOutput<typeof JobStatusSchema>
+
+export const StatusUpdateIntervalSchema = v.pipe(
+  v.picklist([
+    'SECONDS_10',
+    'SECONDS_12',
+    'SECONDS_15',
+    'SECONDS_20',
+    'SECONDS_30',
+    'SECONDS_60',
+    'SECONDS_120',
+    'SECONDS_180',
+    'SECONDS_240',
+    'SECONDS_300',
+    'SECONDS_360',
+    'SECONDS_420',
+    'SECONDS_480',
+    'SECONDS_540',
+    'SECONDS_600',
+  ]),
+  v.description(
+    'Specify how often MediaConvert sends STATUS_UPDATE events to Amazon CloudWatch Events. Set the interval, in seconds, between status updates. MediaConvert sends an update at this interval from the time the service begins processing your job to the time it completes the transcode or encounters an error.',
+  ),
+)
+
+export type StatusUpdateIntervalSchema = v.InferOutput<typeof StatusUpdateIntervalSchema>
+
+export const TimingSchema = v.pipe(
+  v.partial(
+    v.object({
+      FinishTime: v.intersect([
+        TimestampUnixSchema,
+        v.pipe(
+          v.any(),
+          v.description('The time, in Unix epoch format, that the transcoding job finished'),
+        ),
+      ]),
+      StartTime: v.intersect([
+        TimestampUnixSchema,
+        v.pipe(
+          v.any(),
+          v.description('The time, in Unix epoch format, that transcoding for the job began.'),
+        ),
+      ]),
+      SubmitTime: v.intersect([
+        TimestampUnixSchema,
+        v.pipe(
+          v.any(),
+          v.description('The time, in Unix epoch format, that you submitted the job.'),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Information about when jobs are submitted, started, and finished is specified in Unix epoch format in seconds.',
+  ),
+)
+
+export type TimingSchema = v.InferOutput<typeof TimingSchema>
+
+export const MapOfStringSchema = v.record(v.string(), StringSchema)
+
+export type MapOfStringSchema = v.InferOutput<typeof MapOfStringSchema>
+
+export const WarningGroupSchema = v.pipe(
+  v.object({
+    Code: v.intersect([
+      IntegerSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Warning code that identifies a specific warning in the job. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/warning_codes.html',
+        ),
+      ),
+    ]),
+    Count: v.intersect([
+      IntegerSchema,
+      v.pipe(v.any(), v.description('The number of times this warning occurred in the job.')),
+    ]),
+  }),
+  v.description('Contains any warning codes and their count for the job.'),
+)
+
+export type WarningGroupSchema = v.InferOutput<typeof WarningGroupSchema>
+
+export const ListOfWarningGroupSchema = v.array(WarningGroupSchema)
+
+export type ListOfWarningGroupSchema = v.InferOutput<typeof ListOfWarningGroupSchema>
+
+export const JobSchema = v.pipe(
+  v.object({
+    AccelerationSettings: v.optional(
+      v.intersect([
+        AccelerationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Accelerated transcoding can significantly speed up jobs with long, visually complex content.',
+          ),
+        ),
+      ]),
+    ),
+    AccelerationStatus: v.optional(
+      v.intersect([
+        AccelerationStatusSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Describes whether the current job is running with accelerated transcoding. For jobs that have Acceleration (AccelerationMode) set to DISABLED, AccelerationStatus is always NOT_APPLICABLE. For jobs that have Acceleration (AccelerationMode) set to ENABLED or PREFERRED, AccelerationStatus is one of the other states. AccelerationStatus is IN_PROGRESS initially, while the service determines whether the input files and job settings are compatible with accelerated transcoding. If they are, AcclerationStatus is ACCELERATED. If your input files and job settings aren't compatible with accelerated transcoding, the service either fails your job or runs it without accelerated transcoding, depending on how you set Acceleration (AccelerationMode). When the service runs your job without accelerated transcoding, AccelerationStatus is NOT_ACCELERATED.",
+          ),
+        ),
+      ]),
+    ),
+    Arn: v.optional(
+      v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description('An identifier for this resource that is unique within all of AWS.'),
+        ),
+      ]),
+    ),
+    BillingTagsSource: v.optional(
+      v.intersect([
+        BillingTagsSourceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The tag type that AWS Billing and Cost Management will use to sort your AWS Elemental MediaConvert costs on any billing report that you set up.',
+          ),
+        ),
+      ]),
+    ),
+    ClientRequestToken: v.optional(
+      v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Prevent duplicate jobs from being created and ensure idempotency for your requests. A client request token can be any string that includes up to 64 ASCII characters. If you reuse a client request token within one minute of a successful request, the API returns the job details of the original request instead. For more information see https://docs.aws.amazon.com/mediaconvert/latest/apireference/idempotency.html.',
+          ),
+        ),
+      ]),
+    ),
+    CreatedAt: v.optional(
+      v.intersect([
+        TimestampUnixSchema,
+        v.pipe(
+          v.any(),
+          v.description('The time, in Unix epoch format in seconds, when the job got created.'),
+        ),
+      ]),
+    ),
+    CurrentPhase: v.optional(
+      v.intersect([
+        JobPhaseSchema,
+        v.pipe(v.any(), v.description("A job's phase can be PROBING, TRANSCODING OR UPLOADING")),
+      ]),
+    ),
+    ErrorCode: v.optional(
+      v.intersect([IntegerSchema, v.pipe(v.any(), v.description('Error code for the job'))]),
+    ),
+    ErrorMessage: v.optional(
+      v.intersect([StringSchema, v.pipe(v.any(), v.description('Error message of Job'))]),
+    ),
+    HopDestinations: v.optional(
+      v.intersect([
+        ListOfHopDestinationSchema,
+        v.pipe(v.any(), v.description('Optional list of hop destinations.')),
+      ]),
+    ),
+    Id: v.optional(
+      v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "A portion of the job's ARN, unique within your AWS Elemental MediaConvert resources",
+          ),
+        ),
+      ]),
+    ),
+    JobPercentComplete: v.optional(
+      v.intersect([
+        IntegerSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "An estimate of how far your job has progressed. This estimate is shown as a percentage of the total time from when your job leaves its queue to when your output files appear in your output Amazon S3 bucket. AWS Elemental MediaConvert provides jobPercentComplete in CloudWatch STATUS_UPDATE events and in the response to GetJob and ListJobs requests. The jobPercentComplete estimate is reliable for the following input containers: Quicktime, Transport Stream, MP4, and MXF. For some jobs, the service can't provide information about job progress. In those cases, jobPercentComplete returns a null value.",
+          ),
+        ),
+      ]),
+    ),
+    JobTemplate: v.optional(
+      v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The job template that the job is created from, if it is created from a job template.',
+          ),
+        ),
+      ]),
+    ),
+    Messages: v.optional(
+      v.intersect([
+        JobMessagesSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Provides messages from the service about jobs that you have already successfully submitted.',
+          ),
+        ),
+      ]),
+    ),
+    OutputGroupDetails: v.optional(
+      v.intersect([
+        ListOfOutputGroupDetailSchema,
+        v.pipe(v.any(), v.description('List of output group details')),
+      ]),
+    ),
+    Priority: v.optional(
+      v.intersect([
+        IntegerMinNegative50Max50Schema,
+        v.pipe(v.any(), v.description('Relative priority on the job.')),
+      ]),
+    ),
+    Queue: v.optional(
+      v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "When you create a job, you can specify a queue to send it to. If you don't specify, the job will go to the default queue. For more about queues, see the User Guide topic at https://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html",
+          ),
+        ),
+      ]),
+    ),
+    QueueTransitions: v.optional(
+      v.intersect([
+        ListOfQueueTransitionSchema,
+        v.pipe(v.any(), v.description("The job's queue hopping history.")),
+      ]),
+    ),
+    RetryCount: v.optional(
+      v.intersect([
+        IntegerSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The number of times that the service automatically attempted to process your job after encountering an error.',
+          ),
+        ),
+      ]),
+    ),
+    Role: v.intersect([
+      StringSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'The IAM role you use for creating this job. For details about permissions, see the User Guide topic at the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/iam-role.html',
+        ),
+      ),
+    ]),
+    Settings: v.intersect([
+      JobSettingsSchema,
+      v.pipe(v.any(), v.description('JobSettings contains all the transcode settings for a job.')),
+    ]),
+    SimulateReservedQueue: v.optional(
+      v.intersect([
+        SimulateReservedQueueSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable this setting when you run a test job to estimate how many reserved transcoding slots (RTS) you need. When this is enabled, MediaConvert runs your job from an on-demand queue with similar performance to what you will see with one RTS in a reserved queue. This setting is disabled by default.',
+          ),
+        ),
+      ]),
+    ),
+    Status: v.optional(
+      v.intersect([
+        JobStatusSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "A job's status can be SUBMITTED, PROGRESSING, COMPLETE, CANCELED, or ERROR.",
+          ),
+        ),
+      ]),
+    ),
+    StatusUpdateInterval: v.optional(
+      v.intersect([
+        StatusUpdateIntervalSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how often MediaConvert sends STATUS_UPDATE events to Amazon CloudWatch Events. Set the interval, in seconds, between status updates. MediaConvert sends an update at this interval from the time the service begins processing your job to the time it completes the transcode or encounters an error.',
+          ),
+        ),
+      ]),
+    ),
+    Timing: v.optional(
+      v.intersect([
+        TimingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Information about when jobs are submitted, started, and finished is specified in Unix epoch format in seconds.',
+          ),
+        ),
+      ]),
+    ),
+    UserMetadata: v.optional(
+      v.intersect([
+        MapOfStringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'User-defined metadata that you want to associate with an MediaConvert job. You specify metadata in key/value pairs.',
+          ),
+        ),
+      ]),
+    ),
+    Warnings: v.optional(
+      v.intersect([
+        ListOfWarningGroupSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Contains any warning messages for the job. Use to help identify potential issues with your input, output, or job. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/warning_codes.html',
+          ),
+        ),
+      ]),
+    ),
+  }),
+  v.description(
+    'Each job converts an input file into an output file or files. For more information, see the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html',
+  ),
+)
+
+export type JobSchema = v.InferOutput<typeof JobSchema>
+
+export const CreateJobResponseSchema = v.partial(
+  v.object({
+    Job: v.intersect([
+      JobSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Each job converts an input file into an output file or files. For more information, see the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html',
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type CreateJobResponseSchema = v.InferOutput<typeof CreateJobResponseSchema>
+
+export const InputTemplateSchema = v.pipe(
+  v.partial(
+    v.object({
+      AudioSelectorGroups: v.intersect([
+        MapOfAudioSelectorGroupSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use audio selector groups to combine multiple sidecar audio inputs so that you can assign them to a single output audio tab (AudioDescription). Note that, if you're working with embedded audio, it's simpler to assign multiple input tracks into a single audio selector rather than use an audio selector group.",
+          ),
+        ),
+      ]),
+      AudioSelectors: v.intersect([
+        MapOfAudioSelectorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Audio selectors (AudioSelectors) to specify a track or set of tracks from the input that you will use in your outputs. You can use multiple Audio selectors per input.',
+          ),
+        ),
+      ]),
+      CaptionSelectors: v.intersect([
+        MapOfCaptionSelectorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use captions selectors to specify the captions data from your input that you use in your outputs. You can use up to 20 captions selectors per input.',
+          ),
+        ),
+      ]),
+      Crop: v.intersect([
+        RectangleSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Cropping selection (crop) to specify the video area that the service will include in the output video frame. If you specify a value here, it will override any value that you specify in the output setting Cropping selection (crop).',
+          ),
+        ),
+      ]),
+      DeblockFilter: v.intersect([
+        InputDeblockFilterSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable Deblock (InputDeblockFilter) to produce smoother motion in the output. Default is disabled. Only manually controllable for MPEG2 and uncompressed video inputs.',
+          ),
+        ),
+      ]),
+      DenoiseFilter: v.intersect([
+        InputDenoiseFilterSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable Denoise (InputDenoiseFilter) to filter noise from the input. Default is disabled. Only applicable to MPEG2, H.264, H.265, and uncompressed video inputs.',
+          ),
+        ),
+      ]),
+      DolbyVisionMetadataXml: v.intersect([
+        StringMin14PatternS3XmlXMLHttpsXmlXMLSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this setting only when your video source has Dolby Vision studio mastering metadata that is carried in a separate XML file. Specify the Amazon S3 location for the metadata XML file. MediaConvert uses this file to provide global and frame-level metadata for Dolby Vision preprocessing. When you specify a file here and your input also has interleaved global and frame level metadata, MediaConvert ignores the interleaved metadata and uses only the the metadata from this external XML file. Note that your IAM service role must grant MediaConvert read permissions to this file. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/iam-role.html.',
+          ),
+        ),
+      ]),
+      FilterEnable: v.intersect([
+        InputFilterEnableSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how the transcoding service applies the denoise and deblock filters. You must also enable the filters separately, with Denoise (InputDenoiseFilter) and Deblock (InputDeblockFilter). * Auto - The transcoding service determines whether to apply filtering, depending on input type and quality. * Disable - The input is not filtered. This is true even if you use the API to enable them in (InputDeblockFilter) and (InputDeblockFilter). * Force - The input is filtered regardless of input type.',
+          ),
+        ),
+      ]),
+      FilterStrength: v.intersect([
+        IntegerMin0Max5Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Filter strength (FilterStrength) to adjust the magnitude the input filter settings (Deblock and Denoise). The range is 0 to 5. Default is 0.',
+          ),
+        ),
+      ]),
+      ImageInserter: v.intersect([
+        ImageInserterSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Enable the image inserter feature to include a graphic overlay on your video. Enable or disable this feature for each input individually. This setting is disabled by default.',
+          ),
+        ),
+      ]),
+      InputClippings: v.intersect([
+        ListOfInputClippingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            '(InputClippings) contains sets of start and end times that together specify a portion of the input to be used in the outputs. If you provide only a start time, the clip will be the entire input from that point to the end. If you provide only an end time, it will be the entire input up to that point. When you specify more than one input clip, the transcoding service creates the job outputs by stringing the clips together in the order you specify them.',
+          ),
+        ),
+      ]),
+      InputScanType: v.intersect([
+        InputScanTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "When you have a progressive segmented frame (PsF) input, use this setting to flag the input as PsF. MediaConvert doesn't automatically detect PsF. Therefore, flagging your input as PsF results in better preservation of video quality when you do deinterlacing and frame rate conversion. If you don't specify, the default value is Auto (AUTO). Auto is the correct setting for all inputs that are not PsF. Don't set this value to PsF when your input is interlaced. Doing so creates horizontal interlacing artifacts.",
+          ),
+        ),
+      ]),
+      Position: v.intersect([
+        RectangleSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Selection placement (position) to define the video area in your output frame. The area outside of the rectangle that you specify here is black. If you specify a value here, it will override any value that you specify in the output setting Selection placement (position). If you specify a value here, this will override any AFD values in your input, even if you set Respond to AFD (RespondToAfd) to Respond (RESPOND). If you specify a value here, this will ignore anything that you specify for the setting Scaling Behavior (scalingBehavior).',
+          ),
+        ),
+      ]),
+      ProgramNumber: v.intersect([
+        IntegerMin1Max2147483647Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use Program (programNumber) to select a specific program from within a multi-program transport stream. Note that Quad 4K is not currently supported. Default is the first program within the transport stream. If the program you specify doesn't exist, the transcoding service will use this default.",
+          ),
+        ),
+      ]),
+      PsiControl: v.intersect([
+        InputPsiControlSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Set PSI control (InputPsiControl) for transport stream inputs to specify which data the demux process to scans. * Ignore PSI - Scan all PIDs for audio and video. * Use PSI - Scan only PSI data.',
+          ),
+        ),
+      ]),
+      TimecodeSource: v.intersect([
+        InputTimecodeSourceSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Use this Timecode source setting, located under the input settings (InputTimecodeSource), to specify how the service counts input video frames. This input frame count affects only the behavior of features that apply to a single input at a time, such as input clipping and synchronizing some captions formats. Choose Embedded (EMBEDDED) to use the timecodes in your input video. Choose Start at zero (ZEROBASED) to start the first frame at zero. Choose Specified start (SPECIFIEDSTART) to start the first frame at the timecode that you specify in the setting Start timecode (timecodeStart). If you don't specify a value for Timecode source, the service will use Embedded by default. For more information about timecodes, see https://docs.aws.amazon.com/console/mediaconvert/timecode.",
+          ),
+        ),
+      ]),
+      TimecodeStart: v.intersect([
+        StringMin11Max11Pattern01D20305D205DSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specify the timecode that you want the service to use for this input's initial frame. To use this setting, you must set the Timecode source setting, located under the input settings (InputTimecodeSource), to Specified start (SPECIFIEDSTART). For more information about timecodes, see https://docs.aws.amazon.com/console/mediaconvert/timecode.",
+          ),
+        ),
+      ]),
+      VideoSelector: v.intersect([
+        VideoSelectorSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Input video selectors contain the video settings for the input. Each of your inputs can have up to one video selector.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Specified video input in a template.'),
+)
+
+export type InputTemplateSchema = v.InferOutput<typeof InputTemplateSchema>
+
+export const ListOfInputTemplateSchema = v.array(InputTemplateSchema)
+
+export type ListOfInputTemplateSchema = v.InferOutput<typeof ListOfInputTemplateSchema>
+
+export const JobTemplateSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AdAvailOffset: v.intersect([
+        IntegerMinNegative1000Max1000Schema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time.',
+          ),
+        ),
+      ]),
+      AvailBlanking: v.intersect([
+        AvailBlankingSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings for ad avail blanking. Video can be blanked or overlaid with an image, and audio muted during SCTE-35 triggered ad avails.',
+          ),
+        ),
+      ]),
+      Esam: v.intersect([
+        EsamSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Settings for Event Signaling And Messaging (ESAM). If you don't do ad insertion, you can ignore these settings.",
+          ),
+        ),
+      ]),
+      ExtendedDataServices: v.intersect([
+        ExtendedDataServicesSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'If your source content has EIA-608 Line 21 Data Services, enable this feature to specify what MediaConvert does with the Extended Data Services (XDS) packets. You can choose to pass through XDS packets, or remove them from the output. For more information about XDS, see EIA-608 Line Data Services, section 9.5.1.5 05h Content Advisory.',
+          ),
+        ),
+      ]),
+      Inputs: v.intersect([
+        ListOfInputTemplateSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use Inputs (inputs) to define the source file used in the transcode job. There can only be one input in a job template. Using the API, you can include multiple inputs when referencing a job template.',
+          ),
+        ),
+      ]),
+      KantarWatermark: v.intersect([
+        KantarWatermarkSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use these settings only when you use Kantar watermarking. Specify the values that MediaConvert uses to generate and place Kantar watermarks in your output audio. These settings apply to every output in your job. In addition to specifying these values, you also need to store your Kantar credentials in AWS Secrets Manager. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/kantar-watermarking.html.',
+          ),
+        ),
+      ]),
+      MotionImageInserter: v.intersect([
+        MotionImageInserterSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Overlay motion graphics on top of your video. The motion graphics that you specify here appear on all outputs in all output groups. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/motion-graphic-overlay.html.',
+          ),
+        ),
+      ]),
+      NielsenConfiguration: v.intersect([
+        NielsenConfigurationSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Settings for your Nielsen configuration. If you don't do Nielsen measurement and analytics, ignore these settings. When you enable Nielsen configuration (nielsenConfiguration), MediaConvert enables PCM to ID3 tagging for all outputs in the job. To enable Nielsen configuration programmatically, include an instance of nielsenConfiguration in your JSON job specification. Even if you don't include any children of nielsenConfiguration, you still enable the setting.",
+          ),
+        ),
+      ]),
+      NielsenNonLinearWatermark: v.intersect([
+        NielsenNonLinearWatermarkSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Ignore these settings unless you are using Nielsen non-linear watermarking. Specify the values that MediaConvert uses to generate and place Nielsen watermarks in your output audio. In addition to specifying these values, you also need to set up your cloud TIC server. These settings apply to every output in your job. The MediaConvert implementation is currently with the following Nielsen versions: Nielsen Watermark SDK Version 5.2.1 Nielsen NLM Watermark Engine Version 1.2.7 Nielsen Watermark Authenticator [SID_TIC] Version [5.0.0]',
+          ),
+        ),
+      ]),
+      OutputGroups: v.intersect([
+        ListOfOutputGroupSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            '(OutputGroups) contains one group of settings for each set of outputs that share a common package type. All unpackaged files (MPEG-4, MPEG-2 TS, Quicktime, MXF, and no container) are grouped in a single output group as well. Required in (OutputGroups) is a group of settings that apply to the whole group. This required object depends on the value you set for (Type) under (OutputGroups)>(OutputGroupSettings). Type, settings object pairs are as follows. * FILE_GROUP_SETTINGS, FileGroupSettings * HLS_GROUP_SETTINGS, HlsGroupSettings * DASH_ISO_GROUP_SETTINGS, DashIsoGroupSettings * MS_SMOOTH_GROUP_SETTINGS, MsSmoothGroupSettings * CMAF_GROUP_SETTINGS, CmafGroupSettings',
+          ),
+        ),
+      ]),
+      TimecodeConfig: v.intersect([
+        TimecodeConfigSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "These settings control how the service handles timecodes throughout the job. These settings don't affect input clipping.",
+          ),
+        ),
+      ]),
+      TimedMetadataInsertion: v.intersect([
+        TimedMetadataInsertionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Insert user-defined custom ID3 metadata (id3) at timecodes (timecode) that you specify. In each output that you want to include this metadata, you must set ID3 metadata (timedMetadata) to Passthrough (PASSTHROUGH).',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'JobTemplateSettings contains all the transcode settings saved in the template that will be applied to jobs created from it.',
+  ),
+)
+
+export type JobTemplateSettingsSchema = v.InferOutput<typeof JobTemplateSettingsSchema>
+
+export const TypeSchema = v.picklist(['SYSTEM', 'CUSTOM'])
+
+export type TypeSchema = v.InferOutput<typeof TypeSchema>
+
+export const JobTemplateSchema = v.pipe(
+  v.object({
+    AccelerationSettings: v.optional(
+      v.intersect([
+        AccelerationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Accelerated transcoding can significantly speed up jobs with long, visually complex content.',
+          ),
+        ),
+      ]),
+    ),
+    Arn: v.optional(
+      v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description('An identifier for this resource that is unique within all of AWS.'),
+        ),
+      ]),
+    ),
+    Category: v.optional(
+      v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description('An optional category you create to organize your job templates.'),
+        ),
+      ]),
+    ),
+    CreatedAt: v.optional(
+      v.intersect([
+        TimestampUnixSchema,
+        v.pipe(v.any(), v.description('The timestamp in epoch seconds for Job template creation.')),
+      ]),
+    ),
+    Description: v.optional(
+      v.intersect([
+        StringSchema,
+        v.pipe(v.any(), v.description('An optional description you create for each job template.')),
+      ]),
+    ),
+    HopDestinations: v.optional(
+      v.intersect([
+        ListOfHopDestinationSchema,
+        v.pipe(v.any(), v.description('Optional list of hop destinations.')),
+      ]),
+    ),
+    LastUpdated: v.optional(
+      v.intersect([
+        TimestampUnixSchema,
+        v.pipe(
+          v.any(),
+          v.description('The timestamp in epoch seconds when the Job template was last updated.'),
+        ),
+      ]),
+    ),
+    Name: v.intersect([
+      StringSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'A name you create for each job template. Each name must be unique within your account.',
+        ),
+      ),
+    ]),
+    Priority: v.optional(
+      v.intersect([
+        IntegerMinNegative50Max50Schema,
+        v.pipe(v.any(), v.description('Relative priority on the job.')),
+      ]),
+    ),
+    Queue: v.optional(
+      v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optional. The queue that jobs created from this template are assigned to. If you don't specify this, jobs will go to the default queue.",
+          ),
+        ),
+      ]),
+    ),
+    Settings: v.intersect([
+      JobTemplateSettingsSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'JobTemplateSettings contains all the transcode settings saved in the template that will be applied to jobs created from it.',
+        ),
+      ),
+    ]),
+    StatusUpdateInterval: v.optional(
+      v.intersect([
+        StatusUpdateIntervalSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify how often MediaConvert sends STATUS_UPDATE events to Amazon CloudWatch Events. Set the interval, in seconds, between status updates. MediaConvert sends an update at this interval from the time the service begins processing your job to the time it completes the transcode or encounters an error.',
+          ),
+        ),
+      ]),
+    ),
+    Type: v.optional(
+      v.intersect([
+        TypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "A job template can be of two types: system or custom. System or built-in job templates can't be modified or deleted by the user.",
+          ),
+        ),
+      ]),
+    ),
+  }),
+  v.description(
+    'A job template is a pre-made set of encoding instructions that you can use to quickly create a job.',
+  ),
+)
+
+export type JobTemplateSchema = v.InferOutput<typeof JobTemplateSchema>
+
+export const CreateJobTemplateResponseSchema = v.partial(
+  v.object({
+    JobTemplate: v.intersect([
+      JobTemplateSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'A job template is a pre-made set of encoding instructions that you can use to quickly create a job.',
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type CreateJobTemplateResponseSchema = v.InferOutput<typeof CreateJobTemplateResponseSchema>
+
+export const CaptionDescriptionPresetSchema = v.pipe(
+  v.partial(
+    v.object({
+      CustomLanguageCode: v.intersect([
+        StringPatternAZaZ23AZaZSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the language for this captions output track. For most captions output formats, the encoder puts this language information in the output captions metadata. If your output captions format is DVB-Sub or Burn in, the encoder uses this language information when automatically selecting the font script for rendering the captions text. For all outputs, you can use an ISO 639-2 or ISO 639-3 code. For streaming outputs, you can also use any other code in the full RFC-5646 specification. Streaming outputs are those that are in one of the following output groups: CMAF, DASH ISO, Apple HLS, or Microsoft Smooth Streaming.',
+          ),
+        ),
+      ]),
+      DestinationSettings: v.intersect([
+        CaptionDestinationSettingsSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Settings related to one captions tab on the MediaConvert console. In your job JSON, an instance of captions DestinationSettings is equivalent to one captions tab in the console. Usually, one captions tab corresponds to one output captions track. Depending on your output captions format, one tab might correspond to a set of output captions tracks. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/including-captions.html.',
+          ),
+        ),
+      ]),
+      LanguageCode: v.intersect([
+        LanguageCodeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify the language of this captions output track. For most captions output formats, the encoder puts this language information in the output captions metadata. If your output captions format is DVB-Sub or Burn in, the encoder uses this language information to choose the font language for rendering the captions text.',
+          ),
+        ),
+      ]),
+      LanguageDescription: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specify a label for this set of output captions. For example, "English", "Director commentary", or "track_2". For streaming outputs, MediaConvert passes this information into destination manifests for display on the end-viewer\'s player device. For outputs in other output groups, the service ignores this setting.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Caption Description for preset'),
+)
+
+export type CaptionDescriptionPresetSchema = v.InferOutput<typeof CaptionDescriptionPresetSchema>
+
+export const ListOfCaptionDescriptionPresetSchema = v.array(CaptionDescriptionPresetSchema)
+
+export type ListOfCaptionDescriptionPresetSchema = v.InferOutput<
+  typeof ListOfCaptionDescriptionPresetSchema
+>
+
+export const PresetSettingsSchema = v.pipe(
+  v.partial(
+    v.object({
+      AudioDescriptions: v.intersect([
+        ListOfAudioDescriptionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            '(AudioDescriptions) contains groups of audio encoding settings organized by audio codec. Include one instance of (AudioDescriptions) per output. (AudioDescriptions) can contain multiple groups of encoding settings.',
+          ),
+        ),
+      ]),
+      CaptionDescriptions: v.intersect([
+        ListOfCaptionDescriptionPresetSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'This object holds groups of settings related to captions for one output. For each output that has captions, include one instance of CaptionDescriptions.',
+          ),
+        ),
+      ]),
+      ContainerSettings: v.intersect([
+        ContainerSettingsSchema,
+        v.pipe(v.any(), v.description('Container specific settings.')),
+      ]),
+      VideoDescription: v.intersect([
+        VideoDescriptionSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'VideoDescription contains a group of video encoding settings. The specific video settings depend on the video codec that you choose for the property codec. Include one instance of VideoDescription per output.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('Settings for preset'),
+)
+
+export type PresetSettingsSchema = v.InferOutput<typeof PresetSettingsSchema>
+
+export const PresetSchema = v.pipe(
+  v.object({
+    Arn: v.optional(
+      v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description('An identifier for this resource that is unique within all of AWS.'),
+        ),
+      ]),
+    ),
+    Category: v.optional(
+      v.intersect([
+        StringSchema,
+        v.pipe(v.any(), v.description('An optional category you create to organize your presets.')),
+      ]),
+    ),
+    CreatedAt: v.optional(
+      v.intersect([
+        TimestampUnixSchema,
+        v.pipe(v.any(), v.description('The timestamp in epoch seconds for preset creation.')),
+      ]),
+    ),
+    Description: v.optional(
+      v.intersect([
+        StringSchema,
+        v.pipe(v.any(), v.description('An optional description you create for each preset.')),
+      ]),
+    ),
+    LastUpdated: v.optional(
+      v.intersect([
+        TimestampUnixSchema,
+        v.pipe(
+          v.any(),
+          v.description('The timestamp in epoch seconds when the preset was last updated.'),
+        ),
+      ]),
+    ),
+    Name: v.intersect([
+      StringSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'A name you create for each preset. Each name must be unique within your account.',
+        ),
+      ),
+    ]),
+    Settings: v.intersect([
+      PresetSettingsSchema,
+      v.pipe(v.any(), v.description('Settings for preset')),
+    ]),
+    Type: v.optional(
+      v.intersect([
+        TypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "A preset can be of two types: system or custom. System or built-in preset can't be modified or deleted by the user.",
+          ),
+        ),
+      ]),
+    ),
+  }),
+  v.description(
+    'A preset is a collection of preconfigured media conversion settings that you want MediaConvert to apply to the output during the conversion process.',
+  ),
+)
+
+export type PresetSchema = v.InferOutput<typeof PresetSchema>
+
+export const CreatePresetResponseSchema = v.partial(
+  v.object({
+    Preset: v.intersect([
+      PresetSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'A preset is a collection of preconfigured media conversion settings that you want MediaConvert to apply to the output during the conversion process.',
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type CreatePresetResponseSchema = v.InferOutput<typeof CreatePresetResponseSchema>
+
+export const PricingPlanSchema = v.pipe(
+  v.picklist(['ON_DEMAND', 'RESERVED']),
+  v.description(
+    'Specifies whether the pricing plan for the queue is on-demand or reserved. For on-demand, you pay per minute, billed in increments of .01 minute. For reserved, you pay for the transcoding capacity of the entire queue, regardless of how much or how little you use it. Reserved pricing requires a 12-month commitment.',
+  ),
+)
+
+export type PricingPlanSchema = v.InferOutput<typeof PricingPlanSchema>
+
+export const CommitmentSchema = v.pipe(
+  v.literal('ONE_YEAR'),
+  v.description('The length of the term of your reserved queue pricing plan commitment.'),
+)
+
+export type CommitmentSchema = v.InferOutput<typeof CommitmentSchema>
+
+export const RenewalTypeSchema = v.pipe(
+  v.picklist(['AUTO_RENEW', 'EXPIRE']),
+  v.description(
+    'Specifies whether the term of your reserved queue pricing plan is automatically extended (AUTO_RENEW) or expires (EXPIRE) at the end of the term.',
+  ),
+)
+
+export type RenewalTypeSchema = v.InferOutput<typeof RenewalTypeSchema>
+
+export const ReservationPlanStatusSchema = v.pipe(
+  v.picklist(['ACTIVE', 'EXPIRED']),
+  v.description('Specifies whether the pricing plan for your reserved queue is ACTIVE or EXPIRED.'),
+)
+
+export type ReservationPlanStatusSchema = v.InferOutput<typeof ReservationPlanStatusSchema>
+
+export const ReservationPlanSchema = v.pipe(
+  v.partial(
+    v.object({
+      Commitment: v.intersect([
+        CommitmentSchema,
+        v.pipe(
+          v.any(),
+          v.description('The length of the term of your reserved queue pricing plan commitment.'),
+        ),
+      ]),
+      ExpiresAt: v.intersect([
+        TimestampUnixSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The timestamp in epoch seconds for when the current pricing plan term for this reserved queue expires.',
+          ),
+        ),
+      ]),
+      PurchasedAt: v.intersect([
+        TimestampUnixSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The timestamp in epoch seconds for when you set up the current pricing plan for this reserved queue.',
+          ),
+        ),
+      ]),
+      RenewalType: v.intersect([
+        RenewalTypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specifies whether the term of your reserved queue pricing plan is automatically extended (AUTO_RENEW) or expires (EXPIRE) at the end of the term.',
+          ),
+        ),
+      ]),
+      ReservedSlots: v.intersect([
+        IntegerSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specifies the number of reserved transcode slots (RTS) for this queue. The number of RTS determines how many jobs the queue can process in parallel; each RTS can process one job at a time. When you increase this number, you extend your existing commitment with a new 12-month commitment for a larger number of RTS. The new commitment begins when you purchase the additional capacity. You can't decrease the number of RTS in your reserved queue.",
+          ),
+        ),
+      ]),
+      Status: v.intersect([
+        ReservationPlanStatusSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specifies whether the pricing plan for your reserved queue is ACTIVE or EXPIRED.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description(
+    'Details about the pricing plan for your reserved queue. Required for reserved queues and not applicable to on-demand queues.',
+  ),
+)
+
+export type ReservationPlanSchema = v.InferOutput<typeof ReservationPlanSchema>
+
+export const QueueStatusSchema = v.pipe(
+  v.picklist(['ACTIVE', 'PAUSED']),
+  v.description(
+    "Queues can be ACTIVE or PAUSED. If you pause a queue, jobs in that queue won't begin. Jobs that are running when you pause a queue continue to run until they finish or result in an error.",
+  ),
+)
+
+export type QueueStatusSchema = v.InferOutput<typeof QueueStatusSchema>
+
+export const QueueSchema = v.pipe(
+  v.object({
+    Arn: v.optional(
+      v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description('An identifier for this resource that is unique within all of AWS.'),
+        ),
+      ]),
+    ),
+    CreatedAt: v.optional(
+      v.intersect([
+        TimestampUnixSchema,
+        v.pipe(
+          v.any(),
+          v.description('The timestamp in epoch seconds for when you created the queue.'),
+        ),
+      ]),
+    ),
+    Description: v.optional(
+      v.intersect([
+        StringSchema,
+        v.pipe(v.any(), v.description('An optional description that you create for each queue.')),
+      ]),
+    ),
+    LastUpdated: v.optional(
+      v.intersect([
+        TimestampUnixSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'The timestamp in epoch seconds for when you most recently updated the queue.',
+          ),
+        ),
+      ]),
+    ),
+    Name: v.intersect([
+      StringSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'A name that you create for each queue. Each name must be unique within your account.',
+        ),
+      ),
+    ]),
+    PricingPlan: v.optional(
+      v.intersect([
+        PricingPlanSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Specifies whether the pricing plan for the queue is on-demand or reserved. For on-demand, you pay per minute, billed in increments of .01 minute. For reserved, you pay for the transcoding capacity of the entire queue, regardless of how much or how little you use it. Reserved pricing requires a 12-month commitment.',
+          ),
+        ),
+      ]),
+    ),
+    ProgressingJobsCount: v.optional(
+      v.intersect([
+        IntegerSchema,
+        v.pipe(v.any(), v.description('The estimated number of jobs with a PROGRESSING status.')),
+      ]),
+    ),
+    ReservationPlan: v.optional(
+      v.intersect([
+        ReservationPlanSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Details about the pricing plan for your reserved queue. Required for reserved queues and not applicable to on-demand queues.',
+          ),
+        ),
+      ]),
+    ),
+    Status: v.optional(
+      v.intersect([
+        QueueStatusSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Queues can be ACTIVE or PAUSED. If you pause a queue, the service won't begin processing jobs in that queue. Jobs that are running when you pause the queue continue to run until they finish or result in an error.",
+          ),
+        ),
+      ]),
+    ),
+    SubmittedJobsCount: v.optional(
+      v.intersect([
+        IntegerSchema,
+        v.pipe(v.any(), v.description('The estimated number of jobs with a SUBMITTED status.')),
+      ]),
+    ),
+    Type: v.optional(
+      v.intersect([
+        TypeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Specifies whether this on-demand queue is system or custom. System queues are built in. You can't modify or delete system queues. You can create and modify custom queues.",
+          ),
+        ),
+      ]),
+    ),
+  }),
+  v.description(
+    "You can use queues to manage the resources that are available to your AWS account for running multiple transcoding jobs at the same time. If you don't specify a queue, the service sends all jobs through the default queue. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/working-with-queues.html.",
+  ),
+)
+
+export type QueueSchema = v.InferOutput<typeof QueueSchema>
+
+export const CreateQueueResponseSchema = v.partial(
+  v.object({
+    Queue: v.intersect([
+      QueueSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          "You can use queues to manage the resources that are available to your AWS account for running multiple transcoding jobs at the same time. If you don't specify a queue, the service sends all jobs through the default queue. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/working-with-queues.html.",
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type CreateQueueResponseSchema = v.InferOutput<typeof CreateQueueResponseSchema>
+
+export const DeleteJobTemplateResponseSchema = v.partial(v.object({}))
+
+export type DeleteJobTemplateResponseSchema = v.InferOutput<typeof DeleteJobTemplateResponseSchema>
+
+export const DeletePolicyResponseSchema = v.partial(v.object({}))
+
+export type DeletePolicyResponseSchema = v.InferOutput<typeof DeletePolicyResponseSchema>
+
+export const DeletePresetResponseSchema = v.partial(v.object({}))
+
+export type DeletePresetResponseSchema = v.InferOutput<typeof DeletePresetResponseSchema>
+
+export const DeleteQueueResponseSchema = v.partial(v.object({}))
+
+export type DeleteQueueResponseSchema = v.InferOutput<typeof DeleteQueueResponseSchema>
+
+export const EndpointSchema = v.pipe(
+  v.partial(
+    v.object({
+      Url: v.intersect([StringSchema, v.pipe(v.any(), v.description('URL of endpoint'))]),
+    }),
+  ),
+  v.description('Describes an account-specific API endpoint.'),
+)
+
+export type EndpointSchema = v.InferOutput<typeof EndpointSchema>
+
+export const ListOfEndpointSchema = v.array(EndpointSchema)
+
+export type ListOfEndpointSchema = v.InferOutput<typeof ListOfEndpointSchema>
+
+export const DescribeEndpointsResponseSchema = v.partial(
+  v.object({
+    Endpoints: v.intersect([
+      ListOfEndpointSchema,
+      v.pipe(v.any(), v.description('List of endpoints')),
+    ]),
+    NextToken: v.intersect([
+      StringSchema,
+      v.pipe(v.any(), v.description('Use this string to request the next batch of endpoints.')),
+    ]),
+  }),
+)
+
+export type DescribeEndpointsResponseSchema = v.InferOutput<typeof DescribeEndpointsResponseSchema>
+
+export const DisassociateCertificateResponseSchema = v.partial(v.object({}))
+
+export type DisassociateCertificateResponseSchema = v.InferOutput<
+  typeof DisassociateCertificateResponseSchema
+>
+
+export const GetJobResponseSchema = v.partial(
+  v.object({
+    Job: v.intersect([
+      JobSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Each job converts an input file into an output file or files. For more information, see the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html',
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type GetJobResponseSchema = v.InferOutput<typeof GetJobResponseSchema>
+
+export const GetJobTemplateResponseSchema = v.partial(
+  v.object({
+    JobTemplate: v.intersect([
+      JobTemplateSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'A job template is a pre-made set of encoding instructions that you can use to quickly create a job.',
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type GetJobTemplateResponseSchema = v.InferOutput<typeof GetJobTemplateResponseSchema>
+
+export const InputPolicySchema = v.pipe(
+  v.picklist(['ALLOWED', 'DISALLOWED']),
+  v.description(
+    'An input policy allows or disallows a job you submit to run based on the conditions that you specify.',
+  ),
+)
+
+export type InputPolicySchema = v.InferOutput<typeof InputPolicySchema>
+
+export const PolicySchema = v.pipe(
+  v.partial(
+    v.object({
+      HttpInputs: v.intersect([
+        InputPolicySchema,
+        v.pipe(v.any(), v.description('Allow or disallow jobs that specify HTTP inputs.')),
+      ]),
+      HttpsInputs: v.intersect([
+        InputPolicySchema,
+        v.pipe(v.any(), v.description('Allow or disallow jobs that specify HTTPS inputs.')),
+      ]),
+      S3Inputs: v.intersect([
+        InputPolicySchema,
+        v.pipe(v.any(), v.description('Allow or disallow jobs that specify Amazon S3 inputs.')),
+      ]),
+    }),
+  ),
+  v.description(
+    'A policy configures behavior that you allow or disallow for your account. For information about MediaConvert policies, see the user guide at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html',
+  ),
+)
+
+export type PolicySchema = v.InferOutput<typeof PolicySchema>
+
+export const GetPolicyResponseSchema = v.partial(
+  v.object({
+    Policy: v.intersect([
+      PolicySchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'A policy configures behavior that you allow or disallow for your account. For information about MediaConvert policies, see the user guide at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html',
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type GetPolicyResponseSchema = v.InferOutput<typeof GetPolicyResponseSchema>
+
+export const GetPresetResponseSchema = v.partial(
+  v.object({
+    Preset: v.intersect([
+      PresetSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'A preset is a collection of preconfigured media conversion settings that you want MediaConvert to apply to the output during the conversion process.',
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type GetPresetResponseSchema = v.InferOutput<typeof GetPresetResponseSchema>
+
+export const GetQueueResponseSchema = v.partial(
+  v.object({
+    Queue: v.intersect([
+      QueueSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          "You can use queues to manage the resources that are available to your AWS account for running multiple transcoding jobs at the same time. If you don't specify a queue, the service sends all jobs through the default queue. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/working-with-queues.html.",
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type GetQueueResponseSchema = v.InferOutput<typeof GetQueueResponseSchema>
+
+export const ListOfJobTemplateSchema = v.array(JobTemplateSchema)
+
+export type ListOfJobTemplateSchema = v.InferOutput<typeof ListOfJobTemplateSchema>
+
+export const ListJobTemplatesResponseSchema = v.partial(
+  v.object({
+    JobTemplates: v.intersect([
+      ListOfJobTemplateSchema,
+      v.pipe(v.any(), v.description('List of Job templates.')),
+    ]),
+    NextToken: v.intersect([
+      StringSchema,
+      v.pipe(v.any(), v.description('Use this string to request the next batch of job templates.')),
+    ]),
+  }),
+)
+
+export type ListJobTemplatesResponseSchema = v.InferOutput<typeof ListJobTemplatesResponseSchema>
+
+export const ListOfJobSchema = v.array(JobSchema)
+
+export type ListOfJobSchema = v.InferOutput<typeof ListOfJobSchema>
+
+export const ListJobsResponseSchema = v.partial(
+  v.object({
+    Jobs: v.intersect([ListOfJobSchema, v.pipe(v.any(), v.description('List of jobs'))]),
+    NextToken: v.intersect([
+      StringSchema,
+      v.pipe(v.any(), v.description('Use this string to request the next batch of jobs.')),
+    ]),
+  }),
+)
+
+export type ListJobsResponseSchema = v.InferOutput<typeof ListJobsResponseSchema>
+
+export const ListOfPresetSchema = v.array(PresetSchema)
+
+export type ListOfPresetSchema = v.InferOutput<typeof ListOfPresetSchema>
+
+export const ListPresetsResponseSchema = v.partial(
+  v.object({
+    NextToken: v.intersect([
+      StringSchema,
+      v.pipe(v.any(), v.description('Use this string to request the next batch of presets.')),
+    ]),
+    Presets: v.intersect([ListOfPresetSchema, v.pipe(v.any(), v.description('List of presets'))]),
+  }),
+)
+
+export type ListPresetsResponseSchema = v.InferOutput<typeof ListPresetsResponseSchema>
+
+export const ListOfQueueSchema = v.array(QueueSchema)
+
+export type ListOfQueueSchema = v.InferOutput<typeof ListOfQueueSchema>
+
+export const ListQueuesResponseSchema = v.partial(
+  v.object({
+    NextToken: v.intersect([
+      StringSchema,
+      v.pipe(v.any(), v.description('Use this string to request the next batch of queues.')),
+    ]),
+    Queues: v.intersect([ListOfQueueSchema, v.pipe(v.any(), v.description('List of queues.'))]),
+  }),
+)
+
+export type ListQueuesResponseSchema = v.InferOutput<typeof ListQueuesResponseSchema>
+
+export const ResourceTagsSchema = v.pipe(
+  v.partial(
+    v.object({
+      Arn: v.intersect([
+        StringSchema,
+        v.pipe(v.any(), v.description('The Amazon Resource Name (ARN) of the resource.')),
+      ]),
+      Tags: v.intersect([
+        MapOfStringSchema,
+        v.pipe(v.any(), v.description('The tags for the resource.')),
+      ]),
+    }),
+  ),
+  v.description(
+    'The Amazon Resource Name (ARN) and tags for an AWS Elemental MediaConvert resource.',
+  ),
+)
+
+export type ResourceTagsSchema = v.InferOutput<typeof ResourceTagsSchema>
+
+export const ListTagsForResourceResponseSchema = v.partial(
+  v.object({
+    ResourceTags: v.intersect([
+      ResourceTagsSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'The Amazon Resource Name (ARN) and tags for an AWS Elemental MediaConvert resource.',
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type ListTagsForResourceResponseSchema = v.InferOutput<
+  typeof ListTagsForResourceResponseSchema
+>
+
+export const PutPolicyResponseSchema = v.partial(
+  v.object({
+    Policy: v.intersect([
+      PolicySchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'A policy configures behavior that you allow or disallow for your account. For information about MediaConvert policies, see the user guide at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html',
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type PutPolicyResponseSchema = v.InferOutput<typeof PutPolicyResponseSchema>
+
+export const TagResourceResponseSchema = v.partial(v.object({}))
+
+export type TagResourceResponseSchema = v.InferOutput<typeof TagResourceResponseSchema>
+
+export const UntagResourceResponseSchema = v.partial(v.object({}))
+
+export type UntagResourceResponseSchema = v.InferOutput<typeof UntagResourceResponseSchema>
+
+export const UpdateJobTemplateResponseSchema = v.partial(
+  v.object({
+    JobTemplate: v.intersect([
+      JobTemplateSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'A job template is a pre-made set of encoding instructions that you can use to quickly create a job.',
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type UpdateJobTemplateResponseSchema = v.InferOutput<typeof UpdateJobTemplateResponseSchema>
+
+export const UpdatePresetResponseSchema = v.partial(
+  v.object({
+    Preset: v.intersect([
+      PresetSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'A preset is a collection of preconfigured media conversion settings that you want MediaConvert to apply to the output during the conversion process.',
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type UpdatePresetResponseSchema = v.InferOutput<typeof UpdatePresetResponseSchema>
+
+export const UpdateQueueResponseSchema = v.partial(
+  v.object({
+    Queue: v.intersect([
+      QueueSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          "You can use queues to manage the resources that are available to your AWS account for running multiple transcoding jobs at the same time. If you don't specify a queue, the service sends all jobs through the default queue. For more information, see https://docs.aws.amazon.com/mediaconvert/latest/ug/working-with-queues.html.",
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type UpdateQueueResponseSchema = v.InferOutput<typeof UpdateQueueResponseSchema>
+
+export const AssociateCertificateRequestSchema = v.object({
+  Arn: v.intersect([
+    StringSchema,
+    v.pipe(
+      v.any(),
+      v.description(
+        'The ARN of the ACM certificate that you want to associate with your MediaConvert resource.',
+      ),
+    ),
+  ]),
+})
+
+export type AssociateCertificateRequestSchema = v.InferOutput<
+  typeof AssociateCertificateRequestSchema
+>
+
+export const CancelJobRequestSchema = v.partial(v.object({}))
+
+export type CancelJobRequestSchema = v.InferOutput<typeof CancelJobRequestSchema>
+
+export const CreateJobRequestSchema = v.object({
+  AccelerationSettings: v.optional(
+    v.intersect([
+      AccelerationSettingsSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Optional. Accelerated transcoding can significantly speed up jobs with long, visually complex content. Outputs that use this feature incur pro-tier pricing. For information about feature limitations, see the AWS Elemental MediaConvert User Guide.',
+        ),
+      ),
+    ]),
+  ),
+  BillingTagsSource: v.optional(
+    v.intersect([
+      BillingTagsSourceSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          "Optional. Choose a tag type that AWS Billing and Cost Management will use to sort your AWS Elemental MediaConvert costs on any billing report that you set up. Any transcoding outputs that don't have an associated tag will appear in your billing report unsorted. If you don't choose a valid value for this field, your job outputs will appear on the billing report unsorted.",
+        ),
+      ),
+    ]),
+  ),
+  ClientRequestToken: v.optional(
+    v.intersect([
+      StringSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Prevent duplicate jobs from being created and ensure idempotency for your requests. A client request token can be any string that includes up to 64 ASCII characters. If you reuse a client request token within one minute of a successful request, the API returns the job details of the original request instead. For more information see https://docs.aws.amazon.com/mediaconvert/latest/apireference/idempotency.html.',
+        ),
+      ),
+    ]),
+  ),
+  HopDestinations: v.optional(
+    v.intersect([
+      ListOfHopDestinationSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Optional. Use queue hopping to avoid overly long waits in the backlog of the queue that you submit your job to. Specify an alternate queue and the maximum time that your job will wait in the initial queue before hopping. For more information about this feature, see the AWS Elemental MediaConvert User Guide.',
+        ),
+      ),
+    ]),
+  ),
+  JobTemplate: v.optional(
+    v.intersect([
+      StringSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Optional. When you create a job, you can either specify a job template or specify the transcoding settings individually.',
+        ),
+      ),
+    ]),
+  ),
+  Priority: v.optional(
+    v.intersect([
+      IntegerMinNegative50Max50Schema,
+      v.pipe(
+        v.any(),
+        v.description(
+          "Optional. Specify the relative priority for this job. In any given queue, the service begins processing the job with the highest value first. When more than one job has the same priority, the service begins processing the job that you submitted first. If you don't specify a priority, the service uses the default value 0.",
+        ),
+      ),
+    ]),
+  ),
+  Queue: v.optional(
+    v.intersect([
+      StringSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          "Optional. When you create a job, you can specify a queue to send it to. If you don't specify, the job will go to the default queue. For more about queues, see the User Guide topic at https://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html.",
+        ),
+      ),
+    ]),
+  ),
+  Role: v.intersect([
+    StringSchema,
+    v.pipe(
+      v.any(),
+      v.description(
+        'Required. The IAM role you use for creating this job. For details about permissions, see the User Guide topic at the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/iam-role.html.',
+      ),
+    ),
+  ]),
+  Settings: v.intersect([
+    JobSettingsSchema,
+    v.pipe(v.any(), v.description('JobSettings contains all the transcode settings for a job.')),
+  ]),
+  SimulateReservedQueue: v.optional(
+    v.intersect([
+      SimulateReservedQueueSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Optional. Enable this setting when you run a test job to estimate how many reserved transcoding slots (RTS) you need. When this is enabled, MediaConvert runs your job from an on-demand queue with similar performance to what you will see with one RTS in a reserved queue. This setting is disabled by default.',
+        ),
+      ),
+    ]),
+  ),
+  StatusUpdateInterval: v.optional(
+    v.intersect([
+      StatusUpdateIntervalSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Optional. Specify how often MediaConvert sends STATUS_UPDATE events to Amazon CloudWatch Events. Set the interval, in seconds, between status updates. MediaConvert sends an update at this interval from the time the service begins processing your job to the time it completes the transcode or encounters an error.',
+        ),
+      ),
+    ]),
+  ),
+  Tags: v.optional(
+    v.intersect([
+      MapOfStringSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Optional. The tags that you want to add to the resource. You can tag resources with a key-value pair or with only a key.  Use standard AWS tags on your job for automatic integration with AWS services and for custom integrations and workflows.',
+        ),
+      ),
+    ]),
+  ),
+  UserMetadata: v.optional(
+    v.intersect([
+      MapOfStringSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Optional. User-defined metadata that you want to associate with an MediaConvert job. You specify metadata in key/value pairs.  Use only for existing integrations or workflows that rely on job metadata tags. Otherwise, we recommend that you use standard AWS tags.',
+        ),
+      ),
+    ]),
+  ),
+})
+
+export type CreateJobRequestSchema = v.InferOutput<typeof CreateJobRequestSchema>
+
+export const CreateJobTemplateRequestSchema = v.object({
+  AccelerationSettings: v.optional(
+    v.intersect([
+      AccelerationSettingsSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Accelerated transcoding can significantly speed up jobs with long, visually complex content. Outputs that use this feature incur pro-tier pricing. For information about feature limitations, see the AWS Elemental MediaConvert User Guide.',
+        ),
+      ),
+    ]),
+  ),
+  Category: v.optional(
+    v.intersect([
+      StringSchema,
+      v.pipe(v.any(), v.description('Optional. A category for the job template you are creating')),
+    ]),
+  ),
+  Description: v.optional(
+    v.intersect([
+      StringSchema,
+      v.pipe(
+        v.any(),
+        v.description('Optional. A description of the job template you are creating.'),
+      ),
+    ]),
+  ),
+  HopDestinations: v.optional(
+    v.intersect([
+      ListOfHopDestinationSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Optional. Use queue hopping to avoid overly long waits in the backlog of the queue that you submit your job to. Specify an alternate queue and the maximum time that your job will wait in the initial queue before hopping. For more information about this feature, see the AWS Elemental MediaConvert User Guide.',
+        ),
+      ),
+    ]),
+  ),
+  Name: v.intersect([
+    StringSchema,
+    v.pipe(v.any(), v.description('The name of the job template you are creating.')),
+  ]),
+  Priority: v.optional(
+    v.intersect([
+      IntegerMinNegative50Max50Schema,
+      v.pipe(
+        v.any(),
+        v.description(
+          "Specify the relative priority for this job. In any given queue, the service begins processing the job with the highest value first. When more than one job has the same priority, the service begins processing the job that you submitted first. If you don't specify a priority, the service uses the default value 0.",
+        ),
+      ),
+    ]),
+  ),
+  Queue: v.optional(
+    v.intersect([
+      StringSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          "Optional. The queue that jobs created from this template are assigned to. If you don't specify this, jobs will go to the default queue.",
+        ),
+      ),
+    ]),
+  ),
+  Settings: v.intersect([
+    JobTemplateSettingsSchema,
+    v.pipe(
+      v.any(),
+      v.description(
+        'JobTemplateSettings contains all the transcode settings saved in the template that will be applied to jobs created from it.',
+      ),
+    ),
+  ]),
+  StatusUpdateInterval: v.optional(
+    v.intersect([
+      StatusUpdateIntervalSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Specify how often MediaConvert sends STATUS_UPDATE events to Amazon CloudWatch Events. Set the interval, in seconds, between status updates. MediaConvert sends an update at this interval from the time the service begins processing your job to the time it completes the transcode or encounters an error.',
+        ),
+      ),
+    ]),
+  ),
+  Tags: v.optional(
+    v.intersect([
+      MapOfStringSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'The tags that you want to add to the resource. You can tag resources with a key-value pair or with only a key.',
+        ),
+      ),
+    ]),
+  ),
+})
+
+export type CreateJobTemplateRequestSchema = v.InferOutput<typeof CreateJobTemplateRequestSchema>
+
+export const CreatePresetRequestSchema = v.object({
+  Category: v.optional(
+    v.intersect([
+      StringSchema,
+      v.pipe(v.any(), v.description('Optional. A category for the preset you are creating.')),
+    ]),
+  ),
+  Description: v.optional(
+    v.intersect([
+      StringSchema,
+      v.pipe(v.any(), v.description('Optional. A description of the preset you are creating.')),
+    ]),
+  ),
+  Name: v.intersect([
+    StringSchema,
+    v.pipe(v.any(), v.description('The name of the preset you are creating.')),
+  ]),
+  Settings: v.intersect([
+    PresetSettingsSchema,
+    v.pipe(v.any(), v.description('Settings for preset')),
+  ]),
+  Tags: v.optional(
+    v.intersect([
+      MapOfStringSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'The tags that you want to add to the resource. You can tag resources with a key-value pair or with only a key.',
+        ),
+      ),
+    ]),
+  ),
+})
+
+export type CreatePresetRequestSchema = v.InferOutput<typeof CreatePresetRequestSchema>
+
+export const ReservationPlanSettingsSchema = v.pipe(
+  v.object({
+    Commitment: v.intersect([
+      CommitmentSchema,
+      v.pipe(
+        v.any(),
+        v.description('The length of the term of your reserved queue pricing plan commitment.'),
+      ),
+    ]),
+    RenewalType: v.intersect([
+      RenewalTypeSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Specifies whether the term of your reserved queue pricing plan is automatically extended (AUTO_RENEW) or expires (EXPIRE) at the end of the term. When your term is auto renewed, you extend your commitment by 12 months from the auto renew date. You can cancel this commitment.',
+        ),
+      ),
+    ]),
+    ReservedSlots: v.intersect([
+      IntegerSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          "Specifies the number of reserved transcode slots (RTS) for this queue. The number of RTS determines how many jobs the queue can process in parallel; each RTS can process one job at a time. You can't decrease the number of RTS in your reserved queue. You can increase the number of RTS by extending your existing commitment with a new 12-month commitment for the larger number. The new commitment begins when you purchase the additional capacity. You can't cancel your commitment or revert to your original commitment after you increase the capacity.",
+        ),
+      ),
+    ]),
+  }),
+  v.description(
+    'Details about the pricing plan for your reserved queue. Required for reserved queues and not applicable to on-demand queues.',
+  ),
+)
+
+export type ReservationPlanSettingsSchema = v.InferOutput<typeof ReservationPlanSettingsSchema>
+
+export const CreateQueueRequestSchema = v.object({
+  Description: v.optional(
+    v.intersect([
+      StringSchema,
+      v.pipe(v.any(), v.description('Optional. A description of the queue that you are creating.')),
+    ]),
+  ),
+  Name: v.intersect([
+    StringSchema,
+    v.pipe(v.any(), v.description('The name of the queue that you are creating.')),
+  ]),
+  PricingPlan: v.optional(
+    v.intersect([
+      PricingPlanSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Specifies whether the pricing plan for the queue is on-demand or reserved. For on-demand, you pay per minute, billed in increments of .01 minute. For reserved, you pay for the transcoding capacity of the entire queue, regardless of how much or how little you use it. Reserved pricing requires a 12-month commitment. When you use the API to create a queue, the default is on-demand.',
+        ),
+      ),
+    ]),
+  ),
+  ReservationPlanSettings: v.optional(
+    v.intersect([
+      ReservationPlanSettingsSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Details about the pricing plan for your reserved queue. Required for reserved queues and not applicable to on-demand queues.',
+        ),
+      ),
+    ]),
+  ),
+  Status: v.optional(
+    v.intersect([
+      QueueStatusSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          "Initial state of the queue. If you create a paused queue, then jobs in that queue won't begin.",
+        ),
+      ),
+    ]),
+  ),
+  Tags: v.optional(
+    v.intersect([
+      MapOfStringSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'The tags that you want to add to the resource. You can tag resources with a key-value pair or with only a key.',
+        ),
+      ),
+    ]),
+  ),
+})
+
+export type CreateQueueRequestSchema = v.InferOutput<typeof CreateQueueRequestSchema>
+
+export const DeleteJobTemplateRequestSchema = v.partial(v.object({}))
+
+export type DeleteJobTemplateRequestSchema = v.InferOutput<typeof DeleteJobTemplateRequestSchema>
+
+export const DeletePolicyRequestSchema = v.partial(v.object({}))
+
+export type DeletePolicyRequestSchema = v.InferOutput<typeof DeletePolicyRequestSchema>
+
+export const DeletePresetRequestSchema = v.partial(v.object({}))
+
+export type DeletePresetRequestSchema = v.InferOutput<typeof DeletePresetRequestSchema>
+
+export const DeleteQueueRequestSchema = v.partial(v.object({}))
+
+export type DeleteQueueRequestSchema = v.InferOutput<typeof DeleteQueueRequestSchema>
+
+export const DescribeEndpointsModeSchema = v.pipe(
+  v.picklist(['DEFAULT', 'GET_ONLY']),
+  v.description(
+    "Optional field, defaults to DEFAULT. Specify DEFAULT for this operation to return your endpoints if any exist, or to create an endpoint for you and return it if one doesn't already exist. Specify GET_ONLY to return your endpoints if any exist, or an empty list if none exist.",
+  ),
+)
+
+export type DescribeEndpointsModeSchema = v.InferOutput<typeof DescribeEndpointsModeSchema>
+
+export const DescribeEndpointsRequestSchema = v.pipe(
+  v.partial(
+    v.object({
+      MaxResults: v.intersect([
+        IntegerSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Optional. Max number of endpoints, up to twenty, that will be returned at one time.',
+          ),
+        ),
+      ]),
+      Mode: v.intersect([
+        DescribeEndpointsModeSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            "Optional field, defaults to DEFAULT. Specify DEFAULT for this operation to return your endpoints if any exist, or to create an endpoint for you and return it if one doesn't already exist. Specify GET_ONLY to return your endpoints if any exist, or an empty list if none exist.",
+          ),
+        ),
+      ]),
+      NextToken: v.intersect([
+        StringSchema,
+        v.pipe(
+          v.any(),
+          v.description(
+            'Use this string, provided with the response to a previous request, to request the next batch of endpoints.',
+          ),
+        ),
+      ]),
+    }),
+  ),
+  v.description('DescribeEndpointsRequest'),
+)
+
+export type DescribeEndpointsRequestSchema = v.InferOutput<typeof DescribeEndpointsRequestSchema>
+
+export const DisassociateCertificateRequestSchema = v.partial(v.object({}))
+
+export type DisassociateCertificateRequestSchema = v.InferOutput<
+  typeof DisassociateCertificateRequestSchema
+>
+
+export const GetJobRequestSchema = v.partial(v.object({}))
+
+export type GetJobRequestSchema = v.InferOutput<typeof GetJobRequestSchema>
+
+export const GetJobTemplateRequestSchema = v.partial(v.object({}))
+
+export type GetJobTemplateRequestSchema = v.InferOutput<typeof GetJobTemplateRequestSchema>
+
+export const GetPolicyRequestSchema = v.partial(v.object({}))
+
+export type GetPolicyRequestSchema = v.InferOutput<typeof GetPolicyRequestSchema>
+
+export const GetPresetRequestSchema = v.partial(v.object({}))
+
+export type GetPresetRequestSchema = v.InferOutput<typeof GetPresetRequestSchema>
+
+export const GetQueueRequestSchema = v.partial(v.object({}))
+
+export type GetQueueRequestSchema = v.InferOutput<typeof GetQueueRequestSchema>
+
+export const JobTemplateListBySchema = v.pipe(
+  v.picklist(['NAME', 'CREATION_DATE', 'SYSTEM']),
+  v.description(
+    "Optional. When you request a list of job templates, you can choose to list them alphabetically by NAME or chronologically by CREATION_DATE. If you don't specify, the service will list them by name.",
+  ),
+)
+
+export type JobTemplateListBySchema = v.InferOutput<typeof JobTemplateListBySchema>
+
+export const IntegerMin1Max20Schema = v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(20))
+
+export type IntegerMin1Max20Schema = v.InferOutput<typeof IntegerMin1Max20Schema>
+
+export const OrderSchema = v.pipe(
+  v.picklist(['ASCENDING', 'DESCENDING']),
+  v.description(
+    'Optional. When you request lists of resources, you can specify whether they are sorted in ASCENDING or DESCENDING order. Default varies by resource.',
+  ),
+)
+
+export type OrderSchema = v.InferOutput<typeof OrderSchema>
+
+export const ListJobTemplatesRequestSchema = v.partial(v.object({}))
+
+export type ListJobTemplatesRequestSchema = v.InferOutput<typeof ListJobTemplatesRequestSchema>
+
+export const ListJobsRequestSchema = v.partial(v.object({}))
+
+export type ListJobsRequestSchema = v.InferOutput<typeof ListJobsRequestSchema>
+
+export const PresetListBySchema = v.pipe(
+  v.picklist(['NAME', 'CREATION_DATE', 'SYSTEM']),
+  v.description(
+    "Optional. When you request a list of presets, you can choose to list them alphabetically by NAME or chronologically by CREATION_DATE. If you don't specify, the service will list them by name.",
+  ),
+)
+
+export type PresetListBySchema = v.InferOutput<typeof PresetListBySchema>
+
+export const ListPresetsRequestSchema = v.partial(v.object({}))
+
+export type ListPresetsRequestSchema = v.InferOutput<typeof ListPresetsRequestSchema>
+
+export const QueueListBySchema = v.pipe(
+  v.picklist(['NAME', 'CREATION_DATE']),
+  v.description(
+    "Optional. When you request a list of queues, you can choose to list them alphabetically by NAME or chronologically by CREATION_DATE. If you don't specify, the service will list them by creation date.",
+  ),
+)
+
+export type QueueListBySchema = v.InferOutput<typeof QueueListBySchema>
+
+export const ListQueuesRequestSchema = v.partial(v.object({}))
+
+export type ListQueuesRequestSchema = v.InferOutput<typeof ListQueuesRequestSchema>
+
+export const ListTagsForResourceRequestSchema = v.partial(v.object({}))
+
+export type ListTagsForResourceRequestSchema = v.InferOutput<
+  typeof ListTagsForResourceRequestSchema
+>
+
+export const PutPolicyRequestSchema = v.object({
+  Policy: v.intersect([
+    PolicySchema,
+    v.pipe(
+      v.any(),
+      v.description(
+        'A policy configures behavior that you allow or disallow for your account. For information about MediaConvert policies, see the user guide at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html',
+      ),
+    ),
+  ]),
+})
+
+export type PutPolicyRequestSchema = v.InferOutput<typeof PutPolicyRequestSchema>
+
+export const TagResourceRequestSchema = v.object({
+  Arn: v.intersect([
+    StringSchema,
+    v.pipe(
+      v.any(),
+      v.description(
+        'The Amazon Resource Name (ARN) of the resource that you want to tag. To get the ARN, send a GET request with the resource name.',
+      ),
+    ),
+  ]),
+  Tags: v.intersect([
+    MapOfStringSchema,
+    v.pipe(
+      v.any(),
+      v.description(
+        'The tags that you want to add to the resource. You can tag resources with a key-value pair or with only a key.',
+      ),
+    ),
+  ]),
+})
+
+export type TagResourceRequestSchema = v.InferOutput<typeof TagResourceRequestSchema>
+
+export const UntagResourceRequestSchema = v.partial(
+  v.object({
+    TagKeys: v.intersect([
+      ListOfStringSchema,
+      v.pipe(
+        v.any(),
+        v.description('The keys of the tags that you want to remove from the resource.'),
+      ),
+    ]),
+  }),
+)
+
+export type UntagResourceRequestSchema = v.InferOutput<typeof UntagResourceRequestSchema>
+
+export const UpdateJobTemplateRequestSchema = v.partial(
+  v.object({
+    AccelerationSettings: v.intersect([
+      AccelerationSettingsSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Accelerated transcoding can significantly speed up jobs with long, visually complex content. Outputs that use this feature incur pro-tier pricing. For information about feature limitations, see the AWS Elemental MediaConvert User Guide.',
+        ),
+      ),
+    ]),
+    Category: v.intersect([
+      StringSchema,
+      v.pipe(
+        v.any(),
+        v.description('The new category for the job template, if you are changing it.'),
+      ),
+    ]),
+    Description: v.intersect([
+      StringSchema,
+      v.pipe(
+        v.any(),
+        v.description('The new description for the job template, if you are changing it.'),
+      ),
+    ]),
+    HopDestinations: v.intersect([
+      ListOfHopDestinationSchema,
+      v.pipe(v.any(), v.description('Optional list of hop destinations.')),
+    ]),
+    Priority: v.intersect([
+      IntegerMinNegative50Max50Schema,
+      v.pipe(
+        v.any(),
+        v.description(
+          "Specify the relative priority for this job. In any given queue, the service begins processing the job with the highest value first. When more than one job has the same priority, the service begins processing the job that you submitted first. If you don't specify a priority, the service uses the default value 0.",
+        ),
+      ),
+    ]),
+    Queue: v.intersect([
+      StringSchema,
+      v.pipe(v.any(), v.description('The new queue for the job template, if you are changing it.')),
+    ]),
+    Settings: v.intersect([
+      JobTemplateSettingsSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'JobTemplateSettings contains all the transcode settings saved in the template that will be applied to jobs created from it.',
+        ),
+      ),
+    ]),
+    StatusUpdateInterval: v.intersect([
+      StatusUpdateIntervalSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          'Specify how often MediaConvert sends STATUS_UPDATE events to Amazon CloudWatch Events. Set the interval, in seconds, between status updates. MediaConvert sends an update at this interval from the time the service begins processing your job to the time it completes the transcode or encounters an error.',
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type UpdateJobTemplateRequestSchema = v.InferOutput<typeof UpdateJobTemplateRequestSchema>
+
+export const UpdatePresetRequestSchema = v.partial(
+  v.object({
+    Category: v.intersect([
+      StringSchema,
+      v.pipe(v.any(), v.description('The new category for the preset, if you are changing it.')),
+    ]),
+    Description: v.intersect([
+      StringSchema,
+      v.pipe(v.any(), v.description('The new description for the preset, if you are changing it.')),
+    ]),
+    Settings: v.intersect([
+      PresetSettingsSchema,
+      v.pipe(v.any(), v.description('Settings for preset')),
+    ]),
+  }),
+)
+
+export type UpdatePresetRequestSchema = v.InferOutput<typeof UpdatePresetRequestSchema>
+
+export const UpdateQueueRequestSchema = v.partial(
+  v.object({
+    Description: v.intersect([
+      StringSchema,
+      v.pipe(v.any(), v.description('The new description for the queue, if you are changing it.')),
+    ]),
+    ReservationPlanSettings: v.intersect([
+      ReservationPlanSettingsSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          "The new details of your pricing plan for your reserved queue. When you set up a new pricing plan to replace an expired one, you enter into another 12-month commitment. When you add capacity to your queue by increasing the number of RTS, you extend the term of your commitment to 12 months from when you add capacity. After you make these commitments, you can't cancel them.",
+        ),
+      ),
+    ]),
+    Status: v.intersect([
+      QueueStatusSchema,
+      v.pipe(
+        v.any(),
+        v.description(
+          "Pause or activate a queue by changing its status between ACTIVE and PAUSED. If you pause a queue, jobs in that queue won't begin. Jobs that are running when you pause the queue continue to run until they finish or result in an error.",
+        ),
+      ),
+    ]),
+  }),
+)
+
+export type UpdateQueueRequestSchema = v.InferOutput<typeof UpdateQueueRequestSchema>

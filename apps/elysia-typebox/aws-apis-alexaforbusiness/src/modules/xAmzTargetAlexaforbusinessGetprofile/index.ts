@@ -1,0 +1,60 @@
+import { Elysia } from 'elysia'
+import {
+  AddressSchema,
+  ArnSchema,
+  BooleanSchema,
+  DeviceLocaleSchema,
+  DistanceUnitSchema,
+  EndOfMeetingReminderSchema,
+  EndOfMeetingReminderMinutesListSchema,
+  EndOfMeetingReminderTypeSchema,
+  GetProfileRequestSchema,
+  GetProfileResponseSchema,
+  InstantBookingSchema,
+  MaxVolumeLimitSchema,
+  MeetingRoomConfigurationSchema,
+  MinutesSchema,
+  NotFoundExceptionSchema,
+  ProfileSchema,
+  ProfileNameSchema,
+  RequireCheckInSchema,
+  TemperatureUnitSchema,
+  TimezoneSchema,
+  WakeWordSchema,
+} from '../../components/schemas'
+import { XAmzTargetAlexaforbusinessGetprofileModel } from './model'
+
+export const xAmzTargetAlexaforbusinessGetprofile = new Elysia()
+  .model({
+    Address: AddressSchema,
+    Arn: ArnSchema,
+    Boolean: BooleanSchema,
+    DeviceLocale: DeviceLocaleSchema,
+    DistanceUnit: DistanceUnitSchema,
+    EndOfMeetingReminder: EndOfMeetingReminderSchema,
+    EndOfMeetingReminderMinutesList: EndOfMeetingReminderMinutesListSchema,
+    EndOfMeetingReminderType: EndOfMeetingReminderTypeSchema,
+    GetProfileRequest: GetProfileRequestSchema,
+    GetProfileResponse: GetProfileResponseSchema,
+    InstantBooking: InstantBookingSchema,
+    MaxVolumeLimit: MaxVolumeLimitSchema,
+    MeetingRoomConfiguration: MeetingRoomConfigurationSchema,
+    Minutes: MinutesSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    Profile: ProfileSchema,
+    ProfileName: ProfileNameSchema,
+    RequireCheckIn: RequireCheckInSchema,
+    TemperatureUnit: TemperatureUnitSchema,
+    Timezone: TimezoneSchema,
+    WakeWord: WakeWordSchema,
+  })
+  .post('/#X-Amz-Target=AlexaForBusiness.GetProfile', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAlexaforbusinessGetprofileModel.GetProfileHeaders,
+    body: 'GetProfileRequest',
+    response: { 200: 'GetProfileResponse', 480: 'NotFoundException' },
+    detail: {
+      tags: [],
+      description: 'Gets the details of a room profile by profile ARN.',
+      operationId: 'GetProfile',
+    },
+  })

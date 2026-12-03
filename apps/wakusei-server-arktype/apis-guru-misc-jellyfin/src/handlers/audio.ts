@@ -1,0 +1,2429 @@
+import { os } from '@orpc/server'
+import { type } from 'arktype'
+import { EncodingContextSchema, SubtitleDeliveryMethodSchema } from '../components'
+
+export const getAudioItemIdHlsSegmentIdStreamAac = os
+  .route({
+    method: 'GET',
+    path: '/Audio/{itemId}/hls/{segmentId}/stream.aac',
+    tags: ['HlsSegment'],
+    summary: 'Gets the specified audio segment for an audio item.',
+    successDescription: 'Hls audio segment returned.',
+  })
+  .input(
+    type({
+      itemId: type('string').describe('The item id.'),
+      segmentId: type('string').describe('The segment id.'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getAudioItemIdHlsSegmentIdStreamMp3 = os
+  .route({
+    method: 'GET',
+    path: '/Audio/{itemId}/hls/{segmentId}/stream.mp3',
+    tags: ['HlsSegment'],
+    summary: 'Gets the specified audio segment for an audio item.',
+    successDescription: 'Hls audio segment returned.',
+  })
+  .input(
+    type({
+      itemId: type('string').describe('The item id.'),
+      segmentId: type('string').describe('The segment id.'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getAudioItemIdHls1PlaylistIdSegmentIdContainer = os
+  .route({
+    method: 'GET',
+    path: '/Audio/{itemId}/hls1/{playlistId}/{segmentId}.{container}',
+    tags: ['DynamicHls'],
+    summary: 'Gets a video stream using HTTP live streaming.',
+    successDescription: 'Video stream returned.',
+  })
+  .input(
+    type({
+      itemId: type('string.uuid').describe('The item id.'),
+      playlistId: type('string').describe('The playlist id.'),
+      segmentId: type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= -2147483648 & number.integer <= 2147483647')
+        .describe('The segment id.'),
+      container: type('string').describe(
+        'The video container. Possible values are: ts, webm, asf, wmv, ogv, mp4, m4v, mkv, mpeg, mpg, avi, 3gp, wmv, wtv, m2ts, mov, iso, flv.',
+      ),
+      'static?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe(
+            'Optional. If true, the original file will be streamed statically without any encoding. Use either no url extension or the original file extension. true/false.',
+          ),
+      ),
+      'params?': type('string | null').describe('The streaming parameters.'),
+      'tag?': type('string | null').describe('The tag.'),
+      'deviceProfileId?': type('string | null').describe(
+        'Optional. The dlna device profile id to utilize.',
+      ),
+      'playSessionId?': type('string | null').describe('The play session id.'),
+      'segmentContainer?': type('string | null').describe('The segment container.'),
+      'segmentLength?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('The segment length.'),
+      ),
+      'minSegments?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('The minimum number of segments.'),
+      ),
+      'mediaSourceId?': type('string | null').describe(
+        'The media version id, if playing an alternate version.',
+      ),
+      'deviceId?': type('string | null').describe(
+        'The device id of the client requesting. Used to stop encoding processes when needed.',
+      ),
+      'audioCodec?': type('string | null').describe(
+        "Optional. Specify a audio codec to encode to, e.g. mp3. If omitted the server will auto-select using the url's extension. Options: aac, mp3, vorbis, wma.",
+      ),
+      'enableAutoStreamCopy?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe(
+            'Whether or not to allow automatic stream copy if requested values match the original source. Defaults to true.',
+          ),
+      ),
+      'allowVideoStreamCopy?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Whether or not to allow copying of the video stream url.'),
+      ),
+      'allowAudioStreamCopy?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Whether or not to allow copying of the audio stream url.'),
+      ),
+      'breakOnNonKeyFrames?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to break on non key frames.'),
+      ),
+      'audioSampleRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. Specify a specific audio sample rate, e.g. 44100.'),
+      ),
+      'maxAudioBitDepth?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum audio bit depth.'),
+      ),
+      'maxStreamingBitrate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum streaming bitrate.'),
+      ),
+      'audioBitRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. Specify an audio bitrate to encode to, e.g. 128000. If omitted this will be left to encoder defaults.',
+          ),
+      ),
+      'audioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. Specify a specific number of audio channels to encode to, e.g. 2.'),
+      ),
+      'maxAudioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. Specify a maximum number of audio channels to encode to, e.g. 2.'),
+      ),
+      'profile?': type('string | null').describe(
+        'Optional. Specify a specific an encoder profile (varies by encoder), e.g. main, baseline, high.',
+      ),
+      'level?': type('string | null').describe(
+        'Optional. Specify a level for the encoder profile (varies by encoder), e.g. 3, 3.1.',
+      ),
+      'framerate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+                ? Number(data)
+                : Number.NaN
+              return Number.isFinite(value) ? value : ctx.error('a number')
+            })
+            .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38)),
+        )
+          .or('null')
+          .describe(
+            'Optional. A specific video framerate to encode to, e.g. 23.976. Generally this should be omitted unless the device has specific requirements.',
+          ),
+      ),
+      'maxFramerate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+                ? Number(data)
+                : Number.NaN
+              return Number.isFinite(value) ? value : ctx.error('a number')
+            })
+            .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38)),
+        )
+          .or('null')
+          .describe(
+            'Optional. A specific maximum video framerate to encode to, e.g. 23.976. Generally this should be omitted unless the device has specific requirements.',
+          ),
+      ),
+      'copyTimestamps?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe(
+            'Whether or not to copy timestamps when transcoding with an offset. Defaults to false.',
+          ),
+      ),
+      'startTimeTicks?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            ),
+        )
+          .or('null')
+          .describe('Optional. Specify a starting offset, in ticks. 1 tick = 10000 ms.'),
+      ),
+      'width?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The fixed horizontal resolution of the encoded video.'),
+      ),
+      'height?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The fixed vertical resolution of the encoded video.'),
+      ),
+      'videoBitRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. Specify a video bitrate to encode to, e.g. 500000. If omitted this will be left to encoder defaults.',
+          ),
+      ),
+      'subtitleStreamIndex?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. The index of the subtitle stream to use. If omitted no subtitles will be used.',
+          ),
+      ),
+      'subtitleMethod?': SubtitleDeliveryMethodSchema,
+      'maxRefFrames?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional.'),
+      ),
+      'maxVideoBitDepth?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum video bit depth.'),
+      ),
+      'requireAvc?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to require avc.'),
+      ),
+      'deInterlace?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to deinterlace the video.'),
+      ),
+      'requireNonAnamorphic?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to require a non anamorphic stream.'),
+      ),
+      'transcodingMaxAudioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum number of audio channels to transcode.'),
+      ),
+      'cpuCoreLimit?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The limit of how many cpu cores to use.'),
+      ),
+      'liveStreamId?': type('string | null').describe('The live stream id.'),
+      'enableMpegtsM2TsMode?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to enable the MpegtsM2Ts mode.'),
+      ),
+      'videoCodec?': type('string | null').describe(
+        "Optional. Specify a video codec to encode to, e.g. h264. If omitted the server will auto-select using the url's extension. Options: h265, h264, mpeg4, theora, vpx, wmv.",
+      ),
+      'subtitleCodec?': type('string | null').describe(
+        'Optional. Specify a subtitle codec to encode to.',
+      ),
+      'transcodeReasons?': type('string | null').describe('Optional. The transcoding reason.'),
+      'audioStreamIndex?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. The index of the audio stream to use. If omitted the first audio stream will be used.',
+          ),
+      ),
+      'videoStreamIndex?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. The index of the video stream to use. If omitted the first video stream will be used.',
+          ),
+      ),
+      'context?': EncodingContextSchema,
+      'streamOptions?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({ '[string]': 'string' }))
+          .or('null')
+          .describe('Optional. The streaming options.'),
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getAudioItemIdMainM3u8 = os
+  .route({
+    method: 'GET',
+    path: '/Audio/{itemId}/main.m3u8',
+    tags: ['DynamicHls'],
+    summary: 'Gets an audio stream using HTTP live streaming.',
+    successDescription: 'Audio stream returned.',
+  })
+  .input(
+    type({
+      itemId: type('string.uuid').describe('The item id.'),
+      'static?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe(
+            'Optional. If true, the original file will be streamed statically without any encoding. Use either no url extension or the original file extension. true/false.',
+          ),
+      ),
+      'params?': type('string | null').describe('The streaming parameters.'),
+      'tag?': type('string | null').describe('The tag.'),
+      'deviceProfileId?': type('string | null').describe(
+        'Optional. The dlna device profile id to utilize.',
+      ),
+      'playSessionId?': type('string | null').describe('The play session id.'),
+      'segmentContainer?': type('string | null').describe('The segment container.'),
+      'segmentLength?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('The segment length.'),
+      ),
+      'minSegments?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('The minimum number of segments.'),
+      ),
+      'mediaSourceId?': type('string | null').describe(
+        'The media version id, if playing an alternate version.',
+      ),
+      'deviceId?': type('string | null').describe(
+        'The device id of the client requesting. Used to stop encoding processes when needed.',
+      ),
+      'audioCodec?': type('string | null').describe(
+        "Optional. Specify a audio codec to encode to, e.g. mp3. If omitted the server will auto-select using the url's extension. Options: aac, mp3, vorbis, wma.",
+      ),
+      'enableAutoStreamCopy?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe(
+            'Whether or not to allow automatic stream copy if requested values match the original source. Defaults to true.',
+          ),
+      ),
+      'allowVideoStreamCopy?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Whether or not to allow copying of the video stream url.'),
+      ),
+      'allowAudioStreamCopy?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Whether or not to allow copying of the audio stream url.'),
+      ),
+      'breakOnNonKeyFrames?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to break on non key frames.'),
+      ),
+      'audioSampleRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. Specify a specific audio sample rate, e.g. 44100.'),
+      ),
+      'maxAudioBitDepth?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum audio bit depth.'),
+      ),
+      'maxStreamingBitrate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum streaming bitrate.'),
+      ),
+      'audioBitRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. Specify an audio bitrate to encode to, e.g. 128000. If omitted this will be left to encoder defaults.',
+          ),
+      ),
+      'audioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. Specify a specific number of audio channels to encode to, e.g. 2.'),
+      ),
+      'maxAudioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. Specify a maximum number of audio channels to encode to, e.g. 2.'),
+      ),
+      'profile?': type('string | null').describe(
+        'Optional. Specify a specific an encoder profile (varies by encoder), e.g. main, baseline, high.',
+      ),
+      'level?': type('string | null').describe(
+        'Optional. Specify a level for the encoder profile (varies by encoder), e.g. 3, 3.1.',
+      ),
+      'framerate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+                ? Number(data)
+                : Number.NaN
+              return Number.isFinite(value) ? value : ctx.error('a number')
+            })
+            .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38)),
+        )
+          .or('null')
+          .describe(
+            'Optional. A specific video framerate to encode to, e.g. 23.976. Generally this should be omitted unless the device has specific requirements.',
+          ),
+      ),
+      'maxFramerate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+                ? Number(data)
+                : Number.NaN
+              return Number.isFinite(value) ? value : ctx.error('a number')
+            })
+            .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38)),
+        )
+          .or('null')
+          .describe(
+            'Optional. A specific maximum video framerate to encode to, e.g. 23.976. Generally this should be omitted unless the device has specific requirements.',
+          ),
+      ),
+      'copyTimestamps?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe(
+            'Whether or not to copy timestamps when transcoding with an offset. Defaults to false.',
+          ),
+      ),
+      'startTimeTicks?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            ),
+        )
+          .or('null')
+          .describe('Optional. Specify a starting offset, in ticks. 1 tick = 10000 ms.'),
+      ),
+      'width?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The fixed horizontal resolution of the encoded video.'),
+      ),
+      'height?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The fixed vertical resolution of the encoded video.'),
+      ),
+      'videoBitRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. Specify a video bitrate to encode to, e.g. 500000. If omitted this will be left to encoder defaults.',
+          ),
+      ),
+      'subtitleStreamIndex?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. The index of the subtitle stream to use. If omitted no subtitles will be used.',
+          ),
+      ),
+      'subtitleMethod?': SubtitleDeliveryMethodSchema,
+      'maxRefFrames?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional.'),
+      ),
+      'maxVideoBitDepth?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum video bit depth.'),
+      ),
+      'requireAvc?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to require avc.'),
+      ),
+      'deInterlace?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to deinterlace the video.'),
+      ),
+      'requireNonAnamorphic?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to require a non anamorphic stream.'),
+      ),
+      'transcodingMaxAudioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum number of audio channels to transcode.'),
+      ),
+      'cpuCoreLimit?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The limit of how many cpu cores to use.'),
+      ),
+      'liveStreamId?': type('string | null').describe('The live stream id.'),
+      'enableMpegtsM2TsMode?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to enable the MpegtsM2Ts mode.'),
+      ),
+      'videoCodec?': type('string | null').describe(
+        "Optional. Specify a video codec to encode to, e.g. h264. If omitted the server will auto-select using the url's extension. Options: h265, h264, mpeg4, theora, vpx, wmv.",
+      ),
+      'subtitleCodec?': type('string | null').describe(
+        'Optional. Specify a subtitle codec to encode to.',
+      ),
+      'transcodeReasons?': type('string | null').describe('Optional. The transcoding reason.'),
+      'audioStreamIndex?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. The index of the audio stream to use. If omitted the first audio stream will be used.',
+          ),
+      ),
+      'videoStreamIndex?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. The index of the video stream to use. If omitted the first video stream will be used.',
+          ),
+      ),
+      'context?': EncodingContextSchema,
+      'streamOptions?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({ '[string]': 'string' }))
+          .or('null')
+          .describe('Optional. The streaming options.'),
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getAudioItemIdMasterM3u8 = os
+  .route({
+    method: 'GET',
+    path: '/Audio/{itemId}/master.m3u8',
+    tags: ['DynamicHls'],
+    summary: 'Gets an audio hls playlist stream.',
+    successDescription: 'Audio stream returned.',
+  })
+  .input(
+    type({
+      itemId: type('string.uuid').describe('The item id.'),
+      'static?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe(
+            'Optional. If true, the original file will be streamed statically without any encoding. Use either no url extension or the original file extension. true/false.',
+          ),
+      ),
+      'params?': type('string | null').describe('The streaming parameters.'),
+      'tag?': type('string | null').describe('The tag.'),
+      'deviceProfileId?': type('string | null').describe(
+        'Optional. The dlna device profile id to utilize.',
+      ),
+      'playSessionId?': type('string | null').describe('The play session id.'),
+      'segmentContainer?': type('string | null').describe('The segment container.'),
+      'segmentLength?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('The segment length.'),
+      ),
+      'minSegments?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('The minimum number of segments.'),
+      ),
+      mediaSourceId: type('string').describe(
+        'The media version id, if playing an alternate version.',
+      ),
+      'deviceId?': type('string | null').describe(
+        'The device id of the client requesting. Used to stop encoding processes when needed.',
+      ),
+      'audioCodec?': type('string | null').describe(
+        "Optional. Specify a audio codec to encode to, e.g. mp3. If omitted the server will auto-select using the url's extension. Options: aac, mp3, vorbis, wma.",
+      ),
+      'enableAutoStreamCopy?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe(
+            'Whether or not to allow automatic stream copy if requested values match the original source. Defaults to true.',
+          ),
+      ),
+      'allowVideoStreamCopy?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Whether or not to allow copying of the video stream url.'),
+      ),
+      'allowAudioStreamCopy?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Whether or not to allow copying of the audio stream url.'),
+      ),
+      'breakOnNonKeyFrames?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to break on non key frames.'),
+      ),
+      'audioSampleRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. Specify a specific audio sample rate, e.g. 44100.'),
+      ),
+      'maxAudioBitDepth?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum audio bit depth.'),
+      ),
+      'maxStreamingBitrate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum streaming bitrate.'),
+      ),
+      'audioBitRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. Specify an audio bitrate to encode to, e.g. 128000. If omitted this will be left to encoder defaults.',
+          ),
+      ),
+      'audioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. Specify a specific number of audio channels to encode to, e.g. 2.'),
+      ),
+      'maxAudioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. Specify a maximum number of audio channels to encode to, e.g. 2.'),
+      ),
+      'profile?': type('string | null').describe(
+        'Optional. Specify a specific an encoder profile (varies by encoder), e.g. main, baseline, high.',
+      ),
+      'level?': type('string | null').describe(
+        'Optional. Specify a level for the encoder profile (varies by encoder), e.g. 3, 3.1.',
+      ),
+      'framerate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+                ? Number(data)
+                : Number.NaN
+              return Number.isFinite(value) ? value : ctx.error('a number')
+            })
+            .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38)),
+        )
+          .or('null')
+          .describe(
+            'Optional. A specific video framerate to encode to, e.g. 23.976. Generally this should be omitted unless the device has specific requirements.',
+          ),
+      ),
+      'maxFramerate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+                ? Number(data)
+                : Number.NaN
+              return Number.isFinite(value) ? value : ctx.error('a number')
+            })
+            .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38)),
+        )
+          .or('null')
+          .describe(
+            'Optional. A specific maximum video framerate to encode to, e.g. 23.976. Generally this should be omitted unless the device has specific requirements.',
+          ),
+      ),
+      'copyTimestamps?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe(
+            'Whether or not to copy timestamps when transcoding with an offset. Defaults to false.',
+          ),
+      ),
+      'startTimeTicks?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            ),
+        )
+          .or('null')
+          .describe('Optional. Specify a starting offset, in ticks. 1 tick = 10000 ms.'),
+      ),
+      'width?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The fixed horizontal resolution of the encoded video.'),
+      ),
+      'height?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The fixed vertical resolution of the encoded video.'),
+      ),
+      'videoBitRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. Specify a video bitrate to encode to, e.g. 500000. If omitted this will be left to encoder defaults.',
+          ),
+      ),
+      'subtitleStreamIndex?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. The index of the subtitle stream to use. If omitted no subtitles will be used.',
+          ),
+      ),
+      'subtitleMethod?': SubtitleDeliveryMethodSchema,
+      'maxRefFrames?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional.'),
+      ),
+      'maxVideoBitDepth?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum video bit depth.'),
+      ),
+      'requireAvc?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to require avc.'),
+      ),
+      'deInterlace?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to deinterlace the video.'),
+      ),
+      'requireNonAnamorphic?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to require a non anamorphic stream.'),
+      ),
+      'transcodingMaxAudioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum number of audio channels to transcode.'),
+      ),
+      'cpuCoreLimit?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The limit of how many cpu cores to use.'),
+      ),
+      'liveStreamId?': type('string | null').describe('The live stream id.'),
+      'enableMpegtsM2TsMode?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to enable the MpegtsM2Ts mode.'),
+      ),
+      'videoCodec?': type('string | null').describe(
+        "Optional. Specify a video codec to encode to, e.g. h264. If omitted the server will auto-select using the url's extension. Options: h265, h264, mpeg4, theora, vpx, wmv.",
+      ),
+      'subtitleCodec?': type('string | null').describe(
+        'Optional. Specify a subtitle codec to encode to.',
+      ),
+      'transcodeReasons?': type('string | null').describe('Optional. The transcoding reason.'),
+      'audioStreamIndex?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. The index of the audio stream to use. If omitted the first audio stream will be used.',
+          ),
+      ),
+      'videoStreamIndex?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. The index of the video stream to use. If omitted the first video stream will be used.',
+          ),
+      ),
+      'context?': EncodingContextSchema,
+      'streamOptions?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({ '[string]': 'string' }))
+          .or('null')
+          .describe('Optional. The streaming options.'),
+      ),
+      'enableAdaptiveBitrateStreaming?': type(
+        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+      )
+        .pipe((data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data))
+        .describe('Enable adaptive bitrate streaming.'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getAudioItemIdStream = os
+  .route({
+    method: 'GET',
+    path: '/Audio/{itemId}/stream',
+    tags: ['Audio'],
+    summary: 'Gets an audio stream.',
+    successDescription: 'Audio stream returned.',
+  })
+  .input(
+    type({
+      itemId: type('string.uuid').describe('The item id.'),
+      'container?': type('string | null').describe('The audio container.'),
+      'static?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe(
+            'Optional. If true, the original file will be streamed statically without any encoding. Use either no url extension or the original file extension. true/false.',
+          ),
+      ),
+      'params?': type('string | null').describe('The streaming parameters.'),
+      'tag?': type('string | null').describe('The tag.'),
+      'deviceProfileId?': type('string | null').describe(
+        'Optional. The dlna device profile id to utilize.',
+      ),
+      'playSessionId?': type('string | null').describe('The play session id.'),
+      'segmentContainer?': type('string | null').describe('The segment container.'),
+      'segmentLength?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('The segment length.'),
+      ),
+      'minSegments?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('The minimum number of segments.'),
+      ),
+      'mediaSourceId?': type('string | null').describe(
+        'The media version id, if playing an alternate version.',
+      ),
+      'deviceId?': type('string | null').describe(
+        'The device id of the client requesting. Used to stop encoding processes when needed.',
+      ),
+      'audioCodec?': type('string | null').describe(
+        "Optional. Specify a audio codec to encode to, e.g. mp3. If omitted the server will auto-select using the url's extension. Options: aac, mp3, vorbis, wma.",
+      ),
+      'enableAutoStreamCopy?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe(
+            'Whether or not to allow automatic stream copy if requested values match the original source. Defaults to true.',
+          ),
+      ),
+      'allowVideoStreamCopy?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Whether or not to allow copying of the video stream url.'),
+      ),
+      'allowAudioStreamCopy?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Whether or not to allow copying of the audio stream url.'),
+      ),
+      'breakOnNonKeyFrames?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to break on non key frames.'),
+      ),
+      'audioSampleRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. Specify a specific audio sample rate, e.g. 44100.'),
+      ),
+      'maxAudioBitDepth?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum audio bit depth.'),
+      ),
+      'audioBitRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. Specify an audio bitrate to encode to, e.g. 128000. If omitted this will be left to encoder defaults.',
+          ),
+      ),
+      'audioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. Specify a specific number of audio channels to encode to, e.g. 2.'),
+      ),
+      'maxAudioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. Specify a maximum number of audio channels to encode to, e.g. 2.'),
+      ),
+      'profile?': type('string | null').describe(
+        'Optional. Specify a specific an encoder profile (varies by encoder), e.g. main, baseline, high.',
+      ),
+      'level?': type('string | null').describe(
+        'Optional. Specify a level for the encoder profile (varies by encoder), e.g. 3, 3.1.',
+      ),
+      'framerate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+                ? Number(data)
+                : Number.NaN
+              return Number.isFinite(value) ? value : ctx.error('a number')
+            })
+            .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38)),
+        )
+          .or('null')
+          .describe(
+            'Optional. A specific video framerate to encode to, e.g. 23.976. Generally this should be omitted unless the device has specific requirements.',
+          ),
+      ),
+      'maxFramerate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+                ? Number(data)
+                : Number.NaN
+              return Number.isFinite(value) ? value : ctx.error('a number')
+            })
+            .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38)),
+        )
+          .or('null')
+          .describe(
+            'Optional. A specific maximum video framerate to encode to, e.g. 23.976. Generally this should be omitted unless the device has specific requirements.',
+          ),
+      ),
+      'copyTimestamps?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe(
+            'Whether or not to copy timestamps when transcoding with an offset. Defaults to false.',
+          ),
+      ),
+      'startTimeTicks?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            ),
+        )
+          .or('null')
+          .describe('Optional. Specify a starting offset, in ticks. 1 tick = 10000 ms.'),
+      ),
+      'width?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The fixed horizontal resolution of the encoded video.'),
+      ),
+      'height?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The fixed vertical resolution of the encoded video.'),
+      ),
+      'videoBitRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. Specify a video bitrate to encode to, e.g. 500000. If omitted this will be left to encoder defaults.',
+          ),
+      ),
+      'subtitleStreamIndex?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. The index of the subtitle stream to use. If omitted no subtitles will be used.',
+          ),
+      ),
+      'subtitleMethod?': SubtitleDeliveryMethodSchema,
+      'maxRefFrames?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional.'),
+      ),
+      'maxVideoBitDepth?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum video bit depth.'),
+      ),
+      'requireAvc?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to require avc.'),
+      ),
+      'deInterlace?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to deinterlace the video.'),
+      ),
+      'requireNonAnamorphic?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to require a non anamorphic stream.'),
+      ),
+      'transcodingMaxAudioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum number of audio channels to transcode.'),
+      ),
+      'cpuCoreLimit?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The limit of how many cpu cores to use.'),
+      ),
+      'liveStreamId?': type('string | null').describe('The live stream id.'),
+      'enableMpegtsM2TsMode?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to enable the MpegtsM2Ts mode.'),
+      ),
+      'videoCodec?': type('string | null').describe(
+        "Optional. Specify a video codec to encode to, e.g. h264. If omitted the server will auto-select using the url's extension. Options: h265, h264, mpeg4, theora, vpx, wmv.",
+      ),
+      'subtitleCodec?': type('string | null').describe(
+        'Optional. Specify a subtitle codec to encode to.',
+      ),
+      'transcodeReasons?': type('string | null').describe('Optional. The transcoding reason.'),
+      'audioStreamIndex?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. The index of the audio stream to use. If omitted the first audio stream will be used.',
+          ),
+      ),
+      'videoStreamIndex?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. The index of the video stream to use. If omitted the first video stream will be used.',
+          ),
+      ),
+      'context?': EncodingContextSchema,
+      'streamOptions?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({ '[string]': 'string' }))
+          .or('null')
+          .describe('Optional. The streaming options.'),
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getAudioItemIdStreamContainer = os
+  .route({
+    method: 'GET',
+    path: '/Audio/{itemId}/stream.{container}',
+    tags: ['Audio'],
+    summary: 'Gets an audio stream.',
+    successDescription: 'Audio stream returned.',
+  })
+  .input(
+    type({
+      itemId: type('string.uuid').describe('The item id.'),
+      container: type('string').describe('The audio container.'),
+      'static?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe(
+            'Optional. If true, the original file will be streamed statically without any encoding. Use either no url extension or the original file extension. true/false.',
+          ),
+      ),
+      'params?': type('string | null').describe('The streaming parameters.'),
+      'tag?': type('string | null').describe('The tag.'),
+      'deviceProfileId?': type('string | null').describe(
+        'Optional. The dlna device profile id to utilize.',
+      ),
+      'playSessionId?': type('string | null').describe('The play session id.'),
+      'segmentContainer?': type('string | null').describe('The segment container.'),
+      'segmentLength?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('The segment lenght.'),
+      ),
+      'minSegments?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('The minimum number of segments.'),
+      ),
+      'mediaSourceId?': type('string | null').describe(
+        'The media version id, if playing an alternate version.',
+      ),
+      'deviceId?': type('string | null').describe(
+        'The device id of the client requesting. Used to stop encoding processes when needed.',
+      ),
+      'audioCodec?': type('string | null').describe(
+        "Optional. Specify a audio codec to encode to, e.g. mp3. If omitted the server will auto-select using the url's extension. Options: aac, mp3, vorbis, wma.",
+      ),
+      'enableAutoStreamCopy?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe(
+            'Whether or not to allow automatic stream copy if requested values match the original source. Defaults to true.',
+          ),
+      ),
+      'allowVideoStreamCopy?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Whether or not to allow copying of the video stream url.'),
+      ),
+      'allowAudioStreamCopy?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Whether or not to allow copying of the audio stream url.'),
+      ),
+      'breakOnNonKeyFrames?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to break on non key frames.'),
+      ),
+      'audioSampleRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. Specify a specific audio sample rate, e.g. 44100.'),
+      ),
+      'maxAudioBitDepth?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum audio bit depth.'),
+      ),
+      'audioBitRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. Specify an audio bitrate to encode to, e.g. 128000. If omitted this will be left to encoder defaults.',
+          ),
+      ),
+      'audioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. Specify a specific number of audio channels to encode to, e.g. 2.'),
+      ),
+      'maxAudioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. Specify a maximum number of audio channels to encode to, e.g. 2.'),
+      ),
+      'profile?': type('string | null').describe(
+        'Optional. Specify a specific an encoder profile (varies by encoder), e.g. main, baseline, high.',
+      ),
+      'level?': type('string | null').describe(
+        'Optional. Specify a level for the encoder profile (varies by encoder), e.g. 3, 3.1.',
+      ),
+      'framerate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+                ? Number(data)
+                : Number.NaN
+              return Number.isFinite(value) ? value : ctx.error('a number')
+            })
+            .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38)),
+        )
+          .or('null')
+          .describe(
+            'Optional. A specific video framerate to encode to, e.g. 23.976. Generally this should be omitted unless the device has specific requirements.',
+          ),
+      ),
+      'maxFramerate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(data)
+                ? Number(data)
+                : Number.NaN
+              return Number.isFinite(value) ? value : ctx.error('a number')
+            })
+            .pipe(type('number').atLeast(-3.4028234663852886e38).atMost(3.4028234663852886e38)),
+        )
+          .or('null')
+          .describe(
+            'Optional. A specific maximum video framerate to encode to, e.g. 23.976. Generally this should be omitted unless the device has specific requirements.',
+          ),
+      ),
+      'copyTimestamps?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe(
+            'Whether or not to copy timestamps when transcoding with an offset. Defaults to false.',
+          ),
+      ),
+      'startTimeTicks?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            ),
+        )
+          .or('null')
+          .describe('Optional. Specify a starting offset, in ticks. 1 tick = 10000 ms.'),
+      ),
+      'width?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The fixed horizontal resolution of the encoded video.'),
+      ),
+      'height?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The fixed vertical resolution of the encoded video.'),
+      ),
+      'videoBitRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. Specify a video bitrate to encode to, e.g. 500000. If omitted this will be left to encoder defaults.',
+          ),
+      ),
+      'subtitleStreamIndex?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. The index of the subtitle stream to use. If omitted no subtitles will be used.',
+          ),
+      ),
+      'subtitleMethod?': SubtitleDeliveryMethodSchema,
+      'maxRefFrames?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional.'),
+      ),
+      'maxVideoBitDepth?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum video bit depth.'),
+      ),
+      'requireAvc?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to require avc.'),
+      ),
+      'deInterlace?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to deinterlace the video.'),
+      ),
+      'requireNonAnamorphic?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to require a non anamporphic stream.'),
+      ),
+      'transcodingMaxAudioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum number of audio channels to transcode.'),
+      ),
+      'cpuCoreLimit?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The limit of how many cpu cores to use.'),
+      ),
+      'liveStreamId?': type('string | null').describe('The live stream id.'),
+      'enableMpegtsM2TsMode?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to enable the MpegtsM2Ts mode.'),
+      ),
+      'videoCodec?': type('string | null').describe(
+        "Optional. Specify a video codec to encode to, e.g. h264. If omitted the server will auto-select using the url's extension. Options: h265, h264, mpeg4, theora, vpx, wmv.",
+      ),
+      'subtitleCodec?': type('string | null').describe(
+        'Optional. Specify a subtitle codec to encode to.',
+      ),
+      'transcodeReasons?': type('string | null').describe('Optional. The transcoding reason.'),
+      'audioStreamIndex?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. The index of the audio stream to use. If omitted the first audio stream will be used.',
+          ),
+      ),
+      'videoStreamIndex?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. The index of the video stream to use. If omitted the first video stream will be used.',
+          ),
+      ),
+      'context?': EncodingContextSchema,
+      'streamOptions?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(type({ '[string]': 'string' }))
+          .or('null')
+          .describe('Optional. The streaming options.'),
+      ),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getAudioItemIdUniversal = os
+  .route({
+    method: 'GET',
+    path: '/Audio/{itemId}/universal',
+    tags: ['UniversalAudio'],
+    summary: 'Gets an audio stream.',
+    successDescription: 'Audio stream returned.',
+  })
+  .input(
+    type({
+      itemId: type('string.uuid').describe('The item id.'),
+      'container?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('unknown')
+            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
+            .to('string[]'),
+        )
+          .or('null')
+          .describe('Optional. The audio container.'),
+      ),
+      'mediaSourceId?': type('string | null').describe(
+        'The media version id, if playing an alternate version.',
+      ),
+      'deviceId?': type('string | null').describe(
+        'The device id of the client requesting. Used to stop encoding processes when needed.',
+      ),
+      'userId?': type('string.uuid | null').describe('Optional. The user id.'),
+      'audioCodec?': type('string | null').describe('Optional. The audio codec to transcode to.'),
+      'maxAudioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum number of audio channels.'),
+      ),
+      'transcodingAudioChannels?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The number of how many audio channels to transcode to.'),
+      ),
+      'maxStreamingBitrate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum streaming bitrate.'),
+      ),
+      'audioBitRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe(
+            'Optional. Specify an audio bitrate to encode to, e.g. 128000. If omitted this will be left to encoder defaults.',
+          ),
+      ),
+      'startTimeTicks?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => (/^-?\d+$/.test(data) ? BigInt(data) : ctx.error('an integer')))
+            .narrow(
+              (data, ctx) =>
+                (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+                ctx.mustBe('an int64'),
+            ),
+        )
+          .or('null')
+          .describe('Optional. Specify a starting offset, in ticks. 1 tick = 10000 ms.'),
+      ),
+      'transcodingContainer?': type('string | null').describe(
+        'Optional. The container to transcode to.',
+      ),
+      'transcodingProtocol?': type('string | null').describe('Optional. The transcoding protocol.'),
+      'maxAudioSampleRate?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum audio sample rate.'),
+      ),
+      'maxAudioBitDepth?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type('string')
+            .pipe((data, ctx) => {
+              const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+              return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+            })
+            .to('number.integer >= -2147483648 & number.integer <= 2147483647'),
+        )
+          .or('null')
+          .describe('Optional. The maximum audio bit depth.'),
+      ),
+      'enableRemoteMedia?': type('unknown').pipe(
+        (data) => (data === 'null' ? null : data),
+        type(
+          type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+            /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+          ),
+        )
+          .or('null')
+          .describe('Optional. Whether to enable remote media.'),
+      ),
+      'breakOnNonKeyFrames?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i)
+        .pipe((data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data))
+        .describe('Optional. Whether to break on non key frames.'),
+      'enableRedirection?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i)
+        .pipe((data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data))
+        .describe('Whether to enable redirection. Defaults to true.'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

@@ -1,0 +1,98 @@
+import { Hono } from 'hono'
+import { sValidator } from '@hono/standard-validator'
+import * as v from 'valibot'
+import {
+  TagValueSchema,
+  S3DestinationConfigurationSchema,
+  RecordingModeSchema,
+  TargetIntervalSecondsSchema,
+} from '../components'
+
+export const createRecordingConfigurationHandler = new Hono().post(
+  '/CreateRecordingConfiguration',
+  sValidator(
+    'header',
+    v.partial(
+      v.object({
+        'x-amz-content-sha256': v.string(),
+        'x-amz-date': v.string(),
+        'x-amz-algorithm': v.string(),
+        'x-amz-credential': v.string(),
+        'x-amz-security-token': v.string(),
+        'x-amz-signature': v.string(),
+        'x-amz-signedheaders': v.string(),
+      }),
+    ),
+  ),
+  sValidator(
+    'json',
+    v.object({
+      destinationConfiguration: v.pipe(
+        v.partial(
+          v.object({
+            s3: v.intersect([
+              S3DestinationConfigurationSchema,
+              v.pipe(
+                v.any(),
+                v.description(
+                  'An S3 destination configuration where recorded videos will be stored.',
+                ),
+              ),
+            ]),
+          }),
+        ),
+        v.description(
+          'A complex type that describes a location where recorded videos will be stored. Each member represents a type of destination configuration. For recording, you define one and only one type of destination configuration.',
+        ),
+      ),
+      name: v.optional(
+        v.pipe(
+          v.pipe(v.string(), v.regex(/^[a-zA-Z0-9-_]*$/), v.minCodePoints(0), v.maxCodePoints(128)),
+          v.description('Recording-configuration name. The value does not need to be unique.'),
+        ),
+      ),
+      recordingReconnectWindowSeconds: v.optional(
+        v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(300)),
+          v.description(
+            'If a broadcast disconnects and then reconnects within the specified interval, the multiple streams will be considered a single broadcast and merged together. Default: 0.',
+          ),
+        ),
+      ),
+      tags: v.optional(
+        v.pipe(
+          v.record(v.string(), TagValueSchema),
+          v.description(
+            'Array of 1-50 maps, each of the form <code>string:string (key:value)</code>. See <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services Resources</a> for more information, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS has no service-specific constraints beyond what is documented there.',
+          ),
+        ),
+      ),
+      thumbnailConfiguration: v.optional(
+        v.pipe(
+          v.partial(
+            v.object({
+              recordingMode: v.intersect([
+                RecordingModeSchema,
+                v.pipe(
+                  v.any(),
+                  v.description('Thumbnail recording mode. Default: <code>INTERVAL</code>.'),
+                ),
+              ]),
+              targetIntervalSeconds: v.intersect([
+                TargetIntervalSecondsSchema,
+                v.pipe(
+                  v.any(),
+                  v.description(
+                    '<p>The targeted thumbnail-generation interval in seconds. This is configurable (and required) only if <code>recordingMode</code> is <code>INTERVAL</code>. Default: 60.</p> <p> <b>Important:</b> Setting a value for <code>targetIntervalSeconds</code> does not guarantee that thumbnails are generated at the specified interval. For thumbnails to be generated at the <code>targetIntervalSeconds</code> interval, the <code>IDR/Keyframe</code> value for the input video must be less than the <code>targetIntervalSeconds</code> value. See <a href="https://docs.aws.amazon.com/ivs/latest/userguide/streaming-config.html"> Amazon IVS Streaming Configuration</a> for information on setting <code>IDR/Keyframe</code> to the recommended value in video-encoder settings.</p>',
+                  ),
+                ),
+              ]),
+            }),
+          ),
+          v.description('An object representing a configuration of thumbnails for recorded video.'),
+        ),
+      ),
+    }),
+  ),
+  (c) => { throw new Error('Not implemented') },
+)

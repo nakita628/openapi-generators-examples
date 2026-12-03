@@ -58666,6 +58666,7 @@ export const getV1AccountsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -58673,6 +58674,7 @@ export const getV1AccountsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -58680,6 +58682,7 @@ export const getV1AccountsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -58687,6 +58690,7 @@ export const getV1AccountsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -58696,6 +58700,7 @@ export const getV1AccountsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -58710,6 +58715,7 @@ export const getV1AccountsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -58793,6 +58799,7 @@ export const postV1AccountsHandler = defineHandler({
               amount: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -58803,6 +58810,7 @@ export const postV1AccountsHandler = defineHandler({
             estimated_worker_count: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -58827,6 +58835,7 @@ export const postV1AccountsHandler = defineHandler({
               amount: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -59545,6 +59554,7 @@ export const postV1AccountsHandler = defineHandler({
                 date: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -59573,6 +59583,7 @@ export const postV1AccountsHandler = defineHandler({
                 date: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -59602,6 +59613,7 @@ export const postV1AccountsHandler = defineHandler({
                 day: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -59609,6 +59621,7 @@ export const postV1AccountsHandler = defineHandler({
                 month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -59616,6 +59629,7 @@ export const postV1AccountsHandler = defineHandler({
                 year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -59629,6 +59643,7 @@ export const postV1AccountsHandler = defineHandler({
                 date: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -59873,6 +59888,7 @@ export const postV1AccountsHandler = defineHandler({
                 day: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -59880,6 +59896,7 @@ export const postV1AccountsHandler = defineHandler({
                 month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -59887,6 +59904,7 @@ export const postV1AccountsHandler = defineHandler({
                 year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -59949,6 +59967,7 @@ export const postV1AccountsHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                    v.metadata({ type: 'number' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.finite(),
@@ -60006,6 +60025,7 @@ export const postV1AccountsHandler = defineHandler({
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -60067,6 +60087,7 @@ export const postV1AccountsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -60076,6 +60097,7 @@ export const postV1AccountsHandler = defineHandler({
                     monthly_anchor: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -60089,6 +60111,7 @@ export const postV1AccountsHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -60149,6 +60172,7 @@ export const postV1AccountsHandler = defineHandler({
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -60169,6 +60193,7 @@ export const postV1AccountsHandler = defineHandler({
             date: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -60225,6 +60250,7 @@ export const postV1AccountsAccountHandler = defineHandler({
               amount: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -60235,6 +60261,7 @@ export const postV1AccountsAccountHandler = defineHandler({
             estimated_worker_count: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -60259,6 +60286,7 @@ export const postV1AccountsAccountHandler = defineHandler({
               amount: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -60977,6 +61005,7 @@ export const postV1AccountsAccountHandler = defineHandler({
                 date: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -61005,6 +61034,7 @@ export const postV1AccountsAccountHandler = defineHandler({
                 date: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -61034,6 +61064,7 @@ export const postV1AccountsAccountHandler = defineHandler({
                 day: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -61041,6 +61072,7 @@ export const postV1AccountsAccountHandler = defineHandler({
                 month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -61048,6 +61080,7 @@ export const postV1AccountsAccountHandler = defineHandler({
                 year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -61061,6 +61094,7 @@ export const postV1AccountsAccountHandler = defineHandler({
                 date: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -61298,6 +61332,7 @@ export const postV1AccountsAccountHandler = defineHandler({
                 day: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -61305,6 +61340,7 @@ export const postV1AccountsAccountHandler = defineHandler({
                 month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -61312,6 +61348,7 @@ export const postV1AccountsAccountHandler = defineHandler({
                 year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -61374,6 +61411,7 @@ export const postV1AccountsAccountHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                    v.metadata({ type: 'number' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.finite(),
@@ -61431,6 +61469,7 @@ export const postV1AccountsAccountHandler = defineHandler({
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -61504,6 +61543,7 @@ export const postV1AccountsAccountHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -61513,6 +61553,7 @@ export const postV1AccountsAccountHandler = defineHandler({
                     monthly_anchor: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -61526,6 +61567,7 @@ export const postV1AccountsAccountHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -61586,6 +61628,7 @@ export const postV1AccountsAccountHandler = defineHandler({
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -61606,6 +61649,7 @@ export const postV1AccountsAccountHandler = defineHandler({
             date: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -61916,6 +61960,7 @@ export const getV1AccountsAccountExternalAccountsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -62179,6 +62224,7 @@ export const getV1AccountsAccountPeopleHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -62257,6 +62303,7 @@ export const postV1AccountsAccountPeopleHandler = defineHandler({
                 date: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -62318,6 +62365,7 @@ export const postV1AccountsAccountPeopleHandler = defineHandler({
             day: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -62325,6 +62373,7 @@ export const postV1AccountsAccountPeopleHandler = defineHandler({
             month: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -62332,6 +62381,7 @@ export const postV1AccountsAccountPeopleHandler = defineHandler({
             year: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -62517,6 +62567,7 @@ export const postV1AccountsAccountPeopleHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -62665,6 +62716,7 @@ export const postV1AccountsAccountPeoplePersonHandler = defineHandler({
                 date: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -62726,6 +62778,7 @@ export const postV1AccountsAccountPeoplePersonHandler = defineHandler({
             day: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -62733,6 +62786,7 @@ export const postV1AccountsAccountPeoplePersonHandler = defineHandler({
             month: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -62740,6 +62794,7 @@ export const postV1AccountsAccountPeoplePersonHandler = defineHandler({
             year: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -62925,6 +62980,7 @@ export const postV1AccountsAccountPeoplePersonHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -63062,6 +63118,7 @@ export const getV1AccountsAccountPersonsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -63140,6 +63197,7 @@ export const postV1AccountsAccountPersonsHandler = defineHandler({
                 date: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63201,6 +63259,7 @@ export const postV1AccountsAccountPersonsHandler = defineHandler({
             day: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -63208,6 +63267,7 @@ export const postV1AccountsAccountPersonsHandler = defineHandler({
             month: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -63215,6 +63275,7 @@ export const postV1AccountsAccountPersonsHandler = defineHandler({
             year: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -63400,6 +63461,7 @@ export const postV1AccountsAccountPersonsHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -63548,6 +63610,7 @@ export const postV1AccountsAccountPersonsPersonHandler = defineHandler({
                 date: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -63609,6 +63672,7 @@ export const postV1AccountsAccountPersonsPersonHandler = defineHandler({
             day: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -63616,6 +63680,7 @@ export const postV1AccountsAccountPersonsPersonHandler = defineHandler({
             month: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -63623,6 +63688,7 @@ export const postV1AccountsAccountPersonsPersonHandler = defineHandler({
             year: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -63808,6 +63874,7 @@ export const postV1AccountsAccountPersonsPersonHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -64001,6 +64068,7 @@ export const getV1ApplePayDomainsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -64081,6 +64149,7 @@ export const getV1ApplicationFeesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64088,6 +64157,7 @@ export const getV1ApplicationFeesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64095,6 +64165,7 @@ export const getV1ApplicationFeesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64102,6 +64173,7 @@ export const getV1ApplicationFeesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64111,6 +64183,7 @@ export const getV1ApplicationFeesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -64125,6 +64198,7 @@ export const getV1ApplicationFeesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -64223,6 +64297,7 @@ export const postV1ApplicationFeesIdRefundHandler = defineHandler({
       amount: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -64254,6 +64329,7 @@ export const getV1ApplicationFeesIdRefundsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -64294,6 +64370,7 @@ export const postV1ApplicationFeesIdRefundsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -64338,6 +64415,7 @@ export const getV1AppsInstallsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64345,6 +64423,7 @@ export const getV1AppsInstallsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64352,6 +64431,7 @@ export const getV1AppsInstallsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64359,6 +64439,7 @@ export const getV1AppsInstallsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64368,6 +64449,7 @@ export const getV1AppsInstallsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -64383,6 +64465,7 @@ export const getV1AppsInstallsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -64529,6 +64612,7 @@ export const getV1AppsSecretsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -64582,6 +64666,7 @@ export const postV1AppsSecretsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -64683,6 +64768,7 @@ export const getV1BalanceHistoryHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64690,6 +64776,7 @@ export const getV1BalanceHistoryHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64697,6 +64784,7 @@ export const getV1BalanceHistoryHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64704,6 +64792,7 @@ export const getV1BalanceHistoryHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64713,6 +64802,7 @@ export const getV1BalanceHistoryHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -64728,6 +64818,7 @@ export const getV1BalanceHistoryHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -64829,6 +64920,7 @@ export const postV1BalanceSettingsHandler = defineHandler({
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -64850,6 +64942,7 @@ export const postV1BalanceSettingsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -64871,6 +64964,7 @@ export const postV1BalanceSettingsHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -64895,6 +64989,7 @@ export const postV1BalanceSettingsHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -64907,6 +65002,7 @@ export const postV1BalanceSettingsHandler = defineHandler({
                       hour: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -64914,6 +65010,7 @@ export const postV1BalanceSettingsHandler = defineHandler({
                       minutes: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -64945,6 +65042,7 @@ export const getV1BalanceTransactionsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64952,6 +65050,7 @@ export const getV1BalanceTransactionsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64959,6 +65058,7 @@ export const getV1BalanceTransactionsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64966,6 +65066,7 @@ export const getV1BalanceTransactionsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -64975,6 +65076,7 @@ export const getV1BalanceTransactionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -64990,6 +65092,7 @@ export const getV1BalanceTransactionsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -65053,6 +65156,7 @@ export const getV1BillingAlertsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -65123,6 +65227,7 @@ export const postV1BillingAlertsHandler = defineHandler({
           gte: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -65252,6 +65357,7 @@ export const getV1BillingCreditBalanceTransactionsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -65313,6 +65419,7 @@ export const getV1BillingCreditGrantsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -65355,6 +65462,7 @@ export const postV1BillingCreditGrantsHandler = defineHandler({
             value: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -65407,6 +65515,7 @@ export const postV1BillingCreditGrantsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -65431,6 +65540,7 @@ export const postV1BillingCreditGrantsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -65459,6 +65569,7 @@ export const postV1BillingCreditGrantsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -65504,6 +65615,7 @@ export const postV1BillingCreditGrantsIdHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -65571,6 +65683,7 @@ export const getV1BillingFeedbackOptionsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -65752,6 +65865,7 @@ export const postV1BillingMeterEventsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -65777,6 +65891,7 @@ export const getV1BillingMetersHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -65921,6 +66036,7 @@ export const getV1BillingMetersIdEventSummariesHandler = defineHandler({
     end_time: v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
+      v.metadata({ type: 'integer' }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -65937,6 +66053,7 @@ export const getV1BillingMetersIdEventSummariesHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -65945,6 +66062,7 @@ export const getV1BillingMetersIdEventSummariesHandler = defineHandler({
     start_time: v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
+      v.metadata({ type: 'integer' }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -66020,6 +66138,7 @@ export const getV1BillingPortalConfigurationsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -66215,6 +66334,7 @@ export const postV1BillingPortalConfigurationsHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -66224,6 +66344,7 @@ export const postV1BillingPortalConfigurationsHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -66487,6 +66608,7 @@ export const postV1BillingPortalConfigurationsConfigurationHandler = defineHandl
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -66496,6 +66618,7 @@ export const postV1BillingPortalConfigurationsConfigurationHandler = defineHandl
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -66650,6 +66773,7 @@ export const postV1BillingPortalSessionsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -66753,6 +66877,7 @@ export const getV1ChargesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -66760,6 +66885,7 @@ export const getV1ChargesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -66767,6 +66893,7 @@ export const getV1ChargesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -66774,6 +66901,7 @@ export const getV1ChargesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -66783,6 +66911,7 @@ export const getV1ChargesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -66798,6 +66927,7 @@ export const getV1ChargesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -66839,6 +66969,7 @@ export const postV1ChargesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -66850,6 +66981,7 @@ export const postV1ChargesHandler = defineHandler({
       application_fee: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -66858,6 +66990,7 @@ export const postV1ChargesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -66890,6 +67023,7 @@ export const postV1ChargesHandler = defineHandler({
             exp_month: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -66897,6 +67031,7 @@ export const postV1ChargesHandler = defineHandler({
             exp_year: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -66939,6 +67074,7 @@ export const postV1ChargesHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -67024,6 +67160,7 @@ export const postV1ChargesHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -67060,6 +67197,7 @@ export const getV1ChargesSearchHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -67191,6 +67329,7 @@ export const postV1ChargesChargeCaptureHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -67203,6 +67342,7 @@ export const postV1ChargesChargeCaptureHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -67213,6 +67353,7 @@ export const postV1ChargesChargeCaptureHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -67253,6 +67394,7 @@ export const postV1ChargesChargeCaptureHandler = defineHandler({
             amount: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -67528,6 +67670,7 @@ export const postV1ChargesChargeRefundHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -67604,6 +67747,7 @@ export const getV1ChargesChargeRefundsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -67643,6 +67787,7 @@ export const postV1ChargesChargeRefundsHandler = defineHandler({
       amount: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -67755,6 +67900,7 @@ export const getV1CheckoutSessionsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -67762,6 +67908,7 @@ export const getV1CheckoutSessionsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -67769,6 +67916,7 @@ export const getV1CheckoutSessionsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -67776,6 +67924,7 @@ export const getV1CheckoutSessionsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -67785,6 +67934,7 @@ export const getV1CheckoutSessionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -67802,6 +67952,7 @@ export const getV1CheckoutSessionsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -68093,6 +68244,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                     maximum_length: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -68100,6 +68252,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                     minimum_length: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -68121,6 +68274,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                     maximum_length: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -68128,6 +68282,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                     minimum_length: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -68301,6 +68456,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -68389,6 +68545,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -68398,6 +68555,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -68442,6 +68600,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -68454,6 +68613,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -68464,6 +68624,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -68611,6 +68772,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -68620,6 +68782,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -68631,6 +68794,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
               quantity: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -68654,6 +68818,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
             application_fee_amount: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -68685,6 +68850,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -68794,6 +68960,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                     expires_at: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -68808,6 +68975,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                 expires_after_days: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -68929,6 +69097,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -68939,6 +69108,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -68958,6 +69128,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                 expires_after_days: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -68995,6 +69166,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                 expires_after_days: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -69059,6 +69231,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -69082,6 +69255,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -69114,6 +69288,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                 expires_after_seconds: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -69123,6 +69298,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -69190,6 +69366,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -69199,6 +69376,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                     end_date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -69576,6 +69754,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                           value: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -69586,6 +69765,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                           value: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -69600,6 +69780,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -69612,6 +69793,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                             amount: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -69647,6 +69829,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
             application_fee_percent: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -69654,6 +69837,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
             billing_cycle_anchor: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -69662,6 +69846,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
               day_of_month: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -69670,6 +69855,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -69679,6 +69865,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -69688,6 +69875,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -69697,6 +69885,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -69733,6 +69922,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -69745,6 +69935,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                  v.metadata({ type: 'number' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.finite(),
@@ -69755,6 +69946,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
             trial_end: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -69762,6 +69954,7 @@ export const postV1CheckoutSessionsHandler = defineHandler({
             trial_period_days: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -69873,6 +70066,7 @@ export const postV1CheckoutSessionsSessionHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -69882,6 +70076,7 @@ export const postV1CheckoutSessionsSessionHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -69927,6 +70122,7 @@ export const postV1CheckoutSessionsSessionHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -69939,6 +70135,7 @@ export const postV1CheckoutSessionsSessionHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -69949,6 +70146,7 @@ export const postV1CheckoutSessionsSessionHandler = defineHandler({
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -69995,6 +70193,7 @@ export const postV1CheckoutSessionsSessionHandler = defineHandler({
                             value: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -70005,6 +70204,7 @@ export const postV1CheckoutSessionsSessionHandler = defineHandler({
                             value: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -70019,6 +70219,7 @@ export const postV1CheckoutSessionsSessionHandler = defineHandler({
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -70031,6 +70232,7 @@ export const postV1CheckoutSessionsSessionHandler = defineHandler({
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -70091,6 +70293,7 @@ export const getV1CheckoutSessionsSessionLineItemsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -70135,6 +70338,7 @@ export const getV1ClimateOrdersHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -70174,6 +70378,7 @@ export const postV1ClimateOrdersHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -70311,6 +70516,7 @@ export const getV1ClimateProductsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -70370,6 +70576,7 @@ export const getV1ClimateSuppliersHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -70444,6 +70651,7 @@ export const getV1CountrySpecsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -70500,6 +70708,7 @@ export const getV1CouponsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -70507,6 +70716,7 @@ export const getV1CouponsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -70514,6 +70724,7 @@ export const getV1CouponsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -70521,6 +70732,7 @@ export const getV1CouponsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -70530,6 +70742,7 @@ export const getV1CouponsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -70544,6 +70757,7 @@ export const getV1CouponsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -70583,6 +70797,7 @@ export const postV1CouponsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -70618,6 +70833,7 @@ export const postV1CouponsHandler = defineHandler({
             amount_off: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -70638,6 +70854,7 @@ export const postV1CouponsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -70664,6 +70881,7 @@ export const postV1CouponsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -70688,6 +70906,7 @@ export const postV1CouponsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -70700,6 +70919,7 @@ export const postV1CouponsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -70739,6 +70959,7 @@ export const postV1CouponsCouponHandler = defineHandler({
             amount_off: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -70789,6 +71010,7 @@ export const getV1CreditNotesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -70796,6 +71018,7 @@ export const getV1CreditNotesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -70803,6 +71026,7 @@ export const getV1CreditNotesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -70810,6 +71034,7 @@ export const getV1CreditNotesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -70819,6 +71044,7 @@ export const getV1CreditNotesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -70836,6 +71062,7 @@ export const getV1CreditNotesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -70875,6 +71102,7 @@ export const postV1CreditNotesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -70889,6 +71117,7 @@ export const postV1CreditNotesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -70903,6 +71132,7 @@ export const postV1CreditNotesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -70942,6 +71172,7 @@ export const postV1CreditNotesHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -70954,6 +71185,7 @@ export const postV1CreditNotesHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -70971,6 +71203,7 @@ export const postV1CreditNotesHandler = defineHandler({
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -70979,6 +71212,7 @@ export const postV1CreditNotesHandler = defineHandler({
                         taxable_amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -71006,6 +71240,7 @@ export const postV1CreditNotesHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -71039,6 +71274,7 @@ export const postV1CreditNotesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -71061,6 +71297,7 @@ export const postV1CreditNotesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -71081,6 +71318,7 @@ export const postV1CreditNotesHandler = defineHandler({
                 amount_refunded: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -71116,6 +71354,7 @@ export const getV1CreditNotesPreviewHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -71125,6 +71364,7 @@ export const getV1CreditNotesPreviewHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -71134,6 +71374,7 @@ export const getV1CreditNotesPreviewHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -71158,6 +71399,7 @@ export const getV1CreditNotesPreviewHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -71170,6 +71412,7 @@ export const getV1CreditNotesPreviewHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -71187,6 +71430,7 @@ export const getV1CreditNotesPreviewHandler = defineHandler({
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71195,6 +71439,7 @@ export const getV1CreditNotesPreviewHandler = defineHandler({
                       taxable_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71222,6 +71467,7 @@ export const getV1CreditNotesPreviewHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -71238,6 +71484,7 @@ export const getV1CreditNotesPreviewHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -71250,6 +71497,7 @@ export const getV1CreditNotesPreviewHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -71265,6 +71513,7 @@ export const getV1CreditNotesPreviewHandler = defineHandler({
               amount_refunded: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -71294,6 +71543,7 @@ export const getV1CreditNotesPreviewLinesHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -71303,6 +71553,7 @@ export const getV1CreditNotesPreviewLinesHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -71312,6 +71563,7 @@ export const getV1CreditNotesPreviewLinesHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -71331,6 +71583,7 @@ export const getV1CreditNotesPreviewLinesHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -71346,6 +71599,7 @@ export const getV1CreditNotesPreviewLinesHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -71358,6 +71612,7 @@ export const getV1CreditNotesPreviewLinesHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -71375,6 +71630,7 @@ export const getV1CreditNotesPreviewLinesHandler = defineHandler({
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71383,6 +71639,7 @@ export const getV1CreditNotesPreviewLinesHandler = defineHandler({
                       taxable_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -71410,6 +71667,7 @@ export const getV1CreditNotesPreviewLinesHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -71426,6 +71684,7 @@ export const getV1CreditNotesPreviewLinesHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -71438,6 +71697,7 @@ export const getV1CreditNotesPreviewLinesHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -71453,6 +71713,7 @@ export const getV1CreditNotesPreviewLinesHandler = defineHandler({
               amount_refunded: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -71511,6 +71772,7 @@ export const getV1CreditNotesCreditNoteLinesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -71694,6 +71956,7 @@ export const postV1CustomerSessionsHandler = defineHandler({
                   payment_method_redisplay_limit: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -71751,6 +72014,7 @@ export const getV1CustomersHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -71758,6 +72022,7 @@ export const getV1CustomersHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -71765,6 +72030,7 @@ export const getV1CustomersHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -71772,6 +72038,7 @@ export const getV1CustomersHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -71781,6 +72048,7 @@ export const getV1CustomersHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -71796,6 +72064,7 @@ export const getV1CustomersHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -71854,6 +72123,7 @@ export const postV1CustomersHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -71955,6 +72225,7 @@ export const postV1CustomersHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -72163,6 +72434,7 @@ export const getV1CustomersSearchHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -72238,6 +72510,7 @@ export const postV1CustomersCustomerHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -72281,6 +72554,7 @@ export const postV1CustomersCustomerHandler = defineHandler({
             exp_month: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -72288,6 +72562,7 @@ export const postV1CustomersCustomerHandler = defineHandler({
             exp_year: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -72418,6 +72693,7 @@ export const postV1CustomersCustomerHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -72493,6 +72769,7 @@ export const getV1CustomersCustomerBalanceTransactionsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -72500,6 +72777,7 @@ export const getV1CustomersCustomerBalanceTransactionsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -72507,6 +72785,7 @@ export const getV1CustomersCustomerBalanceTransactionsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -72514,6 +72793,7 @@ export const getV1CustomersCustomerBalanceTransactionsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -72523,6 +72803,7 @@ export const getV1CustomersCustomerBalanceTransactionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -72538,6 +72819,7 @@ export const getV1CustomersCustomerBalanceTransactionsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -72580,6 +72862,7 @@ export const postV1CustomersCustomerBalanceTransactionsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -72684,6 +72967,7 @@ export const getV1CustomersCustomerBankAccountsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -72757,6 +73041,7 @@ export const postV1CustomersCustomerBankAccountsHandler = defineHandler({
             exp_month: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -72764,6 +73049,7 @@ export const postV1CustomersCustomerBankAccountsHandler = defineHandler({
             exp_year: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -72942,6 +73228,7 @@ export const postV1CustomersCustomerBankAccountsIdVerifyHandler = defineHandler(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -72978,6 +73265,7 @@ export const getV1CustomersCustomerCardsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -73051,6 +73339,7 @@ export const postV1CustomersCustomerCardsHandler = defineHandler({
             exp_month: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -73058,6 +73347,7 @@ export const postV1CustomersCustomerCardsHandler = defineHandler({
             exp_year: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -73274,6 +73564,7 @@ export const getV1CustomersCustomerCashBalanceTransactionsHandler = defineHandle
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -73410,6 +73701,7 @@ export const getV1CustomersCustomerPaymentMethodsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -73532,6 +73824,7 @@ export const getV1CustomersCustomerSourcesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -73609,6 +73902,7 @@ export const postV1CustomersCustomerSourcesHandler = defineHandler({
             exp_month: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -73616,6 +73910,7 @@ export const postV1CustomersCustomerSourcesHandler = defineHandler({
             exp_year: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -73794,6 +74089,7 @@ export const postV1CustomersCustomerSourcesIdVerifyHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -73830,6 +74126,7 @@ export const getV1CustomersCustomerSubscriptionsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -73900,6 +74197,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -73912,6 +74210,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -73929,6 +74228,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -73939,6 +74239,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -73966,6 +74267,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -73993,6 +74295,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -74005,6 +74308,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -74020,6 +74324,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
               amount_gte: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -74042,6 +74347,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -74078,6 +74384,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -74190,6 +74497,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
                     usage_gte: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -74227,6 +74535,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -74238,6 +74547,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -74248,6 +74558,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -74370,6 +74681,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
                           expires_at: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -74388,6 +74700,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -74441,6 +74754,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -74470,6 +74784,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
                       expires_after_seconds: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -74479,6 +74794,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -74507,6 +74823,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -74516,6 +74833,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
                           end_date: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -74648,6 +74966,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -74672,6 +74991,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -74689,6 +75009,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -74712,6 +75033,7 @@ export const postV1CustomersCustomerSubscriptionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -74795,6 +75117,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -74807,6 +75130,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -74824,6 +75148,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -74834,6 +75159,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -74861,6 +75187,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -74899,6 +75226,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
               amount_gte: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -74921,6 +75249,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -74972,6 +75301,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -75084,6 +75414,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
                     usage_gte: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -75132,6 +75463,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -75143,6 +75475,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -75153,6 +75486,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -75197,6 +75531,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -75295,6 +75630,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
                           expires_at: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -75313,6 +75649,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -75366,6 +75703,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -75395,6 +75733,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
                       expires_after_seconds: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -75404,6 +75743,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -75432,6 +75772,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -75441,6 +75782,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
                           end_date: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -75573,6 +75915,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -75595,6 +75938,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -75610,6 +75954,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -75629,6 +75974,7 @@ export const postV1CustomersCustomerSubscriptionsSubscriptionExposedIdHandler = 
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -75746,6 +76092,7 @@ export const getV1CustomersCustomerTaxIdsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -75951,6 +76298,7 @@ export const getV1DisputesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -75958,6 +76306,7 @@ export const getV1DisputesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -75965,6 +76314,7 @@ export const getV1DisputesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -75972,6 +76322,7 @@ export const getV1DisputesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -75981,6 +76332,7 @@ export const getV1DisputesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -75995,6 +76347,7 @@ export const getV1DisputesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -76289,6 +76642,7 @@ export const getV1EntitlementsActiveEntitlementsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -76353,6 +76707,7 @@ export const getV1EntitlementsFeaturesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -76542,6 +76897,7 @@ export const getV1EventsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -76549,6 +76905,7 @@ export const getV1EventsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -76556,6 +76913,7 @@ export const getV1EventsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -76563,6 +76921,7 @@ export const getV1EventsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -76572,6 +76931,7 @@ export const getV1EventsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -76591,6 +76951,7 @@ export const getV1EventsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -76656,6 +77017,7 @@ export const getV1ExchangeRatesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -76812,6 +77174,7 @@ export const getV1FileLinksHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -76819,6 +77182,7 @@ export const getV1FileLinksHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -76826,6 +77190,7 @@ export const getV1FileLinksHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -76833,6 +77198,7 @@ export const getV1FileLinksHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -76842,6 +77208,7 @@ export const getV1FileLinksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -76862,6 +77229,7 @@ export const getV1FileLinksHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -76911,6 +77279,7 @@ export const postV1FileLinksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -76969,6 +77338,7 @@ export const postV1FileLinksLinkHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -76999,6 +77369,7 @@ export const getV1FilesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77006,6 +77377,7 @@ export const getV1FilesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77013,6 +77385,7 @@ export const getV1FilesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77020,6 +77393,7 @@ export const getV1FilesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77029,6 +77403,7 @@ export const getV1FilesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -77043,6 +77418,7 @@ export const getV1FilesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -77128,6 +77504,7 @@ export const postV1FilesHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77200,6 +77577,7 @@ export const getV1FinancialConnectionsAccountsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -77287,6 +77665,7 @@ export const getV1FinancialConnectionsAccountsAccountOwnersHandler = defineHandl
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -77446,6 +77825,7 @@ export const postV1FinancialConnectionsSessionsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77526,6 +77906,7 @@ export const getV1FinancialConnectionsTransactionsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -77539,6 +77920,7 @@ export const getV1FinancialConnectionsTransactionsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77546,6 +77928,7 @@ export const getV1FinancialConnectionsTransactionsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77553,6 +77936,7 @@ export const getV1FinancialConnectionsTransactionsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77560,6 +77944,7 @@ export const getV1FinancialConnectionsTransactionsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77569,6 +77954,7 @@ export const getV1FinancialConnectionsTransactionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -77632,6 +78018,7 @@ export const getV1ForwardingRequestsHandler = defineHandler({
           gt: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -77639,6 +78026,7 @@ export const getV1ForwardingRequestsHandler = defineHandler({
           gte: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -77646,6 +78034,7 @@ export const getV1ForwardingRequestsHandler = defineHandler({
           lt: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -77653,6 +78042,7 @@ export const getV1ForwardingRequestsHandler = defineHandler({
           lte: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -77668,6 +78058,7 @@ export const getV1ForwardingRequestsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -77799,6 +78190,7 @@ export const getV1IdentityVerificationReportsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77806,6 +78198,7 @@ export const getV1IdentityVerificationReportsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77813,6 +78206,7 @@ export const getV1IdentityVerificationReportsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77820,6 +78214,7 @@ export const getV1IdentityVerificationReportsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77829,6 +78224,7 @@ export const getV1IdentityVerificationReportsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -77843,6 +78239,7 @@ export const getV1IdentityVerificationReportsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -77902,6 +78299,7 @@ export const getV1IdentityVerificationSessionsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77909,6 +78307,7 @@ export const getV1IdentityVerificationSessionsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77916,6 +78315,7 @@ export const getV1IdentityVerificationSessionsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77923,6 +78323,7 @@ export const getV1IdentityVerificationSessionsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -77932,6 +78333,7 @@ export const getV1IdentityVerificationSessionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -77946,6 +78348,7 @@ export const getV1IdentityVerificationSessionsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -78217,6 +78620,7 @@ export const getV1InvoicePaymentsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78224,6 +78628,7 @@ export const getV1InvoicePaymentsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78231,6 +78636,7 @@ export const getV1InvoicePaymentsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78238,6 +78644,7 @@ export const getV1InvoicePaymentsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78247,6 +78654,7 @@ export const getV1InvoicePaymentsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -78262,6 +78670,7 @@ export const getV1InvoicePaymentsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -78327,6 +78736,7 @@ export const getV1InvoiceRenderingTemplatesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -78375,6 +78785,7 @@ export const getV1InvoiceRenderingTemplatesTemplateHandler = defineHandler({
       version: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -78428,6 +78839,7 @@ export const getV1InvoiceitemsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78435,6 +78847,7 @@ export const getV1InvoiceitemsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78442,6 +78855,7 @@ export const getV1InvoiceitemsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78449,6 +78863,7 @@ export const getV1InvoiceitemsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78458,6 +78873,7 @@ export const getV1InvoiceitemsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -78475,6 +78891,7 @@ export const getV1InvoiceitemsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -78519,6 +78936,7 @@ export const postV1InvoiceitemsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -78605,6 +79023,7 @@ export const postV1InvoiceitemsHandler = defineHandler({
           end: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -78612,6 +79031,7 @@ export const postV1InvoiceitemsHandler = defineHandler({
           start: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -78630,6 +79050,7 @@ export const postV1InvoiceitemsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78649,6 +79070,7 @@ export const postV1InvoiceitemsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -78723,6 +79145,7 @@ export const postV1InvoiceitemsInvoiceitemHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -78793,6 +79216,7 @@ export const postV1InvoiceitemsInvoiceitemHandler = defineHandler({
           end: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -78800,6 +79224,7 @@ export const postV1InvoiceitemsInvoiceitemHandler = defineHandler({
           start: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -78818,6 +79243,7 @@ export const postV1InvoiceitemsInvoiceitemHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78837,6 +79263,7 @@ export const postV1InvoiceitemsInvoiceitemHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -78901,6 +79328,7 @@ export const getV1InvoicesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78908,6 +79336,7 @@ export const getV1InvoicesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78915,6 +79344,7 @@ export const getV1InvoicesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78922,6 +79352,7 @@ export const getV1InvoicesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78931,6 +79362,7 @@ export const getV1InvoicesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -78944,6 +79376,7 @@ export const getV1InvoicesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78951,6 +79384,7 @@ export const getV1InvoicesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78958,6 +79392,7 @@ export const getV1InvoicesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78965,6 +79400,7 @@ export const getV1InvoicesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -78974,6 +79410,7 @@ export const getV1InvoicesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -78988,6 +79425,7 @@ export const getV1InvoicesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -79042,6 +79480,7 @@ export const postV1InvoicesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -79077,6 +79516,7 @@ export const postV1InvoicesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -79125,6 +79565,7 @@ export const postV1InvoicesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -79186,6 +79627,7 @@ export const postV1InvoicesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -79198,6 +79640,7 @@ export const postV1InvoicesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -79337,6 +79780,7 @@ export const postV1InvoicesHandler = defineHandler({
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -79379,6 +79823,7 @@ export const postV1InvoicesHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -79409,6 +79854,7 @@ export const postV1InvoicesHandler = defineHandler({
                       expires_after_seconds: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -79426,6 +79872,7 @@ export const postV1InvoicesHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -79435,6 +79882,7 @@ export const postV1InvoicesHandler = defineHandler({
                           end_date: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -79576,6 +80024,7 @@ export const postV1InvoicesHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -79601,6 +80050,7 @@ export const postV1InvoicesHandler = defineHandler({
                       value: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -79611,6 +80061,7 @@ export const postV1InvoicesHandler = defineHandler({
                       value: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -79625,6 +80076,7 @@ export const postV1InvoicesHandler = defineHandler({
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -79637,6 +80089,7 @@ export const postV1InvoicesHandler = defineHandler({
                         amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -79695,6 +80148,7 @@ export const postV1InvoicesHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -79955,6 +80409,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                 amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -79990,6 +80445,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                   end: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -79997,6 +80453,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                   start: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -80011,6 +80468,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -80021,6 +80479,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -80041,6 +80500,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                 unit_amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -80131,6 +80591,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -80143,6 +80604,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                                   v.pipe(
                                     v.string(),
                                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                    v.metadata({ type: 'integer' }),
                                     v.transform((input) => Number(input)),
                                     v.number(),
                                     v.safeInteger(),
@@ -80166,6 +80628,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -80176,6 +80639,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                             quantity: v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -80199,6 +80663,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                      v.metadata({ type: 'number' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.finite(),
@@ -80227,6 +80692,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                           amount_gte: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -80287,6 +80753,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -80299,6 +80766,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -80322,6 +80790,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                         days_until_due: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -80346,6 +80815,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                               usage_gte: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -80382,6 +80852,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -80395,6 +80866,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -80405,6 +80877,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                           quantity: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -80433,6 +80906,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -80446,6 +80920,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                          v.metadata({ type: 'number' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.finite(),
@@ -80466,6 +80941,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -80497,6 +80973,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -80539,6 +81016,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -80550,6 +81028,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -80568,6 +81047,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -80608,6 +81088,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                         usage_gte: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -80658,6 +81139,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -80671,6 +81153,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -80681,6 +81164,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -80718,6 +81202,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
             proration_date: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -80726,6 +81211,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
             start_date: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -80735,6 +81221,7 @@ export const postV1InvoicesCreatePreviewHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -80764,6 +81251,7 @@ export const getV1InvoicesSearchHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -80834,6 +81322,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -80869,6 +81358,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -80905,6 +81395,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -80969,6 +81460,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -80982,6 +81474,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -81114,6 +81607,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -81156,6 +81650,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -81186,6 +81681,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
                       expires_after_seconds: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -81203,6 +81699,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -81212,6 +81709,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
                           end_date: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -81347,6 +81845,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -81373,6 +81872,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
                         value: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -81383,6 +81883,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
                         value: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -81397,6 +81898,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -81409,6 +81911,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -81467,6 +81970,7 @@ export const postV1InvoicesInvoiceHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -81522,6 +82026,7 @@ export const postV1InvoicesInvoiceAddLinesHandler = defineHandler({
               amount: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -81556,6 +82061,7 @@ export const postV1InvoicesInvoiceAddLinesHandler = defineHandler({
                 end: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -81563,6 +82069,7 @@ export const postV1InvoicesInvoiceAddLinesHandler = defineHandler({
                 start: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -81602,6 +82109,7 @@ export const postV1InvoicesInvoiceAddLinesHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -81613,6 +82121,7 @@ export const postV1InvoicesInvoiceAddLinesHandler = defineHandler({
               quantity: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -81629,6 +82138,7 @@ export const postV1InvoicesInvoiceAddLinesHandler = defineHandler({
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -81656,6 +82166,7 @@ export const postV1InvoicesInvoiceAddLinesHandler = defineHandler({
                         percentage: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                          v.metadata({ type: 'number' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.finite(),
@@ -81706,6 +82217,7 @@ export const postV1InvoicesInvoiceAddLinesHandler = defineHandler({
                       taxable_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -81800,6 +82312,7 @@ export const getV1InvoicesInvoiceLinesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -81843,6 +82356,7 @@ export const postV1InvoicesInvoiceLinesLineItemIdHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -81907,6 +82421,7 @@ export const postV1InvoicesInvoiceLinesLineItemIdHandler = defineHandler({
           end: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -81914,6 +82429,7 @@ export const postV1InvoicesInvoiceLinesLineItemIdHandler = defineHandler({
           start: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -81958,6 +82474,7 @@ export const postV1InvoicesInvoiceLinesLineItemIdHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -81977,6 +82494,7 @@ export const postV1InvoicesInvoiceLinesLineItemIdHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -82001,6 +82519,7 @@ export const postV1InvoicesInvoiceLinesLineItemIdHandler = defineHandler({
                 amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -82021,6 +82540,7 @@ export const postV1InvoicesInvoiceLinesLineItemIdHandler = defineHandler({
                   percentage: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                    v.metadata({ type: 'number' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.finite(),
@@ -82071,6 +82591,7 @@ export const postV1InvoicesInvoiceLinesLineItemIdHandler = defineHandler({
                 taxable_amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -82270,6 +82791,7 @@ export const postV1InvoicesInvoiceUpdateLinesHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -82310,6 +82832,7 @@ export const postV1InvoicesInvoiceUpdateLinesHandler = defineHandler({
                 end: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -82317,6 +82840,7 @@ export const postV1InvoicesInvoiceUpdateLinesHandler = defineHandler({
                 start: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -82358,6 +82882,7 @@ export const postV1InvoicesInvoiceUpdateLinesHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -82373,6 +82898,7 @@ export const postV1InvoicesInvoiceUpdateLinesHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -82391,6 +82917,7 @@ export const postV1InvoicesInvoiceUpdateLinesHandler = defineHandler({
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -82418,6 +82945,7 @@ export const postV1InvoicesInvoiceUpdateLinesHandler = defineHandler({
                         percentage: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                          v.metadata({ type: 'number' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.finite(),
@@ -82468,6 +82996,7 @@ export const postV1InvoicesInvoiceUpdateLinesHandler = defineHandler({
                       taxable_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -82527,6 +83056,7 @@ export const getV1IssuingAuthorizationsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -82534,6 +83064,7 @@ export const getV1IssuingAuthorizationsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -82541,6 +83072,7 @@ export const getV1IssuingAuthorizationsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -82548,6 +83080,7 @@ export const getV1IssuingAuthorizationsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -82557,6 +83090,7 @@ export const getV1IssuingAuthorizationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -82571,6 +83105,7 @@ export const getV1IssuingAuthorizationsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -82650,6 +83185,7 @@ export const postV1IssuingAuthorizationsAuthorizationApproveHandler = defineHand
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -82709,6 +83245,7 @@ export const getV1IssuingCardholdersHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -82716,6 +83253,7 @@ export const getV1IssuingCardholdersHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -82723,6 +83261,7 @@ export const getV1IssuingCardholdersHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -82730,6 +83269,7 @@ export const getV1IssuingCardholdersHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -82739,6 +83279,7 @@ export const getV1IssuingCardholdersHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -82754,6 +83295,7 @@ export const getV1IssuingCardholdersHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -82832,6 +83374,7 @@ export const postV1IssuingCardholdersHandler = defineHandler({
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -82846,6 +83389,7 @@ export const postV1IssuingCardholdersHandler = defineHandler({
               day: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -82853,6 +83397,7 @@ export const postV1IssuingCardholdersHandler = defineHandler({
               month: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -82860,6 +83405,7 @@ export const postV1IssuingCardholdersHandler = defineHandler({
               year: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -83568,6 +84114,7 @@ export const postV1IssuingCardholdersHandler = defineHandler({
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -83973,6 +84520,7 @@ export const postV1IssuingCardholdersCardholderHandler = defineHandler({
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -83987,6 +84535,7 @@ export const postV1IssuingCardholdersCardholderHandler = defineHandler({
               day: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -83994,6 +84543,7 @@ export const postV1IssuingCardholdersCardholderHandler = defineHandler({
               month: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -84001,6 +84551,7 @@ export const postV1IssuingCardholdersCardholderHandler = defineHandler({
               year: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -84695,6 +85246,7 @@ export const postV1IssuingCardholdersCardholderHandler = defineHandler({
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -85043,6 +85595,7 @@ export const getV1IssuingCardsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -85050,6 +85603,7 @@ export const getV1IssuingCardsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -85057,6 +85611,7 @@ export const getV1IssuingCardsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -85064,6 +85619,7 @@ export const getV1IssuingCardsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -85073,6 +85629,7 @@ export const getV1IssuingCardsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -85082,6 +85639,7 @@ export const getV1IssuingCardsHandler = defineHandler({
       exp_month: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -85089,6 +85647,7 @@ export const getV1IssuingCardsHandler = defineHandler({
       exp_year: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -85102,6 +85661,7 @@ export const getV1IssuingCardsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -85153,6 +85713,7 @@ export const postV1IssuingCardsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -85167,6 +85728,7 @@ export const postV1IssuingCardsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -85201,6 +85763,7 @@ export const postV1IssuingCardsHandler = defineHandler({
             payment_count: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -85939,6 +86502,7 @@ export const postV1IssuingCardsHandler = defineHandler({
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -87010,6 +87574,7 @@ export const postV1IssuingCardsCardHandler = defineHandler({
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -87358,6 +87923,7 @@ export const getV1IssuingDisputesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -87365,6 +87931,7 @@ export const getV1IssuingDisputesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -87372,6 +87939,7 @@ export const getV1IssuingDisputesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -87379,6 +87947,7 @@ export const getV1IssuingDisputesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -87388,6 +87957,7 @@ export const getV1IssuingDisputesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -87402,6 +87972,7 @@ export const getV1IssuingDisputesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -87443,6 +88014,7 @@ export const postV1IssuingDisputesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -87462,6 +88034,7 @@ export const postV1IssuingDisputesHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87484,6 +88057,7 @@ export const postV1IssuingDisputesHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87501,6 +88075,7 @@ export const postV1IssuingDisputesHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87542,6 +88117,7 @@ export const postV1IssuingDisputesHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87557,6 +88133,7 @@ export const postV1IssuingDisputesHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87584,6 +88161,7 @@ export const postV1IssuingDisputesHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87632,6 +88210,7 @@ export const postV1IssuingDisputesHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87647,6 +88226,7 @@ export const postV1IssuingDisputesHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87713,6 +88293,7 @@ export const postV1IssuingDisputesDisputeHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -87732,6 +88313,7 @@ export const postV1IssuingDisputesDisputeHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87754,6 +88336,7 @@ export const postV1IssuingDisputesDisputeHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87771,6 +88354,7 @@ export const postV1IssuingDisputesDisputeHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87812,6 +88396,7 @@ export const postV1IssuingDisputesDisputeHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87827,6 +88412,7 @@ export const postV1IssuingDisputesDisputeHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87854,6 +88440,7 @@ export const postV1IssuingDisputesDisputeHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87902,6 +88489,7 @@ export const postV1IssuingDisputesDisputeHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87917,6 +88505,7 @@ export const postV1IssuingDisputesDisputeHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -87985,6 +88574,7 @@ export const getV1IssuingPersonalizationDesignsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -88239,6 +88829,7 @@ export const getV1IssuingPhysicalBundlesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -88336,6 +88927,7 @@ export const getV1IssuingTokensHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -88343,6 +88935,7 @@ export const getV1IssuingTokensHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -88350,6 +88943,7 @@ export const getV1IssuingTokensHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -88357,6 +88951,7 @@ export const getV1IssuingTokensHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -88366,6 +88961,7 @@ export const getV1IssuingTokensHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -88384,6 +88980,7 @@ export const getV1IssuingTokensHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -88464,6 +89061,7 @@ export const getV1IssuingTransactionsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -88471,6 +89069,7 @@ export const getV1IssuingTransactionsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -88478,6 +89077,7 @@ export const getV1IssuingTransactionsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -88485,6 +89085,7 @@ export const getV1IssuingTransactionsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -88494,6 +89095,7 @@ export const getV1IssuingTransactionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -88508,6 +89110,7 @@ export const getV1IssuingTransactionsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -88627,6 +89230,7 @@ export const postV1LinkAccountSessionsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -88711,6 +89315,7 @@ export const getV1LinkedAccountsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -88798,6 +89403,7 @@ export const getV1LinkedAccountsAccountOwnersHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -88887,6 +89493,7 @@ export const getV1PaymentAttemptRecordsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -88944,6 +89551,7 @@ export const getV1PaymentIntentsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -88951,6 +89559,7 @@ export const getV1PaymentIntentsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -88958,6 +89567,7 @@ export const getV1PaymentIntentsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -88965,6 +89575,7 @@ export const getV1PaymentIntentsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -88974,6 +89585,7 @@ export const getV1PaymentIntentsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -88990,6 +89602,7 @@ export const getV1PaymentIntentsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -89142,6 +89755,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -89158,6 +89772,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -89181,6 +89796,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -89218,6 +89834,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -89227,6 +89844,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                         total_tax_amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -89236,6 +89854,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                     unit_cost: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -89253,6 +89872,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -89273,6 +89893,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                 total_tax_amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -89290,6 +89911,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -89501,6 +90123,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -89748,6 +90371,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                   day: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -89755,6 +90379,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                   month: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -89762,6 +90387,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                   year: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -89919,6 +90545,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -89928,6 +90555,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                     end_date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -90109,6 +90737,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                       expires_at: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -90126,6 +90755,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                   expires_after_days: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -90153,6 +90783,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -90169,6 +90800,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -90179,6 +90811,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -90189,6 +90822,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -90198,6 +90832,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                     start_date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -90263,6 +90898,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -90395,6 +91031,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                       average_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -90402,6 +91039,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                       maximum_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -90409,6 +91047,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                       minimum_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -90417,6 +91056,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                       purchase_interval_count: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -90485,6 +91125,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -90496,6 +91137,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -90524,6 +91166,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -90534,6 +91177,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -90608,6 +91252,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                   expires_after_days: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -90688,6 +91333,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -90711,6 +91357,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -90745,6 +91392,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                   expires_after_seconds: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -90752,6 +91400,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                   expires_at: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -90761,6 +91410,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -90885,6 +91535,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -90894,6 +91545,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
                       end_date: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -91068,6 +91720,7 @@ export const postV1PaymentIntentsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -91127,6 +91780,7 @@ export const getV1PaymentIntentsSearchHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -91297,6 +91951,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -91313,6 +91968,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -91336,6 +91992,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -91377,6 +92034,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                       quantity: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -91386,6 +92044,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                           total_tax_amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -91395,6 +92054,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                       unit_cost: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -91412,6 +92072,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -91435,6 +92096,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                   total_tax_amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -91453,6 +92115,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -91781,6 +92444,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                   day: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -91788,6 +92452,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                   month: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -91795,6 +92460,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                   year: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -91952,6 +92618,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -91961,6 +92628,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                     end_date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -92140,6 +92808,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                       expires_at: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -92157,6 +92826,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                   expires_after_days: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -92184,6 +92854,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -92200,6 +92871,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -92210,6 +92882,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -92220,6 +92893,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -92229,6 +92903,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                     start_date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -92294,6 +92969,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -92426,6 +93102,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                       average_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -92433,6 +93110,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                       maximum_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -92440,6 +93118,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                       minimum_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -92448,6 +93127,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                       purchase_interval_count: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -92516,6 +93196,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -92527,6 +93208,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -92555,6 +93237,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -92565,6 +93248,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -92639,6 +93323,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                   expires_after_days: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -92719,6 +93404,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -92742,6 +93428,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -92776,6 +93463,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                   expires_after_seconds: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -92783,6 +93471,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                   expires_at: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -92792,6 +93481,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -92916,6 +93606,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -92925,6 +93616,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
                       end_date: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -93069,6 +93761,7 @@ export const postV1PaymentIntentsIntentHandler = defineHandler({
             amount: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -93111,6 +93804,7 @@ export const getV1PaymentIntentsIntentAmountDetailsLineItemsHandler = defineHand
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -93154,6 +93848,7 @@ export const postV1PaymentIntentsIntentApplyCustomerBalanceHandler = defineHandl
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -93215,6 +93910,7 @@ export const postV1PaymentIntentsIntentCaptureHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -93238,6 +93934,7 @@ export const postV1PaymentIntentsIntentCaptureHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -93275,6 +93972,7 @@ export const postV1PaymentIntentsIntentCaptureHandler = defineHandler({
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -93284,6 +93982,7 @@ export const postV1PaymentIntentsIntentCaptureHandler = defineHandler({
                         total_tax_amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -93293,6 +93992,7 @@ export const postV1PaymentIntentsIntentCaptureHandler = defineHandler({
                     unit_cost: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -93310,6 +94010,7 @@ export const postV1PaymentIntentsIntentCaptureHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -93330,6 +94031,7 @@ export const postV1PaymentIntentsIntentCaptureHandler = defineHandler({
                 total_tax_amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -93345,6 +94047,7 @@ export const postV1PaymentIntentsIntentCaptureHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -93357,6 +94060,7 @@ export const postV1PaymentIntentsIntentCaptureHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -93436,6 +94140,7 @@ export const postV1PaymentIntentsIntentCaptureHandler = defineHandler({
             amount: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -93575,6 +94280,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -93598,6 +94304,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -93639,6 +94346,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                       quantity: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -93648,6 +94356,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                           total_tax_amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -93657,6 +94366,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                       unit_cost: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -93674,6 +94384,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -93697,6 +94408,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                   total_tax_amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -93714,6 +94426,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -93848,6 +94561,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -94079,6 +94793,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                   day: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -94086,6 +94801,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                   month: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -94093,6 +94809,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                   year: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -94250,6 +94967,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -94259,6 +94977,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                     end_date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -94438,6 +95157,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                       expires_at: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -94455,6 +95175,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                   expires_after_days: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -94482,6 +95203,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -94498,6 +95220,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -94508,6 +95231,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -94518,6 +95242,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -94527,6 +95252,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                     start_date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -94592,6 +95318,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -94724,6 +95451,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                       average_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -94731,6 +95459,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                       maximum_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -94738,6 +95467,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                       minimum_amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -94746,6 +95476,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                       purchase_interval_count: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -94814,6 +95545,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -94825,6 +95557,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                               amount: v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -94853,6 +95586,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -94863,6 +95597,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -94937,6 +95672,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                   expires_after_days: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -95017,6 +95753,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -95040,6 +95777,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -95074,6 +95812,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                   expires_after_seconds: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -95081,6 +95820,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                   expires_at: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -95090,6 +95830,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -95214,6 +95955,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                       amount: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -95223,6 +95965,7 @@ export const postV1PaymentIntentsIntentConfirmHandler = defineHandler({
                       end_date: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -95388,6 +96131,7 @@ export const postV1PaymentIntentsIntentIncrementAuthorizationHandler = defineHan
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -95404,6 +96148,7 @@ export const postV1PaymentIntentsIntentIncrementAuthorizationHandler = defineHan
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -95427,6 +96172,7 @@ export const postV1PaymentIntentsIntentIncrementAuthorizationHandler = defineHan
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -95464,6 +96210,7 @@ export const postV1PaymentIntentsIntentIncrementAuthorizationHandler = defineHan
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -95473,6 +96220,7 @@ export const postV1PaymentIntentsIntentIncrementAuthorizationHandler = defineHan
                         total_tax_amount: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -95482,6 +96230,7 @@ export const postV1PaymentIntentsIntentIncrementAuthorizationHandler = defineHan
                     unit_cost: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -95499,6 +96248,7 @@ export const postV1PaymentIntentsIntentIncrementAuthorizationHandler = defineHan
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -95519,6 +96269,7 @@ export const postV1PaymentIntentsIntentIncrementAuthorizationHandler = defineHan
                 total_tax_amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -95536,6 +96287,7 @@ export const postV1PaymentIntentsIntentIncrementAuthorizationHandler = defineHan
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -95613,6 +96365,7 @@ export const postV1PaymentIntentsIntentIncrementAuthorizationHandler = defineHan
             amount: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -95640,6 +96393,7 @@ export const postV1PaymentIntentsIntentVerifyMicrodepositsHandler = defineHandle
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -95690,6 +96444,7 @@ export const getV1PaymentLinksHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -95751,6 +96506,7 @@ export const postV1PaymentLinksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -95765,6 +96521,7 @@ export const postV1PaymentLinksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -95853,6 +96610,7 @@ export const postV1PaymentLinksHandler = defineHandler({
                     maximum_length: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -95860,6 +96618,7 @@ export const postV1PaymentLinksHandler = defineHandler({
                     minimum_length: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -95881,6 +96640,7 @@ export const postV1PaymentLinksHandler = defineHandler({
                     maximum_length: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -95888,6 +96648,7 @@ export const postV1PaymentLinksHandler = defineHandler({
                     minimum_length: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -96033,6 +96794,7 @@ export const postV1PaymentLinksHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -96042,6 +96804,7 @@ export const postV1PaymentLinksHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -96087,6 +96850,7 @@ export const postV1PaymentLinksHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -96099,6 +96863,7 @@ export const postV1PaymentLinksHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -96110,6 +96875,7 @@ export const postV1PaymentLinksHandler = defineHandler({
             quantity: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -96203,6 +96969,7 @@ export const postV1PaymentLinksHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -96212,6 +96979,7 @@ export const postV1PaymentLinksHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -96223,6 +96991,7 @@ export const postV1PaymentLinksHandler = defineHandler({
               quantity: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -96372,6 +97141,7 @@ export const postV1PaymentLinksHandler = defineHandler({
             limit: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -96673,6 +97443,7 @@ export const postV1PaymentLinksHandler = defineHandler({
             trial_period_days: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -96709,6 +97480,7 @@ export const postV1PaymentLinksHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -96777,6 +97549,7 @@ export const postV1PaymentLinksPaymentLinkHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -96792,6 +97565,7 @@ export const postV1PaymentLinksPaymentLinkHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -96867,6 +97641,7 @@ export const postV1PaymentLinksPaymentLinkHandler = defineHandler({
                       maximum_length: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -96874,6 +97649,7 @@ export const postV1PaymentLinksPaymentLinkHandler = defineHandler({
                       minimum_length: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -96895,6 +97671,7 @@ export const postV1PaymentLinksPaymentLinkHandler = defineHandler({
                       maximum_length: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -96902,6 +97679,7 @@ export const postV1PaymentLinksPaymentLinkHandler = defineHandler({
                       minimum_length: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -97038,6 +97816,7 @@ export const postV1PaymentLinksPaymentLinkHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -97047,6 +97826,7 @@ export const postV1PaymentLinksPaymentLinkHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -97059,6 +97839,7 @@ export const postV1PaymentLinksPaymentLinkHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -97137,6 +97918,7 @@ export const postV1PaymentLinksPaymentLinkHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -97146,6 +97928,7 @@ export const postV1PaymentLinksPaymentLinkHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -97157,6 +97940,7 @@ export const postV1PaymentLinksPaymentLinkHandler = defineHandler({
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -97314,6 +98098,7 @@ export const postV1PaymentLinksPaymentLinkHandler = defineHandler({
               limit: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -97617,6 +98402,7 @@ export const postV1PaymentLinksPaymentLinkHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -97656,6 +98442,7 @@ export const postV1PaymentLinksPaymentLinkHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -97689,6 +98476,7 @@ export const getV1PaymentLinksPaymentLinkLineItemsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -97739,6 +98527,7 @@ export const getV1PaymentMethodConfigurationsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -99325,6 +100114,7 @@ export const getV1PaymentMethodDomainsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -99463,6 +100253,7 @@ export const getV1PaymentMethodsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -99686,6 +100477,7 @@ export const postV1PaymentMethodsHandler = defineHandler({
             exp_month: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -99693,6 +100485,7 @@ export const postV1PaymentMethodsHandler = defineHandler({
             exp_year: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -99881,6 +100674,7 @@ export const postV1PaymentMethodsHandler = defineHandler({
               day: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -99888,6 +100682,7 @@ export const postV1PaymentMethodsHandler = defineHandler({
               month: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -99895,6 +100690,7 @@ export const postV1PaymentMethodsHandler = defineHandler({
               year: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -100206,6 +101002,7 @@ export const postV1PaymentMethodsHandler = defineHandler({
                 amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -100215,6 +101012,7 @@ export const postV1PaymentMethodsHandler = defineHandler({
                 end_date: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -100315,6 +101113,7 @@ export const postV1PaymentMethodsPaymentMethodHandler = defineHandler({
             exp_month: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -100322,6 +101121,7 @@ export const postV1PaymentMethodsPaymentMethodHandler = defineHandler({
             exp_year: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -100415,6 +101215,7 @@ export const getV1PaymentRecordsHandler = defineHandler({
       created_after: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -100422,6 +101223,7 @@ export const getV1PaymentRecordsHandler = defineHandler({
       created_before: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -100435,6 +101237,7 @@ export const getV1PaymentRecordsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -100475,6 +101278,7 @@ export const postV1PaymentRecordsReportPaymentHandler = defineHandler({
         value: v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -100488,6 +101292,7 @@ export const postV1PaymentRecordsReportPaymentHandler = defineHandler({
           canceled_at: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -100541,6 +101346,7 @@ export const postV1PaymentRecordsReportPaymentHandler = defineHandler({
           failed_at: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -100555,6 +101361,7 @@ export const postV1PaymentRecordsReportPaymentHandler = defineHandler({
           guaranteed_at: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -100567,6 +101374,7 @@ export const postV1PaymentRecordsReportPaymentHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -100681,6 +101489,7 @@ export const postV1PaymentRecordsIdReportPaymentAttemptHandler = defineHandler({
           canceled_at: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -100713,6 +101522,7 @@ export const postV1PaymentRecordsIdReportPaymentAttemptHandler = defineHandler({
           failed_at: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -100727,6 +101537,7 @@ export const postV1PaymentRecordsIdReportPaymentAttemptHandler = defineHandler({
           guaranteed_at: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -100739,6 +101550,7 @@ export const postV1PaymentRecordsIdReportPaymentAttemptHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -100827,6 +101639,7 @@ export const postV1PaymentRecordsIdReportPaymentAttemptCanceledHandler = defineH
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -100874,6 +101687,7 @@ export const postV1PaymentRecordsIdReportPaymentAttemptFailedHandler = defineHan
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -100909,6 +101723,7 @@ export const postV1PaymentRecordsIdReportPaymentAttemptGuaranteedHandler = defin
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -101001,6 +101816,7 @@ export const postV1PaymentRecordsIdReportRefundHandler = defineHandler({
           value: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -101026,6 +101842,7 @@ export const postV1PaymentRecordsIdReportRefundHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -101059,6 +101876,7 @@ export const postV1PaymentRecordsIdReportRefundHandler = defineHandler({
           refunded_at: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -101080,6 +101898,7 @@ export const getV1PayoutsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101087,6 +101906,7 @@ export const getV1PayoutsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101094,6 +101914,7 @@ export const getV1PayoutsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101101,6 +101922,7 @@ export const getV1PayoutsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101110,6 +101932,7 @@ export const getV1PayoutsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -101121,6 +101944,7 @@ export const getV1PayoutsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101128,6 +101952,7 @@ export const getV1PayoutsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101135,6 +101960,7 @@ export const getV1PayoutsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101142,6 +101968,7 @@ export const getV1PayoutsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101151,6 +101978,7 @@ export const getV1PayoutsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -101166,6 +101994,7 @@ export const getV1PayoutsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -101205,6 +102034,7 @@ export const postV1PayoutsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -101374,6 +102204,7 @@ export const getV1PlansHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101381,6 +102212,7 @@ export const getV1PlansHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101388,6 +102220,7 @@ export const getV1PlansHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101395,6 +102228,7 @@ export const getV1PlansHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101404,6 +102238,7 @@ export const getV1PlansHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -101418,6 +102253,7 @@ export const getV1PlansHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -101470,6 +102306,7 @@ export const postV1PlansHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -101528,6 +102365,7 @@ export const postV1PlansHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -101606,6 +102444,7 @@ export const postV1PlansHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -101616,6 +102455,7 @@ export const postV1PlansHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -101627,6 +102467,7 @@ export const postV1PlansHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -101654,6 +102495,7 @@ export const postV1PlansHandler = defineHandler({
           divide_by: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -101670,6 +102512,7 @@ export const postV1PlansHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -101746,6 +102589,7 @@ export const postV1PlansPlanHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -101779,6 +102623,7 @@ export const getV1PricesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101786,6 +102631,7 @@ export const getV1PricesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101793,6 +102639,7 @@ export const getV1PricesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101800,6 +102647,7 @@ export const getV1PricesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -101809,6 +102657,7 @@ export const getV1PricesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -101824,6 +102673,7 @@ export const getV1PricesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -101912,6 +102762,7 @@ export const postV1PricesHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -101921,6 +102772,7 @@ export const postV1PricesHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -101930,6 +102782,7 @@ export const postV1PricesHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -101948,6 +102801,7 @@ export const postV1PricesHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -101958,6 +102812,7 @@ export const postV1PricesHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -101969,6 +102824,7 @@ export const postV1PricesHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -101980,6 +102836,7 @@ export const postV1PricesHandler = defineHandler({
               unit_amount: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -102005,6 +102862,7 @@ export const postV1PricesHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -102014,6 +102872,7 @@ export const postV1PricesHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -102023,6 +102882,7 @@ export const postV1PricesHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -102114,6 +102974,7 @@ export const postV1PricesHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -102144,6 +103005,7 @@ export const postV1PricesHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -102154,6 +103016,7 @@ export const postV1PricesHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -102165,6 +103028,7 @@ export const postV1PricesHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -102204,6 +103068,7 @@ export const postV1PricesHandler = defineHandler({
           divide_by: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -102220,6 +103085,7 @@ export const postV1PricesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -102254,6 +103120,7 @@ export const getV1PricesSearchHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -102331,6 +103198,7 @@ export const postV1PricesPriceHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -102340,6 +103208,7 @@ export const postV1PricesPriceHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -102349,6 +103218,7 @@ export const postV1PricesPriceHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -102367,6 +103237,7 @@ export const postV1PricesPriceHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -102377,6 +103248,7 @@ export const postV1PricesPriceHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -102388,6 +103260,7 @@ export const postV1PricesPriceHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -102399,6 +103272,7 @@ export const postV1PricesPriceHandler = defineHandler({
                 unit_amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -102472,6 +103346,7 @@ export const getV1ProductCatalogTrialOffersHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -102479,6 +103354,7 @@ export const getV1ProductCatalogTrialOffersHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -102486,6 +103362,7 @@ export const getV1ProductCatalogTrialOffersHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -102493,6 +103370,7 @@ export const getV1ProductCatalogTrialOffersHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -102502,6 +103380,7 @@ export const getV1ProductCatalogTrialOffersHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -102516,6 +103395,7 @@ export const getV1ProductCatalogTrialOffersHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -102577,6 +103457,7 @@ export const postV1ProductCatalogTrialOffersHandler = defineHandler({
             iterations: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -102669,6 +103550,7 @@ export const getV1ProductsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -102676,6 +103558,7 @@ export const getV1ProductsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -102683,6 +103566,7 @@ export const getV1ProductsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -102690,6 +103574,7 @@ export const getV1ProductsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -102699,6 +103584,7 @@ export const getV1ProductsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -102718,6 +103604,7 @@ export const getV1ProductsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -102789,6 +103676,7 @@ export const postV1ProductsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -102798,6 +103686,7 @@ export const postV1ProductsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -102807,6 +103696,7 @@ export const postV1ProductsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -102825,6 +103715,7 @@ export const postV1ProductsHandler = defineHandler({
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -102835,6 +103726,7 @@ export const postV1ProductsHandler = defineHandler({
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -102846,6 +103738,7 @@ export const postV1ProductsHandler = defineHandler({
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -102857,6 +103750,7 @@ export const postV1ProductsHandler = defineHandler({
                   unit_amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -102877,6 +103771,7 @@ export const postV1ProductsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -102886,6 +103781,7 @@ export const postV1ProductsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -102895,6 +103791,7 @@ export const postV1ProductsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -102910,6 +103807,7 @@ export const postV1ProductsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -102922,6 +103820,7 @@ export const postV1ProductsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -103002,6 +103901,7 @@ export const postV1ProductsHandler = defineHandler({
           height: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -103009,6 +103909,7 @@ export const postV1ProductsHandler = defineHandler({
           length: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -103016,6 +103917,7 @@ export const postV1ProductsHandler = defineHandler({
           weight: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -103023,6 +103925,7 @@ export const postV1ProductsHandler = defineHandler({
           width: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -103099,6 +104002,7 @@ export const getV1ProductsSearchHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -103222,6 +104126,7 @@ export const postV1ProductsIdHandler = defineHandler({
             height: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -103229,6 +104134,7 @@ export const postV1ProductsIdHandler = defineHandler({
             length: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -103236,6 +104142,7 @@ export const postV1ProductsIdHandler = defineHandler({
             weight: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -103243,6 +104150,7 @@ export const postV1ProductsIdHandler = defineHandler({
             width: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -103318,6 +104226,7 @@ export const getV1ProductsProductFeaturesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -103416,6 +104325,7 @@ export const getV1PromotionCodesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -103423,6 +104333,7 @@ export const getV1PromotionCodesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -103430,6 +104341,7 @@ export const getV1PromotionCodesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -103437,6 +104349,7 @@ export const getV1PromotionCodesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -103446,6 +104359,7 @@ export const getV1PromotionCodesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -103462,6 +104376,7 @@ export const getV1PromotionCodesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -103545,6 +104460,7 @@ export const postV1PromotionCodesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -103559,6 +104475,7 @@ export const postV1PromotionCodesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -103594,6 +104511,7 @@ export const postV1PromotionCodesHandler = defineHandler({
                   minimum_amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -103609,6 +104527,7 @@ export const postV1PromotionCodesHandler = defineHandler({
             minimum_amount: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -103676,6 +104595,7 @@ export const postV1PromotionCodesPromotionCodeHandler = defineHandler({
                   minimum_amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -103706,6 +104626,7 @@ export const getV1QuotesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -103748,6 +104669,7 @@ export const postV1QuotesHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -103763,6 +104685,7 @@ export const postV1QuotesHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -103856,6 +104779,7 @@ export const postV1QuotesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -103912,6 +104836,7 @@ export const postV1QuotesHandler = defineHandler({
             days_until_due: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -103962,6 +104887,7 @@ export const postV1QuotesHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -103974,6 +104900,7 @@ export const postV1QuotesHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -103984,6 +104911,7 @@ export const postV1QuotesHandler = defineHandler({
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -104031,6 +104959,7 @@ export const postV1QuotesHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -104042,6 +104971,7 @@ export const postV1QuotesHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -104065,6 +104995,7 @@ export const postV1QuotesHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -104074,6 +105005,7 @@ export const postV1QuotesHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -104116,6 +105048,7 @@ export const postV1QuotesQuoteHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -104131,6 +105064,7 @@ export const postV1QuotesQuoteHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -104222,6 +105156,7 @@ export const postV1QuotesQuoteHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -104259,6 +105194,7 @@ export const postV1QuotesQuoteHandler = defineHandler({
             days_until_due: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -104310,6 +105246,7 @@ export const postV1QuotesQuoteHandler = defineHandler({
                         v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -104322,6 +105259,7 @@ export const postV1QuotesQuoteHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -104332,6 +105270,7 @@ export const postV1QuotesQuoteHandler = defineHandler({
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -104373,6 +105312,7 @@ export const postV1QuotesQuoteHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -104384,6 +105324,7 @@ export const postV1QuotesQuoteHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -104403,6 +105344,7 @@ export const postV1QuotesQuoteHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -104412,6 +105354,7 @@ export const postV1QuotesQuoteHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -104477,6 +105420,7 @@ export const getV1QuotesQuoteComputedUpfrontLineItemsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -104525,6 +105469,7 @@ export const postV1QuotesQuoteFinalizeHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -104551,6 +105496,7 @@ export const getV1QuotesQuoteLineItemsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -104607,6 +105553,7 @@ export const getV1RadarEarlyFraudWarningsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -104614,6 +105561,7 @@ export const getV1RadarEarlyFraudWarningsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -104621,6 +105569,7 @@ export const getV1RadarEarlyFraudWarningsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -104628,6 +105577,7 @@ export const getV1RadarEarlyFraudWarningsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -104637,6 +105587,7 @@ export const getV1RadarEarlyFraudWarningsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -104651,6 +105602,7 @@ export const getV1RadarEarlyFraudWarningsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -104744,6 +105696,7 @@ export const postV1RadarPaymentEvaluationsHandler = defineHandler({
         amount: v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -104825,6 +105778,7 @@ export const getV1RadarValueListItemsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -104832,6 +105786,7 @@ export const getV1RadarValueListItemsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -104839,6 +105794,7 @@ export const getV1RadarValueListItemsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -104846,6 +105802,7 @@ export const getV1RadarValueListItemsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -104855,6 +105812,7 @@ export const getV1RadarValueListItemsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -104873,6 +105831,7 @@ export const getV1RadarValueListItemsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -104965,6 +105924,7 @@ export const getV1RadarValueListsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -104972,6 +105932,7 @@ export const getV1RadarValueListsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -104979,6 +105940,7 @@ export const getV1RadarValueListsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -104986,6 +105948,7 @@ export const getV1RadarValueListsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -104995,6 +105958,7 @@ export const getV1RadarValueListsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -105009,6 +105973,7 @@ export const getV1RadarValueListsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -105156,6 +106121,7 @@ export const getV1RefundsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -105163,6 +106129,7 @@ export const getV1RefundsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -105170,6 +106137,7 @@ export const getV1RefundsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -105177,6 +106145,7 @@ export const getV1RefundsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -105186,6 +106155,7 @@ export const getV1RefundsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -105200,6 +106170,7 @@ export const getV1RefundsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -105239,6 +106210,7 @@ export const postV1RefundsHandler = defineHandler({
       amount: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -105377,6 +106349,7 @@ export const getV1ReportingReportRunsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -105384,6 +106357,7 @@ export const getV1ReportingReportRunsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -105391,6 +106365,7 @@ export const getV1ReportingReportRunsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -105398,6 +106373,7 @@ export const getV1ReportingReportRunsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -105407,6 +106383,7 @@ export const getV1ReportingReportRunsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -105421,6 +106398,7 @@ export const getV1ReportingReportRunsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -105481,6 +106459,7 @@ export const postV1ReportingReportRunsHandler = defineHandler({
             interval_end: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -105488,6 +106467,7 @@ export const postV1ReportingReportRunsHandler = defineHandler({
             interval_start: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -106224,6 +107204,7 @@ export const getV1ReviewsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -106231,6 +107212,7 @@ export const getV1ReviewsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -106238,6 +107220,7 @@ export const getV1ReviewsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -106245,6 +107228,7 @@ export const getV1ReviewsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -106254,6 +107238,7 @@ export const getV1ReviewsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -106268,6 +107253,7 @@ export const getV1ReviewsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -106341,6 +107327,7 @@ export const getV1SetupAttemptsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -106348,6 +107335,7 @@ export const getV1SetupAttemptsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -106355,6 +107343,7 @@ export const getV1SetupAttemptsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -106362,6 +107351,7 @@ export const getV1SetupAttemptsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -106371,6 +107361,7 @@ export const getV1SetupAttemptsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -106389,6 +107380,7 @@ export const getV1SetupAttemptsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -106436,6 +107428,7 @@ export const getV1SetupIntentsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -106443,6 +107436,7 @@ export const getV1SetupIntentsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -106450,6 +107444,7 @@ export const getV1SetupIntentsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -106457,6 +107452,7 @@ export const getV1SetupIntentsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -106466,6 +107462,7 @@ export const getV1SetupIntentsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -106482,6 +107479,7 @@ export const getV1SetupIntentsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -106781,6 +107779,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -106990,6 +107989,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                   day: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -106997,6 +107997,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                   month: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -107004,6 +108005,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                   year: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -107161,6 +108163,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -107170,6 +108173,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                     end_date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -107243,6 +108247,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                     expires_at: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -107257,6 +108262,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -107268,6 +108274,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -107278,6 +108285,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -107287,6 +108295,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                   start_date: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -107331,6 +108340,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -107355,6 +108365,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                     average_amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -107362,6 +108373,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                     maximum_amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -107369,6 +108381,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                     minimum_amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -107377,6 +108390,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                     purchase_interval_count: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -107444,6 +108458,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -107454,6 +108469,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -107480,6 +108496,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -107503,6 +108520,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -107535,6 +108553,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -107575,6 +108594,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -107584,6 +108604,7 @@ export const postV1SetupIntentsHandler = defineHandler({
                     end_date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -107659,6 +108680,7 @@ export const postV1SetupIntentsHandler = defineHandler({
           amount: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -108126,6 +109148,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                   day: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -108133,6 +109156,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                   month: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -108140,6 +109164,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                   year: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -108297,6 +109322,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -108306,6 +109332,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                     end_date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -108379,6 +109406,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                     expires_at: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -108393,6 +109421,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -108404,6 +109433,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -108414,6 +109444,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -108423,6 +109454,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                   start_date: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -108467,6 +109499,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -108491,6 +109524,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                     average_amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -108498,6 +109532,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                     maximum_amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -108505,6 +109540,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                     minimum_amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -108513,6 +109549,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                     purchase_interval_count: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -108580,6 +109617,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -108590,6 +109628,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -108616,6 +109655,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -108639,6 +109679,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -108671,6 +109712,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -108711,6 +109753,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -108720,6 +109763,7 @@ export const postV1SetupIntentsIntentHandler = defineHandler({
                     end_date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -108953,6 +109997,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -109156,6 +110201,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                   day: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -109163,6 +110209,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                   month: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -109170,6 +110217,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                   year: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -109327,6 +110375,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -109336,6 +110385,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                     end_date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -109409,6 +110459,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                     expires_at: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -109423,6 +110474,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -109434,6 +110486,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -109444,6 +110497,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -109453,6 +110507,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                   start_date: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -109497,6 +110552,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -109521,6 +110577,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                     average_amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -109528,6 +110585,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                     maximum_amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -109535,6 +110593,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                     minimum_amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -109543,6 +110602,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                     purchase_interval_count: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -109610,6 +110670,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -109620,6 +110681,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -109646,6 +110708,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -109669,6 +110732,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -109701,6 +110765,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -109741,6 +110806,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -109750,6 +110816,7 @@ export const postV1SetupIntentsIntentConfirmHandler = defineHandler({
                     end_date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -109847,6 +110914,7 @@ export const postV1SetupIntentsIntentVerifyMicrodepositsHandler = defineHandler(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -109894,6 +110962,7 @@ export const getV1ShippingRatesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -109901,6 +110970,7 @@ export const getV1ShippingRatesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -109908,6 +110978,7 @@ export const getV1ShippingRatesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -109915,6 +110986,7 @@ export const getV1ShippingRatesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -109924,6 +110996,7 @@ export const getV1ShippingRatesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -109939,6 +111012,7 @@ export const getV1ShippingRatesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -109982,6 +111056,7 @@ export const postV1ShippingRatesHandler = defineHandler({
               value: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -109992,6 +111067,7 @@ export const postV1ShippingRatesHandler = defineHandler({
               value: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -110026,6 +111102,7 @@ export const postV1ShippingRatesHandler = defineHandler({
           amount: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -110038,6 +111115,7 @@ export const postV1ShippingRatesHandler = defineHandler({
                 amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -110133,6 +111211,7 @@ export const postV1ShippingRatesShippingRateTokenHandler = defineHandler({
                   amount: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -110203,6 +111282,7 @@ export const getV1SigmaScheduledQueryRunsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -110257,6 +111337,7 @@ export const postV1SourcesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -110299,6 +111380,7 @@ export const postV1SourcesHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -110312,6 +111394,7 @@ export const postV1SourcesHandler = defineHandler({
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -110329,6 +111412,7 @@ export const postV1SourcesHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -110403,6 +111487,7 @@ export const postV1SourcesHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -110413,6 +111498,7 @@ export const postV1SourcesHandler = defineHandler({
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -110490,6 +111576,7 @@ export const postV1SourcesSourceHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -110512,6 +111599,7 @@ export const postV1SourcesSourceHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -110525,6 +111613,7 @@ export const postV1SourcesSourceHandler = defineHandler({
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -110542,6 +111631,7 @@ export const postV1SourcesSourceHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -110605,6 +111695,7 @@ export const postV1SourcesSourceHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -110615,6 +111706,7 @@ export const postV1SourcesSourceHandler = defineHandler({
                     quantity: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -110680,6 +111772,7 @@ export const getV1SourcesSourceSourceTransactionsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -110769,6 +111862,7 @@ export const getV1SubscriptionItemsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -110811,6 +111905,7 @@ export const postV1SubscriptionItemsHandler = defineHandler({
             usage_gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -110898,6 +111993,7 @@ export const postV1SubscriptionItemsHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -110909,6 +112005,7 @@ export const postV1SubscriptionItemsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -110934,6 +112031,7 @@ export const postV1SubscriptionItemsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -110948,6 +112046,7 @@ export const postV1SubscriptionItemsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -111003,6 +112102,7 @@ export const postV1SubscriptionItemsItemHandler = defineHandler({
             usage_gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111088,6 +112188,7 @@ export const postV1SubscriptionItemsItemHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -111099,6 +112200,7 @@ export const postV1SubscriptionItemsItemHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111120,6 +112222,7 @@ export const postV1SubscriptionItemsItemHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -111132,6 +112235,7 @@ export const postV1SubscriptionItemsItemHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -111191,6 +112295,7 @@ export const deleteV1SubscriptionItemsItemHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -111213,6 +112318,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111220,6 +112326,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111227,6 +112334,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111234,6 +112342,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111243,6 +112352,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -111254,6 +112364,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111261,6 +112372,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111268,6 +112380,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111275,6 +112388,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111284,6 +112398,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -111295,6 +112410,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111302,6 +112418,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111309,6 +112426,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111316,6 +112434,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111325,6 +112444,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -111341,6 +112461,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -111351,6 +112472,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111358,6 +112480,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111365,6 +112488,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111372,6 +112496,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -111381,6 +112506,7 @@ export const getV1SubscriptionSchedulesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -111447,6 +112573,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
             application_fee_percent: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -111471,6 +112598,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                   amount_gte: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -111517,6 +112645,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                 days_until_due: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -111536,6 +112665,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                    v.metadata({ type: 'number' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.finite(),
@@ -111589,6 +112719,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -111626,6 +112757,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -111637,6 +112769,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -111711,6 +112844,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -111723,6 +112857,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -111742,6 +112877,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -111752,6 +112888,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                         quantity: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -111775,6 +112912,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                  v.metadata({ type: 'number' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.finite(),
@@ -111803,6 +112941,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                       amount_gte: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -111862,6 +113001,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -111873,6 +113013,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -111909,6 +113050,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                     days_until_due: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -111938,6 +113080,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                           usage_gte: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -111974,6 +113117,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -111987,6 +113131,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -111997,6 +113142,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                       quantity: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -112026,6 +113172,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                      v.metadata({ type: 'number' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.finite(),
@@ -112045,6 +113192,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -112062,6 +113210,7 @@ export const postV1SubscriptionSchedulesHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -112102,6 +113251,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
             application_fee_percent: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -112126,6 +113276,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                   amount_gte: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -112172,6 +113323,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                 days_until_due: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -112191,6 +113343,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                    v.metadata({ type: 'number' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.finite(),
@@ -112240,6 +113393,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -112282,6 +113436,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                  v.metadata({ type: 'integer' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.safeInteger(),
@@ -112293,6 +113448,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -112370,6 +113526,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -112382,6 +113539,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                               v.pipe(
                                 v.string(),
                                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                v.metadata({ type: 'integer' }),
                                 v.transform((input) => Number(input)),
                                 v.number(),
                                 v.safeInteger(),
@@ -112401,6 +113559,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -112411,6 +113570,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                         quantity: v.pipe(
                           v.string(),
                           v.regex(/^-?(?:0|[1-9]\d*)$/),
+                          v.metadata({ type: 'integer' }),
                           v.transform((input) => Number(input)),
                           v.number(),
                           v.safeInteger(),
@@ -112434,6 +113594,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                  v.metadata({ type: 'number' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.finite(),
@@ -112462,6 +113623,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                       amount_gte: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -112520,6 +113682,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -112532,6 +113695,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -112570,6 +113734,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                     days_until_due: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -112599,6 +113764,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                           usage_gte: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -112635,6 +113801,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)$/),
+                              v.metadata({ type: 'integer' }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.safeInteger(),
@@ -112648,6 +113815,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -112658,6 +113826,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                       quantity: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -112686,6 +113855,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -112699,6 +113869,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                      v.metadata({ type: 'number' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.finite(),
@@ -112719,6 +113890,7 @@ export const postV1SubscriptionSchedulesScheduleHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -112823,6 +113995,7 @@ export const getV1SubscriptionsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -112830,6 +114003,7 @@ export const getV1SubscriptionsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -112837,6 +114011,7 @@ export const getV1SubscriptionsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -112844,6 +114019,7 @@ export const getV1SubscriptionsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -112853,6 +114029,7 @@ export const getV1SubscriptionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -112864,6 +114041,7 @@ export const getV1SubscriptionsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -112871,6 +114049,7 @@ export const getV1SubscriptionsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -112878,6 +114057,7 @@ export const getV1SubscriptionsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -112885,6 +114065,7 @@ export const getV1SubscriptionsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -112894,6 +114075,7 @@ export const getV1SubscriptionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -112905,6 +114087,7 @@ export const getV1SubscriptionsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -112912,6 +114095,7 @@ export const getV1SubscriptionsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -112919,6 +114103,7 @@ export const getV1SubscriptionsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -112926,6 +114111,7 @@ export const getV1SubscriptionsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -112935,6 +114121,7 @@ export const getV1SubscriptionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -112951,6 +114138,7 @@ export const getV1SubscriptionsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -113034,6 +114222,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -113046,6 +114235,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -113063,6 +114253,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -113073,6 +114264,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -113100,6 +114292,7 @@ export const postV1SubscriptionsHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -113127,6 +114320,7 @@ export const postV1SubscriptionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -113139,6 +114333,7 @@ export const postV1SubscriptionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -113152,6 +114347,7 @@ export const postV1SubscriptionsHandler = defineHandler({
           day_of_month: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -113160,6 +114356,7 @@ export const postV1SubscriptionsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -113169,6 +114366,7 @@ export const postV1SubscriptionsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -113178,6 +114376,7 @@ export const postV1SubscriptionsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -113187,6 +114386,7 @@ export const postV1SubscriptionsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -113236,6 +114436,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -113247,6 +114448,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -113269,6 +114471,7 @@ export const postV1SubscriptionsHandler = defineHandler({
               amount_gte: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -113291,6 +114494,7 @@ export const postV1SubscriptionsHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -113335,6 +114539,7 @@ export const postV1SubscriptionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -113453,6 +114658,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                     usage_gte: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -113490,6 +114696,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -113501,6 +114708,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -113511,6 +114719,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -113639,6 +114848,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                           expires_at: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -113657,6 +114867,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -113710,6 +114921,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -113739,6 +114951,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                       expires_after_seconds: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -113748,6 +114961,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -113776,6 +114990,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -113785,6 +115000,7 @@ export const postV1SubscriptionsHandler = defineHandler({
                           end_date: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -113917,6 +115133,7 @@ export const postV1SubscriptionsHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -113941,6 +115158,7 @@ export const postV1SubscriptionsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+              v.metadata({ type: 'number' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -113958,6 +115176,7 @@ export const postV1SubscriptionsHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -113981,6 +115200,7 @@ export const postV1SubscriptionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -114018,6 +115238,7 @@ export const getV1SubscriptionsSearchHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -114105,6 +115326,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -114117,6 +115339,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -114134,6 +115357,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -114144,6 +115368,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -114171,6 +115396,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -114230,6 +115456,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                           v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -114241,6 +115468,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -114266,6 +115494,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
               amount_gte: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -114288,6 +115517,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -114339,6 +115569,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -114457,6 +115688,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                     usage_gte: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -114505,6 +115737,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -114516,6 +115749,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -114526,6 +115760,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -114576,6 +115811,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -114674,6 +115910,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                           expires_at: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -114692,6 +115929,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -114745,6 +115983,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -114774,6 +116013,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                       expires_after_seconds: v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -114783,6 +116023,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -114811,6 +116052,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                           amount: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -114820,6 +116062,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
                           end_date: v.pipe(
                             v.string(),
                             v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
                             v.transform((input) => Number(input)),
                             v.number(),
                             v.safeInteger(),
@@ -114952,6 +116195,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -114974,6 +116218,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -114989,6 +116234,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                v.metadata({ type: 'number' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.finite(),
@@ -115008,6 +116254,7 @@ export const postV1SubscriptionsSubscriptionExposedIdHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -115206,6 +116453,7 @@ export const postV1SubscriptionsSubscriptionResumeHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -115427,6 +116675,7 @@ export const postV1TaxCalculationsHandler = defineHandler({
             amount: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -115438,6 +116687,7 @@ export const postV1TaxCalculationsHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -115477,6 +116727,7 @@ export const postV1TaxCalculationsHandler = defineHandler({
             amount: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -115494,6 +116745,7 @@ export const postV1TaxCalculationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -115535,6 +116787,7 @@ export const getV1TaxCalculationsCalculationLineItemsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -115588,6 +116841,7 @@ export const getV1TaxLocationsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -115689,6 +116943,7 @@ export const getV1TaxRegistrationsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -115730,6 +116985,7 @@ export const postV1TaxRegistrationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -116347,6 +117603,7 @@ export const postV1TaxRegistrationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -116385,6 +117642,7 @@ export const postV1TaxRegistrationsIdHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -116408,6 +117666,7 @@ export const postV1TaxRegistrationsIdHandler = defineHandler({
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -116506,6 +117765,7 @@ export const postV1TaxTransactionsCreateFromCalculationHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -116542,6 +117802,7 @@ export const postV1TaxTransactionsCreateReversalHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -116561,6 +117822,7 @@ export const postV1TaxTransactionsCreateReversalHandler = defineHandler({
               amount: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -116568,6 +117830,7 @@ export const postV1TaxTransactionsCreateReversalHandler = defineHandler({
               amount_tax: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -116578,6 +117841,7 @@ export const postV1TaxTransactionsCreateReversalHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -116620,6 +117884,7 @@ export const postV1TaxTransactionsCreateReversalHandler = defineHandler({
           amount: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -116627,6 +117892,7 @@ export const postV1TaxTransactionsCreateReversalHandler = defineHandler({
           amount_tax: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -116667,6 +117933,7 @@ export const getV1TaxTransactionsTransactionLineItemsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -116718,6 +117985,7 @@ export const getV1TaxCodesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -116777,6 +118045,7 @@ export const getV1TaxIdsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -117004,6 +118273,7 @@ export const getV1TaxRatesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -117011,6 +118281,7 @@ export const getV1TaxRatesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -117018,6 +118289,7 @@ export const getV1TaxRatesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -117025,6 +118297,7 @@ export const getV1TaxRatesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -117034,6 +118307,7 @@ export const getV1TaxRatesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -117053,6 +118327,7 @@ export const getV1TaxRatesHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -117157,6 +118432,7 @@ export const postV1TaxRatesHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+        v.metadata({ type: 'number' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.finite(),
@@ -117316,6 +118592,7 @@ export const getV1TerminalConfigurationsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -117406,6 +118683,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
           end_hour: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -117413,6 +118691,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
           start_hour: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -117449,6 +118728,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117464,6 +118744,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117473,6 +118754,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -117490,6 +118772,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117505,6 +118788,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117514,6 +118798,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -117531,6 +118816,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117546,6 +118832,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117555,6 +118842,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -117572,6 +118860,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117587,6 +118876,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117596,6 +118886,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -117613,6 +118904,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117628,6 +118920,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117637,6 +118930,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -117654,6 +118948,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117669,6 +118964,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117678,6 +118974,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -117695,6 +118992,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117710,6 +119008,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117719,6 +119018,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -117736,6 +119036,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117751,6 +119052,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117760,6 +119062,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -117777,6 +119080,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117792,6 +119096,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117801,6 +119106,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -117818,6 +119124,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117833,6 +119140,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117842,6 +119150,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -117859,6 +119168,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117874,6 +119184,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117883,6 +119194,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -117900,6 +119212,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117915,6 +119228,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117924,6 +119238,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -117941,6 +119256,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117956,6 +119272,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117965,6 +119282,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -117982,6 +119300,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -117997,6 +119316,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118006,6 +119326,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118023,6 +119344,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118038,6 +119360,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118047,6 +119370,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118064,6 +119388,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118079,6 +119404,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118088,6 +119414,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118105,6 +119432,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118120,6 +119448,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118129,6 +119458,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118146,6 +119476,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118161,6 +119492,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118170,6 +119502,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118187,6 +119520,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118202,6 +119536,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118211,6 +119546,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118228,6 +119564,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118243,6 +119580,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118252,6 +119590,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118269,6 +119608,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118284,6 +119624,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118293,6 +119634,7 @@ export const postV1TerminalConfigurationsHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118453,6 +119795,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
             end_hour: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -118460,6 +119803,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
             start_hour: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -118504,6 +119848,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118519,6 +119864,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118528,6 +119874,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118545,6 +119892,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118560,6 +119908,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118569,6 +119918,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118586,6 +119936,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118601,6 +119952,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118610,6 +119962,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118627,6 +119980,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118642,6 +119996,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118651,6 +120006,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118668,6 +120024,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118683,6 +120040,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118692,6 +120050,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118709,6 +120068,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118724,6 +120084,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118733,6 +120094,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118750,6 +120112,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118765,6 +120128,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118774,6 +120138,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118791,6 +120156,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118806,6 +120172,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118815,6 +120182,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118832,6 +120200,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118847,6 +120216,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118856,6 +120226,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118873,6 +120244,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118888,6 +120260,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118897,6 +120270,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118914,6 +120288,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118929,6 +120304,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118938,6 +120314,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118955,6 +120332,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118970,6 +120348,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -118979,6 +120358,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -118996,6 +120376,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119011,6 +120392,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119020,6 +120402,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -119037,6 +120420,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119052,6 +120436,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119061,6 +120446,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -119078,6 +120464,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119093,6 +120480,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119102,6 +120490,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -119119,6 +120508,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119134,6 +120524,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119143,6 +120534,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -119160,6 +120552,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119175,6 +120568,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119184,6 +120578,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -119201,6 +120596,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119216,6 +120612,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119225,6 +120622,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -119242,6 +120640,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119257,6 +120656,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119266,6 +120666,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -119283,6 +120684,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119298,6 +120700,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119307,6 +120710,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -119324,6 +120728,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119339,6 +120744,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -119348,6 +120754,7 @@ export const postV1TerminalConfigurationsConfigurationHandler = defineHandler({
                   smart_tip_threshold: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -119482,6 +120889,7 @@ export const getV1TerminalLocationsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -119783,6 +121191,7 @@ export const getV1TerminalReadersHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -120034,6 +121443,7 @@ export const postV1TerminalReadersReaderCollectPaymentMethodHandler = defineHand
                 amount_eligible: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -120132,6 +121542,7 @@ export const postV1TerminalReadersReaderProcessPaymentIntentHandler = defineHand
                 amount_eligible: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -120200,6 +121611,7 @@ export const postV1TerminalReadersReaderRefundPaymentHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -120284,6 +121696,7 @@ export const postV1TerminalReadersReaderSetReaderDisplayHandler = defineHandler(
                 amount: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -120292,6 +121705,7 @@ export const postV1TerminalReadersReaderSetReaderDisplayHandler = defineHandler(
                 quantity: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -120303,6 +121717,7 @@ export const postV1TerminalReadersReaderSetReaderDisplayHandler = defineHandler(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -120311,6 +121726,7 @@ export const postV1TerminalReadersReaderSetReaderDisplayHandler = defineHandler(
           total: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -120536,6 +121952,7 @@ export const postV1TestHelpersConfirmationTokensHandler = defineHandler({
                   day: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -120543,6 +121960,7 @@ export const postV1TestHelpersConfirmationTokensHandler = defineHandler({
                   month: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -120550,6 +121968,7 @@ export const postV1TestHelpersConfirmationTokensHandler = defineHandler({
                   year: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -120707,6 +122126,7 @@ export const postV1TestHelpersConfirmationTokensHandler = defineHandler({
                     amount: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -120716,6 +122136,7 @@ export const postV1TestHelpersConfirmationTokensHandler = defineHandler({
                     end_date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -120752,6 +122173,7 @@ export const postV1TestHelpersConfirmationTokensHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.safeInteger(),
@@ -120803,6 +122225,7 @@ export const postV1TestHelpersCustomersCustomerFundCashBalanceHandler = defineHa
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -120846,6 +122269,7 @@ export const postV1TestHelpersIssuingAuthorizationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -120862,6 +122286,7 @@ export const postV1TestHelpersIssuingAuthorizationsHandler = defineHandler({
             atm_fee: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -120869,6 +122294,7 @@ export const postV1TestHelpersIssuingAuthorizationsHandler = defineHandler({
             cashback_amount: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -120918,6 +122344,7 @@ export const postV1TestHelpersIssuingAuthorizationsHandler = defineHandler({
                 odometer: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -121004,6 +122431,7 @@ export const postV1TestHelpersIssuingAuthorizationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -121355,6 +122783,7 @@ export const postV1TestHelpersIssuingAuthorizationsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -121364,6 +122793,7 @@ export const postV1TestHelpersIssuingAuthorizationsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -121391,6 +122821,7 @@ export const postV1TestHelpersIssuingAuthorizationsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                  v.metadata({ type: 'number' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.finite(),
@@ -121402,6 +122833,7 @@ export const postV1TestHelpersIssuingAuthorizationsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -121463,6 +122895,7 @@ export const postV1TestHelpersIssuingAuthorizationsAuthorizationCaptureHandler =
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -121500,6 +122933,7 @@ export const postV1TestHelpersIssuingAuthorizationsAuthorizationCaptureHandler =
                     odometer: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -121534,6 +122968,7 @@ export const postV1TestHelpersIssuingAuthorizationsAuthorizationCaptureHandler =
                 departure_at: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -121598,6 +123033,7 @@ export const postV1TestHelpersIssuingAuthorizationsAuthorizationCaptureHandler =
                 check_in_at: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -121605,6 +123041,7 @@ export const postV1TestHelpersIssuingAuthorizationsAuthorizationCaptureHandler =
                 nights: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -121624,6 +123061,7 @@ export const postV1TestHelpersIssuingAuthorizationsAuthorizationCaptureHandler =
                     total: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -121631,6 +123069,7 @@ export const postV1TestHelpersIssuingAuthorizationsAuthorizationCaptureHandler =
                     unit_cost: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -121686,6 +123125,7 @@ export const postV1TestHelpersIssuingAuthorizationsAuthorizationFinalizeAmountHa
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -121704,6 +123144,7 @@ export const postV1TestHelpersIssuingAuthorizationsAuthorizationFinalizeAmountHa
                   odometer: v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
+                    v.metadata({ type: 'integer' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),
@@ -121814,6 +123255,7 @@ export const postV1TestHelpersIssuingAuthorizationsAuthorizationIncrementHandler
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -121854,6 +123296,7 @@ export const postV1TestHelpersIssuingAuthorizationsAuthorizationReverseHandler =
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -122058,6 +123501,7 @@ export const postV1TestHelpersIssuingSettlementsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -122085,6 +123529,7 @@ export const postV1TestHelpersIssuingSettlementsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -122096,6 +123541,7 @@ export const postV1TestHelpersIssuingSettlementsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -122121,6 +123567,7 @@ export const postV1TestHelpersIssuingSettlementsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -122133,6 +123580,7 @@ export const postV1TestHelpersIssuingSettlementsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -122167,6 +123615,7 @@ export const postV1TestHelpersIssuingTransactionsCreateForceCaptureHandler = def
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -122524,6 +123973,7 @@ export const postV1TestHelpersIssuingTransactionsCreateForceCaptureHandler = def
                     odometer: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -122558,6 +124008,7 @@ export const postV1TestHelpersIssuingTransactionsCreateForceCaptureHandler = def
                 departure_at: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -122622,6 +124073,7 @@ export const postV1TestHelpersIssuingTransactionsCreateForceCaptureHandler = def
                 check_in_at: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -122629,6 +124081,7 @@ export const postV1TestHelpersIssuingTransactionsCreateForceCaptureHandler = def
                 nights: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -122648,6 +124101,7 @@ export const postV1TestHelpersIssuingTransactionsCreateForceCaptureHandler = def
                     total: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -122655,6 +124109,7 @@ export const postV1TestHelpersIssuingTransactionsCreateForceCaptureHandler = def
                     unit_cost: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -122681,6 +124136,7 @@ export const postV1TestHelpersIssuingTransactionsCreateUnlinkedRefundHandler = d
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -123038,6 +124494,7 @@ export const postV1TestHelpersIssuingTransactionsCreateUnlinkedRefundHandler = d
                     odometer: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -123072,6 +124529,7 @@ export const postV1TestHelpersIssuingTransactionsCreateUnlinkedRefundHandler = d
                 departure_at: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -123136,6 +124594,7 @@ export const postV1TestHelpersIssuingTransactionsCreateUnlinkedRefundHandler = d
                 check_in_at: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -123143,6 +124602,7 @@ export const postV1TestHelpersIssuingTransactionsCreateUnlinkedRefundHandler = d
                 nights: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -123162,6 +124622,7 @@ export const postV1TestHelpersIssuingTransactionsCreateUnlinkedRefundHandler = d
                     total: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -123169,6 +124630,7 @@ export const postV1TestHelpersIssuingTransactionsCreateUnlinkedRefundHandler = d
                     unit_cost: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -123205,6 +124667,7 @@ export const postV1TestHelpersIssuingTransactionsTransactionRefundHandler = defi
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -123243,6 +124706,7 @@ export const postV1TestHelpersTerminalReadersReaderPresentPaymentMethodHandler =
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -123255,6 +124719,7 @@ export const postV1TestHelpersTerminalReadersReaderPresentPaymentMethodHandler =
           exp_month: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -123262,6 +124727,7 @@ export const postV1TestHelpersTerminalReadersReaderPresentPaymentMethodHandler =
           exp_year: v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -123345,6 +124811,7 @@ export const getV1TestHelpersTestClocksHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -123401,6 +124868,7 @@ export const postV1TestHelpersTestClocksHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -123455,6 +124923,7 @@ export const postV1TestHelpersTestClocksTestClockAdvanceHandler = defineHandler(
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -123753,6 +125222,7 @@ export const postV1TestHelpersTreasuryReceivedCreditsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -123817,6 +125287,7 @@ export const postV1TestHelpersTreasuryReceivedDebitsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -123887,6 +125358,7 @@ export const getV1ThreeDSecureAuthenticationsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -123894,6 +125366,7 @@ export const getV1ThreeDSecureAuthenticationsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -123901,6 +125374,7 @@ export const getV1ThreeDSecureAuthenticationsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -123908,6 +125382,7 @@ export const getV1ThreeDSecureAuthenticationsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -123917,6 +125392,7 @@ export const getV1ThreeDSecureAuthenticationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -123931,6 +125407,7 @@ export const getV1ThreeDSecureAuthenticationsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -123997,6 +125474,7 @@ export const postV1ThreeDSecureAuthenticationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -124015,6 +125493,7 @@ export const postV1ThreeDSecureAuthenticationsHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -124039,6 +125518,7 @@ export const postV1ThreeDSecureAuthenticationsHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -124048,6 +125528,7 @@ export const postV1ThreeDSecureAuthenticationsHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -124057,6 +125538,7 @@ export const postV1ThreeDSecureAuthenticationsHandler = defineHandler({
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -124120,6 +125602,7 @@ export const postV1ThreeDSecureAuthenticationsHandler = defineHandler({
               amount: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -124133,6 +125616,7 @@ export const postV1ThreeDSecureAuthenticationsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -124141,6 +125625,7 @@ export const postV1ThreeDSecureAuthenticationsHandler = defineHandler({
               number: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -124152,6 +125637,7 @@ export const postV1ThreeDSecureAuthenticationsHandler = defineHandler({
               amount: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -124165,6 +125651,7 @@ export const postV1ThreeDSecureAuthenticationsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -124227,6 +125714,7 @@ export const postV1ThreeDSecureAuthenticationsHandler = defineHandler({
               exp_month: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -124234,6 +125722,7 @@ export const postV1ThreeDSecureAuthenticationsHandler = defineHandler({
               exp_year: v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
+                v.metadata({ type: 'integer' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -124420,6 +125909,7 @@ export const postV1TokensHandler = defineHandler({
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -124448,6 +125938,7 @@ export const postV1TokensHandler = defineHandler({
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -124482,6 +125973,7 @@ export const postV1TokensHandler = defineHandler({
                     day: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -124489,6 +125981,7 @@ export const postV1TokensHandler = defineHandler({
                     month: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -124496,6 +125989,7 @@ export const postV1TokensHandler = defineHandler({
                     year: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -124509,6 +126003,7 @@ export const postV1TokensHandler = defineHandler({
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -124597,6 +126092,7 @@ export const postV1TokensHandler = defineHandler({
                     day: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -124604,6 +126100,7 @@ export const postV1TokensHandler = defineHandler({
                     month: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -124611,6 +126108,7 @@ export const postV1TokensHandler = defineHandler({
                     year: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -124673,6 +126171,7 @@ export const postV1TokensHandler = defineHandler({
                       v.pipe(
                         v.string(),
                         v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                        v.metadata({ type: 'number' }),
                         v.transform((input) => Number(input)),
                         v.number(),
                         v.finite(),
@@ -124778,6 +126277,7 @@ export const postV1TokensHandler = defineHandler({
                     date: v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
+                      v.metadata({ type: 'integer' }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -124825,6 +126325,7 @@ export const postV1TokensHandler = defineHandler({
                 day: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -124832,6 +126333,7 @@ export const postV1TokensHandler = defineHandler({
                 month: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -124839,6 +126341,7 @@ export const postV1TokensHandler = defineHandler({
                 year: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -124949,6 +126452,7 @@ export const postV1TokensHandler = defineHandler({
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                    v.metadata({ type: 'number' }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.finite(),
@@ -125083,6 +126587,7 @@ export const getV1TopupsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125090,6 +126595,7 @@ export const getV1TopupsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125097,6 +126603,7 @@ export const getV1TopupsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125104,6 +126611,7 @@ export const getV1TopupsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125113,6 +126621,7 @@ export const getV1TopupsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -125124,6 +126633,7 @@ export const getV1TopupsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125131,6 +126641,7 @@ export const getV1TopupsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125138,6 +126649,7 @@ export const getV1TopupsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125145,6 +126657,7 @@ export const getV1TopupsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125154,6 +126667,7 @@ export const getV1TopupsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -125168,6 +126682,7 @@ export const getV1TopupsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -125207,6 +126722,7 @@ export const postV1TopupsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -125352,6 +126868,7 @@ export const getV1TransfersHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125359,6 +126876,7 @@ export const getV1TransfersHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125366,6 +126884,7 @@ export const getV1TransfersHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125373,6 +126892,7 @@ export const getV1TransfersHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125382,6 +126902,7 @@ export const getV1TransfersHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -125397,6 +126918,7 @@ export const getV1TransfersHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -125437,6 +126959,7 @@ export const postV1TransfersHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -125525,6 +127048,7 @@ export const getV1TransfersIdReversalsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -125565,6 +127089,7 @@ export const postV1TransfersIdReversalsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -125711,6 +127236,7 @@ export const getV1TreasuryCreditReversalsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -125806,6 +127332,7 @@ export const getV1TreasuryDebitReversalsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -125896,6 +127423,7 @@ export const getV1TreasuryFinancialAccountsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125903,6 +127431,7 @@ export const getV1TreasuryFinancialAccountsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125910,6 +127439,7 @@ export const getV1TreasuryFinancialAccountsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125917,6 +127447,7 @@ export const getV1TreasuryFinancialAccountsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -125926,6 +127457,7 @@ export const getV1TreasuryFinancialAccountsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -125940,6 +127472,7 @@ export const getV1TreasuryFinancialAccountsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -126451,6 +127984,7 @@ export const getV1TreasuryInboundTransfersHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -126493,6 +128027,7 @@ export const postV1TreasuryInboundTransfersHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -126589,6 +128124,7 @@ export const getV1TreasuryOutboundPaymentsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -126596,6 +128132,7 @@ export const getV1TreasuryOutboundPaymentsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -126603,6 +128140,7 @@ export const getV1TreasuryOutboundPaymentsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -126610,6 +128148,7 @@ export const getV1TreasuryOutboundPaymentsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -126619,6 +128158,7 @@ export const getV1TreasuryOutboundPaymentsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -126639,6 +128179,7 @@ export const getV1TreasuryOutboundPaymentsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -126681,6 +128222,7 @@ export const postV1TreasuryOutboundPaymentsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -126869,6 +128411,7 @@ export const getV1TreasuryOutboundTransfersHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -126911,6 +128454,7 @@ export const postV1TreasuryOutboundTransfersHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -127044,6 +128588,7 @@ export const getV1TreasuryReceivedCreditsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -127121,6 +128666,7 @@ export const getV1TreasuryReceivedDebitsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -127181,6 +128727,7 @@ export const getV1TreasuryTransactionEntriesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -127188,6 +128735,7 @@ export const getV1TreasuryTransactionEntriesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -127195,6 +128743,7 @@ export const getV1TreasuryTransactionEntriesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -127202,6 +128751,7 @@ export const getV1TreasuryTransactionEntriesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -127211,6 +128761,7 @@ export const getV1TreasuryTransactionEntriesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -127224,6 +128775,7 @@ export const getV1TreasuryTransactionEntriesHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -127231,6 +128783,7 @@ export const getV1TreasuryTransactionEntriesHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -127238,6 +128791,7 @@ export const getV1TreasuryTransactionEntriesHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -127245,6 +128799,7 @@ export const getV1TreasuryTransactionEntriesHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -127254,6 +128809,7 @@ export const getV1TreasuryTransactionEntriesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -127273,6 +128829,7 @@ export const getV1TreasuryTransactionEntriesHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -127334,6 +128891,7 @@ export const getV1TreasuryTransactionsHandler = defineHandler({
             gt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -127341,6 +128899,7 @@ export const getV1TreasuryTransactionsHandler = defineHandler({
             gte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -127348,6 +128907,7 @@ export const getV1TreasuryTransactionsHandler = defineHandler({
             lt: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -127355,6 +128915,7 @@ export const getV1TreasuryTransactionsHandler = defineHandler({
             lte: v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -127364,6 +128925,7 @@ export const getV1TreasuryTransactionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -127383,6 +128945,7 @@ export const getV1TreasuryTransactionsHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -127400,6 +128963,7 @@ export const getV1TreasuryTransactionsHandler = defineHandler({
                 gt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -127407,6 +128971,7 @@ export const getV1TreasuryTransactionsHandler = defineHandler({
                 gte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -127414,6 +128979,7 @@ export const getV1TreasuryTransactionsHandler = defineHandler({
                 lt: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -127421,6 +128987,7 @@ export const getV1TreasuryTransactionsHandler = defineHandler({
                 lte: v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -127430,6 +128997,7 @@ export const getV1TreasuryTransactionsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -127491,6 +129059,7 @@ export const getV1WebhookEndpointsHandler = defineHandler({
       limit: v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer' }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),

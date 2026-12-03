@@ -1,0 +1,8 @@
+import { implement } from '@orpc/server'
+import { contract } from '../contract'
+
+const os = implement(contract)
+
+export const getJobs = os.getJobs.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postJobs = os.postJobs.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postJobsParse = os.postJobsParse.handler(async ({ input }) => { throw new Error('Not implemented') })

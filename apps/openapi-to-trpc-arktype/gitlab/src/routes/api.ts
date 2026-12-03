@@ -25837,7 +25837,7 @@ export const apiRouter = t.router({
   getApiV4DatabasesDatabaseNameDictionaryTables: t.procedure
     .input(
       type({
-        database_name: "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo'",
+        database_name: "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec'",
         'table_size?': "'small' | 'medium' | 'large' | 'over_limit' | null",
       }),
     )
@@ -29643,7 +29643,7 @@ export const apiRouter = t.router({
   getApiV4AdminMigrationsPending: t.procedure
     .input(
       type({
-        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+        'database?': "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
       }),
     )
     .query(() => {
@@ -29654,7 +29654,7 @@ export const apiRouter = t.router({
       type({
         timestamp: 'number.integer',
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+          "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         ).describe('Database name for which the migration is skipped.'),
       }),
     )
@@ -29858,7 +29858,7 @@ export const apiRouter = t.router({
   getApiV4AdminBatchedBackgroundOperations: t.procedure
     .input(
       type({
-        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+        'database?': "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         'job_class_name?': 'string | null',
       }),
     )
@@ -29870,7 +29870,7 @@ export const apiRouter = t.router({
     .input(
       type({
         id: 'number.integer',
-        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+        'database?': "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
       }),
     )
     .output(APIEntitiesBatchedBackgroundOperationSchema)
@@ -29882,7 +29882,7 @@ export const apiRouter = t.router({
       type({
         id: 'number.integer',
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+          "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         ).describe('Name of the database.'),
       }),
     )
@@ -29895,7 +29895,7 @@ export const apiRouter = t.router({
       type({
         id: 'number.integer',
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+          "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         ).describe('Name of the database.'),
       }),
     )
@@ -29907,7 +29907,7 @@ export const apiRouter = t.router({
     .input(
       type({
         id: 'number.integer',
-        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+        'database?': "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
       }),
     )
     .output(APIEntitiesBatchedBackgroundMigrationSchema)
@@ -29917,7 +29917,7 @@ export const apiRouter = t.router({
   getApiV4AdminBatchedBackgroundMigrations: t.procedure
     .input(
       type({
-        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+        'database?': "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         'job_class_name?': 'string | null',
       }),
     )
@@ -29930,7 +29930,7 @@ export const apiRouter = t.router({
       type({
         id: 'number.integer',
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+          "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         ).describe('Name of the database.'),
       }),
     )
@@ -29943,7 +29943,7 @@ export const apiRouter = t.router({
       type({
         id: 'number.integer',
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+          "'ci' | 'embedding' | 'geo' | 'main' | 'mr_diff' | 'pm' | 'sec' | null",
         ).describe('Name of the database.'),
       }),
     )

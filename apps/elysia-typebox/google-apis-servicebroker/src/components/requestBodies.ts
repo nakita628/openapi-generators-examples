@@ -1,0 +1,4 @@
+import { GoogleCloudServicebrokerV1beta1ServiceInstanceSchema } from './schemas'
+
+export const GoogleCloudServicebrokerV1beta1ServiceInstanceRequestBodySchema =
+  GoogleCloudServicebrokerV1beta1ServiceInstanceSchema

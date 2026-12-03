@@ -1,0 +1,746 @@
+import { os } from '@orpc/server'
+import * as v from 'valibot'
+import {
+  GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentSchema,
+  GoogleCloudRecaptchaenterpriseV1AccountVerificationInfoSchema,
+  GoogleCloudRecaptchaenterpriseV1AndroidKeySettingsSchema,
+  GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentResponseSchema,
+  GoogleCloudRecaptchaenterpriseV1AssessmentSchema,
+  GoogleCloudRecaptchaenterpriseV1EventSchema,
+  GoogleCloudRecaptchaenterpriseV1FirewallActionSchema,
+  GoogleCloudRecaptchaenterpriseV1FirewallPolicyAssessmentSchema,
+  GoogleCloudRecaptchaenterpriseV1FirewallPolicySchema,
+  GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentSchema,
+  GoogleCloudRecaptchaenterpriseV1IOSKeySettingsSchema,
+  GoogleCloudRecaptchaenterpriseV1KeySchema,
+  GoogleCloudRecaptchaenterpriseV1ListFirewallPoliciesResponseSchema,
+  GoogleCloudRecaptchaenterpriseV1ListKeysResponseSchema,
+  GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupMembershipsResponseSchema,
+  GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupsResponseSchema,
+  GoogleCloudRecaptchaenterpriseV1MetricsSchema,
+  GoogleCloudRecaptchaenterpriseV1PrivatePasswordLeakVerificationSchema,
+  GoogleCloudRecaptchaenterpriseV1RetrieveLegacySecretKeyResponseSchema,
+  GoogleCloudRecaptchaenterpriseV1RiskAnalysisSchema,
+  GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsResponseSchema,
+  GoogleCloudRecaptchaenterpriseV1TestingOptionsSchema,
+  GoogleCloudRecaptchaenterpriseV1TokenPropertiesSchema,
+  GoogleCloudRecaptchaenterpriseV1TransactionEventSchema,
+  GoogleCloudRecaptchaenterpriseV1WafSettingsSchema,
+  GoogleCloudRecaptchaenterpriseV1WebKeySettingsSchema,
+  GoogleProtobufEmptySchema,
+} from '../components'
+
+export const getV1KeyRetrieveLegacySecretKey = os
+  .route({
+    method: 'GET',
+    path: '/v1/{key}:retrieveLegacySecretKey',
+    tags: ['projects'],
+    description:
+      'Returns the secret key related to the specified public key. You must use the legacy secret key only in a 3rd party integration with legacy reCAPTCHA.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    v.object({
+      key: v.string(),
+      '$.xgafv': v.optional(v.picklist(['1', '2'])),
+      access_token: v.optional(v.string()),
+      alt: v.optional(v.picklist(['json', 'media', 'proto'])),
+      callback: v.optional(v.string()),
+      fields: v.optional(v.string()),
+      oauth_token: v.optional(v.string()),
+      prettyPrint: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      quotaUser: v.optional(v.string()),
+      upload_protocol: v.optional(v.string()),
+      uploadType: v.optional(v.string()),
+    }),
+  )
+  .output(GoogleCloudRecaptchaenterpriseV1RetrieveLegacySecretKeyResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1Name = os
+  .route({
+    method: 'GET',
+    path: '/v1/{name}',
+    tags: ['projects'],
+    description:
+      'Get some aggregated metrics for a Key. This data can be used to build dashboards.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    v.object({
+      name: v.string(),
+      '$.xgafv': v.optional(v.picklist(['1', '2'])),
+      access_token: v.optional(v.string()),
+      alt: v.optional(v.picklist(['json', 'media', 'proto'])),
+      callback: v.optional(v.string()),
+      fields: v.optional(v.string()),
+      key: v.optional(v.string()),
+      oauth_token: v.optional(v.string()),
+      prettyPrint: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      quotaUser: v.optional(v.string()),
+      upload_protocol: v.optional(v.string()),
+      uploadType: v.optional(v.string()),
+    }),
+  )
+  .output(GoogleCloudRecaptchaenterpriseV1MetricsSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteV1Name = os
+  .route({
+    method: 'DELETE',
+    path: '/v1/{name}',
+    tags: ['projects'],
+    description: 'Deletes the specified key.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    v.object({
+      name: v.string(),
+      '$.xgafv': v.optional(v.picklist(['1', '2'])),
+      access_token: v.optional(v.string()),
+      alt: v.optional(v.picklist(['json', 'media', 'proto'])),
+      callback: v.optional(v.string()),
+      fields: v.optional(v.string()),
+      key: v.optional(v.string()),
+      oauth_token: v.optional(v.string()),
+      prettyPrint: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      quotaUser: v.optional(v.string()),
+      upload_protocol: v.optional(v.string()),
+      uploadType: v.optional(v.string()),
+    }),
+  )
+  .output(GoogleProtobufEmptySchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const patchV1Name = os
+  .route({
+    method: 'PATCH',
+    path: '/v1/{name}',
+    tags: ['projects'],
+    description: 'Updates the specified key.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    v.object({
+      name: v.string(),
+      '$.xgafv': v.optional(v.picklist(['1', '2'])),
+      access_token: v.optional(v.string()),
+      alt: v.optional(v.picklist(['json', 'media', 'proto'])),
+      callback: v.optional(v.string()),
+      fields: v.optional(v.string()),
+      key: v.optional(v.string()),
+      oauth_token: v.optional(v.string()),
+      prettyPrint: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      quotaUser: v.optional(v.string()),
+      upload_protocol: v.optional(v.string()),
+      uploadType: v.optional(v.string()),
+      updateMask: v.optional(v.string()),
+      androidSettings: v.optional(GoogleCloudRecaptchaenterpriseV1AndroidKeySettingsSchema),
+      createTime: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('Output only. The timestamp corresponding to the creation of this key.'),
+          v.metadata({ readOnly: true }),
+        ),
+      ),
+      displayName: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('Human-readable display name of this key. Modifiable by user.'),
+        ),
+      ),
+      iosSettings: v.optional(GoogleCloudRecaptchaenterpriseV1IOSKeySettingsSchema),
+      labels: v.optional(
+        v.pipe(
+          v.record(v.string(), v.string()),
+          v.description('See Creating and managing labels.'),
+        ),
+      ),
+      testingOptions: v.optional(GoogleCloudRecaptchaenterpriseV1TestingOptionsSchema),
+      wafSettings: v.optional(GoogleCloudRecaptchaenterpriseV1WafSettingsSchema),
+      webSettings: v.optional(GoogleCloudRecaptchaenterpriseV1WebKeySettingsSchema),
+    }),
+  )
+  .output(GoogleCloudRecaptchaenterpriseV1KeySchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1NameAnnotate = os
+  .route({
+    method: 'POST',
+    path: '/v1/{name}:annotate',
+    tags: ['projects'],
+    description:
+      'Annotates a previously created Assessment to provide additional information on whether the event turned out to be authentic or fraudulent.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    v.object({
+      name: v.string(),
+      '$.xgafv': v.optional(v.picklist(['1', '2'])),
+      access_token: v.optional(v.string()),
+      alt: v.optional(v.picklist(['json', 'media', 'proto'])),
+      callback: v.optional(v.string()),
+      fields: v.optional(v.string()),
+      key: v.optional(v.string()),
+      oauth_token: v.optional(v.string()),
+      prettyPrint: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      quotaUser: v.optional(v.string()),
+      upload_protocol: v.optional(v.string()),
+      uploadType: v.optional(v.string()),
+      annotation: v.optional(
+        v.pipe(
+          v.picklist([
+            'ANNOTATION_UNSPECIFIED',
+            'LEGITIMATE',
+            'FRAUDULENT',
+            'PASSWORD_CORRECT',
+            'PASSWORD_INCORRECT',
+          ]),
+          v.description(
+            'Optional. The annotation that will be assigned to the Event. This field can be left empty to provide reasons that apply to an event without concluding whether the event is legitimate or fraudulent.',
+          ),
+        ),
+      ),
+      hashedAccountId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'Optional. Unique stable hashed user identifier to apply to the assessment. This is an alternative to setting the hashed_account_id in CreateAssessment, for example when the account identifier is not yet known in the initial request. It is recommended that the identifier is hashed using hmac-sha256 with stable secret.',
+          ),
+        ),
+      ),
+      reasons: v.optional(
+        v.pipe(
+          v.array(
+            v.picklist([
+              'REASON_UNSPECIFIED',
+              'CHARGEBACK',
+              'CHARGEBACK_FRAUD',
+              'CHARGEBACK_DISPUTE',
+              'REFUND',
+              'REFUND_FRAUD',
+              'TRANSACTION_ACCEPTED',
+              'TRANSACTION_DECLINED',
+              'PAYMENT_HEURISTICS',
+              'INITIATED_TWO_FACTOR',
+              'PASSED_TWO_FACTOR',
+              'FAILED_TWO_FACTOR',
+              'CORRECT_PASSWORD',
+              'INCORRECT_PASSWORD',
+              'SOCIAL_SPAM',
+            ]),
+          ),
+          v.description(
+            'Optional. Optional reasons for the annotation that will be assigned to the Event.',
+          ),
+        ),
+      ),
+      transactionEvent: v.optional(GoogleCloudRecaptchaenterpriseV1TransactionEventSchema),
+    }),
+  )
+  .output(GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1NameMigrate = os
+  .route({
+    method: 'POST',
+    path: '/v1/{name}:migrate',
+    tags: ['projects'],
+    description:
+      'Migrates an existing key from reCAPTCHA to reCAPTCHA Enterprise. Once a key is migrated, it can be used from either product. SiteVerify requests are billed as CreateAssessment calls. You must be authenticated as one of the current owners of the reCAPTCHA Site Key, and your user must have the reCAPTCHA Enterprise Admin IAM role in the destination project.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    v.object({
+      name: v.string(),
+      '$.xgafv': v.optional(v.picklist(['1', '2'])),
+      access_token: v.optional(v.string()),
+      alt: v.optional(v.picklist(['json', 'media', 'proto'])),
+      callback: v.optional(v.string()),
+      fields: v.optional(v.string()),
+      key: v.optional(v.string()),
+      oauth_token: v.optional(v.string()),
+      prettyPrint: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      quotaUser: v.optional(v.string()),
+      upload_protocol: v.optional(v.string()),
+      uploadType: v.optional(v.string()),
+      skipBillingCheck: v.optional(
+        v.pipe(
+          v.boolean(),
+          v.description(
+            'Optional. If true, skips the billing check. A reCAPTCHA Enterprise key or migrated key behaves differently than a reCAPTCHA (non-Enterprise version) key when you reach a quota limit (see https://cloud.google.com/recaptcha-enterprise/quotas#quota_limit). To avoid any disruption of your usage, we check that a billing account is present. If your usage of reCAPTCHA is under the free quota, you can safely skip the billing check and proceed with the migration. See https://cloud.google.com/recaptcha-enterprise/docs/billing-information.',
+          ),
+        ),
+      ),
+    }),
+  )
+  .output(GoogleCloudRecaptchaenterpriseV1KeySchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ParentAssessments = os
+  .route({
+    method: 'POST',
+    path: '/v1/{parent}/assessments',
+    tags: ['projects'],
+    description: 'Creates an Assessment of the likelihood an event is legitimate.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    v.object({
+      parent: v.string(),
+      '$.xgafv': v.optional(v.picklist(['1', '2'])),
+      access_token: v.optional(v.string()),
+      alt: v.optional(v.picklist(['json', 'media', 'proto'])),
+      callback: v.optional(v.string()),
+      fields: v.optional(v.string()),
+      key: v.optional(v.string()),
+      oauth_token: v.optional(v.string()),
+      prettyPrint: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      quotaUser: v.optional(v.string()),
+      upload_protocol: v.optional(v.string()),
+      uploadType: v.optional(v.string()),
+      accountDefenderAssessment: v.optional(
+        GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentSchema,
+      ),
+      accountVerification: v.optional(
+        GoogleCloudRecaptchaenterpriseV1AccountVerificationInfoSchema,
+      ),
+      event: v.optional(GoogleCloudRecaptchaenterpriseV1EventSchema),
+      firewallPolicyAssessment: v.optional(
+        GoogleCloudRecaptchaenterpriseV1FirewallPolicyAssessmentSchema,
+      ),
+      fraudPreventionAssessment: v.optional(
+        GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentSchema,
+      ),
+      name: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'Output only. The resource name for the Assessment in the format "projects/{project}/assessments/{assessment}".',
+          ),
+          v.metadata({ readOnly: true }),
+        ),
+      ),
+      privatePasswordLeakVerification: v.optional(
+        GoogleCloudRecaptchaenterpriseV1PrivatePasswordLeakVerificationSchema,
+      ),
+      riskAnalysis: v.optional(GoogleCloudRecaptchaenterpriseV1RiskAnalysisSchema),
+      tokenProperties: v.optional(GoogleCloudRecaptchaenterpriseV1TokenPropertiesSchema),
+    }),
+  )
+  .output(GoogleCloudRecaptchaenterpriseV1AssessmentSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ParentFirewallpolicies = os
+  .route({
+    method: 'GET',
+    path: '/v1/{parent}/firewallpolicies',
+    tags: ['projects'],
+    description: 'Returns the list of all firewall policies that belong to a project.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    v.object({
+      parent: v.string(),
+      '$.xgafv': v.optional(v.picklist(['1', '2'])),
+      access_token: v.optional(v.string()),
+      alt: v.optional(v.picklist(['json', 'media', 'proto'])),
+      callback: v.optional(v.string()),
+      fields: v.optional(v.string()),
+      key: v.optional(v.string()),
+      oauth_token: v.optional(v.string()),
+      prettyPrint: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      quotaUser: v.optional(v.string()),
+      upload_protocol: v.optional(v.string()),
+      uploadType: v.optional(v.string()),
+      pageSize: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+      ),
+      pageToken: v.optional(v.string()),
+    }),
+  )
+  .output(GoogleCloudRecaptchaenterpriseV1ListFirewallPoliciesResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ParentFirewallpolicies = os
+  .route({
+    method: 'POST',
+    path: '/v1/{parent}/firewallpolicies',
+    tags: ['projects'],
+    description:
+      'Creates a new FirewallPolicy, specifying conditions at which reCAPTCHA Enterprise actions can be executed. A project may have a maximum of 1000 policies.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    v.object({
+      parent: v.string(),
+      '$.xgafv': v.optional(v.picklist(['1', '2'])),
+      access_token: v.optional(v.string()),
+      alt: v.optional(v.picklist(['json', 'media', 'proto'])),
+      callback: v.optional(v.string()),
+      fields: v.optional(v.string()),
+      key: v.optional(v.string()),
+      oauth_token: v.optional(v.string()),
+      prettyPrint: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      quotaUser: v.optional(v.string()),
+      upload_protocol: v.optional(v.string()),
+      uploadType: v.optional(v.string()),
+      actions: v.optional(
+        v.pipe(
+          v.array(GoogleCloudRecaptchaenterpriseV1FirewallActionSchema),
+          v.description(
+            'The actions that the caller should take regarding user access. There should be at most one terminal action. A terminal action is any action that forces a response, such as AllowAction, BlockAction or SubstituteAction. Zero or more non-terminal actions such as SetHeader might be specified. A single policy can contain up to 16 actions.',
+          ),
+        ),
+      ),
+      condition: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'A CEL (Common Expression Language) conditional expression that specifies if this policy applies to an incoming user request. If this condition evaluates to true and the requested path matched the path pattern, the associated actions should be executed by the caller. The condition string is checked for CEL syntax correctness on creation. For more information, see the [CEL spec](https://github.com/google/cel-spec) and its [language definition](https://github.com/google/cel-spec/blob/master/doc/langdef.md). A condition has a max length of 500 characters.',
+          ),
+        ),
+      ),
+      description: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'A description of what this policy aims to achieve, for convenience purposes. The description can at most include 256 UTF-8 characters.',
+          ),
+        ),
+      ),
+      name: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'The resource name for the FirewallPolicy in the format "projects/{project}/firewallpolicies/{firewallpolicy}".',
+          ),
+        ),
+      ),
+      path: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'The path for which this policy applies, specified as a glob pattern. For more information on glob, see the [manual page](https://man7.org/linux/man-pages/man7/glob.7.html). A path has a max length of 200 characters.',
+          ),
+        ),
+      ),
+    }),
+  )
+  .output(GoogleCloudRecaptchaenterpriseV1FirewallPolicySchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ParentKeys = os
+  .route({
+    method: 'GET',
+    path: '/v1/{parent}/keys',
+    tags: ['projects'],
+    description: 'Returns the list of all keys that belong to a project.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    v.object({
+      parent: v.string(),
+      '$.xgafv': v.optional(v.picklist(['1', '2'])),
+      access_token: v.optional(v.string()),
+      alt: v.optional(v.picklist(['json', 'media', 'proto'])),
+      callback: v.optional(v.string()),
+      fields: v.optional(v.string()),
+      key: v.optional(v.string()),
+      oauth_token: v.optional(v.string()),
+      prettyPrint: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      quotaUser: v.optional(v.string()),
+      upload_protocol: v.optional(v.string()),
+      uploadType: v.optional(v.string()),
+      pageSize: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+      ),
+      pageToken: v.optional(v.string()),
+    }),
+  )
+  .output(GoogleCloudRecaptchaenterpriseV1ListKeysResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ParentKeys = os
+  .route({
+    method: 'POST',
+    path: '/v1/{parent}/keys',
+    tags: ['projects'],
+    description: 'Creates a new reCAPTCHA Enterprise key.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    v.object({
+      parent: v.string(),
+      '$.xgafv': v.optional(v.picklist(['1', '2'])),
+      access_token: v.optional(v.string()),
+      alt: v.optional(v.picklist(['json', 'media', 'proto'])),
+      callback: v.optional(v.string()),
+      fields: v.optional(v.string()),
+      key: v.optional(v.string()),
+      oauth_token: v.optional(v.string()),
+      prettyPrint: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      quotaUser: v.optional(v.string()),
+      upload_protocol: v.optional(v.string()),
+      uploadType: v.optional(v.string()),
+      androidSettings: v.optional(GoogleCloudRecaptchaenterpriseV1AndroidKeySettingsSchema),
+      createTime: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('Output only. The timestamp corresponding to the creation of this key.'),
+          v.metadata({ readOnly: true }),
+        ),
+      ),
+      displayName: v.optional(
+        v.pipe(
+          v.string(),
+          v.description('Human-readable display name of this key. Modifiable by user.'),
+        ),
+      ),
+      iosSettings: v.optional(GoogleCloudRecaptchaenterpriseV1IOSKeySettingsSchema),
+      labels: v.optional(
+        v.pipe(
+          v.record(v.string(), v.string()),
+          v.description('See Creating and managing labels.'),
+        ),
+      ),
+      name: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'The resource name for the Key in the format "projects/{project}/keys/{key}".',
+          ),
+        ),
+      ),
+      testingOptions: v.optional(GoogleCloudRecaptchaenterpriseV1TestingOptionsSchema),
+      wafSettings: v.optional(GoogleCloudRecaptchaenterpriseV1WafSettingsSchema),
+      webSettings: v.optional(GoogleCloudRecaptchaenterpriseV1WebKeySettingsSchema),
+    }),
+  )
+  .output(GoogleCloudRecaptchaenterpriseV1KeySchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ParentMemberships = os
+  .route({
+    method: 'GET',
+    path: '/v1/{parent}/memberships',
+    tags: ['projects'],
+    description: 'Get memberships in a group of related accounts.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    v.object({
+      parent: v.string(),
+      '$.xgafv': v.optional(v.picklist(['1', '2'])),
+      access_token: v.optional(v.string()),
+      alt: v.optional(v.picklist(['json', 'media', 'proto'])),
+      callback: v.optional(v.string()),
+      fields: v.optional(v.string()),
+      key: v.optional(v.string()),
+      oauth_token: v.optional(v.string()),
+      prettyPrint: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      quotaUser: v.optional(v.string()),
+      upload_protocol: v.optional(v.string()),
+      uploadType: v.optional(v.string()),
+      pageSize: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+      ),
+      pageToken: v.optional(v.string()),
+    }),
+  )
+  .output(GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupMembershipsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getV1ParentRelatedaccountgroups = os
+  .route({
+    method: 'GET',
+    path: '/v1/{parent}/relatedaccountgroups',
+    tags: ['projects'],
+    description: 'List groups of related accounts.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    v.object({
+      parent: v.string(),
+      '$.xgafv': v.optional(v.picklist(['1', '2'])),
+      access_token: v.optional(v.string()),
+      alt: v.optional(v.picklist(['json', 'media', 'proto'])),
+      callback: v.optional(v.string()),
+      fields: v.optional(v.string()),
+      key: v.optional(v.string()),
+      oauth_token: v.optional(v.string()),
+      prettyPrint: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      quotaUser: v.optional(v.string()),
+      upload_protocol: v.optional(v.string()),
+      uploadType: v.optional(v.string()),
+      pageSize: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+        ),
+      ),
+      pageToken: v.optional(v.string()),
+    }),
+  )
+  .output(GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postV1ProjectRelatedaccountgroupmembershipsSearch = os
+  .route({
+    method: 'POST',
+    path: '/v1/{project}/relatedaccountgroupmemberships:search',
+    tags: ['projects'],
+    description: 'Search group memberships related to a given account.',
+    successDescription: 'Successful response',
+  })
+  .input(
+    v.object({
+      project: v.string(),
+      '$.xgafv': v.optional(v.picklist(['1', '2'])),
+      access_token: v.optional(v.string()),
+      alt: v.optional(v.picklist(['json', 'media', 'proto'])),
+      callback: v.optional(v.string()),
+      fields: v.optional(v.string()),
+      key: v.optional(v.string()),
+      oauth_token: v.optional(v.string()),
+      prettyPrint: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      quotaUser: v.optional(v.string()),
+      upload_protocol: v.optional(v.string()),
+      uploadType: v.optional(v.string()),
+      hashedAccountId: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'Optional. The unique stable hashed user identifier we should search connections to. The identifier should correspond to a `hashed_account_id` provided in a previous `CreateAssessment` or `AnnotateAssessment` call.',
+          ),
+        ),
+      ),
+      pageSize: v.optional(
+        v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(-2147483648), v.maxValue(2147483647)),
+          v.description(
+            'Optional. The maximum number of groups to return. The service might return fewer than this value. If unspecified, at most 50 groups are returned. The maximum value is 1000; values above 1000 are coerced to 1000.',
+          ),
+        ),
+      ),
+      pageToken: v.optional(
+        v.pipe(
+          v.string(),
+          v.description(
+            'Optional. A page token, received from a previous `SearchRelatedAccountGroupMemberships` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchRelatedAccountGroupMemberships` must match the call that provided the page token.',
+          ),
+        ),
+      ),
+    }),
+  )
+  .output(GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsResponseSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

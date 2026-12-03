@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// Directus 10, official OpenAPI spec:
+// https://github.com/directus/directus/blob/d1ce52c68d5d14a1c1ed3000f95e707231de89ab/packages/specs/src/openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/directus/directus/main/packages/specs/src/openapi.yaml', schema: 'arktype' })

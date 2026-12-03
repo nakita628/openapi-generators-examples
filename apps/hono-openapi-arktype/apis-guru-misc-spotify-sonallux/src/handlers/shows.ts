@@ -1,0 +1,127 @@
+import { Hono } from 'hono'
+import { describeRoute, validator } from 'hono-openapi'
+import { type } from 'arktype'
+import {
+  ForbiddenResponse,
+  ManySimplifiedShowsResponse,
+  OneShowResponse,
+  PagingSimplifiedEpisodeObjectResponse,
+  TooManyRequestsResponse,
+  UnauthorizedResponse,
+} from '../components'
+
+export const showsHandler = new Hono()
+  .get(
+    '/shows',
+    describeRoute({
+      description:
+        'Get Spotify catalog information for several shows based on their Spotify IDs.\n',
+      operationId: 'get-multiple-shows',
+      responses: {
+        '200': ManySimplifiedShowsResponse,
+        '401': UnauthorizedResponse,
+        '403': ForbiddenResponse,
+        '429': TooManyRequestsResponse,
+      },
+      security: [{ oauth_2_0: [] }],
+      summary: 'Get Several Shows\n',
+      tags: ['Shows'],
+    }),
+    validator(
+      'query',
+      type({
+        'market?': type('string').describe(
+          'An [ISO 3166-1 alpha-2 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).\n  If a country code is specified, only content that is available in that market will be returned.<br/>\n  If a valid user access token is specified in the request header, the country associated with\n  the user account will take priority over this parameter.<br/>\n  _**Note**: If neither market or user country are provided, the content is considered unavailable for the client._<br/>\n  Users can view the country that is associated with their account in the [account settings](https://www.spotify.com/se/account/overview/).\n',
+        ),
+        ids: type('string').describe(
+          'A comma-separated list of the [Spotify IDs](/documentation/web-api/#spotify-uris-and-ids) for the shows. Maximum: 50 IDs.\n',
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/shows/:id',
+    describeRoute({
+      description:
+        'Get Spotify catalog information for a single show identified by its\nunique Spotify ID.\n',
+      operationId: 'get-a-show',
+      responses: {
+        '200': OneShowResponse,
+        '401': UnauthorizedResponse,
+        '403': ForbiddenResponse,
+        '429': TooManyRequestsResponse,
+      },
+      security: [{ oauth_2_0: ['user-read-playback-position'] }],
+      summary: 'Get Show\n',
+      tags: ['Shows'],
+    }),
+    validator(
+      'param',
+      type({
+        id: type('string').describe(
+          'The [Spotify ID](/documentation/web-api/#spotify-uris-and-ids)\nfor the show.\n',
+        ),
+      }),
+    ),
+    validator(
+      'query',
+      type({
+        'market?': type('string').describe(
+          'An [ISO 3166-1 alpha-2 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).\n  If a country code is specified, only content that is available in that market will be returned.<br/>\n  If a valid user access token is specified in the request header, the country associated with\n  the user account will take priority over this parameter.<br/>\n  _**Note**: If neither market or user country are provided, the content is considered unavailable for the client._<br/>\n  Users can view the country that is associated with their account in the [account settings](https://www.spotify.com/se/account/overview/).\n',
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/shows/:id/episodes',
+    describeRoute({
+      description:
+        'Get Spotify catalog information about an show’s episodes. Optional parameters can be used to limit the number of episodes returned.\n',
+      operationId: 'get-a-shows-episodes',
+      responses: {
+        '200': PagingSimplifiedEpisodeObjectResponse,
+        '401': UnauthorizedResponse,
+        '403': ForbiddenResponse,
+        '429': TooManyRequestsResponse,
+      },
+      security: [{ oauth_2_0: ['user-read-playback-position'] }],
+      summary: 'Get Show Episodes\n',
+      tags: ['Shows', 'Episodes'],
+    }),
+    validator(
+      'param',
+      type({
+        id: type('string').describe(
+          'The [Spotify ID](/documentation/web-api/#spotify-uris-and-ids)\nfor the show.\n',
+        ),
+      }),
+    ),
+    validator(
+      'query',
+      type({
+        'market?': type('string').describe(
+          'An [ISO 3166-1 alpha-2 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).\n  If a country code is specified, only content that is available in that market will be returned.<br/>\n  If a valid user access token is specified in the request header, the country associated with\n  the user account will take priority over this parameter.<br/>\n  _**Note**: If neither market or user country are provided, the content is considered unavailable for the client._<br/>\n  Users can view the country that is associated with their account in the [account settings](https://www.spotify.com/se/account/overview/).\n',
+        ),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 1 & number.integer <= 50')
+          .describe(
+            'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+          ),
+        'offset?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .describe(
+            'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+          ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )

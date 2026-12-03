@@ -1,0 +1,73 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ArnSchema,
+  BooleanSchema,
+  ConflictExceptionSchema,
+  GeneratedIdSchema,
+  IncidentSourceSchema,
+  InternalServerExceptionSchema,
+  ItemIdentifierSchema,
+  ItemTypeSchema,
+  ItemValueSchema,
+  MetricDefinitionSchema,
+  PagerDutyIncidentDetailSchema,
+  PagerDutyIncidentDetailIdStringSchema,
+  PagerDutyIncidentDetailSecretIdStringSchema,
+  RawDataSchema,
+  RelatedItemSchema,
+  RelatedItemTitleStringSchema,
+  ResourceNotFoundExceptionSchema,
+  StartIncidentOutputSchema,
+  ThrottlingExceptionSchema,
+  TimestampSchema,
+  UrlSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { StartincidentModel } from './model'
+
+export const startincident = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Arn: ArnSchema,
+    Boolean: BooleanSchema,
+    ConflictException: ConflictExceptionSchema,
+    GeneratedId: GeneratedIdSchema,
+    IncidentSource: IncidentSourceSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    ItemIdentifier: ItemIdentifierSchema,
+    ItemType: ItemTypeSchema,
+    ItemValue: ItemValueSchema,
+    MetricDefinition: MetricDefinitionSchema,
+    PagerDutyIncidentDetail: PagerDutyIncidentDetailSchema,
+    PagerDutyIncidentDetailIdString: PagerDutyIncidentDetailIdStringSchema,
+    PagerDutyIncidentDetailSecretIdString: PagerDutyIncidentDetailSecretIdStringSchema,
+    RawData: RawDataSchema,
+    RelatedItem: RelatedItemSchema,
+    RelatedItemTitleString: RelatedItemTitleStringSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    StartIncidentOutput: StartIncidentOutputSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Timestamp: TimestampSchema,
+    Url: UrlSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/startIncident', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: StartincidentModel.StartIncidentHeaders,
+    body: StartincidentModel.StartIncidentBody,
+    response: {
+      200: 'StartIncidentOutput',
+      480: 'ThrottlingException',
+      481: 'ResourceNotFoundException',
+      482: 'AccessDeniedException',
+      483: 'ValidationException',
+      484: 'ConflictException',
+      485: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description:
+        'Used to start an incident from CloudWatch alarms, EventBridge events, or manually. ',
+      operationId: 'StartIncident',
+    },
+  })

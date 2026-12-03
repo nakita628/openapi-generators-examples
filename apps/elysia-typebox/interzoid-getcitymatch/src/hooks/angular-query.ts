@@ -1,0 +1,57 @@
+import { injectQuery, queryOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getGetcitymatchKey() {
+  return ['getcitymatch'] as const
+}
+
+export function getGetcitymatchQueryKey(options: Parameters<typeof client.getcitymatch.get>[0]) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['getcitymatch', '/getcitymatch', keyArgs] as const
+}
+
+export function getGetcitymatchQueryOptions<
+  TData = Extract<Awaited<ReturnType<typeof client.getcitymatch.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.getcitymatch.get>>['error'], null>,
+>(options: Parameters<typeof client.getcitymatch.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.getcitymatch.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getGetcitymatchQueryKey>
+  >({
+    queryKey: getGetcitymatchQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.getcitymatch.get({
+        ...options,
+        fetch: { ...options.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectGetcitymatch<
+  TData = Extract<Awaited<ReturnType<typeof client.getcitymatch.get>>, { error: null }>['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.getcitymatch.get>>['error'], null>,
+>(
+  options: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Extract<Awaited<ReturnType<typeof client.getcitymatch.get>>, { error: null }>['data'],
+        TError,
+        TData,
+        ReturnType<typeof getGetcitymatchQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options: Parameters<typeof client.getcitymatch.get>[0]
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options()
+    return { ...getGetcitymatchQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}

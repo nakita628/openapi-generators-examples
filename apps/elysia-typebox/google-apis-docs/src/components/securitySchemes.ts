@@ -1,0 +1,42 @@
+export const Oauth2SecurityScheme = {
+  description: 'Oauth 2.0 implicit authentication',
+  flows: {
+    implicit: {
+      authorizationUrl: 'https://accounts.google.com/o/oauth2/auth',
+      scopes: {
+        'https://www.googleapis.com/auth/documents':
+          'See, edit, create, and delete all your Google Docs documents',
+        'https://www.googleapis.com/auth/documents.readonly': 'See all your Google Docs documents',
+        'https://www.googleapis.com/auth/drive':
+          'See, edit, create, and delete all of your Google Drive files',
+        'https://www.googleapis.com/auth/drive.file':
+          'See, edit, create, and delete only the specific Google Drive files you use with this app',
+        'https://www.googleapis.com/auth/drive.readonly':
+          'See and download all your Google Drive files',
+      },
+    },
+  },
+  type: 'oauth2',
+} as const
+
+export const Oauth2cSecurityScheme = {
+  description: 'Oauth 2.0 authorizationCode authentication',
+  flows: {
+    authorizationCode: {
+      authorizationUrl: 'https://accounts.google.com/o/oauth2/auth',
+      scopes: {
+        'https://www.googleapis.com/auth/documents':
+          'See, edit, create, and delete all your Google Docs documents',
+        'https://www.googleapis.com/auth/documents.readonly': 'See all your Google Docs documents',
+        'https://www.googleapis.com/auth/drive':
+          'See, edit, create, and delete all of your Google Drive files',
+        'https://www.googleapis.com/auth/drive.file':
+          'See, edit, create, and delete only the specific Google Drive files you use with this app',
+        'https://www.googleapis.com/auth/drive.readonly':
+          'See and download all your Google Drive files',
+      },
+      tokenUrl: 'https://accounts.google.com/o/oauth2/token',
+    },
+  },
+  type: 'oauth2',
+} as const

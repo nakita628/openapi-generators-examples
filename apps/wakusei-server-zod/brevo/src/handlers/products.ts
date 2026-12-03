@@ -1,0 +1,443 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import { GetProductDetailsSchema } from '../components'
+
+export const getProducts = os
+  .route({
+    method: 'GET',
+    path: '/products',
+    tags: ['Ecommerce'],
+    summary: 'Return all your products',
+    description:
+      'Retrieve a paginated list of all ecommerce products stored in your Brevo account. Results are sorted by creation date in descending order by default, and can be filtered by product IDs, name (minimum 3 characters), price range, category IDs, modification date, creation date, or deletion status. Use the `search` parameter to query across SKU, name, and ID simultaneously — results are prioritized as exact SKU match > SKU prefix match > name match > ID match. Pagination defaults to 50 products per page (maximum 1000), and the response includes a `count` field with the total number of matching products.',
+    successDescription: 'All products listed',
+  })
+  .input(
+    z.object({
+      limit: z.coerce.bigint().pipe(z.int64().max(1000n)).default(50n).exactOptional(),
+      offset: z.coerce.bigint().pipe(z.int64()).default(0n).exactOptional(),
+      sort: z.enum(['asc', 'desc']).default('desc').exactOptional(),
+      ids: z
+        .preprocess(
+          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+          z.array(z.string()),
+        )
+        .exactOptional(),
+      search: z.string().exactOptional(),
+      name: z.string().exactOptional(),
+      'price[lte]': z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      'price[gte]': z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      'price[lt]': z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      'price[gt]': z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      'price[eq]': z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      'price[ne]': z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      'alternativePrice[lte]': z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      'alternativePrice[gte]': z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      'alternativePrice[lt]': z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      'alternativePrice[gt]': z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      'alternativePrice[eq]': z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      'alternativePrice[ne]': z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' && /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+              ? Number(val)
+              : val,
+          z.number(),
+        )
+        .exactOptional(),
+      categories: z
+        .preprocess(
+          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+          z.array(z.string()),
+        )
+        .exactOptional(),
+      modifiedSince: z.string().exactOptional(),
+      createdSince: z.string().exactOptional(),
+      sortByField: z.enum(['created_at', 'name', 'price', 'id']).exactOptional(),
+      isDeleted: z.string().exactOptional(),
+    }),
+  )
+  .output(
+    z.object({
+      count: z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64())
+        .meta({ description: 'Number of products', examples: [17655] }),
+      products: z.array(GetProductDetailsSchema),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postProducts = os
+  .route({
+    method: 'POST',
+    path: '/products',
+    tags: ['Ecommerce'],
+    summary: 'Create/Update a product',
+    description:
+      'Create a new ecommerce product or update an existing one, identified by the mandatory `id` field. When `updateEnabled` is `false` (the default), the endpoint inserts a new product and returns `201`; if the product ID already exists, a `400` error is returned. When `updateEnabled` is `true`, the endpoint performs an upsert, returning `201` for a new product or `204` for an update. The `name` field is mandatory for creation but optional for updates. Product images are downloaded, validated (max 5 MB, formats: jpeg, jpg, png, bmp, gif, webp), and re-hosted on S3. The `metaInfo` object supports up to 20 keys with a cumulative size limit of approximately 1000 KB.',
+    successStatus: 201,
+    successDescription: 'Product created',
+  })
+  .input(
+    z.object({
+      brand: z
+        .string()
+        .max(128)
+        .meta({ description: 'Brand of the product', examples: ['Adidas'] })
+        .exactOptional(),
+      categories: z
+        .array(z.string())
+        .meta({ description: 'Category ID-s of the product' })
+        .exactOptional(),
+      deletedAt: z
+        .string()
+        .meta({
+          description:
+            "UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ) of the product deleted from the shop's database",
+          examples: ['2017-05-12T12:30:00Z'],
+        })
+        .exactOptional(),
+      description: z
+        .string()
+        .max(3000)
+        .meta({ description: 'Description of the product', examples: ['Shoes for sports'] })
+        .exactOptional(),
+      id: z
+        .string()
+        .meta({ description: 'Product ID for which you requested the details', examples: ['P11'] }),
+      imageUrl: z
+        .string()
+        .meta({
+          description: 'Absolute URL to the cover image of the product',
+          examples: ['http://mydomain.com/product-absoulte-url/img.jpeg'],
+        })
+        .exactOptional(),
+      isDeleted: z
+        .boolean()
+        .meta({ description: "product deleted from the shop's database", examples: [true] })
+        .exactOptional(),
+      metaInfo: z
+        .record(z.string(), z.xor([z.string(), z.int()]))
+        .meta({
+          description:
+            'Meta data of product such as description, vendor, producer, stock level. The total characters of cumulative metaInfo shall not exceed **20000 characters**.',
+          examples: [{ brand: 'addidas', description: 'Shoes for sports' }],
+        })
+        .exactOptional(),
+      name: z
+        .string()
+        .meta({
+          description:
+            '**Mandatory in case of creation**. Name of the product, as displayed in the shop',
+          examples: ['Iphone 11'],
+        }),
+      parentId: z
+        .string()
+        .meta({ description: 'Parent product id of the product' })
+        .exactOptional(),
+      price: z.float32().meta({ description: 'Price of the product' }).exactOptional(),
+      alternativePrice: z
+        .float32()
+        .meta({ description: 'Alternative price of the product' })
+        .exactOptional(),
+      sku: z.string().meta({ description: 'Product identifier from the shop' }).exactOptional(),
+      stock: z
+        .number()
+        .meta({
+          description: "Current stock value of the product from the shop's database",
+          examples: [100],
+        })
+        .exactOptional(),
+      updateEnabled: z
+        .boolean()
+        .default(false)
+        .meta({
+          description:
+            'Facilitate to update the existing product in the same request (updateEnabled = true)',
+          examples: [false],
+        })
+        .exactOptional(),
+      url: z
+        .string()
+        .meta({
+          description: 'URL to the product',
+          examples: ['http://mydomain.com/product/electronics/product1'],
+        })
+        .exactOptional(),
+    }),
+  )
+  .output(
+    z.object({
+      id: z
+        .string()
+        .meta({ description: 'ID of the product when a new product is created', examples: ['P11'] })
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postProductsBatch = os
+  .route({
+    method: 'POST',
+    path: '/products/batch',
+    tags: ['Ecommerce'],
+    summary: 'Create products in batch',
+    description:
+      'Create or update multiple ecommerce products in a single request. The `products` array accepts up to 100 product objects for creation (or up to 1000 when `updateEnabled` is `true` and the account has an increased limit). Each product requires a unique `id` and `name` (name is mandatory for creation only). When `updateEnabled` is `false`, all products are inserted as new; if any ID already exists, a `400` error is returned. When `updateEnabled` is `true`, existing products are updated and new ones are created via upsert. Duplicate IDs within the same request payload are rejected. The response returns the count of created and updated products.',
+    successStatus: 201,
+    successDescription: 'Products created and updated',
+  })
+  .input(
+    z.object({
+      products: z
+        .array(
+          z.object({
+            brand: z
+              .string()
+              .max(128)
+              .meta({ description: 'Brand of the product', examples: ['Adidas'] })
+              .exactOptional(),
+            categories: z
+              .array(z.string())
+              .meta({ description: 'Category ID-s of the product' })
+              .exactOptional(),
+            deletedAt: z
+              .string()
+              .meta({
+                description:
+                  "UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ) of the product deleted from the shop's database",
+                examples: ['2017-05-12T12:30:00Z'],
+              })
+              .exactOptional(),
+            description: z
+              .string()
+              .max(3000)
+              .meta({ description: 'Description of the product', examples: ['Shoes for sports'] })
+              .exactOptional(),
+            id: z
+              .string()
+              .meta({
+                description: 'Product ID for which you requested the details',
+                examples: ['P11'],
+              }),
+            imageUrl: z
+              .string()
+              .meta({
+                description: 'Absolute URL to the cover image of the product',
+                examples: ['http://mydomain.com/product-absoulte-url/img.jpeg'],
+              })
+              .exactOptional(),
+            isDeleted: z
+              .boolean()
+              .meta({ description: "product deleted from the shop's database", examples: [true] })
+              .exactOptional(),
+            metaInfo: z
+              .record(z.string(), z.xor([z.string(), z.int()]))
+              .meta({
+                description:
+                  'Meta data of product such as description, vendor, producer, stock level. The total characters of cumulative metaInfo shall not exceed **20000 characters**.',
+                examples: [{ brand: 'addidas', description: 'Shoes for sports' }],
+              })
+              .exactOptional(),
+            name: z
+              .string()
+              .meta({
+                description:
+                  '**Mandatory in case of creation**. Name of the product, as displayed in the shop',
+                examples: ['Iphone 11'],
+              }),
+            parentId: z
+              .string()
+              .meta({ description: 'Parent product id of the product' })
+              .exactOptional(),
+            price: z.float32().meta({ description: 'Price of the product' }).exactOptional(),
+            alternativePrice: z
+              .float32()
+              .meta({ description: 'Alternative price of the product' })
+              .exactOptional(),
+            sku: z
+              .string()
+              .meta({ description: 'Product identifier from the shop' })
+              .exactOptional(),
+            stock: z
+              .number()
+              .meta({
+                description: "Current stock value of the product from the shop's database",
+                examples: [100],
+              })
+              .exactOptional(),
+            url: z
+              .string()
+              .meta({
+                description: 'URL to the product',
+                examples: ['http://mydomain.com/product/electronics/product1'],
+              })
+              .exactOptional(),
+          }),
+        )
+        .meta({ description: 'array of products objects' }),
+      updateEnabled: z
+        .boolean()
+        .meta({
+          description:
+            'Facilitate to update the existing products in the same request (updateEnabled = true)',
+        })
+        .exactOptional(),
+    }),
+  )
+  .output(
+    z.object({
+      createdCount: z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64())
+        .meta({ description: 'Number of the new created products', examples: [7] })
+        .exactOptional(),
+      updatedCount: z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64())
+        .meta({ description: 'Number of the existing products updated', examples: [5] })
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getProductsId = os
+  .route({
+    method: 'GET',
+    path: '/products/{id}',
+    tags: ['Ecommerce'],
+    summary: "Get a product's details",
+    description:
+      'Retrieve the full details of a single ecommerce product by its unique ID. The response includes the product name, price, SKU, URL, image URLs (original and thumbnails), categories, stock level, meta information, creation and modification timestamps, and deletion status. Returns a `404` error if no product matches the provided ID.',
+    successDescription: 'Product details',
+  })
+  .input(z.object({ id: z.string() }))
+  .output(GetProductDetailsSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postProductsIdAlertsType = os
+  .route({
+    method: 'POST',
+    path: '/products/{id}/alerts/{type}',
+    tags: ['Ecommerce'],
+    summary: 'Create a product alert for a contact',
+    description:
+      'Register a contact to receive an alert for a specific product event, such as `back_in_stock`. At least one contact identifier (`ext_id`, `email`, or `sms`) must be provided; when multiple are given, priority is `ext_id` > `email` > `sms`. Returns a `404` error if the product ID does not exist, and a `403` error if product alerts are not enabled for the account.',
+    successStatus: 204,
+    successDescription: 'Product alert was created',
+  })
+  .input(
+    z.object({
+      id: z.string(),
+      type: z.literal('back_in_stock'),
+      contactIdentifiers: z
+        .object({
+          email: z
+            .email()
+            .meta({ description: 'Email address of the contact', examples: ['elly@example.com'] })
+            .exactOptional(),
+          ext_id: z
+            .string()
+            .meta({ description: 'Contact ID in your system', examples: ['ExternalId'] })
+            .exactOptional(),
+          sms: z
+            .string()
+            .meta({ description: 'Sms of the contact', examples: ['+91xxxxxxxxxx'] })
+            .exactOptional(),
+        })
+        .exactOptional(),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })

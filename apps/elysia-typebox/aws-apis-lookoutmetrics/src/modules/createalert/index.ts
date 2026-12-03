@@ -1,0 +1,67 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ArnSchema,
+  ColumnNameSchema,
+  ConflictExceptionSchema,
+  CreateAlertResponseSchema,
+  DimensionFilterSchema,
+  DimensionFilterListSchema,
+  DimensionValueSchema,
+  DimensionValueListSchema,
+  InternalServerExceptionSchema,
+  LambdaConfigurationSchema,
+  MetricNameSchema,
+  MetricNameListSchema,
+  ResourceNotFoundExceptionSchema,
+  SNSConfigurationSchema,
+  ServiceQuotaExceededExceptionSchema,
+  SnsFormatSchema,
+  TagValueSchema,
+  TooManyRequestsExceptionSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { CreatealertModel } from './model'
+
+export const createalert = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Arn: ArnSchema,
+    ColumnName: ColumnNameSchema,
+    ConflictException: ConflictExceptionSchema,
+    CreateAlertResponse: CreateAlertResponseSchema,
+    DimensionFilter: DimensionFilterSchema,
+    DimensionFilterList: DimensionFilterListSchema,
+    DimensionValue: DimensionValueSchema,
+    DimensionValueList: DimensionValueListSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    LambdaConfiguration: LambdaConfigurationSchema,
+    MetricName: MetricNameSchema,
+    MetricNameList: MetricNameListSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    SNSConfiguration: SNSConfigurationSchema,
+    ServiceQuotaExceededException: ServiceQuotaExceededExceptionSchema,
+    SnsFormat: SnsFormatSchema,
+    TagValue: TagValueSchema,
+    TooManyRequestsException: TooManyRequestsExceptionSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/CreateAlert', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: CreatealertModel.CreateAlertHeaders,
+    body: CreatealertModel.CreateAlertBody,
+    response: {
+      200: 'CreateAlertResponse',
+      480: 'ConflictException',
+      481: 'ValidationException',
+      482: 'ServiceQuotaExceededException',
+      483: 'AccessDeniedException',
+      484: 'TooManyRequestsException',
+      485: 'ResourceNotFoundException',
+      486: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description: 'Creates an alert for an anomaly detector.',
+      operationId: 'CreateAlert',
+    },
+  })

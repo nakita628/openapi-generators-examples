@@ -1,0 +1,14 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Schema } from 'effect'
+import { PeerVpcRequestSchema, PeerVpcResultSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const XAmzTargetLightsail20161128PeerVpcRouter = t.router({
+  postXAmzTargetLightsail20161128PeerVpc: t.procedure
+    .input(Schema.toStandardSchemaV1(PeerVpcRequestSchema))
+    .output(Schema.toStandardSchemaV1(PeerVpcResultSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

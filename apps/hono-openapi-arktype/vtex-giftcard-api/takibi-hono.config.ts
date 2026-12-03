@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// GiftCard API 1.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/vtex.local/Giftcard-API/1.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/vtex.local/Giftcard-API/1.0/openapi.yaml', schema: 'arktype', openapi: true })

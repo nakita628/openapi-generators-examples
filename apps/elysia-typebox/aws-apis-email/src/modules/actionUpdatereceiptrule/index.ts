@@ -1,0 +1,98 @@
+import { Elysia, t } from 'elysia'
+import {
+  AddHeaderActionSchema,
+  AddressSchema,
+  AmazonResourceNameSchema,
+  BounceActionSchema,
+  BounceMessageSchema,
+  BounceSmtpReplyCodeSchema,
+  BounceStatusCodeSchema,
+  EnabledSchema,
+  HeaderNameSchema,
+  HeaderValueSchema,
+  InvocationTypeSchema,
+  LambdaActionSchema,
+  ReceiptActionSchema,
+  ReceiptActionsListSchema,
+  ReceiptRuleNameSchema,
+  RecipientSchema,
+  RecipientsListSchema,
+  S3ActionSchema,
+  S3BucketNameSchema,
+  S3KeyPrefixSchema,
+  SNSActionSchema,
+  SNSActionEncodingSchema,
+  StopActionSchema,
+  StopScopeSchema,
+  TlsPolicySchema,
+  WorkmailActionSchema,
+} from '../../components/schemas'
+import { ActionUpdatereceiptruleModel } from './model'
+
+export const actionUpdatereceiptrule = new Elysia()
+  .model({
+    AddHeaderAction: AddHeaderActionSchema,
+    Address: AddressSchema,
+    AmazonResourceName: AmazonResourceNameSchema,
+    BounceAction: BounceActionSchema,
+    BounceMessage: BounceMessageSchema,
+    BounceSmtpReplyCode: BounceSmtpReplyCodeSchema,
+    BounceStatusCode: BounceStatusCodeSchema,
+    Enabled: EnabledSchema,
+    HeaderName: HeaderNameSchema,
+    HeaderValue: HeaderValueSchema,
+    InvocationType: InvocationTypeSchema,
+    LambdaAction: LambdaActionSchema,
+    ReceiptAction: ReceiptActionSchema,
+    ReceiptActionsList: ReceiptActionsListSchema,
+    ReceiptRuleName: ReceiptRuleNameSchema,
+    Recipient: RecipientSchema,
+    RecipientsList: RecipientsListSchema,
+    S3Action: S3ActionSchema,
+    S3BucketName: S3BucketNameSchema,
+    S3KeyPrefix: S3KeyPrefixSchema,
+    SNSAction: SNSActionSchema,
+    SNSActionEncoding: SNSActionEncodingSchema,
+    StopAction: StopActionSchema,
+    StopScope: StopScopeSchema,
+    TlsPolicy: TlsPolicySchema,
+    WorkmailAction: WorkmailActionSchema,
+  })
+  .get('/#Action=UpdateReceiptRule', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: ActionUpdatereceiptruleModel.GET_UpdateReceiptRuleQuery,
+    headers: ActionUpdatereceiptruleModel.GET_UpdateReceiptRuleHeaders,
+    response: {
+      200: t.Void(),
+      480: t.Void(),
+      481: t.Void(),
+      482: t.Void(),
+      483: t.Void(),
+      484: t.Void(),
+      485: t.Void(),
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Updates a receipt rule.</p> <p>For information about managing receipt rules, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/receiving-email-managing-receipt-rules.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>',
+      operationId: 'GET_UpdateReceiptRule',
+    },
+  })
+  .post('/#Action=UpdateReceiptRule', ({ query, headers }) => { throw new Error('Not implemented') }, {
+    query: ActionUpdatereceiptruleModel.POST_UpdateReceiptRuleQuery,
+    headers: ActionUpdatereceiptruleModel.POST_UpdateReceiptRuleHeaders,
+    response: {
+      200: t.Void(),
+      480: t.Void(),
+      481: t.Void(),
+      482: t.Void(),
+      483: t.Void(),
+      484: t.Void(),
+      485: t.Void(),
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Updates a receipt rule.</p> <p>For information about managing receipt rules, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/receiving-email-managing-receipt-rules.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>',
+      operationId: 'POST_UpdateReceiptRule',
+    },
+  })

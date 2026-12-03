@@ -1,0 +1,65 @@
+import { Elysia } from 'elysia'
+import {
+  AmazonResourceNameSchema,
+  ArgumentExceptionSchema,
+  CountersSchema,
+  DateTimeSchema,
+  DeviceMinutesSchema,
+  DoubleSchema,
+  ExecutionResultSchema,
+  ExecutionStatusSchema,
+  IntegerSchema,
+  LimitExceededExceptionSchema,
+  ListSuitesRequestSchema,
+  ListSuitesResultSchema,
+  MessageSchema,
+  NameSchema,
+  NotFoundExceptionSchema,
+  PaginationTokenSchema,
+  ServiceAccountExceptionSchema,
+  SuiteSchema,
+  SuitesSchema,
+  TestTypeSchema,
+} from '../../components/schemas'
+import { XAmzTargetDevicefarm20150623ListsuitesModel } from './model'
+
+export const xAmzTargetDevicefarm20150623Listsuites = new Elysia()
+  .model({
+    AmazonResourceName: AmazonResourceNameSchema,
+    ArgumentException: ArgumentExceptionSchema,
+    Counters: CountersSchema,
+    DateTime: DateTimeSchema,
+    DeviceMinutes: DeviceMinutesSchema,
+    Double: DoubleSchema,
+    ExecutionResult: ExecutionResultSchema,
+    ExecutionStatus: ExecutionStatusSchema,
+    Integer: IntegerSchema,
+    LimitExceededException: LimitExceededExceptionSchema,
+    ListSuitesRequest: ListSuitesRequestSchema,
+    ListSuitesResult: ListSuitesResultSchema,
+    Message: MessageSchema,
+    Name: NameSchema,
+    NotFoundException: NotFoundExceptionSchema,
+    PaginationToken: PaginationTokenSchema,
+    ServiceAccountException: ServiceAccountExceptionSchema,
+    Suite: SuiteSchema,
+    Suites: SuitesSchema,
+    TestType: TestTypeSchema,
+  })
+  .post('/#X-Amz-Target=DeviceFarm_20150623.ListSuites', ({ query, headers, body }) => { throw new Error('Not implemented') }, {
+    query: XAmzTargetDevicefarm20150623ListsuitesModel.ListSuitesQuery,
+    headers: XAmzTargetDevicefarm20150623ListsuitesModel.ListSuitesHeaders,
+    body: 'ListSuitesRequest',
+    response: {
+      200: 'ListSuitesResult',
+      480: 'ArgumentException',
+      481: 'NotFoundException',
+      482: 'LimitExceededException',
+      483: 'ServiceAccountException',
+    },
+    detail: {
+      tags: [],
+      description: 'Gets information about test suites for a given job.',
+      operationId: 'ListSuites',
+    },
+  })

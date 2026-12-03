@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// Coolify 0.1, official OpenAPI spec:
+// https://raw.githubusercontent.com/coollabsio/coolify/v4.x/openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/coollabsio/coolify/v4.x/openapi.yaml', schema: 'arktype' })

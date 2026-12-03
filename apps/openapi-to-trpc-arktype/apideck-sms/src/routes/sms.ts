@@ -1,0 +1,176 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { type } from 'arktype'
+import {
+  CreateMessageResponseSchema,
+  CurrencySchema,
+  DeleteMessageResponseSchema,
+  GetMessageResponseSchema,
+  GetMessagesResponseSchema,
+  UpdateMessageResponseSchema,
+} from '../components'
+
+const t = initTRPC.create()
+
+export const smsRouter = t.router({
+  getSmsMessages: t.procedure
+    .input(
+      type({
+        'raw?': 'boolean',
+        'cursor?': 'string | null',
+        'limit?': 'number.integer >= 1 & number.integer <= 200',
+        'fields?': 'string | null',
+      }),
+    )
+    .output(GetMessagesResponseSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postSmsMessages: t.procedure
+    .input(
+      type({
+        'raw?': 'boolean',
+        body: type('string')
+          .narrow((data, ctx) => [...data].length <= 1600 || ctx.mustBe('at most 1600 characters'))
+          .describe('The message text.'),
+        'created_at?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('The date and time when the object was created.'),
+        'created_by?': type('string | null').describe('The user who created the object.'),
+        'direction?': type(
+          "'inbound' | 'outbound-api' | 'outbound-call' | 'outbound-reply' | 'unknown'",
+        ).describe('The direction of the message.'),
+        'error?': type({
+          'code?': type('string').describe(
+            'The error_code provides more information about the failure. If the message was successful, this value is null',
+          ),
+          'message?': 'string',
+        }).describe('The error returned if your message status is failed or undelivered.'),
+        from: type('string').describe('The phone number that initiated the message.'),
+        'id?': type('string').describe('A unique identifier for an object.'),
+        'messaging_service_id?': type('string').describe(
+          'The ID of the Messaging Service used with the message. In case of Plivo this links to the Powerpack ID.',
+        ),
+        'number_of_media_files?': type('number.integer').describe(
+          'The number of media files associated with the message.',
+        ),
+        'number_of_units?': type('number.integer').describe(
+          'The number of units that make up the complete message. Messages can be split up due to the constraints of the message size.',
+        ),
+        'price?': type({
+          'currency?': CurrencySchema,
+          'per_unit?': type('string').describe(''),
+          'total_amount?': type('string').describe(''),
+        }).describe('Price of the message.'),
+        'reference?': type('string').describe('A client reference.'),
+        'scheduled_at?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('The scheduled date and time of the message.'),
+        'sent_at?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('The date and time that the message was sent'),
+        'status?': type(
+          "'accepted' | 'scheduled' | 'canceled' | 'queued' | 'sending' | 'sent' | 'failed' | 'delivered' | 'undelivered' | 'receiving' | 'received' | 'read'",
+        ).describe('Status of the delivery of the message.'),
+        'subject?': 'string',
+        to: type('string').describe('The phone number that received the message.'),
+        'type?': type("'sms' | 'mms'").describe(
+          'Set to sms for SMS messages and mms for MMS messages.',
+        ),
+        'updated_at?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        )
+          .or('null')
+          .describe('The date and time when the object was last updated.'),
+        'updated_by?': type('string | null').describe('The user who last updated the object.'),
+        'webhook_url?': type('string').describe(
+          'Define a webhook to receive delivery notifications.',
+        ),
+      }),
+    )
+    .output(CreateMessageResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getSmsMessagesId: t.procedure
+    .input(type({ id: 'string', 'raw?': 'boolean', 'fields?': 'string | null' }))
+    .output(GetMessageResponseSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteSmsMessagesId: t.procedure
+    .input(type({ id: 'string', 'raw?': 'boolean' }))
+    .output(DeleteMessageResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  patchSmsMessagesId: t.procedure
+    .input(
+      type({
+        id: 'string',
+        'raw?': 'boolean',
+        body: type('string')
+          .narrow((data, ctx) => [...data].length <= 1600 || ctx.mustBe('at most 1600 characters'))
+          .describe('The message text.'),
+        'created_at?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('The date and time when the object was created.'),
+        'created_by?': type('string | null').describe('The user who created the object.'),
+        'direction?': type(
+          "'inbound' | 'outbound-api' | 'outbound-call' | 'outbound-reply' | 'unknown'",
+        ).describe('The direction of the message.'),
+        'error?': type({
+          'code?': type('string').describe(
+            'The error_code provides more information about the failure. If the message was successful, this value is null',
+          ),
+          'message?': 'string',
+        }).describe('The error returned if your message status is failed or undelivered.'),
+        from: type('string').describe('The phone number that initiated the message.'),
+        'messaging_service_id?': type('string').describe(
+          'The ID of the Messaging Service used with the message. In case of Plivo this links to the Powerpack ID.',
+        ),
+        'number_of_media_files?': type('number.integer').describe(
+          'The number of media files associated with the message.',
+        ),
+        'number_of_units?': type('number.integer').describe(
+          'The number of units that make up the complete message. Messages can be split up due to the constraints of the message size.',
+        ),
+        'price?': type({
+          'currency?': CurrencySchema,
+          'per_unit?': type('string').describe(''),
+          'total_amount?': type('string').describe(''),
+        }).describe('Price of the message.'),
+        'reference?': type('string').describe('A client reference.'),
+        'scheduled_at?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('The scheduled date and time of the message.'),
+        'sent_at?': type(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ).describe('The date and time that the message was sent'),
+        'status?': type(
+          "'accepted' | 'scheduled' | 'canceled' | 'queued' | 'sending' | 'sent' | 'failed' | 'delivered' | 'undelivered' | 'receiving' | 'received' | 'read'",
+        ).describe('Status of the delivery of the message.'),
+        'subject?': 'string',
+        to: type('string').describe('The phone number that received the message.'),
+        'type?': type("'sms' | 'mms'").describe(
+          'Set to sms for SMS messages and mms for MMS messages.',
+        ),
+        'updated_at?': type(
+          type(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+          ),
+        )
+          .or('null')
+          .describe('The date and time when the object was last updated.'),
+        'updated_by?': type('string | null').describe('The user who last updated the object.'),
+        'webhook_url?': type('string').describe(
+          'Define a webhook to receive delivery notifications.',
+        ),
+      }),
+    )
+    .output(UpdateMessageResponseSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

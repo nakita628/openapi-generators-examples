@@ -1,0 +1,13 @@
+import { initTRPC, TRPCError } from '@trpc/server'
+import { Schema } from 'effect'
+import { LanguageSchema } from '../components'
+
+const t = initTRPC.create()
+
+export const languagesRouter = t.router({
+  getLanguages: t.procedure
+    .output(Schema.toStandardSchemaV1(Schema.Array(LanguageSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+})

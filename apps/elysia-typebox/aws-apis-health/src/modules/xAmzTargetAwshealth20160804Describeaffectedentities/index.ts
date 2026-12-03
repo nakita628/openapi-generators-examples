@@ -1,0 +1,81 @@
+import { Elysia } from 'elysia'
+import {
+  AffectedEntitySchema,
+  DateTimeRangeSchema,
+  DescribeAffectedEntitiesRequestSchema,
+  DescribeAffectedEntitiesResponseSchema,
+  EntityFilterSchema,
+  EntityListSchema,
+  InvalidPaginationTokenSchema,
+  UnsupportedLocaleSchema,
+  AccountIdSchema,
+  DateTimeRangeListSchema,
+  EntityArnSchema,
+  EntityArnListSchema,
+  EntityStatusCodeSchema,
+  EntityStatusCodeListSchema,
+  EntityUrlSchema,
+  EntityValueSchema,
+  EntityValueListSchema,
+  EventArnSchema,
+  EventArnListSchema,
+  LocaleSchema,
+  MaxResultsSchema,
+  NextTokenSchema,
+  TagFilterSchema,
+  TagSetSchema,
+  TagValueSchema,
+  TimestampSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwshealth20160804DescribeaffectedentitiesModel } from './model'
+
+export const xAmzTargetAwshealth20160804Describeaffectedentities = new Elysia()
+  .model({
+    AffectedEntity: AffectedEntitySchema,
+    DateTimeRange: DateTimeRangeSchema,
+    DescribeAffectedEntitiesRequest: DescribeAffectedEntitiesRequestSchema,
+    DescribeAffectedEntitiesResponse: DescribeAffectedEntitiesResponseSchema,
+    EntityFilter: EntityFilterSchema,
+    EntityList: EntityListSchema,
+    InvalidPaginationToken: InvalidPaginationTokenSchema,
+    UnsupportedLocale: UnsupportedLocaleSchema,
+    AccountId: AccountIdSchema,
+    DateTimeRangeList: DateTimeRangeListSchema,
+    EntityArn: EntityArnSchema,
+    EntityArnList: EntityArnListSchema,
+    EntityStatusCode: EntityStatusCodeSchema,
+    EntityStatusCodeList: EntityStatusCodeListSchema,
+    EntityUrl: EntityUrlSchema,
+    EntityValue: EntityValueSchema,
+    EntityValueList: EntityValueListSchema,
+    EventArn: EventArnSchema,
+    EventArnList: EventArnListSchema,
+    Locale: LocaleSchema,
+    MaxResults: MaxResultsSchema,
+    NextToken: NextTokenSchema,
+    TagFilter: TagFilterSchema,
+    TagSet: TagSetSchema,
+    TagValue: TagValueSchema,
+    Timestamp: TimestampSchema,
+  })
+  .post(
+    '/#X-Amz-Target=AWSHealth_20160804.DescribeAffectedEntities',
+    ({ query, headers, body }) => { throw new Error('Not implemented') },
+    {
+      query: XAmzTargetAwshealth20160804DescribeaffectedentitiesModel.DescribeAffectedEntitiesQuery,
+      headers:
+        XAmzTargetAwshealth20160804DescribeaffectedentitiesModel.DescribeAffectedEntitiesHeaders,
+      body: 'DescribeAffectedEntitiesRequest',
+      response: {
+        200: 'DescribeAffectedEntitiesResponse',
+        480: 'InvalidPaginationToken',
+        481: 'UnsupportedLocale',
+      },
+      detail: {
+        tags: [],
+        description:
+          '<p>Returns a list of entities that have been affected by the specified events, based on the specified filter criteria. Entities can refer to individual customer resources, groups of customer resources, or any other construct, depending on the Amazon Web Services service. Events that have impact beyond that of the affected entities, or where the extent of impact is unknown, include at least one entity indicating this.</p> <p>At least one event ARN is required.</p> <note> <ul> <li> <p>This API operation uses pagination. Specify the <code>nextToken</code> parameter in the next request to return more results.</p> </li> <li> <p>This operation supports resource-level permissions. You can use this operation to allow or deny access to specific Health events. For more information, see <a href="https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html#resource-action-based-conditions">Resource- and action-based conditions</a> in the <i>Health User Guide</i>.</p> </li> </ul> </note>',
+        operationId: 'DescribeAffectedEntities',
+      },
+    },
+  )

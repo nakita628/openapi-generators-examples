@@ -1,0 +1,5 @@
+import { defineConfig } from 'openapi-to-trpc'
+
+// National Institute Of Technology Arunachal Pradesh 3.0.0, official OpenAPI spec:
+// https://api.apis.guru/v2/specs/apisetu.gov.in/nitap/3.0.0/openapi.yaml
+export default defineConfig({ input: 'https://api.apis.guru/v2/specs/apisetu.gov.in/nitap/3.0.0/openapi.yaml', schema: 'arktype' })

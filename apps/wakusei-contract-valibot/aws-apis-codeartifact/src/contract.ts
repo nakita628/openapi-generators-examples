@@ -1,0 +1,1372 @@
+import { oc } from '@orpc/contract'
+import * as v from 'valibot'
+import {
+  AllowPublishSchema,
+  AllowUpstreamSchema,
+  AssociateExternalConnectionResultSchema,
+  CopyPackageVersionsResultSchema,
+  CreateDomainResultSchema,
+  CreateRepositoryResultSchema,
+  DeleteDomainPermissionsPolicyResultSchema,
+  DeleteDomainResultSchema,
+  DeletePackageResultSchema,
+  DeletePackageVersionsResultSchema,
+  DeleteRepositoryPermissionsPolicyResultSchema,
+  DeleteRepositoryResultSchema,
+  DescribeDomainResultSchema,
+  DescribePackageResultSchema,
+  DescribePackageVersionResultSchema,
+  DescribeRepositoryResultSchema,
+  DisassociateExternalConnectionResultSchema,
+  DisposePackageVersionsResultSchema,
+  GetAuthorizationTokenResultSchema,
+  GetDomainPermissionsPolicyResultSchema,
+  GetPackageVersionAssetResultSchema,
+  GetPackageVersionReadmeResultSchema,
+  GetRepositoryEndpointResultSchema,
+  GetRepositoryPermissionsPolicyResultSchema,
+  ListDomainsResultSchema,
+  ListPackageVersionAssetsResultSchema,
+  ListPackageVersionDependenciesResultSchema,
+  ListPackageVersionsResultSchema,
+  ListPackagesResultSchema,
+  ListRepositoriesInDomainResultSchema,
+  ListRepositoriesResultSchema,
+  ListTagsForResourceResultSchema,
+  PackageVersionRevisionSchema,
+  PackageVersionSchema,
+  PublishPackageVersionResultSchema,
+  PutDomainPermissionsPolicyResultSchema,
+  PutPackageOriginConfigurationResultSchema,
+  PutRepositoryPermissionsPolicyResultSchema,
+  TagKeySchema,
+  TagResourceResultSchema,
+  TagSchema,
+  UntagResourceResultSchema,
+  UpdatePackageVersionsStatusResultSchema,
+  UpdateRepositoryResultSchema,
+  UpstreamRepositorySchema,
+} from './components'
+
+export const contract = {
+  postV1RepositoryExternalConnectionDomainRepositoryExternalConnection: oc
+    .route({
+      method: 'POST',
+      path: '/v1/repository/external-connection#domain&repository&external-connection',
+      description:
+        '<p>Adds an existing external connection to a repository. One external connection is allowed per repository.</p> <note> <p>A repository can have one or more upstream repositories, or an external connection.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        'external-connection': v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-:]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+      }),
+    )
+    .output(AssociateExternalConnectionResultSchema),
+  deleteV1RepositoryExternalConnectionDomainRepositoryExternalConnection: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/repository/external-connection#domain&repository&external-connection',
+      description: ' Removes an existing external connection from a repository. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        'external-connection': v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-:]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+      }),
+    )
+    .output(DisassociateExternalConnectionResultSchema),
+  postV1PackageVersionsCopyDomainSourceRepositoryDestinationRepositoryFormatPackage: oc
+    .route({
+      method: 'POST',
+      path: '/v1/package/versions/copy#domain&source-repository&destination-repository&format&package',
+      description:
+        '<p> Copies package versions from one repository to another repository in the same domain. </p> <note> <p> You must specify <code>versions</code> or <code>versionRevisions</code>. You cannot specify both. </p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        'source-repository': v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        'destination-repository': v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic']),
+        namespace: v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        package: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        versions: v.optional(
+          v.pipe(
+            v.pipe(v.array(PackageVersionSchema), v.maxLength(100)),
+            v.description(
+              '<p> The versions of the package to be copied. </p> <note> <p> You must specify <code>versions</code> or <code>versionRevisions</code>. You cannot specify both. </p> </note>',
+            ),
+          ),
+        ),
+        versionRevisions: v.optional(
+          v.pipe(
+            v.record(v.string(), PackageVersionRevisionSchema),
+            v.description(
+              '<p> A list of key-value pairs. The keys are package versions and the values are package version revisions. A <code>CopyPackageVersion</code> operation succeeds if the specified versions in the source repository match the specified package version revision. </p> <note> <p> You must specify <code>versions</code> or <code>versionRevisions</code>. You cannot specify both. </p> </note>',
+            ),
+          ),
+        ),
+        allowOverwrite: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description(
+              ' Set to true to overwrite a package version that already exists in the destination repository. If set to false and the package version already exists in the destination repository, the package version is returned in the <code>failedVersions</code> field of the response with an <code>ALREADY_EXISTS</code> error code. ',
+            ),
+          ),
+        ),
+        includeFromUpstream: v.optional(
+          v.pipe(
+            v.boolean(),
+            v.description(
+              ' Set to true to copy packages from repositories that are upstream from the source repository to the destination repository. The default setting is false. For more information, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/repos-upstream.html">Working with upstream repositories</a>. ',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(CopyPackageVersionsResultSchema),
+  getV1DomainDomain: oc
+    .route({
+      method: 'GET',
+      path: '/v1/domain#domain',
+      description:
+        ' Returns a <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_DomainDescription.html">DomainDescription</a> object that contains information about the requested domain. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+      }),
+    )
+    .output(DescribeDomainResultSchema),
+  postV1DomainDomain: oc
+    .route({
+      method: 'POST',
+      path: '/v1/domain#domain',
+      description:
+        "<p> Creates a domain. CodeArtifact <i>domains</i> make it easier to manage multiple repositories across an organization. You can use a domain to apply permissions across many repositories owned by different Amazon Web Services accounts. An asset is stored only once in a domain, even if it's in multiple repositories. </p> <p>Although you can have multiple domains, we recommend a single production domain that contains all published artifacts so that your development teams can find and share packages. You can use a second pre-production domain to test changes to the production domain configuration. </p>",
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        encryptionKey: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.regex(/\S+/), v.minCodePoints(1), v.maxCodePoints(1011)),
+            v.description(
+              '<p> The encryption key for the domain. This is used to encrypt content stored in a domain. An encryption key can be a key ID, a key Amazon Resource Name (ARN), a key alias, or a key alias ARN. To specify an <code>encryptionKey</code>, your IAM role must have <code>kms:DescribeKey</code> and <code>kms:CreateGrant</code> permissions on the encryption key that is used. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestSyntax">DescribeKey</a> in the <i>Key Management Service API Reference</i> and <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">Key Management Service API Permissions Reference</a> in the <i>Key Management Service Developer Guide</i>. </p> <important> <p> CodeArtifact supports only symmetric CMKs. Do not associate an asymmetric CMK with your domain. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html">Using symmetric and asymmetric keys</a> in the <i>Key Management Service Developer Guide</i>. </p> </important>',
+            ),
+          ),
+        ),
+        tags: v.optional(
+          v.pipe(
+            v.pipe(v.array(TagSchema), v.minLength(0), v.maxLength(200)),
+            v.description('One or more tag key-value pairs for the domain.'),
+          ),
+        ),
+      }),
+    )
+    .output(CreateDomainResultSchema),
+  deleteV1DomainDomain: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/domain#domain',
+      description:
+        ' Deletes a domain. You cannot delete a domain that contains repositories. If you want to delete a domain with repositories, first delete its repositories. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+      }),
+    )
+    .output(DeleteDomainResultSchema),
+  getV1RepositoryDomainRepository: oc
+    .route({
+      method: 'GET',
+      path: '/v1/repository#domain&repository',
+      description:
+        ' Returns a <code>RepositoryDescription</code> object that contains detailed information about the requested repository. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+      }),
+    )
+    .output(DescribeRepositoryResultSchema),
+  postV1RepositoryDomainRepository: oc
+    .route({
+      method: 'POST',
+      path: '/v1/repository#domain&repository',
+      description: ' Creates a repository. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        description: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.regex(/\P{C}*/u), v.maxCodePoints(1000)),
+            v.description(' A description of the created repository. '),
+          ),
+        ),
+        upstreams: v.optional(
+          v.pipe(
+            v.array(UpstreamRepositorySchema),
+            v.description(
+              ' A list of upstream repositories to associate with the repository. The order of the upstream repositories in the list determines their priority order when CodeArtifact looks for a requested package version. For more information, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/repos-upstream.html">Working with upstream repositories</a>. ',
+            ),
+          ),
+        ),
+        tags: v.optional(
+          v.pipe(
+            v.pipe(v.array(TagSchema), v.minLength(0), v.maxLength(200)),
+            v.description('One or more tag key-value pairs for the repository.'),
+          ),
+        ),
+      }),
+    )
+    .output(CreateRepositoryResultSchema),
+  putV1RepositoryDomainRepository: oc
+    .route({
+      method: 'PUT',
+      path: '/v1/repository#domain&repository',
+      description: ' Update the properties of a repository. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        description: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.regex(/\P{C}*/u), v.maxCodePoints(1000)),
+            v.description(' An updated repository description. '),
+          ),
+        ),
+        upstreams: v.optional(
+          v.pipe(
+            v.array(UpstreamRepositorySchema),
+            v.description(
+              ' A list of upstream repositories to associate with the repository. The order of the upstream repositories in the list determines their priority order when CodeArtifact looks for a requested package version. For more information, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/repos-upstream.html">Working with upstream repositories</a>. ',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(UpdateRepositoryResultSchema),
+  deleteV1RepositoryDomainRepository: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/repository#domain&repository',
+      description: ' Deletes a repository. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+      }),
+    )
+    .output(DeleteRepositoryResultSchema),
+  getV1DomainPermissionsPolicyDomain: oc
+    .route({
+      method: 'GET',
+      path: '/v1/domain/permissions/policy#domain',
+      description:
+        '<p> Returns the resource policy attached to the specified domain. </p> <note> <p> The policy is a resource-based policy, not an identity-based policy. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html">Identity-based policies and resource-based policies </a> in the <i>IAM User Guide</i>. </p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+      }),
+    )
+    .output(GetDomainPermissionsPolicyResultSchema),
+  deleteV1DomainPermissionsPolicyDomain: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/domain/permissions/policy#domain',
+      description: ' Deletes the resource policy set on a domain. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        'policy-revision': v.optional(
+          v.pipe(v.string(), v.regex(/\S+/), v.minCodePoints(1), v.maxCodePoints(100)),
+        ),
+      }),
+    )
+    .output(DeleteDomainPermissionsPolicyResultSchema),
+  getV1PackageDomainRepositoryFormatPackage: oc
+    .route({
+      method: 'GET',
+      path: '/v1/package#domain&repository&format&package',
+      description:
+        ' Returns a <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageDescription.html">PackageDescription</a> object that contains information about the requested package.',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic']),
+        namespace: v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        package: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+      }),
+    )
+    .output(DescribePackageResultSchema),
+  postV1PackageDomainRepositoryFormatPackage: oc
+    .route({
+      method: 'POST',
+      path: '/v1/package#domain&repository&format&package',
+      description:
+        '<p>Sets the package origin configuration for a package.</p> <p>The package origin configuration determines how new versions of a package can be added to a repository. You can allow or block direct publishing of new package versions, or ingestion and retaining of new package versions from an external connection or upstream source. For more information about package origin controls and configuration, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/package-origin-controls.html">Editing package origin controls</a> in the <i>CodeArtifact User Guide</i>.</p> <p> <code>PutPackageOriginConfiguration</code> can be called on a package that doesn\'t yet exist in the repository. When called on a package that does not exist, a package is created in the repository with no versions and the requested restrictions are set on the package. This can be used to preemptively block ingesting or retaining any versions from external connections or upstream repositories, or to block publishing any versions of the package into the repository before connecting any package managers or publishers to the repository.</p>',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic']),
+        namespace: v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        package: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        restrictions: v.pipe(
+          v.partial(
+            v.object({
+              publish: v.intersect([
+                AllowPublishSchema,
+                v.pipe(
+                  v.any(),
+                  v.description(
+                    'The package origin configuration that determines if new versions of the package can be published directly to the repository.',
+                  ),
+                ),
+              ]),
+              upstream: v.intersect([
+                AllowUpstreamSchema,
+                v.pipe(
+                  v.any(),
+                  v.description(
+                    'The package origin configuration that determines if new versions of the package can be added to the repository from an external connection or upstream source.',
+                  ),
+                ),
+              ]),
+            }),
+          ),
+          v.description(
+            'Details about the origin restrictions set on the package. The package origin restrictions determine how new versions of a package can be added to a specific repository.',
+          ),
+        ),
+      }),
+    )
+    .output(PutPackageOriginConfigurationResultSchema),
+  deleteV1PackageDomainRepositoryFormatPackage: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/package#domain&repository&format&package',
+      description:
+        'Deletes a package and all associated package versions. A deleted package cannot be restored. To delete one or more package versions, use the <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_DeletePackageVersions.html">DeletePackageVersions</a> API.',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic']),
+        namespace: v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        package: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+      }),
+    )
+    .output(DeletePackageResultSchema),
+  postV1PackageVersionsDeleteDomainRepositoryFormatPackage: oc
+    .route({
+      method: 'POST',
+      path: '/v1/package/versions/delete#domain&repository&format&package',
+      description:
+        ' Deletes one or more versions of a package. A deleted package version cannot be restored in your repository. If you want to remove a package version from your repository and be able to restore it later, set its status to <code>Archived</code>. Archived packages cannot be downloaded from a repository and don\'t show up with list package APIs (for example, <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_ListPackageVersions.html">ListPackageVersions</a>), but you can restore them using <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_UpdatePackageVersionsStatus.html">UpdatePackageVersionsStatus</a>. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic']),
+        namespace: v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        package: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        versions: v.pipe(
+          v.pipe(v.array(PackageVersionSchema), v.maxLength(100)),
+          v.description(
+            ' An array of strings that specify the versions of the package to delete. ',
+          ),
+        ),
+        expectedStatus: v.optional(
+          v.pipe(
+            v.picklist(['Published', 'Unfinished', 'Unlisted', 'Archived', 'Disposed', 'Deleted']),
+            v.description(' The expected status of the package version to delete. '),
+          ),
+        ),
+      }),
+    )
+    .output(DeletePackageVersionsResultSchema),
+  deleteV1RepositoryPermissionsPoliciesDomainRepository: oc
+    .route({
+      method: 'DELETE',
+      path: '/v1/repository/permissions/policies#domain&repository',
+      description:
+        '<p> Deletes the resource policy that is set on a repository. After a resource policy is deleted, the permissions allowed and denied by the deleted policy are removed. The effect of deleting a resource policy might not be immediate. </p> <important> <p> Use <code>DeleteRepositoryPermissionsPolicy</code> with caution. After a policy is deleted, Amazon Web Services users, roles, and accounts lose permissions to perform the repository actions granted by the deleted policy. </p> </important>',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        'policy-revision': v.optional(
+          v.pipe(v.string(), v.regex(/\S+/), v.minCodePoints(1), v.maxCodePoints(100)),
+        ),
+      }),
+    )
+    .output(DeleteRepositoryPermissionsPolicyResultSchema),
+  getV1PackageVersionDomainRepositoryFormatPackageVersion: oc
+    .route({
+      method: 'GET',
+      path: '/v1/package/version#domain&repository&format&package&version',
+      description:
+        ' Returns a <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageVersionDescription.html">PackageVersionDescription</a> object that contains information about the requested package version. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic']),
+        namespace: v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        package: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        version: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+      }),
+    )
+    .output(DescribePackageVersionResultSchema),
+  postV1PackageVersionsDisposeDomainRepositoryFormatPackage: oc
+    .route({
+      method: 'POST',
+      path: '/v1/package/versions/dispose#domain&repository&format&package',
+      description:
+        '<p> Deletes the assets in package versions and sets the package versions\' status to <code>Disposed</code>. A disposed package version cannot be restored in your repository because its assets are deleted. </p> <p> To view all disposed package versions in a repository, use <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_ListPackageVersions.html">ListPackageVersions</a> and set the <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_ListPackageVersions.html#API_ListPackageVersions_RequestSyntax">status</a> parameter to <code>Disposed</code>. </p> <p> To view information about a disposed package version, use <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_DescribePackageVersion.html">DescribePackageVersion</a>. </p>',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic']),
+        namespace: v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        package: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        versions: v.pipe(
+          v.pipe(v.array(PackageVersionSchema), v.maxLength(100)),
+          v.description(' The versions of the package you want to dispose. '),
+        ),
+        versionRevisions: v.optional(
+          v.pipe(
+            v.record(v.string(), PackageVersionRevisionSchema),
+            v.description(' The revisions of the package versions you want to dispose. '),
+          ),
+        ),
+        expectedStatus: v.optional(
+          v.pipe(
+            v.picklist(['Published', 'Unfinished', 'Unlisted', 'Archived', 'Disposed', 'Deleted']),
+            v.description(' The expected status of the package version to dispose. '),
+          ),
+        ),
+      }),
+    )
+    .output(DisposePackageVersionsResultSchema),
+  postV1AuthorizationTokenDomain: oc
+    .route({
+      method: 'POST',
+      path: '/v1/authorization-token#domain',
+      description:
+        '<p> Generates a temporary authorization token for accessing repositories in the domain. This API requires the <code>codeartifact:GetAuthorizationToken</code> and <code>sts:GetServiceBearerToken</code> permissions. For more information about authorization tokens, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/tokens-authentication.html">CodeArtifact authentication and tokens</a>. </p> <note> <p>CodeArtifact authorization tokens are valid for a period of 12 hours when created with the <code>login</code> command. You can call <code>login</code> periodically to refresh the token. When you create an authorization token with the <code>GetAuthorizationToken</code> API, you can set a custom authorization period, up to a maximum of 12 hours, with the <code>durationSeconds</code> parameter.</p> <p>The authorization period begins after <code>login</code> or <code>GetAuthorizationToken</code> is called. If <code>login</code> or <code>GetAuthorizationToken</code> is called while assuming a role, the token lifetime is independent of the maximum session duration of the role. For example, if you call <code>sts assume-role</code> and specify a session duration of 15 minutes, then generate a CodeArtifact authorization token, the token will be valid for the full authorization period even though this is longer than the 15-minute session duration.</p> <p>See <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html">Using IAM Roles</a> for more information on controlling session duration. </p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        duration: v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0, maximum: 43200 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(0),
+            v.maxValue(43200),
+          ),
+        ),
+      }),
+    )
+    .output(GetAuthorizationTokenResultSchema),
+  getV1PackageVersionAssetDomainRepositoryFormatPackageVersionAsset: oc
+    .route({
+      method: 'GET',
+      path: '/v1/package/version/asset#domain&repository&format&package&version&asset',
+      description:
+        ' Returns an asset (or file) that is in a package. For example, for a Maven package version, use <code>GetPackageVersionAsset</code> to download a <code>JAR</code> file, a <code>POM</code> file, or any other assets in the package version. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic']),
+        namespace: v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        package: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        version: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        asset: v.pipe(v.string(), v.regex(/\P{C}+/u), v.minCodePoints(1), v.maxCodePoints(255)),
+        revision: v.optional(
+          v.pipe(v.string(), v.regex(/\S+/), v.minCodePoints(1), v.maxCodePoints(50)),
+        ),
+      }),
+    )
+    .output(GetPackageVersionAssetResultSchema),
+  getV1PackageVersionReadmeDomainRepositoryFormatPackageVersion: oc
+    .route({
+      method: 'GET',
+      path: '/v1/package/version/readme#domain&repository&format&package&version',
+      description:
+        '<p> Gets the readme file or descriptive text for a package version. </p> <p> The returned text might contain formatting. For example, it might contain formatting for Markdown or reStructuredText. </p>',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic']),
+        namespace: v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        package: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        version: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+      }),
+    )
+    .output(GetPackageVersionReadmeResultSchema),
+  getV1RepositoryEndpointDomainRepositoryFormat: oc
+    .route({
+      method: 'GET',
+      path: '/v1/repository/endpoint#domain&repository&format',
+      description:
+        '<p> Returns the endpoint of a repository for a specific package format. A repository has one endpoint for each package format: </p> <ul> <li> <p> <code>maven</code> </p> </li> <li> <p> <code>npm</code> </p> </li> <li> <p> <code>nuget</code> </p> </li> <li> <p> <code>pypi</code> </p> </li> </ul>',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic']),
+      }),
+    )
+    .output(GetRepositoryEndpointResultSchema),
+  getV1RepositoryPermissionsPolicyDomainRepository: oc
+    .route({
+      method: 'GET',
+      path: '/v1/repository/permissions/policy#domain&repository',
+      description: ' Returns the resource policy that is set on a repository. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+      }),
+    )
+    .output(GetRepositoryPermissionsPolicyResultSchema),
+  putV1RepositoryPermissionsPolicyDomainRepository: oc
+    .route({
+      method: 'PUT',
+      path: '/v1/repository/permissions/policy#domain&repository',
+      description:
+        '<p> Sets the resource policy on a repository that specifies permissions to access it. </p> <p> When you call <code>PutRepositoryPermissionsPolicy</code>, the resource policy on the repository is ignored when evaluting permissions. This ensures that the owner of a repository cannot lock themselves out of the repository, which would prevent them from being able to update the resource policy. </p>',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        policyRevision: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.regex(/\S+/), v.minCodePoints(1), v.maxCodePoints(100)),
+            v.description(
+              " Sets the revision of the resource policy that specifies permissions to access the repository. This revision is used for optimistic locking, which prevents others from overwriting your changes to the repository's resource policy. ",
+            ),
+          ),
+        ),
+        policyDocument: v.pipe(
+          v.pipe(v.string(), v.regex(/[\P{C}\s]+/u), v.minCodePoints(1), v.maxCodePoints(7168)),
+          v.description(
+            ' A valid displayable JSON Aspen policy string to be set as the access control resource policy on the provided repository. ',
+          ),
+        ),
+      }),
+    )
+    .output(PutRepositoryPermissionsPolicyResultSchema),
+  postV1Domains: oc
+    .route({
+      method: 'POST',
+      path: '/v1/domains',
+      description:
+        ' Returns a list of <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageVersionDescription.html">DomainSummary</a> objects for all domains owned by the Amazon Web Services account that makes this call. Each returned <code>DomainSummary</code> object contains information about a domain. ',
+      successDescription: 'Success',
+    })
+    .input(v.object({ maxResults: v.optional(v.string()), nextToken: v.optional(v.string()) }))
+    .output(ListDomainsResultSchema),
+  postV1PackageVersionAssetsDomainRepositoryFormatPackageVersion: oc
+    .route({
+      method: 'POST',
+      path: '/v1/package/version/assets#domain&repository&format&package&version',
+      description:
+        ' Returns a list of <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_AssetSummary.html">AssetSummary</a> objects for assets in a package version. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic']),
+        namespace: v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        package: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        version: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        'max-results': v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 1000 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(1),
+            v.maxValue(1000),
+          ),
+        ),
+        'next-token': v.optional(
+          v.pipe(v.string(), v.regex(/\S+/), v.minCodePoints(1), v.maxCodePoints(2000)),
+        ),
+        maxResults: v.optional(v.string()),
+        nextToken: v.optional(v.string()),
+      }),
+    )
+    .output(ListPackageVersionAssetsResultSchema),
+  postV1PackageVersionDependenciesDomainRepositoryFormatPackageVersion: oc
+    .route({
+      method: 'POST',
+      path: '/v1/package/version/dependencies#domain&repository&format&package&version',
+      description:
+        ' Returns the direct dependencies for a package version. The dependencies are returned as <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageDependency.html">PackageDependency</a> objects. CodeArtifact extracts the dependencies for a package version from the metadata file for the package format (for example, the <code>package.json</code> file for npm packages and the <code>pom.xml</code> file for Maven). Any package version dependencies that are not listed in the configuration file are not returned. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic']),
+        namespace: v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        package: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        version: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        'next-token': v.optional(
+          v.pipe(v.string(), v.regex(/\S+/), v.minCodePoints(1), v.maxCodePoints(2000)),
+        ),
+      }),
+    )
+    .output(ListPackageVersionDependenciesResultSchema),
+  postV1PackageVersionsDomainRepositoryFormatPackage: oc
+    .route({
+      method: 'POST',
+      path: '/v1/package/versions#domain&repository&format&package',
+      description:
+        ' Returns a list of <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageVersionSummary.html">PackageVersionSummary</a> objects for package versions in a repository that match the request parameters. Package versions of all statuses will be returned by default when calling <code>list-package-versions</code> with no <code>--status</code> parameter. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic']),
+        namespace: v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        package: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        status: v.optional(
+          v.picklist(['Published', 'Unfinished', 'Unlisted', 'Archived', 'Disposed', 'Deleted']),
+        ),
+        sortBy: v.optional(v.literal('PUBLISHED_TIME')),
+        'max-results': v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 1000 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(1),
+            v.maxValue(1000),
+          ),
+        ),
+        'next-token': v.optional(
+          v.pipe(v.string(), v.regex(/\S+/), v.minCodePoints(1), v.maxCodePoints(2000)),
+        ),
+        originType: v.optional(v.picklist(['INTERNAL', 'EXTERNAL', 'UNKNOWN'])),
+        maxResults: v.optional(v.string()),
+        nextToken: v.optional(v.string()),
+      }),
+    )
+    .output(ListPackageVersionsResultSchema),
+  postV1PackagesDomainRepository: oc
+    .route({
+      method: 'POST',
+      path: '/v1/packages#domain&repository',
+      description:
+        ' Returns a list of <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_PackageSummary.html">PackageSummary</a> objects for packages in a repository that match the request parameters. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.optional(v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic'])),
+        namespace: v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        'package-prefix': v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        'max-results': v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 1000 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(1),
+            v.maxValue(1000),
+          ),
+        ),
+        'next-token': v.optional(
+          v.pipe(v.string(), v.regex(/\S+/), v.minCodePoints(1), v.maxCodePoints(2000)),
+        ),
+        publish: v.optional(v.picklist(['ALLOW', 'BLOCK'])),
+        upstream: v.optional(v.picklist(['ALLOW', 'BLOCK'])),
+        maxResults: v.optional(v.string()),
+        nextToken: v.optional(v.string()),
+      }),
+    )
+    .output(ListPackagesResultSchema),
+  postV1Repositories: oc
+    .route({
+      method: 'POST',
+      path: '/v1/repositories',
+      description:
+        ' Returns a list of <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_RepositorySummary.html">RepositorySummary</a> objects. Each <code>RepositorySummary</code> contains information about a repository in the specified Amazon Web Services account and that matches the input parameters. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        'repository-prefix': v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+            v.minCodePoints(2),
+            v.maxCodePoints(100),
+          ),
+        ),
+        'max-results': v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 1000 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(1),
+            v.maxValue(1000),
+          ),
+        ),
+        'next-token': v.optional(
+          v.pipe(v.string(), v.regex(/\S+/), v.minCodePoints(1), v.maxCodePoints(2000)),
+        ),
+        maxResults: v.optional(v.string()),
+        nextToken: v.optional(v.string()),
+      }),
+    )
+    .output(ListRepositoriesResultSchema),
+  postV1DomainRepositoriesDomain: oc
+    .route({
+      method: 'POST',
+      path: '/v1/domain/repositories#domain',
+      description:
+        ' Returns a list of <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_RepositorySummary.html">RepositorySummary</a> objects. Each <code>RepositorySummary</code> contains information about a repository in the specified domain and that matches the input parameters. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        'administrator-account': v.optional(
+          v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12)),
+        ),
+        'repository-prefix': v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+            v.minCodePoints(2),
+            v.maxCodePoints(100),
+          ),
+        ),
+        'max-results': v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 1000 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(1),
+            v.maxValue(1000),
+          ),
+        ),
+        'next-token': v.optional(
+          v.pipe(v.string(), v.regex(/\S+/), v.minCodePoints(1), v.maxCodePoints(2000)),
+        ),
+        maxResults: v.optional(v.string()),
+        nextToken: v.optional(v.string()),
+      }),
+    )
+    .output(ListRepositoriesInDomainResultSchema),
+  postV1TagsResourceArn: oc
+    .route({
+      method: 'POST',
+      path: '/v1/tags#resourceArn',
+      description:
+        'Gets information about Amazon Web Services tags for a specified Amazon Resource Name (ARN) in CodeArtifact.',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        resourceArn: v.pipe(v.string(), v.regex(/\S+/), v.minCodePoints(1), v.maxCodePoints(1011)),
+      }),
+    )
+    .output(ListTagsForResourceResultSchema),
+  postV1PackageVersionPublishDomainRepositoryFormatPackageVersionAssetXAmzContentSha256: oc
+    .route({
+      method: 'POST',
+      path: '/v1/package/version/publish#domain&repository&format&package&version&asset&x-amz-content-sha256',
+      description:
+        '<p>Creates a new package version containing one or more assets (or files).</p> <p>The <code>unfinished</code> flag can be used to keep the package version in the <code>Unfinished</code> state until all of its assets have been uploaded (see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/packages-overview.html#package-version-status.html#package-version-status">Package version status</a> in the <i>CodeArtifact user guide</i>). To set the package version’s status to <code>Published</code>, omit the <code>unfinished</code> flag when uploading the final asset, or set the status using <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_UpdatePackageVersionsStatus.html">UpdatePackageVersionStatus</a>. Once a package version’s status is set to <code>Published</code>, it cannot change back to <code>Unfinished</code>.</p> <note> <p>Only generic packages can be published using this API. For more information, see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/using-generic.html">Using generic packages</a> in the <i>CodeArtifact User Guide</i>.</p> </note>',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic']),
+        namespace: v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        package: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        version: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        asset: v.pipe(v.string(), v.regex(/\P{C}+/u), v.minCodePoints(1), v.maxCodePoints(255)),
+        unfinished: v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        assetContent: v.pipe(v.string(), v.description('The content of the asset to publish.')),
+      }),
+    )
+    .output(PublishPackageVersionResultSchema),
+  putV1DomainPermissionsPolicy: oc
+    .route({
+      method: 'PUT',
+      path: '/v1/domain/permissions/policy',
+      description:
+        '<p> Sets a resource policy on a domain that specifies permissions to access it. </p> <p> When you call <code>PutDomainPermissionsPolicy</code>, the resource policy on the domain is ignored when evaluting permissions. This ensures that the owner of a domain cannot lock themselves out of the domain, which would prevent them from being able to update the resource policy. </p>',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.pipe(
+            v.string(),
+            v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+            v.minCodePoints(2),
+            v.maxCodePoints(50),
+          ),
+          v.description(' The name of the domain on which to set the resource policy. '),
+        ),
+        domainOwner: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12)),
+            v.description(
+              ' The 12-digit account number of the Amazon Web Services account that owns the domain. It does not include dashes or spaces. ',
+            ),
+          ),
+        ),
+        policyRevision: v.optional(
+          v.pipe(
+            v.pipe(v.string(), v.regex(/\S+/), v.minCodePoints(1), v.maxCodePoints(100)),
+            v.description(
+              " The current revision of the resource policy to be set. This revision is used for optimistic locking, which prevents others from overwriting your changes to the domain's resource policy. ",
+            ),
+          ),
+        ),
+        policyDocument: v.pipe(
+          v.pipe(v.string(), v.regex(/[\P{C}\s]+/u), v.minCodePoints(1), v.maxCodePoints(7168)),
+          v.description(
+            ' A valid displayable JSON Aspen policy string to be set as the access control resource policy on the provided domain. ',
+          ),
+        ),
+      }),
+    )
+    .output(PutDomainPermissionsPolicyResultSchema),
+  postV1TagResourceArn: oc
+    .route({
+      method: 'POST',
+      path: '/v1/tag#resourceArn',
+      description: 'Adds or updates tags for a resource in CodeArtifact.',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        resourceArn: v.pipe(v.string(), v.regex(/\S+/), v.minCodePoints(1), v.maxCodePoints(1011)),
+        tags: v.pipe(
+          v.pipe(v.array(TagSchema), v.minLength(0), v.maxLength(200)),
+          v.description('The tags you want to modify or add to the resource.'),
+        ),
+      }),
+    )
+    .output(TagResourceResultSchema),
+  postV1UntagResourceArn: oc
+    .route({
+      method: 'POST',
+      path: '/v1/untag#resourceArn',
+      description: 'Removes tags from a resource in CodeArtifact.',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        resourceArn: v.pipe(v.string(), v.regex(/\S+/), v.minCodePoints(1), v.maxCodePoints(1011)),
+        tagKeys: v.pipe(
+          v.pipe(v.array(TagKeySchema), v.minLength(0), v.maxLength(200)),
+          v.description('The tag key for each tag that you want to remove from the resource.'),
+        ),
+      }),
+    )
+    .output(UntagResourceResultSchema),
+  postV1PackageVersionsUpdateStatusDomainRepositoryFormatPackage: oc
+    .route({
+      method: 'POST',
+      path: '/v1/package/versions/update_status#domain&repository&format&package',
+      description:
+        ' Updates the status of one or more versions of a package. Using <code>UpdatePackageVersionsStatus</code>, you can update the status of package versions to <code>Archived</code>, <code>Published</code>, or <code>Unlisted</code>. To set the status of a package version to <code>Disposed</code>, use <a href="https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_DisposePackageVersions.html">DisposePackageVersions</a>. ',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        domain: v.pipe(
+          v.string(),
+          v.regex(/[a-z][a-z0-9\-]{0,48}[a-z0-9]/),
+          v.minCodePoints(2),
+          v.maxCodePoints(50),
+        ),
+        'domain-owner': v.optional(v.pipe(v.string(), v.regex(/[0-9]{12}/), v.codePoints(12))),
+        repository: v.pipe(
+          v.string(),
+          v.regex(/[A-Za-z0-9][A-Za-z0-9._\-]{1,99}/),
+          v.minCodePoints(2),
+          v.maxCodePoints(100),
+        ),
+        format: v.picklist(['npm', 'pypi', 'maven', 'nuget', 'generic']),
+        namespace: v.optional(
+          v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        ),
+        package: v.pipe(v.string(), v.regex(/[^#\/\s]+/), v.minCodePoints(1), v.maxCodePoints(255)),
+        versions: v.pipe(
+          v.pipe(v.array(PackageVersionSchema), v.maxLength(100)),
+          v.description(
+            ' An array of strings that specify the versions of the package with the statuses to update. ',
+          ),
+        ),
+        versionRevisions: v.optional(
+          v.pipe(
+            v.record(v.string(), PackageVersionRevisionSchema),
+            v.description(
+              ' A map of package versions and package version revisions. The map <code>key</code> is the package version (for example, <code>3.5.2</code>), and the map <code>value</code> is the package version revision. ',
+            ),
+          ),
+        ),
+        expectedStatus: v.optional(
+          v.pipe(
+            v.picklist(['Published', 'Unfinished', 'Unlisted', 'Archived', 'Disposed', 'Deleted']),
+            v.description(
+              " The package version’s expected status before it is updated. If <code>expectedStatus</code> is provided, the package version's status is updated only if its status at the time <code>UpdatePackageVersionsStatus</code> is called matches <code>expectedStatus</code>. ",
+            ),
+          ),
+        ),
+        targetStatus: v.pipe(
+          v.picklist(['Published', 'Unfinished', 'Unlisted', 'Archived', 'Disposed', 'Deleted']),
+          v.description(' The status you want to change the package version status to. '),
+        ),
+      }),
+    )
+    .output(UpdatePackageVersionsStatusResultSchema),
+}

@@ -1,0 +1,71 @@
+import { Elysia } from 'elysia'
+import {
+  AccessDeniedExceptionSchema,
+  ArnSchema,
+  ConflictExceptionSchema,
+  DeleteServiceInputSchema,
+  DeleteServiceOutputSchema,
+  DeploymentStatusSchema,
+  DescriptionSchema,
+  GitBranchNameSchema,
+  InternalServerExceptionSchema,
+  RepositoryIdSchema,
+  ResourceNameSchema,
+  ResourceNotFoundExceptionSchema,
+  ServiceSchema,
+  ServiceArnSchema,
+  ServicePipelineSchema,
+  ServiceStatusSchema,
+  SpecContentsSchema,
+  StatusMessageSchema,
+  TemplateVersionPartSchema,
+  ThrottlingExceptionSchema,
+  TimestampSchema,
+  ValidationExceptionSchema,
+} from '../../components/schemas'
+import { XAmzTargetAwsproton20200720DeleteserviceModel } from './model'
+
+export const xAmzTargetAwsproton20200720Deleteservice = new Elysia()
+  .model({
+    AccessDeniedException: AccessDeniedExceptionSchema,
+    Arn: ArnSchema,
+    ConflictException: ConflictExceptionSchema,
+    DeleteServiceInput: DeleteServiceInputSchema,
+    DeleteServiceOutput: DeleteServiceOutputSchema,
+    DeploymentStatus: DeploymentStatusSchema,
+    Description: DescriptionSchema,
+    GitBranchName: GitBranchNameSchema,
+    InternalServerException: InternalServerExceptionSchema,
+    RepositoryId: RepositoryIdSchema,
+    ResourceName: ResourceNameSchema,
+    ResourceNotFoundException: ResourceNotFoundExceptionSchema,
+    Service: ServiceSchema,
+    ServiceArn: ServiceArnSchema,
+    ServicePipeline: ServicePipelineSchema,
+    ServiceStatus: ServiceStatusSchema,
+    SpecContents: SpecContentsSchema,
+    StatusMessage: StatusMessageSchema,
+    TemplateVersionPart: TemplateVersionPartSchema,
+    ThrottlingException: ThrottlingExceptionSchema,
+    Timestamp: TimestampSchema,
+    ValidationException: ValidationExceptionSchema,
+  })
+  .post('/#X-Amz-Target=AwsProton20200720.DeleteService', ({ headers, body }) => { throw new Error('Not implemented') }, {
+    headers: XAmzTargetAwsproton20200720DeleteserviceModel.DeleteServiceHeaders,
+    body: 'DeleteServiceInput',
+    response: {
+      200: 'DeleteServiceOutput',
+      480: 'ValidationException',
+      481: 'AccessDeniedException',
+      482: 'ThrottlingException',
+      483: 'ConflictException',
+      484: 'ResourceNotFoundException',
+      485: 'InternalServerException',
+    },
+    detail: {
+      tags: [],
+      description:
+        '<p>Delete a service, with its instances and pipeline.</p> <note> <p>You can\'t delete a service if it has any service instances that have components attached to them.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p> </note>',
+      operationId: 'DeleteService',
+    },
+  })

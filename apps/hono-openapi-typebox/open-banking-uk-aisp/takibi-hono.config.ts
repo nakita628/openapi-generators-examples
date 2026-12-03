@@ -1,0 +1,5 @@
+import { defineConfig } from 'takibi-hono/config'
+
+// Account and Transaction API Specification 4.0.1, official OpenAPI spec:
+// https://github.com/OpenBankingUK/read-write-api-specs/blob/484a1795680d9852600247878b9fd2bfe584c0aa/dist/openapi/account-info-openapi.yaml
+export default defineConfig({ input: 'https://raw.githubusercontent.com/OpenBankingUK/read-write-api-specs/master/dist/openapi/account-info-openapi.yaml', schema: 'typebox', openapi: true })

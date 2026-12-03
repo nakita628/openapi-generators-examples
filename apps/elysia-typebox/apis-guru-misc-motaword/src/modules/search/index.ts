@@ -1,0 +1,98 @@
+import { Elysia } from 'elysia'
+import {
+  AddressSchema,
+  AsyncOperationStatusSchema,
+  AsyncOperationStatusEnumSchema,
+  BillingAddressSchema,
+  DocumentSchema,
+  DocumentInSearchSchema,
+  DocumentLinksSchema,
+  ErrorSchema,
+  HrefSchema,
+  LanguagePairSchema,
+  LanguageScoreSchema,
+  LinksMetaSchema,
+  ManualFileSchema,
+  PagingLinksMetaSchema,
+  PagingMetaSchema,
+  ProfileSurveySchema,
+  ProjectSchema,
+  ProjectInSearchSchema,
+  ProjectLinksSchema,
+  ProjectSourceSchema,
+  ProjectStatusSchema,
+  SearchEverywhereResultSchema,
+  SocialMediaSchema,
+  StringInSearchSchema,
+  StringTranslationStateSchema,
+  TagSchema,
+  UserSchema,
+  UserGroupSchema,
+  UserLinksSchema,
+  VendorProjectPairSchema,
+  VendorProjectRoleSchema,
+} from '../../components/schemas'
+import { SearchModel } from './model'
+
+export const search = new Elysia()
+  .model({
+    Address: AddressSchema,
+    AsyncOperationStatus: AsyncOperationStatusSchema,
+    AsyncOperationStatusEnum: AsyncOperationStatusEnumSchema,
+    BillingAddress: BillingAddressSchema,
+    Document: DocumentSchema,
+    DocumentInSearch: DocumentInSearchSchema,
+    DocumentLinks: DocumentLinksSchema,
+    Error: ErrorSchema,
+    Href: HrefSchema,
+    LanguagePair: LanguagePairSchema,
+    LanguageScore: LanguageScoreSchema,
+    LinksMeta: LinksMetaSchema,
+    ManualFile: ManualFileSchema,
+    PagingLinksMeta: PagingLinksMetaSchema,
+    PagingMeta: PagingMetaSchema,
+    ProfileSurvey: ProfileSurveySchema,
+    Project: ProjectSchema,
+    ProjectInSearch: ProjectInSearchSchema,
+    ProjectLinks: ProjectLinksSchema,
+    ProjectSource: ProjectSourceSchema,
+    ProjectStatus: ProjectStatusSchema,
+    SearchEverywhereResult: SearchEverywhereResultSchema,
+    SocialMedia: SocialMediaSchema,
+    StringInSearch: StringInSearchSchema,
+    StringTranslationState: StringTranslationStateSchema,
+    Tag: TagSchema,
+    User: UserSchema,
+    UserGroup: UserGroupSchema,
+    UserLinks: UserLinksSchema,
+    VendorProjectPair: VendorProjectPairSchema,
+    VendorProjectRole: VendorProjectRoleSchema,
+  })
+  .get('/search', ({ query }) => { throw new Error('Not implemented') }, {
+    query: SearchModel.searchEverywhereQuery,
+    response: { 200: 'SearchEverywhereResult' },
+    detail: {
+      tags: ['Search'],
+      summary: 'Search everything in your account',
+      description:
+        'Search through everything in your account, from projects to documents, from source strings to translations...',
+      operationId: 'searchEverywhere',
+    },
+  })
+  .post('/search/documents/reindex', () => { throw new Error('Not implemented') }, {
+    response: { 200: 'AsyncOperationStatus' },
+    detail: {
+      tags: ['Search'],
+      summary: 'Reindex for search all of the client source and translation documents.',
+      operationId: 'reindexDocuments',
+    },
+  })
+  .get('/search/documents/reindex/status', ({ query }) => { throw new Error('Not implemented') }, {
+    query: SearchModel.checkDocumentsReindexQuery,
+    response: { 200: 'AsyncOperationStatus' },
+    detail: {
+      tags: ['Search'],
+      summary: 'Check reindex status of the client source and translation documents.',
+      operationId: 'checkDocumentsReindex',
+    },
+  })

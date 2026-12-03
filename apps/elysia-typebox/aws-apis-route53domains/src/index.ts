@@ -1,0 +1,76 @@
+import { Elysia } from 'elysia'
+import { xAmzTargetRoute53domainsV20140515Acceptdomaintransferfromanotherawsaccount } from './modules/xAmzTargetRoute53domainsV20140515Acceptdomaintransferfromanotherawsaccount'
+import { xAmzTargetRoute53domainsV20140515Associatedelegationsignertodomain } from './modules/xAmzTargetRoute53domainsV20140515Associatedelegationsignertodomain'
+import { xAmzTargetRoute53domainsV20140515Canceldomaintransfertoanotherawsaccount } from './modules/xAmzTargetRoute53domainsV20140515Canceldomaintransfertoanotherawsaccount'
+import { xAmzTargetRoute53domainsV20140515Checkdomainavailability } from './modules/xAmzTargetRoute53domainsV20140515Checkdomainavailability'
+import { xAmzTargetRoute53domainsV20140515Checkdomaintransferability } from './modules/xAmzTargetRoute53domainsV20140515Checkdomaintransferability'
+import { xAmzTargetRoute53domainsV20140515Deletedomain } from './modules/xAmzTargetRoute53domainsV20140515Deletedomain'
+import { xAmzTargetRoute53domainsV20140515Deletetagsfordomain } from './modules/xAmzTargetRoute53domainsV20140515Deletetagsfordomain'
+import { xAmzTargetRoute53domainsV20140515Disabledomainautorenew } from './modules/xAmzTargetRoute53domainsV20140515Disabledomainautorenew'
+import { xAmzTargetRoute53domainsV20140515Disabledomaintransferlock } from './modules/xAmzTargetRoute53domainsV20140515Disabledomaintransferlock'
+import { xAmzTargetRoute53domainsV20140515Disassociatedelegationsignerfromdomain } from './modules/xAmzTargetRoute53domainsV20140515Disassociatedelegationsignerfromdomain'
+import { xAmzTargetRoute53domainsV20140515Enabledomainautorenew } from './modules/xAmzTargetRoute53domainsV20140515Enabledomainautorenew'
+import { xAmzTargetRoute53domainsV20140515Enabledomaintransferlock } from './modules/xAmzTargetRoute53domainsV20140515Enabledomaintransferlock'
+import { xAmzTargetRoute53domainsV20140515Getcontactreachabilitystatus } from './modules/xAmzTargetRoute53domainsV20140515Getcontactreachabilitystatus'
+import { xAmzTargetRoute53domainsV20140515Getdomaindetail } from './modules/xAmzTargetRoute53domainsV20140515Getdomaindetail'
+import { xAmzTargetRoute53domainsV20140515Getdomainsuggestions } from './modules/xAmzTargetRoute53domainsV20140515Getdomainsuggestions'
+import { xAmzTargetRoute53domainsV20140515Getoperationdetail } from './modules/xAmzTargetRoute53domainsV20140515Getoperationdetail'
+import { xAmzTargetRoute53domainsV20140515Listdomains } from './modules/xAmzTargetRoute53domainsV20140515Listdomains'
+import { xAmzTargetRoute53domainsV20140515Listoperations } from './modules/xAmzTargetRoute53domainsV20140515Listoperations'
+import { xAmzTargetRoute53domainsV20140515Listprices } from './modules/xAmzTargetRoute53domainsV20140515Listprices'
+import { xAmzTargetRoute53domainsV20140515Listtagsfordomain } from './modules/xAmzTargetRoute53domainsV20140515Listtagsfordomain'
+import { xAmzTargetRoute53domainsV20140515Pushdomain } from './modules/xAmzTargetRoute53domainsV20140515Pushdomain'
+import { xAmzTargetRoute53domainsV20140515Registerdomain } from './modules/xAmzTargetRoute53domainsV20140515Registerdomain'
+import { xAmzTargetRoute53domainsV20140515Rejectdomaintransferfromanotherawsaccount } from './modules/xAmzTargetRoute53domainsV20140515Rejectdomaintransferfromanotherawsaccount'
+import { xAmzTargetRoute53domainsV20140515Renewdomain } from './modules/xAmzTargetRoute53domainsV20140515Renewdomain'
+import { xAmzTargetRoute53domainsV20140515Resendcontactreachabilityemail } from './modules/xAmzTargetRoute53domainsV20140515Resendcontactreachabilityemail'
+import { xAmzTargetRoute53domainsV20140515Resendoperationauthorization } from './modules/xAmzTargetRoute53domainsV20140515Resendoperationauthorization'
+import { xAmzTargetRoute53domainsV20140515Retrievedomainauthcode } from './modules/xAmzTargetRoute53domainsV20140515Retrievedomainauthcode'
+import { xAmzTargetRoute53domainsV20140515Transferdomain } from './modules/xAmzTargetRoute53domainsV20140515Transferdomain'
+import { xAmzTargetRoute53domainsV20140515Transferdomaintoanotherawsaccount } from './modules/xAmzTargetRoute53domainsV20140515Transferdomaintoanotherawsaccount'
+import { xAmzTargetRoute53domainsV20140515Updatedomaincontact } from './modules/xAmzTargetRoute53domainsV20140515Updatedomaincontact'
+import { xAmzTargetRoute53domainsV20140515Updatedomaincontactprivacy } from './modules/xAmzTargetRoute53domainsV20140515Updatedomaincontactprivacy'
+import { xAmzTargetRoute53domainsV20140515Updatedomainnameservers } from './modules/xAmzTargetRoute53domainsV20140515Updatedomainnameservers'
+import { xAmzTargetRoute53domainsV20140515Updatetagsfordomain } from './modules/xAmzTargetRoute53domainsV20140515Updatetagsfordomain'
+import { xAmzTargetRoute53domainsV20140515Viewbilling } from './modules/xAmzTargetRoute53domainsV20140515Viewbilling'
+
+export const app = new Elysia()
+  .use(xAmzTargetRoute53domainsV20140515Acceptdomaintransferfromanotherawsaccount)
+  .use(xAmzTargetRoute53domainsV20140515Associatedelegationsignertodomain)
+  .use(xAmzTargetRoute53domainsV20140515Canceldomaintransfertoanotherawsaccount)
+  .use(xAmzTargetRoute53domainsV20140515Checkdomainavailability)
+  .use(xAmzTargetRoute53domainsV20140515Checkdomaintransferability)
+  .use(xAmzTargetRoute53domainsV20140515Deletedomain)
+  .use(xAmzTargetRoute53domainsV20140515Deletetagsfordomain)
+  .use(xAmzTargetRoute53domainsV20140515Disabledomainautorenew)
+  .use(xAmzTargetRoute53domainsV20140515Disabledomaintransferlock)
+  .use(xAmzTargetRoute53domainsV20140515Disassociatedelegationsignerfromdomain)
+  .use(xAmzTargetRoute53domainsV20140515Enabledomainautorenew)
+  .use(xAmzTargetRoute53domainsV20140515Enabledomaintransferlock)
+  .use(xAmzTargetRoute53domainsV20140515Getcontactreachabilitystatus)
+  .use(xAmzTargetRoute53domainsV20140515Getdomaindetail)
+  .use(xAmzTargetRoute53domainsV20140515Getdomainsuggestions)
+  .use(xAmzTargetRoute53domainsV20140515Getoperationdetail)
+  .use(xAmzTargetRoute53domainsV20140515Listdomains)
+  .use(xAmzTargetRoute53domainsV20140515Listoperations)
+  .use(xAmzTargetRoute53domainsV20140515Listprices)
+  .use(xAmzTargetRoute53domainsV20140515Listtagsfordomain)
+  .use(xAmzTargetRoute53domainsV20140515Pushdomain)
+  .use(xAmzTargetRoute53domainsV20140515Registerdomain)
+  .use(xAmzTargetRoute53domainsV20140515Rejectdomaintransferfromanotherawsaccount)
+  .use(xAmzTargetRoute53domainsV20140515Renewdomain)
+  .use(xAmzTargetRoute53domainsV20140515Resendcontactreachabilityemail)
+  .use(xAmzTargetRoute53domainsV20140515Resendoperationauthorization)
+  .use(xAmzTargetRoute53domainsV20140515Retrievedomainauthcode)
+  .use(xAmzTargetRoute53domainsV20140515Transferdomain)
+  .use(xAmzTargetRoute53domainsV20140515Transferdomaintoanotherawsaccount)
+  .use(xAmzTargetRoute53domainsV20140515Updatedomaincontact)
+  .use(xAmzTargetRoute53domainsV20140515Updatedomaincontactprivacy)
+  .use(xAmzTargetRoute53domainsV20140515Updatedomainnameservers)
+  .use(xAmzTargetRoute53domainsV20140515Updatetagsfordomain)
+  .use(xAmzTargetRoute53domainsV20140515Viewbilling)
+
+if (import.meta.main) {
+  app.listen(3000)
+  console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`)
+}

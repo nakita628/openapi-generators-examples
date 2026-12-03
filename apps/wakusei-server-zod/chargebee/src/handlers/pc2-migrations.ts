@@ -1,0 +1,78 @@
+import { os } from '@orpc/server'
+import * as z from 'zod'
+import { Pc2MigrationSchema } from '../components'
+
+export const postPc2MigrationsPc2MigrationIdContactSupport = os
+  .route({
+    method: 'POST',
+    path: '/pc2_migrations/{pc2-migration-id}/contact_support',
+    tags: ['pc2_migrations'],
+    summary: 'Contact_support a pc2_migration',
+  })
+  .input(z.object({ 'pc2-migration-id': z.string() }))
+  .output(
+    z
+      .object({
+        pc2_migration: Pc2MigrationSchema.meta({
+          description: 'Resource object representing pc2_migration',
+        }),
+      })
+      .meta({ examples: [null] }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getPc2MigrationsPc2MigrationId = os
+  .route({
+    method: 'GET',
+    path: '/pc2_migrations/{pc2-migration-id}',
+    tags: ['pc2_migrations'],
+    summary: 'Retrieve a pc2 migration',
+  })
+  .input(z.object({ 'pc2-migration-id': z.string() }))
+  .output(
+    z
+      .object({
+        pc2_migration: Pc2MigrationSchema.meta({
+          description: 'Resource object representing pc2_migration',
+        }),
+      })
+      .meta({ examples: [null] }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postPc2Migrations = os
+  .route({
+    method: 'POST',
+    path: '/pc2_migrations',
+    tags: ['pc2_migrations'],
+    summary: 'Create a pc2_migration',
+  })
+  .output(
+    z
+      .object({
+        pc2_migration: Pc2MigrationSchema.meta({
+          description: 'Resource object representing pc2_migration',
+        }),
+      })
+      .meta({ examples: [null] }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postPc2MigrationsPc2MigrationIdInitiate = os
+  .route({
+    method: 'POST',
+    path: '/pc2_migrations/{pc2-migration-id}/initiate',
+    tags: ['pc2_migrations'],
+    summary: 'Initiate a pc2_migration',
+  })
+  .input(z.object({ 'pc2-migration-id': z.string() }))
+  .output(
+    z
+      .object({
+        pc2_migration: Pc2MigrationSchema.meta({
+          description: 'Resource object representing pc2_migration',
+        }),
+      })
+      .meta({ examples: [null] }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
